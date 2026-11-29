@@ -27,7 +27,7 @@
 
 # WLBN Node Econ Lab (노드 경제성 시뮬레이터)
 
-`wlbn-node-econ-simulator.html` — 구매자 관점의 노드 경제성 시뮬레이터. **내부 설계·검증용 (대외 공유 금지).**
+`wlbn-node-econ-simulator.html` — 구매자 관점의 노드 경제성 시뮬레이터. **내부 설계·검증용 (대외 공유 금지).** 11/29: 디자인 톤을 WLBN 운용현황판과 같게(보라 강조 · 연보라 회색 · 판판한 바탕 · 흰 패널 · 유리 흐림 끔 — 색 토큰만, 계산 · 배치 그대로). `public/depin/wlbn-econ.html` 도 같이.
 
 ## 모델 (백서 FAQ 구조 반영)
 
