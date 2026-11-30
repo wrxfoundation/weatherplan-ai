@@ -53,16 +53,14 @@ K-CARE는 웹앱이다. 플레이에는 **웹을 그대로 여는 안드로이�
 
 서비스 워커는 **오프라인 안내만** 한다 — 화면 · 기록을 저장해 두지 않는다 (옛 화면이 남는 일이 없다).
 
-## 3. 앱 꾸러미(.aab) 만들기 — 패키지 이름을 정한 뒤
+## 3. 앱 꾸러미(.aab) 만들기 · 올리기
 
-회사 PC 에서 한다. **서명 키는 회사가 보관한다** (잃어버리면 업로드 키 재설정을 구글에 신청해야 한다).
+**1.0.0 꾸러미는 만들어져 있다 (2026-11-30).** 저장소의 `android/` 프로젝트(패키지 `com.kcarelife.app`)로 빌드하고 업로드 키로 서명했다 — PWABuilder 를 쓰지 않았다.
+회사에 보낸 것: `kcare-android-1.0.0-upload.zip`(올릴 `.aab` · 시험용 `.apk`) · `kcare-android-signing-key-KEEP-SECRET.zip`(업로드 키 · 비밀번호 — **회사가 보관**, 저장소에는 없다).
+다음 버전을 만드는 법: `android/README.md`.
 
-1. **이 배포를 먼저 올린다** (kcarelife.com 에 `/manifest.webmanifest` · `/sw.js` · `/start` 가 살아 있어야 한다).
-2. https://www.pwabuilder.com 에 `https://kcarelife.com` 을 넣고 → **Package for stores → Android**.
-   - Package ID: 정한 패키지 이름 (예: `com.kcarelife.app`)
-   - App name `K-CARE` · Launcher name `K-CARE` · Start URL **`/start?app=android`** — 뒤의 `?app=android` 는 '앱으로 열었다'는 표시다. 웹은 이 표시를 앱 화면에만 적어 두고(`lib/app-mode.js`), 나중에 웹에 결제를 붙일 때 앱에서는 숨길 수 있게 한다 ('결제와 앱' 장). 꾸러미에 박히는 값이라 처음부터 넣는다
-   - Signing key: **New** (새로 만들기) — 내려받은 zip 안의 `signing.keystore` · `signing-key-info.txt` 를 안전한 곳에 둔다
-   - (명령줄을 쓰는 사람은 Bubblewrap 으로 같은 것을 만들 수 있다: `npx @bubblewrap/cli init --manifest https://kcarelife.com/manifest.webmanifest`)
+1. **웹 배포가 먼저다** (kcarelife.com 에 `/manifest.webmanifest` · `/sw.js` · `/start` 가 살아 있어야 한다 — 2026-11-30 배포 확인).
+2. (다른 방법) 회사 PC 에서 https://www.pwabuilder.com 으로도 만들 수 있다 — 그때는 Package ID `com.kcarelife.app` · Start URL `/start?app=android` · 알림/위치/결제 끔. 이미 만든 키와 다른 키가 생기므로 **둘 중 하나만** 쓴다.
 3. Play Console → 앱 만들기 → **내부 테스트** 트랙에 `.aab` 를 올린다.
 4. Play Console 의 **앱 서명** 화면(앱 무결성 메뉴 안)에서 **SHA-256 인증서 지문**을 복사한다 — '앱 서명 키 인증서'의 것은 꼭, 업로드 키의 것도 같이.
 5. **Vercel 환경변수 두 개**를 넣고 다시 배포한다.
