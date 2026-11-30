@@ -33,7 +33,10 @@ description: 새 제휴 상대(「해외 날씨 사업 기회」 길 1·2·3·4�
 2. `targets`를 `status == "approved"`로 조회한다. `dailyCap`건까지만, route 순서대로.
 3. 건마다 **관문**(아래)을 처음부터 다시 돌린다. 하나라도 block이면 보내지 않고 `log`에
    `{target, action:"skip:<이유>", at}`를 남긴다. 상태는 바꾸지 않는다.
-4. 본문의 `{{signature}}`를 다음 줄로 바꾼다: 이름 / 직함, 회사 표기 / 웹사이트(빈 칸은 뺀다).
+4. 본문의 `{{signature}}`를 서명으로 바꾼다(빈 칸은 뺀다, 콘솔 미리보기와 같은 모양).
+   - 영문(`draft.lang` 이 `en`): `sender.name` / `sender.title`, `sender.org` / `sender.email` / `sender.web`
+   - 국문(`ko`): `sender.ko.name` / `sender.ko.org` `sender.ko.title` / `sender.email` / `sender.web`
+   - `sender.web` 은 케이웨더와 wellbian 두 사이트를 병기한다(서우 11/30). 연결된 Gmail 계정이 `sender.email` 이 아니면 보내지 않는다.
 5. `mcp__Gmail__send_message`: `to=[t.to]` 하나, `subject`, `body`(일반 텍스트). cc · bcc · 첨부 없음.
    후속 건(`replyThreadId` 필드가 있는 건)은 `replyThreadId`를 넘겨 같은 대화로 보낸다.
 6. 성공하면 그 문서를 `update`(if_version): `status:"sent"`, `sent:{at, to, messageId, threadId}`, `updatedAt`.
