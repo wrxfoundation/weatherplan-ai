@@ -151,7 +151,7 @@ K-CARE is not a medical device and does not diagnose, treat, cure, or prevent an
 
 '앱 콘텐츠' 메뉴의 항목들이다. **앱이 지금 실제로 하는 것**을 기준으로 적었다 — 기능이 바뀌면 답도 바꿔야 한다.
 
-### 5-1. 앱 액세스 권한 — "일부 기능이 제한됨" → 심사용 계정 안내
+### 5-1. 로그인 세부정보 (예전 이름 '앱 액세스 권한') — "앱에 제한된 부분이 있나요?" → **예** → 심사용 계정 안내
 
 관제에서 **심사 전용 가족**을 하나 만들어 예시 기록을 넣고, 보호자 · 어르신 계정을 승인해 둔다 (실제 고객 가족을 쓰지 않는다).
 아이디 · 비밀번호는 **Play Console 에만** 적는다 (메신저 · 전자우편으로 돌리지 않는다). 심사가 끝난 뒤에도 업데이트 심사 때 쓰이니 지우지 않는다.
@@ -163,7 +163,8 @@ The app opens on the sign-in screen ("K-CARE 로그인"). Enter the ID and passw
 Guardian (family) account  — ID: <아이디>  Password: <비밀번호>
 Senior account             — ID: <아이디>  Password: <비밀번호>
 
-No 2-step verification or one-time codes. Payments shown in the app are for real-world care visits and physical goods.
+No 2-step verification or one-time codes.
+The app sells no digital goods. Paid items shown (in-person care visits, physical safety products) are real-world services and goods; card payment is not enabled in this version of the app.
 Account deletion: in the app under 마이 > 내 정보 관리 > 회원 탈퇴, or on the web at https://kcarelife.com/delete-account
 ```
 
