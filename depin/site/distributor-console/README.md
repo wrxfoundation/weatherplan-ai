@@ -29,10 +29,10 @@
 
 ## 총판 화면(distributor.html) — v2
 
-총판이 자기 영업망(BP · SP)과 장소를 관리하는 화면의 **디자인 시안**. 파일 하나(`index.html`) + 서체(`fonts/`, Pretendard · OFL).
+총판이 자기 영업망(BP · SP)과 장소를 관리하는 화면의 **디자인 시안**. 파일 하나(`distributor.html`).
 서버 · 저장 없음 — 모든 장소 · 사람 · 숫자는 예시이고, 단추는 「시안이라 저장하지 않습니다」 알림만 띄운다.
 
-열기: `index.html` 을 브라우저로 열거나 폴더째 Vercel 에 올린다. 주소 끝 `#places` `#checks` `#map` `#partners` `#payouts` `#wlbn` `#log` 로 바로 간다.
+열기: `distributor.html` 을 브라우저로 열거나 폴더째 Vercel 에 올린다(본사 화면이 `/`). 주소 끝 `#places` `#checks` `#map` `#partners` `#stock` `#payouts` `#wlbn` `#log` 로 바로 간다.
 
 ## 화면 (v2)
 
