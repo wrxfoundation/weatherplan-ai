@@ -5617,3 +5617,24 @@ Logan
 - **이어지는 기록**: `content/linkedin-cold-expansion-1012.md`(재보험 · ILS · 지수형 보험 · MGA 1촌 메모) · 위 「체인링크 — 첫 화상 미팅」(정산용 데이터 · SLA · 사후 정정 정책).
 - **트리거**: ① 국내 기후 보험 시범 사업(2027) 운영 주체 · 데이터 조달 공고가 보일 때 → 케이웨더 경로로 검토 ② 여행 · 숙박 · 레저 날씨 보장 업체가 아시아 진출할 때 → Lynn 형식 1촌 + 정산 데이터 각도 ③ 기사 · 링크드인에서 같은 유형이 보이면 서우에게 한 줄로 올린다.
 - **발화 선**: 보험 상품을 판다 · 보장한다는 말 0(우리는 데이터 쪽) · 기사 수치(+11% · 10% · 지급액)는 회사 발표 · 기사 인용이라 원출처 확인 전 대외 인용 0 · 토큰 · 보상과 엮지 않는다.
+
+## Evelyn Wang (Six Senses · Assistant Manager Marketing Communications · 새 1촌) — 보내지 않음 · 가짜 계정 신호 (2026-11-30, 서우 프로필 · 경력 캡처 2장)
+
+- **자리**(캡처 기준): Six Senses Assistant Manager Marketing Communications(2026-10~ · 중국 대면근무) · 전 JW Marriott Marketing and Communications Executive(2024-06~2026-10) · LVMH(Marc Jacobs) · MINISO · POIZON 인턴(2023) · 충칭공상대. 프로필 지역 싱가포르.
+- **판정: 메시지 보내지 않음.** ① 신호 — 1촌 9명 · 팔로워 9 · 게시물 0 · 프로필 지역(싱가포르)과 현직 근무지(중국 대면)가 다름 · 공통 1촌도 같은 꼴의 계정 하나 · 화려한 브랜드가 짧게 이어지는 경력. 크립토 쪽 사람에게 오는 「친해진 뒤 메신저로 옮겨 투자 이야기」 계정과 같은 꼴이다(진짜 사람일 수도 있다 — 단정하지 않음).
+  ② 진짜여도 사업 레인 없음 — 호텔 마케팅 실무자(Sonia Cheng 판과 같은 관계용 자리).
+  → 먼저 말을 걸어올 때만 아래 짧은 답. 왓츠앱 · 텔레그램으로 옮기자 · 투자 · 거래 이야기가 나오면 답하지 않고 차단 · 신고.
+- 상대가 먼저 인사해 오면(영문 305자 — Lynn 기본값을 줄인 판, 기기만 말하지 않음 · 호텔 평가 · 제안 0):
+```
+Evelyn — thanks for connecting. I run partnerships at wellbian, built on KWeather's 30 years of weather data: air-quality sensors in real rooms and city-level weather, with every input fingerprinted to a public ledger. A guest room is still a bedroom, which is where our work starts. Good to be connected.
+```
+
+## Yijoo Choi (Solactive AG · Index and ETF Sales Intern · 홍콩) — 사업 이야기 0 · 1촌 메모만 (2026-11-30, 서우 캡처 1장 — 연락처 집계 사이트 화면)
+
+- **자리**(캡처 기준): Solactive AG Index and ETF Sales Intern(홍콩) · 전 홍콩 증권선물위원회(SFC) · 한국투자증권 · UBS · Bloomberg · TED Conferences(2019~2020) · 홍콩대 BBA(2021~2025) · 고려대 교환(2024) · Shekou International School IB.
+- **판정**: **Solactive 는 이미 영업 중인 곳**(서우 11/30 「sol active 포함해서 이미 영업하는 곳은 건드리지 말고」 · 제휴 메일 콘솔 제외 목록 첫 줄) + 인턴(결정권 없음) → 이 사람을 통해 Solactive 쪽 이야기를 열지 않는다. 지수 · 날씨 지수 · 데이터 제안 · 미팅 0.
+  캡처의 연락처 집계 사이트 메일은 쓰지 않는다(집계 사이트 · 추측 주소 금지 — 제휴 메일 절차와 같은 선). 연락처는 저장소에 적지 않음.
+  1촌을 맺는다면 링크드인 메모만 — 영문 196자(무료 200자 안 · 회사 이름 · Solactive 언급 0):
+```
+Hi Yijoo, I run partnerships at wellbian in Seoul, built on KWeather's 30 years of weather data: indoor-air sensors and city weather, every input fingerprinted to a public ledger. Glad to connect.
+```
