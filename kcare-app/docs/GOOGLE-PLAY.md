@@ -33,7 +33,7 @@ K-CARE는 웹앱이다. 플레이에는 **웹을 그대로 여는 안드로이�
 | # | 할 일 | 메모 |
 |---|---|---|
 | 1 | **D-U-N-S 번호** — **이미 있음** | `695230662` · D&B 등록 이름 **Coulomb Corp.** (2026-11-26 회사 확인 — 애플 개발자 조회 회신). 새로 신청하지 않는다 (신청했다면 최대 30일이 걸렸을 일이다). **할 일은 하나** — D&B 에 등록된 **영문 이름 · 주소가 지금 것과 같은지** 확인한다 (dnb.com 의 D-U-N-S 조회 · 애플 조회 화면에 나온다). 구글은 결제 프로필의 조직 이름 · 주소가 D&B 와 **글자까지 같기를** 요구하고, 이 이름 · 주소 · D-U-N-S 번호는 스토어에 공개된다. 주소가 옛것이면 D&B 정보부터 고친다 |
-| 2 | **조직(Organization) 개발자 계정 만들기** | 건강 앱 중 의료 범주 앱은 조직 계정으로만 올릴 수 있다 (K-CARE는 복약 관리가 있어 해당). 등록비 US$25(한 번 · 카드 필요). 넣는 것: D-U-N-S 번호 · 조직 이름/주소(D&B 와 같게 — 영문 `Coulomb Corp.`) · 조직 전화번호 · 웹사이트(`https://kcarelife.com`) · 담당자 이름/전자우편/전화(일회용 코드로 인증) · **스토어에 공개되는 개발자 전자우편/전화**(일회용 코드로 인증). 그 뒤의 조직 확인은 Play Console 이 안내하는 대로 한다 (서류를 요구받을 수 있다) |
+| 2 | **조직(Organization) 개발자 계정 만들기** | 건강 앱 중 의료 범주 앱은 조직 계정으로만 올릴 수 있다 (K-CARE는 복약 관리가 있어 해당). 등록비 US$25(한 번 · 카드 필요). 넣는 것: D-U-N-S 번호 · 조직 이름/주소(D&B 와 같게 — 영문 `Coulomb Corp.`) · 조직 전화번호 · 웹사이트(`https://kcarelife.com`) · 담당자 이름/전자우편/전화(일회용 코드로 인증) · **스토어에 공개되는 개발자 전자우편/전화**(일회용 코드로 인증). 조직 확인에서 내는 것: **조직 서류**(사업자등록증 등 — 한국에서 받는 서류 목록은 확인 화면에서 본다) · **대표자 등 권한 있는 사람의 신분증**(여권 · 주민등록증 · 운전면허증 — 컬러 · 유효기간 안) · **웹사이트 소유 확인**(Google Search Console 에 kcarelife.com 을 등록한 뒤 Play Console '계정 세부정보'에서 연결 요청 — 같은 구글 계정이면 자동 승인). 서류의 이름 · 주소는 결제 프로필과 **똑같아야** 한다. 선불카드는 안 된다. Play Console 은 회사 공용 구글 계정으로 만드는 것을 권한다 (담당자가 바뀌어도 계정이 회사에 남게 — 구글 요건이 아니라 우리 권고) |
 | 3 | **패키지 이름 정하기** | 예: `com.kcarelife.app`. **한 번 올리면 바꿀 수 없다.** 계정을 만든 뒤 Play Console 에 패키지 이름을 등록한다 (안드로이드 개발자 인증) |
 | 4 | **판매자(trader) 여부 신고** | 새 계정은 만들 때 바로 신고한다. 법인이 유료 서비스를 팔면 판매자다. 판매자로 신고한 정보(연락처 등)는 스토어에 보일 수 있다 |
 | 5 | **심사용 계정 준비** | 가입에 센터 승인이 필요해 심사자가 스스로 가입할 수 없다 → **미리 승인해 둔 계정**을 준다 (5-1) |
@@ -263,6 +263,8 @@ Account deletion: in the app under 마이 > 내 정보 관리 > 회원 탈퇴, o
 
 - 대상 API 수준: https://support.google.com/googleplay/android-developer/answer/11926878 · https://developer.android.com/google/play/requirements/target-sdk
 - 개발자 계정에 필요한 정보(D-U-N-S): https://support.google.com/googleplay/android-developer/answer/13628312
+- 가입 순서 · 등록비: https://support.google.com/googleplay/android-developer/answer/6112435 · 개발자 신원 확인: https://support.google.com/googleplay/android-developer/answer/10841920
+- 웹사이트 소유 확인: https://support.google.com/googleplay/android-developer/answer/13205715 · 받는 서류: https://support.google.com/googleplay/android-developer/answer/15633622
 - 조직 계정이 필요한 앱 · 패키지 이름 등록: https://support.google.com/googleplay/android-developer/answer/10788890
 - 개인 계정의 테스트 요건(12명 · 14일): https://support.google.com/googleplay/android-developer/answer/14151465
 - 계정 삭제 요건: https://support.google.com/googleplay/android-developer/answer/13327111
