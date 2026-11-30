@@ -381,6 +381,8 @@ input[type=range]{accent-color:var(--accent);width:100%}
 .nav .grp{font-size:11.5px;letter-spacing:.12em;color:var(--faint);font-weight:700;padding:12px 16px 2px}
 .nav .grp:first-child{padding-top:0}
 .pgrid .card{display:flex;flex-direction:column}
+.pnote{padding:16px 20px;background:var(--accent-soft);border-color:var(--accent-line)}
+.nav .grp.fut{margin-top:6px;border-top:1px dashed var(--line-2);padding-top:14px}
 .plist{margin:0;padding-left:18px}
 .plist li{margin:1px 0}
 .pcond{margin:12px 0 10px;padding:10px 12px;background:var(--panel-2);border-radius:10px}
@@ -620,15 +622,15 @@ var VIEWS=[
  {id:'quality',g:'관리',t:'품질 · 준수',ic:'shield',sub:'점검 · 가동 · 벽면 고정 · 커뮤니티 · 규정 위반 · 분쟁'},
  {id:'review',g:'관리',t:'정성 평가',ic:'star',sub:'월간 리뷰 6개 항목 1~5점 · BP/SP 만족도'},
  {id:'compare',g:'관리',t:'비교 · 코호트',ic:'compare',sub:'두 총판 나란히 · 개시 뒤 주차별 램프업'},
- {id:'promo',g:'운영',t:'이달의 프로모션',ic:'gift',sub:'12월 프로모션(예시) · 챌린지 예상 순위 · 11월 결과'},
  {id:'orders',g:'운영',t:'발주 · 재고',ic:'box',sub:'총판 발주 → 설치 소진 · 재고 일수 · 재발주'},
- {id:'acts',g:'운영',t:'조치 · 회의',ic:'list',sub:'본사 조치 항목과 월간 리뷰 기록'}
+ {id:'acts',g:'운영',t:'조치 · 회의',ic:'list',sub:'본사 조치 항목과 월간 리뷰 기록'},
+ {id:'promo',g:'향후 예정',t:'프로모션 (안)',ic:'gift',sub:'향후 예정 · 확정 · 공지 전 — 시작일 · 시상 · 지원은 정해지지 않음'}
 ];
 function allAlerts(){var a=[];D.forEach(function(d){alerts(d).forEach(function(x){x.d=d;a.push(x);});});var o={crit:0,warn:1,acc:2};return a.sort(function(x,y){return o[x.lv]-o[y.lv];});}
 function navHTML(cur){var al=allAlerts(),crit=al.filter(function(a){return a.lv==='crit';}).length,late=ACTS.filter(function(a){return a.st==='지연';}).length,bad=D.filter(function(d){return d.inc.promo||d.inc.cash;}).length;
   var badge={home:crit,quality:bad,acts:late};
   var lastG='';
-  return VIEWS.map(function(v){var h=v.g!==lastG?'<span class="grp">'+v.g+'</span>':'';lastG=v.g;return h+'<a href="#'+v.id+'"'+(v.id===cur.split('/')[0]?' aria-current="page"':'')+'>'+ic(v.ic)+'<span>'+v.t+'</span>'+(badge[v.id]?'<span class="n">'+badge[v.id]+'</span>':'')+'</a>';}).join('');}
+  return VIEWS.map(function(v){var h=v.g!==lastG?'<span class="grp'+(v.g==='향후 예정'?' fut':'')+'">'+v.g+'</span>':'';lastG=v.g;return h+'<a href="#'+v.id+'"'+(v.id===cur.split('/')[0]?' aria-current="page"':'')+'>'+ic(v.ic)+'<span>'+v.t+'</span>'+(badge[v.id]?'<span class="n">'+badge[v.id]+'</span>':'')+'</a>';}).join('');}
 function alertHTML(list,max,showD){ if(!list.length) return '<div class="empty">지금 경보가 없습니다.</div>';
   return '<div class="alerts">'+list.slice(0,max||99).map(function(a){return '<div class="al"><span class="todo"><span class="ti '+a.lv+'">'+ic(a.ic,'s')+'</span></span><div style="min-width:0"><b>'+(showD?'총판 '+a.d.c+' · ':'')+esc(a.b)+'</b><div class="m">'+esc(a.m)+'</div></div>'+(showD?'<a class="btn sm" href="#d/'+a.d.c+'">열기</a>':'')+'</div>';}).join('')+'</div>';}
 
@@ -649,7 +651,6 @@ function vHome(){
   html+='<div class="grid g21"><div class="card"><div class="hd"><h2>공개된 기준 충족 장소 · 전체</h2><span class="note">주별 · 4분기 목표 점선</span></div>'+lineChart({series:[{name:'전체',vals:netMeet,on:1,area:1,label:fmt(netMeet[netMeet.length-1])+'곳'}],labels:WK,target:tgtM,unit:'곳',xname:' 주',aria:'전체 기준 충족 장소 주별 추이'})+'<div class="hd" style="margin:18px 0 6px"><h2 style="font-size:15px">주간 설치 기기</h2><span class="note">이번 주 진하게</span></div>'+bars(netInst,WK,150)+'</div>'+
     '<div class="card"><div class="hd"><h2>순위</h2><span class="note">종합 점수 · 등급</span></div><div class="tw"><table><tbody>'+
     sc.map(function(x,i){return '<tr data-d="'+x.d.c+'"><td class="muted small" style="width:20px">'+(i+1)+'</td><td>'+dname(x.d)+'</td><td class="n"><span class="score">'+x.s.tot+'</span></td><td style="width:36px">'+grade(x.s.g)+'</td></tr>';}).join('')+'</tbody></table></div></div></div>';
-  html+=promoStrip();
   html+='<div class="grid g2"><div class="card"><div class="hd"><h2>정량 × 정성</h2><span class="note">기준선 '+CUT+' · 점을 누르면 총판 상세</span></div>'+quadChart()+'<div class="fine">'+Object.keys(QUAD_TXT).map(function(k){return '<p><b>'+k+'</b> — '+QUAD_TXT[k]+'</p>';}).join('')+'</div></div>'+
     '<div class="card"><div class="hd"><h2>경보</h2><span class="note">규칙 기반 · 급한 순</span></div>'+alertHTML(al,6,true)+(al.length>6?'<div class="small muted" style="padding-top:8px">그 밖 '+(al.length-6)+'건은 총판 상세 · 성과표에서 보입니다.</div>':'')+'</div></div>';
   return html;
@@ -764,64 +765,55 @@ function vDetail(c){
 
 /* ───── 그리기 · 이벤트 ───── */
 
-/* ───── 이달의 프로모션(예시) — 12월 · 11월 결과 ─────
+/* ───── 향후 예정 프로모션(안) — 아직 확정 · 공지 전, 별도 구역 ─────
    지킬 선: WLBN 가격 · 수익 약속 없음 · 지급량 · 가치 비보장 · 모집만으로 생기는 보상 없음 · 공간주 조건은 계약서 그대로 · 시상 · 지원은 예시(확정 전 법무 · 세무 검토) */
 var PROMO=[
- {id:'winter',tag:'업종 집중',t:'겨울 실내 공기 — 학원 · 어린이집 · 소아과',who:'총판 · BP · SP',per:'12/1 ~ 12/31',goal:'세 업종 신규 설치 · 기준 충족',
+ {id:'winter',tag:'업종 집중',t:'겨울 실내 공기 — 학원 · 어린이집 · 소아과',who:'총판 · BP · SP',per:'한 달 · 시작일 미정',goal:'세 업종 신규 설치 · 기준 충족',
   sup:['업종별 안내문 · 상담 화법 묶음','현장 키트(공식 스티커 · QR · 벽면 거치대)','커뮤니티 「겨울 공기」 기획 글에 장소 소개'],
   cond:'설치 기준 7항목을 통과하고 커뮤니티 등록까지 마친 장소만 집계합니다.',
-  join:{A:'신청',B:'신청',C:'신청',D:'신청',E:'검토 중',F:'신청',G:'신청',H:'미신청'},
-  msg:'[웰비안즈 12월 프로모션] 겨울 실내 공기 — 학원 · 어린이집 · 소아과\n기간: 12/1 ~ 12/31\n세 업종 장소에 설치 기준대로 설치하고 커뮤니티 등록까지 마친 장소를 집계합니다.\n본사 지원: 업종별 안내문 · 현장 키트 · 커뮤니티 기획 글 소개\n※ WLBN 가격이나 수익은 약속하지 않습니다. 보상의 지급량과 가치는 보장되지 않습니다.'},
- {id:'meet',tag:'총판 경쟁',t:'기준 충족 순증 챌린지',who:'총판',per:'12/1 ~ 12/31',goal:'기준 충족 장소 순증률(12/1 기준 충족 장소 대비)',
+  msg:'[웰비안즈 프로모션 안내 · 초안] 겨울 실내 공기 — 학원 · 어린이집 · 소아과\n기간: (확정 후 기입)\n세 업종 장소에 설치 기준대로 설치하고 커뮤니티 등록까지 마친 장소를 집계합니다.\n본사 지원: 업종별 안내문 · 현장 키트 · 커뮤니티 기획 글 소개\n※ WLBN 가격이나 수익은 약속하지 않습니다. 보상의 지급량과 가치는 보장되지 않습니다.'},
+ {id:'meet',tag:'총판 경쟁',t:'기준 충족 순증 챌린지',who:'총판',per:'한 달 · 시작일 미정',goal:'기준 충족 장소 순증률(시작일 기준 충족 장소 대비)',
   sup:['1 · 2위 총판 — 다음 발주 협의 때 우대 조건 검토(조건은 따로 합의)','우수 총판 공동 홍보 · 월간 리뷰 사례 발표','전 총판 공통 점검 교육'],
   cond:'정기 점검 30일 주기 · 7항목 통과 기준 그대로입니다. 점검 기록은 실제 방문만 인정합니다.',
-  join:{A:'신청',B:'신청',C:'신청',D:'신청',E:'신청',F:'신청',G:'신청',H:'검토 중'},
-  msg:'[웰비안즈 12월 챌린지] 기준 충족 순증 챌린지\n기간: 12/1 ~ 12/31 · 총판 대상\n12/1 기준 충족 장소 대비 가장 많이 늘어난 총판을 공유합니다. 점검 기록은 실제 방문만 인정합니다.\n1 · 2위: 다음 발주 협의 때 우대 조건 검토 · 공동 홍보\n※ 모집만으로 생기는 보상은 없습니다.'},
- {id:'b',tag:'공간주 안내',t:'연말 A/B 선택 안내 주간',who:'선택 기간 공간주',per:'12/8 ~ 12/21',goal:'선택 기간 장소 모두에 A/B 차이 안내',
+  msg:'[웰비안즈 챌린지 안내 · 초안] 기준 충족 순증 챌린지\n기간: (확정 후 기입) · 총판 대상\n시작일 기준 충족 장소 대비 가장 많이 늘어난 총판을 공유합니다. 점검 기록은 실제 방문만 인정합니다.\n1 · 2위: 다음 발주 협의 때 우대 조건 검토 · 공동 홍보\n※ 모집만으로 생기는 보상은 없습니다.'},
+ {id:'b',tag:'공간주 안내',t:'A/B 선택 안내 주간',who:'선택 기간 공간주',per:'2주 · 시작일 미정',goal:'선택 기간 장소 모두에 A/B 차이 안내',
   sup:['공간주 안내 카드(A 공간 제공 · B 기기 매입 차이 — 계약서 조건 그대로)','B 를 고른 장소의 설치 사진 공식 채널 소개(공간주 동의 때만)'],
   cond:'매입가 · 청약 철회 14일 · 지급 조건은 계약서 그대로입니다. 할인 · 수익 표현은 쓰지 않고, 매입 대금은 공급사 명의로만 받습니다.',
-  msg:'[웰비안즈 안내 주간] 연말 A/B 선택 안내 — 12/8 ~ 12/21\n설치 30일 안의 공간주께 A(공간 제공 · 2년)와 B(기기 매입) 차이를 계약서 그대로 안내해 주세요.\n고르지 않으면 A 로 운영됩니다. B 결제는 공급사 명의 계좌 · 카드로만, 결제일부터 14일 안 청약 철회 가능.\n※ WLBN 가격 · 수익은 약속하지 않습니다.'},
- {id:'sp',tag:'파트너 육성',t:'SP 다시 뛰기 — 현장 교육 데이',who:'활동 SP 80% 밑 총판',per:'12/5 · 12/12',goal:'활동 SP 비율 80% 이상',
+  msg:'[웰비안즈 안내 주간 · 초안] A/B 선택 안내\n기간: (확정 후 기입)\n설치 30일 안의 공간주께 A(공간 제공 · 2년)와 B(기기 매입) 차이를 계약서 그대로 안내해 주세요.\n고르지 않으면 A 로 운영됩니다. B 결제는 공급사 명의 계좌 · 카드로만, 결제일부터 14일 안 청약 철회 가능.\n※ WLBN 가격 · 수익은 약속하지 않습니다.'},
+ {id:'sp',tag:'파트너 육성',t:'SP 다시 뛰기 — 현장 교육 데이',who:'활동 SP 80% 밑 총판',per:'2회 · 일정 미정',goal:'활동 SP 비율 80% 이상',
   sup:['본사 강사 현장 교육(설치 기준 · 금지 행위 · 상담 화법)','영업용 기기 무상 기간 30 → 45일 연장 검토(계약 변경이면 따로 합의)'],
   cond:'모집만으로 생기는 보상은 없습니다. 교육 뒤 실제 계약 · 설치로만 봅니다.',
-  msg:'[웰비안즈 현장 교육 데이] 12/5 · 12/12\n설치 기준 7항목 · 금지 행위(가격 · 수익 약속, 대금 직접 수령, 연락처 노출) · 상담 화법을 함께 다시 봅니다.\n※ 모집만으로 생기는 보상은 없습니다.'}
+  msg:'[웰비안즈 현장 교육 데이 · 초안] 일정: (확정 후 기입)\n설치 기준 7항목 · 금지 행위(가격 · 수익 약속, 대금 직접 수령, 연락처 노출) · 상담 화법을 함께 다시 봅니다.\n※ 모집만으로 생기는 보상은 없습니다.'}
 ];
-var JOINC={'신청':'pass','검토 중':'warn','미신청':'','대상':'acc'};
+var DECIDE=['시작일 · 기간','시상 · 지원 조건과 예산(현장 키트 · 교육 비용)','챌린지 최소 기준(시작일 기준 충족 10곳 이상 — 제안값)','챌린지에 신규 설치 조건을 붙일지(점검이 늦게 도는 장소만으로 순위가 오르지 않게)','영업용 기기 무상 기간 연장 — 계약 변경 여부','법무 · 세무 검토(시상 · 우대 조건 · 공간주 안내 문구)','총판 공지 방법과 날짜'];
 function promoTargets(p){
-  if(p.id==='b') return D.filter(function(d){return d.choose>0;}).map(function(d){return [d,'대상',d.choose+'곳'];});
-  if(p.id==='sp') return D.filter(function(d){return d.spA/d.sp<.8;}).map(function(d){return [d,'대상','활동 '+d.spA+'/'+d.sp];});
-  return D.map(function(d){return [d,p.join[d.c],''];});
+  if(p.id==='b') return D.filter(function(d){return d.choose>0;}).map(function(d){return [d,d.choose+'곳'];});
+  if(p.id==='sp') return D.filter(function(d){return d.spA/d.sp<.8;}).map(function(d){return [d,'활동 '+d.spA+'/'+d.sp];});
+  return D.map(function(d){return [d,''];});
 }
 function promoCard(p){
   var tg=promoTargets(p);
-  return '<div class="card promo"><div class="row" style="gap:6px"><span class="chip acc">'+p.tag+'</span><span class="chip warn">예정 · 12/1 시작</span>'+(p.id==='b'||p.id==='sp'?'<span class="chip">대상 '+tg.length+'곳</span>':'<span class="chip">신청 '+tg.filter(function(x){return x[1]==='신청';}).length+'/'+D.length+'</span>')+'</div>'+
+  return '<div class="card promo"><div class="row" style="gap:6px"><span class="chip acc">'+p.tag+'</span><span class="chip">향후 예정 · 안</span><span class="chip">대상 총판 '+tg.length+'곳</span></div>'+
     '<h2 style="margin:10px 0 12px">'+p.t+'</h2><dl class="kv2"><dt>기간</dt><dd>'+p.per+'</dd><dt>대상</dt><dd>'+p.who+'</dd><dt>목표</dt><dd>'+p.goal+'</dd><dt>본사 지원</dt><dd><ul class="plist">'+p.sup.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ul></dd></dl>'+
     '<p class="fine pcond">'+esc(p.cond)+'</p>'+
-    '<div class="pjoin">'+tg.map(function(x){return '<a class="chip '+(JOINC[x[1]]||'')+'" href="#d/'+x[0].c+'" title="총판 '+x[0].c+' · '+esc(x[0].r)+'">'+x[0].c+' · '+x[1]+(x[2]?' '+x[2]:'')+'</a>';}).join('')+'</div>'+
-    '<div class="row" style="margin-top:auto;padding-top:14px"><button class="btn sm" type="button" data-copy="'+p.id+'">안내문 복사</button><button class="btn sm" type="button" data-toast="총판에 안내를 보냅니다 — 시안이라 보내지 않습니다">총판에 보내기</button></div></div>';
+    '<div class="pjoin">'+tg.map(function(x){return '<a class="chip" href="#d/'+x[0].c+'" title="총판 '+x[0].c+' · '+esc(x[0].r)+'">'+x[0].c+(x[1]?' · '+x[1]:'')+'</a>';}).join('')+'</div>'+
+    '<div class="row" style="margin-top:auto;padding-top:14px"><button class="btn sm" type="button" data-copy="'+p.id+'">안내문 초안 복사</button></div></div>';
 }
 function vPromo(){
   var n=WK.length-1;
   var ch=D.map(function(d){var inc=Math.round((d.meets-d.meetS[n-4])/4*4.4);return {d:d,base:d.meets,inc:inc,rate:d.meets?inc/d.meets:0,ok:d.meets>=10};}).sort(function(a,b){return (b.ok-a.ok)||(b.rate-a.rate);});
   var mxR=Math.max.apply(null,ch.filter(function(x){return x.ok;}).map(function(x){return x.rate;}))||1;
-  var nov=D.map(function(d){return {d:d,v:d.meetS[n]-d.meetS[6]};}).sort(function(a,b){return b.v-a.v;}), mxN=nov[0].v||1;
-  var html='<div class="banner"><div><h2>12월 프로모션 4건 — 내일(12/1) 시작</h2><p>업종 집중 · 총판 챌린지 · 공간주 안내 주간 · SP 현장 교육. 모두 예시이며, 지원 · 시상은 확정 전에 법무 · 세무 검토를 거칩니다.</p></div><button class="btn" type="button" data-copy="all">안내문 모두 복사</button></div>';
+  var html='<div class="card pnote"><div class="row" style="gap:10px;flex-wrap:nowrap"><span class="todo"><span class="ti acc">'+ic('clock','s')+'</span></span><div><b>향후 예정 프로모션(안) 4건 — 아직 확정 · 공지 전입니다</b><div class="small muted">시작일 · 시상 · 지원은 정해지지 않았습니다. 확정되면 시작일을 넣고 총판에 공지합니다. 지원 · 시상은 예시이며 확정 전에 법무 · 세무 검토를 거칩니다.</div></div><button class="btn sm" type="button" data-copy="all" style="margin-left:auto">초안 모두 복사</button></div></div>';
   html+='<div class="grid g2 pgrid">'+PROMO.map(promoCard).join('')+'</div>';
-  html+='<div class="grid g2"><div class="card"><div class="hd"><h2>챌린지 예상 순위</h2><span class="note">최근 4주 속도를 12월에 이은 예측 · 순증률 = 예상 순증 ÷ 12/1 기준 충족 장소</span></div><div class="tw"><table><thead><tr><th></th><th>총판</th><th class="n">12/1 기준</th><th class="n">예상 순증</th><th>순증률</th></tr></thead><tbody>'+
+  html+='<div class="grid g2"><div class="card"><div class="hd"><h2>챌린지 미리 보기</h2><span class="note">지금 속도로 한 달을 이었을 때 · 순증률 = 예상 순증 ÷ 지금 기준 충족 장소</span></div><div class="tw"><table><thead><tr><th></th><th>총판</th><th class="n">지금 기준</th><th class="n">한 달 예상</th><th>순증률</th></tr></thead><tbody>'+
     ch.map(function(x,i){if(!x.ok) return '<tr data-d="'+x.d.c+'"><td class="muted small">—</td><td>'+dname(x.d)+'</td><td class="n">'+x.base+'</td><td class="n">+'+x.inc+'</td><td><span class="chip">최소 기준 미달 · 10곳 미만</span></td></tr>';return '<tr data-d="'+x.d.c+'"><td class="muted small">'+(i+1)+'</td><td>'+dname(x.d)+'</td><td class="n">'+x.base+'</td><td class="n">+'+x.inc+'</td><td><div class="row" style="flex-wrap:nowrap"><span class="bar2" style="width:110px"><i style="width:'+Math.min(100,x.rate/mxR*100)+'%'+(i<2?'':';opacity:.45')+'"></i></span><span class="small'+(i<2?'':' muted')+'">'+pc(x.rate)+'</span></div></td></tr>';}).join('')+
-    '</tbody></table></div><p class="fine" style="margin-top:10px">12/1 기준 충족 장소가 10곳 미만이면 순증률이 크게 튀어 순위에서 뺐습니다(최소 기준 10곳 — 제안값).</p></div>'+
-    '<div class="card"><div class="hd"><h2>11월 프로모션 결과</h2><span class="chip pass">끝남</span><span class="note">「첫 30일 점검 주간」 · 11월 기준 충족 장소 순증</span></div><div class="tw"><table><tbody>'+
-    nov.map(function(x,i){return '<tr data-d="'+x.d.c+'"><td class="muted small" style="width:20px">'+(i+1)+'</td><td>'+dname(x.d)+'</td><td><span class="bar2" style="width:140px;display:block"><i style="width:'+(x.v/mxN*100)+'%'+(i<3?'':';opacity:.45')+'"></i></span></td><td class="n"><b>+'+x.v+'</b>곳</td></tr>';}).join('')+
-    '</tbody></table></div><p class="fine" style="margin-top:10px">상위 3곳(공식 채널 장소 소개)은 12/3 게시 예정(예시).</p></div></div>';
+    '</tbody></table></div><p class="fine" style="margin-top:10px">시뮬레이션일 뿐입니다. 신규 설치가 멈춘 총판(F)도 앞서 설치한 장소가 첫 점검을 지나며 순위가 오를 수 있어 — 신규 설치 조건을 붙일지 정해야 합니다.</p></div>'+
+    '<div class="card"><div class="hd"><h2>확정 전에 정할 것</h2><span class="note">'+DECIDE.length+'가지</span></div><ul class="todo">'+DECIDE.map(function(t,i){return '<li style="grid-template-columns:auto minmax(0,1fr)"><span class="chip" style="width:26px;justify-content:center;padding:0">'+(i+1)+'</span><div style="font-size:14px">'+esc(t)+'</div></li>';}).join('')+'</ul></div></div>';
   html+='<div class="card fine"><p><b>프로모션 원칙</b> — WLBN 가격이나 수익은 약속하지 않습니다 · 보상의 지급량과 가치는 보장되지 않습니다 · 모집만으로 생기는 보상은 없습니다(실제 계약 · 설치 · 점검 기준) · 공간주 조건(매입가 · 철회 · 지급)은 계약서 그대로 · 공간주 연락처는 어디에도 싣지 않습니다.</p></div>';
   return html;
 }
-function promoStrip(){
-  return '<div class="card"><div class="hd"><h2>이달의 프로모션 · 12월</h2><span class="note">예시 · 내일 시작</span><a class="r btn sm" href="#promo">자세히</a></div><div class="pstrip">'+
-    PROMO.map(function(p){return '<a class="pmini" href="#promo"><span class="chip acc" style="align-self:flex-start">'+p.tag+'</span><b>'+p.t+'</b><span class="small muted">'+p.per+' · '+p.who+'</span></a>';}).join('')+'</div></div>';
-}
 function copyText(id){var t=id==='all'?PROMO.map(function(p){return p.msg;}).join('\n\n'):PROMO.filter(function(p){return p.id===id;})[0].msg;
-  try{navigator.clipboard.writeText(t).then(function(){toast('안내문을 복사했습니다');},function(){toast('복사하지 못했습니다 — 브라우저 권한을 확인해 주세요');});}catch(_){toast('복사하지 못했습니다');}}
+  try{navigator.clipboard.writeText(t).then(function(){toast('안내문 초안을 복사했습니다');},function(){toast('복사하지 못했습니다 — 브라우저 권한을 확인해 주세요');});}catch(_){toast('복사하지 못했습니다');}}
 
 var R={home:vHome,score:vScore,goal:vGoal,quality:vQuality,review:vReview,compare:vCompare,promo:vPromo,orders:vOrders,acts:vActs};
 function cur(){var h=location.hash.slice(1);if(/^d\/[A-H]$/.test(h))return h;return R[h]?h:'home';}
