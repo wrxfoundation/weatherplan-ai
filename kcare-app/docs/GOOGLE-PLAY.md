@@ -242,6 +242,7 @@ Delete account: 마이 > 내 정보 관리 > 회원 탈퇴, or https://kcarelife
 | 계정을 지워도 가족 기록이 남음 | 남는 것 · 이유 · 삭제 요청 방법을 `/delete-account` 에 적었다 | 구글은 법적 사유 등으로 남기는 것을 **밝히면** 허용한다. '남은 가족의 서비스 제공'을 사유로 둘지 회사가 확정한다 |
 | 음성 메시지 30일 삭제 | 30일이 지난 것은 그 가족이 **다음 녹음을 할 때** 지워진다 (정해진 시각에 도는 삭제가 아니다) | 양식 · 처리방침에 '30일 뒤 자동 삭제'라고 적으려면 날마다 도는 삭제를 붙인다 |
 | AI 답변 | 보호자 홈에 AI 어시스턴트가 있고, 답변을 신고하는 단추는 없다 | 구글의 AI 생성 콘텐츠 정책은 AI 대화가 중심인 앱에 '앱 안 신고 수단'을 요구하는 것으로 안다 (원문은 이번에 확인하지 않았다 — 제출 전에 확인). 우리는 중심 기능이 아니지만, 지적받으면 신고 단추를 붙인다 |
+| 신고 · 차단 (사용자 생성 콘텐츠 정책) | 가족 · 담당 직원끼리 음성 메시지 · 요청 글을 주고받는데, 앱 안에 **신고 · 차단 단추가 없다**. 콘텐츠 등급 설문에도 '없음'으로 답했다 (2026-11-30) | 구글 UGC 정책은 사용자 간 콘텐츠가 있는 앱에 앱 안 신고 기능을, 1:1 상호작용 기능에는 차단 기능을 요구한다(가입을 승인하는 앱도 신고는 필요). 제출 전에 메시지 · 음성에 '관제에 신고' 단추와 '이 사람 차단(관제 요청)'을 붙이는 것을 권한다 — 붙이면 설문 답을 '예'로 고친다 |
 | 건강 표현 | 화면에 '낙상 의심' · 심박이 나온다 | 등록 문구 · 스크린샷에서 진단처럼 읽히는 표현을 피한다 (4장) |
 | 심사자가 로그인하지 못함 | 가입에 승인이 필요하다 | 심사용 계정 (5-1) — 가장 흔한 반려 사유다 |
 | 웹 껍데기 앱 | 화면이 웹과 같다 | 주소창 없이 열리고(앱-도메인 연결), 끊겼을 때 안내가 뜨고, 스크린샷이 실제 화면이면 된다 |
@@ -282,5 +283,6 @@ Delete account: 마이 > 내 정보 관리 > 회원 탈퇴, or https://kcarelife
 - 기술 품질 기준(2027): https://support.google.com/googleplay/android-developer/answer/17492799
 - 등록 자료 규격: https://support.google.com/googleplay/android-developer/answer/9866151 · https://developer.android.com/google-play/resources/icon-design-specifications
 - TWA: https://developer.android.com/develop/ui/views/layout/webapps/trusted-web-activities · 품질 기준 https://goo.gle/twa-quality-criteria-update
+- 사용자 생성 콘텐츠(신고 · 차단): https://support.google.com/googleplay/android-developer/answer/9876937
 - 결제 정책(실물 상품 · 현장 서비스는 구글 결제 대상 아님): https://support.google.com/googleplay/android-developer/answer/9858738
 - 점검 항목을 뽑을 때 참고한 저장소: https://github.com/mjmirza/app-store-compliance (글은 옮기지 않았다)
