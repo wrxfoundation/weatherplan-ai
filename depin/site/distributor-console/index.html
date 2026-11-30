@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wellbians 총판 콘솔</title>
-<meta name="description" content="웰비안즈 총판 관리 대시보드 시안 — 장소 파이프라인 · 설치 기준 점검 · 기기 · BP/SP · 수당 지급 · WLBN 나누기 · 운영 기록">
+<meta name="description" content="웰비안즈 총판대리점 관리 대시보드 시안 — 계약서 v26 기준 장소 파이프라인(A 공간 제공 / B 기기 매입) · 점검 · 재고 · BP/SP · 정산 · WLBN 나누기">
 <style>
 @font-face{font-family:"Pretendard Variable";src:url("fonts/PretendardVariable.woff2") format("woff2-variations");font-weight:45 920;font-display:swap}
 :root{
@@ -187,7 +187,7 @@ tbody tr[data-place]:hover td{background:var(--panel-2)}
 .tile.zero .c{color:var(--faint)}
 
 /* 칸반 */
-.board{display:grid;grid-template-columns:repeat(5,minmax(196px,1fr));gap:12px;overflow-x:auto;padding-bottom:6px}
+.board{display:grid;grid-template-columns:repeat(5,minmax(196px,1fr));gap:12px;overflow-x:auto;padding-bottom:6px;align-items:start}
 .col{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .col h3{margin:2px 4px 2px;font-size:14px;display:flex;align-items:center;gap:8px}
 .col h3 .c{font-size:12px;color:var(--muted);font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
@@ -326,7 +326,7 @@ ul.log{margin:0;padding:0}
       <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="20" r="6"/><circle cx="20" cy="20" r="1.6" fill="currentColor" stroke="none"/><path d="M20 3v6M20 31v6M3 20h6M31 20h6M8 8l4.2 4.2M27.8 27.8L32 32M8 32l4.2-4.2M27.8 12.2L32 8"/></svg>
       <span><b>Wellbians</b><small>총판 콘솔</small></span>
     </a>
-    <div class="org"><span class="av">예시</span><span><b>예시 총판</b><span>BP 4곳 · SP 10명</span></span></div>
+    <div class="org"><span class="av">예시</span><span><b>예시 총판대리점</b><span>BP 5곳 · SP 10명</span></span></div>
     <nav class="nav" id="nav" aria-label="총판 콘솔 메뉴"></nav>
     <h4>WELLBIAN</h4>
     <div class="links">
@@ -335,7 +335,7 @@ ul.log{margin:0;padding:0}
       <a href="https://wellbians.io/places" target="_blank" rel="noopener">공개 설치 장소</a>
       <a href="https://wellbian.io/network" target="_blank" rel="noopener">익스플로러</a>
     </div>
-    <div class="foot">시안 · 모든 장소 · 사람 · 숫자는 예시입니다. 저장되지 않습니다.</div>
+    <div class="foot">시안 · 계약서 2026-11 v26 · 정책 v5 기준. 모든 장소 · 사람 · 숫자는 예시이고 저장되지 않습니다.</div>
   </aside>
   <main>
     <div class="top">
@@ -355,70 +355,83 @@ ul.log{margin:0;padding:0}
 <script>
 (function(){
 'use strict';
-/* ───── 기준(공개 페이지와 같은 말) ───── */
-var STAGES=['영업 중','계약','설치','운영','인수'];
-var STAGE_HINT=['포털에 등록 · 선점','계약 등록 · 설치 일정','기준 설치 · 기기 연결','점검 · 꾸밈 · 홍보','결제 확인 · 사후 관리'];
-var CHECK=['설치 높이','바람·열원 회피','상시 전원','네트워크','눈에 보이는 화면','안내물·꾸밈','공식 위치 일치'];
-var CHECK_SUB=['바닥에서 1.2~1.5m, 벽에 단단히 고정','출입문·창문·환풍구·냉난방기 바람과 직사광선·주방 열원에서 1m 이상','꺼지지 않는 콘센트, 영업 종료 뒤에도 측정 유지','와이파이 연결 정상, 최근 24시간 데이터 끊김 없음','방문객이 화면을 볼 수 있는 위치, 가려지거나 뒤집히지 않음','공식 안내 스티커·QR 부착, 주변 정돈, 기기 외관 청결','등록한 주소·실내 위치 설명이 실제 설치 위치와 같음'];
-var CYCLE=30;          /* 정기 점검 주기 — 공개 기준 */
-var HOLD=30;           /* 장소 선점 — 제안값(11/26 전략안), 확정 아님 */
-var WITHDRAW=7;        /* 청약 철회 기간 — 시안 예시값, 실제는 계약서 기준 */
-var PER_DAY=7;         /* 기기 한 대가 하루 받는 WLBN — 시안 계산용 */
+/* ───── 계약서 2026-11 v26 · 정책 v5 기준 ─────
+   공간주 계약(손님이 보는 조건)은 그대로 쓴다. 파트너 요율(총판 · BP 할인율 · SP 수수료율 · 설치 지원비 · 관리수수료 ·
+   총판 / BP WLBN 몫 · 최소 물량)은 TERMS 에만 — 저장소 판은 비워 두고 화면은 「계약서」로 가린다. */
+var TERMS=null;/*@TERMS@*/
+var PRICE=1083000;     /* 정가(부가세 포함) — 사이트 공개 값 */
+var TOTAL=7;           /* 정상 가동 기기 한 대 하루 WLBN */
+var HOST_M1=1;         /* 공간주 · 1개월차 무상 기간(A) 하루 · 대 */
+var HOST_B=TOTAL;      /* 공간주 · 기기 매입(B) 완납 뒤 하루 · 대(전액) */
+var CHOOSE=30;         /* 설치 뒤 A/B 선택 기간 — 고르지 않으면 A */
+var KEEP_M=24;         /* A 유지 의무 개월 */
+var WITHDRAW=14;       /* B 결제일부터 청약 철회 */
+var FREE_D=30;         /* SP 영업용 기기 무상 지원 기간 */
+var RET_FIX=50000, RET_VAR=50000; /* A 중도 반납 비용 = 고정 + 변동 × 남은 개월 ÷ 24 (설치 30일 안은 면제) */
+var CYCLE=30;          /* 정기 점검 주기 */
+var HOLD=30;           /* 영업 중 장소 선점 — 제안값(11/26 전략안), 계약서에 없음 */
+var WALL=60;           /* 벽면 고정 기준 하한(60~70%) */
+
+var STAGES=['영업 중','계약','설치 · 선택 기간','공간 제공 (A)','기기 매입 (B)'];
+var STAGE_HINT=['포털 등록 · 선점','계약 서명 · 설치 일정','1개월차 · 30일 안 A/B 선택','2년 유지 · BP 관리','대금 완납 · 공간주 전액'];
+var CHECK=['설치 높이','바람·열원 이격','상시 전원','네트워크','보이는 화면','안내물 부착','위치 일치 · 커뮤니티 등록'];
+var CHECK_SUB=['바닥에서 1.2~1.5m(사람이 숨 쉬는 높이), 벽이나 받침에 단단히 고정','출입문·창문·환풍구·냉난방기 바람, 직사광선, 주방 열원에서 1m 이상','꺼지지 않는 콘센트 — 영업시간 뒤에도 24시간 측정','공간 와이파이 연결 유지 · 비밀번호를 바꾸면 바로 알림','계산대 주변 · 입구 안쪽 · 대기 공간처럼 방문객이 보는 곳, 가리거나 뒤집지 않음','본사 공식 안내 스티커 · QR 을 붙이고 떼거나 가리지 않음','등록 주소 · 실내 위치가 실제와 같고, 위치 설명 · 설치 사진을 공식 커뮤니티에 등록'];
 var CH={B2C:'개인·소상공인',B2B:'기업·매장',B2B2G:'프랜차이즈·위탁',B2G:'공공기관'};
 
-function band(v){ if(v==null) return {k:'none',t:'기록 없음',c:'var(--none)'};
-  if(v>=90) return {k:'good',t:'좋음',c:'var(--good)'}; if(v>=80) return {k:'ok',t:'보통',c:'var(--ok)'};
-  if(v>=50) return {k:'bad',t:'나쁨',c:'var(--bad)'}; return {k:'vbad',t:'매우나쁨',c:'var(--vbad)'}; }
+function band(v){ if(v==null) return {t:'기록 없음',c:'var(--none)'};
+  if(v>=90) return {t:'좋음',c:'var(--good)'}; if(v>=80) return {t:'보통',c:'var(--ok)'};
+  if(v>=50) return {t:'나쁨',c:'var(--bad)'}; return {t:'매우나쁨',c:'var(--vbad)'}; }
 
 /* ───── 예시 자료 ───── */
+var ORDER=120;         /* 예시 — 총판 초도 발주 대수 */
 var BPS=[
-  {name:'BP 고양 일산',ab:'고양',r:'경기',st:'승인',sps:[{n:'김○○',st:'승인'},{n:'이○○',st:'승인'},{n:'박○○',st:'승인'}]},
-  {name:'BP 서울 마포',ab:'마포',r:'서울',st:'승인',sps:[{n:'최○○',st:'승인'},{n:'정○○',st:'승인'}]},
-  {name:'BP 대전 유성',ab:'유성',r:'대전',st:'승인',sps:[{n:'강○○',st:'승인'},{n:'조○○',st:'승인'}]},
-  {name:'BP 부산 해운대',ab:'해운대',r:'부산',st:'승인',sps:[{n:'윤○○',st:'승인'},{n:'한○○',st:'승인'},{n:'서○○',st:'전자 서명 대기'}]},
-  {name:'BP 청주 (신청)',ab:'청주',r:'충북',st:'전자 서명 대기',sps:[]}
+  {name:'BP 고양 일산',ab:'고양',r:'경기',st:'승인',age:120,order:18,sps:[{n:'김○○',st:'승인',free:44},{n:'이○○',st:'승인',free:12},{n:'박○○',st:'승인',free:27}]},
+  {name:'BP 서울 마포',ab:'마포',r:'서울',st:'승인',age:95,order:14,sps:[{n:'최○○',st:'승인',free:61},{n:'정○○',st:'승인',free:8}]},
+  {name:'BP 대전 유성',ab:'유성',r:'대전',st:'승인',age:70,order:10,sps:[{n:'강○○',st:'승인',free:33},{n:'조○○',st:'승인',free:19}]},
+  {name:'BP 부산 해운대',ab:'해운대',r:'부산',st:'승인',age:341,order:12,sps:[{n:'윤○○',st:'승인',free:90},{n:'한○○',st:'승인',free:26},{n:'서○○',st:'전자 서명 대기',free:null}]},
+  {name:'BP 청주 (신청)',ab:'청주',r:'충북',st:'전자 서명 대기',age:0,order:0,sps:[]}
 ];
-/* st: 단계 번호 · m: 공간(공간만 제공) / 인수 · dv: 기기별 지금 지수(null = 지금 값 없음) · off: 접속 끊긴 대수(뒤에서부터)
-   lc: 마지막 점검 며칠 전 · fail: 미달 항목 번호 · pin: 담당자가 매장 자리를 찍었나 · acq: 인수 결제 {pay, d(결제 뒤 며칠), ok(확정)}
-   hold: 선점 뒤 며칠 · own: 점주 웰비안즈 계정 연결 · posts: 장소에 연결된 커뮤니티 글 · sh: 공간 제공 나누기 협의(점주·BP·총판, 예시) */
+/* st 단계 · ins 설치 뒤 며칠 · dv 기기별 지금 지수(null = 지금 값 없음) · off 접속 끊긴 대수 · wall 벽면 고정 대수
+   lc 마지막 점검 며칠 전 · fail 미달 항목 · pin 매장 자리 찍음 · acq 매입 결제 {pay, d 결제 뒤 며칠} · sup 총판이 설치 지원
+   ret 중도 반납 요청 · hold 선점 뒤 며칠 · sign 매장 서명 대기 · own 공간주 웰비안즈 계정 · posts 연결된 커뮤니티 글 */
 var P=[
- {n:'숲길 소아청소년과',k:'병원',ch:'B2B',r:'경기',g:'고양시 일산동구',in:'2층 대기실 · 접수대 옆',bp:0,sp:'김○○',st:3,m:'공간',dv:[96,94,97],lc:12,pin:1,own:1,posts:4,sh:[40,30,30],day:0},
- {n:'온기 카페',k:'카페',ch:'B2C',r:'경기',g:'고양시 일산서구',in:'1층 카운터 뒤 벽',bp:0,sp:'이○○',st:4,m:'인수',dv:[91],lc:8,pin:1,own:1,posts:6,acq:{pay:'카드',d:21,ok:1}},
- {n:'해맑은 어린이집',k:'어린이집',ch:'B2C',r:'경기',g:'파주시',in:'1층 놀이실 입구',bp:0,sp:'박○○',st:2,m:'공간',dv:[null,null],lc:null,pin:0,own:0,posts:1,sh:[40,30,30],ask:1},
- {n:'새벽 피트니스',k:'피트니스',ch:'B2B',r:'경기',g:'고양시 덕양구',in:'GX룸 · 프리웨이트 구역',bp:0,sp:'김○○',st:4,m:'인수',dv:[84,79],lc:26,pin:1,own:1,posts:3,acq:{pay:'계좌 입금',d:9,ok:0}},
- {n:'글빛 수학학원',k:'학원',ch:'B2C',r:'경기',g:'김포시',bp:0,sp:'이○○',st:1,m:'인수',plan:2,pin:0,own:0,posts:0,sign:1},
- {n:'일산 호수 스터디카페',k:'카페',ch:'B2C',r:'경기',g:'고양시 일산동구',in:'열람실 중앙 기둥',bp:0,sp:'박○○',st:3,m:'공간',dv:[93,95],off:1,lc:19,fail:[3],pin:1,own:1,posts:2,sh:[50,25,25]},
+ {n:'숲길 소아청소년과',k:'병원',ch:'B2B',r:'경기',g:'고양시 일산동구',in:'2층 대기실 · 접수대 옆',bp:0,sp:'김○○',st:3,ins:64,dv:[96,94,97],wall:2,lc:12,pin:1,own:1,posts:4,sup:1},
+ {n:'온기 카페',k:'카페',ch:'B2C',r:'경기',g:'고양시 일산서구',in:'1층 카운터 뒤 벽',bp:0,sp:'이○○',st:4,ins:52,dv:[91],wall:1,lc:8,pin:1,own:1,posts:6,acq:{pay:'카드',d:25}},
+ {n:'해맑은 어린이집',k:'어린이집',ch:'B2C',r:'경기',g:'파주시',in:'1층 놀이실 입구',bp:0,sp:'박○○',st:2,ins:4,dv:[null,null],wall:1,lc:null,pin:0,own:0,posts:0},
+ {n:'새벽 피트니스',k:'피트니스',ch:'B2B',r:'경기',g:'고양시 덕양구',in:'GX룸 · 프리웨이트 구역',bp:0,sp:'김○○',st:4,ins:38,dv:[84,79],wall:2,lc:26,pin:1,own:1,posts:3,acq:{pay:'계좌 입금',d:15},sup:1},
+ {n:'글빛 수학학원',k:'학원',ch:'B2C',r:'경기',g:'김포시',bp:0,sp:'이○○',st:1,plan:2,pin:0,own:0,posts:0,sign:1},
+ {n:'일산 호수 스터디카페',k:'카페',ch:'B2C',r:'경기',g:'고양시 일산동구',in:'열람실 중앙 기둥',bp:0,sp:'박○○',st:3,ins:300,dv:[93,95],wall:1,off:1,lc:19,fail:[3],pin:1,own:1,posts:2,ret:1},
  {n:'고양 ○○동 주민센터',k:'공공시설',ch:'B2G',r:'경기',g:'고양시 일산서구',bp:0,sp:'김○○',st:0,plan:3,hold:22,pin:0,own:0,posts:0},
- {n:'책방 오후',k:'카페',ch:'B2C',r:'서울',g:'마포구',in:'서가 사이 기둥',bp:1,sp:'최○○',st:3,m:'공간',dv:[88],lc:33,pin:1,own:1,posts:2,sh:[40,30,30],live:0},
- {n:'연남 필라테스',k:'피트니스',ch:'B2C',r:'서울',g:'마포구',in:'리포머룸 안쪽 벽',bp:1,sp:'정○○',st:4,m:'인수',dv:[92],lc:5,pin:1,own:1,posts:5,acq:{pay:'카드',d:3,ok:0}},
- {n:'합정 이비인후과',k:'병원',ch:'B2B',r:'서울',g:'마포구',in:'대기실 TV 아래',bp:1,sp:'최○○',st:2,m:'인수',dv:[97,null],lc:null,pin:1,own:0,posts:1},
- {n:'상암 공유오피스',k:'사무실',ch:'B2B',r:'서울',g:'마포구',in:'라운지 · 회의실 3곳',bp:1,sp:'정○○',st:3,m:'공간',dv:[95,91,86,72],lc:14,pin:1,own:0,posts:2,sh:[34,33,33]},
- {n:'서대문 ○○도서관',k:'공공시설',ch:'B2G',r:'서울',g:'서대문구',bp:1,sp:'최○○',st:1,m:'인수',plan:4,pin:0,own:0,posts:0},
+ {n:'책방 오후',k:'카페',ch:'B2C',r:'서울',g:'마포구',in:'서가 사이 기둥',bp:1,sp:'최○○',st:3,ins:90,dv:[88],wall:1,lc:33,pin:1,own:1,posts:2,live:0},
+ {n:'연남 필라테스',k:'피트니스',ch:'B2C',r:'서울',g:'마포구',in:'리포머룸 안쪽 벽',bp:1,sp:'정○○',st:4,ins:33,dv:[92],wall:1,lc:5,pin:1,own:1,posts:5,acq:{pay:'카드',d:3}},
+ {n:'합정 이비인후과',k:'병원',ch:'B2B',r:'서울',g:'마포구',in:'대기실 TV 아래',bp:1,sp:'최○○',st:2,ins:26,dv:[97,null],wall:2,lc:null,pin:1,own:0,posts:1,sup:1},
+ {n:'상암 공유오피스',k:'사무실',ch:'B2B',r:'서울',g:'마포구',in:'라운지 · 회의실 3곳',bp:1,sp:'정○○',st:3,ins:75,dv:[95,91,86,72],wall:2,lc:14,pin:1,own:0,posts:2,sup:1},
+ {n:'서대문 ○○도서관',k:'공공시설',ch:'B2G',r:'서울',g:'서대문구',bp:1,sp:'최○○',st:1,plan:4,pin:0,own:0,posts:0},
  {n:'한숨베이커리 가맹 3곳',k:'프랜차이즈',ch:'B2B2G',r:'서울',g:'은평구',bp:1,sp:'정○○',st:0,plan:3,hold:27,pin:0,own:0,posts:0},
  {n:'망원 플라워',k:'소매',ch:'B2C',r:'서울',g:'마포구',bp:1,sp:'최○○',st:0,plan:1,hold:4,pin:0,own:0,posts:0},
- {n:'유성 키즈카페',k:'키즈카페',ch:'B2C',r:'대전',g:'유성구',in:'놀이존 보호자석 옆',bp:2,sp:'강○○',st:3,m:'공간',dv:[89,92],lc:21,pin:1,own:1,posts:3,sh:[40,30,30]},
- {n:'도룡 치과',k:'병원',ch:'B2B',r:'대전',g:'유성구',in:'대기실 안내 데스크',bp:2,sp:'조○○',st:4,m:'인수',dv:[98],lc:2,pin:1,own:1,posts:2,acq:{pay:'계좌 입금',d:40,ok:1}},
+ {n:'유성 키즈카페',k:'키즈카페',ch:'B2C',r:'대전',g:'유성구',in:'놀이존 보호자석 옆',bp:2,sp:'강○○',st:3,ins:58,dv:[89,92],wall:2,lc:21,pin:1,own:1,posts:3},
+ {n:'도룡 치과',k:'병원',ch:'B2B',r:'대전',g:'유성구',in:'대기실 안내 데스크',bp:2,sp:'조○○',st:4,ins:70,dv:[98],wall:1,lc:2,pin:1,own:1,posts:2,acq:{pay:'계좌 입금',d:44}},
  {n:'세종 ○○초등학교',k:'학교',ch:'B2G',r:'세종',g:'세종시',bp:2,sp:'강○○',st:0,plan:6,hold:12,pin:0,own:0,posts:0},
- {n:'둔산 요가',k:'피트니스',ch:'B2C',r:'대전',g:'서구',in:'수련실 뒤쪽 벽',bp:2,sp:'조○○',st:2,m:'인수',dv:[90],lc:null,pin:0,own:1,posts:1},
- {n:'청주 ○○ 산후조리원',k:'산후조리원',ch:'B2B',r:'충북',g:'청주시',bp:2,sp:'강○○',st:1,m:'인수',plan:5,pin:0,own:0,posts:0,sign:1},
- {n:'해운대 오션 카페',k:'카페',ch:'B2C',r:'부산',g:'해운대구',in:'2층 창가 반대편 벽',bp:3,sp:'윤○○',st:3,m:'공간',dv:[83],lc:28,pin:1,own:1,posts:3,sh:[50,25,25]},
- {n:'센텀 소아과',k:'병원',ch:'B2B',r:'부산',g:'해운대구',in:'대기실 · 수액실',bp:3,sp:'한○○',st:3,m:'공간',dv:[94,96],lc:9,pin:1,own:0,posts:2,sh:[40,30,30]},
- {n:'광안 크로스핏',k:'피트니스',ch:'B2C',r:'부산',g:'수영구',in:'박스 입구 기둥',bp:3,sp:'윤○○',st:4,m:'인수',dv:[64],lc:17,pin:1,own:1,posts:2,acq:{pay:'카드',d:15,ok:1}},
- {n:'동래 한의원',k:'병원',ch:'B2B',r:'부산',g:'동래구',in:'탕전실 반대편 대기실',bp:3,sp:'한○○',st:3,m:'인수',dv:[86],lc:41,pin:0,own:1,posts:1,live:0},
- {n:'기장 베이커리',k:'카페',ch:'B2C',r:'부산',g:'기장군',in:'매장 안쪽 계산대',bp:3,sp:'윤○○',st:2,m:'공간',dv:[null],lc:null,pin:1,own:0,posts:0,sh:[40,30,30],ask:1},
+ {n:'둔산 요가',k:'피트니스',ch:'B2C',r:'대전',g:'서구',in:'수련실 뒤쪽 벽',bp:2,sp:'조○○',st:2,ins:11,dv:[90],wall:1,lc:null,pin:0,own:1,posts:1},
+ {n:'청주 ○○ 산후조리원',k:'산후조리원',ch:'B2B',r:'충북',g:'청주시',bp:2,sp:'강○○',st:1,plan:5,pin:0,own:0,posts:0,sign:1},
+ {n:'해운대 오션 카페',k:'카페',ch:'B2C',r:'부산',g:'해운대구',in:'2층 창가 반대편 벽',bp:3,sp:'윤○○',st:3,ins:120,dv:[83],wall:1,lc:28,pin:1,own:1,posts:3},
+ {n:'센텀 소아과',k:'병원',ch:'B2B',r:'부산',g:'해운대구',in:'대기실 · 수액실',bp:3,sp:'한○○',st:3,ins:44,dv:[94,96],wall:1,lc:9,pin:1,own:0,posts:2},
+ {n:'광안 크로스핏',k:'피트니스',ch:'B2C',r:'부산',g:'수영구',in:'박스 입구 기둥',bp:3,sp:'윤○○',st:4,ins:61,dv:[64],wall:1,lc:17,pin:1,own:1,posts:2,acq:{pay:'카드',d:31}},
+ {n:'동래 한의원',k:'병원',ch:'B2B',r:'부산',g:'동래구',in:'탕전실 반대편 대기실',bp:3,sp:'한○○',st:4,ins:150,dv:[86],wall:1,lc:41,pin:0,own:1,posts:1,live:0,acq:{pay:'카드',d:120}},
+ {n:'기장 베이커리',k:'카페',ch:'B2C',r:'부산',g:'기장군',in:'매장 안쪽 계산대',bp:3,sp:'윤○○',st:2,ins:25,dv:[null],wall:1,lc:null,pin:1,own:0,posts:0},
  {n:'양산 ○○ 요양원',k:'요양시설',ch:'B2B',r:'경남',g:'양산시',bp:3,sp:'한○○',st:0,plan:8,hold:30,pin:0,own:0,posts:0},
- {n:'울산 ○○ 영어학원',k:'학원',ch:'B2C',r:'울산',g:'남구',bp:3,sp:'윤○○',st:1,m:'인수',plan:2,pin:0,own:0,posts:0}
+ {n:'울산 ○○ 영어학원',k:'학원',ch:'B2C',r:'울산',g:'남구',bp:3,sp:'윤○○',st:1,plan:2,pin:0,own:0,posts:0}
 ];
 P.forEach(function(p,i){p.id=i;p.dv=p.dv||[];p.off=p.off||0;p.fail=p.fail||[];if(p.live==null)p.live=1;});
 
 var LOG=[
- ['11/30 09:12','연남 필라테스','인수 결제 확인(카드) — 청약 철회 기간 뒤 확정 예정','정○○ · SP'],
- ['11/29 18:40','일산 호수 스터디카페','정기 점검 — 네트워크 미달(24시간 안 끊김 1회), 사진 3장','박○○ · SP'],
- ['11/29 15:05','BP 청주 (신청)','사업 파트너 계약서 발송 · 전자 서명 대기','총판'],
- ['11/28 11:20','상암 공유오피스','공간 제공 WLBN 나누기 협의 저장(34 · 33 · 33)','총판 · BP 서울 마포'],
- ['11/27 16:48','새벽 피트니스','인수 결제 확인(계좌 입금 · 총판 명의 계좌)','김○○ · SP'],
- ['11/27 10:02','합정 이비인후과','설치 완료 · 기기 2대 장소 연결 · 공식 위치 등록','최○○ · SP'],
- ['11/26 14:30','기장 베이커리','공간 제공 승인 요청','윤○○ · SP'],
+ ['11/30 09:12','연남 필라테스','기기 매입(B) 카드 결제 확인 — 공급사 명의 · 청약 철회 기간 뒤 SP 추가 수수료 확정','정○○ · SP'],
+ ['11/29 18:40','일산 호수 스터디카페','정기 점검 — 네트워크 미달(24시간 안 끊김 1회) · 공간주 중도 반납 요청 접수','박○○ · SP'],
+ ['11/29 15:05','BP 청주 (신청)','비즈니스파트너 계약서 발송 · 전자 서명 대기','총판'],
+ ['11/28 11:20','상암 공유오피스','총판 설치 지원 4대 — 설치 지원비 청구','총판 · BP 서울 마포'],
+ ['11/27 16:48','새벽 피트니스','기기 매입(B) 계좌 입금 확인 · 공급사 명의 계좌','김○○ · SP'],
+ ['11/27 10:02','합정 이비인후과','설치 완료 · 기기 2대 장소 연결 · 선택 기간 시작','최○○ · SP'],
+ ['11/26 14:30','기장 베이커리','설치 · 커뮤니티 등록 전 — SP 1단계 수수료 보류','윤○○ · SP'],
  ['11/25 09:55','도룡 치과','정기 점검 통과 · X 게시물 연결','조○○ · SP'],
  ['11/24 17:10','한숨베이커리 가맹 3곳','영업 중 장소로 등록 — 선점 시작','정○○ · SP'],
  ['11/22 13:44','동래 한의원','담당 변경: 윤○○ → 한○○','BP 부산 해운대']
@@ -428,14 +441,27 @@ var LOG=[
 function on(p){return Math.max(0,p.dv.length-p.off);}
 function nDev(p){return p.st>=2?p.dv.length:0;}
 function avg(p){var a=p.dv.slice(0,on(p)).filter(function(v){return v!=null;});if(!a.length)return null;return Math.round(a.reduce(function(s,v){return s+v;},0)/a.length);}
-function meets(p){return p.st>=3&&p.lc!=null&&p.lc<=CYCLE&&!p.fail.length&&p.off===0;}
+function meets(p){return p.st>=2&&p.lc!=null&&p.lc<=CYCLE&&!p.fail.length&&p.off===0;}
 function due(p){return p.lc==null?null:CYCLE-p.lc;}
+function wallOk(p){return !p.dv.length||p.wall/p.dv.length*100>=WALL;}
 function bpOf(p){return BPS[p.bp];}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function fmt(n){return n.toLocaleString('ko-KR');}
+function fmt(n){return Math.round(n).toLocaleString('ko-KR');}
+function won(n){return fmt(n)+'원';}
 function pct(a,b){return b?Math.round(a/b*100):0;}
 function q(){return (document.getElementById('q').value||'').trim();}
 function match(p){var s=q();if(!s)return true;return (p.n+' '+p.k+' '+p.r+' '+p.g+' '+bpOf(p).name+' '+p.sp).indexOf(s)>=0;}
+var M='<span class="masked" title="파트너 요율 — 계약서 기준(시안에서는 가림)">계약서</span>';
+function T(k){return TERMS&&TERMS[k]!=null;}
+function keepLeft(p){return Math.max(0,KEEP_M-Math.floor(p.ins/30));}            /* A 남은 개월 */
+function retFee(p){ if(p.ins<=30) return 0; return RET_FIX+RET_VAR*keepLeft(p)/KEEP_M; }
+function bought(p){return p.st===4&&p.acq&&p.acq.d>WITHDRAW;}                     /* 철회 기간 지난 매입 */
+/* 하루 WLBN 몫(접속 기기 기준) — 1개월차: 총판 + 공간주 / A: 총판 + BP(공간주는 BP 와 협의) / B: 공간주 전액 */
+function share(p){ var o=on(p), d=T('wD')?TERMS.wD:null, b=T('wB')?TERMS.wB:null;
+  if(p.st===2) return {host:o*HOST_M1,bp:0,dist:d==null?null:o*d,rest:o*(TOTAL-HOST_M1),note:'1개월차'};
+  if(p.st===3) return {host:null,bp:b==null?null:o*b,dist:d==null?null:o*d,rest:o*TOTAL,note:'공간 제공'};
+  if(p.st===4) return {host:o*HOST_B,bp:0,dist:0,rest:0,note:'기기 매입'};
+  return null; }
 
 var IC={
  home:'<path d="M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z"/>',
@@ -445,10 +471,10 @@ var IC={
  users:'<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><circle cx="16.8" cy="9.5" r="2.5"/><path d="M16.5 14.6c2.2.1 3.7 1.6 4.1 4"/>',
  wallet:'<rect x="3" y="6" width="18" height="13" rx="2.2"/><path d="M3 9.5h18M15.5 14h2.5"/><path d="M6 6l9-2.8a1 1 0 0 1 1.3.9V6"/>',
  share:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12l6.5 5.2M12 12l-7.2 4.4"/>',
+ box:'<path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/>',
  log:'<path d="M7 4.5h12M7 9.5h12M7 14.5h12M7 19.5h8"/><circle cx="3.8" cy="4.5" r=".6"/><circle cx="3.8" cy="9.5" r=".6"/><circle cx="3.8" cy="14.5" r=".6"/><circle cx="3.8" cy="19.5" r=".6"/>',
  alert:'<path d="M12 4l9 16H3z"/><path d="M12 10v4.5M12 17.3v.2"/>',
  plug:'<path d="M9 3v5M15 3v5M6.5 8h11v3a5.5 5.5 0 0 1-11 0zM12 16.5V21"/>',
- pen:'<path d="M4 20l1-4L16 5a2 2 0 0 1 3 3L8 19z"/><path d="M14 7l3 3"/>',
  pin:'<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><path d="M12 7.5v5M9.5 10h5"/>',
  card:'<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',
  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
@@ -456,7 +482,10 @@ var IC={
  x:'<path d="M6 6l12 12M18 6L6 18"/>',
  ok:'<path d="M5 12.5l4.2 4.2L19 7"/>',
  flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
- sign:'<path d="M4 18c3-6 5-8 6-6s-2 6 0 6 3-4 5-4 1 4 3 4h2"/>'
+ sign:'<path d="M4 18c3-6 5-8 6-6s-2 6 0 6 3-4 5-4 1 4 3 4h2"/>',
+ split:'<path d="M12 3v7M12 10l-6 5v6M12 10l6 5v6"/>',
+ undo:'<path d="M9 7H4V2"/><path d="M4.5 7A8.5 8.5 0 1 1 3.5 13"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4z"/>'
 };
 function ic(n,cls){return '<svg class="i'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>';}
 
@@ -464,18 +493,26 @@ function ic(n,cls){return '<svg class="i'+(cls?' '+cls:'')+'" viewBox="0 0 24 24
 function todos(){
   var t=[];
   P.forEach(function(p){
-    if(p.st>=2&&p.off) t.push({s:0,lv:'crit',ic:'plug',p:p,b:'기기 '+p.off+'대 접속 끊김',m:p.n+' · 24시간 넘게 데이터 없음 — 전원 · 와이파이 확인'});
+    if(p.st>=2&&p.off) t.push({s:0,lv:'crit',ic:'plug',p:p,b:'기기 '+p.off+'대 접속 끊김',m:p.n+' · 24시간 넘게 데이터 없음 — 끊긴 동안 WLBN 도 쌓이지 않습니다'});
     if(p.lc!=null&&p.lc>CYCLE) t.push({s:1,lv:'crit',ic:'alert',p:p,b:'정기 점검 '+(p.lc-CYCLE)+'일 지남',m:p.n+' · 기준 충족 표시가 꺼졌습니다'});
+    if(p.ret) t.push({s:1,lv:'crit',ic:'undo',p:p,b:'중도 반납 요청 · 반납 비용 '+won(retFee(p)),m:p.n+' · 공간 제공 남은 '+keepLeft(p)+'개월 — 고정 5만 원 + 5만 원 × 남은 개월 ÷ 24'});
     if(p.fail.length) t.push({s:2,lv:'warn',ic:'check',p:p,b:'점검 미달 · '+p.fail.map(function(i){return CHECK[i];}).join(', '),m:p.n+' · 다시 점검하면 기준 충족으로 돌아옵니다'});
-    if(p.acq&&!p.acq.ok){var left=WITHDRAW-p.acq.d; if(left<=0) t.push({s:3,lv:'acc',ic:'card',p:p,b:'인수 확정 가능',m:p.n+' · 청약 철회 기간이 지났습니다 — 확정하면 영업 수수료 · 판매 인센티브가 확정됩니다'}); else t.push({s:6,lv:'acc',ic:'clock',p:p,b:'청약 철회 기간 D-'+left,m:p.n+' · '+p.acq.pay+' 결제 확인됨'});}
-    if(p.ask) t.push({s:4,lv:'warn',ic:'flag',p:p,b:'공간 제공 승인 요청',m:p.n+' · 공간만 제공하는 장소는 총판 승인 뒤 설치합니다'});
-    if(p.sign) t.push({s:5,lv:'acc',ic:'sign',p:p,b:'매장 계약 서명 대기',m:p.n+' · '+(p.m==='인수'?'기기 인수':'공간 제공')+' · '+p.plan+'대'});
-    if(p.st>=3&&p.lc!=null&&p.lc<=CYCLE&&CYCLE-p.lc<=5) t.push({s:7,lv:'pass',ic:'clock',p:p,b:'정기 점검 D-'+(CYCLE-p.lc),m:p.n+' · 방문 일정을 잡아 두세요'});
-    if(p.st>=2&&!p.pin) t.push({s:8,lv:'warn',ic:'pin',p:p,b:'매장 자리를 아직 안 찍음',m:p.n+' · 지금은 지도에 '+p.g+' 중심으로 표시됩니다'});
+    if(p.st===2){var l=CHOOSE-p.ins; t.push({s:l<=7?3:7,lv:l<=7?'warn':'acc',ic:'split',p:p,b:'A/B 선택 기간 D-'+Math.max(0,l),m:p.n+' · 고르지 않으면 A(공간 제공 · 2년 유지)로 운영됩니다'});}
+    if(p.st===4&&p.acq&&p.acq.d<=WITHDRAW) t.push({s:6,lv:'acc',ic:'clock',p:p,b:'매입 청약 철회 기간 D-'+(WITHDRAW-p.acq.d),m:p.n+' · '+p.acq.pay+' · 공급사 명의 결제 확인 — 지나면 SP 추가 수수료 확정'});
+    if(p.st>=2&&!p.posts) t.push({s:4,lv:'warn',ic:'chat',p:p,b:'커뮤니티 등록 전',m:p.n+' · 위치 설명 · 설치 사진을 올려야 SP 1단계 수수료가 확정됩니다'});
+    if(p.st>=2&&!wallOk(p)) t.push({s:4,lv:'warn',ic:'alert',p:p,b:'벽면 고정 '+p.wall+'/'+p.dv.length+'대',m:p.n+' · 기준 '+WALL+'~70%'});
+    if(p.sign) t.push({s:5,lv:'acc',ic:'sign',p:p,b:'공간주 계약 서명 대기',m:p.n+' · '+p.plan+'대'});
+    if(p.st>=2&&p.lc!=null&&p.lc<=CYCLE&&CYCLE-p.lc<=5) t.push({s:8,lv:'pass',ic:'clock',p:p,b:'정기 점검 D-'+(CYCLE-p.lc),m:p.n+' · 방문 일정을 잡아 두세요'});
+    if(p.st>=2&&!p.pin) t.push({s:9,lv:'warn',ic:'pin',p:p,b:'매장 자리를 아직 안 찍음',m:p.n+' · 지금은 지도에 '+p.g+' 중심으로 표시됩니다'});
     if(p.st===0&&HOLD-p.hold<=5) t.push({s:9,lv:'warn',ic:'flag',p:p,b:'선점 '+(HOLD-p.hold<=0?'끝남':'D-'+(HOLD-p.hold)),m:p.n+' · 계약을 등록하지 않으면 다른 담당자도 등록할 수 있습니다'});
   });
-  BPS.forEach(function(b){ if(b.st!=='승인') t.push({s:5,lv:'acc',ic:'sign',b:'BP 사업 파트너 계약 · 전자 서명 대기',m:b.name+' · 서명 뒤 포털과 코드가 열립니다',go:'partners'});
-    b.sps.forEach(function(s){ if(s.st!=='승인') t.push({s:5,lv:'acc',ic:'sign',b:'SP 판매 파트너 계약 · 전자 서명 대기',m:s.n+' · 소속 '+b.name,go:'partners'}); }); });
+  BPS.forEach(function(b){
+    if(b.st!=='승인') t.push({s:5,lv:'acc',ic:'sign',b:'BP 계약 · 전자 서명 대기',m:b.name+' · 서명 뒤 포털과 BP 코드가 열립니다',go:'partners'});
+    if(b.st==='승인'&&365-b.age<=30) t.push({s:5,lv:'warn',ic:'clock',b:'BP 계약 만료 D-'+(365-b.age),m:b.name+' · 1년 계약 — 만료 30일 전 합의로 연장',go:'partners'});
+    b.sps.forEach(function(s){
+      if(s.st!=='승인') t.push({s:5,lv:'acc',ic:'sign',b:'SP 위촉 계약 · 전자 서명 대기',m:s.n+' · 소속 '+b.name,go:'partners'});
+      else if(s.free!=null&&s.free>FREE_D-5&&s.free<=FREE_D+30) t.push({s:6,lv:s.free>FREE_D?'warn':'acc',ic:'box',b:'SP 영업용 기기 '+(s.free>FREE_D?'무상 기간 끝남 · '+(s.free-FREE_D)+'일':'무상 D-'+(FREE_D-s.free)),m:s.n+' · '+b.name+' — 반납 또는 다음 조건 정하기',go:'partners'});
+    }); });
   return t.sort(function(a,b){return a.s-b.s;});
 }
 function todoHTML(list,max){
@@ -487,14 +524,15 @@ function todoHTML(list,max){
 
 /* ───── 화면들 ───── */
 var VIEWS=[
- {id:'home',t:'개요',ic:'home',sub:function(){return '2026년 11월 30일 월요일 · 예시 총판';}},
- {id:'places',t:'장소 파이프라인',ic:'pipe',sub:function(){return '영업 중 → 계약 → 설치 → 운영 → 인수';}},
- {id:'checks',t:'설치 기준 점검',ic:'check',sub:function(){return '설치할 때와 '+CYCLE+'일마다 같은 7개 항목을 확인합니다';}},
- {id:'map',t:'기기 · 지도',ic:'map',sub:function(){return '종합 지수 0~99 · 측정기 화면과 같은 기준';}},
- {id:'partners',t:'BP · SP',ic:'users',sub:function(){return '비즈니스 파트너(지역 지점)와 세일즈 파트너(현장 영업)';}},
- {id:'payouts',t:'수당 · 정산',ic:'wallet',sub:function(){return '총판이 BP · SP에게 주는 수당 — 발생 → 확정 → 지급';}},
- {id:'wlbn',t:'WLBN 나누기',ic:'share',sub:function(){return '기기가 받는 WLBN 을 장소별로 나눈 내역';}},
- {id:'log',t:'운영 기록',ic:'log',sub:function(){return '매장 인수 확정 · 정산 · 담당 변경 · 정책 — 모든 변경이 남습니다';}}
+ {id:'home',t:'개요',ic:'home',sub:'2026년 11월 30일 월요일 · 예시 총판대리점'},
+ {id:'places',t:'장소 파이프라인',ic:'pipe',sub:'영업 중 → 계약 → 설치 · 선택 기간 → 공간 제공(A) / 기기 매입(B)'},
+ {id:'checks',t:'설치 기준 점검',ic:'check',sub:'설치할 때와 '+CYCLE+'일마다 같은 7개 항목 · 벽면 고정 '+WALL+'~70%'},
+ {id:'map',t:'기기 · 지도',ic:'map',sub:'종합 지수 0~99 · 측정기 화면과 같은 기준'},
+ {id:'stock',t:'재고 · 발주',ic:'box',sub:'총판 발주 → BP 공급 → 설치 · SP 영업용'},
+ {id:'partners',t:'BP · SP',ic:'users',sub:'비즈니스파트너(지역 지점)와 세일즈파트너(현장 영업)'},
+ {id:'payouts',t:'정산',ic:'wallet',sub:'받을 돈 · 줄 돈 · 산하 수수료 · 매입 대금 — 계약서 v26 기준'},
+ {id:'wlbn',t:'WLBN 나누기',ic:'share',sub:'정상 가동 기기 한 대 하루 '+TOTAL+' WLBN 을 누가 받는지'},
+ {id:'log',t:'운영 기록',ic:'log',sub:'매입 확인 · 정산 · 담당 변경 · 반납 — 모든 변경이 남습니다'}
 ];
 function navHTML(cur){
   var tl=todos(), crit=tl.filter(function(t){return t.lv==='crit';}).length;
@@ -502,44 +540,49 @@ function navHTML(cur){
   var badge={home:crit,checks:overdue};
   return VIEWS.map(function(v){return '<a href="#'+v.id+'"'+(v.id===cur?' aria-current="page"':'')+'>'+ic(v.ic)+'<span>'+v.t+'</span>'+(badge[v.id]?'<span class="n">'+badge[v.id]+'</span>':'')+'</a>';}).join('');
 }
-
-function idxPill(v,live){var b=band(v);return '<span class="idxpill" style="background:'+b.c+'">'+(v==null?'—':v)+' <small>'+b.t+'</small></span>';}
+function idxPill(v){var b=band(v);return '<span class="idxpill" style="background:'+b.c+'">'+(v==null?'—':v)+' <small>'+b.t+'</small></span>';}
 function idxInline(v){var b=band(v);return '<span class="idx"><span class="dot" style="background:'+b.c+'"></span>'+(v==null?'<span class="faint">기록 없음</span>':v+' <span class="small muted" style="font-weight:500">'+b.t+'</span>')+'</span>';}
 function placeCell(p){return '<span class="pname">'+esc(p.n)+'<small>'+esc(p.r+' '+p.g+' · '+p.k)+'</small></span>';}
+function modeChip(p){return p.st===3?'<span class="chip">A 공간 제공</span>':p.st===4?'<span class="chip">B 기기 매입</span>':p.st===2?'<span class="chip acc">선택 기간</span>':'';}
 function stChip(p){ if(meets(p)) return '<span class="chip pass">기준 충족</span>';
   if(p.st<2) return '<span class="chip">'+STAGES[p.st]+'</span>';
-  if(p.st===2) return '<span class="chip acc">설치 · 첫 점검 전</span>';
   if(p.off) return '<span class="chip crit">접속 끊김</span>';
-  if(p.lc>CYCLE) return '<span class="chip crit">점검 지남</span>';
+  if(p.lc!=null&&p.lc>CYCLE) return '<span class="chip crit">점검 지남</span>';
   if(p.fail.length) return '<span class="chip warn">미달 항목</span>';
-  return '<span class="chip">'+STAGES[p.st]+'</span>'; }
+  return '<span class="chip acc">첫 점검 전</span>'; }
+
+function stock(){
+  var toBP=BPS.reduce(function(s,b){return s+b.order;},0);
+  var per=BPS.map(function(b,bi){var inst=P.filter(function(p){return p.bp===bi;}).reduce(function(s,p){return s+nDev(p);},0),free=b.sps.filter(function(s){return s.free!=null&&s.free<=FREE_D+30;}).length;return {inst:inst,free:free,left:b.order-inst-free};});
+  return {order:ORDER,toBP:toBP,left:ORDER-toBP,per:per};
+}
 
 function vHome(){
-  var opr=P.filter(function(p){return p.st>=3;}), inst=P.filter(function(p){return p.st>=2;});
+  var inst=P.filter(function(p){return p.st>=2;});
   var dev=inst.reduce(function(s,p){return s+p.dv.length;},0), live=inst.reduce(function(s,p){return s+on(p);},0);
-  var ok=opr.filter(meets), okA=ok.filter(function(p){return p.m==='인수';}).length, okS=ok.length-okA;
-  var avgs=opr.map(avg).filter(function(v){return v!=null;}), mAvg=avgs.length?Math.round(avgs.reduce(function(s,v){return s+v;},0)/avgs.length):null;
-  var acqWait=P.filter(function(p){return p.acq&&!p.acq.ok;}).length;
-  var tl=todos(), urgent=tl.filter(function(t){return t.lv==='crit';}).length;
+  var ok=inst.filter(meets), okA=ok.filter(function(p){return p.st===3;}).length, okB=ok.filter(function(p){return p.st===4;}).length;
+  var avgs=inst.map(avg).filter(function(v){return v!=null;}), mAvg=avgs.length?Math.round(avgs.reduce(function(s,v){return s+v;},0)/avgs.length):null;
+  var nA=P.filter(function(p){return p.st===3;}).length,nB=P.filter(function(p){return p.st===4;}).length,nC=P.filter(function(p){return p.st===2;}).length;
+  var sk=stock(), tl=todos(), urgent=tl.filter(function(t){return t.lv==='crit';}).length;
   var counts=STAGES.map(function(_,i){return P.filter(function(p){return p.st===i;});});
   var mx=Math.max.apply(null,counts.map(function(c){return c.length;}));
   var html='';
-  html+='<div class="banner"><div><h2>오늘 챙길 일 '+tl.length+'건'+(urgent?' — 바로 볼 것 '+urgent+'건':'')+'</h2><p>점검이 지나거나 기기가 끊긴 장소는 공개 지도에서 ‘기준 충족’ 표시가 꺼집니다. 기록은 그대로 공개됩니다.</p></div><a class="btn" href="#checks">점검 일정 보기 '+ic('arrow','s')+'</a></div>';
+  html+='<div class="banner"><div><h2>오늘 챙길 일 '+tl.length+'건'+(urgent?' — 바로 볼 것 '+urgent+'건':'')+'</h2><p>선택 기간이 끝나는 장소는 고르지 않으면 공간 제공(A)으로 넘어갑니다. 점검이 지나거나 기기가 끊긴 장소는 ‘기준 충족’ 표시가 꺼집니다.</p></div><a class="btn" href="#places">장소 보기 '+ic('arrow','s')+'</a></div>';
   html+='<div class="kpis">'+
-    '<div class="kpi star"><div class="l">'+ic('ok','s')+'공개된 기준 충족 장소</div><div class="v">'+ok.length+'<small>곳</small></div><div class="s">인수 '+okA+' · 공간 제공 '+okS+' · 운영 '+opr.length+'곳 중</div></div>'+
-    '<div class="kpi"><div class="l">운영 장소</div><div class="v">'+opr.length+'<small>곳</small></div><div class="s">설치 중 '+(inst.length-opr.length)+'곳 별도</div></div>'+
+    '<div class="kpi star"><div class="l">'+ic('ok','s')+'공개된 기준 충족 장소</div><div class="v">'+ok.length+'<small>곳</small></div><div class="s">A '+okA+' · B '+okB+' · 선택 기간 '+(ok.length-okA-okB)+'</div></div>'+
+    '<div class="kpi"><div class="l">설치 장소</div><div class="v">'+inst.length+'<small>곳</small></div><div class="s">A '+nA+' · B '+nB+' · 선택 기간 '+nC+'</div></div>'+
     '<div class="kpi"><div class="l">설치 기기</div><div class="v">'+dev+'<small>대</small></div><div class="s">계약 · 영업 중 예정 '+P.filter(function(p){return p.st<2;}).reduce(function(s,p){return s+(p.plan||0);},0)+'대</div></div>'+
     '<div class="kpi"><div class="l">지금 접속 중</div><div class="v">'+live+'<small>대</small></div><div class="s">'+(dev-live?'<span style="color:var(--crit-ink)">끊김 '+(dev-live)+'대</span>':'모두 접속 중')+'</div></div>'+
-    '<div class="kpi"><div class="l">평균 종합 지수</div><div class="v" style="color:'+band(mAvg).c+'">'+(mAvg==null?'—':mAvg)+'</div><div class="s">운영 장소 평균 · '+band(mAvg).t+'</div></div>'+
-    '<div class="kpi"><div class="l">인수 확정 대기</div><div class="v">'+acqWait+'<small>곳</small></div><div class="s">청약 철회 기간 뒤 확정</div></div>'+
+    '<div class="kpi"><div class="l">평균 종합 지수</div><div class="v" style="color:'+band(mAvg).c+'">'+(mAvg==null?'—':mAvg)+'</div><div class="s">설치 장소 평균 · '+band(mAvg).t+'</div></div>'+
+    '<div class="kpi"><div class="l">총판 재고</div><div class="v">'+sk.left+'<small>대</small></div><div class="s">발주 '+sk.order+' · BP 공급 '+sk.toBP+'</div></div>'+
   '</div>';
-  html+='<div class="card"><div class="hd"><h2>장소 파이프라인</h2><span class="note">장소마다 지금 단계 · 눌러서 그 단계 장소 보기</span><a class="r btn sm" href="#places">전체 보기</a></div><div class="pipe">'+
+  html+='<div class="card"><div class="hd"><h2>장소 파이프라인</h2><span class="note">눌러서 그 단계 장소 보기</span><a class="r btn sm" href="#places">전체 보기</a></div><div class="pipe">'+
     counts.map(function(c,i){var d=c.reduce(function(s,p){return s+(p.st>=2?p.dv.length:(p.plan||0));},0);return '<button type="button" class="pst" data-stage="'+i+'"><div class="k">'+STAGES[i]+'</div><div class="c">'+c.length+'<small>곳 · '+d+'대</small></div><div class="bar"><i style="width:'+pct(c.length,mx)+'%"></i></div><div class="h">'+STAGE_HINT[i]+'</div></button>';}).join('')+'</div></div>';
-  html+='<div class="grid g21"><div class="card"><div class="hd"><h2>오늘 할 일</h2><span class="note">급한 순</span></div>'+todoHTML(tl,7)+(tl.length>7?'<div class="small muted" style="padding-top:8px">그 밖 '+(tl.length-7)+'건은 각 화면에서 보입니다.</div>':'')+'</div>'+
+  html+='<div class="grid g21"><div class="card"><div class="hd"><h2>오늘 할 일</h2><span class="note">급한 순</span></div>'+todoHTML(tl,8)+(tl.length>8?'<div class="small muted" style="padding-top:8px">그 밖 '+(tl.length-8)+'건은 각 화면에서 보입니다.</div>':'')+'</div>'+
     '<div class="card"><div class="hd"><h2>지역 분포</h2><a class="r btn sm" href="#map">지도</a></div>'+tileMap(null)+'<div class="legend" style="margin-top:12px">'+legend()+'</div></div></div>';
-  html+='<div class="card"><div class="hd"><h2>BP별 현황</h2><span class="note">모집 숫자가 아니라 설치 · 관리된 장소로 봅니다</span></div><div class="tw"><table><thead><tr><th>BP</th><th class="n">SP</th><th class="n">운영 장소</th><th class="n">기기</th><th class="n">기준 충족</th><th class="n">점검 지남</th><th class="n">계약 · 영업 중</th><th class="n">연결된 글</th></tr></thead><tbody>'+
-    BPS.map(function(b,bi){var ps=P.filter(function(p){return p.bp===bi;}),op=ps.filter(function(p){return p.st>=3;}),okn=op.filter(meets).length;
-      return '<tr><td><b>'+esc(b.name)+'</b>'+(b.st!=='승인'?' <span class="chip acc">서명 대기</span>':'')+'</td><td class="n">'+b.sps.length+'</td><td class="n">'+op.length+'</td><td class="n">'+ps.reduce(function(s,p){return s+nDev(p);},0)+'</td><td class="n">'+(op.length?okn+' <span class="muted small">('+pct(okn,op.length)+'%)</span>':'—')+'</td><td class="n">'+(ps.filter(function(p){return p.lc>CYCLE;}).length||'—')+'</td><td class="n">'+ps.filter(function(p){return p.st<2;}).length+'</td><td class="n">'+ps.reduce(function(s,p){return s+p.posts;},0)+'</td></tr>';}).join('')+
+  html+='<div class="card"><div class="hd"><h2>BP별 현황</h2><span class="note">모집 숫자가 아니라 설치 · 관리된 장소로 봅니다</span></div><div class="tw"><table><thead><tr><th>BP</th><th class="n">SP</th><th class="n">공급 받은 기기</th><th class="n">설치</th><th class="n">A 관리</th><th class="n">B 매입</th><th class="n">기준 충족</th><th class="n">점검 지남</th><th class="n">계약 · 영업 중</th></tr></thead><tbody>'+
+    BPS.map(function(b,bi){var ps=P.filter(function(p){return p.bp===bi;}),ins=ps.filter(function(p){return p.st>=2;}),okn=ins.filter(meets).length;
+      return '<tr><td><b>'+esc(b.name)+'</b>'+(b.st!=='승인'?' <span class="chip acc">서명 대기</span>':'')+'</td><td class="n">'+b.sps.length+'</td><td class="n">'+b.order+'</td><td class="n">'+ps.reduce(function(s,p){return s+nDev(p);},0)+'</td><td class="n">'+ps.filter(function(p){return p.st===3;}).length+'</td><td class="n">'+ps.filter(function(p){return p.st===4;}).length+'</td><td class="n">'+(ins.length?okn+' <span class="muted small">('+pct(okn,ins.length)+'%)</span>':'—')+'</td><td class="n">'+(ps.filter(function(p){return p.lc>CYCLE;}).length||'—')+'</td><td class="n">'+ps.filter(function(p){return p.st<2;}).length+'</td></tr>';}).join('')+
   '</tbody></table></div></div>';
   return html;
 }
@@ -555,31 +598,34 @@ function tileMap(sel){
 
 var stageF=null, bpF=-1, chF=null;
 function vPlaces(){
-  var html='<div class="row" style="justify-content:space-between"><div class="seg" id="chf"><button type="button" aria-pressed="'+(!chF)+'" data-ch="">전체 채널</button>'+Object.keys(CH).map(function(k){return '<button type="button" aria-pressed="'+(chF===k)+'" data-ch="'+k+'" title="'+CH[k]+'">'+k+'</button>';}).join('')+'</div>'+
+  var html='<div class="row" style="justify-content:space-between"><div class="seg"><button type="button" aria-pressed="'+(!chF)+'" data-ch="">전체 채널</button>'+Object.keys(CH).map(function(k){return '<button type="button" aria-pressed="'+(chF===k)+'" data-ch="'+k+'" title="'+CH[k]+'">'+k+'</button>';}).join('')+'</div>'+
     '<div class="row"><select class="btn" id="bpf" aria-label="BP 고르기"><option value="-1">모든 BP</option>'+BPS.map(function(b,i){return '<option value="'+i+'"'+(bpF===i?' selected':'')+'>'+esc(b.name)+'</option>';}).join('')+'</select><button class="btn pri" type="button" data-toast="장소 등록 창이 열립니다 — 시안이라 저장하지 않습니다">+ 장소 등록</button></div></div>';
   html+='<div class="board">'+STAGES.map(function(s,i){
     var ps=P.filter(function(p){return p.st===i&&match(p)&&(bpF<0||p.bp===bpF)&&(!chF||p.ch===chF);});
-    return '<section class="col"'+(stageF===i?' style="border-color:var(--accent)"':'')+'><h3>'+s+' <span class="c">'+ps.length+'</span><span class="h">'+STAGE_HINT[i]+'</span></h3>'+
+    return '<section class="col"'+(stageF===i?' style="border-color:var(--accent)"':'')+'><h3>'+s+' <span class="c">'+ps.length+'</span></h3><div class="small faint" style="margin:-6px 4px 0">'+STAGE_HINT[i]+'</div>'+
       (ps.length?ps.map(pCard).join(''):'<div class="empty">없음</div>')+'</section>';}).join('')+'</div>';
-  html+='<p class="fine">‘영업 중’으로 등록한 장소는 '+HOLD+'일 동안 그 담당자 장소로 잡아 둡니다(선점 기간 '+HOLD+'일은 제안값). 계약 조건은 계약을 등록한 시점 값으로 고정됩니다.</p>';
+  html+='<p class="fine">설치 뒤 '+CHOOSE+'일 안에 공간주가 A(공간 제공) 또는 B(기기 매입)를 고릅니다 — 고르지 않으면 A. A 는 설치일부터 2년 유지 뒤 기기를 반납하고, 그동안 BP 가 관리합니다. ‘영업 중’ 선점 '+HOLD+'일은 제안값(계약서에 없음)입니다.</p>';
   return html;
 }
 function nextAction(p){
   if(p.st===0) return (HOLD-p.hold>0?'선점 D-'+(HOLD-p.hold):'선점 끝남')+' · 상담 후 계약 등록';
-  if(p.st===1) return p.sign?'매장 계약 서명 대기':'설치 일정 잡기';
-  if(p.st===2) return p.ask?'공간 제공 총판 승인 대기':(p.pin?'첫 점검 · 기준 충족 인증':'매장 자리 찍기 · 첫 점검');
+  if(p.st===1) return p.sign?'공간주 계약 서명 대기':'설치 일정 잡기';
   if(p.off) return '접속 끊김 '+p.off+'대 확인';
-  if(p.lc>CYCLE) return '점검 '+(p.lc-CYCLE)+'일 지남';
+  if(p.ret) return '중도 반납 요청 · '+won(retFee(p));
+  if(p.lc!=null&&p.lc>CYCLE) return '점검 '+(p.lc-CYCLE)+'일 지남';
   if(p.fail.length) return '미달: '+p.fail.map(function(i){return CHECK[i];}).join(', ');
-  if(p.acq&&!p.acq.ok) return WITHDRAW-p.acq.d>0?'청약 철회 기간 D-'+(WITHDRAW-p.acq.d):'인수 확정 가능';
+  if(!p.posts) return '커뮤니티 등록 · 사진';
+  if(p.st===2) return 'A/B 선택 D-'+Math.max(0,CHOOSE-p.ins)+(p.lc==null?' · 첫 점검':'');
+  if(p.st===4&&p.acq.d<=WITHDRAW) return '청약 철회 D-'+(WITHDRAW-p.acq.d);
+  if(p.st===3) return '유지 '+keepLeft(p)+'개월 남음 · 점검 D-'+due(p);
   return '다음 점검 D-'+due(p);
 }
 function pCard(p){
   var b=bpOf(p), dv=p.st>=2?p.dv.length+'대':'예정 '+(p.plan||0)+'대';
-  var urgent=p.off||p.lc>CYCLE;
-  return '<button type="button" class="pc" data-place="'+p.id+'"><div class="row" style="gap:6px">'+stChip(p)+'<span class="chip" title="'+CH[p.ch]+'">'+p.ch+'</span>'+(p.m?'<span class="chip">'+(p.m==='인수'?'기기 인수':'공간 제공')+'</span>':'')+'</div>'+
+  var urgent=p.off||p.lc>CYCLE||p.ret;
+  return '<button type="button" class="pc" data-place="'+p.id+'"><div class="row" style="gap:6px">'+stChip(p)+'<span class="chip" title="'+CH[p.ch]+'">'+p.ch+'</span></div>'+
     '<div class="t">'+esc(p.n)+'</div><div class="m">'+esc(p.r+' '+p.g+' · '+p.k+' · '+dv)+'</div>'+
-    (p.st>=3?'<div>'+idxInline(avg(p))+'</div>':'')+
+    (p.st>=2?'<div>'+idxInline(avg(p))+'</div>':'')+
     '<div class="m">'+esc(b.ab)+' BP · '+esc(p.sp)+' SP</div>'+
     '<div class="nx" style="'+(urgent?'color:var(--crit-ink)':'')+'">'+ic(urgent?'alert':'arrow','s')+'<span>'+esc(nextAction(p))+'</span></div></button>';
 }
@@ -587,23 +633,24 @@ function pCard(p){
 var ckF='all';
 function vChecks(){
   var rows=P.filter(function(p){return p.st>=2&&match(p);});
-  var cnt={all:rows.length,over:rows.filter(function(p){return p.lc>CYCLE;}).length,soon:rows.filter(function(p){return p.lc!=null&&p.lc<=CYCLE&&CYCLE-p.lc<=7;}).length,fail:rows.filter(function(p){return p.fail.length||p.off;}).length,first:rows.filter(function(p){return p.lc==null;}).length};
-  var f={all:function(){return true;},over:function(p){return p.lc>CYCLE;},soon:function(p){return p.lc!=null&&p.lc<=CYCLE&&CYCLE-p.lc<=7;},fail:function(p){return p.fail.length||p.off;},first:function(p){return p.lc==null;}}[ckF];
-  var lab={all:'전체',over:'기한 지남',soon:'7일 안',fail:'미달 · 끊김',first:'첫 점검 전'};
-  rows=rows.filter(f).sort(function(a,b){var da=a.lc==null?-999:due(a),db=b.lc==null?-999:due(b);return (da==-999?50:da)-(db==-999?50:db);});
+  var F={all:function(){return true;},over:function(p){return p.lc>CYCLE;},soon:function(p){return p.lc!=null&&p.lc<=CYCLE&&CYCLE-p.lc<=7;},fail:function(p){return p.fail.length||p.off||!wallOk(p);},first:function(p){return p.lc==null;}};
+  var lab={all:'전체',over:'기한 지남',soon:'7일 안',fail:'미달 · 끊김 · 벽면',first:'첫 점검 전'};
+  var cnt={}; Object.keys(F).forEach(function(k){cnt[k]=rows.filter(F[k]).length;});
+  rows=rows.filter(F[ckF]).sort(function(a,b){var da=a.lc==null?50:due(a),db=b.lc==null?50:due(b);return da-db;});
   var html='<div class="card"><div class="hd"><h2>점검 일정</h2><span class="note">기준 충족 = 최근 '+CYCLE+'일 안의 정기 점검에서 설치 기준 전 항목을 통과한 장소</span></div>'+
-    '<div class="seg" id="ckf" style="margin-bottom:12px">'+Object.keys(lab).map(function(k){return '<button type="button" data-ck="'+k+'" aria-pressed="'+(ckF===k)+'">'+lab[k]+' '+cnt[k]+'</button>';}).join('')+'</div>'+
-    '<div class="tw"><table><thead><tr><th>장소</th><th>담당</th><th>최근 점검</th><th>다음 점검</th><th>7개 항목</th><th>상태</th></tr></thead><tbody>'+
+    '<div class="seg" style="margin-bottom:12px">'+Object.keys(lab).map(function(k){return '<button type="button" data-ck="'+k+'" aria-pressed="'+(ckF===k)+'">'+lab[k]+' '+cnt[k]+'</button>';}).join('')+'</div>'+
+    '<div class="tw"><table><thead><tr><th>장소</th><th>담당</th><th>최근 점검</th><th>다음 점검</th><th>7개 항목</th><th>벽면 고정</th><th>상태</th></tr></thead><tbody>'+
     (rows.length?rows.map(function(p){var d=due(p);
       return '<tr data-place="'+p.id+'"><td>'+placeCell(p)+'</td><td class="small">'+esc(bpOf(p).ab)+' BP · '+esc(p.sp)+'</td><td>'+(p.lc==null?'<span class="faint">없음</span>':p.lc+'일 전')+'</td>'+
       '<td>'+(p.lc==null?'<span class="chip acc">첫 점검</span>':d<0?'<span class="chip crit">'+(-d)+'일 지남</span>':d<=7?'<span class="chip warn">D-'+d+'</span>':'<span class="muted">D-'+d+'</span>')+'</td>'+
-      '<td>'+ckDots(p)+'</td><td>'+stChip(p)+'</td></tr>';}).join(''):'<tr><td colspan="6"><div class="empty">해당하는 장소가 없습니다.</div></td></tr>')+
+      '<td>'+ckDots(p)+'</td><td>'+(wallOk(p)?'<span class="small">'+p.wall+'/'+p.dv.length+'대</span>':'<span class="chip warn">'+p.wall+'/'+p.dv.length+'대</span>')+'</td><td>'+stChip(p)+'</td></tr>';}).join(''):'<tr><td colspan="7"><div class="empty">해당하는 장소가 없습니다.</div></td></tr>')+
     '</tbody></table></div></div>';
-  html+='<div class="card"><div class="hd"><h2>설치 기준 7개 항목</h2><span class="note">현장에서 체크하고 사진 · 메모를 남깁니다</span></div><div class="grid g3">'+
-    CHECK.map(function(c,i){return '<div style="display:flex;gap:10px"><span class="chip acc" style="width:26px;justify-content:center;padding:0">'+(i+1)+'</span><div><b style="font-size:14.5px">'+c+'</b><div class="small muted">'+CHECK_SUB[i]+'</div></div></div>';}).join('')+'</div></div>';
+  html+='<div class="card"><div class="hd"><h2>설치 기준 7개 항목</h2><span class="note">계약서 v26 문구 · 현장에서 체크하고 사진 · 메모를 남깁니다</span></div><div class="grid g3">'+
+    CHECK.map(function(c,i){return '<div style="display:flex;gap:10px"><span class="chip acc" style="width:26px;justify-content:center;padding:0;flex:none">'+(i+1)+'</span><div><b style="font-size:14.5px">'+c+'</b><div class="small muted">'+CHECK_SUB[i]+'</div></div></div>';}).join('')+
+    '<div style="display:flex;gap:10px"><span class="chip warn" style="width:26px;justify-content:center;padding:0;flex:none">+</span><div><b style="font-size:14.5px">벽면 고정 '+WALL+'~70%</b><div class="small muted">계약서의 별도 기준 — 시안은 설치 대수 가운데 벽에 고정한 대수 비율로 봅니다(무엇의 비율인지 계약서 확인 필요)</div></div></div></div></div>';
   return html;
 }
-function ckDots(p){return '<span class="ck" aria-label="설치 기준 7개 항목">'+CHECK.map(function(c,i){var cls=p.lc==null?'o':(p.fail.indexOf(i)>=0||(i===3&&p.off))?'x':'y';return '<i class="'+cls+'" title="'+c+'">'+(cls==='y'?'✓':cls==='x'?'!':'')+'</i>';}).join('')+'</span>';}
+function ckDots(p){return '<span class="ck" aria-label="설치 기준 7개 항목">'+CHECK.map(function(c,i){var cls=p.lc==null?'o':(p.fail.indexOf(i)>=0||(i===3&&p.off)||(i===6&&!p.posts))?'x':'y';return '<i class="'+cls+'" title="'+c+'">'+(cls==='y'?'✓':cls==='x'?'!':'')+'</i>';}).join('')+'</span>';}
 
 function vMap(){
   var inst=P.filter(function(p){return p.st>=2;});
@@ -615,76 +662,99 @@ function vMap(){
     '<p><b>종합 지수</b>는 측정기 화면과 같은 0~99 기준이며, 지금 측정값이 없으면 최근 하루 평균을 보여 줍니다.</p>'+
     '<p style="margin:10px 0">'+[['good','90 이상 좋음'],['ok','80~89 보통'],['bad','50~79 나쁨'],['vbad','49 이하 매우나쁨']].map(function(x){return '<span class="chip" style="margin:0 4px 4px 0"><i class="dot" style="background:var(--'+x[0]+')"></i>'+x[1]+'</span>';}).join('')+'</p>'+
     '<p><b>지도의 점</b>은 담당자가 찍은 매장 자리이고, 찍지 않은 장소는 시·군·구 중심에 표시됩니다.</p></div></div></div>';
-  html+='<div class="card"><div class="hd"><h2>'+(selR?esc(selR)+' ':'')+'기기 현황</h2><span class="note">설치 장소 '+list.length+'곳</span></div><div class="tw"><table><thead><tr><th>장소</th><th>종합 지수</th><th>측정</th><th class="n">기기</th><th class="n">접속 중</th><th>지도 자리</th><th>상태</th></tr></thead><tbody>'+
-    (list.length?list.map(function(p){return '<tr data-place="'+p.id+'"><td>'+placeCell(p)+'</td><td>'+idxInline(avg(p))+'</td><td class="small muted">'+(avg(p)==null?'—':p.live?'방금 측정':'최근 하루 평균')+'</td><td class="n">'+p.dv.length+'</td><td class="n">'+(p.off?'<span style="color:var(--crit-ink)">'+on(p)+'</span>':on(p))+'</td><td class="small">'+(p.pin?'<span class="row" style="gap:5px">'+ic('pin','s')+'찍은 자리</span>':'<span class="muted">시·군·구 중심</span>')+'</td><td>'+stChip(p)+'</td></tr>';}).join(''):'<tr><td colspan="7"><div class="empty">이 지역에는 설치된 장소가 없습니다.</div></td></tr>')+
+  html+='<div class="card"><div class="hd"><h2>'+(selR?esc(selR)+' ':'')+'기기 현황</h2><span class="note">설치 장소 '+list.length+'곳</span></div><div class="tw"><table><thead><tr><th>장소</th><th>방식</th><th>종합 지수</th><th>측정</th><th class="n">기기</th><th class="n">접속 중</th><th>지도 자리</th><th>상태</th></tr></thead><tbody>'+
+    (list.length?list.map(function(p){return '<tr data-place="'+p.id+'"><td>'+placeCell(p)+'</td><td>'+modeChip(p)+'</td><td>'+idxInline(avg(p))+'</td><td class="small muted">'+(avg(p)==null?'—':p.live?'방금 측정':'최근 하루 평균')+'</td><td class="n">'+p.dv.length+'</td><td class="n">'+(p.off?'<span style="color:var(--crit-ink)">'+on(p)+'</span>':on(p))+'</td><td class="small">'+(p.pin?'<span class="row" style="gap:5px">'+ic('pin','s')+'찍은 자리</span>':'<span class="muted">시·군·구 중심</span>')+'</td><td>'+stChip(p)+'</td></tr>';}).join(''):'<tr><td colspan="8"><div class="empty">이 지역에는 설치된 장소가 없습니다.</div></td></tr>')+
     '</tbody></table></div></div>';
   return html;
 }
 
-function vPartners(){
-  var html='<div class="grid g2">'+BPS.map(function(b,bi){var ps=P.filter(function(p){return p.bp===bi;}),op=ps.filter(function(p){return p.st>=3;}),okn=op.filter(meets).length;
-    return '<div class="card bpc"><div class="bph"><span class="av">'+esc(b.ab.slice(0,2))+'</span><div><b>'+esc(b.name)+'</b><div class="small muted">'+b.r+' · 사업 파트너 계약 '+(b.st==='승인'?'<span style="color:var(--pass-ink)">승인</span>':'<span style="color:var(--warn-ink)">'+b.st+'</span>')+'</div></div><span class="chip bp" style="margin-left:auto">BP</span></div>'+
-      '<div class="stats"><div><b>'+op.length+'</b><span>운영 장소</span></div><div><b>'+ps.reduce(function(s,p){return s+nDev(p);},0)+'</b><span>설치 기기</span></div><div><b>'+(op.length?pct(okn,op.length)+'%':'—')+'</b><span>기준 충족</span></div><div><b>'+ps.filter(function(p){return p.st<2;}).length+'</b><span>계약 · 영업 중</span></div></div>'+
-      '<div class="splist">'+(b.sps.length?b.sps.map(function(s){var sp=ps.filter(function(p){return p.sp===s.n;});return '<div><span class="av">'+s.n.slice(0,1)+'</span><span>'+s.n+' <span class="chip spb">SP</span>'+(s.st!=='승인'?' <span class="chip acc">'+s.st+'</span>':'')+'</span><span class="small muted">장소 '+sp.length+' · 기기 '+sp.reduce(function(a,p){return a+nDev(p);},0)+'</span><span class="small">'+(sp.filter(function(p){return p.lc>CYCLE||p.off;}).length?'<span class="chip crit">확인 필요</span>':'')+'</span></div>';}).join(''):'<div style="display:block" class="small muted">아직 소속 SP 가 없습니다. 계약 서명 뒤 SP 를 등록할 수 있습니다.</div>')+'</div></div>';}).join('')+'</div>';
-  html+='<div class="card fine"><p>BP 와 SP 는 모두 총판과 계약합니다. SP 계약서에는 소속 BP 를 함께 적고, 가입 뒤 포털에서 계약서를 전자 서명해야 영업 포털과 코드가 열립니다.</p><p><b>모집만으로 생기는 보상은 없습니다.</b> 보상은 실제 계약 · 설치 · 인수 · 가동 기록에서만 생깁니다.</p></div>';
+function vStock(){
+  var sk=stock();
+  var html='<div class="flow">'+
+    '<div><span>총판 발주</span><b>'+sk.order+'<small class="muted" style="font-size:13px;font-weight:600"> 대</small></b><em>최소 물량 '+(T('moq')?TERMS.moq+'대':M)+' 이상 · 공급사 명의 결제</em></div>'+
+    '<div><span>BP 공급</span><b>'+sk.toBP+'<small class="muted" style="font-size:13px;font-weight:600"> 대</small></b><em>BP 는 최소 물량 없음</em></div>'+
+    '<div><span>설치</span><b>'+sk.per.reduce(function(s,x){return s+x.inst;},0)+'<small class="muted" style="font-size:13px;font-weight:600"> 대</small></b><em>A · B · 선택 기간</em></div>'+
+    '<div><span>총판 남은 재고</span><b>'+sk.left+'<small class="muted" style="font-size:13px;font-weight:600"> 대</small></b><em>BP 재고는 아래</em></div></div>';
+  html+='<div class="card"><div class="hd"><h2>BP별 재고</h2><span class="note">공급 받은 기기 − 설치 − SP 영업용</span></div><div class="tw"><table><thead><tr><th>BP</th><th class="n">공급 받음</th><th class="n">설치</th><th class="n">SP 영업용</th><th class="n">BP 재고</th><th>공급 할인율</th><th class="n">공급 단가</th></tr></thead><tbody>'+
+    BPS.map(function(b,bi){var x=sk.per[bi],d=T('bpDisc')&&b.order?TERMS.bpDisc[bi]:null;return '<tr><td><b>'+esc(b.name)+'</b></td><td class="n">'+b.order+'</td><td class="n">'+x.inst+'</td><td class="n">'+x.free+'</td><td class="n">'+(b.order?(x.left<3?'<span class="chip warn">'+x.left+'</span>':x.left):'—')+'</td><td>'+(d==null?(b.order?M:'—'):'정가의 '+d+'% 할인')+'</td><td class="n">'+(d==null?(b.order?M:'—'):won(PRICE*(1-d/100)))+'</td></tr>';}).join('')+
+    '</tbody></table></div><p class="fine" style="margin-top:10px">BP 공급 할인율은 정가 '+won(PRICE)+'(부가세 포함) 기준으로 총판이 '+(T('bpRange')?TERMS.bpRange[0]+'~'+TERMS.bpRange[1]+'% 범위 안에서':'계약서 범위 안에서')+' 정합니다.</p></div>';
+  html+='<div class="card"><div class="hd"><h2>SP 영업용 기기</h2><span class="note">위촉 계약일부터 '+FREE_D+'일 무상 지원 · 공간주 매입 전에는 공급사 자산</span></div><div class="tw"><table><thead><tr><th>SP</th><th>소속</th><th>시리얼</th><th>무상 기간</th></tr></thead><tbody>'+
+    BPS.reduce(function(a,b){return a.concat(b.sps.filter(function(s){return s.free!=null;}).map(function(s,i){return {s:s,b:b,i:i};}));},[]).map(function(x,k){var l=FREE_D-x.s.free;return '<tr><td>'+x.s.n+' <span class="chip spb">SP</span></td><td class="small">'+esc(x.b.name)+'</td><td class="small muted">KW-WF-2026-00'+String(k+11)+'</td><td>'+(l>=0?(l<=5?'<span class="chip warn">D-'+l+'</span>':'<span class="muted">D-'+l+'</span>'):'<span class="chip">끝남 · '+(-l)+'일</span>')+'</td></tr>';}).join('')+
+    '</tbody></table></div><p class="fine" style="margin-top:10px">무상 기간이 끝난 뒤 반납 · 구매 · 연장 중 무엇으로 하는지는 계약서에 없습니다.</p></div>';
   return html;
 }
 
-/* 수당: 금액은 계약서 요율로 계산 — 시안에는 요율이 없으므로 건수 · 대수 · 상태만 */
+function vPartners(){
+  var html='<div class="grid g2">'+BPS.map(function(b,bi){var ps=P.filter(function(p){return p.bp===bi;}),ins=ps.filter(function(p){return p.st>=2;}),okn=ins.filter(meets).length,left=365-b.age;
+    return '<div class="card bpc"><div class="bph"><span class="av">'+esc(b.ab.slice(0,2))+'</span><div><b>'+esc(b.name)+'</b><div class="small muted">'+b.r+' · BP 계약 '+(b.st==='승인'?'<span style="color:var(--pass-ink)">승인</span> · 1년 · 만료 '+(left<=30?'<span style="color:var(--warn-ink)">D-'+left+'</span>':'D-'+left):'<span style="color:var(--warn-ink)">'+b.st+'</span>')+'</div></div><span class="chip bp" style="margin-left:auto">BP</span></div>'+
+      '<div class="stats"><div><b>'+ps.filter(function(p){return p.st===3;}).length+'</b><span>A 관리 (2년)</span></div><div><b>'+ps.filter(function(p){return p.st===4;}).length+'</b><span>B 매입</span></div><div><b>'+(ins.length?pct(okn,ins.length)+'%':'—')+'</b><span>기준 충족</span></div><div><b>'+(T('mgmt')&&b.order?TERMS.mgmt[bi]+'%':b.order?'<span class="masked" style="font-size:14px">계약서</span>':'—')+'</b><span>관리수수료 (연)</span></div></div>'+
+      '<div class="splist">'+(b.sps.length?b.sps.map(function(s){var sp=ps.filter(function(p){return p.sp===s.n;});return '<div><span class="av">'+s.n.slice(0,1)+'</span><span>'+s.n+' <span class="chip spb">SP</span>'+(s.st!=='승인'?' <span class="chip acc">'+s.st+'</span>':'')+'</span><span class="small muted">장소 '+sp.length+' · 기기 '+sp.reduce(function(a,p){return a+nDev(p);},0)+'</span><span class="small">'+(sp.filter(function(p){return p.lc>CYCLE||p.off||(p.st>=2&&!p.posts);}).length?'<span class="chip crit">확인 필요</span>':'')+'</span></div>';}).join(''):'<div style="display:block" class="small muted">아직 소속 SP 가 없습니다. 계약 서명 뒤 SP 를 위촉할 수 있습니다.</div>')+'</div></div>';}).join('')+'</div>';
+  html+='<div class="card fine"><p>총판대리점 ↔ BP(1년) · BP ↔ SP(위촉) 계약입니다. SP 영업수수료는 소속 BP 가 줍니다. SP 는 공간주에게 계약을 안내 · 확인하고 설치할 뿐 어떤 대금도 직접 받지 않습니다.</p><p><b>모집만으로 생기는 보상은 없습니다.</b> 보상은 실제 계약 · 설치 · 매입 · 가동 기록에서만 생깁니다.</p></div>';
+  return html;
+}
+
+/* 정산 — 계약서 v26: 총판 → 공급사(초도 발주) · BP → 총판(공급 대금 · 설치 지원비) · 총판 → BP(관리수수료) · BP → SP(5% · 10%) · 공간주 → 공급사(매입) */
 function ledger(){
   var L=[], D=['11/30','11/29','11/28','11/27','11/26','11/25','11/22','11/20','11/18','11/14'];
-  P.forEach(function(p,i){ if(p.st<2) return; var dn=p.dv.length, d=D[i%D.length];
-    var s=p.st===2?'발생':(i%3===0?'확정':'지급');
-    L.push({d:d,p:p,ty:'계약 수당',to:p.sp+' · SP',w:'총판',u:dn,s:s});
-    L.push({d:d,p:p,ty:'설치비',to:p.sp+' · SP',w:'총판',u:dn,s:s});
-    if(p.acq){ var s2=p.acq.ok?(p.acq.d>30?'지급':'확정'):'확정 대기';
-      L.push({d:d,p:p,ty:'영업 수수료',to:bpOf(p).name,w:'총판',u:dn,s:s2});
-      L.push({d:d,p:p,ty:'판매 인센티브',to:p.sp+' · SP',w:'총판 (BP 몫 가운데)',u:dn,s:s2}); }
+  var amt=function(f){return TERMS?f():null;};
+  L.push({d:'10/02',who:'총판 → 공급사',kind:'줌',ty:'초도 발주 대금',to:'공급사',u:ORDER,s:'지급',a:amt(function(){return ORDER*PRICE*(1-TERMS.dDisc/100);})});
+  BPS.forEach(function(b,bi){ if(!b.order) return;
+    L.push({d:D[(bi*3)%D.length],who:'BP → 총판',kind:'받음',ty:'BP 공급 대금',to:b.name,u:b.order,s:'지급',a:amt(function(){return b.order*PRICE*(1-TERMS.bpDisc[bi]/100);})});
+    L.push({d:'12/31 예정',who:'총판 → BP',kind:'줌',ty:'BP 관리수수료 (연)',to:b.name,u:P.filter(function(p){return p.bp===bi&&p.st===3;}).reduce(function(s,p){return s+p.dv.length;},0),s:'발생',a:null,note:'관리 대수에 따라 연 0~10% — 무엇의 %인지 계약서 확인 필요'}); });
+  P.forEach(function(p,i){ if(p.st<2) return; var dn=p.dv.length, d=D[i%D.length], b=bpOf(p);
+    if(p.sup) L.push({d:d,p:p,who:'BP → 총판',kind:'받음',ty:'설치 지원비',to:b.name,u:dn,s:p.st===2?'발생':'지급',a:amt(function(){return dn*TERMS.inst;}),note:'부가세 별도'});
+    L.push({d:d,p:p,who:'BP → SP',kind:'참고',ty:'SP 1단계 수수료',to:p.sp+' · SP',u:dn,s:!p.posts?'보류':p.st===2&&p.ins<10?'확정':'지급',a:amt(function(){return dn*PRICE*TERMS.sp1/100;}),note:!p.posts?'커뮤니티 등록 전':''});
+    if(p.st===4){ var w=p.acq.d<=WITHDRAW;
+      L.push({d:d,p:p,who:'공간주 → 공급사',kind:'참고',ty:'기기 매입 대금',to:'공급사',u:dn,s:w?'확정 대기':'지급',a:dn*PRICE,note:p.acq.pay});
+      L.push({d:d,p:p,who:'BP → SP',kind:'참고',ty:'SP 2단계 수수료',to:p.sp+' · SP',u:dn,s:w?'확정 대기':(p.acq.d>40?'지급':'확정'),a:amt(function(){return dn*PRICE*TERMS.sp2/100;})}); }
   });
   return L.sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:0;});
 }
 var payF='all';
 function vPayouts(){
-  var L=ledger(), st=['발생','확정 대기','확정','지급'];
-  var c={}; st.forEach(function(s){c[s]=L.filter(function(x){return x.s===s;});});
-  var html='<div class="flow">'+st.map(function(s,i){var em=['계약 · 설치를 마친 장소','인수 뒤 청약 철회 기간','지급일을 기다림','이체 완료'][i];return '<div><span>'+s+'</span><b>'+c[s].length+'<small class="muted" style="font-size:13px;font-weight:600"> 건</small></b><em>'+em+' · '+c[s].reduce(function(a,x){return a+x.u;},0)+'대분</em></div>';}).join('')+'</div>';
-  var rows=L.filter(function(x){return (payF==='all'||x.s===payF)&&match(x.p);});
-  html+='<div class="card"><div class="hd"><h2>수당 내역</h2><span class="note">누가 · 언제 · 누구에게 · 어느 단계인지</span><button class="r btn sm" type="button" data-toast="CSV 내려받기 — 시안이라 파일을 만들지 않습니다">CSV</button></div>'+
-    '<div class="seg" id="payf" style="margin-bottom:12px"><button type="button" data-pay="all" aria-pressed="'+(payF==='all')+'">전체 '+L.length+'</button>'+st.map(function(s){return '<button type="button" data-pay="'+s+'" aria-pressed="'+(payF===s)+'">'+s+' '+c[s].length+'</button>';}).join('')+'</div>'+
-    '<div class="tw"><table><thead><tr><th>날짜</th><th>장소</th><th>종류</th><th>받는 사람</th><th>주는 곳</th><th class="n">기기</th><th class="n">금액</th><th>단계</th></tr></thead><tbody>'+
-    rows.map(function(x){var cl={'발생':'','확정 대기':'warn','확정':'acc','지급':'pass'}[x.s];return '<tr data-place="'+x.p.id+'"><td class="small muted">'+x.d+'</td><td><span class="pname">'+esc(x.p.n)+'</span></td><td>'+x.ty+'</td><td class="small">'+esc(x.to)+'</td><td class="small muted">'+x.w+'</td><td class="n">'+x.u+'</td><td class="n masked" title="계약서 요율로 계산 — 시안에는 비움">₩ ••••</td><td><span class="chip '+cl+'">'+x.s+'</span></td></tr>';}).join('')+
+  var L=ledger(), kinds=['받음','줌','참고'];
+  var sum=function(k){var r=L.filter(function(x){return x.kind===k;});return {n:r.length,a:r.reduce(function(s,x){return s+(x.a||0);},0),has:r.some(function(x){return x.a!=null;})};};
+  var cards=[['받을 돈','받음','BP 공급 대금 · 설치 지원비'],['줄 돈','줌','초도 발주 · BP 관리수수료'],['산하 수수료 (BP → SP)','참고','SP 1단계 · 2단계'],['매입 대금 (공간주 → 공급사)','참고','공급사 명의 · 카드 / 계좌 입금']];
+  var html='<div class="flow">'+cards.map(function(c,i){var r=L.filter(function(x){return x.kind===c[1]&&(i<2||(i===2?x.who==='BP → SP':x.who==='공간주 → 공급사'));}),a=r.reduce(function(s,x){return s+(x.a||0);},0),has=r.some(function(x){return x.a!=null;});
+    return '<div><span>'+c[0]+'</span><b style="font-size:20px">'+(has?won(a):r.length+'건')+'</b><em>'+c[2]+(has?' · '+r.length+'건':'')+'</em></div>';}).join('')+'</div>';
+  var rows=L.filter(function(x){return (payF==='all'||x.kind===payF||x.s===payF)&&(!x.p||match(x.p));});
+  var cl={'발생':'','보류':'warn','확정 대기':'warn','확정':'acc','지급':'pass'};
+  html+='<div class="card"><div class="hd"><h2>정산 내역</h2><span class="note">누가 누구에게 · 무엇을 · 어느 단계인지</span><button class="r btn sm" type="button" data-toast="CSV 내려받기 — 시안이라 파일을 만들지 않습니다">CSV</button></div>'+
+    '<div class="seg" style="margin-bottom:12px"><button type="button" data-pay="all" aria-pressed="'+(payF==='all')+'">전체 '+L.length+'</button>'+kinds.map(function(k){return '<button type="button" data-pay="'+k+'" aria-pressed="'+(payF===k)+'">'+(k==='참고'?'산하 · 매입':k==='받음'?'받을 돈':'줄 돈')+' '+L.filter(function(x){return x.kind===k;}).length+'</button>';}).join('')+'<button type="button" data-pay="보류" aria-pressed="'+(payF==='보류')+'">보류 '+L.filter(function(x){return x.s==='보류';}).length+'</button></div>'+
+    '<div class="tw"><table><thead><tr><th>날짜</th><th>흐름</th><th>종류</th><th>장소 · 대상</th><th class="n">기기</th><th class="n">금액</th><th>단계</th></tr></thead><tbody>'+
+    rows.map(function(x){return '<tr'+(x.p?' data-place="'+x.p.id+'"':'')+'><td class="small muted">'+x.d+'</td><td><span class="chip '+(x.kind==='받음'?'pass':x.kind==='줌'?'crit':'')+'">'+x.who+'</span></td><td>'+x.ty+(x.note?'<div class="small muted">'+esc(x.note)+'</div>':'')+'</td><td><span class="pname">'+esc(x.p?x.p.n:x.to)+(x.p?'<small>'+esc(x.to)+'</small>':'')+'</span></td><td class="n">'+x.u+'</td><td class="n">'+(x.a!=null?won(x.a):'<span class="masked">₩ ••••</span>')+'</td><td><span class="chip '+cl[x.s]+'">'+x.s+'</span></td></tr>';}).join('')+
     '</tbody></table></div></div>';
-  html+='<div class="grid g2"><div class="card"><div class="hd"><h2>인수 결제 확인</h2><span class="note">대금은 총판 명의로만 받습니다 · 원화 카드 · 현금(계좌 입금)</span></div>'+
-    '<div class="tw"><table><thead><tr><th>장소</th><th>결제</th><th>청약 철회</th><th></th></tr></thead><tbody>'+
-    P.filter(function(p){return p.acq;}).sort(function(a,b){return (a.acq.ok-b.acq.ok)||(b.acq.d-a.acq.d);}).map(function(p){var left=WITHDRAW-p.acq.d;
-      return '<tr data-place="'+p.id+'"><td><span class="pname">'+esc(p.n)+'<small>'+p.dv.length+'대 · '+esc(bpOf(p).ab)+' BP</small></span></td><td class="small">'+p.acq.pay+' · '+p.acq.d+'일 전</td><td>'+(p.acq.ok?'<span class="chip pass">확정됨</span>':left>0?'<span class="chip warn">D-'+left+'</span>':'<span class="chip acc">기간 지남</span>')+'</td><td class="n">'+(!p.acq.ok&&left<=0?'<button class="btn sm pri" type="button" data-toast="인수를 확정했습니다 — 시안이라 저장하지 않습니다">확정</button>':'')+'</td></tr>';}).join('')+
-    '</tbody></table></div><p class="fine" style="margin-top:10px">확정하면 BP 영업 수수료와 SP 판매 인센티브가 ‘확정’으로 넘어갑니다. 철회 기간 '+WITHDRAW+'일은 시안 예시값입니다 — 실제는 계약서 기준.</p></div>'+
-    '<div class="card"><div class="hd"><h2>수당 종류</h2></div><div class="fine">'+
-    '<p><b>계약 수당 · 설치비</b> — SP 가 장소 계약을 등록하고 설치를 마치면 총판이 기기 대수만큼 줍니다. 매장이 공간만 제공해도 생깁니다.</p>'+
-    '<p><b>영업 수수료</b> — 매장이 기기를 인수하면 총판이 BP 에게 줍니다.</p>'+
-    '<p><b>판매 인센티브</b> — BP 몫 가운데 일부를 총판이 SP 에게 직접 줍니다.</p>'+
-    '<p style="margin-top:10px">금액 칸은 계약서의 요율로 채워집니다. 이 시안에는 요율 · 금액을 넣지 않았습니다.</p></div></div></div>';
+  html+='<div class="grid g2"><div class="card"><div class="hd"><h2>기기 매입(B) 결제 확인</h2><span class="note">공급사 명의 계좌 입금 또는 카드만 · 가상자산 안 받음</span></div>'+
+    '<div class="tw"><table><thead><tr><th>장소</th><th>결제</th><th>청약 철회 ('+WITHDRAW+'일)</th></tr></thead><tbody>'+
+    P.filter(function(p){return p.st===4;}).sort(function(a,b){return a.acq.d-b.acq.d;}).map(function(p){var left=WITHDRAW-p.acq.d;
+      return '<tr data-place="'+p.id+'"><td><span class="pname">'+esc(p.n)+'<small>'+p.dv.length+'대 · '+won(p.dv.length*PRICE)+' · '+esc(bpOf(p).ab)+' BP</small></span></td><td class="small">'+p.acq.pay+' · '+p.acq.d+'일 전</td><td>'+(left>=0?'<span class="chip warn">D-'+left+'</span>':'<span class="chip pass">지남 · 확정</span>')+'</td></tr>';}).join('')+
+    '</tbody></table></div><p class="fine" style="margin-top:10px">완납일부터 공간주가 하루 '+HOST_B+' WLBN/대 전액을 받습니다. SP 2단계 수수료는 시안에서 철회 기간이 지난 뒤 확정으로 봅니다(계약서는 「대금 납부 완료 시」).</p></div>'+
+    '<div class="card"><div class="hd"><h2>수수료 · 지원비 기준</h2></div><div class="fine">'+
+    '<p><b>SP 1단계</b> — 신규 공간주 계약 · 설치 · 커뮤니티 등록을 마치면 판매가의 '+(T('sp1')?TERMS.sp1+'%':M)+' (BP 가 지급)</p>'+
+    '<p><b>SP 2단계</b> — 공간주가 기기를 매입(B)하고 공급사 명의로 완납하면 판매가의 '+(T('sp2')?TERMS.sp2+'%':M)+' 추가 · A 를 고르면 없음</p>'+
+    '<p><b>설치 지원비</b> — BP 요청으로 총판이 설치하면 대당 '+(T('inst')?won(TERMS.inst):M)+' (부가세 별도, BP 가 총판에)</p>'+
+    '<p><b>BP 관리수수료</b> — 관리 대수에 따라 연 '+(T('mgmtRange')?TERMS.mgmtRange[0]+'~'+TERMS.mgmtRange[1]+'%':M)+' (총판이 BP 에)</p>'+
+    '<p style="margin-top:10px">'+(TERMS?'금액은 정가 '+won(PRICE)+' 기준 계산 — 실제 판매가 · 협의가로 달라집니다.':'파트너 요율 · 금액은 이 시안에 넣지 않았습니다(내부판에만).')+'</p></div></div></div>';
   return html;
 }
 
 function vWlbn(){
-  var ps=P.filter(function(p){return p.st>=3&&match(p);});
-  var sp=ps.filter(function(p){return p.m==='공간';}), aq=ps.filter(function(p){return p.m==='인수';});
-  var tot=[0,0,0], tA=0;
-  sp.forEach(function(p){var w=on(p)*PER_DAY;p.sh.forEach(function(r,i){tot[i]+=w*r/100;});});
-  aq.forEach(function(p){tA+=on(p)*PER_DAY;});
-  var col=['var(--accent)','var(--bp)','var(--ok)'];
+  var ps=P.filter(function(p){return p.st>=2&&match(p);});
+  var tot={host:0,bp:0,dist:0,known:true}; ps.forEach(function(p){var s=share(p);if(s.host)tot.host+=s.host;if(s.bp==null||s.dist==null)tot.known=false;else{tot.bp+=s.bp;tot.dist+=s.dist;}});
+  var col={host:'var(--accent)',bp:'var(--bp)',dist:'var(--ok)'};
   var html='<div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))">'+
-    [['점주 몫 (공간 제공)',tot[0]],['BP 몫',tot[1]],['총판 몫',tot[2]],['인수 매장 (그대로)',tA]].map(function(x){return '<div class="kpi"><div class="l">'+x[0]+'</div><div class="v">'+fmt(Math.round(x[1]*10)/10)+'<small>WLBN</small></div><div class="s">어제 하루 · 예시</div></div>';}).join('')+'</div>';
-  html+='<div class="card"><div class="hd"><h2>공간만 제공한 장소</h2><span class="note">기기 WLBN 을 점주 · BP · 총판이 나눠 받습니다 · 비율은 장소별 협의</span></div>'+
-    '<div class="legend" style="margin-bottom:10px"><span><i class="sw" style="background:'+col[0]+'"></i>점주</span><span><i class="sw" style="background:'+col[1]+'"></i>BP</span><span><i class="sw" style="background:'+col[2]+'"></i>총판</span></div>'+
-    '<div class="tw"><table><thead><tr><th>장소</th><th class="n">접속 기기</th><th class="n">어제 받은 양</th><th>나누기 (협의값 · 예시)</th><th>점주 계정</th></tr></thead><tbody>'+
-    sp.map(function(p){var w=on(p)*PER_DAY;return '<tr data-place="'+p.id+'"><td>'+placeCell(p)+'</td><td class="n">'+on(p)+' / '+p.dv.length+'</td><td class="n">'+w+'</td><td><div class="row" style="gap:10px;flex-wrap:nowrap"><span class="split" style="width:140px">'+p.sh.map(function(r,i){return '<i style="width:'+r+'%;background:'+col[i]+'"></i>';}).join('')+'</span><span class="small muted">'+p.sh.join(' · ')+'</span></div></td><td>'+(p.own?'<span class="chip pass">연결됨</span>':'<span class="chip warn">연결 안 됨</span>')+'</td></tr>';}).join('')+
+    [['공간주','host'],['BP','bp'],['총판','dist']].map(function(x){var v=x[1]==='host'||tot.known?fmt(tot[x[1]]):null;return '<div class="kpi"><div class="l"><i class="sw" style="background:'+col[x[1]]+'"></i>'+x[0]+'</div><div class="v">'+(v==null?'<span class="masked" style="font-size:20px">계약서</span>':v+'<small>WLBN</small>')+'</div><div class="s">어제 하루 · 접속 기기 기준</div></div>';}).join('')+
+    '<div class="kpi"><div class="l">합계</div><div class="v">'+fmt(ps.reduce(function(s,p){return s+on(p)*TOTAL;},0))+'<small>WLBN</small></div><div class="s">접속 기기 × '+TOTAL+'</div></div></div>';
+  html+='<div class="card"><div class="hd"><h2>장소별 하루 몫</h2><span class="note">정상 가동 기기 한 대 하루 '+TOTAL+' WLBN</span></div>'+
+    '<div class="legend" style="margin-bottom:10px"><span><i class="sw" style="background:'+col.host+'"></i>공간주</span><span><i class="sw" style="background:'+col.bp+'"></i>BP</span><span><i class="sw" style="background:'+col.dist+'"></i>총판</span><span><i class="sw" style="background:var(--line-2)"></i>계약서 기준(가림)</span></div>'+
+    '<div class="tw"><table><thead><tr><th>장소</th><th>방식</th><th class="n">접속 기기</th><th class="n">공간주</th><th class="n">BP</th><th class="n">총판</th><th>나누기</th><th>공간주 계정</th></tr></thead><tbody>'+
+    ps.sort(function(a,b){return a.st-b.st;}).map(function(p){var s=share(p),o=on(p),tt=o*TOTAL||1;
+      var seg=[['host',s.host],['bp',s.bp],['dist',s.dist]], known=s.bp!=null&&s.dist!=null;
+      var bar=known?seg.map(function(x){return x[1]?'<i style="width:'+(x[1]/tt*100)+'%;background:'+col[x[0]]+'"></i>':'';}).join(''):(s.host?'<i style="width:'+(s.host/tt*100)+'%;background:'+col.host+'"></i>':'')+(s.rest?'<i style="width:'+(s.rest/tt*100)+'%;background:var(--line-2)"></i>':'');
+      var cell=function(v,h){return v==null?(h?'<span class="small muted">BP 와 협의</span>':M):v===0?'<span class="faint">0</span>':v;};
+      return '<tr data-place="'+p.id+'"><td>'+placeCell(p)+'</td><td>'+modeChip(p)+'</td><td class="n">'+o+' / '+p.dv.length+'</td><td class="n">'+cell(s.host,1)+'</td><td class="n">'+cell(s.bp)+'</td><td class="n">'+cell(s.dist)+'</td><td>'+(o?'<span class="split" style="width:130px">'+bar+'</span>':'<span class="faint small">접속 기기 없음</span>')+'</td><td>'+(p.own?'<span class="chip pass">연결됨</span>':'<span class="chip warn">연결 안 됨</span>')+'</td></tr>';}).join('')+
     '</tbody></table></div></div>';
-  html+='<div class="card"><div class="hd"><h2>기기를 인수한 매장</h2><span class="note">기기 보상을 매장이 그대로 받습니다</span></div><div class="tw"><table><thead><tr><th>장소</th><th class="n">접속 기기</th><th class="n">어제 받은 양</th><th>점주 계정</th></tr></thead><tbody>'+
-    aq.map(function(p){return '<tr data-place="'+p.id+'"><td>'+placeCell(p)+'</td><td class="n">'+on(p)+' / '+p.dv.length+'</td><td class="n">'+on(p)*PER_DAY+'</td><td>'+(p.own?'<span class="chip pass">연결됨</span>':'<span class="chip warn">연결 안 됨</span>')+'</td></tr>';}).join('')+
-    '</tbody></table></div></div>';
-  html+='<div class="card fine"><p>설치 · 인수 뒤에는 총판과 BP 가 장소별로 협의해 나눌 수 있습니다. 점주가 웰비안즈 회원 계정을 장소에 연결해야 본사 활동 보상도 받습니다.</p><p>받은 양은 수량(WLBN)으로만 보여 주며 원화로 바꿔 적지 않습니다. <b>WLBN 가격이나 수익은 약속하지 않습니다. 보상의 지급량과 가치는 보장되지 않습니다.</b></p></div>';
+  html+='<div class="card fine"><p><b>선택 기간(1개월차)</b> — 공간주 하루 '+HOST_M1+' WLBN/대, 나머지는 '+(T('wD')?'총판 '+TERMS.wD:'총판(계약서 기준)')+'. <b>A 공간 제공</b> — 2년 동안 '+(T('wD')?'총판 '+TERMS.wD+' · BP '+TERMS.wB:'총판 · BP 가 계약서 기준으로')+' 받고, 공간주 몫은 담당 BP 와 따로 협의합니다. <b>B 기기 매입</b> — 완납일부터 공간주가 '+HOST_B+' WLBN/대 전액.</p><p>접속이 끊긴 기기는 몫을 계산하지 않습니다. 받은 양은 수량(WLBN)으로만 보여 주며 원화로 바꿔 적지 않습니다. <b>WLBN 가격이나 수익은 약속하지 않습니다. 보상의 지급량과 가치는 보장되지 않습니다.</b></p></div>';
   return html;
 }
 
@@ -702,26 +772,33 @@ function metrics(v,seed){
   return [['미세먼지',r(8,16,1)+bad,'µg/m³',bad<8?'good':bad<20?'ok':'bad'],['초미세먼지',r(5,12,2)+Math.round(bad*.7),'µg/m³',bad<8?'good':bad<20?'ok':'bad'],['이산화탄소',r(420,520,3)+bad*18,'ppm',bad<6?'good':bad<18?'ok':'bad'],
     ['온도',(r(190,235,4)/10).toFixed(1),'°C','good'],['습도',r(35,52,5),'%','ok'],['VOC',r(80,160,6)+bad*6,'ppb',bad<8?'good':'ok']];
 }
+function contractRows(p){
+  if(p.st===2) return '<dt>방식</dt><dd>선택 기간 · 설치 '+p.ins+'일째 — <b>A/B 선택 D-'+Math.max(0,CHOOSE-p.ins)+'</b> (고르지 않으면 A)</dd><dt>기기 소유</dt><dd>공급사</dd>';
+  if(p.st===3) return '<dt>방식</dt><dd>A 공간 제공 · 2년 유지 · 남은 '+keepLeft(p)+'개월 · 끝나면 반납</dd><dt>중도 반납</dt><dd>'+(p.ins<=30?'설치 30일 안 — 면제':won(retFee(p))+' <span class="small muted">(5만 원 + 5만 원 × '+keepLeft(p)+' ÷ 24)</span>')+(p.ret?' · <span style="color:var(--crit-ink)">요청 접수</span>':'')+'</dd><dt>기기 소유</dt><dd>공급사 · 계약 중 언제든 B 로 전환 가능</dd>';
+  if(p.st===4) return '<dt>방식</dt><dd>B 기기 매입 · '+won(p.dv.length*PRICE)+' (정가 기준)</dd><dt>결제</dt><dd>'+p.acq.pay+' · 공급사 명의 · '+p.acq.d+'일 전 · '+(p.acq.d<=WITHDRAW?'<span style="color:var(--warn-ink)">청약 철회 D-'+(WITHDRAW-p.acq.d)+'</span>':'철회 기간 지남')+'</dd><dt>기기 소유</dt><dd>공간주 · 품질 보증 12개월</dd>';
+  return '<dt>방식</dt><dd>설치 뒤 '+CHOOSE+'일 안에 A/B 선택</dd>';
+}
 function openPlace(id){
-  var p=P[id]; if(!p) return; var b=bpOf(p), a=avg(p), bd=band(a);
-  var h='<div class="dr-top">'+stChip(p)+'<span class="chip">'+esc(p.k)+'</span><span class="chip" title="'+CH[p.ch]+'">'+p.ch+'</span><button class="ib x" type="button" data-close aria-label="닫기">'+ic('x')+'</button></div>';
+  var p=P[id]; if(!p) return; var b=bpOf(p), a=avg(p), bd=band(a), s=share(p);
+  var h='<div class="dr-top">'+stChip(p)+modeChip(p)+'<span class="chip">'+esc(p.k)+'</span><button class="ib x" type="button" data-close aria-label="닫기">'+ic('x')+'</button></div>';
   h+='<div><h2>'+esc(p.n)+'</h2><div class="addr">'+esc(p.r+' '+p.g)+(p.in?' · '+esc(p.in):'')+'</div><div class="pin" style="margin-top:4px">'+ic('pin','s')+(p.pin?'지도 점 = 담당자가 찍은 매장 자리':'지도의 점은 시·군·구 중심의 대략 위치입니다 — 매장 자리를 찍어 주세요')+'</div></div>';
   if(p.st>=2){
     h+='<div class="ipanel" style="--band:'+bd.c+'"><div><div class="lab">실내 공기 종합 지수 (기기 '+p.dv.length+'대 평균)</div><div class="big">'+(a==null?'—':a)+'</div></div><div class="r"><b>'+bd.t+'</b><span class="small muted">'+(a==null?'아직 측정 기록 없음':p.live?'방금 측정':'최근 하루 평균')+'</span></div></div>';
-    h+='<div class="row" style="justify-content:space-between"><b>기기별 지금 값</b><span class="small muted">기기 '+p.dv.length+'대</span></div>';
+    h+='<div class="row" style="justify-content:space-between"><b>기기별 지금 값</b><span class="small muted">기기 '+p.dv.length+'대 · 벽면 고정 '+p.wall+'대</span></div>';
     p.dv.forEach(function(v,i){var offline=i>=on(p), m=offline?null:metrics(v,id*7+i);
       h+='<div class="dev"><div class="dh"><b>기기 '+(i+1)+'</b>'+(offline?'<span class="dot" style="background:var(--vbad)"></span><span class="small" style="color:var(--crit-ink)">접속 끊김</span>':'<span class="dot" style="background:var(--ok)"></span><span class="small muted">접속 중</span>')+(offline?'':idxPill(v))+'</div>'+
         (m?'<div class="mx">'+m.map(function(x){return '<div style="--band:var(--'+x[3]+')"><span>'+x[0]+'</span><b>'+x[1]+'<small>'+x[2]+'</small></b></div>';}).join('')+'</div>':'<div class="small muted">'+(offline?'마지막 데이터 26시간 전 · 전원과 와이파이를 확인하세요':'아직 측정값이 들어오지 않았습니다')+'</div>')+'</div>';});
     h+='<div class="card" style="padding:16px"><div class="hd" style="margin-bottom:6px"><h2 style="font-size:15px">설치 기준 점검</h2><span class="note">'+(p.lc==null?'첫 점검 전':'최근 '+p.lc+'일 전 · 다음 '+(due(p)<0?(-due(p))+'일 지남':'D-'+due(p)))+'</span></div><div class="cklist">'+
-      CHECK.map(function(c,i){var x=p.lc==null?'o':(p.fail.indexOf(i)>=0||(i===3&&p.off))?'x':'y';return '<div><span class="ck"><i class="'+x+'">'+(x==='y'?'✓':x==='x'?'!':'')+'</i></span>'+c+'<span class="st small '+(x==='x'?'':'muted')+'" style="'+(x==='x'?'color:var(--crit-ink)':'')+'">'+(x==='y'?'통과':x==='x'?'미달':'—')+'</span></div>';}).join('')+'</div></div>';
+      CHECK.map(function(c,i){var x=p.lc==null?'o':(p.fail.indexOf(i)>=0||(i===3&&p.off)||(i===6&&!p.posts))?'x':'y';return '<div><span class="ck"><i class="'+x+'">'+(x==='y'?'✓':x==='x'?'!':'')+'</i></span>'+c+'<span class="st small '+(x==='x'?'':'muted')+'" style="'+(x==='x'?'color:var(--crit-ink)':'')+'">'+(x==='y'?'통과':x==='x'?'미달':'—')+'</span></div>';}).join('')+
+      '<div><span class="ck"><i class="'+(wallOk(p)?'y':'x')+'">'+(wallOk(p)?'✓':'!')+'</i></span>벽면 고정 '+WALL+'~70%<span class="st small muted">'+p.wall+'/'+p.dv.length+'대</span></div></div></div>';
   } else {
-    h+='<div class="card" style="padding:16px"><div class="small muted">'+(p.st===0?'영업 중 · 선점 '+(HOLD-p.hold>0?'D-'+(HOLD-p.hold):'끝남')+' · 예정 '+p.plan+'대':'계약 등록됨 · '+(p.m==='인수'?'기기 인수':'공간 제공')+' · '+p.plan+'대 · '+(p.sign?'매장 서명 대기':'설치 일정 잡기'))+'</div></div>';
+    h+='<div class="card" style="padding:16px"><div class="small muted">'+(p.st===0?'영업 중 · 선점 '+(HOLD-p.hold>0?'D-'+(HOLD-p.hold):'끝남')+' · 예정 '+p.plan+'대':'계약 등록됨 · '+p.plan+'대 · '+(p.sign?'공간주 서명 대기':'설치 일정 잡기'))+'</div></div>';
   }
-  h+='<div class="card" style="padding:16px"><div class="hd" style="margin-bottom:10px"><h2 style="font-size:15px">담당 · 계약</h2></div><div class="steps" aria-label="단계 '+STAGES[p.st]+'">'+STAGES.map(function(_,i){return '<i class="'+(i<=p.st?'on':'')+'"></i>';}).join('')+'</div><div class="small muted" style="margin:6px 0 12px">'+STAGES.map(function(s,i){return i===p.st?'<b style="color:var(--ink)">'+s+'</b>':s;}).join(' → ')+'</div>'+
-    '<dl class="kv"><dt>BP</dt><dd>'+esc(b.name)+'</dd><dt>SP</dt><dd>'+esc(p.sp)+'</dd><dt>영업 채널</dt><dd>'+p.ch+' · '+CH[p.ch]+'</dd><dt>계약 방식</dt><dd>'+(p.m?(p.m==='인수'?'기기 인수':'공간만 제공'+(p.ask?' · <span style="color:var(--warn-ink)">총판 승인 대기</span>':'')):'상담 중')+'</dd>'+
-    (p.acq?'<dt>인수 결제</dt><dd>'+p.acq.pay+' · '+p.acq.d+'일 전 · '+(p.acq.ok?'확정':'청약 철회 기간')+'</dd>':'')+
-    (p.st>=3?'<dt>WLBN</dt><dd>어제 '+on(p)*PER_DAY+' WLBN · '+(p.m==='인수'?'매장이 그대로':'점주 · BP · 총판 '+p.sh.join(' · '))+'</dd>':'')+
-    '<dt>점주 계정</dt><dd>'+(p.own?'웰비안즈 계정 연결됨':'<span style="color:var(--warn-ink)">연결 안 됨</span>')+'</dd><dt>커뮤니티</dt><dd>연결된 설치 · 점검 글 '+p.posts+'개</dd></dl></div>';
+  h+='<div class="card" style="padding:16px"><div class="hd" style="margin-bottom:10px"><h2 style="font-size:15px">담당 · 계약</h2></div><div class="steps" aria-label="단계 '+STAGES[p.st]+'">'+STAGES.map(function(_,i){return '<i class="'+(i<=p.st&&!(p.st===4&&i===3)?'on':'')+'"></i>';}).join('')+'</div><div class="small muted" style="margin:6px 0 12px">'+STAGES.map(function(x,i){return i===p.st?'<b style="color:var(--ink)">'+x+'</b>':x;}).join(' → ')+'</div>'+
+    '<dl class="kv"><dt>BP</dt><dd>'+esc(b.name)+'</dd><dt>SP</dt><dd>'+esc(p.sp)+'</dd><dt>영업 채널</dt><dd>'+p.ch+' · '+CH[p.ch]+'</dd>'+contractRows(p)+
+    (p.sup?'<dt>설치 지원</dt><dd>총판 설치 · 지원비 BP 청구</dd>':'')+
+    (s?'<dt>하루 WLBN</dt><dd>공간주 '+(s.host==null?'BP 와 협의':s.host)+' · BP '+(s.bp==null?M:s.bp)+' · 총판 '+(s.dist==null?M:s.dist)+' <span class="small muted">(접속 '+on(p)+'대)</span></dd>':'')+
+    '<dt>공간주 계정</dt><dd>'+(p.own?'웰비안즈 계정 연결됨':'<span style="color:var(--warn-ink)">연결 안 됨</span>')+'</dd><dt>커뮤니티</dt><dd>'+(p.posts?'연결된 설치 · 점검 글 '+p.posts+'개':'<span style="color:var(--warn-ink)">등록 전 — SP 1단계 수수료 보류</span>')+'</dd></dl></div>';
   h+='<div class="row"><button class="btn pri" type="button" data-toast="점검 기록 창이 열립니다 — 시안이라 저장하지 않습니다">'+ic('check','s')+'점검 기록 남기기</button><button class="btn" type="button" data-toast="지도에서 매장 자리를 찍습니다 — 시안이라 저장하지 않습니다">'+ic('pin','s')+'매장 자리 찍기</button><button class="btn" type="button" data-toast="담당 변경은 운영 기록에 남습니다 — 시안이라 저장하지 않습니다">'+ic('users','s')+'담당 변경</button></div>';
   var d=document.getElementById('drawer'); d.innerHTML=h; d.classList.add('on'); d.setAttribute('aria-hidden','false'); document.getElementById('scrim').classList.add('on');
   lastFocus=document.activeElement; d.querySelector('[data-close]').focus();
@@ -730,16 +807,17 @@ var lastFocus=null;
 function closePlace(){var d=document.getElementById('drawer');if(!d.classList.contains('on'))return;d.classList.remove('on');d.setAttribute('aria-hidden','true');document.getElementById('scrim').classList.remove('on');if(lastFocus&&lastFocus.focus)lastFocus.focus();}
 
 /* ───── 그리기 · 이벤트 ───── */
-var R={home:vHome,places:vPlaces,checks:vChecks,map:vMap,partners:vPartners,payouts:vPayouts,wlbn:vWlbn,log:vLog};
+var R={home:vHome,places:vPlaces,checks:vChecks,map:vMap,stock:vStock,partners:vPartners,payouts:vPayouts,wlbn:vWlbn,log:vLog};
 function cur(){var h=location.hash.slice(1);return R[h]?h:'home';}
 function render(){var c=cur(),v=VIEWS.filter(function(x){return x.id===c;})[0];
   document.getElementById('nav').innerHTML=navHTML(c);
-  document.getElementById('title').textContent=v.t; document.getElementById('subtitle').textContent=v.sub();
+  document.getElementById('title').textContent=v.t; document.getElementById('subtitle').textContent=v.sub;
   document.getElementById('view').innerHTML=R[c]();
   document.title=(c==='home'?'':v.t+' · ')+'Wellbians 총판 콘솔';
 }
 var tt;
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on');},2400);}
+if(TERMS){var dr=document.querySelector('.draft');dr.textContent='내부판 · 계약 요율 포함';dr.style.background='var(--crit-bg)';dr.style.color='var(--crit-ink)';}
 window.addEventListener('hashchange',function(){closePlace();render();window.scrollTo(0,0);});
 document.addEventListener('click',function(e){
   var el=e.target.closest('[data-place],[data-close],[data-toast],[data-stage],[data-region],[data-ch],[data-ck],[data-pay]'); if(!el) return;
