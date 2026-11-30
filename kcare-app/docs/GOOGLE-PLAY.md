@@ -60,7 +60,7 @@ K-CARE는 웹앱이다. 플레이에는 **웹을 그대로 여는 안드로이�
 1. **이 배포를 먼저 올린다** (kcarelife.com 에 `/manifest.webmanifest` · `/sw.js` · `/start` 가 살아 있어야 한다).
 2. https://www.pwabuilder.com 에 `https://kcarelife.com` 을 넣고 → **Package for stores → Android**.
    - Package ID: 정한 패키지 이름 (예: `com.kcarelife.app`)
-   - App name `K-CARE` · Launcher name `K-CARE` · Start URL `/start`
+   - App name `K-CARE` · Launcher name `K-CARE` · Start URL **`/start?app=android`** — 뒤의 `?app=android` 는 '앱으로 열었다'는 표시다. 웹은 이 표시를 앱 화면에만 적어 두고(`lib/app-mode.js`), 나중에 웹에 결제를 붙일 때 앱에서는 숨길 수 있게 한다 ('결제와 앱' 장). 꾸러미에 박히는 값이라 처음부터 넣는다
    - Signing key: **New** (새로 만들기) — 내려받은 zip 안의 `signing.keystore` · `signing-key-info.txt` 를 안전한 곳에 둔다
    - (명령줄을 쓰는 사람은 Bubblewrap 으로 같은 것을 만들 수 있다: `npx @bubblewrap/cli init --manifest https://kcarelife.com/manifest.webmanifest`)
 3. Play Console → 앱 만들기 → **내부 테스트** 트랙에 `.aab` 를 올린다.
@@ -195,7 +195,7 @@ Account deletion: in the app under 마이 > 내 정보 관리 > 회원 탈퇴, o
 | 개인 정보 | 주소 | 예 | 아니요 | 앱 기능 | 필수 | 가입 상담 · 센터 입력(방문할 집) |
 | 개인 정보 | 이메일 주소 | 아니요 | — | — | — | 가입 때 받지 않는다 (구글 로그인을 켜면 '예'로) |
 | 금융 정보 | 구매 내역 | 예 | 아니요 | 앱 기능 | 필수 | 결제 기록 |
-| 금융 정보 | 사용자 결제 정보(카드 번호 등) | 아니요 | — | — | — | 카드 정보는 토스페이먼츠 결제창에 직접 넣는다 — 앱은 받지 않는다 |
+| 금융 정보 | 사용자 결제 정보(카드 번호 등) | 아니요 | — | — | — | 카드 정보는 PG(결제 대행사) 결제창에 직접 넣는다 — 앱은 받지 않는다. 앱에서 결제를 숨겨 내면 '구매 내역'도 앱에서는 받지 않는 것이 된다 — 그때 이 표를 다시 본다 |
 | 건강 및 피트니스 | 건강 정보 | 예 | 아니요 | 앱 기능 | 필수 | 복약 · 질환 · 방문 리포트 |
 | 건강 및 피트니스 | 피트니스 정보 | 아니요 | — | — | — | 앱이 기기에서 걸음 · 수면을 읽지 않는다 (워치 연동 앱을 내면 '예'로) |
 | 메시지 | 기타 인앱 메시지 | 예 | 아니요 | 앱 기능 | 선택 | 가족 · 담당 직원에게 남기는 글 |
@@ -225,6 +225,16 @@ Account deletion: in the app under 마이 > 내 정보 관리 > 회원 탈퇴, o
 | 광고 ID 사용 | **아니요** (올린 `.aab` 에 `AD_ID` 권한이 없는지 App bundle explorer 에서 확인) |
 | 개인정보처리방침 URL | `https://kcarelife.com/privacy` |
 | 결제 | 방문 서비스 · 실물 상품은 구글 결제 대상이 아니다 (카드 결제 그대로). **앱 기능만 따로 파는 디지털 상품이 생기면 구글 결제를 써야 한다** |
+
+## 결제와 앱 (2026-11-30)
+
+회사 방침: **웹(모바일 웹)에는 나이스페이 결제를 붙여 카드사 심사를 받고, 구글 플레이 앱은 결제 없이 먼저 낸다.** 알고 갈 것 세 가지.
+
+1. **구글 정책상 결제 모듈 자체는 반려 사유가 아니다.** 실물 상품 · 현장 서비스(구글 예시: 청소 · 교통 · 헬스장 회원권)는 오히려 구글 결제를 쓰면 안 되는 쪽이다. 다만 같은 정책에 '구독 서비스(피트니스 등)'는 구글 결제 대상이라는 줄도 있어, '멤버십'이 디지털 구독으로 읽힐 여지는 있다 — 결제를 넣을 때는 심사 메모(5-1)에 "현장 방문 서비스 · 실물 상품 결제"라고 밝힌다. 앱을 결제 없이 먼저 내는 것은 이 오해를 피하는 안전한 순서다.
+2. **TWA 는 웹을 그대로 띄운다 — 웹에 결제를 붙이면 앱에도 그대로 보인다.** 앱에서만 빼려면 '앱으로 열렸을 때 결제를 숨기는' 장치가 있어야 한다. 그 표시(`/start?app=android` → `lib/app-mode.js`)는 넣어 두었다(**지금은 표시만 하고 화면은 바꾸지 않는다**). 웹에 나이스페이를 붙일 때 앱에서 결제 단추를 숨길지 · '결제는 홈페이지에서' 안내로 바꿀지 정해 같이 만든다.
+3. **표시는 쿠키가 아니라 그 앱 화면(sessionStorage)에만 남긴다.** TWA 는 휴대전화 크롬과 쿠키 · 로그인을 같이 쓴다 — 쿠키로 두면 크롬에서 연 웹도 '앱'으로 보여 웹 결제까지 숨겨진다.
+
+지금 코드에 있는 토스페이먼츠 결제창은 환경변수에 토스 키가 있을 때만 켜진다. 앱을 결제 없이 내려면 **앱을 낼 때 운영 배포에 토스 키가 없거나**, 위 2의 숨김을 먼저 만든다.
 
 ## 6. 심사에서 걸릴 수 있는 곳
 
@@ -274,4 +284,5 @@ Account deletion: in the app under 마이 > 내 정보 관리 > 회원 탈퇴, o
 - 기술 품질 기준(2027): https://support.google.com/googleplay/android-developer/answer/17492799
 - 등록 자료 규격: https://support.google.com/googleplay/android-developer/answer/9866151 · https://developer.android.com/google-play/resources/icon-design-specifications
 - TWA: https://developer.android.com/develop/ui/views/layout/webapps/trusted-web-activities · 품질 기준 https://goo.gle/twa-quality-criteria-update
+- 결제 정책(실물 상품 · 현장 서비스는 구글 결제 대상 아님): https://support.google.com/googleplay/android-developer/answer/9858738
 - 점검 항목을 뽑을 때 참고한 저장소: https://github.com/mjmirza/app-store-compliance (글은 옮기지 않았다)

@@ -647,3 +647,4 @@ Supabase 에서: `select id, label, join_code, version from households where cen
 | P-9 | `/.well-known/assetlinks.json` (환경변수 넣기 전) | `{"error":"not-configured"}` — 정상이다 |
 | P-10 | (환경변수 두 개를 넣고 다시 배포한 뒤) 같은 주소 | 패키지 이름과 SHA-256 지문이 보인다 |
 | P-11 | (내부 테스트로 설치한 앱) 앱을 연다 | **주소창 없이** 로그인 화면이 뜬다. 주소창이 보이면 지문을 다시 확인한다 |
+| P-12 | 휴대전화 크롬에서 `kcarelife.com/start?app=android` 를 연다 | 평소 화면(로그인 또는 자기 홈)이 뜨고, 주소창의 `?app=android` 는 곧 사라진다. 화면에 달라지는 것은 없다 (앱 표시만 적어 둔다) |

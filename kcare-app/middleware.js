@@ -14,7 +14,8 @@ export async function middleware(req) {
 
   if (pathname === "/start") {
     const url = req.nextUrl.clone();
-    url.search = "";
+    // 구글 플레이 앱(TWA)은 /start?app=android 로 연다 — 그 표시만 다음 화면으로 넘기고 다른 값은 버린다 (lib/app-mode.js)
+    url.search = req.nextUrl.searchParams.get("app") === "android" ? "?app=android" : "";
     // 로그인 설정이 없는 배포(시연)는 예전 시작 화면 그대로 — 어르신 화면
     if (!sessionConfigured()) {
       url.pathname = "/elder";

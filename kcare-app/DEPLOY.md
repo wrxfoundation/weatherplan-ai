@@ -549,6 +549,7 @@ Vercel 프로젝트 → **Settings → Environment Variables** → Environment �
 - **새로 생긴 주소**
   - `/delete-account` — 계정 삭제 안내. **로그인 없이 열린다** (구글 플레이 데이터 보안 양식에 적는 주소). 약관 화면들 아래에서도 이어진다.
   - `/start` — 설치한 앱이 여는 주소. 로그인한 사람은 자기 화면, 아니면 로그인 화면으로 보낸다.
+    구글 플레이 앱은 `/start?app=android` 로 연다 (2026-11-30) — '앱으로 열었다'는 표시만 앱 화면에 적고 화면은 바꾸지 않는다 (`lib/app-mode.js`).
   - `/offline.html` · `/sw.js` — 인터넷이 끊겼을 때 뜨는 안내 화면과 그것을 띄우는 서비스 워커. 화면 · 기록을 저장해 두지 않는다.
   - `/.well-known/assetlinks.json` — 앱-도메인 연결. 아래 환경변수를 넣기 전에는 404 다 (정상).
 - **올릴 때 볼 것** — `public/icons/` 폴더(PNG 4개) · `public/sw.js` · `public/offline.html` 이 같이 올라갔는지. zip 에 들어 있다.
