@@ -5638,3 +5638,18 @@ Evelyn — thanks for connecting. I run partnerships at wellbian, built on KWeat
 ```
 Hi Yijoo, I run partnerships at wellbian in Seoul, built on KWeather's 30 years of weather data: indoor-air sensors and city weather, every input fingerprinted to a public ledger. Glad to connect.
 ```
+
+## MaryKate Collins (Coinbase · Head of Communications, International Markets · 더블린 · 1촌) — 인사만 (2026-11-30, 서우 프로필 · 활동 · 경력 캡처 3장)
+
+- **자리**(캡처 기준): Coinbase 미국 밖 커뮤니케이션 총괄(2024-10~ · 10개 시장 — 유럽 · 아태 · 중동 · 미주) · Senior Manager EMEA Corporate Communications(2023-04~2024-09) · Manager EMEA Policy Communications(2022-05~ · 첫 국제 커뮤니케이션 채용) · 전 Vulcan Consulting 브뤼셀 사무소장(2018~2022) · AmCham EU 대외관계(2014~2018) · Trinity College Dublin. 팔로워 5,080 · 공통 1촌 16. 최근 글: Singapore FinTech Festival(11/18~20) 참석.
+- **판정: Lynn 기본값 인사만 — 사업 · 홍보 제안 0.** ① 거래소 소속 1촌 규칙(인사만 · 상대 자리와 닿는 선택 줄 0 — SFF 글 언급도 넣지 않음) ② 커뮤니케이션(PR) 자리라 사업 레인 없음 ③ Coinbase 는 제휴 메일 제외 목록(예측시장 진행분)이고, 같은 회사의 Chantal Bradford(9/15 — 게이트 = 데이터 실적)와 겹치지 않게 대화를 늘리지 않는다. 체인 · 토큰 · 상장 · 예측시장 · 다른 거래소 0.
+- 1촌 뒤 메시지(영문 476자 — 「certified」 「independent」 뺀 판):
+```
+MaryKate — thanks for connecting.
+
+I run partnerships at wellbian. KWeather has measured weather in South Korea for thirty years and supplies data to 4,000+ enterprise clients; wellbian is the network built on top of that.
+
+We work on two layers: air-quality sensors that people run in their own rooms, and city-level weather across 91 countries and 172 cities, each value a consensus of eleven weather feeds. Every input is fingerprinted to a public ledger before it goes anywhere.
+
+Good to be connected.
+```
