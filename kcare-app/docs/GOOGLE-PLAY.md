@@ -157,16 +157,13 @@ K-CARE is not a medical device and does not diagnose, treat, cure, or prevent an
 아이디 · 비밀번호는 **Play Console 에만** 적는다 (메신저 · 전자우편으로 돌리지 않는다). 심사가 끝난 뒤에도 업데이트 심사 때 쓰이니 지우지 않는다.
 
 ```
-Sign-up requires approval by our care-center staff, so please use these pre-approved review accounts (sample data only).
-The app opens on the sign-in screen ("K-CARE 로그인"). Enter the ID and password and tap "로그인".
-
-Guardian (family) account  — ID: <아이디>  Password: <비밀번호>
-Senior account             — ID: <아이디>  Password: <비밀번호>
-
-No 2-step verification or one-time codes.
-The app sells no digital goods. Paid items shown (in-person care visits, physical safety products) are real-world services and goods; card payment is not enabled in this version of the app.
-Account deletion: in the app under 마이 > 내 정보 관리 > 회원 탈퇴, or on the web at https://kcarelife.com/delete-account
+Sign-up needs staff approval, so please use this pre-approved account (sample data only).
+The app opens on the sign-in screen. Enter the ID and password and tap "로그인". No 2-step verification.
+No digital goods are sold. Items shown (in-person care visits, safety products) are real-world services and goods; card payment is off in this version.
+Delete account: 마이 > 내 정보 관리 > 회원 탈퇴, or https://kcarelife.com/delete-account
 ```
+
+'기타 정보' 칸은 500자까지다 — 위 글은 421자. 아이디 · 비밀번호는 같은 화면의 사용자 이름 · 비밀번호 칸에 따로 넣는다 (보호자 · 어르신 계정마다 [안내 추가]).
 
 ### 5-2. 광고 · 5-3. 콘텐츠 등급 · 5-4. 타겟층
 
