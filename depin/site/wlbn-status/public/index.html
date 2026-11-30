@@ -310,6 +310,32 @@ html.rpt .fx-in *, html.rpt .fx-rise, html.rpt .idx-halo { animation: none !impo
 .flow-name { fill: var(--fg); font-size: calc(13px * var(--fs)); font-weight: 650; font-family: var(--font); paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
 .flow-val { fill: var(--muted); font-size: calc(12px * var(--fs)); font-weight: 500; font-family: var(--font); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
 .flow-col { fill: var(--faint); font-size: calc(12px * var(--fs)); font-weight: 650; font-family: var(--font); }
+/* 계정으로 본 고리(54차 — diagram-design 데이터 흐름 문법: 직각 연결선 · 글자 밑 가림 · 초점 하나 · 기본 화면에 숫자) */
+.chart.route { min-height: 0; overflow: visible; }
+.rt-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.rt-svg { display: block; width: 100%; height: auto; }
+.rt-edge { fill: none; stroke-width: 1.6px; stroke-linecap: round; stroke-linejoin: round; }
+.rt-edge.w { stroke: var(--faint); } .rt-edge.m { stroke: var(--s6); } .rt-edge.id { stroke: var(--faint); stroke-width: 1.4px; }
+.rt-edge.f-warn { stroke: var(--warn); stroke-width: 2.4px; } .rt-edge.f-bad { stroke: var(--bad); stroke-width: 2.4px; }
+.rt-head.w { fill: var(--faint); } .rt-head.m { fill: var(--s6); } .rt-head.f-warn { fill: var(--warn); } .rt-head.f-bad { fill: var(--bad); }
+.flow-plate.rt-node { fill: var(--panel); fill-opacity: 1; stroke: var(--line-2); stroke-width: 1px; }
+.flow-plate.rt-hub { fill: var(--fg); fill-opacity: 1; stroke: var(--fg); stroke-width: 1px; }
+.flow-plate.rt-hub.f-warn { stroke: var(--warn); stroke-width: 3px; } .flow-plate.rt-hub.f-bad { stroke: var(--bad); stroke-width: 3px; }
+.flow-plate.rt-mask { fill: var(--panel); fill-opacity: 1; stroke: none; }
+.rt-name { fill: var(--fg); font-size: calc(13px * var(--fs)); font-weight: 650; font-family: var(--font); }
+.rt-nsub { fill: var(--muted); font-size: calc(11.5px * var(--fs)); font-weight: 500; font-family: var(--font); font-variant-numeric: tabular-nums; }
+.rt-on-hub .rt-name, .rt-on-hub .rt-nsub { fill: var(--panel); }
+.rt-amt { fill: var(--fg); font-size: calc(12.5px * var(--fs)); font-weight: 650; font-family: var(--font); font-variant-numeric: tabular-nums; }
+.rt-sub { fill: var(--muted); font-size: calc(11.5px * var(--fs)); font-weight: 500; font-family: var(--font); font-variant-numeric: tabular-nums; }
+.rt-key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding: 0; list-style: none; font-size: var(--t-sm); color: var(--muted); }
+.rt-key li { display: inline-flex; align-items: center; gap: 7px; }
+.rt-key i { display: inline-block; width: 24px; height: 0; border-top: 2px solid var(--faint); }
+.rt-key i.m { border-top-color: var(--s6); } .rt-key i.id { border-top: 2px dotted var(--faint); } .rt-key i.f-warn { border-top: 3px solid var(--warn); } .rt-key i.f-bad { border-top: 3px solid var(--bad); }
+.rt-hint { display: none; margin: 0; } @media (max-width: 860px) { .rt-hint { display: block; } }
+.rt-num summary { cursor: pointer; font-size: var(--t-sm); color: var(--muted); }
+.rt-tbl { width: 100%; border-collapse: collapse; font-size: var(--t-sm); }
+.rt-tbl th, .rt-tbl td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.rt-tbl th { color: var(--muted); font-weight: 650; } .rt-tbl .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rib { opacity: 0.4; } .rib:hover, .rib.on { opacity: 0.8; }
 .tip { position: absolute; z-index: 5; pointer-events: none; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 12px; width: max-content; min-width: 11em; max-width: min(32em, calc(100% - 8px)); padding: 9px 12px; background: var(--pop); border: 1px solid var(--pop-line); border-radius: var(--r-md); box-shadow: var(--pop-shadow); color: var(--fg); font-size: var(--t-xs); line-height: 1.55; }
 /* 풀이 상자는 세 칸(이름 | 수량 | 비율)이다 — 줄마다 숫자 자리가 맞고, 이름이 길면 이름만 줄을 바꾼다(전에는 이름 · 값이 모두 줄바꿈 금지라 값이 상자 밖으로 밀려 나갔다) */
@@ -1131,6 +1157,18 @@ html.rpt .to-top { display: none !important; } @media print { .to-top { display:
     <h3 class="h3">운용 점검<button type="button" class="q" data-help="reserve" aria-label="운용 점검 설명">?</button></h3>
     <p class="note">지급과 매입에 쓸 잔액이 최근 7일의 속도로 며칠 치인지, 매입에 쓴 돈이 판매 대금 안인지다. 같은 방식으로 점수를 매기지만 <b>선순환 지수에는 넣지 않는다</b>.</p>
     <ol class="gauges trio" id="reserves"></ol>
+    <h3 class="h3" data-fid="route">계정으로 본 고리 · 돈과 WLBN이 지나는 길</h3>
+    <p class="note">위 고리를 계정 단위로 옮긴 그림이다. 선 하나가 최근 7일 동안 그 길로 오간 양의 합이고, 숫자는 위 고리 · 운용 점검 글에 든 것과 같다. <b>판매 대금은 RLUSD 결제분만</b>(카드 · 계좌 결제는 원장에 없음)이다. 서로 다른 지갑 묶음의 합이라 풀에 들어온 양과 나간 양을 맞추는 셈은 아니다. 판정은 하지 않고, 위 고리에서 가장 약한 고리의 선만 그 색으로 칠한다.</p>
+    <figure class="fig rt-fig">
+      <div class="chart route skel" id="chart-route" data-chart="route" role="img" aria-label="계정으로 본 돈과 WLBN의 흐름"></div>
+      <ul class="rt-key" id="rt-key" aria-label="선 읽는 법"></ul>
+      <p class="sub rt-hint">좁은 화면에서는 그림을 옆으로 밀어 볼 수 있다. 같은 숫자를 아래 「숫자로 보기」 표로도 볼 수 있다.</p>
+    </figure>
+    <details class="rt-num">
+      <summary>숫자로 보기</summary>
+      <div class="scroll"><table class="rt-tbl" aria-label="계정 사이 흐름(최근 7일)"><thead><tr><th scope="col">보낸 곳</th><th scope="col">받은 곳</th><th scope="col">무엇</th><th scope="col" class="n">얼마</th></tr></thead><tbody id="rt-rows"></tbody></table></div>
+      <p class="sub" data-rt-foot></p>
+    </details>
     <details data-tail>
       <summary>지수 · 점수 기준</summary>
       <div class="scroll"><table id="tb-rules" class="words" aria-label="신호 기준"><thead></thead><tbody></tbody></table></div>
@@ -4440,6 +4478,96 @@ html.rpt .to-top { display: none !important; } @media print { .to-top { display:
       .on('pointermove', pick).on('pointerdown', function (ev) { ev.stopPropagation(); pick(ev); }).on('pointerleave', function (ev) { if (ev.pointerType === 'mouse') { f.tip.hidden = true; focus.attr('visibility', 'hidden'); } });
   }
   // 선순환 고리 그림: 고리 여섯(지수에 넣는 넷 + 참고 둘)을 원으로 잇는다. 선의 모양은 그 고리의 신호(실선 좋음 · 긴 점선 지켜봄 · 짧은 점선 주의)
+  // ── 계정으로 본 고리(54차 · 서우 「diagram-design 다이어그램 쓸만한 거 참고」) — 선순환 고리를 실제 계정으로 옮긴 데이터 흐름 그림
+  //   · 숫자는 lib/core.js health.route(고리 · 운용 점검 글과 같은 값) 그대로 · 판정 없음 — 위 고리에서 가장 약한 고리의 선만 그 상태 색
+  //   · diagram-design 규칙: 노드 7 · 선 9(한도 9 · 12) · 직각 연결선(꺾임 r=8) · 글자 밑 가림 · 초점 하나 · 기본 화면에 모든 숫자(가리켜야 보이는 값 없음)
+  function drawRoute(el) {
+    var h = DATA.health, r = h && h.route, key = $('#rt-key'), rows = $('#rt-rows'), foot = $('[data-rt-foot]');
+    if (key) key.replaceChildren(); if (rows) rows.replaceChildren(); if (foot) foot.textContent = '';
+    if (!r) return empty(el, '계정 흐름 자료가 아직 없습니다. 다음 갱신 때 나타납니다.');
+    el.classList.remove('skel'); el.replaceChildren();
+    var fs = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs')) || 1;
+    var W = 1040, H = 400, NS = 'http://www.w3.org/2000/svg', fmt = fInt;
+    var pct = function (x) { return (x * 100).toFixed(1) + '%'; }, sgn = function (x) { return (x < 0 ? '−' : '+') + pct(Math.abs(x)); };
+    var wrap = document.createElement('div'); wrap.className = 'rt-wrap'; el.appendChild(wrap);
+    // 글씨 크기(--fs)는 그림 전체 배율로 — 안쪽 글자는 기준 크기(--fs: 1)로 두고 묶음을 fs 배로 키운다(상자 · 글자 비율이 그대로 · 넓어진 만큼 옆으로 민다)
+    var svg = d3.select(wrap).append('svg').attr('viewBox', '0 0 ' + Math.round(W * fs) + ' ' + Math.round(H * fs)).attr('class', 'rt-svg').attr('aria-hidden', 'true').style('--fs', '1')
+      .style('min-width', Math.round(800 * fs) + 'px').style('width', fs > 1 ? Math.round(Math.max(800, el.clientWidth) * fs) + 'px' : null);
+    // 초점: 위 고리에서 가장 약한 고리(지켜봄 · 주의일 때만)
+    var weak = h.index && h.index.weak ? h.index.weak.key : null, wl = (h.links || []).filter(function (l) { return l.key === weak; })[0];
+    var fst = wl && (wl.status === 'warn' || wl.status === 'bad') ? wl.status : null;
+    var FOC = { pay: ['e2'], hold: ['e3'], demand: ['e5', 'e7'], pool: ['hub'] }[weak] || [], isF = function (id) { return fst && FOC.indexOf(id) >= 0; };
+    var defs = svg.append('defs');
+    ['w', 'm', 'f-warn', 'f-bad'].forEach(function (c) {
+      defs.append('marker').attr('id', 'rt-ar-' + c).attr('viewBox', '0 0 10 10').attr('refX', 9).attr('refY', 5).attr('markerWidth', 7).attr('markerHeight', 7).attr('markerUnits', 'userSpaceOnUse').attr('orient', 'auto')
+        .append('path').attr('d', 'M0,0.8 L10,5 L0,9.2 Z').attr('class', 'rt-head ' + c);
+    });
+    var g0 = svg.append('g').attr('transform', fs > 1 ? 'scale(' + fs + ')' : null), gE = g0.append('g'), gL = g0.append('g'), gN = g0.append('g');
+    var showT = r.funders && r.funders.indexOf('treasury') >= 0;
+    // 노드(왼쪽 위 기준) — 윗줄: 결제한 지갑 · operations · bot · treasury / 아랫줄: 보상 받는 지갑 · 풀(가운데 축) · 밖의 사는 지갑
+    var N = {
+      buyer: { x: 20, y: 32, w: 168, h: 88, name: '결제한 지갑', sub: ['기기 · AI 이용권 결제', r.sales === null ? '기록이 모자라다' : fmt(r.sales_wallets) + '곳 · RLUSD로 낸 것만'] },
+      ops: { x: 300, y: 32, w: 168, h: 88, chip: 1, name: 'operations 계정', sub: ['판매 대금을 받고', '보상을 보낸다'] },
+      bot: { x: 580, y: 32, w: 168, h: 88, chip: 1, name: 'bot 계정', sub: r.bot_bal ? ['잔액 ' + fmt(r.bot_bal.r) + ' RLUSD', fmt(r.bot_bal.x) + ' XRP'] : ['풀에서 WLBN을 산다'] },
+      trs: showT ? { x: 860, y: 32, w: 168, h: 88, chip: 1, name: 'treasury 계정', sub: ['bot에 매입 재원을', '보낸다'] } : null,
+      users: { x: 20, y: 298, w: 168, h: 68, name: '보상 받는 지갑', sub: [fmt(r.paid_wallets) + '곳 · 측정기 · AI 이용권'] },
+      pool: { x: 562, y: 284, w: 204, h: 96, hub: 1, name: '풀 두 곳', sub: r.pool_r === null ? ['풀 기록이 모자라다'] : ['RLUSD ' + fmt(r.pool_r), 'XRP ' + fmt(r.pool_x), r.pool_change === null ? '' : '7일 ' + sgn(r.pool_change)] },
+      out: { x: 860, y: 298, w: 168, h: 68, name: '밖의 사는 지갑', sub: ['사고팔기 지갑 제외'] },
+    };
+    // 선: d = 경로(직각 · 꺾임 r=8), c = w(WLBN) | m(RLUSD · XRP) | id(같은 지갑 · 화살촉 없음), lab = 글자 자리(x, y = 첫 줄 기준선, a = 정렬)
+    var bot1 = r.bot_rlusd || r.bot_xrp ? fmt(r.bot_rlusd) + ' RLUSD · ' + fmt(r.bot_xrp) + ' XRP' : '쓰지 않음';
+    var hold = r.paid > 0 ? r.sold / r.paid : null, bsh = r.bot_buy + r.buy_out > 0 ? r.bot_buy / (r.bot_buy + r.buy_out) : null, ush = r.sales > 0 ? r.sales_users / r.sales : null, cov = r.sales > 0 ? r.spend / r.sales : null;
+    var E = [
+      { id: 'e1', c: 'm', d: 'M188,76 H298', t: [r.sales === null ? '기록 모자람' : fmt(r.sales) + ' RLUSD', '판매 대금'], lx: 244, ly: 50, a: 'middle', from: '결제한 지갑', to: 'operations 계정', what: '판매 대금(RLUSD 결제분)' },
+      { id: 'e8', c: 'm', d: 'M468,76 H578', t: ['매입 재원'], lx: 523, ly: 64, a: 'middle', sub1: 1, from: 'operations 계정', to: 'bot 계정', what: '매입 재원(이 기간 보낸 양은 따로 세지 않음)' },
+      showT ? { id: 'e8b', c: 'm', d: 'M860,76 H750', t: ['매입 재원'], lx: 804, ly: 64, a: 'middle', sub1: 1, from: 'treasury 계정', to: 'bot 계정', what: '매입 재원(이 기간 보낸 양은 따로 세지 않음)' } : null,
+      { id: 'e2', c: 'w', d: 'M384,120 V188 Q384,196 376,196 H172 Q164,196 164,204 V296', t: [fmt(r.paid) + ' WLBN', '보상 · ' + fmt(r.paid_wallets) + '곳'], lx: 274, ly: 170, a: 'middle', from: 'operations 계정', to: '보상 받는 지갑', what: '보상', v: fmt(r.paid) + ' WLBN' },
+      { id: 'e9', c: 'id', d: 'M44,120 V298', t: [ush === null ? '—' : pct(ush), '같은 지갑이 결제'], lx: 54, ly: 236, a: 'start', from: '보상 받는 지갑', to: 'operations 계정', what: '판매 대금 가운데 보상 받는 지갑이 낸 몫', v: ush === null ? '—' : pct(ush) + ' · ' + fmt(r.sales_users) + ' RLUSD' },
+      { id: 'e3', c: 'w', d: 'M188,320 H560', t: [fmt(r.sold) + ' WLBN', hold === null ? '판 양' : '판 양 · 받은 양의 ' + pct(hold)], lx: 375, ly: 294, a: 'middle', from: '보상 받는 지갑', to: '풀', what: '판 양', v: fmt(r.sold) + ' WLBN' },
+      { id: 'e4', c: 'm', d: 'M562,344 H190', t: [fmt(r.got_rlusd) + ' RLUSD · ' + fmt(r.got_xrp) + ' XRP', '판 대금'], lx: 375, ly: 366, a: 'middle', from: '풀', to: '보상 받는 지갑', what: '판 대금' },
+      { id: 'e5', c: 'w', d: 'M640,284 V122', t: [fmt(r.bot_buy) + ' WLBN', bsh === null ? 'bot이 산 양' : 'bot이 산 양 · 산 양의 ' + pct(bsh)], lx: 630, ly: 196, a: 'end', from: '풀', to: 'bot 계정', what: 'bot이 산 양', v: fmt(r.bot_buy) + ' WLBN' },
+      { id: 'e6', c: 'm', d: 'M688,120 V282', t: [bot1, cov === null ? '매입에 쓴 돈' : '매입에 쓴 돈 · 판매 대금의 ' + pct(cov)], lx: 698, ly: 196, a: 'start', from: 'bot 계정', to: '풀', what: '매입에 쓴 돈', v: bot1 },
+      { id: 'e7', c: 'w', d: 'M766,332 H858', t: [fmt(r.buy_out) + ' WLBN', '밖에서 산 양'], lx: 812, ly: 306, a: 'middle', from: '풀', to: '밖의 사는 지갑', what: '밖에서 산 양', v: fmt(r.buy_out) + ' WLBN' },
+    ].filter(Boolean);
+    E.forEach(function (e) {
+      var cls = isF(e.id) ? 'f-' + fst : e.c;
+      var p = gE.append('path').attr('d', e.d).attr('class', 'rt-edge ' + cls);
+      if (e.c === 'id') p.attr('stroke-dasharray', '1.5 5'); else p.attr('marker-end', 'url(#rt-ar-' + cls + ')');
+      // 글자: 줄마다 text, 뒤에 바탕색 가림(선과 6px 넘게 떨어진 자리) — 잰 뒤 상자를 맞춘다
+      var g = gL.append('g'), m = g.append('rect').attr('class', 'flow-plate rt-mask').attr('rx', 3), ts = [];
+      e.t.forEach(function (s, i) { if (!s) return; ts.push(g.append('text').attr('class', i === 0 && !e.sub1 ? 'rt-amt' : 'rt-sub').attr('x', e.lx).attr('y', e.ly + i * 15).attr('text-anchor', e.a).text(s)); });
+      var bw = 0; ts.forEach(function (t) { bw = Math.max(bw, t.node().getComputedTextLength()); });
+      var x0 = e.a === 'middle' ? e.lx - bw / 2 : e.a === 'end' ? e.lx - bw : e.lx;
+      m.attr('x', x0 - 4).attr('y', e.ly - 13).attr('width', bw + 8).attr('height', 15 * ts.length + 3);
+      if (rows && e.from) {
+        var tr = document.createElement('tr');
+        [e.from, e.to, e.what, e.v || e.t[0]].forEach(function (s, i) { var td = document.createElement('td'); if (i === 3) td.className = 'n'; td.textContent = e.c === 'id' && i === 3 ? e.v : (i === 3 && e.sub1 ? '—' : s); tr.appendChild(td); });
+        rows.appendChild(tr);
+      }
+    });
+    Object.keys(N).forEach(function (k) {
+      var n = N[k]; if (!n) return;
+      var g = gN.append('g').attr('class', n.hub ? 'rt-on-hub' : null), cx = n.x + n.w / 2;
+      g.append('rect').attr('class', 'flow-plate ' + (n.hub ? 'rt-hub' + (isF('hub') ? ' f-' + fst : '') : 'rt-node')).attr('x', n.x).attr('y', n.y).attr('width', n.w).attr('height', n.h).attr('rx', 6);
+      var y = n.y + (n.h === 88 ? 46 : 30);
+      if (n.chip) {
+        var cw = Math.ceil(textW(svg, [OWN.wellbian], 'flow-tag')) + 12;
+        g.append('rect').attr('class', 'flow-chip w').attr('x', cx - cw / 2).attr('y', n.y + 10).attr('width', cw).attr('height', 16).attr('rx', 3);
+        g.append('text').attr('class', 'flow-tag w').attr('x', cx).attr('y', n.y + 22).attr('text-anchor', 'middle').text(OWN.wellbian);
+      } else if (n.h === 88 && !n.hub) y = n.y + 38;
+      if (n.hub) y = n.y + 28;
+      g.append('text').attr('class', 'rt-name').attr('x', cx).attr('y', y).attr('text-anchor', 'middle').text(n.name);
+      n.sub.forEach(function (s, i) { if (s) g.append('text').attr('class', 'rt-nsub').attr('x', cx).attr('y', y + 19 + i * 16).attr('text-anchor', 'middle').text(s); });
+    });
+    // 선 읽는 법(그림 밖 아래 띠) — 색만으로 구분하지 않게 낱말도 같이
+    if (key) {
+      var li = function (c, t) { var x = document.createElement('li'), i = document.createElement('i'); i.className = c; x.appendChild(i); x.appendChild(document.createTextNode(t)); key.appendChild(x); };
+      li('w', 'WLBN이 간 길'); li('m', 'RLUSD · XRP가 간 길'); li('id', '같은 지갑(돈이 오간 선 아님)');
+      if (fst && wl) li('f-' + fst, '가장 약한 고리 — ' + wl.name + ' ' + wl.score + '점(' + (h.labels ? h.labels[fst] : fst) + ')');
+    }
+    if (foot) foot.textContent = '최근 ' + h.days + '일(' + md(h.from) + '~' + md(h.to) + ') 합계. operations 계정이 보낸 WLBN ' + fmt(r.ops_out) + '개 가운데 KWeather 계정으로 간 ' + fmt(r.kw_paid) + '개는 그림에서 뺐다. 매입 재원은 잔액만 운용 점검에 있다.';
+    el.setAttribute('aria-label', '최근 ' + h.days + '일 계정 흐름: 판매 대금 ' + (r.sales === null ? '기록 모자람' : fmt(r.sales) + ' RLUSD') + '이 operations 계정으로, 보상 ' + fmt(r.paid) + ' WLBN이 ' + fmt(r.paid_wallets) + '곳으로 갔다. 그 가운데 ' + fmt(r.sold) + ' WLBN이 풀에 팔렸고, bot이 ' + fmt(r.bot_buy) + ' WLBN을 사며 ' + bot1 + '를 썼다. 밖의 지갑은 ' + fmt(r.buy_out) + ' WLBN을 샀다.');
+  }
   function drawLoop(el) {
     var h = DATA.health; if (!h) return empty(el, '신호를 매길 자료가 모자랍니다.');
     var f = setup(el, 300), n = h.links.length, cx = f.w / 2, cy = 150, lr = 17, R = Math.max(60, Math.min(88, f.w / 2 - 76)), g = f.svg.append('g');
@@ -4919,7 +5047,7 @@ html.rpt .to-top { display: none !important; } @media print { .to-top { display:
         barsOf(el, ep, { val: function (r) { return r.n; }, base: 0, h: 190, maxBar: 30, fmt: d3.format(','), color: 'var(--s1)', title: function (r) { return md(r.date); }, tip: function (r) { return [{ label: '보상 대상 기기 수', value: fInt(r.n) + '대', color: 'var(--s1)' }, { label: '그날 배분', value: r.d === null ? '—' : fInt(r.d) + '개', sep: 1 }]; } });
         if (ep.length) el.setAttribute('aria-label', '날짜별 보상 대상 기기 수: ' + md(ep[0].date) + ' ' + fInt(ep[0].n) + '대 → ' + md(ep[ep.length - 1].date) + ' ' + fInt(ep[ep.length - 1].n) + '대'); },
       cost: function (el) { linesOf(el, deepRows(), [{ key: 'price', label: '그날 마감 값', color: 'var(--s1)' }, { key: 'cost', label: '평균 취득가', color: 'var(--s2)' }], F.f4, false); },
-      movers: function (el) { linesOf(el, deepRows(), [{ key: 'movers', label: '움직인 지갑', color: 'var(--s1)' }, { key: 'receivers', label: '보상 받은 지갑', color: 'var(--s3)' }, { key: 'fresh', label: '새 지갑', color: 'var(--s2)' }], fInt, true); }, loop: drawLoop, flow: drawFlow, user: drawUser, market: drawMarket, money: drawMoney, scatter: drawScatter, wallet: drawWalletChart,
+      movers: function (el) { linesOf(el, deepRows(), [{ key: 'movers', label: '움직인 지갑', color: 'var(--s1)' }, { key: 'receivers', label: '보상 받은 지갑', color: 'var(--s3)' }, { key: 'fresh', label: '새 지갑', color: 'var(--s2)' }], fInt, true); }, loop: drawLoop, route: drawRoute, flow: drawFlow, user: drawUser, market: drawMarket, money: drawMoney, scatter: drawScatter, wallet: drawWalletChart,
       price: function (el) { drawLines(el, [{ key: 'price_rlusd', label: '가격(RLUSD)', color: 'var(--s1)' }], F.f4, false); },
       xrp: function (el) { drawLines(el, [{ key: 'xrp_rlusd', label: '1 XRP 값(RLUSD)', color: 'var(--s6)' }], F.f4, false); },
       wx: function (el) { drawLines(el, [{ key: 'price_xrp', label: 'WLBN 1개당 XRP', color: 'var(--s1)' }], F.f4, false); },

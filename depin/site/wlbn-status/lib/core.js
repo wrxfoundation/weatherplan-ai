@@ -1465,6 +1465,14 @@ function buildDatasets(S, opts) {
       // 창 안의 값 그대로(발표 화면이 쓴다 — 고리 글에 든 숫자와 같은 값)
       facts: { paid_wallets: paidW.size, paid_wallets_prev: hasPrev ? paidP.size : null, new_wallets: newW, pay_days: payDays, win_days: W.length, paid_avg: Math.round(paid / W.length),
         sell_x: Math.round(sellX), buy_all: Math.round(buyOut + botBuy), buy_out: Math.round(buyOut), bot_buy: Math.round(botBuy), payrun: payRun === null ? null : Math.round(payRun * 10) / 10 },
+      // 계정으로 본 흐름(현황 장 「돈과 WLBN이 지나는 길」 그림) — 위 고리 · 운용 점검 글에 든 숫자와 같은 값. 서로 다른 지갑 묶음의 합이라 풀 잔고 셈과 맞추지 않는다
+      route: { sales: fundOk ? Math.round(sW.r) : null, sales_wallets: sW.wallets, sales_users: fundOk ? Math.round(sW.ru) : null,
+        paid: Math.round(paid), paid_wallets: paidW.size, ops_out: Math.round(opsOut), kw_paid: Math.round(kwPaid),
+        sold: Math.round(sold), got_rlusd: Math.round(sumOf(W, 'got_rlusd_user')), got_xrp: Math.round(sumOf(W, 'got_xrp_user')),
+        sell_x: Math.round(sellX), buy_out: Math.round(buyOut), bot_buy: Math.round(botBuy),
+        bot_rlusd: Math.round(botR), bot_xrp: Math.round(botX), spend: Math.round(spend),
+        pool_r: end.pool_r_rlusd === null ? null : Math.round(end.pool_r_rlusd), pool_x: end.pool_x_xrp === null ? null : Math.round(end.pool_x_xrp), pool_change: dq === null ? null : r3(dq),
+        bot_bal: bB.n ? { r: Math.round(bB.r), x: Math.round(bB.x) } : null, fund_bal: bF.n ? { r: Math.round(bF.r), x: Math.round(bF.x) } : null, funders: H.funders.slice() },
       limits: [LIMIT_CARD + ' 판매 고리와 매입 재원은 그만큼 낮게(나쁘게) 보일 수 있다 — 하한으로 읽는다.', 'XRP 등 다른 통화로 낸 결제, operations 말고 다른 계정으로 받은 결제도 빠져 있다.'],
     };
   };
