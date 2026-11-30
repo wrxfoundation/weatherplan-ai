@@ -139,6 +139,47 @@ const t = (name, ok, info) => { if (ok) { pass++; console.log('ok   ' + name); }
     t('움직임 줄이기 · 전환 없이 상세로 바로 간다', await p.evaluate(() => location.hash === '#d/C' && !document.getElementById('view').className.includes('enter-')));
     await c.close(); }
 
+  // 11. 그래프(v3.6) — 자료를 지어내지 않는다 · 점은 제자리 · 막대 모양 · 표로 보기 · 범례 · 색 대비 · 가리키기
+  { const { c, p } = await open({ width: 1440, height: 900 });
+    await p.goto(URL + '#compare'); await p.waitForTimeout(200);
+    await p.selectOption('[data-cmp="b"]', 'E'); await p.waitForTimeout(200);
+    const co = await p.evaluate(() => { const e = window.__dc.D.find((d) => d.c === 'E'), sv = document.querySelector('svg[aria-label="개시 뒤 주차별 누적 설치"]');
+      const hl = [...sv.querySelectorAll('polyline.hl')].find((pl) => pl.getAttribute('stroke') === 'var(--c2)');
+      const ticks = sv.querySelectorAll('g.hx').length;
+      return { n: hl ? hl.getAttribute('points').trim().split(/\s+/).length : -1, want: e.cum.length - e.start, ticks }; });
+    t('그래프 · 코호트 — 총판 E 선은 자료가 있는 주에서 끝난다(빈 주를 채우지 않음)', co.n === co.want && co.want < co.ticks, co);
+    const leg = await p.evaluate(() => [...document.querySelectorAll('#view .legend')].map((l) => l.textContent));
+    t('그래프 · 여러 선 · 레이더에 범례가 있다(색만으로 구분하지 않음)', leg.some((x) => /총판 A/.test(x) && /총판 E/.test(x) && /나머지/.test(x)) && leg.some((x) => /실선/.test(x) && /점선/.test(x)), leg);
+    t('그래프 · 코호트 표로 보기', await p.evaluate(() => [...document.querySelectorAll('details.tview')].some((d) => /주차별/.test(d.querySelector('caption').textContent) && d.querySelectorAll('tbody tr').length === 8)));
+    await p.goto(URL + '#home'); await p.waitForTimeout(200);
+    const qd = await p.evaluate(() => { const sv = document.querySelector('svg.quad'), w = sv.viewBox.baseVal.width, L = 40, Rr = 16;
+      return [...sv.querySelectorAll('g.qd')].map((g) => { const d = window.__dc.D.find((x) => x.c === g.dataset.d), s = window.__dc.score(d), cx = +g.querySelector('circle').getAttribute('cx'); return Math.abs(cx - (L + (w - L - Rr) * s.quant / 100)); }); });
+    t('그래프 · 사분면 점은 실제 정량 점수 자리(옮기지 않음)', qd.length === 8 && Math.max(...qd) < 0.2, qd);
+    const bp = await p.evaluate(() => ({ rect: document.querySelectorAll('svg.chart rect.bar').length, path: [...document.querySelectorAll('svg.chart path.bar')].filter((x) => /^M[\d.]+,[\d.]+V[\d.]+Q/.test(x.getAttribute('d'))).length, all: document.querySelectorAll('svg.chart path.bar').length, vl: document.querySelectorAll('svg.chart text.vl').length }));
+    t('그래프 · 막대는 위만 둥글고 바닥은 각짐 · 이번 주 값 글자', bp.rect === 0 && bp.all > 0 && bp.path === bp.all && bp.vl >= 1, bp);
+    t('그래프 · 홈 표로 보기(주 · 기준 충족 · 설치)', await p.evaluate(() => { const d = document.querySelector('details.tview'); return !!d && d.querySelectorAll('thead th').length === 3; }));
+    const hx = await p.evaluate(() => document.querySelector('svg.chart.anim g.hx rect.hit') ? 1 : 0);
+    if (hx) { await p.locator('svg.chart.anim g.hx rect.hit').nth(5).hover(); await p.waitForTimeout(150); }
+    t('그래프 · 가리키면 세로 안내선 · 점 · 풀이', await p.evaluate(() => { const g = document.querySelectorAll('svg.chart.anim g.hx')[5]; return getComputedStyle(g.querySelector('.xh')).opacity === '1' && document.getElementById('tip').classList.contains('on'); }));
+    await p.goto(URL + '#d/A'); await p.waitForTimeout(200);
+    await p.locator('svg.chart.anim').first().locator('g.hx rect.hit').nth(10).hover(); await p.waitForTimeout(150);
+    t('그래프 · 상세 풀이에 값과 8곳 중 순위', await p.evaluate(() => /총판 A \d+곳 · 8곳 중 \d위/.test(document.getElementById('tip').textContent)), await p.evaluate(() => document.getElementById('tip').textContent));
+    t('그래프 · 상세 표로 보기(순위 칸)', await p.evaluate(() => [...document.querySelectorAll('details.tview th')].some((th) => /순위/.test(th.textContent))));
+    await p.goto(URL + '#review'); await p.waitForTimeout(200);
+    t('그래프 · 히트맵은 파랑 한 가지 진하기(상태색 아님) · 색 풀이', await p.evaluate(() => { const sp = [...document.querySelectorAll('table.heat td.h span')]; return sp.length > 0 && sp.every((x) => /var\(--h[1-5]\)/.test(x.getAttribute('style'))) && !!document.querySelector('.heatkey'); }));
+    await c.close(); }
+  for (const scheme of ['light', 'dark']) {
+    const { c, p } = await open({ width: 1440, height: 900 }, { colorScheme: scheme });
+    await p.goto(URL + '#review'); await p.waitForTimeout(150);
+    const cr = await p.evaluate(() => { const rgb = (s) => s.match(/\d+/g).slice(0, 3).map(Number), lum = (a) => { const v = a.map((x) => { x /= 255; return x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; }, ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+      const probe = (css) => { const e = document.createElement('i'); e.style.cssText = css; document.body.appendChild(e); const cs = getComputedStyle(e), r = { c: rgb(cs.color), b: rgb(cs.backgroundColor) }; e.remove(); return r; };
+      const panel = probe('background:var(--panel)').b, out = {};
+      ['--c1', '--c2', '--c3'].forEach((k) => { out[k] = +ratio(probe('background:var(' + k + ')').b, panel).toFixed(2); });
+      out.heat = Math.min(...[1, 2, 3, 4, 5].map((k) => { const r = probe('background:var(--h' + k + ');color:var(--h' + k + 't)'); return ratio(r.c, r.b); })).toFixed(2);
+      return out; });
+    t('그래프 색 · ' + scheme + ' — 차트 색 셋 바탕 대비 3:1 이상 · 히트맵 숫자 4.5:1 이상', cr['--c1'] >= 3 && cr['--c2'] >= 3 && cr['--c3'] >= 3 && +cr.heat >= 4.5, cr);
+    await c.close(); }
+
   t('스크립트 오류 없음', errs.length === 0, errs.slice(0, 5));
   console.log(fail ? 'FAILED ' + fail + ' / ' + (pass + fail) : 'ALL PASS ' + pass);
   await b.close(); process.exit(fail ? 1 : 0);

@@ -434,6 +434,9 @@ thead tr th:first-child{border-radius:4px 0 0 4px}thead tr th:last-child{border-
 @media (max-width:1280px){.kpis.lead{grid-template-columns:repeat(3,minmax(0,1fr))}.kpis.lead .star{grid-column:1/-1}}
 @media (max-width:760px){.kpis.lead,.kpis.lead4{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis.lead .star,.kpis.lead4 .star{grid-column:1/-1}.kpis.lead > .kpi:last-child:nth-child(even){grid-column:1/-1}}
 @media print{.chart.anim polyline.hl{stroke-dasharray:none}.chart.anim .bar{transform:none}.chart.anim .endpt{opacity:1}.card > .hd:first-child{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+:root{--c1:var(--blue);--c2:#b8790b;--c3:#0b1640}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c2:#f2b640;--c3:#dfe6ff}}
+:root[data-theme="dark"]{--c2:#f2b640;--c3:#dfe6ff}
 </style>
 </head>
 <body>
@@ -857,7 +860,7 @@ function vPayouts(){
 function vWlbn(){
   var ps=P.filter(function(p){return p.st>=2&&match(p);});
   var tot={host:0,bp:0,dist:0,known:true}; ps.forEach(function(p){var s=share(p);if(s.host)tot.host+=s.host;if(s.bp==null||s.dist==null)tot.known=false;else{tot.bp+=s.bp;tot.dist+=s.dist;}});
-  var col={host:'var(--accent)',bp:'var(--bp)',dist:'var(--ok)'};
+  var col={host:'var(--c1)',bp:'var(--c2)',dist:'var(--c3)'};
   var html='<div class="kpis lead4">'+'<div class="kpi star"><div class="l">합계 · 어제 하루</div><div class="v">'+fmt(ps.reduce(function(s,p){return s+on(p)*TOTAL;},0))+'<small>WLBN</small></div><div class="s">접속 기기 × '+TOTAL+'</div></div>'+
     [['공간주','host'],['BP','bp'],['총판','dist']].map(function(x){var v=x[1]==='host'||tot.known?fmt(tot[x[1]]):null;return '<div class="kpi"><div class="l"><i class="sw" style="background:'+col[x[1]]+'"></i>'+x[0]+'</div><div class="v">'+(v==null?'<span class="masked" style="font-size:20px">계약서</span>':v+'<small>WLBN</small>')+'</div><div class="s">어제 하루 · 접속 기기 기준</div></div>';}).join('')+'</div>';
   html+='<div class="card"><div class="hd"><h2>장소별 하루 몫</h2><span class="note">정상 가동 기기 한 대 하루 '+TOTAL+' WLBN</span></div>'+
