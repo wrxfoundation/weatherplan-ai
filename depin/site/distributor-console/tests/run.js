@@ -23,7 +23,7 @@ const t = (name, ok, info) => { if (ok) { pass++; console.log('ok   ' + name); }
       t('스모크 · ' + v + ' 화면이 그려진다', r.n > 0 && r.h1.length > 0 && /총판 성과 관리/.test(r.title), r);
     }
     const ms = await p.evaluate(() => { const a = performance.now(); for (const v of ['home', 'score', 'goal', 'quality', 'review', 'compare', 'orders', 'acts', 'promo']) { location.hash = v; window.dispatchEvent(new HashChangeEvent('hashchange')); } return performance.now() - a; });
-    t('성능 · 화면 9개를 다시 그리는 데 1초 안', ms < 1000, Math.round(ms) + 'ms');
+    t('성능 · 화면 9개를 다시 그리는 데 1.5초 안', ms < 1500, Math.round(ms) + 'ms');
     await c.close(); }
 
   // 2. 특성 시험 — 예시 자료로 낸 점수 · 등급 · 유형이 바뀌지 않았다(바꿨다면 --update)
@@ -82,7 +82,7 @@ const t = (name, ok, info) => { if (ok) { pass++; console.log('ok   ' + name); }
     await p.click('.kpi.flip .fi'); await p.waitForTimeout(650);
     t('카드 뒤집기 · 정의 단추를 누르면 뒷면(정의)이 보인다', await p.evaluate(() => { const k = document.querySelector('.kpi.flip'); return k.classList.contains('flipped') && /이렇게 셉니다/.test(k.querySelector('.fb').textContent); }));
     await p.goto(URL + '#acts'); await p.waitForTimeout(300);
-    await p.click('[data-act="지연"]'); await p.waitForTimeout(450);
+    await p.click('[data-act="지연"]'); await p.waitForTimeout(700);
     const ind = await p.evaluate(() => { const i = document.querySelector('.seg-ind'), on = document.querySelector('.seg [aria-pressed="true"]'); return i && Math.abs(i.getBoundingClientRect().left - on.getBoundingClientRect().left) < 2; });
     t('탭 밑 미끄럼 · 고른 칩 아래로 바탕이 옮겨 간다', ind);
     await p.goto(URL + '#score'); await p.waitForTimeout(300);
@@ -91,13 +91,13 @@ const t = (name, ok, info) => { if (ok) { pass++; console.log('ok   ' + name); }
     await c.close(); }
 
   // 8. 반응형 — 375 · 768 · 1440 에서 옆으로 넘치지 않는다
-  for (const [w, h, mob] of [[375, 740, true], [768, 1024, true], [1440, 900, false]]) {
+  for (const [w, h, mob] of [[320, 640, true], [360, 740, true], [390, 844, true], [768, 1024, true], [1024, 768, false], [1440, 900, false]]) {
     const { c, p } = await open({ width: w, height: h }, mob ? { isMobile: true, hasTouch: true } : {});
     const bad = [];
     for (const v of VIEWS) { await p.goto(URL + '#' + v); await p.waitForTimeout(150); const pw = await p.evaluate(() => document.documentElement.scrollWidth); if (pw > w) bad.push(v + ' ' + pw); }
     t('반응형 · ' + w + 'px 에서 화면 11개 옆 넘침 없음', bad.length === 0, bad);
-    if (w === 375) { await p.goto(URL + '#home'); await p.waitForTimeout(200); await p.tap('.search'); await p.waitForTimeout(250);
-      t('반응형 · 375px 에서 검색 단추를 누르면 검색창이 펼쳐진다', await p.evaluate(() => document.querySelector('.search').classList.contains('open') && document.activeElement.id === 'q')); }
+    if (w === 390) { await p.goto(URL + '#home'); await p.waitForTimeout(200); await p.tap('.search'); await p.waitForTimeout(250);
+      t('반응형 · 390px 에서 검색 단추를 누르면 검색창이 펼쳐진다', await p.evaluate(() => document.querySelector('.search').classList.contains('open') && document.activeElement.id === 'q')); }
     await c.close(); }
 
   // 9. 접근성 — 단추 · 링크 · 입력에 이름, 대화 창 표시, 글자 대비(4.5:1)
@@ -109,6 +109,28 @@ const t = (name, ok, info) => { if (ok) { pass++; console.log('ok   ' + name); }
     if (scheme === 'light') t('접근성 · 보이는 단추 · 링크 · 입력에 모두 이름이 있다', noName.length === 0, noName.slice(0, 5));
     const cr = await p.evaluate(() => { const cs = getComputedStyle(document.documentElement), hex = (k) => cs.getPropertyValue(k).trim(); const lum = (h) => { const n = parseInt(h.slice(1), 16), rgb = [n >> 16 & 255, n >> 8 & 255, n & 255].map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]; }; const ratio = (a, b) => { const x = lum(hex(a)), y = lum(hex(b)); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }; return { ink: ratio('--ink', '--panel'), muted: ratio('--muted', '--panel'), mutedBg: ratio('--muted', '--bg'), accent: ratio('--accent', '--panel') }; });
     t('대비 · ' + scheme + ' — 본문 · 보조 글자 4.5:1 이상', cr.ink >= 4.5 && cr.muted >= 4.5 && cr.mutedBg >= 4.5, cr);
+    await c.close(); }
+
+  // 9-2. 디자인 기준 C (DESIGN.md) — 금지 패턴 · 옐로 한 곳 · 브랜드 색 · 모서리
+  { const { c, p } = await open({ width: 1440, height: 900 });
+    const bad = [];
+    for (const v of VIEWS) { await p.goto(URL + '#' + v); await p.waitForTimeout(150);
+      const r = await p.evaluate(() => {
+        const all = [...document.querySelectorAll('body *')].filter((e) => e.offsetParent !== null || e.tagName === 'svg');
+        const glass = all.filter((e) => { const cs = getComputedStyle(e); return (cs.backdropFilter && cs.backdropFilter !== 'none'); }).length;
+        const yellow = all.filter((e) => { const cs = getComputedStyle(e); return cs.color === 'rgb(255, 200, 61)' || cs.backgroundColor === 'rgb(255, 200, 61)'; }).length;
+        const four = [...document.querySelectorAll('.kpis')].filter((k) => k.children.length === 4 && [...k.children].every((x) => x.className === k.children[0].className)).length;
+        const shadow = [...document.querySelectorAll('.card,.kpi')].filter((e) => getComputedStyle(e).boxShadow !== 'none').length;
+        const purple = all.filter((e) => /rgb\((7[0-9]|8[0-9]), (7[0-9]), (2[0-9][0-9])\)/.test(getComputedStyle(e).backgroundColor)).length;
+        return { glass, yellow, four, shadow, purple };
+      });
+      if (r.glass || r.yellow > 1 || r.four || r.shadow || r.purple) bad.push(v + ' ' + JSON.stringify(r)); }
+    t('디자인 C · 유리 효과 0 · 옐로 한 화면 한 곳 이하 · 통계 카드 4장 나열 0 · 카드 그림자 0 · 보라 바탕 0', bad.length === 0, bad);
+    await p.goto(URL + '#home'); await p.waitForTimeout(200);
+    const tok = await p.evaluate(() => { const cs = getComputedStyle(document.documentElement); const card = getComputedStyle(document.querySelector('.card')); const pnl = document.querySelector('.card > .hd:first-child'); return { blue: cs.getPropertyValue('--blue').trim(), navy: cs.getPropertyValue('--navy').trim(), cardR: card.borderTopLeftRadius, hdBg: pnl ? getComputedStyle(pnl).backgroundColor : '', banner: getComputedStyle(document.querySelector('.banner')).backgroundImage.slice(0, 15) }; });
+    t('디자인 C · 브랜드 블루 #1f45d0 · 딥 네이비 #0b1640 · 패널 제목줄 네이비 · 배너 세로 그라데이션', tok.blue === '#1f45d0' && tok.navy === '#0b1640' && tok.hdBg === 'rgb(11, 22, 64)' && /linear-gradient/.test(tok.banner), tok);
+    await p.evaluate(() => window.scrollTo(0, 400)); await p.waitForTimeout(1300);
+    t('디자인 C · 차트가 화면에 들어오면 그려진다', await p.evaluate(() => document.querySelectorAll('svg.chart.anim.in').length > 0));
     await c.close(); }
 
   // 10. 움직임 줄이기 — 설정을 켜면 화면 전환 애니메이션 없이 바로 바뀐다

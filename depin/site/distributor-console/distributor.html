@@ -317,6 +317,123 @@ ul.log{margin:0;padding:0}
   .log li{grid-template-columns:1fr;gap:2px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ══ Wellbian 디자인 기준 C · 브랜드 블록형 (DESIGN.md) ══ */
+:root{
+  --blue:#1f45d0; --navy:#0b1640; --tint:#f8faff; --chip:#e7ecfb; --yellow:#ffc83d;
+  --bg:#ffffff; --panel:var(--tint); --panel-2:#ffffff; --item:#ffffff;
+  --line:#eceff5; --line-2:#d1d7e8;
+  --ink:#0d1638; --ink-2:#2c3a6b; --muted:#4b5682; --faint:#6a7499;
+  --accent:var(--blue); --accent-ink:#ffffff; --accent-soft:var(--chip); --accent-line:#d1d7e8;
+  --navy-ink:#ffffff; --navy-sub:#c9d3f5;
+  --g-navy:linear-gradient(180deg,#0a1433 0%,#122058 55%,#1e3070 100%);
+  --g-blue:linear-gradient(180deg,#16318f 0%,#1f43c0 55%,#2b52d4 100%);
+  --shadow:none; --r:4px; --r-s:4px; --cp:22px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --blue:#7b98ff; --navy:#16224f; --tint:#18203a; --chip:#283359;
+    --bg:#0f1529; --panel:var(--tint); --panel-2:#1e2744; --item:#1e2744;
+    --line:#262d46; --line-2:#364475;
+    --ink:#e8ecfa; --ink-2:#c3cbea; --muted:#a3acd0; --faint:#8a94bb;
+    --accent:var(--blue); --accent-ink:#0b1640; --accent-soft:var(--chip); --accent-line:#364475;
+    --navy-ink:#ffffff; --navy-sub:#b9c5ef;
+  }
+}
+:root[data-theme="dark"]{
+  --blue:#7b98ff; --navy:#16224f; --tint:#18203a; --chip:#283359;
+  --bg:#0f1529; --panel:var(--tint); --panel-2:#1e2744; --item:#1e2744;
+  --line:#262d46; --line-2:#364475;
+  --ink:#e8ecfa; --ink-2:#c3cbea; --muted:#a3acd0; --faint:#8a94bb;
+  --accent:var(--blue); --accent-ink:#0b1640; --accent-soft:var(--chip); --accent-line:#364475;
+  --navy-ink:#ffffff; --navy-sub:#b9c5ef;
+}
+body{word-break:keep-all;overflow-wrap:anywhere}
+/* 그림자 · 빛 · 유리 없음 */
+.card,.kpi,.pc,.pst,.tile,.col,.dev,.bpc,.org,.links,.search,.ib,.btn,.nav a,.side{box-shadow:none!important}
+.nav a[aria-current="page"]{background:var(--blue);color:var(--accent-ink);border-radius:4px}
+.nav a{border-radius:4px}
+.side{background:var(--bg)}
+.org,.links{background:var(--tint);border-color:var(--line);border-radius:4px}
+/* 옅은 카드 4px · 패널 6px + 네이비 제목줄 */
+.card{background:var(--tint);border:1px solid var(--line);border-radius:4px;padding:var(--cp)}
+.card:has(> .hd:first-child){border-radius:6px}
+.card > .hd:first-child{margin:calc(var(--cp) * -1) calc(var(--cp) * -1) 16px;padding:12px var(--cp);background:var(--navy);color:var(--navy-ink);border-radius:6px 6px 0 0;align-items:center}
+.card > .hd:first-child h2{color:var(--navy-ink)}
+.card > .hd:first-child .note{color:var(--navy-sub)}
+.card > .hd:first-child .btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff}
+.card > .hd:first-child .btn.pri{background:#fff;color:var(--navy);border-color:#fff}
+.card > .hd:first-child .chip{background:rgba(255,255,255,.14);color:#fff;border-color:transparent}
+.card > .hd:first-child a{color:#fff}
+/* 카드 안 항목 = 흰 면 + 같은 1px 테두리 */
+.pst,.tile,.pmini,.dev,.pc,.stats div,.mx div,.pcond,.flow div,.col{background:var(--item);border:1px solid var(--line);border-radius:4px}
+.col{background:var(--tint)}
+.kpi{background:var(--tint);border:1px solid var(--line);border-radius:4px}
+/* 숫자 */
+.kpi .v,.score,.stats b,.flow b,.pst .c,.tile .c,.ipanel .big,.dhead b,.idxpill{font-weight:800;letter-spacing:-.035em}
+.kpi .v small,.pst .c small,.tile .c small{font-size:.48em;letter-spacing:0}
+/* 어두운 블록(세로 그라데이션) */
+.banner{background:var(--g-navy);border-radius:6px}
+.banner::after{display:none}
+.banner .hl{color:var(--yellow)}
+.banner .btn{background:#fff;color:#0b1640;border-radius:4px}
+.kpi.star{background:var(--g-blue);border-color:transparent;color:#fff}
+.kpi.star .l,.kpi.star .s,.kpi.star .v small{color:rgba(255,255,255,.82)!important}
+.kpi.star .v{color:#fff!important}
+.kpi.star b{color:#fff!important}
+.kpi.star .track{background:rgba(255,255,255,.22)}
+.kpi.star .track .done{background:#fff}
+.kpi.star .track .fc{background:rgba(255,255,255,.45)}
+.kpi.star .track .tg{background:#fff}
+.kpi.star svg polyline{stroke:#fff}.kpi.star svg circle{fill:#fff}
+/* 칩 · 도구 단추 · 표 머리 = chip 바탕 + 버튼 테두리 */
+.chip{border-radius:4px;background:var(--chip);border-color:var(--line-2);color:var(--ink-2)}
+.chip.pass,.chip.warn,.chip.crit,.chip.acc{border-color:transparent}
+.chip.acc{background:var(--chip);color:var(--blue)}
+.btn{background:var(--chip);border:1px solid var(--line-2);border-radius:4px;color:var(--ink)}
+.btn.pri{background:var(--blue);border-color:transparent;color:var(--accent-ink)}
+.ib{background:var(--chip);border-color:var(--line-2);border-radius:4px}
+.seg button{border-radius:4px;background:var(--chip);border-color:var(--line-2)}
+.seg button[aria-pressed="true"]{background:var(--blue);color:var(--accent-ink)}
+.seg-ind{border-radius:4px;background:var(--blue);transition:transform .38s cubic-bezier(.2,.8,.2,1),width .38s cubic-bezier(.2,.8,.2,1)!important}
+th{background:var(--chip);color:var(--ink-2);border-bottom-color:var(--line-2)}
+thead tr th:first-child{border-radius:4px 0 0 4px}thead tr th:last-child{border-radius:0 4px 4px 0}
+.search{background:var(--item);border-radius:4px}
+.av2,.org .av{border-radius:4px;background:var(--chip);color:var(--blue)}
+.grade{border-radius:4px}
+.draft{border-radius:4px}
+/* 아이콘 표(긴 설명 나열) */
+.itab{width:100%;border-collapse:separate;border-spacing:0}
+.itab td{background:var(--item);border-bottom:1px solid var(--line);vertical-align:top;padding:11px 10px;font-size:14px}
+.itab td.ic34{width:54px}
+.itab .ic34 span{display:grid;place-items:center;width:34px;height:34px;border-radius:4px;background:var(--chip);color:var(--blue);font-weight:800;font-size:13px;border:1px solid var(--line-2)}
+.itab td.k{font-weight:700;white-space:nowrap;width:22%}
+.itab td.ref{color:var(--muted);font-size:12.5px;width:18%}
+/* 흐름 = 한 덩어리 네이비 블록(통계 카드 나열이 아님) */
+.flow{background:var(--g-navy);border-radius:6px;padding:6px;gap:0}
+.flow div{background:transparent;border:0;border-right:1px solid rgba(255,255,255,.14);border-radius:0;color:#fff}
+.flow div:last-child{border-right:0}
+.flow div span,.flow div em,.flow div small{color:rgba(255,255,255,.75)!important}
+.flow div b{color:#fff}
+.flow div:not(:last-child)::after{background:transparent;color:rgba(255,255,255,.5)}
+/* 사진 */
+.ipanel{border-radius:4px}
+/* 차트: 화면에 들어올 때 그려짐 · 끝점 */
+.chart.anim polyline.hl{stroke-dasharray:var(--l);stroke-dashoffset:var(--l)}
+.chart.anim.in polyline.hl{transition:stroke-dashoffset .9s cubic-bezier(.3,.7,.2,1);stroke-dashoffset:0}
+.chart.anim .bar{transform:scaleY(0);transform-box:fill-box;transform-origin:50% 100%}
+.chart.anim.in .bar{transform:scaleY(1);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.chart.anim .endpt{opacity:0}
+.chart.anim.in .endpt{opacity:1;transition:opacity .3s .8s}
+@media (max-width:760px){:root{--cp:14px}.itab tr{display:grid;grid-template-columns:44px 1fr;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}.itab td{border:0;padding:2px 0;background:transparent}.itab td.ic34{grid-row:span 3;width:auto}.itab td.k,.itab td.ref{width:auto}}
+@media (prefers-reduced-motion:reduce){.chart.anim polyline.hl{stroke-dasharray:none}.chart.anim .bar{transform:none}.chart.anim .endpt{opacity:1}.seg-ind{transition:none!important}}
+
+.kpis.lead{grid-template-columns:2.1fr repeat(5,minmax(0,1fr))}
+.kpis.lead4{grid-template-columns:2fr repeat(3,minmax(0,1fr))}
+.kpis.lead .star,.kpis.lead4 .star{display:flex;flex-direction:column;justify-content:space-between}
+@media (max-width:1280px){.kpis.lead{grid-template-columns:repeat(3,minmax(0,1fr))}.kpis.lead .star{grid-column:1/-1}}
+@media (max-width:760px){.kpis.lead,.kpis.lead4{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis.lead .star,.kpis.lead4 .star{grid-column:1/-1}.kpis.lead > .kpi:last-child:nth-child(even){grid-column:1/-1}}
+@media print{.chart.anim polyline.hl{stroke-dasharray:none}.chart.anim .bar{transform:none}.chart.anim .endpt{opacity:1}.card > .hd:first-child{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -568,8 +685,8 @@ function vHome(){
   var counts=STAGES.map(function(_,i){return P.filter(function(p){return p.st===i;});});
   var mx=Math.max.apply(null,counts.map(function(c){return c.length;}));
   var html='';
-  html+='<div class="banner"><div><h2>오늘 챙길 일 '+tl.length+'건'+(urgent?' — 바로 볼 것 '+urgent+'건':'')+'</h2><p>선택 기간이 끝나는 장소는 고르지 않으면 공간 제공(A)으로 넘어갑니다. 점검이 지나거나 기기가 끊긴 장소는 ‘기준 충족’ 표시가 꺼집니다.</p></div><a class="btn" href="#places">장소 보기 '+ic('arrow','s')+'</a></div>';
-  html+='<div class="kpis">'+
+  html+='<div class="banner"><div><h2>오늘 챙길 일 <span class="hl">'+tl.length+'건</span>'+(urgent?' — 바로 볼 것 '+urgent+'건':'')+'</h2><p>선택 기간이 끝나는 장소는 고르지 않으면 공간 제공(A)으로 넘어갑니다. 점검이 지나거나 기기가 끊긴 장소는 ‘기준 충족’ 표시가 꺼집니다.</p></div><a class="btn" href="#places">장소 보기 '+ic('arrow','s')+'</a></div>';
+  html+='<div class="kpis lead">'+
     '<div class="kpi star"><div class="l">'+ic('ok','s')+'공개된 기준 충족 장소</div><div class="v">'+ok.length+'<small>곳</small></div><div class="s">A '+okA+' · B '+okB+' · 선택 기간 '+(ok.length-okA-okB)+'</div></div>'+
     '<div class="kpi"><div class="l">설치 장소</div><div class="v">'+inst.length+'<small>곳</small></div><div class="s">A '+nA+' · B '+nB+' · 선택 기간 '+nC+'</div></div>'+
     '<div class="kpi"><div class="l">설치 기기</div><div class="v">'+dev+'<small>대</small></div><div class="s">계약 · 영업 중 예정 '+P.filter(function(p){return p.st<2;}).reduce(function(s,p){return s+(p.plan||0);},0)+'대</div></div>'+
@@ -646,9 +763,7 @@ function vChecks(){
       '<td>'+(p.lc==null?'<span class="chip acc">첫 점검</span>':d<0?'<span class="chip crit">'+(-d)+'일 지남</span>':d<=7?'<span class="chip warn">D-'+d+'</span>':'<span class="muted">D-'+d+'</span>')+'</td>'+
       '<td>'+ckDots(p)+'</td><td>'+(wallOk(p)?'<span class="small">'+p.wall+'/'+p.dv.length+'대</span>':'<span class="chip warn">'+p.wall+'/'+p.dv.length+'대</span>')+'</td><td>'+stChip(p)+'</td></tr>';}).join(''):'<tr><td colspan="7"><div class="empty">해당하는 장소가 없습니다.</div></td></tr>')+
     '</tbody></table></div></div>';
-  html+='<div class="card"><div class="hd"><h2>설치 기준 7개 항목</h2><span class="note">계약서 v26 문구 · 현장에서 체크하고 사진 · 메모를 남깁니다</span></div><div class="grid g3">'+
-    CHECK.map(function(c,i){return '<div style="display:flex;gap:10px"><span class="chip acc" style="width:26px;justify-content:center;padding:0;flex:none">'+(i+1)+'</span><div><b style="font-size:14.5px">'+c+'</b><div class="small muted">'+CHECK_SUB[i]+'</div></div></div>';}).join('')+
-    '<div style="display:flex;gap:10px"><span class="chip warn" style="width:26px;justify-content:center;padding:0;flex:none">+</span><div><b style="font-size:14.5px">벽면 고정 '+WALL+'~70%</b><div class="small muted">계약서의 별도 기준 — 시안은 설치 대수 가운데 벽에 고정한 대수 비율로 봅니다(무엇의 비율인지 계약서 확인 필요)</div></div></div></div></div>';
+  html+='<div class="card"><div class="hd"><h2>설치 기준 7개 항목</h2><span class="note">계약서 v26 문구 · 현장에서 체크하고 사진 · 메모를 남깁니다</span></div><table class="itab"><tbody>'+CHECK.map(function(c,i){return '<tr><td class="ic34"><span>'+(i+1)+'</span></td><td class="k">'+c+'</td><td>'+CHECK_SUB[i]+'</td><td class="ref">'+(i===6?'커뮤니티 등록 = SP 1단계 수수료 조건':i===3?'끊기면 가동률 · 기준 충족에 반영':'설치 때 · 30일마다')+'</td></tr>';}).join('')+'<tr><td class="ic34"><span>+</span></td><td class="k">벽면 고정 '+WALL+'~70%</td><td>계약서의 별도 기준 — 시안은 설치 대수 가운데 벽에 고정한 대수 비율로 봅니다</td><td class="ref">무엇의 비율인지 계약서 확인 필요</td></tr></tbody></table></div>';
   return html;
 }
 function ckDots(p){return '<span class="ck" aria-label="설치 기준 7개 항목">'+CHECK.map(function(c,i){var cls=p.lc==null?'o':(p.fail.indexOf(i)>=0||(i===3&&p.off)||(i===6&&!p.posts))?'x':'y';return '<i class="'+cls+'" title="'+c+'">'+(cls==='y'?'✓':cls==='x'?'!':'')+'</i>';}).join('')+'</span>';}
@@ -743,9 +858,8 @@ function vWlbn(){
   var ps=P.filter(function(p){return p.st>=2&&match(p);});
   var tot={host:0,bp:0,dist:0,known:true}; ps.forEach(function(p){var s=share(p);if(s.host)tot.host+=s.host;if(s.bp==null||s.dist==null)tot.known=false;else{tot.bp+=s.bp;tot.dist+=s.dist;}});
   var col={host:'var(--accent)',bp:'var(--bp)',dist:'var(--ok)'};
-  var html='<div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))">'+
-    [['공간주','host'],['BP','bp'],['총판','dist']].map(function(x){var v=x[1]==='host'||tot.known?fmt(tot[x[1]]):null;return '<div class="kpi"><div class="l"><i class="sw" style="background:'+col[x[1]]+'"></i>'+x[0]+'</div><div class="v">'+(v==null?'<span class="masked" style="font-size:20px">계약서</span>':v+'<small>WLBN</small>')+'</div><div class="s">어제 하루 · 접속 기기 기준</div></div>';}).join('')+
-    '<div class="kpi"><div class="l">합계</div><div class="v">'+fmt(ps.reduce(function(s,p){return s+on(p)*TOTAL;},0))+'<small>WLBN</small></div><div class="s">접속 기기 × '+TOTAL+'</div></div></div>';
+  var html='<div class="kpis lead4">'+'<div class="kpi star"><div class="l">합계 · 어제 하루</div><div class="v">'+fmt(ps.reduce(function(s,p){return s+on(p)*TOTAL;},0))+'<small>WLBN</small></div><div class="s">접속 기기 × '+TOTAL+'</div></div>'+
+    [['공간주','host'],['BP','bp'],['총판','dist']].map(function(x){var v=x[1]==='host'||tot.known?fmt(tot[x[1]]):null;return '<div class="kpi"><div class="l"><i class="sw" style="background:'+col[x[1]]+'"></i>'+x[0]+'</div><div class="v">'+(v==null?'<span class="masked" style="font-size:20px">계약서</span>':v+'<small>WLBN</small>')+'</div><div class="s">어제 하루 · 접속 기기 기준</div></div>';}).join('')+'</div>';
   html+='<div class="card"><div class="hd"><h2>장소별 하루 몫</h2><span class="note">정상 가동 기기 한 대 하루 '+TOTAL+' WLBN</span></div>'+
     '<div class="legend" style="margin-bottom:10px"><span><i class="sw" style="background:'+col.host+'"></i>공간주</span><span><i class="sw" style="background:'+col.bp+'"></i>BP</span><span><i class="sw" style="background:'+col.dist+'"></i>총판</span><span><i class="sw" style="background:var(--line-2)"></i>계약서 기준(가림)</span></div>'+
     '<div class="tw"><table><thead><tr><th>장소</th><th>방식</th><th class="n">접속 기기</th><th class="n">공간주</th><th class="n">BP</th><th class="n">총판</th><th>나누기</th><th>공간주 계정</th></tr></thead><tbody>'+

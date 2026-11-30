@@ -490,12 +490,14 @@ html[data-dir=fade]::view-transition-new(view){animation:.26s ease both vt-fade-
 .ovl{position:fixed;inset:0;background:rgba(14,14,32,.36);opacity:0;pointer-events:none;transition:opacity .22s;z-index:80}
 .ovl.on{opacity:1;pointer-events:auto}
 .sheet{position:fixed;left:50%;bottom:0;width:min(560px,100vw);transform:translate(-50%,104%);background:var(--panel);border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(14,14,32,.18);padding:10px 22px 24px;z-index:81;transition:transform .32s cubic-bezier(.2,.8,.2,1);max-height:88vh;overflow:auto}
-.sheet.on{transform:translate(-50%,0)}
+.sheet:not(.on){visibility:hidden;transform:translate(-50%,calc(100% + 40px));transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s .32s}
+.sheet.on{transform:translate(-50%,0);visibility:visible}
 .sheet .grab{width:42px;height:5px;border-radius:3px;background:var(--line-2);margin:4px auto 12px}
 .sheet h3,.dlg h3{margin:0 0 12px;font-size:18px}
 .sform{display:flex;flex-direction:column;gap:12px}
 .sform label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted)}
 .sform input,.sform select{height:42px;border:1px solid var(--line-2);border-radius:11px;padding:0 12px;background:var(--panel);font-size:15px;color:var(--ink)}
+.dlg:not(.on){visibility:hidden;transition:opacity .2s,transform .24s,visibility 0s .24s}
 .dlg{position:fixed;left:50%;top:50%;width:min(420px,calc(100vw - 32px));transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;background:var(--panel);border-radius:18px;padding:22px;box-shadow:0 20px 50px rgba(14,14,32,.25);z-index:82;transition:opacity .2s,transform .24s cubic-bezier(.2,.8,.2,1)}
 .dlg.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
 .dlg p{margin:0 0 18px;color:var(--ink-2);font-size:14.5px;line-height:1.6}
@@ -517,6 +519,123 @@ html.modal-open{overflow:hidden}
 }
 @keyframes srch{from{clip-path:inset(0 0 0 calc(100% - 44px) round 12px)}to{clip-path:inset(0 0 0 0 round 12px)}}
 @media (prefers-reduced-motion:reduce){.kpi.flip .fwrap{transition:none}.kpi.flip.flipped .ff{visibility:hidden}.kpi.flip.flipped .fwrap{transform:none}.kpi.flip.flipped .fb{transform:none}.kpi.flip:not(.flipped) .fb{visibility:hidden}.seg-ind,.sheet,.dlg,.ovl{transition:none}}
+
+/* ══ Wellbian 디자인 기준 C · 브랜드 블록형 (DESIGN.md) ══ */
+:root{
+  --blue:#1f45d0; --navy:#0b1640; --tint:#f8faff; --chip:#e7ecfb; --yellow:#ffc83d;
+  --bg:#ffffff; --panel:var(--tint); --panel-2:#ffffff; --item:#ffffff;
+  --line:#eceff5; --line-2:#d1d7e8;
+  --ink:#0d1638; --ink-2:#2c3a6b; --muted:#4b5682; --faint:#6a7499;
+  --accent:var(--blue); --accent-ink:#ffffff; --accent-soft:var(--chip); --accent-line:#d1d7e8;
+  --navy-ink:#ffffff; --navy-sub:#c9d3f5;
+  --g-navy:linear-gradient(180deg,#0a1433 0%,#122058 55%,#1e3070 100%);
+  --g-blue:linear-gradient(180deg,#16318f 0%,#1f43c0 55%,#2b52d4 100%);
+  --shadow:none; --r:4px; --r-s:4px; --cp:22px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --blue:#7b98ff; --navy:#16224f; --tint:#18203a; --chip:#283359;
+    --bg:#0f1529; --panel:var(--tint); --panel-2:#1e2744; --item:#1e2744;
+    --line:#262d46; --line-2:#364475;
+    --ink:#e8ecfa; --ink-2:#c3cbea; --muted:#a3acd0; --faint:#8a94bb;
+    --accent:var(--blue); --accent-ink:#0b1640; --accent-soft:var(--chip); --accent-line:#364475;
+    --navy-ink:#ffffff; --navy-sub:#b9c5ef;
+  }
+}
+:root[data-theme="dark"]{
+  --blue:#7b98ff; --navy:#16224f; --tint:#18203a; --chip:#283359;
+  --bg:#0f1529; --panel:var(--tint); --panel-2:#1e2744; --item:#1e2744;
+  --line:#262d46; --line-2:#364475;
+  --ink:#e8ecfa; --ink-2:#c3cbea; --muted:#a3acd0; --faint:#8a94bb;
+  --accent:var(--blue); --accent-ink:#0b1640; --accent-soft:var(--chip); --accent-line:#364475;
+  --navy-ink:#ffffff; --navy-sub:#b9c5ef;
+}
+body{word-break:keep-all;overflow-wrap:anywhere}
+/* 그림자 · 빛 · 유리 없음 */
+.card,.kpi,.pc,.pst,.tile,.col,.dev,.bpc,.org,.links,.search,.ib,.btn,.nav a,.side{box-shadow:none!important}
+.nav a[aria-current="page"]{background:var(--blue);color:var(--accent-ink);border-radius:4px}
+.nav a{border-radius:4px}
+.side{background:var(--bg)}
+.org,.links{background:var(--tint);border-color:var(--line);border-radius:4px}
+/* 옅은 카드 4px · 패널 6px + 네이비 제목줄 */
+.card{background:var(--tint);border:1px solid var(--line);border-radius:4px;padding:var(--cp)}
+.card:has(> .hd:first-child){border-radius:6px}
+.card > .hd:first-child{margin:calc(var(--cp) * -1) calc(var(--cp) * -1) 16px;padding:12px var(--cp);background:var(--navy);color:var(--navy-ink);border-radius:6px 6px 0 0;align-items:center}
+.card > .hd:first-child h2{color:var(--navy-ink)}
+.card > .hd:first-child .note{color:var(--navy-sub)}
+.card > .hd:first-child .btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff}
+.card > .hd:first-child .btn.pri{background:#fff;color:var(--navy);border-color:#fff}
+.card > .hd:first-child .chip{background:rgba(255,255,255,.14);color:#fff;border-color:transparent}
+.card > .hd:first-child a{color:#fff}
+/* 카드 안 항목 = 흰 면 + 같은 1px 테두리 */
+.pst,.tile,.pmini,.dev,.pc,.stats div,.mx div,.pcond,.flow div,.col{background:var(--item);border:1px solid var(--line);border-radius:4px}
+.col{background:var(--tint)}
+.kpi{background:var(--tint);border:1px solid var(--line);border-radius:4px}
+/* 숫자 */
+.kpi .v,.score,.stats b,.flow b,.pst .c,.tile .c,.ipanel .big,.dhead b,.idxpill{font-weight:800;letter-spacing:-.035em}
+.kpi .v small,.pst .c small,.tile .c small{font-size:.48em;letter-spacing:0}
+/* 어두운 블록(세로 그라데이션) */
+.banner{background:var(--g-navy);border-radius:6px}
+.banner::after{display:none}
+.banner .hl{color:var(--yellow)}
+.banner .btn{background:#fff;color:#0b1640;border-radius:4px}
+.kpi.star{background:var(--g-blue);border-color:transparent;color:#fff}
+.kpi.star .l,.kpi.star .s,.kpi.star .v small{color:rgba(255,255,255,.82)!important}
+.kpi.star .v{color:#fff!important}
+.kpi.star b{color:#fff!important}
+.kpi.star .track{background:rgba(255,255,255,.22)}
+.kpi.star .track .done{background:#fff}
+.kpi.star .track .fc{background:rgba(255,255,255,.45)}
+.kpi.star .track .tg{background:#fff}
+.kpi.star svg polyline{stroke:#fff}.kpi.star svg circle{fill:#fff}
+/* 칩 · 도구 단추 · 표 머리 = chip 바탕 + 버튼 테두리 */
+.chip{border-radius:4px;background:var(--chip);border-color:var(--line-2);color:var(--ink-2)}
+.chip.pass,.chip.warn,.chip.crit,.chip.acc{border-color:transparent}
+.chip.acc{background:var(--chip);color:var(--blue)}
+.btn{background:var(--chip);border:1px solid var(--line-2);border-radius:4px;color:var(--ink)}
+.btn.pri{background:var(--blue);border-color:transparent;color:var(--accent-ink)}
+.ib{background:var(--chip);border-color:var(--line-2);border-radius:4px}
+.seg button{border-radius:4px;background:var(--chip);border-color:var(--line-2)}
+.seg button[aria-pressed="true"]{background:var(--blue);color:var(--accent-ink)}
+.seg-ind{border-radius:4px;background:var(--blue);transition:transform .38s cubic-bezier(.2,.8,.2,1),width .38s cubic-bezier(.2,.8,.2,1)!important}
+th{background:var(--chip);color:var(--ink-2);border-bottom-color:var(--line-2)}
+thead tr th:first-child{border-radius:4px 0 0 4px}thead tr th:last-child{border-radius:0 4px 4px 0}
+.search{background:var(--item);border-radius:4px}
+.av2,.org .av{border-radius:4px;background:var(--chip);color:var(--blue)}
+.grade{border-radius:4px}
+.draft{border-radius:4px}
+/* 아이콘 표(긴 설명 나열) */
+.itab{width:100%;border-collapse:separate;border-spacing:0}
+.itab td{background:var(--item);border-bottom:1px solid var(--line);vertical-align:top;padding:11px 10px;font-size:14px}
+.itab td.ic34{width:54px}
+.itab .ic34 span{display:grid;place-items:center;width:34px;height:34px;border-radius:4px;background:var(--chip);color:var(--blue);font-weight:800;font-size:13px;border:1px solid var(--line-2)}
+.itab td.k{font-weight:700;white-space:nowrap;width:22%}
+.itab td.ref{color:var(--muted);font-size:12.5px;width:18%}
+/* 흐름 = 한 덩어리 네이비 블록(통계 카드 나열이 아님) */
+.flow{background:var(--g-navy);border-radius:6px;padding:6px;gap:0}
+.flow div{background:transparent;border:0;border-right:1px solid rgba(255,255,255,.14);border-radius:0;color:#fff}
+.flow div:last-child{border-right:0}
+.flow div span,.flow div em,.flow div small{color:rgba(255,255,255,.75)!important}
+.flow div b{color:#fff}
+.flow div:not(:last-child)::after{background:transparent;color:rgba(255,255,255,.5)}
+/* 사진 */
+.ipanel{border-radius:4px}
+/* 차트: 화면에 들어올 때 그려짐 · 끝점 */
+.chart.anim polyline.hl{stroke-dasharray:var(--l);stroke-dashoffset:var(--l)}
+.chart.anim.in polyline.hl{transition:stroke-dashoffset .9s cubic-bezier(.3,.7,.2,1);stroke-dashoffset:0}
+.chart.anim .bar{transform:scaleY(0);transform-box:fill-box;transform-origin:50% 100%}
+.chart.anim.in .bar{transform:scaleY(1);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.chart.anim .endpt{opacity:0}
+.chart.anim.in .endpt{opacity:1;transition:opacity .3s .8s}
+@media (max-width:760px){:root{--cp:14px}.itab tr{display:grid;grid-template-columns:44px 1fr;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}.itab td{border:0;padding:2px 0;background:transparent}.itab td.ic34{grid-row:span 3;width:auto}.itab td.k,.itab td.ref{width:auto}}
+@media (prefers-reduced-motion:reduce){.chart.anim polyline.hl{stroke-dasharray:none}.chart.anim .bar{transform:none}.chart.anim .endpt{opacity:1}.seg-ind{transition:none!important}}
+
+.kpis.lead{grid-template-columns:2.1fr repeat(5,minmax(0,1fr))}
+.kpis.lead4{grid-template-columns:2fr repeat(3,minmax(0,1fr))}
+.kpis.lead .star,.kpis.lead4 .star{display:flex;flex-direction:column;justify-content:space-between}
+@media (max-width:1280px){.kpis.lead{grid-template-columns:repeat(3,minmax(0,1fr))}.kpis.lead .star{grid-column:1/-1}}
+@media (max-width:760px){.kpis.lead,.kpis.lead4{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis.lead .star,.kpis.lead4 .star{grid-column:1/-1}.kpis.lead > .kpi:last-child:nth-child(even){grid-column:1/-1}}
+@media print{.chart.anim polyline.hl{stroke-dasharray:none}.chart.anim .bar{transform:none}.chart.anim .endpt{opacity:1}.card > .hd:first-child{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media print{.side,.top .search,.top .ib,.btn,.toast,.tipf{display:none!important}.app{display:block}main{padding:0}.card,.kpi{box-shadow:none;break-inside:avoid}body{background:#fff}}
 </style>
 </head>
@@ -695,21 +814,21 @@ function lineChart(o){ /* o:{series:[{name,vals,on,col}],labels,h,target,unit} *
   var ord=o.series.slice().sort(function(a,b){return (a.on?1:0)-(b.on?1:0);});
   ord.forEach(function(s){var pts=s.vals.map(function(v,i){return x(i).toFixed(1)+','+y(v).toFixed(1);}).join(' ');
     if(s.area) g+='<polygon points="'+x(0)+','+y(0)+' '+pts+' '+x(s.vals.length-1)+','+y(0)+'" fill="'+(s.col||'var(--accent)')+'" opacity=".09"/>';
-    g+='<polyline points="'+pts+'" fill="none" stroke="'+(s.on?(s.col||'var(--accent)'):'var(--line-2)')+'" stroke-width="'+(s.on?2:1.5)+'" stroke-linejoin="round" stroke-linecap="round"/>';
-    if(s.on){var li=s.vals.length-1;g+='<circle cx="'+x(li)+'" cy="'+y(s.vals[li])+'" r="4" fill="'+(s.col||'var(--accent)')+'" stroke="var(--panel)" stroke-width="2"/>';if(s.label) g+='<text x="'+(x(li)-8)+'" y="'+(y(s.vals[li])-9)+'" text-anchor="end" style="fill:var(--ink);font-weight:600">'+esc(s.label)+'</text>';}});
+    g+='<polyline class="'+(s.on?'hl':'')+'" points="'+pts+'" fill="none" stroke="'+(s.on?(s.col||'var(--accent)'):'var(--line-2)')+'" stroke-width="'+(s.on?2:1.5)+'" stroke-linejoin="round" stroke-linecap="round"/>';
+    if(s.on){var li=s.vals.length-1;g+='<circle class="endpt" cx="'+x(li)+'" cy="'+y(s.vals[li])+'" r="4" fill="'+(s.col||'var(--accent)')+'" stroke="var(--panel)" stroke-width="2"/>';if(s.label) g+='<text x="'+(x(li)-8)+'" y="'+(y(s.vals[li])-9)+'" text-anchor="end" style="fill:var(--ink);font-weight:600">'+esc(s.label)+'</text>';}});
   o.labels.forEach(function(l,i){var tip=l+(o.xname||'')+'\n'+o.series.filter(function(s){return s.on||o.series.length<=3;}).map(function(s){return s.name+' '+fmt(s.vals[i])+(o.unit||'');}).join('\n');
     g+='<rect class="hit" x="'+(x(i)-(w-L)/o.labels.length/2)+'" y="'+T+'" width="'+((w-L)/o.labels.length)+'" height="'+(h-T-B)+'" data-tip="'+esc(tip)+'"/>';});
-  return '<svg class="chart" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(o.aria||'추이')+'">'+g+'</svg>';
+  return '<svg class="chart anim" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(o.aria||'추이')+'">'+g+'</svg>';
 }
 function niceStep(mx){var r=mx/4,p=Math.pow(10,Math.floor(Math.log10(r))),n=r/p;return (n<=1?1:n<=2?2:n<=5?5:10)*p;}
 function bars(vals,labels,h,col){
   var w=cw(),L=30,T=8,B=24,mx=Math.max.apply(null,vals)||1,step=niceStep(mx),top=Math.ceil(mx/step)*step,bw=(w-L)/vals.length,g='';
   var y=function(v){return T+(h-T-B)*(1-v/top);};
   for(var v=0;v<=top;v+=step) g+='<line class="gl" x1="'+L+'" x2="'+w+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'</text>';
-  vals.forEach(function(v,i){var x=L+i*bw+bw*.2,bh=y(0)-y(v);g+='<rect x="'+x+'" y="'+y(v)+'" width="'+(bw*.6)+'" height="'+Math.max(0,bh)+'" rx="3" fill="'+(col||'var(--accent)')+'" opacity="'+(i===vals.length-1?1:.55)+'"/>';
+  vals.forEach(function(v,i){var x=L+i*bw+bw*.2,bh=y(0)-y(v);g+='<rect class="bar" style="transition-delay:'+(i*28)+'ms" x="'+x+'" y="'+y(v)+'" width="'+(bw*.6)+'" height="'+Math.max(0,bh)+'" rx="3" fill="'+(col||'var(--accent)')+'" opacity="'+(i===vals.length-1?1:.55)+'"/>';
     if(i%2===(vals.length-1)%2) g+='<text x="'+(x+bw*.3)+'" y="'+(h-6)+'" text-anchor="middle">'+labels[i]+'</text>';
     g+='<rect class="hit" x="'+(L+i*bw)+'" y="'+T+'" width="'+bw+'" height="'+(h-T-B)+'" data-tip="'+labels[i]+' 주 · '+v+'대 설치"/>';});
-  return '<svg class="chart" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="주간 설치 막대">'+g+'</svg>';
+  return '<svg class="chart anim" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="주간 설치 막대">'+g+'</svg>';
 }
 function quadChart(sel){
   var w=cw(),h=cw()<640?400:380,L=40,Rr=16,T=14,B=34,g='';
@@ -767,7 +886,7 @@ function vHome(){
   var tgtM=D.reduce(function(s,d){return s+d.tgt.meets;},0),tgtI=D.reduce(function(s,d){return s+d.tgt.inst;},0),fI=tot('fInst'),fM=tot('fMeets');
   var netMeet=WK.map(function(_,w){return D.reduce(function(s,d){return s+d.meetS[w];},0);}), netInst=WK.map(function(_,w){return D.reduce(function(s,d){return s+d.inst[w];},0);});
   var al=allAlerts(), sc=D.map(function(d){return {d:d,s:score(d)};}).sort(function(a,b){return b.s.tot-a.s.tot;});
-  var html='<div class="banner"><div><h2>경보 '+al.filter(function(a){return a.lv!=='acc';}).length+'건 · 집중 관리 '+sc.filter(function(x){return quad(x.s)==='집중 관리';}).length+'곳</h2><p>4분기 기준 충족 장소 예측 '+fmt(fM)+' / 목표 '+fmt(tgtM)+'곳('+pc(fM/tgtM)+') · 설치 예측 '+fmt(fI)+' / 목표 '+fmt(tgtI)+'대('+pc(fI/tgtI)+').</p></div><a class="btn" href="#score">성과표 보기 '+ic('arrow','s')+'</a></div>';
+  var html='<div class="banner"><div><h2>경보 <span class="hl">'+al.filter(function(a){return a.lv!=='acc';}).length+'건</span> · 집중 관리 '+sc.filter(function(x){return quad(x.s)==='집중 관리';}).length+'곳</h2><p>4분기 기준 충족 장소 예측 '+fmt(fM)+' / 목표 '+fmt(tgtM)+'곳('+pc(fM/tgtM)+') · 설치 예측 '+fmt(fI)+' / 목표 '+fmt(tgtI)+'대('+pc(fI/tgtI)+').</p></div><a class="btn" href="#score">성과표 보기 '+ic('arrow','s')+'</a></div>';
   html+='<div class="kpis lead">'+
     '<div class="kpi star"><div class="l">공개된 기준 충족 장소 · 90일 핵심 숫자</div><div class="row" style="align-items:flex-end;justify-content:space-between;flex-wrap:nowrap"><div class="v" style="font-size:40px">'+fmt(meets)+'<small>곳</small></div>'+spark(netMeet)+'</div>'+
     '<div class="track" style="margin:12px 0 6px"><span class="fc" style="width:'+Math.min(100,fM/Math.max(tgtM,fM)*100)+'%"></span><span class="done" style="width:'+(meets/Math.max(tgtM,fM)*100)+'%"></span><span class="tg" style="left:'+(tgtM/Math.max(tgtM,fM)*100)+'%"></span></div>'+
@@ -830,7 +949,7 @@ function vReview(){
   var html='<div class="card"><div class="hd"><h2>정성 평가 히트맵</h2><span class="note">1~5점 · 칸을 누르면 그 총판 평가 열기</span></div><div class="tw"><table class="heat"><thead><tr><th>총판</th>'+QC.map(function(c){return '<th style="text-align:center" title="'+c[1]+'">'+c[0]+'</th>';}).join('')+'<th class="n">정성 점수</th><th class="n">BP·SP 만족</th><th>최근 리뷰</th></tr></thead><tbody>'+
     rows.map(function(d){return '<tr data-d="'+d.c+'"><td>'+dname(d)+'</td>'+d.q.map(function(v){return '<td class="h"><span style="display:inline-grid;place-items:center;width:34px;height:28px;border-radius:7px;color:#fff;background:'+hc(v)+'">'+v+'</span></td>';}).join('')+'<td class="n"><b>'+score(d).qual+'</b></td><td class="n">'+d.sat+'</td><td class="small '+(daysSince(d.review)>21?'':'muted')+'" style="'+(daysSince(d.review)>21?'color:var(--warn-ink)':'')+'">'+d.review+' · '+esc(d.mgr)+'</td></tr>';}).join('')+
     '<tr><td class="muted small">전체 평균</td>'+avg.map(function(v){return '<td class="h small muted">'+v.toFixed(1)+'</td>';}).join('')+'<td></td><td></td><td></td></tr></tbody></table></div></div>';
-  html+='<div class="card"><div class="hd"><h2>평가 항목</h2><span class="note">월간 리뷰 때 본사 담당자가 매김 · 근거 메모를 함께 남김</span></div><div class="qgrid">'+QC.map(function(c,i){return '<div class="qitem"><div class="h">'+c[0]+'<span class="small muted">평균 '+avg[i].toFixed(1)+'</span></div><p>'+c[1]+'</p></div>';}).join('')+'</div><p class="fine" style="margin-top:12px">BP·SP 만족도(0~100)는 분기 설문 값(예시) — 점수에는 넣지 않고 참고로만 보여 줍니다.</p></div>';
+  html+='<div class="card"><div class="hd"><h2>평가 항목</h2><span class="note">월간 리뷰 때 본사 담당자가 매김 · 근거 메모를 함께 남김</span></div><table class="itab"><tbody>'+QC.map(function(c,i){return '<tr><td class="ic34"><span>'+(i+1)+'</span></td><td class="k">'+c[0]+'</td><td>'+c[1]+'</td><td class="ref">전체 평균 '+avg[i].toFixed(1)+'</td></tr>';}).join('')+'</tbody></table><p class="fine" style="margin-top:12px">BP·SP 만족도(0~100)는 분기 설문 값(예시) — 점수에는 넣지 않고 참고로만 보여 줍니다.</p></div>';
   return html;
 }
 
@@ -877,7 +996,7 @@ function vDetail(c){
   var html='<a class="back" href="#score">'+ic('left','s')+'총판 성과표</a><div class="card"><div class="dhead">'+grade(s.g,1)+'<div><h2>총판 '+d.c+' · '+esc(d.r)+'</h2><div class="meta">'+(d.kind?d.kind+' 계약':'계약')+' 만료 '+d.end+' · BP '+d.bp+' · SP '+d.sp+'(활동 '+d.spA+') · 본사 담당 '+esc(d.mgr)+'</div></div>'+
     '<div class="row" style="margin-left:auto;gap:18px"><div><div class="small muted">종합</div><b style="font-size:26px">'+s.tot+'</b></div><div><div class="small muted">정량</div><b style="font-size:20px">'+s.quant+'</b></div><div><div class="small muted">정성</div><b style="font-size:20px">'+s.qual+'</b></div><span class="chip '+({'스타':'pass','숫자형':'warn','관계형':'acc','집중 관리':'crit'})[quad(s)]+'">'+quad(s)+'</span></div></div>'+
     '<p class="fine" style="margin:12px 0 0">'+esc(d.note)+'</p></div>';
-  html+='<div class="kpis">'+[['설치 기기',fmt(d.dev),'대','이번 주 +'+d.inst[d.inst.length-1]],['기준 충족 장소',d.meets,'곳','목표 '+d.tgt.meets],['B 전환율',pc(d.bRate),'','B '+d.bPl+' · A '+d.aPl+' · 선택 '+d.choose],['가동률',pc(d.ops),'','끊김 '+(d.dev-d.online)+'대'],['점검 지남',d.over,'곳',pc(d.old?d.over/d.old:0)],['재고',fmt(d.stock),'대',isFinite(d.stockDays)?d.stockDays+'일치':'소진 없음']].map(function(k){return '<div class="kpi"><div class="l">'+k[0]+'</div><div class="v">'+k[1]+'<small>'+k[2]+'</small></div><div class="s">'+k[3]+'</div></div>';}).join('')+'</div>';
+  html+='<div class="kpis lead">'+[['기준 충족 장소',d.meets,'곳','목표 '+d.tgt.meets+' · 12/31 예측 '+d.fMeets],['설치 기기',fmt(d.dev),'대','이번 주 +'+d.inst[d.inst.length-1]],['B 전환율',pc(d.bRate),'','B '+d.bPl+' · A '+d.aPl+' · 선택 '+d.choose],['가동률',pc(d.ops),'','끊김 '+(d.dev-d.online)+'대'],['점검 지남',d.over,'곳',pc(d.old?d.over/d.old:0)],['재고',fmt(d.stock),'대',isFinite(d.stockDays)?d.stockDays+'일치':'소진 없음']].map(function(k,i){return '<div class="kpi'+(i===0?' star':'')+'"><div class="l">'+k[0]+'</div><div class="v">'+k[1]+'<small>'+k[2]+'</small></div><div class="s">'+k[3]+'</div></div>';}).join('')+'</div>';
   html+='<div class="grid g21"><div class="card"><div class="hd"><h2>기준 충족 장소 · 설치</h2><span class="note">이 총판 강조 · 다른 총판 회색</span></div>'+
     lineChart({series:D.map(function(x){return {name:'총판 '+x.c,vals:x.meetS,on:x.c===d.c,label:x.c===d.c?d.meets+'곳':null};}),labels:WK,unit:'곳',xname:' 주',aria:'기준 충족 장소 주별 추이'})+'<div style="margin-top:8px">'+bars(d.inst,WK,140)+'</div></div>'+
     '<div class="card"><div class="hd"><h2>4분기 목표</h2></div><div class="sec" style="gap:14px">'+prog('설치 기기',d.q4inst,d.fInst,d.tgt.inst,'대')+prog('기준 충족 장소',d.meets,d.fMeets,d.tgt.meets,'곳')+prog('B 매입 장소',d.bPl,d.fB,d.tgt.b,'곳')+'</div>'+
@@ -951,7 +1070,7 @@ function render(){var c=cur(),isD=c.indexOf('d/')===0,v=isD?{t:'총판 상세',s
   document.getElementById('title').textContent=v.t; document.getElementById('subtitle').textContent=v.sub;
   document.getElementById('view').innerHTML=isD?vDetail(c.slice(2)):R[c]();
   document.title=(c==='home'?'':v.t+' · ')+'총판 성과 관리 · Wellbians';
-  stackTables(); segInd(); flipify(); topOffset(); var cur2=document.querySelector('.nav a[aria-current]'); if(cur2&&innerWidth<1100) cur2.scrollIntoView({block:'nearest',inline:'center'});
+  stackTables(); segInd(); flipify(); topOffset(); animCharts(); var cur2=document.querySelector('.nav a[aria-current]'); if(cur2&&innerWidth<1100) cur2.scrollIntoView({block:'nearest',inline:'center'});
 }
 /* 휴대폰: 다섯 칸 넘는 표는 줄마다 카드로 — 머리글을 칸 이름표로 */
 function stackTables(){document.querySelectorAll('#view table').forEach(function(t){var th=t.querySelectorAll('thead th');if(th.length<5)return;t.classList.add('rt');var lab=[].map.call(th,function(x){return x.textContent.replace(/[↑↓]/g,'').trim();});
@@ -962,8 +1081,11 @@ if(TERMS){var dr=document.querySelector('.draft');dr.textContent='내부판 · �
 
 /* ───── v3.4 화면 전환 · 시트 · 대화상자 · 카드 뒤집기 · 탭 밑줄 · 검색 펼침 · 머리 줄 줄어듦 ───── */
 function rm(){return matchMedia('(prefers-reduced-motion: reduce)').matches;}
+/* 차트: 화면에 들어올 때 그려짐(DESIGN C) */
+function animCharts(){var io=window.__io||(window.__io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');window.__io.unobserve(e.target);}});},{threshold:.2}));
+  document.querySelectorAll('#view svg.chart.anim').forEach(function(sv){sv.querySelectorAll('polyline.hl').forEach(function(pl){try{pl.style.setProperty('--l',Math.ceil(pl.getTotalLength()+2)+'px');}catch(_){}});if(rm())sv.classList.add('in');else io.observe(sv);});}
 function transit(fn,dir){document.documentElement.setAttribute('data-dir',dir);
-  if(document.startViewTransition&&!rm()){document.startViewTransition(fn);return;}
+  if(document.startViewTransition&&!rm()){var vt=document.startViewTransition(fn);['ready','finished','updateCallbackDone'].forEach(function(k){if(vt[k]&&vt[k].catch)vt[k].catch(function(){});});return;}
   fn();if(!rm()){var v=document.getElementById('view');v.classList.remove('enter-push','enter-pop','enter-fade');void v.offsetWidth;v.classList.add('enter-'+dir);}}
 var segPos={};
 function segInd(){document.querySelectorAll('#view .seg').forEach(function(sg,i){var on=sg.querySelector('[aria-pressed="true"]');if(!on)return;sg.classList.add('has-ind');
