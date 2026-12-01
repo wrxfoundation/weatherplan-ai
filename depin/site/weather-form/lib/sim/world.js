@@ -29,6 +29,11 @@ const REGIONS = {
   pia: { unit: 'F', zone: { std: -6, dst: 'US' }, lon: -89.7, clim: { mean: 51.0, amp: 24.0, peak: 200, diurnal: 8.5 }, anom_sd: 7.5, fine_sd: 0.5 },
   cor: { unit: 'C', zone: { std: -3, dst: null }, lon: -64.2, clim: { mean: 18.0, amp: 6.5, peak: 20, diurnal: 7.0 }, anom_sd: 3.0, fine_sd: 0.3 },
   lon: { unit: 'C', zone: { std: -3, dst: null }, lon: -51.1, clim: { mean: 21.0, amp: 3.5, peak: 30, diurnal: 5.5 }, anom_sd: 2.0, fine_sd: 0.3 },
+  // 마투그로수 북부(소히주) · 우크라이나 중부(폴타바) · 중국 동북(하얼빈 · 창춘) — 가정
+  sor: { unit: 'C', zone: { std: -4, dst: null }, lon: -55.7, clim: { mean: 25.5, amp: 1.5, peak: 290, diurnal: 6.0 }, anom_sd: 1.5, fine_sd: 0.3 },
+  plt: { unit: 'C', zone: { std: 2, dst: 'EU' }, lon: 34.5, clim: { mean: 8.0, amp: 13.0, peak: 200, diurnal: 4.5 }, anom_sd: 4.0, fine_sd: 0.3 },
+  hrb: { unit: 'C', zone: { std: 8, dst: null }, lon: 126.6, clim: { mean: 4.5, amp: 21.0, peak: 200, diurnal: 5.0 }, anom_sd: 3.5, fine_sd: 0.3 },
+  cch: { unit: 'C', zone: { std: 8, dst: null }, lon: 125.2, clim: { mean: 6.0, amp: 19.0, peak: 200, diurnal: 5.5 }, anom_sd: 3.3, fine_sd: 0.3 },
 };
 // 지점 차이(가정): offset = 평균 차이, day = 낮 시간 차이(일교차 모양에 곱함), amp = 일교차 배율, noise = 지점만의 잡음
 const LOCATIONS = {
@@ -49,10 +54,14 @@ const LOCATIONS = {
   kpia: { region: 'pia', offset: 0, day: 0, amp: 1, noise: 0 },
   saco: { region: 'cor', offset: 0, day: 0, amp: 1, noise: 0 },
   sblo: { region: 'lon', offset: 0, day: 0, amp: 1, noise: 0 },
+  a904: { region: 'sor', offset: 0, day: 0, amp: 1, noise: 0 },
+  plt33506: { region: 'plt', offset: 0, day: 0, amp: 1, noise: 0 },
+  hrb50953: { region: 'hrb', offset: 0, day: 0, amp: 1, noise: 0 },
+  cch54161: { region: 'cch', offset: 0, day: 0, amp: 1, noise: 0 },
 };
 // 예보지수 시뮬레이션의 지점 편향(가정) — 보정이 배워야 할 것
 // peak_miss = 낮 최고 쪽 편향, trough_miss = 밤 최저 쪽 편향(가정)
-const MODEL_BIAS = { knyc: { bias: -0.6, peak_miss: -0.6, trough_miss: 0.5 }, klga: { bias: 0.9, peak_miss: 0, trough_miss: 0 }, nyc_grid: { bias: 0.2, peak_miss: 0, trough_miss: 0 }, kmsp: { bias: 0.4, peak_miss: 0, trough_miss: 0.8 }, kord: { bias: -0.5, peak_miss: 0, trough_miss: 0.4 }, kbos: { bias: 0.3, peak_miss: -0.3, trough_miss: 0 }, katl: { bias: 0.6, peak_miss: 0, trough_miss: 0.3 }, kdfw: { bias: -0.4, peak_miss: -0.5, trough_miss: 0 }, lfpb: { bias: -0.4, peak_miss: -0.3, trough_miss: 0 }, tyo47662: { bias: 0.2, peak_miss: 0, trough_miss: 0.3 }, sha58367: { bias: -0.3, peak_miss: -0.2, trough_miss: 0 }, saar: { bias: 0.3, peak_miss: -0.4, trough_miss: 0 }, sbcy: { bias: -0.2, peak_miss: -0.3, trough_miss: 0.2 }, kdsm: { bias: 0.5, peak_miss: 0, trough_miss: 0.6 }, kpia: { bias: -0.3, peak_miss: -0.2, trough_miss: 0.3 }, saco: { bias: 0.4, peak_miss: -0.3, trough_miss: 0 }, sblo: { bias: -0.3, peak_miss: -0.2, trough_miss: 0.2 } };
+const MODEL_BIAS = { knyc: { bias: -0.6, peak_miss: -0.6, trough_miss: 0.5 }, klga: { bias: 0.9, peak_miss: 0, trough_miss: 0 }, nyc_grid: { bias: 0.2, peak_miss: 0, trough_miss: 0 }, kmsp: { bias: 0.4, peak_miss: 0, trough_miss: 0.8 }, kord: { bias: -0.5, peak_miss: 0, trough_miss: 0.4 }, kbos: { bias: 0.3, peak_miss: -0.3, trough_miss: 0 }, katl: { bias: 0.6, peak_miss: 0, trough_miss: 0.3 }, kdfw: { bias: -0.4, peak_miss: -0.5, trough_miss: 0 }, lfpb: { bias: -0.4, peak_miss: -0.3, trough_miss: 0 }, tyo47662: { bias: 0.2, peak_miss: 0, trough_miss: 0.3 }, sha58367: { bias: -0.3, peak_miss: -0.2, trough_miss: 0 }, saar: { bias: 0.3, peak_miss: -0.4, trough_miss: 0 }, sbcy: { bias: -0.2, peak_miss: -0.3, trough_miss: 0.2 }, kdsm: { bias: 0.5, peak_miss: 0, trough_miss: 0.6 }, kpia: { bias: -0.3, peak_miss: -0.2, trough_miss: 0.3 }, saco: { bias: 0.4, peak_miss: -0.3, trough_miss: 0 }, sblo: { bias: -0.3, peak_miss: -0.2, trough_miss: 0.2 }, a904: { bias: -0.2, peak_miss: -0.3, trough_miss: 0.2 }, plt33506: { bias: 0.4, peak_miss: 0, trough_miss: 0.5 }, hrb50953: { bias: -0.5, peak_miss: 0, trough_miss: 0.7 }, cch54161: { bias: 0.3, peak_miss: -0.2, trough_miss: 0.4 } };
 const API_SD_FACTOR = 0.85;      // 예보지수가 내는 표준편차는 실제 오차보다 조금 작다(가정) — 퍼짐 보정이 배워야 할 것
 
 const doy = (ms) => { const d = new Date(ms); return Math.floor((ms - Date.UTC(d.getUTCFullYear(), 0, 0)) / 864e5); };
@@ -157,6 +166,8 @@ const PRECIP = {
   ros: { unit: 'mm', wet: [0.24, 0.07, 20], amt: [11, 4, 20] }, cba: { unit: 'mm', wet: [0.33, 0.30, 15], amt: [11, 3, 15] },
   dsm: { unit: 'in100', wet: [0.24, 0.06, 170], amt: [30, 10, 180] }, pia: { unit: 'in100', wet: [0.28, 0.05, 150], amt: [32, 8, 170] },
   cor: { unit: 'mm', wet: [0.20, 0.13, 15], amt: [12, 4, 15] }, lon: { unit: 'mm', wet: [0.35, 0.12, 15], amt: [12, 3, 15] },
+  sor: { unit: 'mm', wet: [0.36, 0.30, 15], amt: [12, 3, 15] }, plt: { unit: 'mm', wet: [0.38, 0.02, 200], amt: [4, 1, 190] },
+  hrb: { unit: 'mm', wet: [0.25, 0.17, 200], amt: [5, 4, 200] }, cch: { unit: 'mm', wet: [0.26, 0.17, 200], amt: [6, 5, 200] },
 };
 const seas = (a, d) => a[0] + a[1] * Math.cos((2 * Math.PI * (d - a[2])) / 365);
 const P_START = '2026-09-01', P_DAYS = 140;

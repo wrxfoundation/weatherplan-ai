@@ -128,10 +128,18 @@ const CITY = {
   sbcy: { city: 'Cuiabá', city_ko: '쿠이아바', station: 'SBCY', report: 'INMET', std: -4, dst: null, country: 'BR' },
   kdsm: { city: 'Des Moines', city_ko: '디모인', station: 'KDSM', report: 'CLI', std: -6 },
   kpia: { city: 'Peoria', city_ko: '피오리아', station: 'KPIA', report: 'CLI', std: -6 },
+  a904: { city: 'Sorriso', city_ko: '소히주', station: 'A904', report: 'INMET', std: -4, dst: null, country: 'BR' },
+  plt33506: { city: 'Poltava', city_ko: '폴타바', station: '33506', report: 'UHMC', std: 2, dst: 'EU', country: 'UA' },
+  hrb50953: { city: 'Harbin', city_ko: '하얼빈', station: '50953', report: 'CMA', std: 8, dst: null, country: 'CN' },
+  cch54161: { city: 'Changchun', city_ko: '창춘', station: '54161', report: 'CMA', std: 8, dst: null, country: 'CN' },
 };
 // 옥수수 · 대두 주산지 표시(산지 설명 — 작황 · 수확량 · 가격 예측이 아니다). 근거는 공개 통계 원문 확인 전이라 「확인 필요」
-const CROPS = { saar: 'cs', saco: 'cs', sblo: 'cs', sbcy: 's', kdsm: 'cs', kpia: 'cs' };
-const CROP_LABEL = { cs: { ko: '옥수수 · 대두 주산지', en: 'Corn · soybean region' }, s: { ko: '대두 주산지', en: 'Soybean region' } };
+const CROPS = { saar: 'cs', saco: 'cs', sblo: 'cs', sbcy: 's', kdsm: 'cs', kpia: 'cs', a904: 'cs', plt33506: 'c', hrb50953: 'cs', cch54161: 'c' };
+const CROP_LABEL = { cs: { ko: '옥수수 · 대두 주산지', en: 'Corn · soybean region' }, s: { ko: '대두 주산지', en: 'Soybean region' }, c: { ko: '옥수수 주산지', en: 'Corn region' } };
+// 지점 번호를 원문(그 나라 기상청 지점 목록)에서 아직 대조하지 못한 곳 — 화면 근거에 「확인 필요」로 붙는다
+const STN_UNVERIFIED = new Set(['a904', 'plt33506', 'cch54161']);
+const STN_EVID = E('지점 번호는 그 나라 기상청 지점 목록 원문과 대조 전', 'Station number not yet checked against the national station list', 'unverified');
+const extraEvid = (loc) => (cropOf(loc) ? [CROP_EVID] : []).concat(STN_UNVERIFIED.has(loc) ? [STN_EVID] : []);
 const cropOf = (loc) => (CROPS[loc] ? CROP_LABEL[CROPS[loc]] : null);
 const SLUG = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
 const KIND = { hdd: { ko: '난방 도일(HDD)', en: 'Heating degree days (HDD)' }, cdd: { ko: '냉방 도일(CDD)', en: 'Cooling degree days (CDD)' }, tdd: { ko: '총 도일(HDD+CDD)', en: 'Total degree days (HDD+CDD)' } };
@@ -192,7 +200,7 @@ const cdd = (loc, kind, base, cap, cat, brief, src) => {
   return dd({ id: `${SLUG(c.city)}-${loc}-${kind}-month`, kind, period: 'month', comps: [{ location: loc, weight: 1 }], city: c.city, city_ko: c.city_ko, station: c.station,
     station_name: `${c.station} ${c.report}`, station_name_ko: `${c.station} ${c.report}`, brief,
     extra: { unit: kind.toUpperCase(), base_temp: base, cap_temp: cap, category: cat, temp_unit: 'C', source_report: src, scoring_source: { ko: `${c.report} 일 자료 — 공개 자료(가정)`, en: `${c.report} daily data — public (assumed)` },
-      finalized_at_rule: 'after the national daily data for the last day', evidence: C_EVID(base, cap).concat(cropOf(loc) ? [CROP_EVID] : []), bin_width: kind === 'gdd' ? 10 : 10, cdf_step: 2, tolerance: 10,
+      finalized_at_rule: 'after the national daily data for the last day', evidence: C_EVID(base, cap).concat(extraEvid(loc)), bin_width: kind === 'gdd' ? 10 : 10, cdf_step: 2, tolerance: 10,
       country: c.country || 'US', crops: cropOf(loc) } });
 };
 module.exports.push(
@@ -202,6 +210,7 @@ module.exports.push(
   cdd('saco', 'gdd', 10, 30, 'ag', { ko: '코르도바 생육 도일(10/30°C) · 달', en: 'Córdoba GDD (10/30°C) · month' }, 'SMN daily max/min (Córdoba SACO)'),
   cdd('sblo', 'gdd', 10, 30, 'ag', { ko: '론드리나 생육 도일(10/30°C) · 달', en: 'Londrina GDD (10/30°C) · month' }, 'INMET daily max/min (Londrina SBLO)'),
   cdd('sbcy', 'gdd', 10, 30, 'ag', { ko: '쿠이아바 생육 도일(10/30°C) · 달', en: 'Cuiabá GDD (10/30°C) · month' }, 'INMET daily max/min (Cuiabá SBCY)'),
+  cdd('a904', 'gdd', 10, 30, 'ag', { ko: '소히주 생육 도일(10/30°C) · 달', en: 'Sorriso GDD (10/30°C) · month' }, 'INMET daily max/min (Sorriso A904)'),
 );
 
 const P_EVID = (unit) => [
@@ -210,8 +219,9 @@ const P_EVID = (unit) => [
   E('엔진 가정: 예보지수의 강수 확률은 미량까지 「강수 있음」으로 센다 — 판정 기준(측정 가능 0.01 in 이상)으로 바꿀 때 미량 몫을 뺀다', 'Engine assumption: the forecast index counts trace as precipitation; converting to the judged rule (measurable ≥ 0.01 in) removes the trace share', 'unverified'),
 ];
 const PCITY = { knyc: CITY.knyc, kord: CITY.kord, kbos: CITY.kbos, kmsp: CITY.kmsp, katl: CITY.katl, kdfw: CITY.kdfw,
-  saar: CITY.saar, sbcy: CITY.sbcy, saco: CITY.saco, sblo: CITY.sblo, kdsm: CITY.kdsm, kpia: CITY.kpia };
-const WIDE = { sbcy: 50, sblo: 50 };      // 여름 우기 산지는 달 강수 구간을 넓게
+  saar: CITY.saar, sbcy: CITY.sbcy, saco: CITY.saco, sblo: CITY.sblo, kdsm: CITY.kdsm, kpia: CITY.kpia,
+  a904: CITY.a904, plt33506: CITY.plt33506, hrb50953: CITY.hrb50953, cch54161: CITY.cch54161 };
+const WIDE = { sbcy: 50, sblo: 50, a904: 50, plt33506: 10, hrb50953: 5, cch54161: 5 };      // 여름 우기 산지는 넓게 · 겨울 마른 산지(중국 동북)는 좁게
 function pr({ loc, kind, period, cat, tier }) {
   const c = PCITY[loc], us = !c.dst && c.dst !== null, mm = c.report !== 'CLI';
   const unit = kind === 'snow' ? 'in10' : mm ? 'mm' : 'in100';
@@ -233,7 +243,7 @@ function pr({ loc, kind, period, cat, tier }) {
     tolerance: kind === 'snow' ? 10 : mm ? (WIDE[loc] || 25) : 50,
     tier: tier || null,
     brief: { ko: `${c.station} ${label.ko}${period ? ' · 달' : ''}`, en: `${c.station} ${label.en}${period ? ' · month' : ''}` },
-    evidence: (cropOf(loc) ? [CROP_EVID] : []).concat(kind === 'snow' ? [E('하루 적설 = 기후보고(CLI) 일 적설(0.1 in), 미량은 0', 'Daily snowfall = CLI daily snowfall (0.1 in), trace = 0', 'opened'), E('엔진 가정: 그날 하루 평균 기온 33°F 이하 = 강수 10:1, 33~36°F = 5:1 로 눈', 'Engine assumption: snow at 10:1 when the daily mean ≤ 33°F, 5:1 at 33–36°F', 'unverified')] : P_EVID(unit)),
+    evidence: extraEvid(loc).concat(kind === 'snow' ? [E('하루 적설 = 기후보고(CLI) 일 적설(0.1 in), 미량은 0', 'Daily snowfall = CLI daily snowfall (0.1 in), trace = 0', 'opened'), E('엔진 가정: 그날 하루 평균 기온 33°F 이하 = 강수 10:1, 33~36°F = 5:1 로 눈', 'Engine assumption: snow at 10:1 when the daily mean ≤ 33°F, 5:1 at 33–36°F', 'unverified')] : P_EVID(unit)),
     history: [],
   };
 }
@@ -244,4 +254,6 @@ module.exports.push(
   pr({ loc: 'saar', kind: 'rain', period: 'month', cat: 'ag', tier: 'pro' }),
   pr({ loc: 'sbcy', kind: 'rain', period: 'month', cat: 'ag', tier: 'pro' }),
   ...['saco', 'sblo', 'kdsm', 'kpia'].map((loc) => pr({ loc, kind: 'rain', period: 'month', cat: 'ag', tier: 'pro' })),
+  // 마투그로수 북부(여름 우기) · 우크라이나 중부 · 중국 동북(지금은 겨울 — 강수만, 생육 도일은 봄부터)
+  ...['a904', 'plt33506', 'hrb50953', 'cch54161'].map((loc) => pr({ loc, kind: 'rain', period: 'month', cat: 'ag', tier: 'pro' })),
 );
