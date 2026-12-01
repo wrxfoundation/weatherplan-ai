@@ -11,11 +11,12 @@
 //   corrections()                정정 공지[]      — { id, issuance_id, published_at, note:{ko,en} }
 //   contractLinks()              ContractLink[]  — 미국판 · CONTRACT_LAYER=on 에서만 밖으로 나간다
 //   climatology(defId, date, bins)  기준선 확률(구간마다)
+//   (실제 운영의 발행 쪽 — lib/issue.js 가 쓴다) baseForecast(location, issuedAt, from, to) · climForecast(location, from, to) · observedSoFar(def, date, at)
 const { verifyFingerprint } = require('../canon');
 const { sumP } = require('../scoring');
 
 const ADAPTERS = {
-  sample: () => require('./sample'),
+  sim: () => require('./sim'),
   // live: 라이브 코드 저장소 쪽에서 채운다. 1차 빌드에서는 만들지 않는다
 };
 
@@ -24,11 +25,13 @@ function validate(a) {
   const defs = new Map(a.definitions().map((d) => [d.id, d]));
   for (const d of defs.values()) {
     for (const k of ['id', 'city', 'station', 'variable', 'unit', 'rounding', 'day_window', 'source_report', 'finalized_at_rule', 'revision_rule', 'country']) if (d[k] === undefined) errs.push(`정의 ${d.id}: ${k} 없음`);
+    if (d.measurement && !['official_daily_max', 'hourly_report_max', 'grid_analysis_max'].includes(d.measurement)) errs.push(`정의 ${d.id}: 측정 방식 ${d.measurement}`);
     if (typeof d.kr_city !== 'boolean') errs.push(`정의 ${d.id}: kr_city 는 true/false`);
     if (d.country === 'KR' && !d.kr_city) errs.push(`정의 ${d.id}: 한국 지점인데 kr_city=false`);
   }
   for (const i of a.issuances()) {
     if (!defs.has(i.definition_id)) errs.push(`발행 ${i.id}: 없는 정의 ${i.definition_id}`);
+    if (i.baselines) for (const k of Object.keys(i.baselines)) if (i.baselines[k].length !== i.bins.length || Math.abs(i.baselines[k].reduce((x, y) => x + y, 0) - 1) > 1e-9) errs.push(`발행 ${i.id}: 기준선 ${k} 모양이 다름`);
     if (Math.abs(sumP(i.bins) - 1) > 1e-9) errs.push(`발행 ${i.id}: 확률 합 ≠ 1`);
     if (i.bins.some((b) => !(b.p >= 0 && b.p <= 1))) errs.push(`발행 ${i.id}: 확률은 0~1`);
     if (!verifyFingerprint(i)) errs.push(`발행 ${i.id}: 지문이 내용과 맞지 않음(발행값이 바뀌었다)`);

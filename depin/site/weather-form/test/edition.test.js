@@ -25,8 +25,9 @@ test('미국판: 계약층 off 면 계약 칸 없음, on 이면 칸만 실린다
   });
   await withEnv({ CONTRACT_LAYER: 'on' }, async () => {
     const r = await call('registry.js', { headers: { 'x-vercel-ip-country': 'US' } });
-    assert.ok(r.body.contract_column && r.body.contract_column.rows.length === 1);
-    assert.strictEqual(r.body.contract_column.rows[0].verified_at, null);
+    assert.ok(r.body.contract_column && r.body.contract_column.rows.length === 2, 'CFTC 규제 거래소 계약만(2줄)');
+    assert.ok(r.body.contract_column.rows.every((x) => x.verified_at === null));
+    assert.ok(!JSON.stringify(r.body).includes('Polymarket'), 'CFTC 규제 밖 거래소는 싣지 않는다');
     const eu = await call('registry.js', { headers: { 'x-vercel-ip-country': 'GB' } });
     assert.strictEqual(eu.body.contract_column, undefined);
   });
@@ -54,6 +55,10 @@ test('모든 응답에 disclaimer 필드 — 오류 · 결제 자리 포함', ()
   }
 }));
 
+test('내부 지표: 공개판 · 열쇠 없는 요청에는 없다', () => withEnv({ EDITION: 'public' }, async () => {
+  assert.strictEqual((await call('kpi.js', { headers: { 'x-vercel-ip-country': 'US' } })).status, 404);
+}));
+
 test('0단계 내부판: 열쇠 없으면 닫힘 · 비밀번호 없으면 아무도 못 연다 · 미리보기는 손님 응답과 같게 거른다', () => withEnv({ EDITION: 'internal', ADMIN_PASSWORD: undefined }, async () => {
   const closed = await call('today.js', {});
   assert.strictEqual(closed.status, 401);
@@ -71,5 +76,9 @@ test('0단계 내부판: 열쇠 없으면 닫힘 · 비밀번호 없으면 아�
     assert.strictEqual(free.body.edition.plan, 'free');
     assert.ok(free.body.free_rules);
     assert.ok(!admin.verifyKey(ok.body.key + 'x'));
+    const kpi = await call('kpi.js', { headers: auth });
+    assert.strictEqual(kpi.status, 200);
+    assert.ok(kpi.body.rows.length > 0 && kpi.body.target === 0.7);
+    assert.strictEqual((await call('kpi.js', { headers: auth, query: { as: 'pro' } })).status, 404, '미리보기에는 내부 지표 없음');
   });
 }));

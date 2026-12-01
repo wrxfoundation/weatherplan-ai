@@ -1,0 +1,78 @@
+'use strict';
+// 시뮬레이션 발행 만들기 — node tools/make-sim.js
+// 실제 운영과 같은 발행 순서를 과거 날짜로 돌린다: 회차마다 ① 그 시각까지 채점이 끝난 것만으로 주간 보정 ② 예보지수(시뮬레이션) 받기
+// ③ 판정 기준 엔진 ④ 기준선(평년 · 정의 반영 전 원본)을 함께 고정 ⑤ 지문. 뒤늦게 안 정보로 과거 발행을 고치지 않는다.
+// 결과는 「발행값」이므로 data/sim/ 에 고정해 둔다. 다시 만들면 지문이 바뀐다.
+const fs = require('fs');
+const path = require('path');
+const DEFS = require('../lib/sim/definitions');
+const W = require('../lib/sim/world');
+const { fit } = require('../lib/engine/calibrate');
+const { addDays, H } = require('../lib/engine/tz');
+const { issueOne } = require('../lib/issue');
+const { scoreIssuance } = require('../lib/scoring');
+
+const OUT = path.join(__dirname, '..', 'data', 'sim');
+const AS_OF = '2026-12-01T06:00:00Z', ASOF = Date.parse(AS_OF);
+const FIRST = '2026-10-01', LAST = '2026-11-30';
+const LEADS = [0, 1, 2, 3, 5, 7, 10, 15];
+const ISSUE_UTC = { nyc: '23:00', par: '17:00' };       // 현지 18시(표준시) 무렵 — 회차는 하루 한 번, 정해진 시각
+const MODEL = 'v0.2-sim', N = Number(process.env.SIM_N) || 2000, GRACE = 12 * H;
+const BACKFILLED = new Set(['2026-10-18', '2026-11-07']);     // 관측이 늦게 들어와 나중에 채점한 대상일(예시)
+
+// 예보지수 쪽 어댑터(시뮬레이션) — 실제 API 가 붙으면 같은 네 메서드를 가진 것으로 바꾼다
+const SOURCE = { name: 'sim-forecast-v1', zoneOf: W.zoneOf, baseForecast: W.baseForecast, climForecast: W.climForecast, observedSoFar: (def, date, at) => W.observe(def, date, at) };
+const t0 = Date.now();
+W.truth();
+const issuances = [], verifications = [], hist = {};      // hist[def|lead] = 보정용 기록
+const calibState = {};
+
+for (let c = FIRST; c <= LAST; c = addDays(c, 1)) {
+  const monday = new Date(c + 'T00:00:00Z').getUTCDay() === 1;
+  for (const def of DEFS) {
+    const region = W.LOCATIONS[def.location].region;
+    const issuedAt = Date.parse(`${c}T${ISSUE_UTC[region]}:00Z`);
+    for (const L of LEADS) {
+      const key = def.id + '|' + L;
+      // 주간 보정: 월요일 회차(또는 처음)에만 다시 맞춘다
+      if (monday || !calibState[key]) calibState[key] = fit(hist[key] || [], issuedAt);
+      const calib = calibState[key];
+      const { iss, win, target } = issueOne({ def, source: SOURCE, issuedAt, cycleTag: `${c.replace(/-/g, '')}T${ISSUE_UTC[region].replace(':', '')}Z`, lead: L,
+        calib: { bias: calib.bias, spread: calib.spread, n: calib.n }, n: N, modelVersion: MODEL, sampleData: true });
+      const id = iss.id, f = { quantiles: iss.quantiles, diag: { sd: iss.method.pred_sd } };
+      issuances.push(iss);
+      // 채점(정의의 규칙대로 센 값) — 기한이 지난 것만
+      const due = win[1] + GRACE, observed = W.observe(def, target), rev = W.revisions(def, target);
+      hist[key] = hist[key] || [];
+      hist[key].push({ due_at: due, observed, q50: f.quantiles.q50, sd: f.diag.sd, bias_applied: calib.bias, spread_applied: calib.spread });
+      if (due <= ASOF) {
+        const sc = scoreIssuance(iss, observed);
+        const v = { issuance_id: id, observed, observed_source: def.scoring_source.en, proxy: def.proxy, brier: sc.brier, rps: sc.rps, abs_error: sc.abs_error, backfilled: BACKFILLED.has(target), sample_data: true };
+        if (rev && rev.kind === 'after_final') v.revision = { later_value: observed + rev.delta, counted: false };
+        if (rev && rev.kind === 'before_next_day') v.revision = { first_value: observed + rev.delta, counted: true };
+        verifications.push(v);
+      }
+    }
+  }
+}
+
+// 미국판 · CONTRACT_LAYER=on 에서만 나가는 연결(research/market.md (B)). CFTC 규제 거래소 계약만 싣는다(cftc_regulated). 대조 전이면 verified_at = null
+const contractLinks = [
+  { definition_id: 'nyc-knyc-tmax-cli', venue: 'Kalshi', series: 'KXHIGHNY', cftc_regulated: true, verified_at: null, sample: true, settles_on_our_values: false,
+    note: 'Daily climate report settlement per contract terms; a reported switch to another data provider (2026-08) is to be re-checked.' },
+  { definition_id: 'nyc-grid-tmax-rtma', venue: 'ForecastEx', series: 'Daily Temp (NY)', cftc_regulated: true, verified_at: null, sample: true, settles_on_our_values: false,
+    note: 'Self-certified 2026-11; grid point coordinates to be confirmed.' },
+  { definition_id: 'nyc-klga-tmax-hourly', venue: 'Polymarket', series: 'NYC daily high', cftc_regulated: false, verified_at: null, sample: true, settles_on_our_values: false, note: 'Not CFTC-regulated — not shown.' },
+  { definition_id: 'par-lfpb-tmax-hourly', venue: 'Polymarket', series: 'Paris daily high', cftc_regulated: false, verified_at: null, sample: true, settles_on_our_values: false, note: 'Not CFTC-regulated — not shown.' },
+];
+
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(OUT, { recursive: true });
+const w = (f, v) => fs.writeFileSync(path.join(OUT, f), JSON.stringify(v) + '\n');
+w('meta.json', { as_of: AS_OF, model_version: MODEL, leads: LEADS, n: N, note: '시뮬레이션 예시 — 실제 관측 · 예보가 아니다. tools/make-sim.js 로 만든다' });
+w('definitions.json', DEFS);
+w('issuances.json', issuances);
+w('verifications.json', verifications);
+w('contract-links.json', contractLinks);
+w('corrections.json', []);
+console.log(JSON.stringify({ issuances: issuances.length, verifications: verifications.length, seconds: Math.round((Date.now() - t0) / 1000) }));

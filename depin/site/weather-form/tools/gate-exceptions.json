@@ -1,4 +1,5 @@
 [
   { "file": "*", "text": "투자 · 거래 · 베팅 권유가 아니며", "why": "고정 면책 줄(README 3절 11)" },
-  { "file": "*", "text": "Not investment, trading or betting advice.", "why": "고정 면책 줄 영문판(README 3절 11)" }
+  { "file": "*", "text": "Not investment, trading or betting advice.", "why": "고정 면책 줄 영문판(README 3절 11)" },
+  { "dir": "public/vendor/", "why": "제3자 라이브러리 파일(d3 · Pretendard 글꼴과 사용 허가 글) — 화면 글이 아니다. 관문 1 · 2 · 3 · 5 의 낱말 검사에서 뺀다(관문 4 는 HTML 대상이라 무관)" }
 ]

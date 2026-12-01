@@ -1,6 +1,0 @@
-{
- "as_of": "2026-12-01T06:00:00Z",
- "seed": 20261130,
- "note": "예시 자료 — 실제 관측 · 예보가 아니다. tools/make-sample.js 로 만든다",
- "made_with": "tools/make-sample.js"
-}

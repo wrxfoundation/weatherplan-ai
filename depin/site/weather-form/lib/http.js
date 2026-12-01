@@ -31,7 +31,7 @@ function context(req, opts) {
     const keys = cfg.PLANS.map((p) => p.key);
     if (keys.includes(q.as)) plan = q.as;
     if (region.REGIONS.includes(q.region)) reg = q.region;
-    preview = { as: plan, region: reg };
+    if (q.as || q.region) preview = { as: plan, region: reg };      // 미리보기일 때만 — 내부 지표는 미리보기에서 내지 않는다
   }
   const a = adapterFor((opts && opts.adapter) || cfg.DATA_ADAPTER);
   return { cfg, q, req, adapter: a, now: a.now(), region: reg, plan, admin: isAdmin, preview,

@@ -1,7 +1,7 @@
 'use strict';
 // 빌드 관문(README 7절) — node tools/gate.js. 하나라도 걸리면 0 이 아닌 값으로 끝나고, tools/build.js 는 묶음을 만들지 않는다.
 // 검사 대상: public/ 의 모든 파일(화면 글 · 스크립트 · 메타 태그)과, 모든 판 × 지역 × 요금제 × 계약 연결 설정에서 서버가 실제로 내는 응답.
-//   1 금지어  2 외부 링크 금지 도메인  3 배당 표기  4 면책  5 한국판 걸름  6 계약 연결  7 한국 도시 × 계약  8 성적표 정직성
+//   1 금지어  2 외부 링크 금지 도메인  3 배당 표기  4 면책  5 한국판 걸름  6 계약 연결  7 한국 도시 × 계약  8 성적표 정직성  9 내부 지표 새지 않음
 const fs = require('fs');
 const path = require('path');
 
@@ -17,7 +17,8 @@ const ALLOWED_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'openapi.ver
 const ODDS = [/(?<![\w.\-:/#])[+-]\d{3,4}(?![\d.])/g, /\d+\.\d{2}\s*배/g];
 
 const EXC = JSON.parse(fs.readFileSync(path.join(__dirname, 'gate-exceptions.json'), 'utf8'));
-const strip = (file, text) => EXC.reduce((s, e) => (e.file === '*' || e.file === file ? s.split(e.text).join(' ') : s), text);
+const strip = (file, text) => EXC.filter((e) => e.text).reduce((s, e) => (e.file === '*' || e.file === file ? s.split(e.text).join(' ') : s), text);
+const VENDOR = EXC.filter((e) => e.dir).map((e) => e.dir);
 
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walk(path.join(dir, d.name)) : [path.join(dir, d.name)]));
@@ -32,7 +33,9 @@ function call(file, { headers = {}, query = {}, method = 'GET', body } = {}) {
   });
 }
 
-const GET_APIS = ['today.js', 'registry.js', 'scorecard.js', 'archive.js', 'plans.js', 'session.js', 'checkout.js'];
+const GET_APIS = ['today.js', 'registry.js', 'scorecard.js', 'archive.js', 'plans.js', 'session.js', 'checkout.js', 'kpi.js'];
+// 내부 지표(맞힘 비율)를 알아보는 표식 — 관리자 비미리보기 응답 밖에서 나오면 실패
+const KPI_MARKS = [/"within_tol"/, /"raw_top"/, /"cover80"/, /맞힘/];
 const SCENES = [
   { name: 'ip KR', h: { 'x-vercel-ip-country': 'KR' }, kr: true },
   { name: 'ip US', h: { 'x-vercel-ip-country': 'US' }, us: true },
@@ -63,6 +66,7 @@ async function collect() {
       process.env.EDITION = 'internal';
       for (const f of GET_APIS) out.push({ api: f, layer, edition: 'internal-closed', scene: '열쇠 없음', kr: false, us: false, r: await call(f, { headers: { 'x-vercel-ip-country': 'US' } }) });
       const auth = { authorization: 'Bearer ' + admin.mint().key, 'x-vercel-ip-country': 'US' };
+      for (const f of GET_APIS) out.push({ api: f, layer, edition: 'internal', scene: '관리자(미리보기 아님)', kr: false, us: true, adminFull: true, r: await call(f, { headers: auth, query: f === 'archive.js' ? { limit: '400' } : {} }) });
       for (const region of ['KR', 'US', 'EU', 'SG', 'OTHER']) for (const as of ['free', 'individual', 'pro', 'team']) for (const f of GET_APIS) {
         const q = Object.assign({ region, as }, f === 'archive.js' ? { limit: '400' } : {});
         out.push({ api: f, layer, edition: 'internal', scene: `미리보기 ${as} · ${region}`, kr: region === 'KR', us: region === 'US', r: await call(f, { headers: auth, query: q }) });
@@ -79,8 +83,8 @@ async function collect() {
 async function run() {
   const fails = [];
   const fail = (n, msg) => fails.push(`[관문 ${n}] ${msg}`);
-  const files = walk(path.join(ROOT, 'public')).filter((f) => /\.(html|js|css|json|svg|txt)$/.test(f));
   const rel = (f) => path.relative(ROOT, f);
+  const files = walk(path.join(ROOT, 'public')).filter((f) => /\.(html|js|css|json|svg|txt)$/.test(f) && !VENDOR.some((d) => rel(f).startsWith(d)));
   const statics = files.map((f) => ({ name: rel(f), text: fs.readFileSync(f, 'utf8') }));
   const responses = await collect();
   const texts = statics.concat(responses.map((x) => ({ name: `${x.api} · ${x.edition} · ${x.scene} · 계약층 ${x.layer}`, text: JSON.stringify(x.r.body), x })));
@@ -125,6 +129,7 @@ async function run() {
       if (/contract_column/.test(s)) fail(6, `${x.api} · ${x.edition} · ${x.scene} · 계약층 ${x.layer}: 계약 칸이 실림`);
     }
     if (open && x.api === 'registry.js' && x.r.status === 200 && !x.r.body.contract_column) fail(6, `${x.scene}: 미국판 · 계약층 on 인데 계약 칸이 없음(설정이 먹지 않는다)`);
+    if (open) for (const c of adapter.contractLinks().filter((y) => y.cftc_regulated !== true)) if (s.includes(c.venue)) fail(6, `${x.api} · ${x.scene}: CFTC 규제 밖 거래소 ${c.venue} 가 계약 연결에 실림`);
   }
 
   // 7 한국 도시 × 계약: 자료에도, 미국판 응답에도 0
@@ -152,6 +157,15 @@ async function run() {
   }
   const cellN = views.cells(ctx, 'all').reduce((s, c) => s + c.n, 0);
   if (cellN !== tot.scored) fail(8, `성적표 칸 표본 합 ${cellN} ≠ 채점 수 ${tot.scored}`);
+
+  // 9 내부 지표: 0단계 내부판 관리자(미리보기 아님)의 /api/kpi 에서만 나온다 — 공개판 · 미리보기 · 열쇠 없는 요청 · 다른 API 에는 0
+  for (const x of responses) {
+    const s = JSON.stringify(x.r.body), allowed = x.api === 'kpi.js' && x.adminFull;
+    if (x.api === 'kpi.js' && !x.adminFull && x.r.status !== 404 && x.r.status !== 401) fail(9, `kpi.js · ${x.edition} · ${x.scene}: ${x.r.status} (404/401 이어야 함)`);
+    if (x.api === 'kpi.js' && x.adminFull && x.r.status !== 200) fail(9, `kpi.js · 관리자: ${x.r.status} (200 이어야 함)`);
+    if (!allowed) for (const rx of KPI_MARKS) if (rx.test(s)) fail(9, `${x.api} · ${x.edition} · ${x.scene}: 내부 지표 표식 ${rx}`);
+  }
+  for (const st of statics) if (/맞힘|적중률|hit rate/i.test(st.text)) fail(9, `${st.name}: 정적 파일에 내부 지표 낱말`);
 
   return { fails, checked: { static_files: statics.length, responses: responses.length, totals: tot } };
 }

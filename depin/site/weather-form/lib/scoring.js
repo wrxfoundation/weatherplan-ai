@@ -9,13 +9,13 @@ const r4 = (x) => (x === null || x === undefined || !Number.isFinite(x) ? null :
 
 const isOther = (b) => b.label === 'other';
 
-// 관측값이 든 구간의 번호. lo/hi 는 정수 포함 구간(42~43 = 42, 43), null 은 열린 끝. 「그 밖」은 다른 구간에 안 든 나머지 전부
+// 관측값이 든 구간의 번호. 구간은 [lo, hi+1) — 정수 값이면 lo~hi(42~43 = 42, 43), 소수 값(격자 분석 47.6 등)도 빈틈없이 든다. null 은 열린 끝. 「그 밖」은 나머지 전부
 function binIndex(bins, observed) {
   let other = -1;
   for (let i = 0; i < bins.length; i++) {
     const b = bins[i];
     if (isOther(b)) { other = i; continue; }
-    const loOk = b.lo === null || observed >= b.lo, hiOk = b.hi === null || observed <= b.hi;
+    const loOk = b.lo === null || observed >= b.lo, hiOk = b.hi === null || observed < b.hi + 1;
     if (loOk && hiOk) return i;
   }
   return other;
@@ -65,7 +65,7 @@ function median(bins) {
 // 발행 1건 채점 — Verification 의 brier · rps · abs_error
 function scoreIssuance(iss, observed) {
   const idx = binIndex(iss.bins, observed), probs = iss.bins.map((b) => b.p);
-  const m = median(iss.bins);
+  const m = iss.quantiles && Number.isFinite(iss.quantiles.q50) ? iss.quantiles.q50 : median(iss.bins);      // 발행 때 고정한 중앙값을 먼저 쓴다
   return {
     bin_index: idx,
     brier: r4(brier(probs, idx)),
@@ -91,7 +91,7 @@ function isoWeek(dateStr) {
 // 한 칸(지점 × 리드타임 …)의 성적. entries = [{ iss, observed, ref_probs, backfilled }]
 function cellStats(entries, opts) {
   const few = (opts && opts.few) || 30;
-  let n = 0, bsSum = 0, refSum = 0, events = 0, rpsSum = 0, rpsN = 0, aeSum = 0, aeN = 0;
+  let n = 0, bsSum = 0, refSum = 0, rawSum = 0, rawN = 0, events = 0, rpsSum = 0, rpsN = 0, aeSum = 0, aeN = 0;
   const rel = Array.from({ length: 10 }, (_, i) => ({ lo: i / 10, hi: (i + 1) / 10, n: 0, p_sum: 0, hit: 0 }));
   for (const e of entries) {
     const idx = binIndex(e.iss.bins, e.observed), probs = e.iss.bins.map((b) => b.p);
@@ -99,17 +99,20 @@ function cellStats(entries, opts) {
     for (let i = 0; i < probs.length; i++) {
       const o = i === idx ? 1 : 0;
       bsSum += (probs[i] - o) ** 2; refSum += (e.ref_probs[i] - o) ** 2; events++;
+      if (e.raw_probs) { rawSum += (e.raw_probs[i] - o) ** 2; rawN++; }
       const k = Math.min(9, Math.floor(probs[i] * 10));
       rel[k].n++; rel[k].p_sum += probs[i]; rel[k].hit += o;
     }
     if (isOrdered(e.iss.bins)) { rpsSum += rps(probs, idx); rpsN++; }
-    const m = median(e.iss.bins); if (m !== null) { aeSum += Math.abs(m - e.observed); aeN++; }
+    const m = e.iss.quantiles && Number.isFinite(e.iss.quantiles.q50) ? e.iss.quantiles.q50 : median(e.iss.bins); if (m !== null) { aeSum += Math.abs(m - e.observed); aeN++; }
   }
   const bs = events ? bsSum / events : null, bsRef = events ? refSum / events : null;
   return {
     n, few: n < few,
     brier: r4(bs), brier_ref: r4(bsRef),
     bss: bs !== null && bsRef > 0 ? r4(1 - bs / bsRef) : null,
+    // 정의 반영 효과: 같은 예보를 판정 기준 변환 · 보정 없이 냈을 때(원본)보다 얼마나 나은가
+    bss_raw: rawN === events && rawN && rawSum > 0 ? r4(1 - bsSum / rawSum) : null,
     rps: rpsN ? r4(rpsSum / rpsN) : null,
     mae: aeN ? r4(aeSum / aeN) : null,
     reliability: rel.map((b) => ({ lo: b.lo, hi: b.hi, n: b.n, mean_p: b.n ? r4(b.p_sum / b.n) : null, freq: b.n ? r4(b.hit / b.n) : null })),
@@ -126,4 +129,24 @@ function weeklyHalt(entries, weeks) {
   return { weekly, halted };
 }
 
-module.exports = { binIndex, isOrdered, sumP, brier, rps, median, scoreIssuance, season, isoWeek, cellStats, weeklyHalt, r4 };
+// 내부 지표(맞힘 비율) — 내부판 관리자에게만 낸다. 공개 성적은 위 채점 지표로만(README 3절 9)
+//   top        : 가장 높은 구간에 관측이 들었나
+//   near       : 가장 높은 구간 또는 바로 옆 구간
+//   within_tol : 중앙값이 허용 오차(°F 2 · °C 1) 안
+//   cover80    : 10~90% 구간 안(확률이 맞게 퍼졌는지 — 목표는 80% 근처)
+//   raw_top    : 정의 반영 전 원본의 가장 높은 구간(비교용)
+function hitStats(entries, tol) {
+  const c = { n: 0, top: 0, near: 0, within_tol: 0, cover80: 0, raw_top: 0 };
+  const argmax = (a) => a.reduce((m, v, i) => (v > a[m] ? i : m), 0);
+  for (const e of entries) {
+    const idx = binIndex(e.iss.bins, e.observed), t = argmax(e.iss.bins.map((b) => b.p)), q = e.iss.quantiles || {};
+    c.n++; c.top += idx === t ? 1 : 0; c.near += Math.abs(idx - t) <= 1 ? 1 : 0;
+    if (Number.isFinite(q.q50)) c.within_tol += Math.abs(q.q50 - e.observed) <= tol ? 1 : 0;
+    if (Number.isFinite(q.q10)) c.cover80 += e.observed >= q.q10 && e.observed <= q.q90 ? 1 : 0;
+    if (e.raw_probs) c.raw_top += idx === argmax(e.raw_probs) ? 1 : 0;
+  }
+  const rate = (k) => (c.n ? r4(c[k] / c.n) : null);
+  return { n: c.n, top: rate('top'), near: rate('near'), within_tol: rate('within_tol'), cover80: rate('cover80'), raw_top: rate('raw_top') };
+}
+
+module.exports = { hitStats, binIndex, isOrdered, sumP, brier, rps, median, scoreIssuance, season, isoWeek, cellStats, weeklyHalt, r4 };

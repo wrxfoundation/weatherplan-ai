@@ -37,7 +37,7 @@ function get() {
     PAYMENT_CONNECTED: false,                          // 1차 빌드: 결제는 막아 둔 자리만. 실결제 연결 금지(코드로 켜지 않는다)
     CONTRACT_LAYER: onOff('CONTRACT_LAYER', 'off'),    // 계약 연결 층 — 켜도 region=US 에만
     KR_DEGREE_DAY: onOff('KR_DEGREE_DAY', 'off'),      // 한국판 도일 화면 — 법률 의견 뒤
-    DATA_ADAPTER: env('DATA_ADAPTER', 'sample'),       // 판정지수 · 예보 API 경로는 이 저장소 밖 — 1차는 예시 자료만
+    DATA_ADAPTER: env('DATA_ADAPTER', 'sim'),          // 예보지수 API 가 붙기 전에는 시뮬레이션(예시 자료)
     LEDGER_ADAPTER: env('LEDGER_ADAPTER', 'none'),     // 공개 기록 방식 미정 — SHA-256 만 계산 · 저장 · 표시
     // 지역 판정: x-vercel-ip-country 헤더 + 거주국 신고(쿠키). 둘 중 하나라도 KR 이면 한국판.
     // 두 신호가 다르면 더 엄격한 판을 쓴다(아래 순서 앞쪽이 엄격). US 판은 두 신호가 모두 US(또는 신고 없음)일 때만.
@@ -52,7 +52,13 @@ function get() {
     MAX_LEAD_DAYS: 15,                                 // 16일 이후는 「참고」
     VERIFY_GRACE_HOURS: Number(env('VERIFY_GRACE_HOURS', '12')),   // 대상일(지방표준시)이 끝난 뒤 이 시간 안에 채점이 없으면 「빠짐」
     BASELINE_NAME: { ko: '기후 평년 빈도', en: 'climatological frequency' },
+    RAW_BASELINE_NAME: { ko: '정의 반영 전 원본(같은 예보, 판정 기준 변환 · 보정 없음)', en: 'raw forecast (same input, no settlement-rule transform or calibration)' },
     ADMIN_PASSWORD_SET: !!env('ADMIN_PASSWORD', ''),
+    // 내부 지표(맞힘 비율) — 내부판 관리자 화면에만. 공개 성적은 채점 지표로만 낸다(README 3절 9)
+    TARGET_HIT_RATE: Number(env('TARGET_HIT_RATE', '0.7')) || 0.7,
+    PRIMARY_HIT_METRIC: env('PRIMARY_HIT_METRIC', 'within_tol'),   // top · near · within_tol · cover80
+    BSS_POSITIVE_TARGET: 0.6,                                      // PRD 관문 2: 지점 · 리드타임 칸 가운데 BSS > 0 비율
+    CONTRACT_VENUES: env('CONTRACT_VENUES', 'cftc'),               // 계약 연결 층에 싣는 거래소: cftc = CFTC 규제 거래소 계약만
   };
 }
 

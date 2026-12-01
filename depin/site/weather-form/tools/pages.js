@@ -1,20 +1,25 @@
 'use strict';
 // public/*.html 만들기 — node tools/pages.js
-// 모든 화면이 같은 머리 · 거주국 확인 창 · 고정 면책 줄을 갖도록 한 틀에서 만든다(시험이 public/ 과 이 틀이 같은지 본다).
+// 디자인 기준: WLBN 운용현황 디자인 기준(계기판형). 모든 화면이 같은 머리(아이콘 단추 넷: 글씨 · 어둡게 · 움직임 · 관리자) · 장 메뉴 ·
+// 거주국 확인 창 · 고정 면책 줄을 갖도록 한 틀에서 만든다(시험이 public/ 과 이 틀이 같은지 본다).
 // 정적 파일은 모든 지역판에 똑같이 나가므로 예측시장 관련 낱말을 하나도 두지 않는다(그런 글은 미국판 응답에만 서버가 싣는다).
 const fs = require('fs');
 const path = require('path');
 const { DISCLAIMER, LABEL } = require('../lib/copy');
+const ICONS = require('../public/assets/icons.json');
 
 const OUT = path.join(__dirname, '..', 'public');
 const L = (ko, en) => `<span lang="ko">${ko}</span><span lang="en">${en}</span>`;
+// 아이콘은 쪽마다 한 번 넣는 스프라이트(symbol)로 — 화면 스크립트도 같은 것을 <use> 로 쓴다
+const ico = (name) => { if (!ICONS[name]) throw new Error('아이콘 없음: ' + name); return `<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-${name}"/></svg>`; };
+const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${Object.entries(ICONS).map(([k, v]) => `<symbol id="i-${k}" viewBox="0 0 16 16">${v.replace(/'/g, '"')}</symbol>`).join('')}</svg>`;
 
 const NAV = [
-  ['index', L('오늘의 확률지', 'Today')],
-  ['scorecard', L('성적표', 'Scorecard')],
-  ['registry', L('관측 정의', 'Definitions')],
-  ['archive', L('발행 기록', 'Archive')],
-  ['plans', L('요금제', 'Plans')],
+  ['index', 'today', L('오늘', 'Today')],
+  ['scorecard', 'score', L('성적표', 'Scorecard')],
+  ['registry', 'rules', L('관측 정의', 'Definitions')],
+  ['archive', 'archive', L('발행 기록', 'Archive')],
+  ['plans', 'plans', L('요금제', 'Plans')],
 ];
 
 const COUNTRIES = [['KR', '대한민국', 'Korea'], ['US', '미국', 'United States'], ['GB', '영국', 'United Kingdom'], ['DE', '독일', 'Germany'], ['FR', '프랑스', 'France'],
@@ -22,8 +27,14 @@ const COUNTRIES = [['KR', '대한민국', 'Korea'], ['US', '미국', 'United Sta
   ['NO', '노르웨이', 'Norway'], ['SG', '싱가포르', 'Singapore'], ['JP', '일본', 'Japan'], ['HK', '홍콩', 'Hong Kong'], ['TW', '대만', 'Taiwan'], ['AU', '호주', 'Australia'],
   ['CA', '캐나다', 'Canada'], ['ZZ', '그 밖의 나라', 'Other']];
 
+// 구역(패널): 제목 아이콘 · 한 줄 요약 · 접기(기기에 기억). data-fid 는 이름표 — 번호가 밀리지 않게
+const panel = (fid, icon, title, body, sumId) => `<section class="panel" data-fid="${fid}">
+  <div class="panel-h"><h2>${ico(icon)}${title}</h2><span class="sum"${sumId ? ` id="${sumId}"` : ''}></span><button type="button" class="ibtn fold" aria-expanded="true" aria-label="${fid}">${ico('chev')}</button></div>
+  <div class="panel-b">${body}</div>
+</section>`;
+
 function page(key, title, body) {
-  const nav = NAV.map(([k, t]) => `<a href="${k === 'index' ? './' : k + '.html'}"${k === key ? ' aria-current="page"' : ''}>${t}</a>`).join('');
+  const nav = NAV.map(([k, i, t]) => `<a href="${k === 'index' ? './' : k + '.html'}"${k === key ? ' aria-current="page"' : ''}>${ico(i)}${t}</a>`).join('');
   const opts = COUNTRIES.map(([c, ko, en]) => `<option value="${c}">${c} · ${ko} / ${en}</option>`).join('');
   return `<!doctype html>
 <html lang="ko" data-lang="ko">
@@ -33,20 +44,25 @@ function page(key, title, body) {
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="관측 정의별 날씨 구간 확률과 채점된 성적표 · Weather probabilities by observation definition, with a scored record">
 <title>${title.ko} · 확률 예보</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" href="vendor/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/app.css">
-<script>try{var t=localStorage.getItem('wf_theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var l=localStorage.getItem('wf_lang');if(l==='en'||l==='ko'){document.documentElement.dataset.lang=l;document.documentElement.lang=l}}catch(e){}</script>
+<script>try{var v=JSON.parse(localStorage.getItem('wf-view-1')||'{}')||{},r=document.documentElement;if(v.theme==='dark'||v.theme==='light')r.dataset.theme=v.theme;if([10,20,30].indexOf(+v.fs)>=0)r.style.setProperty('--fs',String(1+v.fs/100));if(v.motion==='off')r.dataset.motion='off';var l=localStorage.getItem('wf_lang');if(l==='en'||l==='ko'){r.dataset.lang=l;r.lang=l}}catch(e){}</script>
 </head>
 <body data-page="${key}">
+${SPRITE}
 <div id="bands"></div>
 <header class="top">
-  <div class="wrap">
-    <a class="brand" href="./"><span class="logo-slot" aria-hidden="true"></span><span><span data-brand>${L('(이름 미정)', '(name TBD)')}</span><br><span class="tagline">${L(LABEL.ko, LABEL.en)}</span></span></a>
-    <nav class="main" aria-label="${title.ko}">${nav}</nav>
-    <div class="tools"><button type="button" id="lang-btn" aria-label="Language">${L('EN', '한국어')}</button><button type="button" id="theme-btn" aria-label="Theme">${L('화면', 'Theme')}</button></div>
+  <div class="wrap head">
+    <a class="brand" href="./"><span class="logo-slot" aria-hidden="true"></span><span style="min-width:0"><span class="title" data-brand>${L('(이름 미정)', '(name TBD)')}</span><br><span class="tagline">${L(LABEL.ko, LABEL.en)}</span></span></a>
+    <div class="tools">
+      <button type="button" class="ibtn" id="fs-btn" aria-label="글씨 크기 · Text size">${ico('text')}</button>
+      <button type="button" class="ibtn" id="theme-btn" aria-label="어둡게 · Dark mode">${ico('moon')}</button>
+      <button type="button" class="ibtn" id="motion-btn" aria-label="움직임 끄기 · Motion off">${ico('motion')}</button>
+      <button type="button" class="ibtn" id="lang-btn" aria-label="언어 · Language">${ico('globe')}</button>
+      <button type="button" class="ibtn" id="admin-btn" aria-label="관리자 · Admin" hidden>${ico('key')}</button>
+    </div>
   </div>
+  <nav class="chapters" aria-label="장"><div class="wrap" id="chapters">${nav}</div></nav>
 </header>
 <main id="main"><div class="wrap">
 ${body}
@@ -63,86 +79,68 @@ ${body}
     </div>
   </div>
 </footer>
+<button type="button" class="totop" id="totop" aria-label="맨 위로 · Back to top">${ico('up')}</button>
 <dialog id="res-dialog" aria-labelledby="res-h">
   <form method="dialog">
     <h2 id="res-h">${L('거주 국가를 알려 주세요', 'Where do you live?')}</h2>
-    <p class="note">${L('지역마다 볼 수 있는 내용이 다릅니다. 고른 나라는 이 기기의 쿠키(wf_res)에 나라 기호만 남습니다. 접속 위치와 신고 국가가 다르면 더 좁은 쪽 판을 보여 드립니다.',
+    <p class="say">${L('지역마다 볼 수 있는 내용이 다릅니다. 고른 나라는 이 기기의 쿠키(wf_res)에 나라 기호만 남습니다. 접속 위치와 신고 국가가 다르면 더 좁은 쪽 판을 보여 드립니다.',
       'What you can see depends on where you live. Your choice is kept only as a country code in a cookie (wf_res) on this device. If your network location and your answer differ, the narrower edition is shown.')}</p>
-    <label for="res-sel" class="note">${L('거주 국가', 'Country of residence')}</label>
+    <label for="res-sel" class="sr">${L('거주 국가', 'Country of residence')}</label>
     <select id="res-sel" required><option value="">—</option>${opts}</select>
-    <div class="row"><button class="btn" value="later" type="submit">${L('나중에', 'Later')}</button><button class="btn primary" value="save" type="submit" id="res-save">${L('저장', 'Save')}</button></div>
+    <div class="row"><button class="btn" value="later" type="submit">${L('나중에', 'Later')}</button><button class="btn primary" value="save" type="submit">${L('저장', 'Save')}</button></div>
   </form>
 </dialog>
+<script src="vendor/d3.min.js" defer></script>
 <script src="assets/app.js" defer></script>
 </body>
 </html>
 `;
 }
 
+const ph = (h1, say) => `<div class="page-h"><h1>${h1}</h1>${say ? `<p class="say">${say}</p>` : ''}</div>`;
+
 const PAGES = {
-  index: [{ ko: '오늘의 확률지', en: 'Today' }, `
-<div class="kicker fx">Today</div>
-<h1 class="fx" style="--d:.05s">${L('오늘의 확률지', 'Today’s probabilities')}</h1>
-<p class="lead fx" style="--d:.1s">${L('관측 정의(지점 · 자료 · 반올림 · 하루 기준)마다 구간별 확률을 싣고, 그 지점 · 리드타임의 지난 성적을 옆에 붙입니다. 같은 등급의 모든 구독자에게 같은 내용을 정해진 시각에 냅니다.',
-  'Probabilities for each range, per observation definition (station · source · rounding · day window), next to the past skill for that station and lead time. Every subscriber on the same plan sees the same content at the same scheduled time.')}</p>
-<p class="note" id="cycle"></p>
-<div class="home">
-  <section aria-labelledby="cards-h"><h2 id="cards-h" class="sr">${L('확률 카드', 'Probability cards')}</h2><div id="cards" class="cards" aria-live="polite"></div><div id="home-notes"></div></section>
-  <aside class="aside panel" id="aside" aria-labelledby="aside-h"><h2 id="aside-h">${L('이 지점의 성적', 'Skill at these stations')}</h2><div id="aside-body" class="note">…</div></aside>
-</div>`],
-  registry: [{ ko: '관측 정의', en: 'Definitions' }, `
-<div class="kicker">Registry</div>
-<h1>${L('관측 정의 레지스트리', 'Observation definition registry')}</h1>
-<p class="lead">${L('확률이 맞히려는 것은 「도시 날씨」가 아니라 「그 자료가 찍을 숫자 하나」입니다. 같은 도시라도 지점 · 자료 · 반올림 · 하루 기준이 다르면 다른 정의로 따로 냅니다.',
-  'What a probability targets is not “the weather in a city” but “the one number a given report will print”. The same city with a different station, source, rounding or day window is a separate definition.')}</p>
-<div class="table-wrap" style="margin-top:20px"><table id="reg-table"><thead></thead><tbody></tbody></table></div>
-<p class="note" id="reg-note"></p>`],
-  scorecard: [{ ko: '성적표', en: 'Scorecard' }, `
-<div class="kicker">Scorecard</div>
-<h1>${L('공개 성적표', 'Public scorecard')}</h1>
-<p class="lead">${L('낸 확률은 하나도 빼지 않고 채점합니다. 기준선보다 못한 칸도 그대로 보입니다. 「구간을 맞혔다」 대신 「얼마나 빗나갔나」를 씁니다.',
-  'Every probability we issue is scored, none left out. Cells that do worse than the baseline stay visible. We report how far off we were, not whether a range was “hit”.')}</p>
-<div class="filters">
-  <label for="season">${L('계절', 'Season')}</label><select id="season"></select>
-  <button type="button" class="btn" id="print-btn">${L('인쇄용 판', 'Print version')}</button>
-</div>
-<div class="totals" id="totals"></div>
-<div class="table-wrap" style="margin-top:14px"><table class="score-grid" id="grid"><thead></thead><tbody></tbody></table></div>
-<p class="note" id="legend"></p>
-<section id="detail" class="detail panel" style="margin-top:18px" aria-live="polite"></section>
-<h2>${L('나중에 채운 행', 'Backfilled rows')}</h2>
-<p class="note">${L('관측값이 늦게 나와 나중에 채점한 행입니다. 성적에는 들어가고, 여기 따로 표시합니다.', 'Rows scored later because the observation arrived late. They are included in the scores and listed here separately.')}</p>
-<div class="table-wrap"><table id="bf"><thead></thead><tbody></tbody></table></div>
-<h2>${L('채점 방법', 'How scoring works')}</h2>
-<div class="panel note" style="margin-top:0">
-  <p>${L('Brier = 구간 하나를 「일어남/아님」으로 보고 (낸 확률 − 결과)²의 평균. 작을수록 좋습니다.', 'Brier = mean of (issued probability − outcome)², treating each range as happened / did not happen. Lower is better.')}</p>
-  <p>${L('BSS = 1 − Brier ÷ 기준선 Brier. 0보다 크면 기준선보다 낫고, 작으면 못합니다.', 'BSS = 1 − Brier ÷ baseline Brier. Above 0 is better than the baseline; below 0 is worse.')}</p>
-  <p>${L('RPS = 누적 확률로 본 분포 전체의 점수(구간이 차례로 이어질 때만). 평균 절대 오차 = 분포 중앙값과 관측값의 차이.', 'RPS = score of the whole distribution using cumulative probabilities (only when ranges are contiguous). Mean absolute error = gap between the distribution median and the observation.')}</p>
-  <p>${L('표본이 30 미만이면 「표본 적음」을 붙입니다. 한 칸의 BSS가 4주 연속 0 미만이면 그 칸의 발행을 멈추고 이유를 적습니다.', 'Cells with fewer than 30 samples are marked “few samples”. If a cell’s BSS stays below 0 for 4 weeks in a row, issuing for that cell is paused and the reason is shown.')}</p>
-</div>`],
-  archive: [{ ko: '발행 기록', en: 'Archive' }, `
-<div class="kicker">Archive</div>
-<h1>${L('발행 기록', 'Issuance archive')}</h1>
-<p class="lead">${L('발행마다 내용 전체를 정규화한 JSON의 SHA-256 지문을 남깁니다. 발행값은 고치지 않습니다. 오류가 있으면 정정 공지를 따로 내고, 원래 값과 지문은 그대로 둡니다.',
-  'Each issuance is fingerprinted with SHA-256 over its normalized JSON. Issued values are never edited. Errors get a separate correction notice; the original values and fingerprint stay as they were.')}</p>
-<p class="note" id="ledger-note"></p>
-<div class="filters"><label for="def-sel">${L('정의', 'Definition')}</label><select id="def-sel"><option value="">—</option></select></div>
-<div class="table-wrap"><table id="arc"><thead></thead><tbody></tbody></table></div>
-<div class="row" style="justify-content:space-between;margin-top:12px"><button class="btn" id="prev" type="button">←</button><span class="note" id="pageinfo"></span><button class="btn" id="next" type="button">→</button></div>
-<h2>${L('정정 공지', 'Correction notices')}</h2>
-<div id="corr" class="note"></div>`],
-  plans: [{ ko: '요금제', en: 'Plans' }, `
-<div class="kicker">Plans</div>
-<h1>${L('요금제', 'Plans')}</h1>
-<p class="lead">${L('정액 구독만 받습니다. 성적이나 결과에 연동한 요금은 없습니다. 결제는 아직 열지 않았습니다.', 'Flat subscriptions only. No fee is ever tied to skill or outcomes. Payments are not open yet.')}</p>
-<div class="plans" id="plans"></div>
-<h2>${L('구독 원칙', 'Subscription rules')}</h2>
-<ul class="panel note" id="rules" style="padding-left:34px;margin-top:0"></ul>
-<div class="disc-box"><span lang="ko">${DISCLAIMER.ko}</span><span lang="en">${DISCLAIMER.en}</span></div>`],
+  index: [{ ko: '오늘', en: 'Today' }, ph(L('오늘의 확률지', 'Today’s probabilities'),
+    L('같은 도시 · 같은 날이라도 판정 자료(지점 · 하루 기준 · 보고 시각 · 해상도)가 다르면 확률이 다릅니다. 관측 정의마다 따로 내고, 그 정의 · 리드타임의 지난 성적을 옆에 붙입니다.',
+      'The same city and day can have different probabilities when the reporting rules differ (station, day window, report times, resolution). We issue per observation definition and show past skill for that definition and lead time.')) +
+    panel('today-lead', 'clock', L('리드타임', 'Lead time'), `<div class="seg" id="leads" role="group"></div><p class="say" id="cycle" style="margin-top:10px"></p>`, 'lead-sum') +
+    `<div id="groups" aria-live="polite"></div><div id="home-notes"></div>`],
+  scorecard: [{ ko: '성적표', en: 'Scorecard' }, ph(L('공개 성적표', 'Public scorecard'),
+    L('낸 확률은 하나도 빼지 않고 채점합니다. 기준선보다 못한 칸도 그대로 보입니다. 「구간을 맞혔다」 대신 「얼마나 빗나갔나」를 씁니다.',
+      'Every probability we issue is scored, none left out. Cells that do worse than the baseline stay visible. We report how far off we were, not whether a range was “hit”.')) +
+    `<div class="tiles" id="tiles" style="margin-top:4px"></div>` +
+    panel('sc-grid', 'score', L('정의 × 리드타임', 'Definition × lead time'), `<div class="filters no-print"><label for="season">${L('계절', 'Season')}</label><select id="season"></select><button type="button" class="btn" id="print-btn">${ico('print')}${L('보고서', 'Report')}</button></div>
+      <div class="table-wrap" style="margin-top:12px"><table id="grid" class="stack"><thead></thead><tbody></tbody></table></div><p class="say" id="legend" style="margin-top:10px;font-size:var(--t-xs)"></p>`, 'grid-sum') +
+    panel('sc-detail', 'target', L('칸 자세히', 'Cell detail'), `<div id="detail" aria-live="polite"></div>`, 'detail-sum') +
+    panel('sc-backfilled', 'clock', L('나중에 채운 행', 'Backfilled rows'), `<p class="say">${L('관측값이 늦게 나와 나중에 채점한 행입니다. 성적에는 들어가고, 여기 따로 표시합니다.', 'Rows scored later because the observation arrived late. They are included in the scores and listed here separately.')}</p>
+      <div class="table-wrap" style="margin-top:10px"><table id="bf" class="stack"><thead></thead><tbody></tbody></table></div>`, 'bf-sum') +
+    panel('sc-method', 'info', L('채점 방법', 'How scoring works'), `<div class="rules">
+      <p>${L('Brier = 구간 하나를 「일어남/아님」으로 보고 (낸 확률 − 결과)²의 평균. 작을수록 좋습니다.', 'Brier = mean of (issued probability − outcome)², treating each range as happened / did not happen. Lower is better.')}</p>
+      <p>${L('BSS = 1 − Brier ÷ 기준선 Brier. 0보다 크면 기준선보다 낫고, 작으면 못합니다. 기준선은 둘입니다 — 기후 평년 빈도, 그리고 같은 예보를 판정 기준 변환 · 보정 없이 낸 원본(정의 반영 효과).', 'BSS = 1 − Brier ÷ baseline Brier. Above 0 beats the baseline. Two baselines: climatological frequency, and the same forecast issued without the settlement-rule transform or calibration (definition effect).')}</p>
+      <p>${L('RPS = 누적 확률로 본 분포 전체의 점수. 평균 절대 오차 = 발행 때 고정한 중앙값과 관측값의 차이.', 'RPS = score of the whole distribution on cumulative probabilities. Mean absolute error = gap between the median fixed at issuance and the observation.')}</p>
+      <p>${L('표본이 30 미만이면 「표본 적음」(!)을 붙입니다. 한 칸의 BSS가 4주 연속 0 미만이면 그 칸의 발행을 멈추고 이유를 적습니다.', 'Fewer than 30 samples is marked “few samples” (!). If a cell’s BSS stays below 0 for 4 weeks in a row, issuing for that cell pauses and the reason is shown.')}</p>
+    </div>`)],
+  registry: [{ ko: '관측 정의', en: 'Definitions' }, ph(L('관측 정의 레지스트리', 'Observation definition registry'),
+    L('확률이 맞히려는 것은 「도시 날씨」가 아니라 「그 판정 자료가 찍을 숫자 하나」입니다. 무엇을 재는지 · 어느 하루 동안 · 몇 분에 · 어떤 해상도로 찍는지를 정의마다 그대로 따라 합니다. 근거를 확인하지 못한 규칙은 「확인 필요」로 둡니다.',
+      'A probability targets “the one number a given report will print”, not “the weather in a city”. Each definition reproduces what is measured, over which day, at which minutes and at what resolution. Rules we have not confirmed are marked “to be confirmed”.')) +
+    `<div id="defs"></div>` + panel('reg-table', 'rules', L('한눈에', 'At a glance'), `<div class="table-wrap"><table id="reg-tbl" class="stack"><thead></thead><tbody></tbody></table></div><p class="say" id="reg-note" style="margin-top:10px;font-size:var(--t-xs)"></p>`)],
+  archive: [{ ko: '발행 기록', en: 'Archive' }, ph(L('발행 기록', 'Issuance archive'),
+    L('발행마다 내용 전체(확률 · 기준선 · 보정 값 · 잠금 값)를 정규화한 JSON의 SHA-256 지문을 남깁니다. 발행값은 고치지 않습니다. 오류는 정정 공지를 따로 내고 원래 값과 지문은 그대로 둡니다.',
+      'Each issuance — probabilities, baselines, calibration and lock values — is fingerprinted with SHA-256 over its normalized JSON. Issued values are never edited; errors get a separate correction notice.')) +
+    panel('arc-list', 'archive', L('발행 목록', 'Issuances'), `<p class="say" id="ledger-note" style="font-size:var(--t-xs)"></p><div class="filters" style="margin-top:10px"><label for="def-sel">${L('정의', 'Definition')}</label><select id="def-sel"><option value="">—</option></select></div>
+      <div class="table-wrap" style="margin-top:10px"><table id="arc" class="stack"><thead></thead><tbody></tbody></table></div>
+      <div class="row" style="justify-content:space-between;margin-top:12px"><button class="btn" id="prev" type="button">←</button><span class="say" id="pageinfo"></span><button class="btn" id="next" type="button">→</button></div>`, 'arc-sum') +
+    panel('arc-corr', 'info', L('정정 공지', 'Correction notices'), `<div id="corr" class="say"></div>`)],
+  plans: [{ ko: '요금제', en: 'Plans' }, ph(L('요금제', 'Plans'), L('정액 구독만 받습니다. 성적이나 결과에 연동한 요금은 없습니다. 결제는 아직 열지 않았습니다.', 'Flat subscriptions only. No fee is ever tied to skill or outcomes. Payments are not open yet.')) +
+    panel('plans', 'plans', L('등급', 'Tiers'), `<div class="plans" id="plans"></div>`) +
+    panel('plan-rules', 'info', L('구독 원칙', 'Subscription rules'), `<ul class="say" id="rules" style="padding-left:20px"></ul><div class="disc-box"><span lang="ko">${DISCLAIMER.ko}</span><span lang="en">${DISCLAIMER.en}</span></div>`)],
+  kpi: [{ ko: '내부 지표', en: 'Internal metrics' }, ph(L('내부 지표', 'Internal metrics'), L('0단계 내부판 관리자 전용 화면입니다.', 'Phase 0 internal edition, admin only.')) +
+    `<div class="tiles" id="k-tiles" style="margin-top:4px"></div>` +
+    panel('kpi-grid', 'target', L('정의 × 리드타임', 'Definition × lead time'), `<div class="table-wrap"><table id="k-grid" class="stack"><thead></thead><tbody></tbody></table></div>`, 'k-sum') +
+    panel('kpi-notes', 'info', L('읽는 법', 'How to read'), `<ul class="say" id="k-notes" style="padding-left:20px"></ul>`)],
   terms: [{ ko: '이용약관', en: 'Terms' }, `
-<div class="doc">
-<div class="kicker">Terms</div>
-<h1>${L('이용약관(작성 중)', 'Terms of service (draft)')}</h1>
+<div class="page-h"><h1>${L('이용약관(작성 중)', 'Terms of service (draft)')}</h1></div>
+<section class="panel doc">
 <p class="placeholder">${L('이 약관은 자리입니다. 운영 법인과 책임 한계 조항은 변호사 검토 뒤에 채웁니다.', 'This is a placeholder. The operating entity and the limitation clause will be filled in after legal review.')}</p>
 <h2>${L('1. 운영자', '1. Operator')}</h2>
 <p><span data-operator>${L('운영 법인 확정 전', 'Operator to be confirmed')}</span> · ${L(LABEL.ko, LABEL.en)}</p>
@@ -163,11 +161,10 @@ const PAGES = {
   'Payments are not open yet. When they open: flat fees only; a 7-day free trial with notice before it becomes paid; separate consent within 30 days before any free-to-paid change or price increase; cancel through the same channel you signed up with; a yearly renewal reminder; no pre-ticked consent.')}</p>
 <h2>${L('7. 이용 범위', '7. Permitted use')}</h2>
 <p>${L('개인 · 사내 이용만 허용합니다. 내용을 다시 배포하려면 따로 계약이 필요합니다.', 'Personal or internal use only. Redistribution requires a separate agreement.')}</p>
-</div>`],
+</section>`],
   privacy: [{ ko: '개인정보 처리', en: 'Privacy' }, `
-<div class="doc">
-<div class="kicker">Privacy</div>
-<h1>${L('개인정보 처리(작성 중)', 'Privacy (draft)')}</h1>
+<div class="page-h"><h1>${L('개인정보 처리(작성 중)', 'Privacy (draft)')}</h1></div>
+<section class="panel doc">
 <p class="placeholder">${L('이 문서는 자리입니다. 처리 주체는 운영 법인이 정해지면 채웁니다.', 'This is a placeholder. The controller will be named once the operating entity is decided.')}</p>
 <h2>${L('처리 주체', 'Controller')}</h2>
 <p><span data-operator>${L('운영 법인 확정 전', 'Operator to be confirmed')}</span></p>
@@ -178,7 +175,7 @@ const PAGES = {
 <li>${L('화면 설정: 언어 · 화면 밝기는 이 기기의 브라우저 저장소에 둡니다.', 'Display settings: language and theme are kept in this browser’s local storage.')}</li>
 <li>${L('계정 · 결제 정보: 1차 판에는 없습니다.', 'Accounts and payment details: none in this version.')}</li>
 </ul>
-</div>`],
+</section>`],
 };
 
 function build() {
