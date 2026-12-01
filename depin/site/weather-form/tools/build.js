@@ -1,7 +1,8 @@
 'use strict';
-// 넘길 묶음 만들기 — node tools/build.js
+// 넘길 묶음 만들기 — npm run bundle (= node tools/build.js). Vercel 의 빌드 단계가 아니다(Vercel 에는 빌드 단계가 없다)
 //   1) 시험(node --test) 2) 빌드 관문(tools/gate.js) — 하나라도 실패하면 묶음을 만들지 않는다
 //   3) dist/weather-form/ 에 배포에 필요한 것만 옮기고 dist/weather-form.zip 으로 묶는다(Vercel zip Redeploy 용)
+//   4) zip 을 새 폴더에 풀어 연기 시험(tools/smoke-bundle.js) — 묶음만으로 함수가 도는지
 // 배포는 하지 않는다(운영자가 Vercel 에서 한다).
 const { execFileSync } = require('child_process');
 const fs = require('fs');
@@ -28,4 +29,10 @@ const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((x) => (x
 const bad = walk(OUT).filter((f) => /(^|\/)\.env/.test(path.relative(OUT, f)));
 if (bad.length) { console.error('묶음에 환경 파일: ' + bad.join(', ')); process.exit(1); }
 execFileSync('zip', ['-qr', path.join(DIST, 'weather-form.zip'), '.'], { cwd: OUT });
+// 묶음 연기 시험: zip 을 새 폴더에 풀어 그 안의 파일만으로 처리기를 돌린다(Vercel 과 같은 조건)
+const CHECK = path.join(DIST, 'unzipped');
+fs.mkdirSync(CHECK);
+execFileSync('unzip', ['-q', path.join(DIST, 'weather-form.zip'), '-d', CHECK]);
+step('묶음 연기 시험', process.execPath, [path.join('tools', 'smoke-bundle.js'), CHECK]);
+fs.rmSync(CHECK, { recursive: true, force: true });
 console.log(JSON.stringify({ out: path.relative(ROOT, path.join(DIST, 'weather-form.zip')), files: walk(OUT).length, bytes: fs.statSync(path.join(DIST, 'weather-form.zip')).size }));

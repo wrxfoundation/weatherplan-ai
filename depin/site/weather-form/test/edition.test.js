@@ -82,3 +82,17 @@ test('0단계 내부판: 열쇠 없으면 닫힘 · 비밀번호 없으면 아�
     assert.strictEqual((await call('kpi.js', { headers: auth, query: { as: 'pro' } })).status, 404, '미리보기에는 내부 지표 없음');
   });
 }));
+
+test('내부판 기본 지역판(ADMIN_DEFAULT_REGION): 관리자만 · 미리보기가 아니므로 내부 지표도 · 공개판 손님에게는 영향 없음', () => withEnv({ EDITION: 'internal', ADMIN_PASSWORD: 'pw', ADMIN_DEFAULT_REGION: 'US', CONTRACT_LAYER: 'on' }, async () => {
+  const key = admin.mint().key;
+  const r = await call('registry.js', { headers: { authorization: 'Bearer ' + key, 'x-vercel-ip-country': 'KR' } });
+  assert.strictEqual(r.body.edition.region, 'US');
+  assert.strictEqual(r.body.edition.preview, null);
+  assert.ok(r.body.contract_column);
+  assert.strictEqual((await call('kpi.js', { headers: { authorization: 'Bearer ' + key, 'x-vercel-ip-country': 'KR' } })).status, 200);
+  await withEnv({ EDITION: 'public' }, async () => {
+    const pub = await call('registry.js', { headers: { 'x-vercel-ip-country': 'KR' } });
+    assert.strictEqual(pub.body.edition.region, 'KR');
+    assert.strictEqual(pub.body.contract_column, undefined);
+  });
+}));

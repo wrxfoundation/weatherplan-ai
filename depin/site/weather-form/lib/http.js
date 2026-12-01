@@ -30,6 +30,7 @@ function context(req, opts) {
     plan = 'pro';
     const keys = cfg.PLANS.map((p) => p.key);
     if (keys.includes(q.as)) plan = q.as;
+    if (region.REGIONS.includes(cfg.ADMIN_DEFAULT_REGION)) reg = cfg.ADMIN_DEFAULT_REGION;      // 내부판 기본 보기(설정)
     if (region.REGIONS.includes(q.region)) reg = q.region;
     if (q.as || q.region) preview = { as: plan, region: reg };      // 미리보기일 때만 — 내부 지표는 미리보기에서 내지 않는다
   }

@@ -2,14 +2,16 @@
   "name": "weather-form",
   "version": "0.1.0",
   "private": true,
-  "description": "날씨 확률지(가칭) — 1차 빌드: 0단계 내부판 + 1단계 무료판 화면",
-  "engines": { "node": "22.x" },
+  "description": "날씨 확률지(가칭) — 0단계 내부판(풀버전) + 1단계 무료판. 빌드 단계 없음(Vercel: 정적 public/ + api/ 함수). 묶음은 npm run bundle",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "pages": "node tools/pages.js",
-    "sample": "node tools/make-sample.js",
+    "sim": "node tools/make-sim.js",
     "test": "node --test test/*.test.js",
     "gate": "node tools/gate.js",
-    "build": "node tools/build.js",
+    "bundle": "node tools/build.js",
     "dev": "node tools/serve.js"
   }
 }
