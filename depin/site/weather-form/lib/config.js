@@ -38,7 +38,10 @@ function get() {
     CONTRACT_LAYER: onOff('CONTRACT_LAYER', 'off'),    // 계약 연결 층 — 켜도 region=US 에만
     KR_DEGREE_DAY: onOff('KR_DEGREE_DAY', 'off'),      // 한국판 도일 화면 — 법률 의견 뒤
     DATA_ADAPTER: env('DATA_ADAPTER', 'sim'),          // 예보지수 API 가 붙기 전에는 시뮬레이션(예시 자료)
-    LEDGER_ADAPTER: env('LEDGER_ADAPTER', 'none'),     // 공개 기록 방식 미정 — SHA-256 만 계산 · 저장 · 표시
+    LEDGER_ADAPTER: env('LEDGER_ADAPTER', 'chain'),    // 운영자 결정(12/1): 블록체인에 하루 묶음 지문(머클 루트)을 남긴다. none = 계산 · 표시만
+    LEDGER_CHAIN: env('LEDGER_CHAIN', 'xrpl'),         // 어느 체인 — 제안값 xrpl(메모가 붙은 AccountSet 한 건 = 하루 한 번). 확정은 운영자
+    LEDGER_NETWORK: env('LEDGER_NETWORK', 'testnet'),  // testnet(시험) · mainnet. 수수료가 드는 본망은 운영자가 정해서 바꾼다
+    LEDGER_ACCOUNT: env('LEDGER_ACCOUNT', ''),         // 기록하는 계정 주소(공개 값). 서명 열쇠는 저장소 · 서버에 두지 않는다 — 운영자 지갑에서 서명
     // 지역 판정: x-vercel-ip-country 헤더 + 거주국 신고(쿠키). 둘 중 하나라도 KR 이면 한국판.
     // 두 신호가 다르면 더 엄격한 판을 쓴다(아래 순서 앞쪽이 엄격). US 판은 두 신호가 모두 US(또는 신고 없음)일 때만.
     REGION_PRECEDENCE: list('REGION_PRECEDENCE', 'KR,SG,EU,OTHER,US'),

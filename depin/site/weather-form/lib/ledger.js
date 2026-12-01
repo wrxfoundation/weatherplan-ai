@@ -44,4 +44,12 @@ function daily(issuances) {
   }
   return { days, proofs };
 }
-module.exports = { build, proof, verify, daily };
+// 블록체인 메모(하루 한 건): 사람이 읽을 수 있는 한 줄 — 「WF1|날짜|발행 수|루트」. 누구나 체인 탐색기에서 메모를 열어 화면의 루트와 맞춰 볼 수 있다
+const MEMO_TYPE = 'weatherform/daily-root';
+const memoOf = (day) => `WF1|${day.date}|${day.count}|${day.root}`;
+const toHex = (s) => Buffer.from(s, 'utf8').toString('hex').toUpperCase();
+// XRPL: 서명 전 거래(AccountSet — 계정 설정은 바꾸지 않고 메모만 싣는다). 서명 · 제출은 운영자 지갑에서
+function xrplTx(day, account) {
+  return { TransactionType: 'AccountSet', Account: account || '<LEDGER_ACCOUNT>', Memos: [{ Memo: { MemoType: toHex(MEMO_TYPE), MemoFormat: toHex('text/plain'), MemoData: toHex(memoOf(day)) } }] };
+}
+module.exports = { build, proof, verify, daily, memoOf, xrplTx, MEMO_TYPE };

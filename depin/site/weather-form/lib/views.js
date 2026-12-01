@@ -418,8 +418,12 @@ function archive(ctx) {
   // 하루 묶음 지문(머클 루트): 그날 낸 모든 발행(이 판에서 보이는 것)으로 계산 — 쪽마다 같은 값. 발행마다 포함 증명을 싣는다
   const L = LEDGER.daily(iss.filter((i) => Date.parse(i.issued_at) <= ctx.now));
   items.forEach((it) => { const pr = L.proofs.get(it.id); if (pr) it.inclusion = pr; });
+  // 블록체인 기록: 루트가 지금 계산과 같을 때만 「기록됨」(다르면 「불일치」 — 발행이 바뀌었거나 기록이 틀림)
+  const anc = new Map(((ctx.adapter.anchors && ctx.adapter.anchors()) || []).map((a) => [a.date, a]));
+  const days = L.days.slice(0, 14).map((d) => { const a = anc.get(d.date); return Object.assign({ memo: LEDGER.memoOf(d) }, d, a ? { anchor: { chain: a.chain, network: a.network, tx_hash: a.tx_hash, recorded_at: a.recorded_at, match: a.root === d.root } } : {}); });
   return { total: list.length, offset: off, limit: lim, definition: def, items, corrections: ctx.adapter.corrections(),
-    ledger: { adapter: ctx.cfg.LEDGER_ADAPTER, published: false, days: L.days.slice(0, 14), rule: { ko: '잎 = 발행 지문(발행 아이디 순), 부모 = SHA-256(왼쪽 ‖ 오른쪽), 홀수면 마지막을 한 번 더', en: 'Leaves = issue fingerprints (by issue id), parent = SHA-256(left ‖ right), last one repeated when odd' } } };
+    ledger: { adapter: ctx.cfg.LEDGER_ADAPTER, chain: ctx.cfg.LEDGER_ADAPTER === 'chain' ? { name: ctx.cfg.LEDGER_CHAIN, network: ctx.cfg.LEDGER_NETWORK, account: ctx.cfg.LEDGER_ACCOUNT || null, memo_type: LEDGER.MEMO_TYPE } : null,
+      published: days.some((d) => d.anchor && d.anchor.match), days, rule: { ko: '잎 = 발행 지문(발행 아이디 순), 부모 = SHA-256(왼쪽 ‖ 오른쪽), 홀수면 마지막을 한 번 더', en: 'Leaves = issue fingerprints (by issue id), parent = SHA-256(left ‖ right), last one repeated when odd' } } };
 }
 // 같은 도시 · 같은 변수의 다른 판정 자료와 관측값 차이(대상일이 같은 채점끼리) — 「판정 자료 차이 통계」
 function diffStats(ctx, d, otherIds) {

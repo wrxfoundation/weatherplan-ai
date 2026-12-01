@@ -638,3 +638,11 @@ body[data-page="deal"] main{padding-top:0}
 .dlegend .k.o{background:var(--accent)} .dlegend .k.f{background:color-mix(in srgb,var(--accent) 22%,transparent);border:.7px solid color-mix(in srgb,var(--accent) 45%,transparent)}
 .favtools{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 @media (min-width:761px){.dband .dhead{flex-wrap:nowrap}.dband .dhead>div{min-width:0}}
+/* 숫자 띠: 아이콘 + 큰 숫자(12/1 운영자) */
+.statband>div{padding:22px 16px 20px;align-items:center;gap:6px}
+.statband .sb-i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent);margin-bottom:2px}
+.statband .sb-i .ico{width:22px;height:22px;stroke-width:1.5}
+.statband b{font-size:calc(36px * var(--fs));line-height:1.1}
+.statband span:last-child{font-size:var(--t-sm)}
+@media (max-width:760px){.statband b{font-size:calc(28px * var(--fs))}.statband .sb-i{width:34px;height:34px}.statband .sb-i .ico{width:19px;height:19px}}
+#ledger-t td:last-child{vertical-align:top;width:34%}#ledger-t td:last-child .mono{word-break:break-all}

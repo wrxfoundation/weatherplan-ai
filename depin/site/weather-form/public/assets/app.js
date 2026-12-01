@@ -50,7 +50,9 @@
     dailySum: { ko: '고정 {a} + 남은 날 예보 평균 {b} ≈ {c} — 합계 확률은 위 확률 흐름 · 구간표가 정본입니다', en: 'Fixed {a} + remaining forecast mean {b} ≈ {c} — the probability flow and range table are the reference' },
     diffH: { ko: '판정 자료끼리 관측 차이(지난 채점)', en: 'Observed differences between sources (past scoring)' }, diffRow: { ko: '평균 {m} · 표준편차 {s} · 같은 값 {p} · {n}일', en: 'mean {m} · SD {s} · identical {p} · {n} days' },
     csvDone: { ko: 'CSV 를 만들었습니다', en: 'CSV ready' }, ledgerT: { ko: '날짜(UTC) · 발행 수 · 루트', en: 'Date (UTC) · issues · root' }, incl: { ko: '묶음 확인', en: 'Check bundle' }, inclOk: { ko: '루트에 포함', en: 'In the root' }, inclBad: { ko: '불일치', en: 'Mismatch' },
-    ledgerNote: { ko: '바깥 원장에 남기는 일은 아직 하지 않았습니다(LEDGER_ADAPTER 미정) — 루트를 계산해 보여 주기만 합니다.', en: 'Not yet written to an external ledger (LEDGER_ADAPTER undecided) — roots are computed and shown only.' },
+    ledgerNote: { ko: '바깥 원장에 남기지 않는 설정입니다 — 루트를 계산해 보여 주기만 합니다.', en: 'External recording is off — roots are computed and shown only.' },
+    chainNote: { ko: '하루 한 번, 그날 루트를 메모에 실은 거래 한 건을 {c} {n} 에 남깁니다. 거래 해시로 체인 탐색기에서 메모를 열면 아래 메모 줄과 같아야 합니다.', en: 'Once a day, one transaction carrying that day’s root in its memo is recorded on {c} {n}. Open the memo by its transaction hash in any chain explorer — it must equal the memo line below.' },
+    anchored: { ko: '체인 기록', en: 'On chain' }, notAnchored: { ko: '기록 전', en: 'Not yet recorded' }, anchorBad: { ko: '루트 불일치', en: 'Root mismatch' }, memoL: { ko: '메모', en: 'Memo' }, txL: { ko: '거래', en: 'Tx' },
     favCopy: { ko: '관심 확률표 요약 복사', en: 'Copy starred summary' }, discShort: { ko: '정보 제공용 날씨 확률 · 투자 · 거래 권유 아님 · 과거 성적은 미래를 보장하지 않음', en: 'Weather probabilities for information · not a solicitation to trade · past skill does not guarantee the future' }, favCopied: { ko: '복사했습니다', en: 'Copied' }, favChip: { ko: '관심', en: 'Starred' }, favAdd: { ko: '관심 확률표에 담기', en: 'Star this sheet' }, favDel: { ko: '관심 확률표에서 빼기', en: 'Unstar' }, favNone: { ko: '아직 담은 확률표가 없습니다. 확률표 머리의 ☆ 을 누르면 여기 모입니다(이 기기에만 저장).', en: 'Nothing starred yet. Tap ☆ on a sheet header to collect it here (saved on this device only).' }, st_defs: { ko: '관측 정의', en: 'Observation definitions' }, st_cards: { ko: '지금 낸 확률표', en: 'Sheets issued now' }, st_scored: { ko: '채점한 발행(빠짐없이)', en: 'Issues scored (none left out)' }, st_cats: { ko: '갈래', en: 'Types' }, proOnlyChip: { ko: '프로', en: 'Pro' }, sheetsN: { ko: '개', en: '' },
     precipTot: { ko: '강수량 합계', en: 'Precipitation total' }, snowTot: { ko: '적설 합계', en: 'Snowfall total' }, proLocked: { ko: '{c} 은(는) 프로 등급부터 열립니다.', en: '{c} open from the Pro plan.' }, hzCur: { ko: '이번 기간(진행 중)', en: 'Current period' }, hzNext: { ko: '다음 기간', en: 'Next period' },
     tomorrow: { ko: '내일', en: 'Tomorrow' }, locked: { ko: '관측 잠금', en: 'Observation lock' }, allCities: { ko: '모든 도시', en: 'All cities' },
@@ -387,8 +389,8 @@
     }
     function drawStats() {
       var st = DATA.stats, el = $('#statband'); if (!el || !st) return;
-      var cell = function (v, l) { return '<div><b>' + Number(v).toLocaleString(LANG === 'ko' ? 'ko-KR' : 'en-US') + '</b><span>' + esc(t(l)) + '</span></div>'; };
-      el.innerHTML = cell(st.definitions, 'st_defs') + cell(st.categories, 'st_cats') + cell(st.today_cards, 'st_cards') + cell(st.scored, 'st_scored');
+      var cell = function (v, l, i) { return '<div><span class="sb-i">' + ico(i) + '</span><b>' + Number(v).toLocaleString(LANG === 'ko' ? 'ko-KR' : 'en-US') + '</b><span>' + esc(t(l)) + '</span></div>'; };
+      el.innerHTML = cell(st.definitions, 'st_defs', 'rules') + cell(st.categories, 'st_cats', 'grid') + cell(st.today_cards, 'st_cards', 'today') + cell(st.scored, 'st_scored', 'score');
     }
     // 갈래 카드(그림 + 이름 + 개수): 누르면 아래 둘러보기를 그 갈래로 거른다. 프로 등급에서만 열리는 갈래는 요금제로
     var catG = '';
@@ -747,9 +749,13 @@
         };
         // 하루 묶음 지문(머클 루트) + 행마다 포함 확인
         if (d.ledger && d.ledger.days) {
-          $('#ledger-rule').textContent = t(d.ledger.rule) + ' · ' + t('ledgerNote');
-          $('#ledger-t thead').innerHTML = '<tr><th>' + esc(t('ledgerT')) + '</th></tr>';
-          $('#ledger-t tbody').innerHTML = d.ledger.days.map(function (x) { return '<tr><td><span class="num">' + esc(x.date) + ' · ' + x.count + '</span><br><span class="mono">' + esc(x.root) + '</span></td></tr>'; }).join('');
+          var ch = d.ledger.chain, chName = ch ? ({ xrpl: 'XRPL' })[ch.name] || ch.name : '';
+          $('#ledger-rule').textContent = t(d.ledger.rule) + ' · ' + (ch ? t('chainNote', { c: chName, n: ch.network }) : t('ledgerNote'));
+          $('#ledger-t thead').innerHTML = '<tr><th>' + esc(t('ledgerT')) + '</th><th>' + esc(ch ? chName + ' · ' + ch.network : '') + '</th></tr>';
+          $('#ledger-t tbody').innerHTML = d.ledger.days.map(function (x) {
+            var a = x.anchor, st = !ch ? '' : !a ? '<span class="sig none">' + esc(t('notAnchored')) + '</span>' : a.match ? '<span class="sig ok">' + esc(t('anchored')) + '</span><br><span class="muted">' + esc(t('txL')) + '</span> <span class="mono">' + esc(a.tx_hash) + '</span>' : '<span class="sig bad">' + esc(t('anchorBad')) + '</span>';
+            return '<tr><td><span class="num">' + esc(x.date) + ' · ' + x.count + '</span><br><span class="mono">' + esc(x.root) + '</span>' + (ch ? '<br><span class="muted">' + esc(t('memoL')) + '</span> <span class="mono">' + esc(x.memo) + '</span>' : '') + '</td><td>' + st + '</td></tr>';
+          }).join('');
           var roots = {}; d.ledger.days.forEach(function (x) { roots[x.date] = x.root; });
           $$('#arc tbody tr').forEach(function (tr, i) { var x = items[i]; if (!x || !x.inclusion || !roots[x.inclusion.date]) return; var cell = tr.lastElementChild; cell.insertAdjacentHTML('beforeend', ' <button type="button" class="btn" data-inc="' + i + '">' + esc(t('incl')) + '</button> <span data-incr="' + i + '"></span>'); });
           $$('[data-inc]').forEach(function (b) { b.onclick = function () {

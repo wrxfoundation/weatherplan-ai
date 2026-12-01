@@ -12,4 +12,6 @@ module.exports = {
   definitions: () => defs, issuances: () => iss, verifications: () => ver, contractLinks: () => links, corrections: () => corr,
   // 기준선은 발행 때 함께 고정했다(issuance.baselines). 없을 때만 쓰는 예비 — 고르게 나눈다
   climatology: (id, date, bins) => bins.map(() => 1 / bins.length),
+  // 블록체인에 남긴 하루 묶음 지문 기록(tools/anchor.js record 가 쓴다). 없으면 빈 목록
+  anchors: () => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', 'anchors.json'), 'utf8')); } catch (e) { return []; } },
 };
