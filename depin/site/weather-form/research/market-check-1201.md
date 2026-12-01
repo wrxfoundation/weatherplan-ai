@@ -1,0 +1,88 @@
+# 효용성 점검 — 예측시장 · 날씨 연동 원자재 투자자에게 쓸모가 있는가 (2026-12-01)
+
+운영자 질문: 「실제로 예측마켓이나 날씨 관련 원자재 투자자에게 효용성이 있는지 외부 비슷한 마켓 · 툴 · 시장을 점검해 봐」.
+
+> **읽기 전에** — 전부 12/1 웹 검색 요약 기준이다. 원문을 열어 대조하지 않았다. 숫자는 회사 발표 · 2차 보도가 섞여 있고 집계 기준(누적 · 연환산 · 하루 평균)이 서로 다르다. **내부 판단용 — 대외 인용 금지.** 앞선 조사는 `market.md`(11/30)에 있고, 여기는 그 뒤 바뀐 것과 「우리 물건이 실제로 쓸모 있나」에 집중한다.
+
+## 1. 결론 먼저
+
+| 누구에게 | 지금 물건의 효용 | 이유 |
+|---|---|---|
+| 예측시장 **하루 기온** 이용자 | **있다 — 단, 조건 셋이 붙는다** | 수요와 유료 도구 시장이 이미 있다. 우리 강점(판정 규칙 · 공개 성적)은 경쟁 도구에 드물다. 하지만 ① 도시 수 ② 갱신 속도 ③ 판정 자료 변경 추적이 지금은 모자란다 |
+| 천연가스 등 **에너지** 투자자 | **지금은 약하다** | 이쪽은 값을 더 치르지만(월 $69~119) 기대하는 것이 다르다 — 모델이 돌 때마다의 변화 · 15일 가스 가중 도일 · 평년 대비. 우리는 달 · 주 합계 분포를 하루 한 번 낸다 |
+| **농산물** 투자자 | **약하다** | 이쪽 도구는 날씨 → 수확량 영향까지 준다. 생육 도일 · 강수 분포만으로는 판단 재료가 모자란다 |
+| CME 날씨 선물 | **구독 상품으로는 맞지 않는다** | 거래가 대부분 기관 사이 블록 거래다. 개인 구독 시장이 아니다 |
+
+한 줄로: **예측시장 기온 쪽에 집중하는 것이 맞고, 원자재 쪽은 지금 형태로는 돈 내고 쓸 이유가 약하다.**
+
+## 2. 수요 — 시장은 실제로 커졌나
+
+- **Kalshi 날씨**: 7월까지 누적 거래 $564M(이미 2025년 한 해를 넘음), 전년 대비 약 500% 증가, 연환산 $1.1B 속도라고 회사가 밝힘. 연초(1/1~4/20) 하루 평균 약 $3.06M. 도시별 하루 기온 시장 하나가 $11K~$719K. 그래도 전체에서는 작은 몫 — 스포츠가 절반쯤이다. [Insurance Journal(블룸버그)](https://www.insurancejournal.com/news/international/2026/08/28/883211.htm) · [CasinoBeats](https://casinobeats.com/2026/04/23/weather-markets-ufc-generate-similar-trading-volumes-kalshi-sports-still-dominate/) · [Rotowire](https://www.rotowire.com/prediction-markets/climate)
+- **Polymarket 날씨**: 하루 약 $2M 규모라는 보도, 30개 넘는 도시(6개 대륙)의 하루 최고기온, 인기 도시는 24시간에 $100K~$400K. 월 이용자 수는 찾지 못했다. [KuCoin 뉴스](https://www.kucoin.com/news/flash/polymarket-turns-weather-forecasts-into-2m-daily-trading-market) · [DEV 글](https://dev.to/cryptodeploy/how-polymarket-weather-markets-actually-work-50nb)
+- **유입 경로가 넓어짐**: 8월 말 Kalshi × The Weather Company 제휴 — Kalshi 확률이 Weather Channel 앱 · weather.com(전 세계 3억 3천만 명 도달)에 실린다. 일반인이 날씨 앱에서 바로 들어오는 길이 생겼다. [Kalshi 발표](https://news.kalshi.com/p/kalshi-weather-company-partnership) · [Action Network](https://www.actionnetwork.com/news/inside-the-boom-weather-prediction-markets)
+- **누가 하나**: 기상학자부터 아마추어까지. 예보 회사 대표가 자기 모델로 참여하고, 개발자들이 봇을 돌린다. [Claims Journal(블룸버그)](https://www.claimsjournal.com/news/national/2026/04/15/336839.htm)
+
+→ 수요는 진짜다. 다만 「큰 시장」은 아니다 — 연 $1B 거래에서 정보 구독으로 떼어 낼 수 있는 몫은 작다(아래 6절).
+
+## 3. 이용자가 실제로 돈을 버는 지점 — 그리고 우리가 거기 닿는가
+
+보도와 이용자 글이 공통으로 꼽는 것 셋:
+
+| 이기는 지점 | 내용 | 우리 물건 |
+|---|---|---|
+| **① 판정 규칙을 아는 것** | 「공식 지점 + 반올림 버릇이 규칙을 정확히 아는 사람에게 유리함을 준다」「지점이나 반올림을 틀리면 그대로 손실」 | **가장 강한 부분.** 관측 정의 레지스트리 · 측정 모형(하루 기준 · 보고 분 · 해상도) · 판정 자료끼리 차이 통계 · 근거 표시. 경쟁 도구에서 이만큼 정리한 곳을 찾지 못했다 |
+| **② 속도** | 가격이 새 예보를 늦게 따라간다 → 봇이 2분마다 훑어 예보와 비교 | **약하다.** 하루 한 번 발행(무료는 6시간 지연). 이 싸움에는 못 낀다 |
+| **③ 당일 관측** | 이미 찍힌 최고기온을 1분 단위로 본다 | **부분.** 관측 잠금이 있지만 발행 시각에만 반영된다. 경쟁 도구(Wethr)는 1분 관측 |
+
+- **시장을 이기기는 어렵다**: Interactive Brokers 는 자사 시장이 내포한 예보가 미 기상청보다 정확했다고 주장한다(도시별 20~66% 우위 — 자사 홍보 분석). Kalshi 자체 연구는 하루 전 Brier 0.115. 즉 「우리 확률이 시장보다 낫다」는 말은 실제 자료로 채점해 보기 전에는 할 수 없다. [블룸버그](https://www.bloomberg.com/news/articles/2026-04-10/what-are-weather-prediction-markets-and-do-they-work) · [Kalshi 연구](https://kalshi.com/research/publications/calibration) · [UT 오스틴 학생 분석](https://www.cs.utexas.edu/~kavish/blog/kalshi-weather-calibration.html)
+- **우리 차별점은 「검증」**: 낸 것을 빠짐없이 채점해 공개하고(기준선 못 이긴 칸도), 발행을 지문으로 고정하고, 체인에 남긴다. 조사한 경쟁 도구는 「모델 확률 vs 시장 가격」 화면이 중심이고, 자기 성적을 이렇게 공개하는 곳은 보지 못했다(없다고 단정할 근거는 아님).
+
+## 4. 경쟁 도구 — 무엇을 얼마에 파나
+
+| 도구 | 내용 | 값 | 우리와 다른 점 |
+|---|---|---|---|
+| Wethr | 16개 넘는 예보 모델 · 지점 1분 관측 · Kalshi/Polymarket 대상 | 확인 못 함 | 모델 폭 · 속도가 넓다. 판정 규칙 정리 · 공개 성적은 안 보임 |
+| TruestEdge | 비교 사이트에 무료 + Pro | **$19/월** | — |
+| Kalshi Weather Edge | 앙상블 vs 실시간 가격, 20개 도시 | **$9/월**(11/30 조사) | 가격 비교(「엣지」)가 핵심 — 우리는 규칙상 하지 않는다 |
+| Apify 수집기들 | 구간마다 「공정 확률」 + 판정 지점 예보 + 오늘 관측 | 사용량 과금 | 개발자용 원자료 |
+| Weather Edge MCP | 기상청 예보 + GFS 31개 앙상블, 5개 도시 | 공개 | AI 도구에 붙여 쓰는 형태 |
+| 봇 만들기 글 다수 | 예보 확률 − 가격 차이로 자동 주문 | 무료 글 · 유료 봇 | 우리와 반대편(자동매매 — 우리는 안 함) |
+
+출처: [pm.wiki Wethr](https://pm.wiki/uk/projects/wethr) · [pm.wiki 비교](https://pm.wiki/ko/compare/truestedge-vs-wethr) · [Apify rowfeed](https://apify.com/rowfeed/kalshi-weather-odds) · [Weather Edge MCP](https://mcpservers.org/ru/servers/rjw34/weather-edge-mcp) · [DEV 봇 글](https://dev.to/benjamin_cup/how-top-traders-are-making-thousands-on-polymarket-weather-markets-and-how-you-can-build-a-bot-to-1i4h)
+
+읽을 것 둘:
+1. **값이 싸다** — 월 $9~19. 우리 개인 $19(안)는 맨 위쪽이다. 프로 $99 는 이 고객에게는 비싸다.
+2. **경쟁 도구의 핵심 기능은 「가격과 비교」** 다. 우리는 가격 · 방향 · 「엣지」를 싣지 않기로 했다(README 3절). 즉 이용자는 우리 확률을 들고 가서 가격과 직접 견줘야 한다. 「구간 확률 계산」이 그 다리 노릇을 한다 — 이 불편을 감수할 만큼 확률이 믿을 만해야 한다.
+
+## 5. 판정 자료가 움직이고 있다 — 기회이자 가장 큰 위험
+
+- **Kalshi → The Weather Company**: 8월 제휴 뒤 TWC 가 판정용 관측 자료를 공급한다. 「뉴욕 오늘 최고기온」 같은 시장에 「8/14부터 기상청 대신 TWC 자료로 판정」 안내가 붙었다는 보도(한 매체). 한편 Kalshi 도움말은 하루 최고 · 최저는 기상청 기후보고(CLI), 시간별 시장은 TWC 라고 적어 서로 어긋난다. TWC 는 값을 주변 지점 · 모델 분석과 견줘 이상값을 거른다. [Gizmodo](https://gizmodo.com/kalshi-teams-up-with-the-weather-co-on-markets-that-are-nearly-impossible-to-insider-trade-2000803871) · [Kalshi 도움말](https://help.kalshi.com/markets/popular-markets/weather-markets) · [Artemis](https://artemis.bm/news/prediction-market-kalshi-partners-with-the-weather-company-for-weather-hedge-settlements)
+- **Polymarket**: Wunderground 지점 페이지로 판정. 5월에 설정 오류로 기온 시장이 통째로 내려가고 환불된 일, 4월 파리 공항 관측 장비 조작 의혹(두 계정 약 $37K · 프랑스 당국 조사)이 있었다. [autodidacts](https://www.autodidacts.io/polymarket-temperature-markets-dissappear/) · [Cointelegraph](https://cointelegraph.com/news/suspicion-rises-after-polymarket-traders-win-37k-on-paris-weather-data-glitch)
+
+우리에게 뜻하는 것:
+- **기회**: 규칙이 자주 바뀌고 사고가 나는 곳일수록 「지금 이 지점은 어떤 규칙인가 · 언제 바뀌었나」를 정리한 레지스트리가 값지다. 파리 지점 변경은 이미 변경 이력에 있다.
+- **위험**: 판정 자료가 TWC · Wunderground 로 넘어가면, 우리가 채점에 쓰는 공개 기후보고는 **대체 채점**이 된다. README 는 라이선스 전 TWC · Wunderground 자료 사용을 막아 두었다. → **TWC 자료 라이선스를 받을지, 「공개 자료 기준 대체 채점」을 분명히 표시하고 갈지 결정이 필요하다.** (이번에 뉴욕 정의 둘에 이 보도를 「검색 요약」 근거로 붙였다.)
+
+## 6. 원자재 쪽 — 값은 더 치르지만 원하는 것이 다르다
+
+- **천연가스**: NatGasWeather 일일 보고서 $69/월 · 실시간 HDD/CDD 모델 통계 $99/월 · 둘 다 $119/월 · 고급 묶음 6개월 $900. Bespoke(Interactive Brokers 안에서 판매)는 15일 가스 가중 도일 예보 + 이른 아침 문자. 기관용(Commodity Weather Group · Atmospheric G2 · DTN Frontier 등)은 견적제. [NatGasWeather](https://natgasweather.com/natgasweather-com-subscription) · [IBKR](https://institutions.interactivebrokers.com/en/index.php?f=32098) · [DTN Frontier](https://dtn.com/weather/utilities/frontier-weather)
+  - 이 고객이 사는 것: **모델이 새로 돌 때마다(하루 여러 번) 15일 가스 가중 도일이 얼마나 바뀌었나 · 평년 · 작년 대비 · 해설.** 우리가 내는 것: 달 · 주 합계의 확률 분포, 하루 한 번, 가중치는 예시. → 같은 줄에 서지 못한다.
+  - 우리가 다를 수 있는 점: 분포(확률)와 공개 채점. 기존 서비스는 대개 숫자 하나 + 해설이다. 하지만 이것만으로 갈아탈 이유가 되는지는 미지수.
+- **CME 날씨 선물 · 옵션**: 2023년 하루 평균 약 2천 계약 · 미결제 약 13.6만, 2024년 9월 하루 1.7천 · 미결제 10.1만. 대부분 ClearPort 블록 거래(기관 사이). 2025~26년 기록은 찾지 못했다. [CME](https://www.cmegroup.com/openmarkets/energy/2024/Weather-Derivatives-Grow-as-Risks-Intensify.html) → 개인 구독 시장이 아니다. 도일 분포는 B2B 데이터(견적)로만 뜻이 있다.
+- **농산물**: CropProphet 은 연 단위 라이선스(견적), DTN 농업 앱은 $22.99/월. 이쪽은 날씨 → 수확량까지 준다. [Datarade](https://datarade.ai/data-providers/cropprophet/profile) → 생육 도일 · 강수 분포만으로는 부족하다.
+
+## 7. 그래서 무엇을 할까 (우선순위)
+
+1. **기온 도시를 거래되는 곳으로 넓힌다** — 지금 기온 정의는 뉴욕 · 미니애폴리스 · 파리뿐인데, Kalshi 는 미국 24개 도시, Polymarket 은 30개 넘는 도시다. 실제 예보 API 가 붙을 때 가장 먼저 할 일. (한국 도시는 계속 뺀다 — Polymarket 에 서울 기온 시장이 있지만 우리 규칙은 그대로.)
+2. **하루 여러 번 낸다** — 예보 모델이 도는 시각마다 + 당일 관측이 들어올 때마다(관측 잠금 갱신). 하루 한 번으로는 ②③(3절)에서 못 쓴다. 무료 6시간 지연은 이 시장에서는 사실상 못 쓰는 수준이라 유료 전환 지렛대는 된다.
+3. **판정 자료 변경을 추적하고 TWC 문제를 정한다** (5절).
+4. **가스 쪽은 「15일 가스 가중 도일 · 발행 간 변화 · 평년 대비」 화면부터** — 이것이 이 고객의 기본 화면이다. 실제 가중치와 하루 2~4회 발행이 전제. 그 전에는 원자재 쪽을 앞세우지 않는다.
+5. **가격(안) 다시 보기** — 예측시장 개인은 $9~19 대, 가스 개인은 $69~119 대. 지금 개인 $19 · 프로 $99 는 범위 안이지만, 프로($99)가 「도일 · 지수」를 묶은 것은 가스 고객 기대(4번)를 채워야 성립한다.
+6. **「우리 확률 vs 시장」 성적은 내부에서만 먼저** — 시장을 이기는지 모르는 채로 팔 수 없다. 실제 자료로 내부 70% 지표와 함께 「시장 내포 확률 대비」를 재 보는 것이 성패를 가른다(단, 가격 자료 수집 금지 규칙과 부딪힌다 — 법무 확인 필요).
+
+## 8. 못 찾은 것 · 주의
+
+- Wethr 의 값 · 이용자 수, Polymarket 날씨 월 이용자 수, 2025~26년 CME 날씨 선물 기록, Commodity Weather Group · Atmospheric G2 · Maxar 가격.
+- Kalshi 판정 자료 전환(8/14)은 한 매체 보도이고 Kalshi 도움말과 어긋난다 — 계약 규칙 원문 대조가 필요하다.
+- 봇 · 「상위 이용자」 수익 글은 대부분 개인 블로그이고 유료 봇 홍보가 섞여 있다. 성과 주장은 믿지 않았다.
+- 경쟁 도구가 성적을 공개하지 않는다는 것은 「이번 검색에서 못 봤다」는 뜻이다.

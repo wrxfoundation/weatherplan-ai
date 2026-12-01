@@ -55,4 +55,12 @@ test('블록체인 기록: 메모 형식 · XRPL 서명 전 거래 · 기록이 
   assert.strictEqual(out.ledger.days[1].anchor.match, false);
   assert.ok(!out.ledger.days[2].anchor && out.ledger.days[2].memo.startsWith('WF1|'));
   assert.strictEqual(out.ledger.published, true);
+  // 판(지역 · 등급)이 달라도 루트는 같다 — 체인에 남기는 값은 하나
+  const kr = views.archive({ cfg, q: {}, adapter: sim, now: sim.now(), region: 'KR', plan: 'free', admin: false, layers: {} });
+  const us = views.archive({ cfg, q: {}, adapter: sim, now: sim.now(), region: 'US', plan: 'pro', admin: true, layers: {} });
+  assert.deepStrictEqual(kr.ledger.days.map((d) => d.root), us.ledger.days.map((d) => d.root));
+  assert.ok(us.ledger.days.every((d) => d.closed === (d.date < new Date(sim.now()).toISOString().slice(0, 10))));
+  // 포함 증명도 그 루트로 맞는다(한국판에서 보이는 발행)
+  const it = kr.items.find((x) => x.inclusion); const root = kr.ledger.days.find((d) => d.date === it.inclusion.date).root;
+  assert.ok(L.verify(it.fingerprint_sha256, it.inclusion.proof, root));
 });

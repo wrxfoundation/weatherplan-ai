@@ -16,8 +16,9 @@ const [cmd, a1, a2] = process.argv.slice(2);
 const die = (m) => { console.error(m); process.exit(1); };
 
 if (cmd === 'prepare') {
-  const ds = days(), d = a1 ? ds.find((x) => x.date === a1) : ds[0];
+  const today = new Date(A.now()).toISOString().slice(0, 10), ds = days(), d = a1 ? ds.find((x) => x.date === a1) : ds.find((x) => x.date < today);
   if (!d) die('그 날짜의 발행이 없다');
+  if (d.date >= new Date(A.now()).toISOString().slice(0, 10)) die(`${d.date} 는 아직 끝나지 않은 날(UTC)이다 — 발행이 더 나오면 루트가 바뀐다. 하루가 끝난 뒤 남긴다`);
   if (cfg.LEDGER_CHAIN !== 'xrpl') die(`LEDGER_CHAIN=${cfg.LEDGER_CHAIN} 은 아직 준비하지 않았다(지금은 xrpl)`);
   console.log(JSON.stringify({ chain: cfg.LEDGER_CHAIN, network: cfg.LEDGER_NETWORK, date: d.date, count: d.count, root: d.root, memo: L.memoOf(d), unsigned_tx: L.xrplTx(d, cfg.LEDGER_ACCOUNT) }, null, 2));
 } else if (cmd === 'record') {
