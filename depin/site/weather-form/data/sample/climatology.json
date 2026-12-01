@@ -1,0 +1,8 @@
+{
+ "nyc-knyc-tmax-cli": {
+  "mean": 62.1,
+  "amp": 22.6,
+  "peak_doy": 200,
+  "sd": 7
+ }
+}
