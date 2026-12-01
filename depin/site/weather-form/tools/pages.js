@@ -100,7 +100,7 @@ ${body}
 }
 
 // 활용 가이드 그림: 실제 화면을 찍은 것(밝은 · 어두운). 시뮬레이션 자료
-const gfig = (n, w, h, ko, en) => `<figure class="gfig"><img class="tl-l" src="assets/img/guide/${n}-light.webp" alt="" width="${w}" height="${h}" loading="lazy" decoding="async"><img class="tl-d" src="assets/img/guide/${n}-dark.webp" alt="" width="${w}" height="${h}" loading="lazy" decoding="async"><figcaption>${L(ko, en)}</figcaption></figure>`;
+const gfig = (n, w, h, ko, en) => `<figure class="gfig"><img class="tl-l" src="assets/img/guide/${n}-light.webp" alt="" width="${w}" height="${h}" style="max-width:min(100%,${w}px)" loading="lazy" decoding="async"><img class="tl-d" src="assets/img/guide/${n}-dark.webp" alt="" width="${w}" height="${h}" style="max-width:min(100%,${w}px)" loading="lazy" decoding="async"><figcaption>${L(ko, en)}</figcaption></figure>`;
 const ph = (h1, say) => `<div class="page-h"><h1>${h1}</h1>${say ? `<p class="say">${say}</p>` : ''}</div>`;
 
 const PAGES = {
@@ -196,20 +196,20 @@ const PAGES = {
     <div class="gstep"><div class="gtxt"><span class="gnum">1</span><h3>${L('카드 고르기', 'Choose the card')}</h3>
       <p>${L('「오늘」 장에서 「최고기온」 갈래를 누르고 뉴욕 KNYC 카드를 찾습니다. 큰 숫자는 <b>가장 확률이 높은 구간</b>과 그 확률, 막대는 구간별 확률 모양입니다.', 'On Today, choose “Daily high” and find the New York KNYC card. The big number is <b>the most likely range</b> and its probability; the bars show the shape across ranges.')}</p>
       <p class="gtip">${L('카드 머리의 ✓ · ! · ✕ 는 그 칸의 지난 성적(기준선보다 나음 · 지켜봄 · 못함)입니다.', 'The ✓ · ! · ✕ on the card is that cell’s past skill (better than baseline · watch · worse).')}</p></div>
-      ${gfig('card', 362, 278, '카드 하나 — 가장 높은 구간 · 구간별 막대 · 중앙값과 80% 범위', 'One card — top range, bars by range, median and 80% range')}</div>
+      ${gfig('card', 362, 286, '카드 하나 — 가장 높은 구간 · 구간별 막대 · 중앙값과 80% 범위', 'One card — top range, bars by range, median and 80% range')}</div>
     <div class="gstep"><div class="gtxt"><span class="gnum">2</span><h3>${L('확률표 머리 읽기', 'Read the sheet header')}</h3>
       <p>${L('카드를 누르면 확률표가 열립니다. <b>중앙값</b>(절반은 이보다 낮고 절반은 높을 숫자)과 <b>80% 범위</b>(10번 중 8번은 이 안), 그리고 <b>지난 발행보다 얼마나 바뀌었는지</b>를 먼저 봅니다.', 'Opening a card shows the sheet. Start with the <b>median</b> (half below, half above), the <b>80% range</b> (8 times in 10 inside) and <b>how much it moved since the last issue</b>.')}</p></div>
-      ${gfig('head', 740, 240, '확률표 머리 — 중앙값 · 80% 범위 · 지난 발행 대비 변화 · 성적', 'Sheet header — median, 80% range, change since last issue, skill')}</div>
+      ${gfig('head', 740, 246, '확률표 머리 — 중앙값 · 80% 범위 · 지난 발행 대비 변화 · 성적', 'Sheet header — median, 80% range, change since last issue, skill')}</div>
     <div class="gstep"><div class="gtxt"><span class="gnum">3</span><h3>${L('구간별 확률 보기', 'See each range')}</h3>
       <p>${L('구간마다 확률(%)과 지난 발행 대비 변화(%p)가 나옵니다. 확률을 모두 더하면 100%입니다.', 'Each range shows its probability (%) and the change since the last issue (%p). They add up to 100%.')}</p></div>
       ${gfig('bins', 740, 501, '구간별 확률 — 오른쪽 ▲▼ 는 지난 발행 대비 %p', 'Probability by range — ▲▼ is the change in %p')}</div>
     <div class="gstep"><div class="gtxt"><span class="gnum">4</span><h3>${L('원하는 구간을 직접 계산', 'Compute your own range')}</h3>
       <p>${L('보고 싶은 구간이 표와 다르면 「구간 확률 계산」에서 짝수 시작 · 홀수 시작으로 바꾸거나 직접 넣습니다. 예: 「40°F 이상」, 「38~41°F」. 발행 때 고정한 누적 확률로 계산하므로 다시 물어도 같은 답이 나옵니다.', 'If your range differs from the table, switch even/odd starts or type your own in the range calculator — e.g. “40°F or higher”, “38–41°F”. It uses the cumulative probabilities fixed at issue time, so the answer never changes.')}</p></div>
-      ${gfig('calc', 740, 452, '구간 확률 계산 — 짝수 · 홀수 시작, 직접 넣기', 'Range calculator — even/odd starts or your own')}</div>
+      ${gfig('calc', 740, 607, '구간 확률 계산 — 짝수 · 홀수 시작, 직접 넣기', 'Range calculator — even/odd starts or your own')}</div>
     <div class="gstep"><div class="gtxt"><span class="gnum">5</span><h3>${L('판정 규칙 확인(가장 중요)', 'Check the reporting rules (most important)')}</h3>
       <p>${L('지점 · 하루 기준(지방표준시) · 해상도 · 확정 시점 · 사후 수정 반영 여부가 쓰려는 기준과 같은지 확인합니다. 규칙마다 근거가 「원문 확인 · 일부 · 확인 필요」로 붙어 있습니다.', 'Check station, day window (local standard time), resolution, when it is final and whether later corrections count. Each rule carries its evidence status: opened, snippet or unverified.')}</p>
       <p class="gtip">${L('미국 여름시간에도 기후보고의 하루는 지방표준시(오전 1시~다음 날 오전 1시)입니다.', 'During US daylight time a climate-report day still runs on local standard time (1am to 1am).')}</p></div>
-      ${gfig('rules', 740, 430, '판정 규칙 — 규칙과 근거 표시', 'Reporting rules — each rule with its evidence status')}</div>
+      ${gfig('rules', 740, 663, '판정 규칙 — 규칙과 근거 표시', 'Reporting rules — each rule with its evidence status')}</div>
     <div class="gstep"><div class="gtxt"><span class="gnum">6</span><h3>${L('같은 날 다른 판정 자료와 비교', 'Compare other sources for the same day')}</h3>
       <p>${L('같은 도시 · 같은 날의 다른 정의(정시 관측 · 격자 분석)가 있으면 중앙값과 범위를 나란히 보여 줍니다. 기준이 다르면 숫자가 어떻게 갈리는지 바로 보입니다.', 'Other definitions for the same city and day (hourly reports, grid analysis) appear side by side, so you can see how the number splits by rule.')}</p></div>
       ${gfig('cmp', 740, 248, '같은 날, 다른 판정 자료 — 점 = 중앙값, 선 = 10~90%', 'Same day, other sources — dot = median, line = 10–90%')}</div>
@@ -222,13 +222,13 @@ const PAGES = {
     <div class="gstep"><div class="gtxt"><span class="gnum">1</span><h3>${L('끝난 날은 고정, 남은 날만 예보', 'Finished days fixed, only the rest forecast')}</h3>
       <p>${L('기간 합계(도일 · 강수량 · 적설)는 <b>이미 끝난 날을 관측값으로 고정</b>하고 남은 날만 예보해 더합니다(관측 잠금). 「관측 n일 · 남은 m일」을 보면 얼마나 정해졌는지 알 수 있습니다.', 'Period totals (degree days, precipitation, snow) <b>fix finished days to observations</b> and forecast only the remaining days (observation lock). “observed n · remaining m” tells you how much is settled.')}</p>
       <p class="gtip">${L('날씨 지표 그대로 냅니다 — 정산지수 · 계약 가치로 바꾸지 않습니다. 6개 도시 가중치는 예시입니다.', 'Weather figures only — never converted to a settlement index or contract value. The six-city weights are examples.')}</p></div>
-      ${gfig('dd', 740, 330, '기간 합계 — 중앙값 · 80% 범위 · 관측 n일 · 남은 m일', 'Period total — median, 80% range, observed and remaining days')}</div>
+      ${gfig('dd', 740, 212, '기간 합계 — 중앙값 · 80% 범위 · 관측 n일 · 남은 m일', 'Period total — median, 80% range, observed and remaining days')}</div>
   </section>
 
   <section class="gsec" id="g-ex3"><h2>${ico('drop')}${L('예시 3 — 「내일 뉴욕에 비가 올까」 (측정 가능한 비)', 'Example 3 — “Will it rain in New York tomorrow?” (measurable rain)')}</h2>
     <div class="gstep"><div class="gtxt"><span class="gnum">1</span><h3>${L('「비」의 기준부터', 'Start with what counts as rain')}</h3>
       <p>${L('기후보고 기준으로 <b>0.01 in 이상</b>만 「비」입니다. 미량(T)은 0으로 셉니다. 확률은 이 기준으로 바꿔서 냅니다.', 'Per the climate report only <b>0.01 in or more</b> counts. Trace (T) counts as 0, and the probability is converted to that rule.')}</p></div>
-      ${gfig('rain', 740, 363, '비(하루) — 측정 가능한 비가 올 확률 · 미량은 0', 'Daily rain — chance of measurable rain, trace counts as 0')}</div>
+      ${gfig('rain', 740, 248, '비(하루) — 측정 가능한 비가 올 확률 · 미량은 0', 'Daily rain — chance of measurable rain, trace counts as 0')}</div>
   </section>
 
   <section class="gsec" id="g-trust"><h2>${ico('score')}${L('믿을 만한지 보기 — 공개 성적표', 'Is it any good? — the public scorecard')}</h2>

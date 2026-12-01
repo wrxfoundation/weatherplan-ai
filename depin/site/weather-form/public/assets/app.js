@@ -10,6 +10,12 @@
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { /* 저장소가 막혀도 화면은 돈다 */ } },
     del: function (k) { try { localStorage.removeItem(k); } catch (e) { /* 무시 */ } },
   };
+  // 관심 확률표(이 기기에만 · 정의 아이디 목록). 서버로 보내지 않는다
+  var fav = {
+    all: function () { try { return JSON.parse(store.get('wf_fav') || '[]'); } catch (e) { return []; } },
+    has: function (id) { return fav.all().indexOf(id) >= 0; },
+    toggle: function (id) { var a = fav.all(), i = a.indexOf(id); if (i >= 0) a.splice(i, 1); else a.push(id); store.set('wf_fav', JSON.stringify(a.slice(-60))); return i < 0; },
+  };
   var sess = {
     get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
     set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* 무시 */ } },
@@ -39,7 +45,7 @@
     obsDays: { ko: '관측 {o}일 · 남은 {r}일', en: '{o} days observed · {r} to go' }, exWeights: { ko: '예시 가중치', en: 'Example weights' }, ddLocked: { ko: '도일 · 날씨 지수(가스 소비 가중 HDD · 전력 수요 가중 도일 포함)는 프로 등급부터 열립니다.', en: 'Degree days and weighted indices open from the Pro plan.' },
     period: { ko: '기간', en: 'Period' }, comps: { ko: '구성 지점 · 가중치', en: 'Components · weights' }, baseT: { ko: '기준 온도', en: 'Base temperature' }, ddNote: { ko: '날씨 지표 그대로입니다 — 정산지수 · 계약 가치로 바꾸지 않습니다.', en: 'Weather figure only — not converted to any settlement index or contract value.' },
     periodsN: { ko: '개 기간', en: ' periods' }, wet: { ko: '비(0.01 in 이상)', en: 'Rain (≥ 0.01 in)' }, dry: { ko: '비 없음(미량 포함)', en: 'No rain (incl. trace)' }, rainChance: { ko: '측정 가능한 비가 올 확률', en: 'Chance of measurable rain' }, traceZero: { ko: '0.01 in 이상만 「비」 · 미량은 0', en: 'Only ≥ 0.01 in counts · trace is 0' }, rainQ: { ko: '비(측정 가능)', en: 'Measurable rain' }, rainP: { ko: '측정 가능한 비(0.01 in 이상)가 올 확률 · 미량은 0', en: 'Probability of measurable rain (≥ 0.01 in) · trace counts as 0' },
-    featH: { ko: '확률표 미리 보기', en: 'Sheet preview' }, st_defs: { ko: '관측 정의', en: 'Observation definitions' }, st_cards: { ko: '지금 낸 확률표', en: 'Sheets issued now' }, st_scored: { ko: '채점한 발행(빠짐없이)', en: 'Issues scored (none left out)' }, st_cats: { ko: '갈래', en: 'Types' }, proOnlyChip: { ko: '프로', en: 'Pro' }, sheetsN: { ko: '개', en: '' },
+    featH: { ko: '확률표 미리 보기', en: 'Sheet preview' }, favChip: { ko: '관심', en: 'Starred' }, favAdd: { ko: '관심 확률표에 담기', en: 'Star this sheet' }, favDel: { ko: '관심 확률표에서 빼기', en: 'Unstar' }, favNone: { ko: '아직 담은 확률표가 없습니다. 확률표 머리의 ☆ 을 누르면 여기 모입니다(이 기기에만 저장).', en: 'Nothing starred yet. Tap ☆ on a sheet header to collect it here (saved on this device only).' }, st_defs: { ko: '관측 정의', en: 'Observation definitions' }, st_cards: { ko: '지금 낸 확률표', en: 'Sheets issued now' }, st_scored: { ko: '채점한 발행(빠짐없이)', en: 'Issues scored (none left out)' }, st_cats: { ko: '갈래', en: 'Types' }, proOnlyChip: { ko: '프로', en: 'Pro' }, sheetsN: { ko: '개', en: '' },
     precipTot: { ko: '강수량 합계', en: 'Precipitation total' }, snowTot: { ko: '적설 합계', en: 'Snowfall total' }, proLocked: { ko: '{c} 은(는) 프로 등급부터 열립니다.', en: '{c} open from the Pro plan.' }, hzCur: { ko: '이번 기간(진행 중)', en: 'Current period' }, hzNext: { ko: '다음 기간', en: 'Next period' },
     tomorrow: { ko: '내일', en: 'Tomorrow' }, locked: { ko: '관측 잠금', en: 'Observation lock' }, allCities: { ko: '모든 도시', en: 'All cities' },
     noChange: { ko: '지난 발행과 같음', en: 'Same as previous issue' },
@@ -334,6 +340,12 @@
     function drawCards() {
       var vv = DATA.variables.filter(function (x) { return x.key === state.v; })[0], per = !!(vv && vv.period);
       $('#leads').parentNode.hidden = per;
+      if (state.v === '*fav') {      // 관심 확률표: 하루 확률 · 기간 합계를 함께
+        $('#leads').parentNode.hidden = false;
+        var fs = fav.all(), dc = DATA.cards.filter(function (c) { return fs.indexOf(c.definition_id) >= 0 && (!state.city || c.city.en === state.city); }), pc = (DATA.period_cards || []).filter(function (c) { return fs.indexOf(c.definition_id) >= 0 && c.horizon === 'current' && (!state.city || c.city.en === state.city); });
+        $('#cards').innerHTML = dc.length + pc.length ? dc.map(dealCard).concat(pc.map(ddCard)).join('') : '<p class="notice">' + esc(t('favNone')) + '</p>';
+        return;
+      }
       var cs = per ? DATA.period_cards.filter(function (c) { return c.category === state.v && (!state.city || c.city.en === state.city); }) : DATA.cards.filter(function (c) { return (!state.v || c.category === state.v) && (!state.city || c.city.en === state.city); });
       $('#cards').innerHTML = cs.length ? cs.map(per ? ddCard : dealCard).join('') : '<p class="notice">' + esc(t('none')) + '</p>';
     }
@@ -373,7 +385,7 @@
         DATA = d; state.lead = d.lead;
         $('#leads').innerHTML = d.leads.map(function (x) { return '<button type="button" data-lead="' + x + '" aria-pressed="' + (x === d.lead ? 'true' : 'false') + '">' + esc(leadLabel(x)) + '</button>'; }).join('') + ' ' + help('lead');
         $$('#leads [data-lead]').forEach(function (b) { b.onclick = function () { state.lead = b.dataset.lead; sess.set('wf_lead', state.lead); load(); }; });
-        $('#var-chips').innerHTML = '<button type="button" data-v="" aria-pressed="' + (!state.v) + '">' + esc(t('all')) + '</button>' + d.variables.map(function (v) { return '<button type="button" data-v="' + v.key + '" aria-pressed="' + (state.v === v.key) + '">' + catIco(v.key) + esc(t(v.label)) + '</button>'; }).join('');
+        $('#var-chips').innerHTML = '<button type="button" data-v="" aria-pressed="' + (!state.v) + '">' + esc(t('all')) + '</button>' + '<button type="button" data-v="*fav" aria-pressed="' + (state.v === '*fav') + '">★ ' + esc(t('favChip')) + ' <span class="num">' + fav.all().length + '</span></button>' + d.variables.map(function (v) { return '<button type="button" data-v="' + v.key + '" aria-pressed="' + (state.v === v.key) + '">' + catIco(v.key) + esc(t(v.label)) + '</button>'; }).join('');
         $$('#var-chips [data-v]').forEach(function (b) { b.onclick = function () { state.v = b.dataset.v; sess.set('wf_var', state.v); $$('#var-chips [data-v]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); drawCards(); }; });
         var cityList = d.cities.slice(); (d.period_cards || []).forEach(function (c) { if (!cityList.some(function (x) { return x.en === c.city.en; })) cityList.push({ en: c.city.en, ko: c.city.ko }); });
         $('#city-sel').innerHTML = '<option value="">' + esc(t('allCities')) + '</option>' + cityList.map(function (c) { return '<option value="' + esc(c.en) + '"' + (state.city === c.en ? ' selected' : '') + '>' + esc(LANG === 'ko' ? c.ko : c.en) + '</option>'; }).join('');
@@ -412,7 +424,7 @@
     if (c.score && c.score.bss != null) line1 += ' · BSS <b class="v-' + esc(c.score.signal.level) + '">' + f2(c.score.bss) + '</b>';
     var line2 = esc(t(c.brief)) + ' · ' + (per && c.observed_days != null ? esc(t('obsDays', { o: c.observed_days, r: c.remaining_days })) : esc(t('issued')) + ' ' + esc(fmtAt(c.issued_at, c.utc_offset_hours, c.country)));
     var chips = (c.lock != null ? '<span class="chip">' + esc(t('locked')) + '</span>' : '') + (c.proxy ? '<span class="chip">' + esc(t('proxy')) + '</span>' : '') + (c.weights_note ? '<span class="chip">' + esc(t('exWeights')) + '</span>' : '') + (c.crops ? '<span class="chip">' + esc(t(c.crops)) + '</span>' : '');
-    return '<a class="mcard fx" href="' + esc(dealUrl(c.definition_id, c.target_date)) + '"><div class="mc-h">' + sdot(c.score && c.score.signal) + '<span class="mc-t">' + esc(title) + '</span><span class="mc-m">' + catIco(c.category) + esc(c.code || cityCode(c.city)) + '</span></div>' +
+    return '<a class="mcard fx" href="' + esc(dealUrl(c.definition_id, c.target_date)) + '"><div class="mc-h">' + sdot(c.score && c.score.signal) + '<span class="mc-t">' + esc(title) + '</span><span class="mc-m">' + (fav.has(c.definition_id) ? '<span class="favmark" title="' + esc(t('favChip')) + '">★</span>' : '') + catIco(c.category) + esc(c.code || cityCode(c.city)) + '</span></div>' +
       '<div class="mc-big"><b>' + esc(big) + '</b><span>' + esc(bigL) + '</span></div>' + chart +
       '<div class="mc-f"><p>' + line1 + '</p><p class="muted">' + line2 + '</p>' + (chips ? '<p class="mc-chips">' + chips + '</p>' : '') + '</div></a>';
   }
@@ -432,7 +444,7 @@
       var pNow = occ ? cur.bins[1].p : null, pPrev = occ && d.history.length > 1 ? d.history[d.history.length - 2].probs[1] : null;
       var ch = occ ? (pPrev != null ? '<span class="delta">' + (Math.round((pNow - pPrev) * 100) === 0 ? esc(t('noChange')) : (pNow > pPrev ? '▲ ' : '▼ ') + Math.abs(Math.round((pNow - pPrev) * 100)) + '%p ' + esc(t('sincePrev'))) + '</span>' : '') :
         d.change ? '<span class="delta">' + (d.change.q50 === 0 ? esc(t('noChange')) : (d.change.q50 > 0 ? '▲ ' : '▼ ') + esc(fv(Math.abs(d.change.q50))) + ' ' + esc(t('sincePrev'))) + '</span>' : '';
-      $('#deal-head').innerHTML = '<div class="dhead"><span class="code lg" aria-hidden="true">' + esc(cityCode(df.city)) + '</span><div><div class="kick">' + catIco(df.category) + esc(isDD ? t(df.period_label) + ' · ' + what : what + ' · ' + df.station) + '</div><h1>' + esc(title) + '</h1><div class="deal-s">' + esc(t(df.line)) + '</div>' + (df.crops ? '<p class="mc-chips"><span class="chip">' + ico('leaf') + esc(t(df.crops)) + '</span></p>' : '') + '</div>' +
+      $('#deal-head').innerHTML = '<div class="dhead"><span class="code lg" aria-hidden="true">' + esc(cityCode(df.city)) + '</span><div><div class="kick">' + catIco(df.category) + esc(isDD ? t(df.period_label) + ' · ' + what : what + ' · ' + df.station) + '</div><h1>' + esc(title) + ' <button type="button" class="favbtn" id="favbtn" aria-pressed="' + fav.has(df.id) + '" aria-label="' + esc(fav.has(df.id) ? t('favDel') : t('favAdd')) + '" title="' + esc(fav.has(df.id) ? t('favDel') : t('favAdd')) + '">' + (fav.has(df.id) ? '★' : '☆') + '</button></h1><div class="deal-s">' + esc(t(df.line)) + '</div>' + (df.crops ? '<p class="mc-chips"><span class="chip">' + ico('leaf') + esc(t(df.crops)) + '</span></p>' : '') + '</div>' +
         (df.category ? '<span class="dh-m" aria-hidden="true"><img src="assets/img/cat/' + esc(df.category) + '.webp" alt="" decoding="async"></span>' : '') + '</div>' +
         '<div class="dates">' + d.other_dates.map(function (x) { return '<a class="chip' + (x === d.target_date ? ' accent' : '') + '" href="' + esc(dealUrl(df.id, x)) + '">' + esc(fmtDay(x)) + '</a>'; }).join('') + '</div>' +
         (occ ? '<div class="stat-row"><div class="stat"><div class="v">' + pctS(pNow) + ch + '</div><div class="l">' + esc(t('rainP')) + '</div></div>' :
@@ -442,6 +454,7 @@
         (cur.method && cur.method.lock != null ? '<div class="l">' + esc(t('lockNote', { v: cur.method.lock + u })) + ' ' + help('lock') + '</div>' : '') + '</div>' +
         (sc ? '<div class="stat">' + sig(sc.signal) + ' <span class="l num">BSS ' + f2(sc.bss) + ' · ' + esc(t('samples')) + ' ' + sc.n + '</span> ' + help('bss') + '</div>' : '') +
         (cur.sample_data ? '<span class="chip">' + esc(t('sampleNums')) + '</span>' : '') + '</div>';
+      var fb = $('#favbtn'); if (fb) fb.onclick = function () { var on = fav.toggle(df.id); fb.textContent = on ? '★' : '☆'; fb.setAttribute('aria-pressed', String(on)); fb.title = t(on ? 'favDel' : 'favAdd'); fb.setAttribute('aria-label', fb.title); };
       // 확률 흐름: 발행마다 중앙값과 10~90% 범위
       $('#flow-sum').textContent = d.history.length + t('issuesN');
       flowChart($('#flow'), d.history, fv, isDD ? df.utc_offset_hours : null, occ);

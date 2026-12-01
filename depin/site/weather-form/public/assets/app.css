@@ -587,3 +587,32 @@ body[data-page="deal"] main{padding-top:0}
 .sdot.ok{border-color:color-mix(in srgb,var(--c-ok) 95%,#000)}
 .sdot.warn{border-color:color-mix(in srgb,var(--c-warn) 95%,#000)}
 .sdot.bad{border-color:color-mix(in srgb,var(--c-bad) 95%,#000)}
+/* ── UX 점검(12/1) ── */
+/* 좁은 화면 타일: 긴 내용이 칸을 넓히지 않게 */
+@media (max-width:420px){.tiles{grid-template-columns:minmax(0,1fr)}}
+.tile{min-width:0;overflow-wrap:anywhere}
+/* 휴대폰 터치 영역(최소 32px): 날짜 칩 · 성적 칩 · 바닥 링크 · 도움말 ? */
+@media (max-width:560px){
+  .dates .chip,.seg a.sig{min-height:32px;display:inline-flex;align-items:center}
+  footer a,footer .link,#res-btn{display:inline-flex;align-items:center;min-height:32px;padding:0 4px}
+  .help{position:relative}
+  .help::after{content:"";position:absolute;inset:-8px}
+}
+/* 활용 가이드 그림: 액자 안 액자 없이 — 그림 한 장 + 아래 설명 */
+.gfig{background:none;border:0;padding:0;align-items:stretch;gap:8px}
+.gfig img{width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 10px 26px rgba(22,20,43,.08)}
+.gfig figcaption{text-align:left;padding-left:2px}
+.gstep{align-items:start}
+.gfig img{width:auto;max-width:100%;align-self:flex-start}
+/* 표 줄맞춤(12/1 UX 점검): 성적표 첫 칸(정의 이름 + 아이디)은 넉넉히, 아이디는 하이픈에서만 줄바꿈 · 발행 기록의 날짜 · 리드타임 · 상태는 한 줄 */
+@media (min-width:761px){
+  #grid td:first-child,#grid th:first-child,#grid-dd td:first-child,#grid-dd th:first-child,#k-grid td:first-child,#k-grid th:first-child{min-width:150px}
+  #grid td:first-child .mono,#grid-dd td:first-child .mono,#k-grid td:first-child .mono{word-break:normal;overflow-wrap:normal;white-space:normal;hyphens:none}
+  #arc td:nth-child(1),#arc td:nth-child(3),#arc td:nth-child(4),#arc td:nth-child(5),#arc th{white-space:nowrap}
+  #d-iss-t td,#d-iss-t th{white-space:nowrap}
+}
+/* 관심 확률표(★) */
+.favbtn{font:inherit;font-size:calc(20px * var(--fs));line-height:1;vertical-align:4px;margin-left:6px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--faint);cursor:pointer}
+.favbtn[aria-pressed="true"]{color:#D99A00;border-color:color-mix(in srgb,#D99A00 40%,var(--line))}
+.favbtn:hover{border-color:var(--accent)}
+.favmark{color:#D99A00;margin-right:4px}
