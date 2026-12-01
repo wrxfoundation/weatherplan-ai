@@ -1,0 +1,60 @@
+{
+  "packageId": "com.kcarelife.app",
+  "host": "kcarelife.com",
+  "name": "K-CARE",
+  "launcherName": "K-CARE",
+  "display": "standalone",
+  "themeColor": "#0A1F3C",
+  "themeColorDark": "#0A1F3C",
+  "navigationColor": "#0A1F3C",
+  "navigationColorDark": "#0A1F3C",
+  "navigationDividerColor": "#0A1F3C",
+  "navigationDividerColorDark": "#0A1F3C",
+  "backgroundColor": "#F1EFE8",
+  "enableNotifications": false,
+  "startUrl": "/start?app=android",
+  "iconUrl": "https://kcarelife.com/icons/icon-512.png",
+  "maskableIconUrl": "https://kcarelife.com/icons/icon-maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./kcare-upload.keystore",
+    "alias": "kcare"
+  },
+  "appVersionName": "1",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "SOS 도움 요청",
+      "shortName": "SOS",
+      "url": "https://kcarelife.com/elder?sos=1",
+      "chosenIconUrl": "https://kcarelife.com/icons/icon-192.png"
+    },
+    {
+      "name": "지금 와 주세요",
+      "shortName": "즉시방문",
+      "url": "https://kcarelife.com/elder",
+      "chosenIconUrl": "https://kcarelife.com/icons/icon-192.png"
+    }
+  ],
+  "generatorApp": "bubblewrap-core",
+  "webManifestUrl": "https://kcarelife.com/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://kcarelife.com/",
+  "minSdkVersion": 24,
+  "orientation": "default",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "protocolHandlers": [],
+  "fileHandlers": [],
+  "launchHandlerClientMode": "",
+  "displayOverride": [],
+  "appVersion": "1"
+}
