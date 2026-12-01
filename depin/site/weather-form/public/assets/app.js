@@ -228,7 +228,7 @@
     if (ed.edition === 'internal' && ed.locked) { var ab = $('#admin-btn'); ab.hidden = false; ab.setAttribute('aria-pressed', ed.admin ? 'true' : 'false');
       ab.onclick = function () { if (store.get('wf_admin')) { store.del('wf_admin'); location.reload(); } else showLogin(true); }; }
     if (s.internal_kpi && !$('#chapters a[href="kpi.html"]')) {
-      var a = document.createElement('a'); a.href = 'kpi.html'; a.innerHTML = ico('lock') + esc(t('kpi'));
+      var a = document.createElement('a'); a.href = 'kpi.html'; a.innerHTML = '<span class="nic">' + ico('n-kpi') + '</span>' + esc(t('kpi'));
       if (document.body.dataset.page === 'kpi') a.setAttribute('aria-current', 'page');
       $('#chapters').appendChild(a);
     }
