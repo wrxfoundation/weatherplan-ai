@@ -99,18 +99,27 @@ ${body}
 }
 
 const ph = (h1, say) => `<div class="page-h"><h1>${h1}</h1>${say ? `<p class="say">${say}</p>` : ''}</div>`;
-// 홈 머리: 오른쪽에 장식 그림(AI 생성 · 글자 없음 · 자료 아님). 글은 왼쪽 반에만
-const hero = (h1, say) => ph(h1, say).replace('class="page-h"', 'class="page-h hero"');
 
 const PAGES = {
-  index: [{ ko: '오늘', en: 'Today' }, hero(L('오늘의 확률지', 'Today’s probabilities'),
-    L('판정 자료가 찍을 숫자 하나를 기준으로 낸 구간별 확률입니다. 카드를 누르면 확률 흐름 · 구간 확률 계산 · 판정 규칙 · 지난 성적이 나옵니다.',
-      'Range probabilities for the one number each reporting source will print. Open a card for the probability flow, a range calculator, the reporting rules and past skill.')) +
+  index: [{ ko: '오늘', en: 'Today' }, `<section class="hero2" aria-labelledby="hero-h">
+      <div class="h2-txt">
+        <p class="kicker">${L('확률 예보 · 정보 제공 전용', 'Probability forecasts · information only')}</p>
+        <h1 id="hero-h">${L('<em>판정 기준</em>으로 보는<br>날씨 확률', 'Weather probabilities<br><em>by the reporting rule</em>')}</h1>
+        <p class="say">${L('판정 자료가 찍을 숫자 하나를 기준으로 낸 구간별 확률입니다. 카드를 누르면 확률 흐름 · 구간 확률 계산 · 판정 규칙 · 지난 성적이 나옵니다.',
+          'Range probabilities for the one number each reporting source will print. Open a card for the probability flow, a range calculator, the reporting rules and past skill.')}</p>
+        <div class="h2-cta"><a class="btn primary lg" href="#browse">${L('확률표 둘러보기', 'Browse probability sheets')}${ico('arrow')}</a><a class="btn ghost lg" href="scorecard.html">${L('공개 성적표', 'Public scorecard')}${ico('arrow')}</a></div>
+      </div>
+      <div class="h2-media"><img class="h2-obj" src="assets/img/station.webp" alt="" width="747" height="760" decoding="async"><div class="h2-float" id="feat" aria-live="polite"></div></div>
+    </section>
+    <div class="statband" id="statband"></div>
+    <section class="cats" aria-labelledby="cats-h"><div class="strip-h"><h2 id="cats-h" class="h-sm">${ico('grid')}${L('갈래로 보기', 'Browse by type')}</h2>
+      <div class="seg pill sm" role="group" id="cat-tabs"><button type="button" data-g="" aria-pressed="true">${L('전체', 'All')}</button><button type="button" data-g="daily" aria-pressed="false">${L('하루 확률', 'Daily')}</button><button type="button" data-g="period" aria-pressed="false">${L('기간 누적', 'Period totals')}</button></div></div>
+      <div class="catgrid" id="catgrid"></div></section>` +
     `<section class="strip-wrap" aria-labelledby="tiles-h"><div class="strip-h"><h2 id="tiles-h" class="h-sm">${ico('city')}${L('도시 한눈에', 'Cities at a glance')}</h2>
       <div class="seg sm" role="group" id="tile-day"><button type="button" data-day="0" aria-pressed="true">${L('오늘', 'Today')}</button><button type="button" data-day="1" aria-pressed="false">${L('내일', 'Tomorrow')}</button></div></div>
       <div class="strip" id="tiles"></div></section>` +
-    `<section class="browse"><div class="filters bar" role="toolbar">
-      <div class="seg" id="var-chips" role="group"></div>
+    `<section class="browse" id="browse"><div class="filters bar" role="toolbar">
+      <div class="seg pill" id="var-chips" role="group"></div>
       <label class="sr" for="city-sel">${L('도시', 'City')}</label><select id="city-sel"></select>
     </div>
     <div class="filters" style="margin-top:10px"><span class="say" style="margin:0">${L('리드타임', 'Lead time')}</span><div class="seg sm" id="leads" role="group"></div><span class="say" id="cycle" style="margin:0"></span></div>

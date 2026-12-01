@@ -111,11 +111,11 @@ function defView(d) {
     measurement: d.measurement ? gloss(d.measurement) : null, report_chain: d.report_chain ? gloss(d.report_chain) : null, report_minutes: mins,
     source_report: src, scoring_source: d.scoring_source || null, proxy: !!d.proxy, grid_point: d.grid_point === undefined ? undefined : d.grid_point,
     evidence: d.evidence || [], history: d.history || [], notes: d.notes || null,
-    group: isPeriod(d) ? 'period' : 'daily', category: catOf(d), tier: proOnly(d) ? 'pro' : null, display: UNITS[d.unit] ? { scale: UNITS[d.unit].s, decimals: UNITS[d.unit].d, label: UNITS[d.unit].l.trim() } : null, precip_kind: d.precip_kind || null, period: d.period || null, period_label: d.period_label || null, kind_label: d.kind_label || null, base_temp: d.base_temp || null,
-    components: d.components ? d.components.map((c) => ({ station: c.station, city: { ko: c.city_ko, en: c.city }, weight: c.weight })) : null, weights_note: d.weights_note || null,
+    group: isPeriod(d) ? 'period' : 'daily', category: catOf(d), tier: proOnly(d) ? 'pro' : null, display: UNITS[d.unit] ? { scale: UNITS[d.unit].s, decimals: UNITS[d.unit].d, label: UNITS[d.unit].l.trim() } : null, precip_kind: d.precip_kind || null, period: d.period || null, period_label: d.period_label || null, kind_label: d.kind_label || null, base_temp: d.base_temp || null, temp_unit: d.temp_unit || (d.base_temp ? 'F' : null), cap_temp: d.cap_temp || null,
+    components: d.components ? d.components.map((c) => ({ station: c.station, city: { ko: c.city_ko, en: c.city }, weight: c.weight })) : null, weights_note: d.weights_note || null, crops: d.crops || null,
     line: isDD(d) ? {
-      ko: `${d.city_ko || d.city} · ${(d.kind_label || v).ko} · ${(d.period_label || {}).ko} 합계 · 기준 ${d.base_temp}°F · 하루 평균 = CLI 최고 · 최저 평균`,
-      en: `${d.city} · ${(d.kind_label || v).en} · ${(d.period_label || {}).en} total · base ${d.base_temp}°F · daily mean = CLI high/low average`,
+      ko: `${d.city_ko || d.city} · ${(d.kind_label || v).ko} · ${(d.period_label || {}).ko} 합계 · 기준 ${d.base_temp}°${d.temp_unit || 'F'}${d.cap_temp ? ` · 상한 ${d.cap_temp}°${d.temp_unit || 'F'}` : ''} · 하루 평균 = ${d.temp_unit === 'C' ? `${d.station_name} 일 최고 · 최저` : 'CLI 최고 · 최저'} 평균`,
+      en: `${d.city} · ${(d.kind_label || v).en} · ${(d.period_label || {}).en} total · base ${d.base_temp}°${d.temp_unit || 'F'}${d.cap_temp ? ` · cap ${d.cap_temp}°${d.temp_unit || 'F'}` : ''} · daily mean = ${d.temp_unit === 'C' ? `${d.station_name} daily high/low` : 'CLI high/low'} average`,
     } : d.precip_kind ? {
       ko: `${d.city_ko || d.city} ${d.station} · ${(d.brief || v).ko} · ${src.ko} 기준 · 미량은 0`,
       en: `${d.city} ${d.station} · ${(d.brief || v).en} · per ${src.en} · trace counts as 0`,
@@ -210,7 +210,7 @@ const topBins = (i, unit, n) => i.bins.map((b, k) => ({ k, p: b.p, text: binLabe
 
 // 오늘(둘러보기): 도시 한눈에(오늘 · 내일) + 확률표 카드(고른 리드타임)
 function today(ctx) {
-  const { iss, defs, defMap } = index(ctx);
+  const { iss, defs, defMap, ver } = index(ctx);
   const cyc = latestCycles(ctx);
   if (!cyc.size) return { tiles: [], cards: [], leads: [], lead: null, hidden: null, paused: [] };
   const current = iss.filter((i) => cyc.get(i.definition_id) === i.issued_at);
@@ -270,7 +270,7 @@ function today(ctx) {
     ddCards.push({ definition_id: d.id, city: { ko: d.city_ko || d.city, en: d.city }, code: d.components && d.components.length > 1 ? 'US6' : d.station.replace(/^K/, '').slice(0, 4), variable: d.variable, category: catOf(d), dd_kind: d.dd_kind || null, kind_label: d.kind_label || d.brief, period: i.period, period_kind: d.period, horizon: i.horizon,
       brief: d.brief, unit: d.unit, utc_offset_hours: d.std_utc_offset_hours || 0, country: d.country, target_date: i.target_date, issued_at: i.issued_at, top: topBins(i, d.unit, 2), quantiles: i.quantiles || null,
       bars: i.bins.map((b) => ({ p: b.p, text: binLabel(b, d.unit) })), presentation: d.presentation || 'bins',
-      observed_days: i.method ? i.method.observed_days : null, remaining_days: i.method ? i.method.remaining_days : null, weights_note: d.weights_note || null, components: d.components ? d.components.length : 1, quantiles_text: i.quantiles ? { q50: fmtU(i.quantiles.q50, d.unit), q10: fmtU(i.quantiles.q10, d.unit), q90: fmtU(i.quantiles.q90, d.unit) } : null,
+      crops: d.crops || null, observed_days: i.method ? i.method.observed_days : null, remaining_days: i.method ? i.method.remaining_days : null, weights_note: d.weights_note || null, components: d.components ? d.components.length : 1, quantiles_text: i.quantiles ? { q50: fmtU(i.quantiles.q50, d.unit), q10: fmtU(i.quantiles.q10, d.unit), q90: fmtU(i.quantiles.q90, d.unit) } : null,
       score: sc ? { bss: sc.bss, n: sc.n, periods: sc.periods, signal: sc.signal } : null, sample_data: !!i.sample_data });
   }
   }
@@ -279,6 +279,8 @@ function today(ctx) {
   return {
     leads, lead, tiles, cards, paused, period_cards: ddCards, pro_locked: [...lockedCats].map((k) => ({ key: k, label: CAT[k] })),
     variables,
+    // 머리 숫자 띠: 이 판(지역 · 등급)에서 보이는 것만 센다. 채점은 공개 성적표와 같은 수(빠진 것 없이)
+    stats: { definitions: defs.length, today_cards: cards.length + ddCards.length, scored: iss.filter((i) => ver.has(i.id)).length, categories: variables.length },
     cities: [...new Set(cards.map((c) => c.city.en))].map((en) => ({ en, ko: (cards.find((c) => c.city.en === en) || {}).city.ko })),
     hidden: hiddenCities.size ? { cities: hiddenCities.size } : null,
     free_rules: ctx.plan === 'free' ? { city_limit: ctx.cfg.FREE_CITY_LIMIT, per_day: 1, delay_hours: ctx.cfg.FREE_DELAY_HOURS } : null,

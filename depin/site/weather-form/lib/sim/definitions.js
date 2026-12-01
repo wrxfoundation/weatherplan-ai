@@ -122,8 +122,18 @@ const CITY = {
   kdfw: { city: 'Dallas', city_ko: '댈러스', station: 'KDFW', report: 'CLI', std: -6 },
   tyo47662: { city: 'Tokyo', city_ko: '도쿄', station: '47662', report: 'JMA', std: 9, dst: null },
   sha58367: { city: 'Shanghai', city_ko: '상하이', station: '58367', report: 'CMA', std: 8, dst: null },
-  saar: { city: 'Rosario', city_ko: '로사리오', station: 'SAAR', report: 'SMN', std: -3, dst: null },
+  saar: { city: 'Rosario', city_ko: '로사리오', station: 'SAAR', report: 'SMN', std: -3, dst: null, country: 'AR' },
+  saco: { city: 'Córdoba', city_ko: '코르도바', station: 'SACO', report: 'SMN', std: -3, dst: null, country: 'AR' },
+  sblo: { city: 'Londrina', city_ko: '론드리나', station: 'SBLO', report: 'INMET', std: -3, dst: null, country: 'BR' },
+  sbcy: { city: 'Cuiabá', city_ko: '쿠이아바', station: 'SBCY', report: 'INMET', std: -4, dst: null, country: 'BR' },
+  kdsm: { city: 'Des Moines', city_ko: '디모인', station: 'KDSM', report: 'CLI', std: -6 },
+  kpia: { city: 'Peoria', city_ko: '피오리아', station: 'KPIA', report: 'CLI', std: -6 },
 };
+// 옥수수 · 대두 주산지 표시(산지 설명 — 작황 · 수확량 · 가격 예측이 아니다). 근거는 공개 통계 원문 확인 전이라 「확인 필요」
+const CROPS = { saar: 'cs', saco: 'cs', sblo: 'cs', sbcy: 's', kdsm: 'cs', kpia: 'cs' };
+const CROP_LABEL = { cs: { ko: '옥수수 · 대두 주산지', en: 'Corn · soybean region' }, s: { ko: '대두 주산지', en: 'Soybean region' } };
+const cropOf = (loc) => (CROPS[loc] ? CROP_LABEL[CROPS[loc]] : null);
+const SLUG = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
 const KIND = { hdd: { ko: '난방 도일(HDD)', en: 'Heating degree days (HDD)' }, cdd: { ko: '냉방 도일(CDD)', en: 'Cooling degree days (CDD)' }, tdd: { ko: '총 도일(HDD+CDD)', en: 'Total degree days (HDD+CDD)' } };
 const PER = { week: { ko: '주(월~일)', en: 'week (Mon–Sun)' }, month: { ko: '달', en: 'month' } };
 const SIZE = { week: { bin_width: 10, cdf_step: 2, tolerance: 10 }, month: { bin_width: 25, cdf_step: 5, tolerance: 25 } };
@@ -170,6 +180,7 @@ module.exports.push(
 );
 
 // ── 동아시아 도일(기준 18°C, 하루 평균 = 기상청 일 최고 · 최저 평균) · 농산물(남반구 여름 산지) · 강수 · 적설 ──
+const CROP_EVID = E('산지 표시(옥수수 · 대두 주산지)는 공개 생산 통계 기준 — 원문 대조 전', 'Growing-region label (corn · soybeans) follows public production statistics — not yet checked against the source', 'unverified');
 const C_EVID = (base, cap) => [
   E(cap ? `하루 생육 도일 = max(0, min(하루 평균, ${cap}°C) − ${base}°C)(평균법 · 상한)` : `하루 HDD = max(0, ${base}°C − 하루 평균)`, cap ? `Daily GDD = max(0, min(daily mean, ${cap}°C) − ${base}°C) (average method, capped)` : `Daily HDD = max(0, ${base}°C − daily mean)`, 'unverified'),
   E('하루 평균 = 그 나라 기상청 일 최고 · 최저 평균(0.1°C)', 'Daily mean = national met service daily high/low average (0.1°C)', 'unverified'),
@@ -178,15 +189,19 @@ const C_EVID = (base, cap) => [
 ];
 const cdd = (loc, kind, base, cap, cat, brief, src) => {
   const c = CITY[loc];
-  return dd({ id: `${c.city.toLowerCase()}-${loc}-${kind}-month`, kind, period: 'month', comps: [{ location: loc, weight: 1 }], city: c.city, city_ko: c.city_ko, station: c.station,
+  return dd({ id: `${SLUG(c.city)}-${loc}-${kind}-month`, kind, period: 'month', comps: [{ location: loc, weight: 1 }], city: c.city, city_ko: c.city_ko, station: c.station,
     station_name: `${c.station} ${c.report}`, station_name_ko: `${c.station} ${c.report}`, brief,
     extra: { unit: kind.toUpperCase(), base_temp: base, cap_temp: cap, category: cat, temp_unit: 'C', source_report: src, scoring_source: { ko: `${c.report} 일 자료 — 공개 자료(가정)`, en: `${c.report} daily data — public (assumed)` },
-      finalized_at_rule: 'after the national daily data for the last day', evidence: C_EVID(base, cap), bin_width: kind === 'gdd' ? 10 : 10, cdf_step: 2, tolerance: 10 } });
+      finalized_at_rule: 'after the national daily data for the last day', evidence: C_EVID(base, cap).concat(cropOf(loc) ? [CROP_EVID] : []), bin_width: kind === 'gdd' ? 10 : 10, cdf_step: 2, tolerance: 10,
+      country: c.country || 'US', crops: cropOf(loc) } });
 };
 module.exports.push(
   cdd('tyo47662', 'hdd', 18, undefined, 'asia', { ko: '도쿄 난방 도일(18°C) · 달', en: 'Tokyo HDD (18°C) · month' }, 'JMA daily max/min (Tokyo 47662)'),
   cdd('sha58367', 'hdd', 18, undefined, 'asia', { ko: '상하이 난방 도일(18°C) · 달', en: 'Shanghai HDD (18°C) · month' }, 'CMA daily max/min (Shanghai 58367)'),
   cdd('saar', 'gdd', 10, 30, 'ag', { ko: '로사리오 생육 도일(10/30°C) · 달', en: 'Rosario GDD (10/30°C) · month' }, 'SMN daily max/min (Rosario SAAR)'),
+  cdd('saco', 'gdd', 10, 30, 'ag', { ko: '코르도바 생육 도일(10/30°C) · 달', en: 'Córdoba GDD (10/30°C) · month' }, 'SMN daily max/min (Córdoba SACO)'),
+  cdd('sblo', 'gdd', 10, 30, 'ag', { ko: '론드리나 생육 도일(10/30°C) · 달', en: 'Londrina GDD (10/30°C) · month' }, 'INMET daily max/min (Londrina SBLO)'),
+  cdd('sbcy', 'gdd', 10, 30, 'ag', { ko: '쿠이아바 생육 도일(10/30°C) · 달', en: 'Cuiabá GDD (10/30°C) · month' }, 'INMET daily max/min (Cuiabá SBCY)'),
 );
 
 const P_EVID = (unit) => [
@@ -195,27 +210,30 @@ const P_EVID = (unit) => [
   E('엔진 가정: 예보지수의 강수 확률은 미량까지 「강수 있음」으로 센다 — 판정 기준(측정 가능 0.01 in 이상)으로 바꿀 때 미량 몫을 뺀다', 'Engine assumption: the forecast index counts trace as precipitation; converting to the judged rule (measurable ≥ 0.01 in) removes the trace share', 'unverified'),
 ];
 const PCITY = { knyc: CITY.knyc, kord: CITY.kord, kbos: CITY.kbos, kmsp: CITY.kmsp, katl: CITY.katl, kdfw: CITY.kdfw,
-  saar: CITY.saar, sbcy: { city: 'Cuiabá', city_ko: '쿠이아바', station: 'SBCY', report: 'INMET', std: -4, dst: null } };
+  saar: CITY.saar, sbcy: CITY.sbcy, saco: CITY.saco, sblo: CITY.sblo, kdsm: CITY.kdsm, kpia: CITY.kpia };
+const WIDE = { sbcy: 50, sblo: 50 };      // 여름 우기 산지는 달 강수 구간을 넓게
 function pr({ loc, kind, period, cat, tier }) {
   const c = PCITY[loc], us = !c.dst && c.dst !== null, mm = c.report !== 'CLI';
   const unit = kind === 'snow' ? 'in10' : mm ? 'mm' : 'in100';
   const occ = kind === 'occurrence';
   const label = occ ? { ko: '측정 가능한 비(0.01 in 이상)', en: 'Measurable rain (≥ 0.01 in)' } : kind === 'snow' ? { ko: '적설 합계', en: 'Snowfall total' } : { ko: '강수량 합계', en: 'Precipitation total' };
   return {
-    id: `${c.city.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '')}-${loc}-${occ ? 'rain-day' : kind === 'snow' ? 'snow-month' : 'precip-month'}`,
+    id: `${SLUG(c.city)}-${loc}-${occ ? 'rain-day' : kind === 'snow' ? 'snow-month' : 'precip-month'}`,
     city: c.city, city_ko: c.city_ko, station: c.station, station_name: `${c.station} ${c.report}`, station_name_ko: `${c.station} ${c.report}`, location: loc,
     variable: occ ? 'rain' : kind === 'snow' ? 'snow' : 'precip', category: cat, unit, rounding: mm ? 'integer' : 'hundredth', day_window: 'local_standard_time',
     source_report: mm ? `${c.report} daily precipitation (${c.station})` : `NWS Daily Climate Report (CLI) ${kind === 'snow' ? 'snowfall' : 'precipitation'}`,
     finalized_at_rule: period ? 'first CLI after period end' : 'first CLI after day end', revision_rule: 'revisions after finalization ignored', revision: 'ignore_after_final',
-    country: mm ? (c.city === 'Rosario' ? 'AR' : 'BR') : 'US', kr_city: false,
+    country: c.country || 'US', kr_city: false, crops: cropOf(loc),
     measurement: occ ? 'precip_occurrence' : kind === 'snow' ? 'snow_total' : 'precip_total', precip_kind: kind === 'snow' ? 'snow' : 'rain', period: period || null,
     report_chain: null, report_minutes: null, model: { measurable_share: 0.8 },
     scoring_source: mm ? { ko: `${c.report} 일 자료 — 공개 자료(가정)`, en: `${c.report} daily data — public (assumed)` } : { ko: 'NWS 기후보고(CLI) — 공개 자료', en: 'NWS CLI — public' }, proxy: false,
     presentation: occ ? 'occurrence' : 'bins', inner_bins: 6, std_utc_offset_hours: c.std, zone: { std: c.std, dst: c.dst === undefined ? 'US' : c.dst },
-    bin_width: kind === 'snow' ? 10 : mm ? (c.city === 'Cuiabá' ? 50 : 25) : 50, cdf_step: occ ? 1 : kind === 'snow' ? 2 : 5,      // 하루 발생은 0 과 0.01 in 를 가를 수 있어야 한다(눈금 1) tolerance: kind === 'snow' ? 10 : mm ? (c.city === 'Cuiabá' ? 50 : 25) : 50,
+    bin_width: kind === 'snow' ? 10 : mm ? (WIDE[loc] || 25) : 50,
+    cdf_step: occ ? 1 : kind === 'snow' ? 2 : 5,      // 하루 발생은 0 과 0.01 in 를 가를 수 있어야 한다(눈금 1)
+    tolerance: kind === 'snow' ? 10 : mm ? (WIDE[loc] || 25) : 50,
     tier: tier || null,
     brief: { ko: `${c.station} ${label.ko}${period ? ' · 달' : ''}`, en: `${c.station} ${label.en}${period ? ' · month' : ''}` },
-    evidence: kind === 'snow' ? [E('하루 적설 = 기후보고(CLI) 일 적설(0.1 in), 미량은 0', 'Daily snowfall = CLI daily snowfall (0.1 in), trace = 0', 'opened'), E('엔진 가정: 그날 하루 평균 기온 33°F 이하 = 강수 10:1, 33~36°F = 5:1 로 눈', 'Engine assumption: snow at 10:1 when the daily mean ≤ 33°F, 5:1 at 33–36°F', 'unverified')] : P_EVID(unit),
+    evidence: (cropOf(loc) ? [CROP_EVID] : []).concat(kind === 'snow' ? [E('하루 적설 = 기후보고(CLI) 일 적설(0.1 in), 미량은 0', 'Daily snowfall = CLI daily snowfall (0.1 in), trace = 0', 'opened'), E('엔진 가정: 그날 하루 평균 기온 33°F 이하 = 강수 10:1, 33~36°F = 5:1 로 눈', 'Engine assumption: snow at 10:1 when the daily mean ≤ 33°F, 5:1 at 33–36°F', 'unverified')] : P_EVID(unit)),
     history: [],
   };
 }
@@ -225,4 +243,5 @@ module.exports.push(
   ...['knyc', 'kord', 'kbos', 'kmsp'].map((loc) => pr({ loc, kind: 'snow', period: 'month', cat: 'snow_month' })),
   pr({ loc: 'saar', kind: 'rain', period: 'month', cat: 'ag', tier: 'pro' }),
   pr({ loc: 'sbcy', kind: 'rain', period: 'month', cat: 'ag', tier: 'pro' }),
+  ...['saco', 'sblo', 'kdsm', 'kpia'].map((loc) => pr({ loc, kind: 'rain', period: 'month', cat: 'ag', tier: 'pro' })),
 );
