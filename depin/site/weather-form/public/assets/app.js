@@ -496,6 +496,7 @@
     var every = Math.max(1, Math.ceil(hist.length / 8));
     var x = d3.scalePoint().domain(hist.map(function (h) { return h.id; })).range([m.l, W - m.r]).padding(0.4);
     var lo = occ ? 0 : d3.min(hist, function (h) { return h.q10; }) - 1, hi = occ ? 100 : d3.max(hist, function (h) { return h.q90; }) + 1;
+    if (ddOff != null && lo < 0) { lo = 0; hi = Math.max(hi, 10); }      // 도일 · 기간 합계는 0 아래가 없다(겨울 생육 도일처럼 0 에 몰린 분포)
     var y = d3.scaleLinear().domain([lo, hi]).nice().range([H - m.b, m.t]);
     var g = s.append('g').attr('class', 'grid');
     y.ticks(5).forEach(function (v) { g.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(v)).attr('y2', y(v)); g.append('text').attr('x', m.l - 6).attr('y', y(v) + 4).attr('text-anchor', 'end').text(occ ? v + '%' : String(fmt(v)).replace(/ .*/, '')); });

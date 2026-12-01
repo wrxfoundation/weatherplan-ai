@@ -358,9 +358,9 @@ dialog select,.login input{width:100%;font:inherit;background:var(--soft);color:
 
 /* ── 머리 · 갈래 카드(12/1) ── 참고: 산업 데이터 서비스의 「무채색 3D 사물 + 강조색 하나 · 옅은 세계지도 · 그림 위 · 이름과 화살표 아래」 카드.
    색은 우리 것(라벤더 바탕 · 인디고 강조). 사물 그림은 투명 배경(assets/img/cat/*.webp · station.webp, AI 생성 · 글자 없음), 지도 · 빛은 화면이 깐다 → 밝은 · 어두운 화면 모두 맞음 */
-:root{--media-bg:linear-gradient(180deg,#EEEDF8 0%,#F7F7FC 100%);--media-glow:rgba(77,77,206,.16);--map-op:.2;--float-bg:rgba(255,255,255,.82)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--media-bg:linear-gradient(180deg,#1A1744 0%,#120F31 100%);--media-glow:rgba(163,155,255,.22);--map-op:.28;--float-bg:rgba(21,18,55,.8)}}
-:root[data-theme="dark"]{--media-bg:linear-gradient(180deg,#1A1744 0%,#120F31 100%);--media-glow:rgba(163,155,255,.22);--map-op:.28;--float-bg:rgba(21,18,55,.8)}
+:root{--media-bg:linear-gradient(180deg,#EEEDF8 0%,#F7F7FC 100%);--media-glow:rgba(77,77,206,.16);--map-op:.2;--float-bg:rgba(255,255,255,.52);--float-line:rgba(255,255,255,.7)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--media-bg:linear-gradient(180deg,#1A1744 0%,#120F31 100%);--media-glow:rgba(163,155,255,.22);--map-op:.28;--float-bg:rgba(21,18,55,.5);--float-line:rgba(163,155,255,.28)}}
+:root[data-theme="dark"]{--media-bg:linear-gradient(180deg,#1A1744 0%,#120F31 100%);--media-glow:rgba(163,155,255,.22);--map-op:.28;--float-bg:rgba(21,18,55,.5);--float-line:rgba(163,155,255,.28)}
 .hero2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center;margin:6px 0 18px;min-height:330px}
 .h2-txt .kicker{font-size:var(--t-tag);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
 .h2-txt h1{font-size:calc(40px * var(--fs));line-height:1.12;font-weight:800;letter-spacing:-0.03em;margin:0 0 14px}
@@ -374,8 +374,8 @@ dialog select,.login input{width:100%;font:inherit;background:var(--soft);color:
 .h2-media{position:relative;min-height:330px;border-radius:20px;overflow:hidden;background:var(--media-bg);border:1px solid var(--line)}
 .h2-media::before,.cc-m::before,.dh-m::before{content:"";position:absolute;inset:0;background:url(img/map.png) center/92% auto no-repeat;opacity:var(--map-op)}
 .h2-media::after,.cc-m::after,.dh-m::after{content:"";position:absolute;inset:0;background:radial-gradient(closest-side at 50% 58%,var(--media-glow),transparent)}
-.h2-obj{position:absolute;z-index:1;left:4%;bottom:-2%;height:104%;width:auto;max-width:62%;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(22,20,43,.18))}
-.h2-float{position:absolute;z-index:2;right:16px;top:50%;transform:translateY(-50%);width:min(250px,48%);background:var(--float-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line-2);border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(22,20,43,.12)}
+.h2-obj{position:absolute;z-index:1;left:14%;bottom:-2%;height:104%;width:auto;max-width:62%;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(22,20,43,.18))}
+.h2-float{position:absolute;z-index:2;right:16px;top:50%;transform:translateY(-50%);width:min(250px,48%);background:var(--float-bg);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid var(--float-line);border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(22,20,43,.12)}
 .h2-float a{color:var(--fg);text-decoration:none;display:flex;flex-direction:column;gap:10px}
 .h2-float .f-h{border-left:2px solid var(--accent);padding-left:8px;display:flex;flex-direction:column;gap:2px}
 .h2-float .f-h b{font-size:var(--t-sm)} .h2-float .f-h span{font-size:var(--t-xs);color:var(--muted)}

@@ -142,7 +142,7 @@ const STN_EVID = E('지점 번호는 그 나라 기상청 지점 목록 원문�
 const extraEvid = (loc) => (cropOf(loc) ? [CROP_EVID] : []).concat(STN_UNVERIFIED.has(loc) ? [STN_EVID] : []);
 const cropOf = (loc) => (CROPS[loc] ? CROP_LABEL[CROPS[loc]] : null);
 const SLUG = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
-const KIND = { hdd: { ko: '난방 도일(HDD)', en: 'Heating degree days (HDD)' }, cdd: { ko: '냉방 도일(CDD)', en: 'Cooling degree days (CDD)' }, tdd: { ko: '총 도일(HDD+CDD)', en: 'Total degree days (HDD+CDD)' } };
+const KIND = { hdd: { ko: '난방 도일(HDD)', en: 'Heating degree days (HDD)' }, cdd: { ko: '냉방 도일(CDD)', en: 'Cooling degree days (CDD)' }, tdd: { ko: '총 도일(HDD+CDD)', en: 'Total degree days (HDD+CDD)' }, gdd: { ko: '생육 도일(GDD)', en: 'Growing degree days (GDD)' } };
 const PER = { week: { ko: '주(월~일)', en: 'week (Mon–Sun)' }, month: { ko: '달', en: 'month' } };
 const SIZE = { week: { bin_width: 10, cdf_step: 2, tolerance: 10 }, month: { bin_width: 25, cdf_step: 5, tolerance: 25 } };
 const DD_EVID = [
@@ -188,6 +188,8 @@ module.exports.push(
 );
 
 // ── 동아시아 도일(기준 18°C, 하루 평균 = 기상청 일 최고 · 최저 평균) · 농산물(남반구 여름 산지) · 강수 · 적설 ──
+const REGIONS_N = new Set(['hrb50953', 'cch54161']);      // 북반구 겨울 산지(생육 도일이 지금은 거의 0)
+const WINTER_EVID_C = E('겨울에는 하루 평균이 기준(10°C) 아래라 거의 0 — 분포가 0 에 몰린다(봄부터 의미 있는 값)', 'In winter the daily mean sits below the 10°C base, so the total is near 0 (meaningful from spring)', 'opened');
 const CROP_EVID = E('산지 표시(옥수수 · 대두 주산지)는 공개 생산 통계 기준 — 원문 대조 전', 'Growing-region label (corn · soybeans) follows public production statistics — not yet checked against the source', 'unverified');
 const C_EVID = (base, cap) => [
   E(cap ? `하루 생육 도일 = max(0, min(하루 평균, ${cap}°C) − ${base}°C)(평균법 · 상한)` : `하루 HDD = max(0, ${base}°C − 하루 평균)`, cap ? `Daily GDD = max(0, min(daily mean, ${cap}°C) − ${base}°C) (average method, capped)` : `Daily HDD = max(0, ${base}°C − daily mean)`, 'unverified'),
@@ -200,7 +202,7 @@ const cdd = (loc, kind, base, cap, cat, brief, src) => {
   return dd({ id: `${SLUG(c.city)}-${loc}-${kind}-month`, kind, period: 'month', comps: [{ location: loc, weight: 1 }], city: c.city, city_ko: c.city_ko, station: c.station,
     station_name: `${c.station} ${c.report}`, station_name_ko: `${c.station} ${c.report}`, brief,
     extra: { unit: kind.toUpperCase(), base_temp: base, cap_temp: cap, category: cat, temp_unit: 'C', source_report: src, scoring_source: { ko: `${c.report} 일 자료 — 공개 자료(가정)`, en: `${c.report} daily data — public (assumed)` },
-      finalized_at_rule: 'after the national daily data for the last day', evidence: C_EVID(base, cap).concat(extraEvid(loc)), bin_width: kind === 'gdd' ? 10 : 10, cdf_step: 2, tolerance: 10,
+      finalized_at_rule: 'after the national daily data for the last day', evidence: C_EVID(base, cap).concat(extraEvid(loc), REGIONS_N.has(loc) && kind === 'gdd' ? [WINTER_EVID_C] : []), bin_width: kind === 'gdd' ? 10 : 10, cdf_step: 2, tolerance: 10,
       country: c.country || 'US', crops: cropOf(loc) } });
 };
 module.exports.push(
@@ -211,7 +213,23 @@ module.exports.push(
   cdd('sblo', 'gdd', 10, 30, 'ag', { ko: '론드리나 생육 도일(10/30°C) · 달', en: 'Londrina GDD (10/30°C) · month' }, 'INMET daily max/min (Londrina SBLO)'),
   cdd('sbcy', 'gdd', 10, 30, 'ag', { ko: '쿠이아바 생육 도일(10/30°C) · 달', en: 'Cuiabá GDD (10/30°C) · month' }, 'INMET daily max/min (Cuiabá SBCY)'),
   cdd('a904', 'gdd', 10, 30, 'ag', { ko: '소히주 생육 도일(10/30°C) · 달', en: 'Sorriso GDD (10/30°C) · month' }, 'INMET daily max/min (Sorriso A904)'),
+  // 북반구 겨울 산지도 지금부터 낸다(운영자 12/1) — 이 계절엔 거의 0 에 몰린 분포. 그대로 보여 주고 성적은 기준선이 0 이면 BSS 를 내지 않는다
+  cdd('hrb50953', 'gdd', 10, 30, 'ag', { ko: '하얼빈 생육 도일(10/30°C) · 달', en: 'Harbin GDD (10/30°C) · month' }, 'CMA daily max/min (Harbin 50953)'),
+  cdd('cch54161', 'gdd', 10, 30, 'ag', { ko: '창춘 생육 도일(10/30°C) · 달', en: 'Changchun GDD (10/30°C) · month' }, 'CMA daily max/min (Changchun 54161)'),
 );
+// 미국 콘벨트 생육 도일 — 미국 관례 기준 50°F · 상한 86°F, 하루 평균 = 기후보고(CLI) 최고 · 최저 평균(평균법 단순화)
+const WINTER_EVID = E('겨울에는 하루 평균이 기준 아래라 거의 0 — 분포가 0 에 몰린다(봄부터 의미 있는 값)', 'In winter the daily mean sits below the base, so the total is near 0 (meaningful from spring)', 'opened');
+const usGdd = (loc) => {
+  const c = CITY[loc];
+  return dd({ id: `${SLUG(c.city)}-${loc}-gdd-month`, kind: 'gdd', period: 'month', comps: [{ location: loc, weight: 1 }], city: c.city, city_ko: c.city_ko, station: c.station,
+    station_name: `${c.station} CLI`, station_name_ko: `${c.station} 기후보고`, brief: { ko: `${c.city_ko} 생육 도일(50/86°F) · 달`, en: `${c.city} GDD (50/86°F) · month` },
+    extra: { unit: 'GDD', base_temp: 50, cap_temp: 86, temp_unit: 'F', category: 'ag', crops: cropOf(loc), bin_width: 10, cdf_step: 2, tolerance: 10,
+      evidence: [E('하루 생육 도일 = max(0, min(하루 평균, 86°F) − 50°F) — 미국 관례(최고 86°F · 최저 50°F 로 자른 뒤 평균)를 평균에 상한을 두는 식으로 단순화', 'Daily GDD = max(0, min(daily mean, 86°F) − 50°F) — simplifies the US convention (clip high at 86°F and low at 50°F, then average)', 'unverified'),
+        E('하루 평균 = 기후보고(CLI)의 하루 최고 · 최저 평균(지방표준시 하루)', 'Daily mean = average of the CLI daily high and low (local standard time day)', 'unverified'),
+        E('끝난 날은 관측값으로 고정하고 남은 날만 예보한다(관측 잠금)', 'Finished days are fixed to observations; only remaining days are forecast', 'opened'),
+        E('정산지수 · 계약 가치로 바꾸지 않는다 — 날씨 지표 그대로', 'Never converted to a settlement index or contract value', 'opened'), WINTER_EVID].concat(extraEvid(loc)) } });
+};
+module.exports.push(usGdd('kdsm'), usGdd('kpia'));
 
 const P_EVID = (unit) => [
   E(unit === 'mm' ? '하루 강수 = 그 나라 기상청 일 강수(mm), 미량은 0' : '하루 강수 = 기후보고(CLI) 일 강수(0.01 in), 미량(T)은 0', unit === 'mm' ? 'Daily precipitation = national daily total (mm), trace = 0' : 'Daily precipitation = CLI daily total (0.01 in), trace (T) = 0', unit === 'mm' ? 'unverified' : 'opened'),

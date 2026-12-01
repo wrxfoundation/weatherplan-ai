@@ -29,11 +29,11 @@ test('약관: 고의 · 중과실 면책 조항 없음', () => {
   assert.ok(!/gross negligence[^.]{0,80}(not liable|no liability|exclude)/i.test(s));
 });
 
-test('시뮬레이션 자료: 기온 여섯 · 도일 열아홉 · 강수 · 적설(한국 지점 없음) · 근거 표기 · 예시 표시 · 기준선을 발행 때 고정', () => {
+test('시뮬레이션 자료: 기온 여섯 · 도일 스물셋 · 강수 · 적설(한국 지점 없음) · 근거 표기 · 예시 표시 · 기준선을 발행 때 고정', () => {
   const a = require('../lib/adapter/sim');
   const d = a.definitions();
   assert.deepStrictEqual(d.filter((x) => ['tmax', 'tmin'].includes(x.variable)).map((x) => x.id), ['nyc-knyc-tmax-cli', 'nyc-knyc-tmin-cli', 'nyc-klga-tmax-hourly', 'nyc-grid-tmax-rtma', 'msp-kmsp-tmin-cli', 'par-lfpb-tmax-hourly']);
-  assert.strictEqual(d.filter((x) => x.measurement === 'degree_days').length, 19);
+  assert.strictEqual(d.filter((x) => x.measurement === 'degree_days').length, 23);
   // 농산물 산지: 옥수수 · 대두 주산지 표시가 모두 붙고, 프로 등급(도일 또는 tier pro)이며, 주산지 근거는 「확인 필요」
   const ag = d.filter((x) => x.category === 'ag');
   assert.ok(ag.length >= 10 && ag.every((x) => x.crops && x.crops.ko && (x.measurement === 'degree_days' || x.tier === 'pro')));

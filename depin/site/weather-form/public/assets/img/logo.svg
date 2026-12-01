@@ -1,14 +1,13 @@
 <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" width="1024" height="1024">
-  <title>Weather forecast agent</title>
-  <rect x="8" y="8" width="1008" height="1008" rx="232" fill="#4D4DCE" />
-  <g fill="none" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round" stroke-linejoin="round">
-    <g id="sun">
-      <path d="M301 421a126 126 0 1 1 214-121" />
-      <path d="M400 114v51M236 178l36 37M163 339h54M525 215l38-38" />
-    </g>
-    <path id="cloud" d="M322 644c-58 0-104-45-104-103 0-73 60-130 132-130 19 0 38 5 54 13 20-72 84-125 159-125 72 0 131 53 142 126h9c59 0 106 48 106 108 0 62-47 111-108 111Z" />
-    <g id="probability">
-      <path d="M362 899v-75M511 899V726M660 899V792" />
-    </g>
+  <defs>
+    <linearGradient id="background-gradient" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4D4DCE" />
+      <stop offset="1" stop-color="#6E5BF2" />
+    </linearGradient>
+  </defs>
+  <rect id="background" width="1024" height="1024" rx="225" fill="url(#background-gradient)" />
+  <g id="cloud-histogram" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+    <path id="cloud-outline" d="M320 438C328 338 410 260 512 260C614 260 696 338 704 438H718C807 438 879 510 879 600C879 689 807 761 718 761H306C217 761 145 689 145 600C145 510 217 438 306 438Z" stroke-width="56" />
+    <path id="histogram-bars" d="M371 751V597M512 751V470M653 751V597" stroke-width="102" />
   </g>
 </svg>
