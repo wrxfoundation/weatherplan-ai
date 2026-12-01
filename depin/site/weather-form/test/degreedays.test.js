@@ -32,7 +32,15 @@ test('등급: 도일 · 날씨 지수는 프로부터(오늘 · 자세히 모두
   const free = views.today(ctxFor(sim, { plan: 'free' })), ind = views.today(ctxFor(sim, { plan: 'individual' })), pro = views.today(ctxFor(sim, { plan: 'pro' }));
   assert.ok(!free.period_cards.some((c) => ['energy', 'ag', 'asia'].includes(c.category))); assert.deepStrictEqual(free.pro_locked.map((x) => x.key).sort(), ['ag', 'asia', 'energy']);
   assert.ok(!ind.period_cards.some((c) => ['energy', 'ag', 'asia'].includes(c.category)));
-  assert.strictEqual(pro.period_cards.filter((c) => c.category === 'energy').length, 24);
+  assert.strictEqual(pro.period_cards.filter((c) => c.category === 'energy').length, 25);      // 12개 정의 × 이번 · 다음 + 앞으로 15일 하나
+  // 15일 전망: 프로부터 · 한국판에는 없음 · 날짜별 합 = 합계 · 지난 발행 대비는 겹치는 날만
+  const o = views.outlook(ctxFor(sim, { plan: 'pro' }));
+  assert.ok(o.available && o.days.length === 15 && o.runs.length >= 4);
+  assert.ok(Math.abs(o.days.reduce((a, x) => a + x.value, 0) - o.total.mean) < 0.06);
+  assert.ok(Math.abs(o.week1.value + o.week2.value - o.total.mean) < 0.11);
+  assert.ok(o.total.q10 <= o.total.q50 && o.total.q50 <= o.total.q90 && o.change.days <= 15);
+  assert.ok(views.outlook(ctxFor(sim, { plan: 'free' })).locked && !views.outlook(ctxFor(sim, { plan: 'individual' })).days);
+  assert.strictEqual(views.outlook(ctxFor(sim, { plan: 'pro', region: 'KR' })).available, false);
   assert.ok(pro.period_cards.some((c) => c.definition_id === 'us6-gas-hdd-month' && c.weights_note === 'gas'));
   const locked = views.deal(ctxFor(sim, { plan: 'free', q: { def: 'us6-gas-hdd-week' } }));
   assert.ok(locked.locked && !locked.current);

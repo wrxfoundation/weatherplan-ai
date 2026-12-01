@@ -64,3 +64,21 @@ test('블록체인 기록: 메모 형식 · XRPL 서명 전 거래 · 기록이 
   const it = kr.items.find((x) => x.inclusion); const root = kr.ledger.days.find((d) => d.date === it.inclusion.date).root;
   assert.ok(L.verify(it.fingerprint_sha256, it.inclusion.proof, root));
 });
+
+test('케이웨더 날씨 API 연결: 모델 셋을 정시로 맞춰 평균 · 퍼짐을 만든다(앙상블 없음 → 바닥값 + 모델 간 차이)', () => {
+  const K = require('../lib/source/kweather');
+  const t0 = Date.parse('2026-12-01T00:00:00Z'), Hh = 36e5;
+  const mk = (stepH, n, f) => Array.from({ length: n }, (_, k) => ({ t: t0 + k * stepH * Hh, temperature: f(k * stepH) }));
+  const models = { gfs: mk(1, 49, (h) => 5 + h * 0.1), g512: mk(3, 17, (h) => 6 + h * 0.1), ifs: mk(6, 9, (h) => 4 + h * 0.1) };
+  const b = K.blend(models, { issuedAt: t0, fromMs: t0, toMs: t0 + 48 * Hh, unit: 'C' });
+  assert.strictEqual(b.mean.length, 49);
+  assert.ok(Math.abs(b.mean[0] - 5) < 1e-9 && Math.abs(b.mean[12] - 6.2) < 1e-9, '세 모델 평균(보간)');
+  assert.ok(b.sd[0] >= 0.9 && b.sd[48] > b.sd[0], '리드타임이 길수록 넓게');
+  assert.ok(b.sd.every((x) => x >= 1.3 * 1 - 1e-9), '모델끼리 1°C 벌어지면 그만큼은 넓게');
+  const f = K.blend(models, { issuedAt: t0, fromMs: t0, toMs: t0 + 6 * Hh, unit: 'F' });
+  assert.ok(Math.abs(f.mean[0] - 41) < 1e-9 && f.sd[0] >= 0.9 * 1.8 - 1e-9, '°F 로 바꿈');
+  assert.deepStrictEqual(K.callsPerDay(50), { gfs: 200, g512: 200, ifs: 100 });
+  assert.match(K.pointUrl('ifs', 40.78, -73.97), /^https:\/\/apigw\.kweather\.co\.kr\/kw-point-ifs\?lat=40\.78&lon=-73\.97$/);
+  assert.strictEqual(K.headers('k')['Kweather-Api-Key'], 'k');
+  assert.deepStrictEqual(K.seriesOf({ timelines: { hourly: [{ time: '2026-12-01T00:00:00Z', temperature: 3.2, precipitationProbability: 40 }] } })[0], { t: t0, temperature: 3.2, pop: 0.4, precip: null });
+});

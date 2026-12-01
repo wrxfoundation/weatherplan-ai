@@ -41,9 +41,10 @@ for (let c = FIRST; c <= LAST; c = addDays(c, 1)) {
   const monday = new Date(c + 'T00:00:00Z').getUTCDay() === 1;
   for (const def of DEFS) {
     if (def.measurement === 'degree_days') {      // 도일: 이번 기간 · 다음 기간, 회차는 그 지역 시각(동부 23:00Z)
-      const issuedAt = issueAtFor(def, c);
+      // 앞으로 15일(d15)은 하루 네 번(05 · 11 · 17 · 23Z — 예보 모델 00 · 06 · 12 · 18Z 계산 뒤), 그 밖은 저녁 한 번
+      for (const issuedAt of def.period === 'd15' ? [5, 11, 17, 23].map((h) => Date.parse(`${c}T${String(h).padStart(2, '0')}:00:00Z`)) : [issueAtFor(def, c)]) {
       if (issuedAt > ASOF) continue;
-      for (const hz of ['current', 'next']) {
+      for (const hz of def.period === 'd15' ? ['current'] : ['current', 'next']) {
         const key = def.id + '|' + hz;
         if (monday || !calibState[key]) calibState[key] = fitDD(hist[key] || [], issuedAt);
         const calib = calibState[key];
@@ -53,6 +54,7 @@ for (let c = FIRST; c <= LAST; c = addDays(c, 1)) {
         hist[key] = hist[key] || [];
         hist[key].push({ due_at: due, observed, q50: iss.quantiles.q50, sd: iss.method.pred_sd, slope, bias_applied: calib.bias, spread_applied: calib.spread });
         if (due <= ASOF) { const sc = scoreIssuance(iss, observed); verifications.push({ issuance_id: iss.id, observed, observed_source: def.scoring_source.en, proxy: false, brier: sc.brier, rps: sc.rps, abs_error: sc.abs_error, backfilled: false, sample_data: true }); }
+      }
       }
       continue;
     }

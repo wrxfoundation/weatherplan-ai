@@ -33,7 +33,8 @@ const { windowFor: winFor } = require('./engine/tz');
 function periodOf(kind, today, horizon) {
   const d = new Date(today + 'T00:00:00Z');
   let start, end;
-  if (kind === 'week') { const dow = (d.getUTCDay() + 6) % 7; start = addDays(today, -dow); end = addDays(start, 6); if (horizon === 'next') { start = addDays(start, 7); end = addDays(end, 7); } }
+  if (kind === 'd15') { start = today; end = addDays(today, 14); }      // 앞으로 15일(오늘 포함) — 발행마다 창이 하루씩 민다
+  else if (kind === 'week') { const dow = (d.getUTCDay() + 6) % 7; start = addDays(today, -dow); end = addDays(start, 6); if (horizon === 'next') { start = addDays(start, 7); end = addDays(end, 7); } }
   else { const y = d.getUTCFullYear(), m = d.getUTCMonth() + (horizon === 'next' ? 1 : 0); start = new Date(Date.UTC(y, m, 1)).toISOString().slice(0, 10); end = new Date(Date.UTC(y, m + 1, 0)).toISOString().slice(0, 10); }
   return { kind, start, end };
 }
@@ -69,7 +70,8 @@ function issueDD({ def, source, issuedAt, cycleTag, horizon, calib, n, modelVers
   const daily = dates.map((d, k) => {
     let v = 0, obs = true;
     for (const c of comps) { const dd = c.days[k]; if (dd.observed === null) obs = false; v += c.weight * DD.ddOf(def.dd_kind, def.base_temp, dd.observed !== null ? dd.observed : dd.mu + ((calib && calib.bias) || 0), def.cap_temp); }
-    return { date: d, value: r1(v), observed: obs };
+    let nv = 0; for (const c of climComps) nv += c.weight * DD.ddOf(def.dd_kind, def.base_temp, c.days[k].mu, def.cap_temp);
+    return { date: d, value: r1(v), normal: r1(nv), observed: obs };
   });
   const leadDays = Math.max(0, Math.round((Date.parse(period.start + 'T00:00:00Z') - Date.parse(today + 'T00:00:00Z')) / 864e5));
   const iss = { id, definition_id: def.id, target_date: period.end, issued_at: new Date(issuedAt).toISOString().replace('.000', ''), lead_days: leadDays, horizon, period,

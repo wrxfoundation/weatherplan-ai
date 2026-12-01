@@ -33,7 +33,7 @@ function call(file, { headers = {}, query = {}, method = 'GET', body } = {}) {
   });
 }
 
-const GET_APIS = ['today.js', 'deal.js', 'registry.js', 'scorecard.js', 'archive.js', 'plans.js', 'session.js', 'checkout.js', 'kpi.js'];
+const GET_APIS = ['today.js', 'outlook.js', 'deal.js', 'registry.js', 'scorecard.js', 'archive.js', 'plans.js', 'session.js', 'checkout.js', 'kpi.js'];
 // 내부 지표(맞힘 비율)를 알아보는 표식 — 관리자 비미리보기 응답 밖에서 나오면 실패
 const KPI_MARKS = [/"within_tol"/, /"raw_top"/, /"cover80"/, /맞힘/];
 const SCENES = [
@@ -178,9 +178,11 @@ async function run() {
   const PRO_CATS = new Set(['energy', 'ag', 'asia']);
   for (const x of responses) {
     const s = JSON.stringify(x.r.body), ed = x.r.body && x.r.body.edition;
+    if (ed && ed.region === 'KR' && x.api === 'outlook.js' && x.r.body.available !== false) fail(10, `outlook.js · ${x.scene}: 한국판에 15일 전망`);
     if (ed && ed.region === 'KR' && DD_MARK.test(s)) fail(10, `${x.api} · ${x.edition} · ${x.scene}: 한국판 응답에 도일 자료`);
-    if (ed && ['free', 'individual'].includes(ed.plan) && ['today.js', 'deal.js'].includes(x.api)) {
+    if (ed && ['free', 'individual'].includes(ed.plan) && ['today.js', 'deal.js', 'outlook.js'].includes(x.api)) {
       if ((x.r.body.period_cards || []).some((c) => PRO_CATS.has(c.category))) fail(10, `${x.api} · ${x.scene}: ${ed.plan} 등급에 프로 전용 카드(도일 · 농산물 · 동아시아)`);
+      if (x.api === 'outlook.js' && (x.r.body.days || x.r.body.runs)) fail(10, `outlook.js · ${x.scene}: ${ed.plan} 등급에 15일 전망 자료`);
       if (x.api === 'deal.js' && x.r.body.current && x.r.body.definition && x.r.body.definition.tier === 'pro') fail(10, `deal.js · ${x.scene}: ${ed.plan} 등급에 프로 전용 자세히`);
     }
   }

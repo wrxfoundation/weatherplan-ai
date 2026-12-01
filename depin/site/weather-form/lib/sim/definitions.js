@@ -145,8 +145,8 @@ const extraEvid = (loc) => (cropOf(loc) ? [CROP_EVID] : []).concat(STN_UNVERIFIE
 const cropOf = (loc) => (CROPS[loc] ? CROP_LABEL[CROPS[loc]] : null);
 const SLUG = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
 const KIND = { hdd: { ko: '난방 도일(HDD)', en: 'Heating degree days (HDD)' }, cdd: { ko: '냉방 도일(CDD)', en: 'Cooling degree days (CDD)' }, tdd: { ko: '총 도일(HDD+CDD)', en: 'Total degree days (HDD+CDD)' }, gdd: { ko: '생육 도일(GDD)', en: 'Growing degree days (GDD)' } };
-const PER = { week: { ko: '주(월~일)', en: 'week (Mon–Sun)' }, month: { ko: '달', en: 'month' } };
-const SIZE = { week: { bin_width: 10, cdf_step: 2, tolerance: 10 }, month: { bin_width: 25, cdf_step: 5, tolerance: 25 } };
+const PER = { week: { ko: '주(월~일)', en: 'week (Mon–Sun)' }, month: { ko: '달', en: 'month' }, d15: { ko: '앞으로 15일', en: 'next 15 days' } };
+const SIZE = { week: { bin_width: 10, cdf_step: 2, tolerance: 10 }, month: { bin_width: 25, cdf_step: 5, tolerance: 25 }, d15: { bin_width: 25, cdf_step: 5, tolerance: 25 } };
 const DD_EVID = [
   E('하루 도일: HDD = max(0, 65°F − 하루 평균), CDD = max(0, 하루 평균 − 65°F)', 'Daily degree days: HDD = max(0, 65°F − daily mean), CDD = max(0, daily mean − 65°F)', 'unverified'),
   E('하루 평균 = 기후보고(CLI)의 하루 최고 · 최저 평균(지방표준시 하루)', 'Daily mean = average of the CLI daily high and low (local standard time day)', 'unverified'),
@@ -187,6 +187,8 @@ module.exports.push(
   multi('us6-gas-hdd-week', 'hdd', 'week', GAS_W, '가스 소비 가중 HDD · 주', 'Gas-consumption-weighted HDD · week', 'gas'),
   multi('us6-gas-hdd-month', 'hdd', 'month', GAS_W, '가스 소비 가중 HDD · 달', 'Gas-consumption-weighted HDD · month', 'gas'),
   multi('us6-power-tdd-month', 'tdd', 'month', POW_W, '전력 수요 가중 총 도일 · 달', 'Power-demand-weighted total degree days · month', 'power'),
+  // 앞으로 15일 가스 소비 가중 HDD — 하루 네 번(예보 모델이 도는 때마다) 낸다. 「15일 전망」 화면(gas.html)의 자료
+  multi('us6-gas-hdd-15d', 'hdd', 'd15', GAS_W, '가스 소비 가중 HDD · 앞으로 15일', 'Gas-consumption-weighted HDD · next 15 days', 'gas'),
 );
 
 // ── 동아시아 도일(기준 18°C, 하루 평균 = 기상청 일 최고 · 최저 평균) · 농산물(남반구 여름 산지) · 강수 · 적설 ──

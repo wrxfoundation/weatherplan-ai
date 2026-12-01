@@ -649,3 +649,24 @@ body[data-page="deal"] main{padding-top:0}
 /* 도시 한눈에 줄 머리: 한 줄로(좁은 타일에서 아이콘만 윗줄에 남던 것) */
 .tile-row .lbl{flex-wrap:nowrap;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile-row>span:first-child{min-width:0}
+/* 15일 전망(가스 소비 가중 도일): 날짜별 막대 + 평년 가로선 + 지난 발행 점 */
+.gchart{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:6px;height:200px;align-items:stretch;border-bottom:1px solid var(--axis);margin-top:6px}
+.gcol{position:relative;min-width:0}
+.gcol .gb{position:absolute;left:0;right:0;bottom:0;border-radius:3px 3px 0 0;background:var(--accent);border:.7px solid color-mix(in srgb,var(--accent) 95%,#000);border-bottom:0;box-sizing:border-box}
+.gcol.w2 .gb{background:color-mix(in srgb,var(--accent) 38%,transparent);border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+.gcol .gn{position:absolute;left:-3px;right:-3px;height:2px;background:var(--fg);border-radius:1px;transform:translateY(1px)}
+.gcol .gp{position:absolute;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--panel);border:1.5px solid var(--s2);transform:translateY(3.5px)}
+.gcol b{position:absolute;left:0;right:0;top:0;text-align:center;font-size:var(--t-tag);font-weight:650;color:var(--muted);font-variant-numeric:tabular-nums}
+.glabels{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:6px;font-size:var(--t-tag);color:var(--faint);text-align:center;margin-top:4px;font-variant-numeric:tabular-nums}
+.dlegend .k.n{background:var(--fg);height:2px;width:14px;border-radius:1px}
+.dlegend .k.p{background:var(--panel);border:1.5px solid var(--s2);width:7px;height:7px;border-radius:50%}
+#gas-days tr.wsep td{border-top:2px solid var(--line-2)}
+#gas-days td,#gas-runs td{white-space:nowrap}
+#gas-tiles span br+*{display:inline}
+#gas-tiles>div>span:last-child{line-height:1.5;text-align:center}
+@media (max-width:760px){.gchart{gap:3px;height:160px}.glabels{gap:3px}.glabels span:nth-child(even){visibility:hidden}.gcol b{display:none}}
+@media (max-width:760px){table.gt{font-size:var(--t-xs)}table.gt th,table.gt td{padding:7px 8px}}
+/* 막대는 0 쪽으로 갈수록 투명하게(12/1 운영자) — 세로 막대는 아래로, 가로 막대는 왼쪽으로. 색과 무관하게 가리개로 처리 */
+.mbars i,.dbars i,.gcol .gb{-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.18) 0%,rgba(0,0,0,.75) 55%,#000 100%);mask-image:linear-gradient(to top,rgba(0,0,0,.18) 0%,rgba(0,0,0,.75) 55%,#000 100%)}
+.bline .bar i{-webkit-mask-image:linear-gradient(to right,rgba(0,0,0,.18) 0%,rgba(0,0,0,.75) 55%,#000 100%);mask-image:linear-gradient(to right,rgba(0,0,0,.18) 0%,rgba(0,0,0,.75) 55%,#000 100%)}
+@media print{.mbars i,.dbars i,.gcol .gb,.bline .bar i{-webkit-mask-image:none;mask-image:none}}

@@ -518,9 +518,36 @@ function plans(ctx) {
   };
 }
 
+// 15일 전망(가스 소비 가중 난방 도일) — 날짜별 예보 평균 · 평년 · 지난 발행 대비, 15일 합계 분포, 발행마다 변화.
+// 날씨 지표 그대로(정산지수 · 계약 가치로 바꾸지 않는다). 프로 등급부터 · 한국판은 KR_DEGREE_DAY 가 켜져야(도일 정의가 걸러지면 available:false)
+function outlook(ctx) {
+  const { iss, defs } = index(ctx), list = defs.filter((d) => d.period === 'd15');
+  if (!list.length) return { available: false };
+  if (!ddOpen(ctx)) return { available: true, locked: { reason: { ko: '도일 · 날씨 지수는 프로 등급부터 열립니다.', en: 'Degree days and indices open from the Pro plan.' } } };
+  const d = list.find((x) => x.id === ctx.q.def) || list[0];
+  const mine = iss.filter((i) => i.definition_id === d.id && Date.parse(i.issued_at) <= ctx.now).sort((a, b) => (a.issued_at < b.issued_at ? -1 : 1));
+  if (!mine.length) return { available: true, empty: true };
+  const r1 = (x) => Math.round(x * 10) / 10, daysOf = (i) => (i.method && i.method.daily) || [], sum = (a, k) => r1(a.reduce((s, x) => s + x[k], 0));
+  const diffCommon = (a, b) => { const pm = new Map(daysOf(b).map((x) => [x.date, x.value])), cm = daysOf(a).filter((x) => pm.has(x.date)); return { days: cm.length, total: r1(cm.reduce((s, x) => s + x.value - pm.get(x.date), 0)) }; };
+  const cur = mine[mine.length - 1], prev = mine[mine.length - 2] || null, pm = prev ? new Map(daysOf(prev).map((x) => [x.date, x.value])) : new Map();
+  const days = daysOf(cur).map((x, k) => ({ date: x.date, day: k + 1, value: x.value, normal: x.normal, vs_normal: r1(x.value - x.normal), prev: pm.has(x.date) ? pm.get(x.date) : null, change: pm.has(x.date) ? r1(x.value - pm.get(x.date)) : null }));
+  const part = (a, b) => { const s = days.slice(a, b); return { from: s[0].date, to: s[s.length - 1].date, value: sum(s, 'value'), normal: sum(s, 'normal') }; };
+  const base = Math.max(0, mine.length - 12);
+  const runs = mine.slice(base).map((i, k) => { const ds = daysOf(i), tot = sum(ds, 'value'), nor = sum(ds, 'normal'), p = mine[base + k - 1];
+    return { issued_at: i.issued_at, from: i.period.start, to: i.period.end, total: tot, normal: nor, vs_normal: r1(tot - nor), change: p ? diffCommon(i, p) : null, q10: i.quantiles.q10, q90: i.quantiles.q90 }; }).reverse();
+  const cell = cells(ctx, 'all').find((c) => c.definition_id === d.id) || null;
+  const total = sum(days, 'value'), normal = sum(days, 'normal');
+  return { available: true, definition: defView(d), issued_at: cur.issued_at, period: cur.period, unit: d.unit,
+    total: { mean: total, normal, vs_normal: r1(total - normal), vs_normal_pct: normal > 0 ? Math.round(((total - normal) / normal) * 1000) / 10 : null, q10: cur.quantiles.q10, q50: cur.quantiles.q50, q90: cur.quantiles.q90 },
+    change: prev ? Object.assign({ prev_issued_at: prev.issued_at }, diffCommon(cur, prev)) : null,
+    week1: part(0, 7), week2: part(7, days.length), days, runs,
+    bins: cur.bins.map((b) => ({ p: b.p, text: binLabel(b, d.unit) })),
+    score: cell ? { bss: cell.bss, n: cell.n, periods: cell.periods || null, signal: cell.signal } : null, sample_data: !!cur.sample_data, issues: mine.length };
+}
+
 function session(ctx) {
-  return { residence: ctx.residence, regions: ['KR', 'US', 'EU', 'SG', 'OTHER'], plan_keys: ctx.cfg.PLANS.map((p) => p.key), degree_day_screen: false,
+  return { residence: ctx.residence, regions: ['KR', 'US', 'EU', 'SG', 'OTHER'], plan_keys: ctx.cfg.PLANS.map((p) => p.key), degree_day_screen: index(ctx).defs.some((d) => d.period === 'd15'),
     internal_kpi: ctx.cfg.EDITION === 'internal' && ctx.admin && !ctx.preview };
 }
 
-module.exports = { deal, cdfAt, binFromCdf, today, registry, scorecard, archive, kpi, plans, session, totals, status, cells, defView, binLabel, freeCities, index, latestCycles };
+module.exports = { outlook, deal, cdfAt, binFromCdf, today, registry, scorecard, archive, kpi, plans, session, totals, status, cells, defView, binLabel, freeCities, index, latestCycles };

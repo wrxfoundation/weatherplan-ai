@@ -16,6 +16,7 @@ const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden=
 
 const NAV = [
   ['index', 'today', L('오늘', 'Today')],
+  ['gas', 'energy', L('15일 전망', '15-day outlook')],
   ['guide', 'guide', L('활용 가이드', 'How to use')],
   ['scorecard', 'score', L('성적표', 'Scorecard')],
   ['registry', 'rules', L('관측 정의', 'Definitions')],
@@ -183,6 +184,13 @@ const PAGES = {
     panel('kpi-dd', 'target', L('기간 합계(도일 · 강수량 · 적설 · 지수)', 'Period totals'), `<div class="table-wrap"><table id="k-dd" class="stack"><thead></thead><tbody></tbody></table></div>`) +
     panel('kpi-cycle', 'clock', L('발행 시각별 — 기온 · 오늘과 내일', 'By issue time — temperature, today and tomorrow'), `<div class="table-wrap"><table id="k-cycle" class="stack"><thead></thead><tbody></tbody></table></div><p class="say" id="k-cycle-say" style="font-size:var(--t-xs)"></p>`) +
     panel('kpi-notes', 'info', L('읽는 법', 'How to read'), `<ul class="say" id="k-notes" style="padding-left:20px"></ul>`)],
+  gas: [{ ko: '15일 전망', en: '15-day outlook' }, `<section class="dband"><span class="dband-map" aria-hidden="true"></span><p class="crumb"><a href="./">← ${L('오늘의 확률지', 'Today’s probabilities')}</a></p><div id="gas-head"></div></section>
+    <div class="statband" id="gas-tiles"></div>` +
+    panel('g-days', 'score', L('날짜별 — 예보 · 평년 · 지난 발행', 'By day — forecast, normal, previous issue'), `<div class="gchart" id="gas-chart"></div><div class="glabels" id="gas-labels"></div><p class="dlegend" id="gas-legend"></p>
+      <div class="table-wrap" style="margin-top:10px"><table id="gas-days" class="gt"><thead></thead><tbody></tbody></table></div>`, 'g-days-sum') +
+    panel('g-runs', 'clock', L('발행마다 변화', 'Change by issue'), `<div class="table-wrap"><table id="gas-runs" class="gt"><thead></thead><tbody></tbody></table></div><p class="say" id="gas-runs-say" style="font-size:var(--t-xs)"></p>`) +
+    panel('g-bins', 'rules', L('15일 합계 — 구간별 확률', '15-day total — probability by range'), `<div id="gas-bins"></div>`) +
+    panel('g-notes', 'info', L('읽는 법', 'How to read'), `<ul class="say" id="gas-notes" style="padding-left:20px"></ul>`)],
   guide: [{ ko: '활용 가이드', en: 'How to use' }, `<div class="page-h ghead"><p class="kicker">${L('활용 가이드 · 예시 화면은 시뮬레이션 자료', 'How to use · example screens use simulated data')}</p>
     <h1>${L('<em>3분</em>이면 읽는 법을 익힙니다', 'Learn to read it in <em>3 minutes</em>')}</h1>
     <p class="say">${L('이 서비스는 「판정 자료가 찍을 숫자 하나」에 대해 구간별 확률을 냅니다. 아래 예시를 따라 하면 카드 고르기부터 구간 확률 계산 · 판정 규칙 확인 · 성적 확인까지 한 번에 익힐 수 있습니다. 판단과 그 결과는 이용자 본인의 몫입니다.',

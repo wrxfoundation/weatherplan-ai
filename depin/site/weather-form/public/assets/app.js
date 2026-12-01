@@ -41,6 +41,18 @@
     axisBins: { ko: '눈금 = 구간 시작값({w} 폭) · ≤ 아래 끝 · + 그 이상', en: 'Tick = range start ({w} wide) · ≤ lower tail · + and above' },
     axisTh: { ko: '막대 = 그 값 이상일 확률', en: 'Bar = probability of at or above that value' },
     k_legend: { ko: '작은 줄 = 가장 높은 구간 · ±1 구간 · 80% 범위 포함 · 원본의 가장 높은 구간', en: 'Small line = top range · ±1 range · 80% coverage · raw top range' },
+    cur_d15: { ko: '앞으로 15일', en: 'Next 15 days' }, next_d15: { ko: '앞으로 15일', en: 'Next 15 days' },
+    gasNA: { ko: '이 판에서는 15일 전망을 싣지 않습니다.', en: 'The 15-day outlook is not available in this edition.' }, gasPlans: { ko: '요금제 보기', en: 'See plans' },
+    gasKick: { ko: '가스 소비 가중 난방 도일 · 앞으로 15일 · 하루 네 번 발행', en: 'Gas-weighted heating degree days · next 15 days · four issues a day' }, gasTot: { ko: '15일 합계', en: '15-day total' },
+    gasPrev: { ko: '지난 발행보다(겹치는 {n}일)', en: 'vs previous issue ({n} common days)' }, gasNorm: { ko: '평년', en: 'Normal' }, gasVsN: { ko: '평년 대비', en: 'vs normal' },
+    gasW1: { ko: '1주차(1~7일)', en: 'Week 1 (days 1–7)' }, gasW2: { ko: '2주차(8~15일)', en: 'Week 2 (days 8–15)' }, gasRange: { ko: '합계 80% 범위', en: '80% range of the total' }, gasMed: { ko: '합계 중앙값', en: 'Median of the total' },
+    gasDate: { ko: '날짜', en: 'Date' }, gasFc: { ko: '예보 평균', en: 'Forecast mean' }, gasChg: { ko: '지난 발행 대비', en: 'vs previous issue' }, gasIssued: { ko: '발행 시각', en: 'Issued' }, gasWin: { ko: '대상 15일', en: '15-day window' },
+    gasLgF: { ko: '예보 평균(1주차 진하게 · 2주차 옅게)', en: 'Forecast mean (week 1 dark, week 2 light)' }, gasLgN: { ko: '평년', en: 'Normal' }, gasLgP: { ko: '지난 발행', en: 'Previous issue' },
+    gasRunsSay: { ko: '「지난 발행 대비」는 두 발행에 함께 든 날만 견준 합계 차이입니다(창이 하루 밀리면 새로 들어온 날은 뺍니다).', en: '“vs previous issue” compares only the days both issues cover (when the window moves a day, the new day is left out).' },
+    gasN1: { ko: '날씨 지표 그대로입니다 — 정산지수 · 계약 가치 · 가격으로 바꾸지 않습니다.', en: 'Weather figures only — never converted to a settlement index, contract value or price.' },
+    gasN2: { ko: '도일 = max(0, 65°F − 하루 평균). 6개 도시를 가스 소비 비중으로 가중합니다 — 지금 가중치는 예시입니다.', en: 'Degree days = max(0, 65°F − daily mean), weighted across six cities by gas consumption share — the current weights are examples.' },
+    gasN3: { ko: '날짜별 값은 예보 하루 평균으로 센 근사입니다. 15일 합계의 확률은 아래 구간별 확률과 80% 범위가 정본입니다.', en: 'Daily values are an approximation from the forecast daily mean. For the 15-day total, the range probabilities and 80% range are the reference.' },
+    gasN4: { ko: '평년 = 같은 날짜의 기후 평년으로 센 값. 2주차는 1주차보다 범위가 넓습니다.', en: 'Normal = the same dates under climatology. Week 2 is less certain than week 1.' }, gasFull: { ko: '확률표 자세히(성적 · 발행 기록)', en: 'Full sheet (skill and issue log)' },
     cur_week: { ko: '이번 주', en: 'This week' }, next_week: { ko: '다음 주', en: 'Next week' }, cur_month: { ko: '이번 달', en: 'This month' }, next_month: { ko: '다음 달', en: 'Next month' },
     obsDays: { ko: '관측 {o}일 · 남은 {r}일', en: '{o} days observed · {r} to go' }, exWeights: { ko: '예시 가중치', en: 'Example weights' }, ddLocked: { ko: '도일 · 날씨 지수(가스 소비 가중 HDD · 전력 수요 가중 도일 포함)는 프로 등급부터 열립니다.', en: 'Degree days and weighted indices open from the Pro plan.' },
     period: { ko: '기간', en: 'Period' }, comps: { ko: '구성 지점 · 가중치', en: 'Components · weights' }, baseT: { ko: '기준 온도', en: 'Base temperature' }, ddNote: { ko: '날씨 지표 그대로입니다 — 정산지수 · 계약 가치로 바꾸지 않습니다.', en: 'Weather figure only — not converted to any settlement index or contract value.' },
@@ -228,6 +240,7 @@
     var brand = !ed.brand ? t('noName') : ed.brand === '날씨예측 에이전트' && LANG === 'en' ? 'Weather Forecast Agent' : ed.brand;
     $$('[data-brand]').forEach(function (el) { el.textContent = brand; });
     $$('[data-operator]').forEach(function (el) { el.textContent = ed.operator || t('noOp'); });
+    if (s && s.degree_day_screen === false) $$('#chapters a[href="gas.html"]').forEach(function (a) { a.hidden = true; });      // 이 판에 도일이 없으면(한국판 등) 메뉴에서도 뺀다
     document.title = document.title.split(' · ')[0] + ' · ' + brand;
     var bands = '';
     if (ed.sample_data) bands += '<div class="band sample" role="note">' + esc(t('sample')) + '</div>';
@@ -784,6 +797,49 @@
     load();
   }
 
+  // ── 15일 전망(가스 소비 가중 난방 도일) ──
+  function renderGas() {
+    api('/api/outlook').then(function (d) {
+      var head = $('#gas-head'), hideAll = function () { $$('.panel').forEach(function (p) { p.hidden = true; }); $('#gas-tiles').hidden = true; };
+      if (!d.available) { head.innerHTML = '<p class="notice">' + esc(t('gasNA')) + '</p>'; hideAll(); $$('#chapters a[href="gas.html"]').forEach(function (x) { x.hidden = true; }); return; }
+      if (d.locked || d.empty) { head.innerHTML = '<p class="notice">' + esc(d.locked ? t(d.locked.reason) : t('none')) + (d.locked ? ' <a href="plans.html">' + esc(t('gasPlans')) + '</a>' : '') + '</p>'; hideAll(); return; }
+      var df = d.definition, U = ' ' + d.unit, loc = LANG === 'ko' ? 'ko-KR' : 'en-US';
+      var n1 = function (v) { return (Math.round(v * 10) / 10).toLocaleString(loc, { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }, n0 = function (v) { return Math.round(v).toLocaleString(loc); };
+      var sg = function (v, f) { return (v > 0 ? '+' : v < 0 ? '−' : '') + (f || n1)(Math.abs(v)); }, ar = function (v) { return v > 0 ? '▲ ' : v < 0 ? '▼ ' : ''; };
+      var T = d.total, ch = d.change;
+      document.title = t('gasTot') + ' · ' + document.title.split(' · ').pop();
+      head.innerHTML = '<div class="dhead"><span class="code lg" aria-hidden="true">US6</span><div><div class="kick">' + ico('flame') + esc(t('gasKick')) + '</div><h1>' + esc(t(df.city)) + ' · ' + esc(fmtDay(d.period.start)) + '–' + esc(fmtDay(d.period.end)) + ' ' + esc(t('gasTot')) + '</h1><div class="deal-s">' + esc(t(df.line)) + '</div>' +
+        '<p class="mc-chips"><span class="chip">' + esc(t('exWeights')) + '</span>' + (df.components || []).map(function (c) { return '<span class="chip">' + esc(t(c.city)) + ' ' + Math.round(c.weight * 100) + '%</span>'; }).join('') + '</p></div>' +
+        '<span class="dh-m" aria-hidden="true"><img src="assets/img/cat/energy.webp" alt="" decoding="async"></span></div>' +
+        '<div class="stat-row"><div class="stat"><div class="v">' + esc(n1(T.mean) + U) + (ch ? '<span class="delta">' + ar(ch.total) + esc(n1(Math.abs(ch.total)) + U) + ' ' + esc(t('gasPrev', { n: ch.days })) + '</span>' : '') + '</div><div class="l">' + esc(t('gasNorm')) + ' ' + esc(n1(T.normal) + U) + ' · ' + esc(t('gasVsN')) + ' ' + esc(sg(T.vs_normal)) + (T.vs_normal_pct != null ? ' (' + esc(sg(T.vs_normal_pct)) + '%)' : '') + '</div></div>' +
+        '<div class="stat"><div class="l">' + esc(t('issued')) + ' ' + esc(fmtAt(d.issued_at, df.utc_offset_hours, df.country)) + '</div><div class="l">' + esc(t('gasRange')) + ' ' + esc(n1(T.q10)) + '–' + esc(n1(T.q90) + U) + '</div></div>' +
+        (d.score ? '<div class="stat">' + sig(d.score.signal) + ' <span class="l num">BSS ' + f2(d.score.bss) + ' · ' + esc(t('samples')) + ' ' + d.score.n + '</span> ' + help('bss') + '</div>' : '') + (d.sample_data ? '<span class="chip">' + esc(t('sampleNums')) + '</span>' : '') + '</div>';
+      var cell = function (i, big, lbl, sub) { return '<div><span class="sb-i">' + ico(i) + '</span><b>' + esc(big) + '</b><span>' + esc(lbl) + (sub ? '<br>' + esc(sub) : '') + '</span></div>'; };
+      var wk = function (w) { return t('gasNorm') + ' ' + n0(w.normal) + ' · ' + sg(w.value - w.normal, n0); };
+      $('#gas-tiles').innerHTML = cell('score', n0(T.q50), t('gasMed'), n0(T.q10) + '–' + n0(T.q90) + U) + cell('today', n0(d.week1.value), t('gasW1'), wk(d.week1)) + cell('clock', n0(d.week2.value), t('gasW2'), wk(d.week2)) + cell('target', sg(T.vs_normal_pct == null ? 0 : T.vs_normal_pct) + '%', t('gasVsN'), sg(T.vs_normal, n0) + U);
+      // 날짜별 막대: 예보 평균(막대) · 평년(가로선) · 지난 발행(점)
+      var mx = Math.max.apply(null, d.days.map(function (x) { return Math.max(x.value, x.normal, x.prev || 0); }).concat([1])) * 1.2, pc = function (v) { return Math.max(0, Math.min(100, v / mx * 100)).toFixed(1) + '%'; };
+      $('#gas-chart').setAttribute('role', 'img'); $('#gas-chart').setAttribute('aria-label', d.days.map(function (x) { return fmtDay(x.date) + ' ' + n1(x.value); }).join(', '));
+      $('#gas-chart').innerHTML = d.days.map(function (x) { return '<div class="gcol' + (x.day > 7 ? ' w2' : '') + '" title="' + esc(fmtDay(x.date) + ' · ' + n1(x.value) + U + ' · ' + t('gasNorm') + ' ' + n1(x.normal)) + '"><i class="gb" style="height:' + pc(x.value) + '"></i><i class="gn" style="bottom:' + pc(x.normal) + '"></i>' + (x.prev != null ? '<i class="gp" style="bottom:' + pc(x.prev) + '"></i>' : '') + '<b>' + n0(x.value) + '</b></div>'; }).join('');
+      $('#gas-labels').innerHTML = d.days.map(function (x) { return '<span>' + esc(fmtDay(x.date)) + '</span>'; }).join('');
+      $('#gas-legend').innerHTML = '<span class="k o"></span>' + esc(t('gasLgF')) + ' <span class="k n"></span>' + esc(t('gasLgN')) + ' <span class="k p"></span>' + esc(t('gasLgP'));
+      $('#g-days-sum').textContent = d.issues + t('issuesN');
+      var c1 = [t('gasDate'), t('gasFc'), t('gasNorm'), t('gasVsN'), t('gasChg')];
+      $('#gas-days thead').innerHTML = '<tr>' + c1.map(function (c, k) { return '<th' + (k ? ' class="n"' : '') + '>' + esc(c) + '</th>'; }).join('') + '</tr>';
+      $('#gas-days tbody').innerHTML = d.days.map(function (x) { var v = [fmtDay(x.date) + (x.day === 8 ? ' · ' + t('gasW2').split('(')[0] : ''), n1(x.value), n1(x.normal), sg(x.vs_normal), x.change == null ? '—' : sg(x.change)];
+        return '<tr' + (x.day === 8 ? ' class="wsep"' : '') + '>' + v.map(function (c, k) { return '<td data-l="' + esc(c1[k]) + '" class="num' + (k ? ' n' : '') + '">' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('');
+      var c2 = [t('gasIssued'), t('gasWin'), t('gasTot'), t('gasVsN'), t('gasChg'), t('gasRange')];
+      $('#gas-runs thead').innerHTML = '<tr>' + c2.map(function (c, k) { return '<th' + (k > 1 ? ' class="n"' : '') + '>' + esc(c) + '</th>'; }).join('') + '</tr>';
+      $('#gas-runs tbody').innerHTML = d.runs.map(function (r) { var v = [fmtAt(r.issued_at, df.utc_offset_hours, df.country), fmtDay(r.from) + '–' + fmtDay(r.to), n1(r.total), sg(r.vs_normal), r.change ? ar(r.change.total) + n1(Math.abs(r.change.total)) : '—', n0(r.q10) + '–' + n0(r.q90)];
+        return '<tr>' + v.map(function (c, k) { return '<td data-l="' + esc(c2[k]) + '" class="num' + (k > 1 ? ' n' : '') + '">' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('');
+      $('#gas-runs-say').textContent = t('gasRunsSay');
+      var top = 0; d.bins.forEach(function (b, k) { if (b.p > d.bins[top].p) top = k; });
+      $('#gas-bins').innerHTML = '<div class="btable">' + d.bins.map(function (b, k) { return '<div class="bline' + (k === top ? ' top' : '') + '"><span>' + esc(t(b.text)) + '</span><span class="bar"><i style="width:' + Math.round(b.p * 100) + '%"></i></span><span class="pv">' + pctS(b.p) + '</span><span class="dv"></span></div>'; }).join('') + '</div>' +
+        '<p class="say" style="margin-top:12px"><a href="' + esc(dealUrl(df.id, d.period.end)) + '">' + esc(t('gasFull')) + '</a></p>';
+      $('#gas-notes').innerHTML = ['gasN1', 'gasN2', 'gasN3', 'gasN4'].map(function (k) { return '<li>' + esc(t(k)) + '</li>'; }).join('');
+    }).catch(function (e) { fail($('#gas-head'), e); });
+  }
+
   // ── 요금제 ──
   function renderPlans() {
     api('/api/plans').then(function (d) {
@@ -869,7 +925,7 @@
       header(ED, s);
       if (!s.residence.declared) residenceDialog(false);
       var pg = document.body.dataset.page;
-      ({ index: renderHome, deal: renderDeal, registry: renderRegistry, scorecard: renderScorecard, archive: renderArchive, plans: renderPlans, kpi: renderKpi }[pg] || function () {})();
+      ({ index: renderHome, deal: renderDeal, registry: renderRegistry, scorecard: renderScorecard, archive: renderArchive, plans: renderPlans, kpi: renderKpi, gas: renderGas }[pg] || function () {})();
     }).catch(function (e) { fail($('#main .wrap'), e); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
