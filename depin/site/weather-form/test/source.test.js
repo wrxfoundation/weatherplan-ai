@@ -81,4 +81,12 @@ test('케이웨더 날씨 API 연결: 모델 셋을 정시로 맞춰 평균 · �
   assert.match(K.pointUrl('ifs', 40.78, -73.97), /^https:\/\/apigw\.kweather\.co\.kr\/kw-point-ifs\?lat=40\.78&lon=-73\.97$/);
   assert.strictEqual(K.headers('k')['Kweather-Api-Key'], 'k');
   assert.deepStrictEqual(K.seriesOf({ timelines: { hourly: [{ time: '2026-12-01T00:00:00Z', temperature: 3.2, precipitationProbability: 40 }] } })[0], { t: t0, temperature: 3.2, pop: 0.4, precip: null });
+  // 포인트 예보 문서의 꼴: tm 은 timeZone(9 = 한국 시간) 기준 YYYYMMDDHH
+  const doc = { error: '0', message: '정상', data: { timeZone: 9, tm: ['2026093021', '2026100103', '2026100109', '2026100115', '2026100121', '2026100203'], tmp: [19.8, 15.3, 16.6, 22.1, 15.1, 10.3], apcp: [0, 0, 0, 0, 0, 0] } };
+  const sr = K.seriesOf(doc);
+  assert.strictEqual(sr.length, 6);
+  assert.strictEqual(new Date(sr[0].t).toISOString(), '2026-09-30T12:00:00.000Z');
+  assert.strictEqual(sr[3].temperature, 22.1);
+  assert.deepStrictEqual(K.dailyMeans(sr, 9).map((x) => x.date + ':' + x.mean), ['2026-10-01:17.27']);      // 10/1(한국 시간) 네 값의 평균 — 값이 모자란 날은 뺀다
+  assert.strictEqual(K.MODELS['fcn3-gfs'].days, 60);
 });
