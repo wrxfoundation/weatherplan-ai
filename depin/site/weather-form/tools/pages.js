@@ -104,7 +104,8 @@ const gfig = (n, w, h, ko, en) => `<figure class="gfig"><img class="tl-l" src="a
 const ph = (h1, say) => `<div class="page-h"><h1>${h1}</h1>${say ? `<p class="say">${say}</p>` : ''}</div>`;
 
 const PAGES = {
-  index: [{ ko: '오늘', en: 'Today' }, `<section class="hero2" aria-labelledby="hero-h">
+  index: [{ ko: '오늘', en: 'Today' }, `<section class="hero2 full" aria-labelledby="hero-h">
+      <div class="h2-bg" aria-hidden="true"><img class="tl-l" src="assets/img/hero-bg-light.webp" alt="" width="1344" height="576" decoding="async" fetchpriority="high"><img class="tl-d" src="assets/img/hero-bg-dark.webp" alt="" width="1344" height="576" decoding="async"></div>
       <div class="h2-txt">
         <p class="kicker">${L('확률 예보 · 정보 제공 전용', 'Probability forecasts · information only')}</p>
         <h1 id="hero-h">${L('<em>판정 기준</em>으로 보는<br>날씨 확률', 'Weather probabilities<br><em>by the reporting rule</em>')}</h1>
@@ -112,7 +113,7 @@ const PAGES = {
           'Range probabilities for the one number each reporting source will print. Open a card for the probability flow, a range calculator, the reporting rules and past skill.')}</p>
         <div class="h2-cta"><a class="btn primary lg" href="#browse">${L('확률표 둘러보기', 'Browse probability sheets')}${ico('arrow')}</a><a class="btn ghost lg" href="scorecard.html">${L('공개 성적표', 'Public scorecard')}${ico('arrow')}</a></div>
       </div>
-      <div class="h2-media"><span class="orb a" aria-hidden="true"></span><span class="orb b" aria-hidden="true"></span><img class="h2-obj" src="assets/img/station.webp" alt="" width="747" height="760" decoding="async"><div class="h2-float" id="feat" aria-live="polite"></div></div>
+      <div class="h2-side"><div class="h2-float" id="feat" aria-live="polite"></div></div>
     </section>
     <div class="statband" id="statband"></div>
     <section class="howto" aria-labelledby="howto-h"><h2 id="howto-h" class="h-sm">${ico('book')}${L('처음이라면 — 이렇게 써 보세요', 'First time? Try this')}</h2>
