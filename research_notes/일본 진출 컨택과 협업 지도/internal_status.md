@@ -32,3 +32,4 @@
 ## 정정 (12/1 XRPL Japan 조사 결과 — `xrpl_japan_history.md`)
 - 위 「해커톤 DID 트랙 · 1,000 XRP · 50,000 XAH」는 틀림: 1,000 XRP 는 Deep 트랙 상금, XAH 는 행사 · 보도 페이지 기준 100,000(50,000 은 영문 Notion 검색 요약만). DID 는 다른 해커톤(IIT Bombay · 리플 대학 프로그램).
 - 「XRP Spaces」는 수상작이 아니라 결선 진출작. 만든 @nabe3_m 은 지금 XRPL Japan Tech Lead(내부 사람).
+- (12/1 멤버 조사 보강) 「XRP Spaces」: 행사 당일 기사 = 결선작, Nabe3 본인 소개 = 우승 → 「수상작 아님」도 단정하지 않고 「수상 발표 원문 미열람」으로 둔다. Nabe3 = Mitsutoshi Watanabe 는 본인 등록 Luma 프로필로 확인.
