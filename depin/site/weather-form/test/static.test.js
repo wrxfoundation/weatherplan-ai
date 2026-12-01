@@ -32,7 +32,11 @@ test('약관: 고의 · 중과실 면책 조항 없음', () => {
 test('시뮬레이션 자료: 기온 여섯 · 도일 스물셋 · 강수 · 적설(한국 지점 없음) · 근거 표기 · 예시 표시 · 기준선을 발행 때 고정', () => {
   const a = require('../lib/adapter/sim');
   const d = a.definitions();
-  assert.deepStrictEqual(d.filter((x) => ['tmax', 'tmin'].includes(x.variable)).map((x) => x.id), ['nyc-knyc-tmax-cli', 'nyc-knyc-tmin-cli', 'nyc-klga-tmax-hourly', 'nyc-grid-tmax-rtma', 'msp-kmsp-tmin-cli', 'par-lfpb-tmax-hourly']);
+  const temps = d.filter((x) => ['tmax', 'tmin'].includes(x.variable));
+  assert.deepStrictEqual(temps.map((x) => x.id).slice(0, 6), ['nyc-knyc-tmax-cli', 'nyc-knyc-tmin-cli', 'nyc-klga-tmax-hourly', 'nyc-grid-tmax-rtma', 'msp-kmsp-tmin-cli', 'par-lfpb-tmax-hourly']);
+  assert.strictEqual(temps.length, 28);
+  // 확대한 도시는 지점 · 규칙 근거가 「확인 필요」로 시작한다
+  assert.ok(temps.slice(6).every((x) => x.evidence[0].status === 'unverified' && x.evidence[1].status === 'unverified'));
   assert.strictEqual(d.filter((x) => x.measurement === 'degree_days').length, 23);
   // 농산물 산지: 옥수수 · 대두 주산지 표시가 모두 붙고, 프로 등급(도일 또는 tier pro)이며, 주산지 근거는 「확인 필요」
   const ag = d.filter((x) => x.category === 'ag');

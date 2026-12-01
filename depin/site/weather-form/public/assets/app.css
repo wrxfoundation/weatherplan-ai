@@ -646,3 +646,6 @@ body[data-page="deal"] main{padding-top:0}
 .statband span:last-child{font-size:var(--t-sm)}
 @media (max-width:760px){.statband b{font-size:calc(28px * var(--fs))}.statband .sb-i .ico{width:24px;height:24px}}
 #ledger-t td:last-child{vertical-align:top;width:34%}#ledger-t td:last-child .mono{word-break:break-all}
+/* 도시 한눈에 줄 머리: 한 줄로(좁은 타일에서 아이콘만 윗줄에 남던 것) */
+.tile-row .lbl{flex-wrap:nowrap;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile-row>span:first-child{min-width:0}

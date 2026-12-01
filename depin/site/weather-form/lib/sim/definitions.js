@@ -277,3 +277,58 @@ module.exports.push(
   // 마투그로수 북부(여름 우기) · 우크라이나 중부 · 중국 동북(지금은 겨울 — 강수만, 생육 도일은 봄부터)
   ...['a904', 'plt33506', 'hrb50953', 'cch54161'].map((loc) => pr({ loc, kind: 'rain', period: 'month', cat: 'ag', tier: 'pro' })),
 );
+
+// ── 기온 도시 확대(12/1 운영자 「시뮬레이션으로 먼저」) ── 하루 기온이 실제로 거래되는 도시들. 지점 · 규칙은 모두 「확인 필요」 — 규칙 원문을 대조하기 전이다.
+// 미국 = 기후보고(CLI) 하루 최고 · 최저(°F 정수, 지방표준시 하루). 미국 밖 = 공항 30분 관측 최고(°C 정수, 공개 METAR 로 대체 채점). 한국 도시는 넣지 않는다.
+const T_LEADS = [0, 1, 2, 3];      // 거래가 몰리는 오늘 ~ 사흘 뒤만
+const usT = (code, loc, v, city, city_ko, station, name, name_ko, std, dst) => ({
+  id: `${code}-${loc}-${v}-cli`, city, city_ko, station, station_name: name, station_name_ko: name_ko, location: loc,
+  variable: v, category: v, unit: 'F', rounding: 'integer', day_window: 'local_standard_time', source_report: 'NWS Daily Climate Report (CLI)',
+  finalized_at_rule: 'first CLI after day end', revision_rule: 'revisions after finalization ignored', revision: 'ignore_after_final', country: 'US', kr_city: false,
+  measurement: v === 'tmax' ? 'official_daily_max' : 'official_daily_min', report_chain: 'F_int', report_minutes: null, model: { subhourly_excess: v === 'tmax' ? 0.75 : 0.55 },
+  scoring_source: { ko: 'NWS 기후보고(CLI) — 공개 자료', en: 'NWS CLI — public' }, proxy: false,
+  presentation: 'bins', bin_width: 2, inner_bins: 6, tolerance: 2, std_utc_offset_hours: std, zone: { std, dst: dst === undefined ? 'US' : dst }, sim_leads: T_LEADS,
+  brief: { ko: `${station} 공식 ${v === 'tmax' ? '최고' : '최저'}(CLI)`, en: `${station} official ${v === 'tmax' ? 'high' : 'low'} (CLI)` },
+  evidence: [
+    E(`지점: ${name_ko}(${station}) — 이 도시의 판정 지점인지 규칙 원문 대조 전`, `Station: ${name} (${station}) — not yet checked against the rule text for this city`, 'unverified'),
+    E(`자료: NWS 기후보고(CLI)의 하루 ${v === 'tmax' ? '최고' : '최저'} · 지방표준시 하루 · 확정 뒤 수정 미반영(뉴욕과 같은 계열로 가정)`, `Source: NWS Daily Climate Report daily ${v === 'tmax' ? 'maximum' : 'minimum'}, local standard time day, revisions after finalization not counted (assumed same family as New York)`, 'unverified'),
+    E(`엔진 가정: 공식 ${v === 'tmax' ? '최고는 정시 관측 최고보다 평균 0.75°F 높다' : '최저는 정시 관측 최저보다 평균 0.55°F 낮다'}`, `Engine assumption: the official ${v === 'tmax' ? 'high averages 0.75°F above the top-of-hour high' : 'low averages 0.55°F below the top-of-hour low'}`, 'opened'),
+  ],
+  history: [],
+});
+const intlT = (code, loc, city, city_ko, station, name, name_ko, country, std, dst) => ({
+  id: `${code}-${loc}-tmax-hourly`, city, city_ko, station, station_name: name, station_name_ko: name_ko, location: loc,
+  variable: 'tmax', category: 'tmax', unit: 'C', rounding: 'integer', day_window: 'local_civil', source_report: `Daily history (${station})`,
+  finalized_at_rule: 'next day first data release', revision_rule: 'revisions before next day first data counted', revision: 'count_before_next_day', country, kr_city: false,
+  measurement: 'hourly_report_max', report_chain: 'C_whole', report_minutes: [0, 30], model: {},
+  scoring_source: { ko: `공개 METAR(${station})로 대체 채점`, en: `Scored on public METAR (${station}) as a stand-in` }, proxy: true,
+  presentation: 'bins', bin_width: 1, inner_bins: 5, tolerance: 1, std_utc_offset_hours: std, zone: { std, dst }, sim_leads: T_LEADS,
+  brief: { ko: `${station} 30분 관측 최고`, en: `${station} half-hourly-report high` },
+  evidence: [
+    E(`지점: ${name_ko}(${station}) — 이 도시의 판정 지점인지 규칙 원문 대조 전`, `Station: ${name} (${station}) — not yet checked against the rule text for this city`, 'unverified'),
+    E('자료: 공항 30분 관측의 하루 최고(°C 정수) · 지방 시각 하루(파리와 같은 계열로 가정)', 'Source: daily maximum of half-hourly airport reports (whole °C), local civil day (assumed same family as Paris)', 'unverified'),
+    E('채점은 공개 METAR 로 대신한다(판정 자료 원본은 라이선스 전이라 쓰지 않는다)', 'Scored on public METAR as a stand-in (the original reporting source is not used before licensing)', 'opened'),
+  ],
+  history: [],
+});
+module.exports.splice(6, 0,
+  usT('chi', 'kmdw', 'tmax', 'Chicago', '시카고', 'KMDW', 'Midway', '미드웨이', -6), usT('chi', 'kmdw', 'tmin', 'Chicago', '시카고', 'KMDW', 'Midway', '미드웨이', -6),
+  usT('mia', 'kmia', 'tmax', 'Miami', '마이애미', 'KMIA', 'Miami Intl', '마이애미 국제공항', -5), usT('mia', 'kmia', 'tmin', 'Miami', '마이애미', 'KMIA', 'Miami Intl', '마이애미 국제공항', -5),
+  usT('lax', 'klax', 'tmax', 'Los Angeles', '로스앤젤레스', 'KLAX', 'Los Angeles Intl', '로스앤젤레스 국제공항', -8), usT('lax', 'klax', 'tmin', 'Los Angeles', '로스앤젤레스', 'KLAX', 'Los Angeles Intl', '로스앤젤레스 국제공항', -8),
+  usT('aus', 'kaus', 'tmax', 'Austin', '오스틴', 'KAUS', 'Austin-Bergstrom', '오스틴 버그스트롬', -6),
+  usT('den', 'kden', 'tmax', 'Denver', '덴버', 'KDEN', 'Denver Intl', '덴버 국제공항', -7),
+  usT('phl', 'kphl', 'tmax', 'Philadelphia', '필라델피아', 'KPHL', 'Philadelphia Intl', '필라델피아 국제공항', -5),
+  usT('hou', 'khou', 'tmax', 'Houston', '휴스턴', 'KHOU', 'Hobby', '하비 공항', -6),
+  usT('phx', 'kphx', 'tmax', 'Phoenix', '피닉스', 'KPHX', 'Sky Harbor', '스카이하버', -7, null),
+  usT('sea', 'ksea', 'tmax', 'Seattle', '시애틀', 'KSEA', 'Seattle-Tacoma', '시애틀 터코마', -8),
+  usT('sfo', 'ksfo', 'tmax', 'San Francisco', '샌프란시스코', 'KSFO', 'San Francisco Intl', '샌프란시스코 국제공항', -8),
+  usT('dca', 'kdca', 'tmax', 'Washington DC', '워싱턴 DC', 'KDCA', 'Reagan National', '레이건 내셔널', -5),
+  usT('las', 'klas', 'tmax', 'Las Vegas', '라스베이거스', 'KLAS', 'Harry Reid Intl', '해리 리드 국제공항', -8),
+  usT('bos', 'kbos', 'tmax', 'Boston', '보스턴', 'KBOS', 'Logan', '로건 공항', -5),
+  usT('atl', 'katl', 'tmax', 'Atlanta', '애틀랜타', 'KATL', 'Hartsfield-Jackson', '하츠필드 잭슨', -5),
+  usT('dfw', 'kdfw', 'tmax', 'Dallas', '댈러스', 'KDFW', 'Dallas/Fort Worth', '댈러스 포트워스', -6),
+  intlT('lon', 'eglc', 'London', '런던', 'EGLC', 'London City', '런던 시티 공항', 'GB', 0, 'EU'),
+  intlT('tyo', 'rjtt', 'Tokyo', '도쿄', 'RJTT', 'Haneda', '하네다', 'JP', 9, null),
+  intlT('muc', 'eddm', 'Munich', '뮌헨', 'EDDM', 'Munich', '뮌헨 공항', 'DE', 1, 'EU'),
+  intlT('yyz', 'cyyz', 'Toronto', '토론토', 'CYYZ', 'Pearson', '피어슨 공항', 'CA', -5, 'US'),
+);

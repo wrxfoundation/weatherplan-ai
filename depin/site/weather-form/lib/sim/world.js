@@ -34,6 +34,21 @@ const REGIONS = {
   plt: { unit: 'C', zone: { std: 2, dst: 'EU' }, lon: 34.5, clim: { mean: 8.0, amp: 13.0, peak: 200, diurnal: 4.5 }, anom_sd: 4.0, fine_sd: 0.3 },
   hrb: { unit: 'C', zone: { std: 8, dst: null }, lon: 126.6, clim: { mean: 4.5, amp: 21.0, peak: 200, diurnal: 5.0 }, anom_sd: 3.5, fine_sd: 0.3 },
   cch: { unit: 'C', zone: { std: 8, dst: null }, lon: 125.2, clim: { mean: 6.0, amp: 19.0, peak: 200, diurnal: 5.5 }, anom_sd: 3.3, fine_sd: 0.3 },
+  // 기온 도시 확대(12/1) — 하루 기온이 실제로 거래되는 도시들(가정한 기후값)
+  mia: { unit: 'F', zone: { std: -5, dst: 'US' }, lon: -80.3, clim: { mean: 77.0, amp: 7.5, peak: 215, diurnal: 5.5 }, anom_sd: 3.5, fine_sd: 0.4 },
+  aus: { unit: 'F', zone: { std: -6, dst: 'US' }, lon: -97.7, clim: { mean: 69.0, amp: 16.5, peak: 205, diurnal: 10.0 }, anom_sd: 6.5, fine_sd: 0.5 },
+  lax: { unit: 'F', zone: { std: -8, dst: 'US' }, lon: -118.4, clim: { mean: 63.5, amp: 6.5, peak: 235, diurnal: 6.0 }, anom_sd: 4.0, fine_sd: 0.4 },
+  den: { unit: 'F', zone: { std: -7, dst: 'US' }, lon: -104.7, clim: { mean: 51.0, amp: 22.0, peak: 200, diurnal: 13.0 }, anom_sd: 9.0, fine_sd: 0.6 },
+  phl: { unit: 'F', zone: { std: -5, dst: 'US' }, lon: -75.2, clim: { mean: 56.5, amp: 22.0, peak: 202, diurnal: 8.0 }, anom_sd: 6.5, fine_sd: 0.45 },
+  hou: { unit: 'F', zone: { std: -6, dst: 'US' }, lon: -95.3, clim: { mean: 71.0, amp: 14.5, peak: 205, diurnal: 9.0 }, anom_sd: 5.5, fine_sd: 0.45 },
+  phx: { unit: 'F', zone: { std: -7, dst: null }, lon: -112.0, clim: { mean: 75.5, amp: 19.5, peak: 200, diurnal: 12.0 }, anom_sd: 4.5, fine_sd: 0.45 },
+  sea: { unit: 'F', zone: { std: -8, dst: 'US' }, lon: -122.3, clim: { mean: 53.0, amp: 12.5, peak: 210, diurnal: 7.0 }, anom_sd: 4.5, fine_sd: 0.4 },
+  sfo: { unit: 'F', zone: { std: -8, dst: 'US' }, lon: -122.4, clim: { mean: 58.0, amp: 5.5, peak: 250, diurnal: 6.0 }, anom_sd: 4.0, fine_sd: 0.4 },
+  dca: { unit: 'F', zone: { std: -5, dst: 'US' }, lon: -77.0, clim: { mean: 59.0, amp: 21.5, peak: 202, diurnal: 8.0 }, anom_sd: 6.5, fine_sd: 0.45 },
+  las: { unit: 'F', zone: { std: -8, dst: 'US' }, lon: -115.2, clim: { mean: 70.0, amp: 21.5, peak: 200, diurnal: 11.0 }, anom_sd: 5.0, fine_sd: 0.45 },
+  ldn: { unit: 'C', zone: { std: 0, dst: 'EU' }, lon: 0.05, clim: { mean: 11.8, amp: 6.8, peak: 205, diurnal: 3.5 }, anom_sd: 2.8, fine_sd: 0.25 },
+  muc: { unit: 'C', zone: { std: 1, dst: 'EU' }, lon: 11.8, clim: { mean: 9.5, amp: 9.5, peak: 200, diurnal: 4.5 }, anom_sd: 3.8, fine_sd: 0.3 },
+  yyz: { unit: 'C', zone: { std: -5, dst: 'US' }, lon: -79.6, clim: { mean: 8.8, amp: 13.5, peak: 202, diurnal: 4.5 }, anom_sd: 4.5, fine_sd: 0.3 },
 };
 // 지점 차이(가정): offset = 평균 차이, day = 낮 시간 차이(일교차 모양에 곱함), amp = 일교차 배율, noise = 지점만의 잡음
 const LOCATIONS = {
@@ -58,10 +73,20 @@ const LOCATIONS = {
   plt33506: { region: 'plt', offset: 0, day: 0, amp: 1, noise: 0 },
   hrb50953: { region: 'hrb', offset: 0, day: 0, amp: 1, noise: 0 },
   cch54161: { region: 'cch', offset: 0, day: 0, amp: 1, noise: 0 },
+  kmdw: { region: 'chi', offset: 0.6, day: 0.3, amp: 1, noise: 0.5 },
+  kmia: { region: 'mia', offset: 0, day: 0, amp: 1, noise: 0 }, kaus: { region: 'aus', offset: 0, day: 0, amp: 1, noise: 0 }, klax: { region: 'lax', offset: 0, day: 0, amp: 1, noise: 0 },
+  kden: { region: 'den', offset: 0, day: 0, amp: 1, noise: 0 }, kphl: { region: 'phl', offset: 0, day: 0, amp: 1, noise: 0 }, khou: { region: 'hou', offset: 0, day: 0, amp: 1, noise: 0 },
+  kphx: { region: 'phx', offset: 0, day: 0, amp: 1, noise: 0 }, ksea: { region: 'sea', offset: 0, day: 0, amp: 1, noise: 0 }, ksfo: { region: 'sfo', offset: 0, day: 0, amp: 1, noise: 0 },
+  kdca: { region: 'dca', offset: 0, day: 0, amp: 1, noise: 0 }, klas: { region: 'las', offset: 0, day: 0, amp: 1, noise: 0 },
+  eglc: { region: 'ldn', offset: 0, day: 0, amp: 1, noise: 0 }, rjtt: { region: 'tyo', offset: 0.5, day: 0.2, amp: 0.95, noise: 0.3 }, eddm: { region: 'muc', offset: 0, day: 0, amp: 1, noise: 0 }, cyyz: { region: 'yyz', offset: 0, day: 0, amp: 1, noise: 0 },
 };
 // 예보지수 시뮬레이션의 지점 편향(가정) — 보정이 배워야 할 것
 // peak_miss = 낮 최고 쪽 편향, trough_miss = 밤 최저 쪽 편향(가정)
 const MODEL_BIAS = { knyc: { bias: -0.6, peak_miss: -0.6, trough_miss: 0.5 }, klga: { bias: 0.9, peak_miss: 0, trough_miss: 0 }, nyc_grid: { bias: 0.2, peak_miss: 0, trough_miss: 0 }, kmsp: { bias: 0.4, peak_miss: 0, trough_miss: 0.8 }, kord: { bias: -0.5, peak_miss: 0, trough_miss: 0.4 }, kbos: { bias: 0.3, peak_miss: -0.3, trough_miss: 0 }, katl: { bias: 0.6, peak_miss: 0, trough_miss: 0.3 }, kdfw: { bias: -0.4, peak_miss: -0.5, trough_miss: 0 }, lfpb: { bias: -0.4, peak_miss: -0.3, trough_miss: 0 }, tyo47662: { bias: 0.2, peak_miss: 0, trough_miss: 0.3 }, sha58367: { bias: -0.3, peak_miss: -0.2, trough_miss: 0 }, saar: { bias: 0.3, peak_miss: -0.4, trough_miss: 0 }, sbcy: { bias: -0.2, peak_miss: -0.3, trough_miss: 0.2 }, kdsm: { bias: 0.5, peak_miss: 0, trough_miss: 0.6 }, kpia: { bias: -0.3, peak_miss: -0.2, trough_miss: 0.3 }, saco: { bias: 0.4, peak_miss: -0.3, trough_miss: 0 }, sblo: { bias: -0.3, peak_miss: -0.2, trough_miss: 0.2 }, a904: { bias: -0.2, peak_miss: -0.3, trough_miss: 0.2 }, plt33506: { bias: 0.4, peak_miss: 0, trough_miss: 0.5 }, hrb50953: { bias: -0.5, peak_miss: 0, trough_miss: 0.7 }, cch54161: { bias: 0.3, peak_miss: -0.2, trough_miss: 0.4 } };
+Object.assign(MODEL_BIAS, { kmdw: { bias: -0.4, peak_miss: 0, trough_miss: 0.4 }, kmia: { bias: 0.3, peak_miss: -0.2, trough_miss: 0 }, kaus: { bias: -0.5, peak_miss: -0.4, trough_miss: 0 }, klax: { bias: 0.6, peak_miss: 0.5, trough_miss: 0 },
+  kden: { bias: -0.7, peak_miss: -0.5, trough_miss: 0.6 }, kphl: { bias: 0.4, peak_miss: 0, trough_miss: 0.3 }, khou: { bias: -0.3, peak_miss: -0.3, trough_miss: 0 }, kphx: { bias: 0.5, peak_miss: 0.4, trough_miss: 0 },
+  ksea: { bias: -0.4, peak_miss: 0, trough_miss: 0.3 }, ksfo: { bias: 0.7, peak_miss: 0.6, trough_miss: 0 }, kdca: { bias: 0.3, peak_miss: -0.3, trough_miss: 0 }, klas: { bias: -0.4, peak_miss: -0.3, trough_miss: 0.4 },
+  eglc: { bias: 0.3, peak_miss: 0.2, trough_miss: 0 }, rjtt: { bias: -0.2, peak_miss: 0, trough_miss: 0.2 }, eddm: { bias: -0.4, peak_miss: -0.2, trough_miss: 0.3 }, cyyz: { bias: 0.3, peak_miss: 0, trough_miss: 0.4 } });
 const API_SD_FACTOR = 0.85;      // 예보지수가 내는 표준편차는 실제 오차보다 조금 작다(가정) — 퍼짐 보정이 배워야 할 것
 
 const doy = (ms) => { const d = new Date(ms); return Math.floor((ms - Date.UTC(d.getUTCFullYear(), 0, 0)) / 864e5); };

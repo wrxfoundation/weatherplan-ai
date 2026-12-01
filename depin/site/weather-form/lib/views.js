@@ -182,17 +182,27 @@ function freeCities(ctx) {
 }
 
 // 정의마다 보이는 가장 최근 회차(무료판: 6시간 지연 + 그날 첫 회차)
+// 하루 여러 번 발행: 「낮 회차」 = 오늘 · 내일만 다시 내는 회차(리드타임 1일 이하만 있는 회차). 저녁 정규 회차가 따로 있는 정의에만 해당한다.
+// 무료판은 하루 1회(정규 회차)만 본다
+function intradayCycles(ctx) {
+  if (ctx._intra) return ctx._intra;
+  const { iss } = index(ctx), maxLead = new Map(), hasFull = new Set();
+  for (const i of iss) { if (i.horizon) continue; const k = i.definition_id + '|' + i.issued_at; maxLead.set(k, Math.max(maxLead.get(k) || 0, i.lead_days)); if (i.lead_days >= 2) hasFull.add(i.definition_id); }
+  const out = new Set();
+  for (const [k, m] of maxLead) if (m <= 1 && hasFull.has(k.split('|')[0])) out.add(k);
+  return (ctx._intra = out);
+}
 function latestCycles(ctx) {
   const { iss } = index(ctx), free = ctx.plan === 'free', delay = ctx.cfg.FREE_DELAY_HOURS * HOUR, by = new Map();
   for (const i of iss) {
     const t = Date.parse(i.issued_at);
-    if (t > ctx.now || (free && t + delay > ctx.now)) continue;
+    if (t > ctx.now || (free && (t + delay > ctx.now || intradayCycles(ctx).has(i.definition_id + '|' + i.issued_at)))) continue;
     const cur = by.get(i.definition_id);
     if (!cur || i.issued_at > cur) by.set(i.definition_id, i.issued_at);
   }
   if (free) for (const [d, at] of by) {
     const day = at.slice(0, 10);
-    const first = iss.filter((i) => i.definition_id === d && i.issued_at.slice(0, 10) === day && Date.parse(i.issued_at) + delay <= ctx.now).reduce((m, i) => (i.issued_at < m ? i.issued_at : m), at);
+    const first = iss.filter((i) => i.definition_id === d && i.issued_at.slice(0, 10) === day && Date.parse(i.issued_at) + delay <= ctx.now && !intradayCycles(ctx).has(i.definition_id + '|' + i.issued_at)).reduce((m, i) => (i.issued_at < m ? i.issued_at : m), at);
     by.set(d, first);
   }
   return by;
@@ -214,14 +224,33 @@ function today(ctx) {
   const { iss, defs, defMap, ver } = index(ctx);
   const cyc = latestCycles(ctx);
   if (!cyc.size) return { tiles: [], cards: [], leads: [], lead: null, hidden: null, paused: [] };
-  const current = iss.filter((i) => cyc.get(i.definition_id) === i.issued_at);
-  const leads = [...new Set(current.filter((i) => !i.horizon).map((i) => i.lead_days))].sort((a, b) => a - b);
+  // 기간 합계(도일 · 강수량 · 적설): 정의마다 가장 최근 회차
+  const current = iss.filter((i) => i.horizon && cyc.get(i.definition_id) === i.issued_at);
+  // 하루 확률: 하루 여러 번 내므로 「대상일마다 가장 최근 발행」을 고른다. 「오늘 · 내일 · n일 뒤」 = 지금 그 지점의 지방 날짜 기준(발행 때 리드타임이 아니라)
+  const { localDate } = require('./engine/tz');
+  const freeP = ctx.plan === 'free', delayP = ctx.cfg.FREE_DELAY_HOURS * HOUR, intra = intradayCycles(ctx);
+  // 무료판: 하루 1회 = 그날(UTC) 첫 정규 회차만
+  const freeFirst = new Map();
+  if (freeP) for (const i of iss) { if (i.horizon || intra.has(i.definition_id + '|' + i.issued_at)) continue; const k = i.definition_id + '|' + i.issued_at.slice(0, 10), c0 = freeFirst.get(k); if (!c0 || i.issued_at < c0) freeFirst.set(k, i.issued_at); }
+  const eligible = (i) => { const t = Date.parse(i.issued_at); return !i.horizon && t <= ctx.now && (!freeP || (t + delayP <= ctx.now && freeFirst.get(i.definition_id + '|' + i.issued_at.slice(0, 10)) === i.issued_at)); };
+  const latestByTarget = new Map();
+  for (const i of iss) { if (!eligible(i)) continue; const k = i.definition_id + '|' + i.target_date, c0 = latestByTarget.get(k); if (!c0 || i.issued_at > c0.issued_at) latestByTarget.set(k, i); }
+  // 묵은 발행은 싣지 않는다: 정의마다 가장 최근 정규(저녁) 회차와 그 뒤 낮 회차만
+  const lastFull = new Map();
+  for (const i of iss) { if (!eligible(i) || intra.has(i.definition_id + '|' + i.issued_at)) continue; const c0 = lastFull.get(i.definition_id); if (!c0 || i.issued_at > c0) lastFull.set(i.definition_id, i.issued_at); }
+  const daily = [];
+  for (const i of latestByTarget.values()) {
+    if (i.issued_at < (lastFull.get(i.definition_id) || '')) continue;
+    const d = defMap.get(i.definition_id), off = Math.round((Date.parse(i.target_date) - Date.parse(localDate(d.zone || { std: d.std_utc_offset_hours || 0, dst: null }, ctx.now))) / 864e5);
+    if (off >= 0) daily.push({ i, off });
+  }
+  const leads = [...new Set(daily.map((x) => x.off))].sort((a, b) => a - b);
   const want = Number(ctx.q.lead);
   const lead = leads.includes(want) ? want : leads.includes(1) ? 1 : leads[0];
   const allowed = ctx.plan === 'free' ? freeCities(ctx) : null;
   const scoreMap = new Map(cells(ctx, 'all').map((c) => [c.definition_id + '|' + c.lead_days, c]));
   const order = new Map(defs.map((d, k) => [d.id, k]));
-  const byDefLead = new Map(current.map((i) => [i.definition_id + '|' + i.lead_days, i]));
+  const byDefLead = new Map(daily.map((x) => [x.i.definition_id + '|' + x.off, x.i]));
   const hiddenCities = new Set(), paused = [];
   const okCity = (d) => { if (allowed && !allowed.has(d.city)) { hiddenCities.add(d.city); return false; } return true; };
 
@@ -235,7 +264,7 @@ function today(ctx) {
       const by = {};
       for (const L of [0, 1]) {
         const i = byDefLead.get(d.id + '|' + L); if (!i) continue;
-        const sc = scoreMap.get(d.id + '|' + L);
+        const sc = scoreMap.get(d.id + '|' + i.lead_days);
         by[L] = { target_date: i.target_date, top: topBins(i, d.unit, 1)[0], q50: i.quantiles ? i.quantiles.q50 : null, locked: !!(i.method && i.method.lock !== null && i.method.lock !== undefined), signal: sc ? sc.signal : null };
       }
       rows.push({ variable: v, variable_label: VAR[v], definition_id: d.id, brief: d.brief || { ko: d.station, en: d.station }, unit: d.unit, by_lead: by });
@@ -245,7 +274,7 @@ function today(ctx) {
 
   // 확률표 카드
   const cards = [];
-  for (let i of current.filter((x) => !x.horizon && x.lead_days === lead).sort((a, b) => order.get(a.definition_id) - order.get(b.definition_id))) {
+  for (let i of daily.filter((x) => x.off === lead).map((x) => x.i).sort((a, b) => order.get(a.definition_id) - order.get(b.definition_id))) {
     const d = defMap.get(i.definition_id);
     if (!okCity(d)) continue;
     const sc = scoreMap.get(i.definition_id + '|' + i.lead_days) || null;
@@ -253,7 +282,7 @@ function today(ctx) {
     if (d.presentation === 'occurrence') i = Object.assign({}, i, { bins: i.bins.slice().reverse() });
     cards.push({ definition_id: d.id, category: catOf(d), city: { ko: d.city_ko || d.city, en: d.city }, code: d.station, variable: d.variable, variable_label: VAR[d.variable], brief: d.brief || { ko: d.station, en: d.station },
       unit: d.unit, utc_offset_hours: d.std_utc_offset_hours || 0, country: d.country, proxy: !!d.proxy, presentation: d.presentation || 'bins',
-      target_date: i.target_date, lead_days: i.lead_days, issued_at: i.issued_at, top: d.presentation === 'occurrence' ? i.bins.map((b) => ({ p: b.p, text: binLabel(b, d.unit) })) : topBins(i, d.unit, 2), quantiles: i.quantiles || null,
+      target_date: i.target_date, lead_days: lead, issue_lead_days: i.lead_days, issued_at: i.issued_at, top: d.presentation === 'occurrence' ? i.bins.map((b) => ({ p: b.p, text: binLabel(b, d.unit) })) : topBins(i, d.unit, 2), quantiles: i.quantiles || null,
       quantiles_text: i.quantiles ? { q50: fmtU(i.quantiles.q50, d.unit), q10: fmtU(i.quantiles.q10, d.unit), q90: fmtU(i.quantiles.q90, d.unit) } : null,
       bars: (d.presentation === 'thresholds' && i.exceed ? i.exceed.map((e) => ({ p: e.p, text: { ko: `${e.x}+`, en: `${e.x}+` } })) : i.bins.map((b) => ({ p: b.p, text: binLabel(b, d.unit) }))),
       exceed: i.exceed ? i.exceed.filter((e) => e.p > 0.02 && e.p < 0.98).slice(0, 2).map((e) => ({ x: e.x, p: e.p, text: { ko: `${e.x}°${d.unit} 이상`, en: `${e.x}°${d.unit} or above` } })) : null,
@@ -262,7 +291,7 @@ function today(ctx) {
   }
   // 지난 발행 대비 변화(같은 정의 · 같은 대상일의 바로 앞 발행) — 「크게 바뀐 확률표」. 정보 그대로, 방향 제시 없음
   const prevOf = new Map();
-  for (const x of iss) { if (x.horizon || Date.parse(x.issued_at) > ctx.now) continue; const k = x.definition_id + '|' + x.target_date; (prevOf.get(k) || prevOf.set(k, []).get(k)).push(x); }
+  for (const x of iss) { if (!eligible(x)) continue; const k = x.definition_id + '|' + x.target_date; (prevOf.get(k) || prevOf.set(k, []).get(k)).push(x); }
   for (const c of cards) {
     const list = (prevOf.get(c.definition_id + '|' + c.target_date) || []).filter((x) => x.issued_at < c.issued_at).sort((a, b) => (a.issued_at < b.issued_at ? 1 : -1));
     const prev = list[0], cur = byDefLead.get(c.definition_id + '|' + c.lead_days); if (!prev || !cur) continue;
@@ -314,7 +343,7 @@ function deal(ctx) {
   const d = defMap.get(defId);
   if (proOnly(d) && !ddOpen(ctx)) return { locked: { reason: { ko: '도일 · 날씨 지수 · 농산물 산지는 프로 등급부터 열립니다.', en: 'Degree days, indices and crop regions open from the Pro plan.' } }, definition: defView(d) };
   if (free && !proOnly(d) && !freeCities(ctx).has(d.city)) return { locked: { reason: { ko: '무료판에서 열리지 않는 도시입니다.', en: 'This city is not open on the free plan.' } }, definition: defView(d) };
-  const visible = (i) => { const t = Date.parse(i.issued_at); return t <= ctx.now && (!free || t + delay <= ctx.now); };
+  const visible = (i) => { const t = Date.parse(i.issued_at); return t <= ctx.now && (!free || (t + delay <= ctx.now && !intradayCycles(ctx).has(i.definition_id + '|' + i.issued_at))); };
   const mine = iss.filter((i) => i.definition_id === defId && visible(i));
   let date = typeof ctx.q.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(ctx.q.date) ? ctx.q.date : null;
   if (!date || !mine.some((i) => i.target_date === date)) {
@@ -459,7 +488,21 @@ function kpi(ctx) {
   const byLead = leads.map((L) => { const rs = rows.filter((r) => r.group === 'daily' && r.lead_days === L), m = rs.filter((r) => r[metric] !== null && r[metric] >= target).length; return { lead_days: L, cells: rs.length, meeting: m, signal: G.allSignal(m, rs.length) }; });
   let through = null;      // 리드타임을 짧은 것부터 보며 모든 칸이 목표 이상인 마지막 리드타임
   for (const x of byLead) { if (x.cells && x.meeting === x.cells) through = x.lead_days; else break; }
-  return { target, metric, rows, by_lead: byLead, all_cells_meet_through: through,
+  // 발행 시각별(하루 여러 번 발행) — 기온 정의의 오늘 · 내일을 지방표준시 발행 시각 묶음으로: 아침에 낸 「오늘」이 진짜 시험이다(저녁 회차는 이미 관측이 거의 끝남)
+  const cyc = new Map(), bucket = (h) => (h < 8 ? 6 : h < 12 ? 10 : h < 15 ? 14 : 18);
+  for (const [k, entries] of entriesBy(ctx, 'all')) {
+    const [defId, lead] = k.split('|'), d = defMap.get(defId);
+    if (!['tmax', 'tmin'].includes(d.variable) || Number(lead) > 1) continue;
+    const byH = new Map();
+    for (const e of entries) { const h = bucket(((new Date(e.iss.issued_at).getUTCHours() + (d.std_utc_offset_hours || 0)) % 24 + 24) % 24); (byH.get(h) || byH.set(h, []).get(h)).push(e); }
+    for (const [h, es] of byH) {
+      const st = S.hitStats(es, tolOf(d)), kk = lead + '|' + h, c = cyc.get(kk) || { lead_days: Number(lead), hour: h, n: 0, within_tol: 0, top: 0, cover80: 0 };
+      c.n += st.n; for (const m of ['within_tol', 'top', 'cover80']) c[m] += (st[m] || 0) * st.n;
+      cyc.set(kk, c);
+    }
+  }
+  const byCycle = [...cyc.values()].sort((a, b) => a.lead_days - b.lead_days || a.hour - b.hour).map((c) => { const r = (m) => Math.round((c[m] / c.n) * 1000) / 1000; return { lead_days: c.lead_days, hour: c.hour, n: c.n, within_tol: r('within_tol'), top: r('top'), cover80: r('cover80'), signal: G.hitSignal(r(metric === 'top' ? 'top' : 'within_tol'), target) }; });
+  return { target, metric, rows, by_lead: byLead, by_cycle: byCycle, all_cells_meet_through: through,
     notes: {
       ko: ['내부 지표입니다. 공개 화면 · 메일 · API 에는 내지 않습니다(공개 성적은 채점 지표로만).', '구간 폭은 정의마다 고정 — 목표를 맞추려고 넓히지 않습니다.', 'cover80 은 80% 근처가 맞는 값입니다(넘으면 너무 넓게, 모자라면 너무 좁게 낸 것).', '시뮬레이션 값입니다. 실제 예보지수 API 를 붙인 뒤 다시 잽니다.'],
       en: ['Internal metric. Never shown on public pages, emails or API (public skill is reported with scoring metrics only).', 'Range widths are fixed per definition and never widened to reach the target.', 'cover80 should sit near 80% (above = too wide, below = too narrow).', 'Simulated values; re-measure once the real forecast API is connected.'] } };

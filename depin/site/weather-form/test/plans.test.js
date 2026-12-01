@@ -43,14 +43,23 @@ test('무료판 발행 기록: 지문은 바로, 구간 확률은 채점 뒤에'
 test('오늘: 도시 한눈에(오늘 · 내일) · 확률표 카드는 가장 높은 구간 둘 · 리드타임 고르기', () => {
   const sim = require('../lib/adapter/sim');
   const t = views.today(ctxFor(sim, { plan: 'pro' }));
-  assert.deepStrictEqual(t.tiles.map((x) => x.city.en), ['New York', 'Minneapolis', 'Paris']);
+  assert.deepStrictEqual(t.tiles.map((x) => x.city.en).slice(0, 4), ['New York', 'Minneapolis', 'Paris', 'Chicago']);
+  assert.ok(t.tiles.length >= 20 && t.tiles.some((x) => x.city.en === 'Paris') && t.tiles.every((x) => !/Seoul|Busan|Incheon/.test(x.city.en)));
   const ny = t.tiles[0];
   assert.deepStrictEqual(ny.rows.map((r) => r.variable), ['tmax', 'tmin']);
   assert.ok(ny.rows[0].by_lead[0] && ny.rows[0].by_lead[1]);
   for (const c of t.cards) { assert.strictEqual(c.top.length, 2); if (c.presentation !== 'occurrence') assert.ok(c.top[0].p >= c.top[1].p); }
   const rain = t.cards.find((c) => c.category === 'rain_day');
   assert.ok(rain && rain.top[0].text.ko.includes('0.01 in 이상'), '비 카드는 측정 가능 쪽을 먼저');
-  assert.strictEqual(views.today(ctxFor(sim, { plan: 'pro', q: { lead: '3' } })).lead, 3);
+  assert.strictEqual(views.today(ctxFor(sim, { plan: 'pro', q: { lead: '2' } })).lead, 2);
+  // 하루 여러 번 발행: 「오늘」 카드는 가장 최근(낮) 회차에서, 대상일은 지금 그 지점의 지방 날짜
+  const t0 = views.today(ctxFor(sim, { plan: 'pro', q: { lead: '0' } })), ny0 = t0.cards.find((c) => c.definition_id === 'nyc-knyc-tmax-cli');
+  assert.strictEqual(ny0.target_date, '2026-12-01');
+  assert.strictEqual(ny0.issued_at, '2026-12-01T15:00:00Z');
+  assert.ok(ny0.lock !== null, '당일 관측 잠금');
+  // 무료판은 낮 회차를 보지 않는다(하루 1회 · 저녁 정규 회차)
+  const f0 = views.today(ctxFor(sim, { plan: 'free', q: { lead: '0' } }));
+  assert.ok(f0.cards.length > 0 && f0.cards.every((c) => c.issued_at < '2026-12-01'));
 });
 
 test('확률표 자세히: 발행마다의 흐름을 지금 구간으로 다시 셈 · 누적 확률로 구간 확률이 맞음 · 같은 날 다른 정의', () => {

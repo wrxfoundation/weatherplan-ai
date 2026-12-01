@@ -14,8 +14,10 @@ const { issueOne, issueDD, issuePrecipDay, issuePrecipPeriod } = require('../lib
 const { scoreIssuance } = require('../lib/scoring');
 
 const OUT = path.join(__dirname, '..', 'data', 'sim');
-const AS_OF = '2026-12-01T06:00:00Z', ASOF = Date.parse(AS_OF);
-const FIRST = '2026-10-01', LAST = '2026-11-30';
+const AS_OF = '2026-12-01T17:30:00Z', ASOF = Date.parse(AS_OF);      // 미국 동부 12:30 — 당일 회차(아침 · 오전)가 이미 나온 시각
+const FIRST = '2026-10-01', LAST = '2026-12-01';
+// 하루 여러 번 발행(12/1 운영자): 기온 정의는 저녁 정규 회차에 더해 지방표준시 06 · 10 · 14시에 오늘 · 내일을 다시 낸다(당일 관측 잠금 반영). 11/1 회차부터
+const INTRA_FROM = '2026-11-01', INTRA_HOURS = [6, 10, 14], INTRA_LEADS = [0, 1];
 const LEADS = [0, 1, 2, 3, 5, 7, 10, 15];
 const ISSUE_UTC = { nyc: '23:00', msp: '23:00', par: '17:00' };       // 현지 18시(표준시) 무렵 — 회차는 하루 한 번, 정해진 시각
 const MODEL = 'v0.2-sim', N = Number(process.env.SIM_N) || 2000, GRACE = 12 * H;
@@ -40,6 +42,7 @@ for (let c = FIRST; c <= LAST; c = addDays(c, 1)) {
   for (const def of DEFS) {
     if (def.measurement === 'degree_days') {      // 도일: 이번 기간 · 다음 기간, 회차는 그 지역 시각(동부 23:00Z)
       const issuedAt = issueAtFor(def, c);
+      if (issuedAt > ASOF) continue;
       for (const hz of ['current', 'next']) {
         const key = def.id + '|' + hz;
         if (monday || !calibState[key]) calibState[key] = fitDD(hist[key] || [], issuedAt);
@@ -55,6 +58,7 @@ for (let c = FIRST; c <= LAST; c = addDays(c, 1)) {
     }
     if (def.measurement === 'precip_occurrence' || def.measurement === 'precip_total' || def.measurement === 'snow_total') {
       const issuedAt = issueAtFor(def, c), occ = def.measurement === 'precip_occurrence';
+      if (issuedAt > ASOF) continue;
       for (const hz of occ ? PRECIP_LEADS : ['current', 'next']) {
         const key = def.id + '|' + hz;
         if (monday || !calibState[key]) calibState[key] = fitPrecip(hist[key] || [], issuedAt);
@@ -77,14 +81,19 @@ for (let c = FIRST; c <= LAST; c = addDays(c, 1)) {
       }
       continue;
     }
-    const region = W.LOCATIONS[def.location].region;
-    const issuedAt = Date.parse(`${c}T${ISSUE_UTC[region]}:00Z`);
-    for (const L of LEADS) {
+    // 회차: (11/1부터) 지방표준시 06 · 10 · 14시 = 오늘 · 내일만 → 저녁 정규 회차 = 모든 리드타임
+    const cycles = [];
+    if (c >= INTRA_FROM) for (const hh of INTRA_HOURS) cycles.push({ at: Date.parse(c + 'T00:00:00Z') + (hh - def.zone.std) * H, leads: INTRA_LEADS });
+    cycles.push({ at: issueAtFor(def, c), leads: def.sim_leads || LEADS });
+    for (const cy of cycles) {
+    const issuedAt = cy.at;
+    if (issuedAt > ASOF) continue;
+    for (const L of cy.leads) {
       const key = def.id + '|' + L;
       // 주간 보정: 월요일 회차(또는 처음)에만 다시 맞춘다
       if (monday || !calibState[key]) calibState[key] = fit(hist[key] || [], issuedAt);
       const calib = calibState[key];
-      const { iss, win, target } = issueOne({ def, source: SOURCE, issuedAt, cycleTag: `${c.replace(/-/g, '')}T${ISSUE_UTC[region].replace(':', '')}Z`, lead: L,
+      const { iss, win, target } = issueOne({ def, source: SOURCE, issuedAt, cycleTag: tagOf(issuedAt), lead: L,
         calib: { bias: calib.bias, spread: calib.spread, n: calib.n }, n: N, modelVersion: MODEL, sampleData: true });
       const id = iss.id, f = { quantiles: iss.quantiles, diag: { sd: iss.method.pred_sd } };
       issuances.push(iss);
@@ -99,6 +108,7 @@ for (let c = FIRST; c <= LAST; c = addDays(c, 1)) {
         if (rev && rev.kind === 'before_next_day') v.revision = { first_value: observed + rev.delta, counted: true };
         verifications.push(v);
       }
+    }
     }
   }
 }

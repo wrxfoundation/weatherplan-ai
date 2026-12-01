@@ -45,7 +45,8 @@
     obsDays: { ko: '관측 {o}일 · 남은 {r}일', en: '{o} days observed · {r} to go' }, exWeights: { ko: '예시 가중치', en: 'Example weights' }, ddLocked: { ko: '도일 · 날씨 지수(가스 소비 가중 HDD · 전력 수요 가중 도일 포함)는 프로 등급부터 열립니다.', en: 'Degree days and weighted indices open from the Pro plan.' },
     period: { ko: '기간', en: 'Period' }, comps: { ko: '구성 지점 · 가중치', en: 'Components · weights' }, baseT: { ko: '기준 온도', en: 'Base temperature' }, ddNote: { ko: '날씨 지표 그대로입니다 — 정산지수 · 계약 가치로 바꾸지 않습니다.', en: 'Weather figure only — not converted to any settlement index or contract value.' },
     periodsN: { ko: '개 기간', en: ' periods' }, wet: { ko: '비(0.01 in 이상)', en: 'Rain (≥ 0.01 in)' }, dry: { ko: '비 없음(미량 포함)', en: 'No rain (incl. trace)' }, rainChance: { ko: '측정 가능한 비가 올 확률', en: 'Chance of measurable rain' }, traceZero: { ko: '0.01 in 이상만 「비」 · 미량은 0', en: 'Only ≥ 0.01 in counts · trace is 0' }, rainQ: { ko: '비(측정 가능)', en: 'Measurable rain' }, rainP: { ko: '측정 가능한 비(0.01 in 이상)가 올 확률 · 미량은 0', en: 'Probability of measurable rain (≥ 0.01 in) · trace counts as 0' },
-    featH: { ko: '확률표 미리 보기', en: 'Sheet preview' }, mvTop: { ko: '가장 높은 구간', en: 'Top range' }, mvRain: { ko: '비 올 확률', en: 'Chance of rain' }, mvMed: { ko: '중앙값', en: 'Median' },
+    featH: { ko: '확률표 미리 보기', en: 'Sheet preview' }, cyHour: { ko: '발행 시각(지방표준시)', en: 'Issue time (local standard)' }, cyEve: { ko: '저녁 정규 회차', en: 'Evening main cycle' }, cyN: { ko: '채점 수', en: 'Scored' },
+    cySay: { ko: '같은 「오늘」이라도 아침에 낸 것은 하루가 거의 남아 있고, 저녁에 낸 것은 관측이 거의 끝난 뒤입니다. 아침 · 오전 줄이 실제 실력에 가깝습니다. 낮 회차는 11/1부터 냈습니다(시뮬레이션).', en: 'For “today”, a morning issue has most of the day ahead while an evening issue comes after most observations. The morning rows are closer to real skill. Daytime cycles started on Nov 1 (simulation).' }, mvTop: { ko: '가장 높은 구간', en: 'Top range' }, mvRain: { ko: '비 올 확률', en: 'Chance of rain' }, mvMed: { ko: '중앙값', en: 'Median' },
     dailyH: { ko: '날짜별 기여 — 끝난 날 · 남은 날', en: 'By day — finished vs remaining' }, dailyObs: { ko: '끝난 날(관측으로 고정)', en: 'Finished (fixed to observations)' }, dailyFc: { ko: '남은 날(예보 평균 근사)', en: 'Remaining (forecast mean, approx.)' },
     dailySum: { ko: '고정 {a} + 남은 날 예보 평균 {b} ≈ {c} — 합계 확률은 위 확률 흐름 · 구간표가 정본입니다', en: 'Fixed {a} + remaining forecast mean {b} ≈ {c} — the probability flow and range table are the reference' },
     diffH: { ko: '판정 자료끼리 관측 차이(지난 채점)', en: 'Observed differences between sources (past scoring)' }, diffRow: { ko: '평균 {m} · 표준편차 {s} · 같은 값 {p} · {n}일', en: 'mean {m} · SD {s} · identical {p} · {n} days' },
@@ -137,8 +138,9 @@
   function help(k) { return HELP[k] ? '<button type="button" class="help" data-help="' + k + '" aria-label="' + esc(t(HELP[k][0])) + '">?</button>' : ''; }
   function motionOn() { return root.dataset.motion !== 'off' && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
   function zone(off, country) {
-    var map = { '-5': 'EST', '-6': 'CST', '-7': 'MST', '-8': 'PST', '1': 'CET', '0': 'UTC' };
-    return (country === 'US' || off === 1 || off === 0) && map[String(off)] ? map[String(off)] : 'UTC' + (off >= 0 ? '+' : '−') + Math.abs(off);
+    var map = { '-5': 'EST', '-6': 'CST', '-7': 'MST', '-8': 'PST', '1': 'CET', '0': 'UTC', '9': 'JST' };
+    if (country === 'GB') return 'GMT';
+    return (country === 'US' || country === 'CA' || country === 'JP' || off === 1 || off === 0) && map[String(off)] ? map[String(off)] : 'UTC' + (off >= 0 ? '+' : '−') + Math.abs(off);
   }
   function fmtAt(iso, off, country) {
     var d = new Date(Date.parse(iso) + (off || 0) * 3600e3), p = function (n) { return String(n).padStart(2, '0'); };
@@ -333,7 +335,7 @@
   function dealUrl(def, date) { return 'deal.html?def=' + encodeURIComponent(def) + '&date=' + encodeURIComponent(date); }
   function pctS(p) { return p == null ? '—' : p < 0.005 ? '<1%' : p > 0.995 ? '>99%' : Math.round(p * 100) + '%'; }
   function dayWord(L, date) { return L === 0 ? t('today') : L === 1 ? t('tomorrow') : fmtDay(date); }
-  function cityCode(c) { return ({ 'New York': 'NYC', Minneapolis: 'MSP', Paris: 'PAR', Chicago: 'CHI', Boston: 'BOS', Atlanta: 'ATL', Dallas: 'DAL', 'US (6 cities)': 'US6' })[c.en] || String(c.en).slice(0, 3).toUpperCase(); }
+  function cityCode(c) { return ({ 'New York': 'NYC', Minneapolis: 'MSP', Paris: 'PAR', Chicago: 'CHI', Boston: 'BOS', Atlanta: 'ATL', Dallas: 'DAL', 'US (6 cities)': 'US6', Miami: 'MIA', 'Los Angeles': 'LAX', Austin: 'AUS', Denver: 'DEN', Philadelphia: 'PHL', Houston: 'HOU', Phoenix: 'PHX', Seattle: 'SEA', 'San Francisco': 'SFO', 'Washington DC': 'DCA', 'Las Vegas': 'LAS', London: 'LON', Tokyo: 'TYO', Munich: 'MUC', Toronto: 'YYZ' })[c.en] || String(c.en).slice(0, 3).toUpperCase(); }
   function renderHome() {
     var state = { lead: sess.get('wf_lead'), v: sess.get('wf_var') || '', city: sess.get('wf_city') || '', day: Number(sess.get('wf_day') || 0) };
     var DATA = null;
@@ -801,6 +803,15 @@
   function renderKpi() {
     api('/api/kpi').then(function (d) {
       var M = ['within_tol', 'top', 'near', 'cover80', 'raw_top'];
+      if (d.by_cycle && d.by_cycle.length) {
+        var cc = [t('lead'), t('cyHour'), t('m_within_tol'), t('m_top'), 'cover80', t('cyN')], pc = function (v) { return Math.round(v * 100) + '%'; };
+        $('#k-cycle thead').innerHTML = '<tr>' + cc.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr>';
+        $('#k-cycle tbody').innerHTML = d.by_cycle.map(function (x) {
+          var v = [leadLabel(x.lead_days), x.hour >= 15 ? t('cyEve') : ('0' + x.hour).slice(-2) + ':00'];
+          return '<tr><td data-l="' + esc(cc[0]) + '">' + esc(v[0]) + '</td><td data-l="' + esc(cc[1]) + '">' + esc(v[1]) + '</td><td data-l="' + esc(cc[2]) + '">' + sig(x.signal) + ' <span class="num">' + pc(x.within_tol) + '</span></td><td data-l="' + esc(cc[3]) + '" class="num">' + pc(x.top) + '</td><td data-l="' + esc(cc[4]) + '" class="num">' + pc(x.cover80) + '</td><td data-l="' + esc(cc[5]) + '" class="num">' + x.n + '</td></tr>';
+        }).join('');
+        $('#k-cycle-say').textContent = t('cySay');
+      }
       $('#k-tiles').innerHTML = tile(Math.round(d.target * 100) + '%', esc(t('k_target')) + ' · ' + esc(t('k_metric')) + ': ' + esc(t('m_' + d.metric))) +
         tile(d.all_cells_meet_through == null ? esc(t('k_none')) : esc(t('k_throughV', { L: d.all_cells_meet_through })), esc(t('k_through'))) +
         '<div class="tile wide"><div class="lbl" style="margin:0 0 6px">' + esc(t('k_lead')) + '</div><div class="seg">' + d.by_lead.map(function (x) {

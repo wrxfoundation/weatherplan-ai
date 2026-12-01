@@ -52,7 +52,7 @@ test('한국판: KR_DEGREE_DAY 가 꺼져 있으면 도일 정의 · 성적 · �
 test('도일 성적 칸: 표본은 서로 다른 대상 기간 수 — 한 달짜리는 「표본 적음」', () => {
   const cells = views.scorecard(ctxFor(sim, { plan: 'pro' })).cells.filter((c) => c.group === 'period');
   const month = cells.find((c) => c.definition_id === 'newyork-knyc-hdd-month' && c.horizon === 'current');
-  assert.strictEqual(month.periods, 1);
+  assert.strictEqual(month.periods, 2);      // 10월 · 11월(11월은 12/1 낮에 채점됨)
   assert.strictEqual(month.few, true);
   assert.strictEqual(month.signal.level, 'warn');
   const week = cells.find((c) => c.definition_id === 'us6-gas-hdd-week' && c.horizon === 'current');
