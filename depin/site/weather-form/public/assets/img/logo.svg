@@ -1,5 +1,6 @@
 <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" width="1024" height="1024">
   <title>날씨예측 에이전트</title>
-  <path id="upper-horizon" fill="#4D4DCE" d="M89.224 708 A466 466 0 1 1 934.776 708 C731 688 664 503 512 503 C360 503 293 688 89.224 708 Z" />
-  <path id="lower-crescent" fill="#8B7BFF" d="M100.136 730 C299 710 365 525 512 525 C659 525 725 710 923.864 730 A466 466 0 0 1 100.136 730 Z" />
+  <circle id="sun" cx="282" cy="291" r="186" fill="#4D4DCE" />
+  <path id="rain-streak" fill="#7C6CF2" d="M766 135a82 82 0 0 1 118 114L267 898a82 82 0 0 1-118-114Z" />
+  <path id="raindrop" fill="#4D4DCE" d="M740 496 875 687C897 719 908 747 908 780 908 874 832 950 739 950S569 874 569 780C569 747 580 717 602 685Z" />
 </svg>
