@@ -616,3 +616,25 @@ body[data-page="deal"] main{padding-top:0}
 .favbtn[aria-pressed="true"]{color:#D99A00;border-color:color-mix(in srgb,#D99A00 40%,var(--line))}
 .favbtn:hover{border-color:var(--accent)}
 .favmark{color:#D99A00;margin-right:4px}
+/* 크게 바뀐 확률표 */
+.movers{margin:0 0 24px}
+.mv-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mv{display:grid;grid-template-columns:1fr auto auto;gap:4px 14px;align-items:end;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--fg);text-decoration:none}
+.mv:hover{border-color:var(--accent)}
+.mv-t{grid-column:1/-1;font-weight:700;font-size:var(--t-sm);display:flex;align-items:center;gap:6px}
+.mv-t .ico{width:14px;height:14px;color:var(--accent)} .mv-t small{margin-left:auto;color:var(--faint);font-weight:650;font-size:var(--t-tag)}
+.mv>span:not(.mv-t){display:flex;flex-direction:column;gap:1px}
+.mv em{font-style:normal;font-size:var(--t-tag);color:var(--muted)} .mv b{font-size:var(--t-lg);font-variant-numeric:tabular-nums}
+.mv i.d{font-style:normal;font-size:var(--t-xs);color:var(--muted);font-variant-numeric:tabular-nums}
+@media (max-width:860px){.mv-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.mv-list{grid-template-columns:1fr}}
+/* 날짜별 기여 */
+.dbars{display:flex;align-items:flex-end;gap:2px;height:120px;border-bottom:1px solid var(--axis);margin-top:4px}
+.dbars i{flex:1;min-height:2px;border-radius:2px 2px 0 0;border:.7px solid transparent;border-bottom:0;box-sizing:border-box}
+.dbars i.o{background:var(--accent);border-color:color-mix(in srgb,var(--accent) 95%,#000)}
+.dbars i.f{background:color-mix(in srgb,var(--accent) 22%,transparent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.dlegend{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:var(--t-xs);color:var(--muted);margin:8px 0 4px}
+.dlegend .k{width:12px;height:10px;border-radius:2px;display:inline-block;margin-left:8px} .dlegend .k:first-child{margin-left:0}
+.dlegend .k.o{background:var(--accent)} .dlegend .k.f{background:color-mix(in srgb,var(--accent) 22%,transparent);border:.7px solid color-mix(in srgb,var(--accent) 45%,transparent)}
+.favtools{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+@media (min-width:761px){.dband .dhead{flex-wrap:nowrap}.dband .dhead>div{min-width:0}}

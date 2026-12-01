@@ -1,4 +1,5 @@
 'use strict';
+const LEDGER = require('./ledger');
 // 화면용 자료 만들기. 요금제 걸름(무료: 카드 3개 도시 · 하루 1회 · 6시간 지연)과 지역판 걸름은 모두 여기서, 서버에서 한다.
 // 이 파일이 내는 글에는 방향 · 권유 낱말이 없다(빌드 관문이 모든 판 × 요금제의 응답을 검사한다).
 const S = require('./scoring');
@@ -259,6 +260,22 @@ function today(ctx) {
       lock: i.method && i.method.lock !== undefined ? i.method.lock : null, reference_only: i.lead_days > ctx.cfg.MAX_LEAD_DAYS,
       score: sc ? { bss: sc.bss, n: sc.n, signal: sc.signal } : null, sample_data: !!i.sample_data });
   }
+  // 지난 발행 대비 변화(같은 정의 · 같은 대상일의 바로 앞 발행) — 「크게 바뀐 확률표」. 정보 그대로, 방향 제시 없음
+  const prevOf = new Map();
+  for (const x of iss) { if (x.horizon || Date.parse(x.issued_at) > ctx.now) continue; const k = x.definition_id + '|' + x.target_date; (prevOf.get(k) || prevOf.set(k, []).get(k)).push(x); }
+  for (const c of cards) {
+    const list = (prevOf.get(c.definition_id + '|' + c.target_date) || []).filter((x) => x.issued_at < c.issued_at).sort((a, b) => (a.issued_at < b.issued_at ? 1 : -1));
+    const prev = list[0], cur = byDefLead.get(c.definition_id + '|' + c.lead_days); if (!prev || !cur) continue;
+    const d = defMap.get(c.definition_id), occ = d.presentation === 'occurrence';
+    let top = 0; cur.bins.forEach((b, k) => { if (b.p > cur.bins[top].p) top = k; });
+    const tk = occ ? cur.bins.findIndex((b) => b.lo !== null && b.lo >= 1) : top;
+    c.change = { prev_issued_at: prev.issued_at, dq50: cur.quantiles && prev.quantiles ? Math.round((cur.quantiles.q50 - prev.quantiles.q50) * 10) / 10 : null,
+      dp: prev.bins[tk] ? Math.round((cur.bins[tk].p - prev.bins[tk].p) * 1000) / 1000 : null, bin: binLabel(cur.bins[tk], d.unit), p: cur.bins[tk].p, tol: tolOf(d) };
+  }
+  const movers = cards.filter((c) => c.change && ((c.change.dp !== null && Math.abs(c.change.dp) >= 0.05) || (c.change.dq50 !== null && Math.abs(c.change.dq50) >= c.change.tol)))
+    .sort((a, b) => (Math.abs(b.change.dp || 0) + Math.abs(b.change.dq50 || 0) / (b.change.tol * 10)) - (Math.abs(a.change.dp || 0) + Math.abs(a.change.dq50 || 0) / (a.change.tol * 10))).slice(0, 6)
+    .map((c) => ({ definition_id: c.definition_id, category: c.category, city: c.city, code: c.code, variable_label: c.variable_label, presentation: c.presentation, target_date: c.target_date, lead_days: c.lead_days, unit: c.unit,
+      q50_text: c.quantiles_text ? c.quantiles_text.q50 : null, dq50: c.change.dq50, dq50_text: c.change.dq50 !== null ? fmtU(Math.abs(c.change.dq50), c.unit) : null, bin: c.change.bin, p: c.change.p, dp: c.change.dp, prev_issued_at: c.change.prev_issued_at }));
   // 도일 · 날씨 지수 카드(프로 등급부터): 정의마다 이번 기간 · 다음 기간
   // 기간 합계 카드(도일 · 강수량 · 적설 · 농산물 · 동아시아): 정의마다 이번 기간 · 다음 기간. 프로 전용 분류는 프로부터, 그 밖은 무료판 도시 걸름
   const ddDefs = defs.filter((d) => isPeriod(d) && cyc.has(d.id)), ddCards = [], lockedCats = new Set();
@@ -278,7 +295,7 @@ function today(ctx) {
   const variables = CAT_ORDER.filter((k) => present.has(k)).map((k) => ({ key: k, label: CAT[k], period: ddCards.some((c) => c.category === k) }));
   return {
     leads, lead, tiles, cards, paused, period_cards: ddCards, pro_locked: [...lockedCats].map((k) => ({ key: k, label: CAT[k] })),
-    variables,
+    variables, movers,
     // 머리 숫자 띠: 이 판(지역 · 등급)에서 보이는 것만 센다. 채점은 공개 성적표와 같은 수(빠진 것 없이)
     stats: { definitions: defs.length, today_cards: cards.length + ddCards.length, scored: iss.filter((i) => ver.has(i.id)).length, categories: variables.length },
     cities: [...new Set(cards.map((c) => c.city.en))].map((en) => ({ en, ko: (cards.find((c) => c.city.en === en) || {}).city.ko })),
@@ -327,6 +344,8 @@ function deal(ctx) {
     score_row: cs.map((c) => ({ lead_days: c.lead_days, horizon: c.horizon || null, bss: c.bss, n: c.n, periods: c.periods || null, signal: c.signal })),
     verification: v ? { observed: v.observed, observed_source: v.observed_source, proxy: !!v.proxy, revision: v.revision || null, backfilled: !!v.backfilled } : null,
     compare: compare.length > 1 ? compare : [],
+    compare_stats: compare.length > 1 ? diffStats(ctx, d, compare.filter((x) => !x.me).map((x) => x.definition_id)) : [],
+    daily: cur.method && cur.method.daily ? cur.method.daily.map((x) => Object.assign({ text: fmtU(x.value, d.unit) }, x)) : null,
     other_dates: [...new Set(mine.filter((i) => i.issued_at === cyc.get(defId)).map((i) => i.target_date))].sort(),
   };
   if (ctx.layers.contract) {
@@ -396,7 +415,27 @@ function archive(ctx) {
     if (!open) { out.bins = null; out.quantiles = null; delete out.exceed; delete out.method; }
     return out;
   });
-  return { total: list.length, offset: off, limit: lim, definition: def, items, corrections: ctx.adapter.corrections(), ledger: { adapter: ctx.cfg.LEDGER_ADAPTER } };
+  // 하루 묶음 지문(머클 루트): 그날 낸 모든 발행(이 판에서 보이는 것)으로 계산 — 쪽마다 같은 값. 발행마다 포함 증명을 싣는다
+  const L = LEDGER.daily(iss.filter((i) => Date.parse(i.issued_at) <= ctx.now));
+  items.forEach((it) => { const pr = L.proofs.get(it.id); if (pr) it.inclusion = pr; });
+  return { total: list.length, offset: off, limit: lim, definition: def, items, corrections: ctx.adapter.corrections(),
+    ledger: { adapter: ctx.cfg.LEDGER_ADAPTER, published: false, days: L.days.slice(0, 14), rule: { ko: '잎 = 발행 지문(발행 아이디 순), 부모 = SHA-256(왼쪽 ‖ 오른쪽), 홀수면 마지막을 한 번 더', en: 'Leaves = issue fingerprints (by issue id), parent = SHA-256(left ‖ right), last one repeated when odd' } } };
+}
+// 같은 도시 · 같은 변수의 다른 판정 자료와 관측값 차이(대상일이 같은 채점끼리) — 「판정 자료 차이 통계」
+function diffStats(ctx, d, otherIds) {
+  const { iss, ver, defMap } = index(ctx);
+  const obsBy = (id) => { const m = new Map(); for (const i of iss) { if (i.definition_id !== id) continue; const v = ver.get(i.id); if (v && Number.isFinite(v.observed) && !m.has(i.target_date)) m.set(i.target_date, v.observed); } return m; };
+  const me = obsBy(d.id), out = [];
+  for (const id of otherIds) {
+    const o = defMap.get(id); if (!o || o.unit !== d.unit) continue;
+    const om = obsBy(id), diffs = [];
+    for (const [date, v] of me) if (om.has(date)) diffs.push(om.get(date) - v);
+    if (diffs.length < 5) continue;
+    const mean = diffs.reduce((a, b) => a + b, 0) / diffs.length, sd = Math.sqrt(diffs.reduce((a, b) => a + (b - mean) ** 2, 0) / diffs.length);
+    const same = diffs.filter((x) => Math.abs(x) < 0.5).length / diffs.length;
+    out.push({ definition_id: id, brief: o.brief || { ko: o.station, en: o.station }, n: diffs.length, mean: Math.round(mean * 100) / 100, sd: Math.round(sd * 100) / 100, same_share: Math.round(same * 1000) / 1000, unit: d.unit });
+  }
+  return out;
 }
 
 // 내부 지표 — 내부판 관리자(미리보기 아님)에게만. 처리기(api/kpi.js)가 문맥을 확인한다

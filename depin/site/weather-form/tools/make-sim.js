@@ -91,7 +91,7 @@ for (let c = FIRST; c <= LAST; c = addDays(c, 1)) {
       // 채점(정의의 규칙대로 센 값) — 기한이 지난 것만
       const due = win[1] + GRACE, observed = W.observe(def, target), rev = W.revisions(def, target);
       hist[key] = hist[key] || [];
-      hist[key].push({ due_at: due, observed, q50: f.quantiles.q50, sd: f.diag.sd, bias_applied: calib.bias, spread_applied: calib.spread });
+      hist[key].push({ due_at: due, observed, q50: f.quantiles.q50, sd: f.diag.sd, bias_applied: calib.bias, spread_applied: calib.spread, in80: observed >= iss.quantiles.q10 && observed <= iss.quantiles.q90 ? 1 : 0 });
       if (due <= ASOF) {
         const sc = scoreIssuance(iss, observed);
         const v = { issuance_id: id, observed, observed_source: def.scoring_source.en, proxy: def.proxy, brier: sc.brier, rps: sc.rps, abs_error: sc.abs_error, backfilled: BACKFILLED.has(target), sample_data: true };

@@ -45,7 +45,13 @@
     obsDays: { ko: '관측 {o}일 · 남은 {r}일', en: '{o} days observed · {r} to go' }, exWeights: { ko: '예시 가중치', en: 'Example weights' }, ddLocked: { ko: '도일 · 날씨 지수(가스 소비 가중 HDD · 전력 수요 가중 도일 포함)는 프로 등급부터 열립니다.', en: 'Degree days and weighted indices open from the Pro plan.' },
     period: { ko: '기간', en: 'Period' }, comps: { ko: '구성 지점 · 가중치', en: 'Components · weights' }, baseT: { ko: '기준 온도', en: 'Base temperature' }, ddNote: { ko: '날씨 지표 그대로입니다 — 정산지수 · 계약 가치로 바꾸지 않습니다.', en: 'Weather figure only — not converted to any settlement index or contract value.' },
     periodsN: { ko: '개 기간', en: ' periods' }, wet: { ko: '비(0.01 in 이상)', en: 'Rain (≥ 0.01 in)' }, dry: { ko: '비 없음(미량 포함)', en: 'No rain (incl. trace)' }, rainChance: { ko: '측정 가능한 비가 올 확률', en: 'Chance of measurable rain' }, traceZero: { ko: '0.01 in 이상만 「비」 · 미량은 0', en: 'Only ≥ 0.01 in counts · trace is 0' }, rainQ: { ko: '비(측정 가능)', en: 'Measurable rain' }, rainP: { ko: '측정 가능한 비(0.01 in 이상)가 올 확률 · 미량은 0', en: 'Probability of measurable rain (≥ 0.01 in) · trace counts as 0' },
-    featH: { ko: '확률표 미리 보기', en: 'Sheet preview' }, favChip: { ko: '관심', en: 'Starred' }, favAdd: { ko: '관심 확률표에 담기', en: 'Star this sheet' }, favDel: { ko: '관심 확률표에서 빼기', en: 'Unstar' }, favNone: { ko: '아직 담은 확률표가 없습니다. 확률표 머리의 ☆ 을 누르면 여기 모입니다(이 기기에만 저장).', en: 'Nothing starred yet. Tap ☆ on a sheet header to collect it here (saved on this device only).' }, st_defs: { ko: '관측 정의', en: 'Observation definitions' }, st_cards: { ko: '지금 낸 확률표', en: 'Sheets issued now' }, st_scored: { ko: '채점한 발행(빠짐없이)', en: 'Issues scored (none left out)' }, st_cats: { ko: '갈래', en: 'Types' }, proOnlyChip: { ko: '프로', en: 'Pro' }, sheetsN: { ko: '개', en: '' },
+    featH: { ko: '확률표 미리 보기', en: 'Sheet preview' }, mvTop: { ko: '가장 높은 구간', en: 'Top range' }, mvRain: { ko: '비 올 확률', en: 'Chance of rain' }, mvMed: { ko: '중앙값', en: 'Median' },
+    dailyH: { ko: '날짜별 기여 — 끝난 날 · 남은 날', en: 'By day — finished vs remaining' }, dailyObs: { ko: '끝난 날(관측으로 고정)', en: 'Finished (fixed to observations)' }, dailyFc: { ko: '남은 날(예보 평균 근사)', en: 'Remaining (forecast mean, approx.)' },
+    dailySum: { ko: '고정 {a} + 남은 날 예보 평균 {b} ≈ {c} — 합계 확률은 위 확률 흐름 · 구간표가 정본입니다', en: 'Fixed {a} + remaining forecast mean {b} ≈ {c} — the probability flow and range table are the reference' },
+    diffH: { ko: '판정 자료끼리 관측 차이(지난 채점)', en: 'Observed differences between sources (past scoring)' }, diffRow: { ko: '평균 {m} · 표준편차 {s} · 같은 값 {p} · {n}일', en: 'mean {m} · SD {s} · identical {p} · {n} days' },
+    csvDone: { ko: 'CSV 를 만들었습니다', en: 'CSV ready' }, ledgerT: { ko: '날짜(UTC) · 발행 수 · 루트', en: 'Date (UTC) · issues · root' }, incl: { ko: '묶음 확인', en: 'Check bundle' }, inclOk: { ko: '루트에 포함', en: 'In the root' }, inclBad: { ko: '불일치', en: 'Mismatch' },
+    ledgerNote: { ko: '바깥 원장에 남기는 일은 아직 하지 않았습니다(LEDGER_ADAPTER 미정) — 루트를 계산해 보여 주기만 합니다.', en: 'Not yet written to an external ledger (LEDGER_ADAPTER undecided) — roots are computed and shown only.' },
+    favCopy: { ko: '관심 확률표 요약 복사', en: 'Copy starred summary' }, discShort: { ko: '정보 제공용 날씨 확률 · 투자 · 거래 권유 아님 · 과거 성적은 미래를 보장하지 않음', en: 'Weather probabilities for information · not a solicitation to trade · past skill does not guarantee the future' }, favCopied: { ko: '복사했습니다', en: 'Copied' }, favChip: { ko: '관심', en: 'Starred' }, favAdd: { ko: '관심 확률표에 담기', en: 'Star this sheet' }, favDel: { ko: '관심 확률표에서 빼기', en: 'Unstar' }, favNone: { ko: '아직 담은 확률표가 없습니다. 확률표 머리의 ☆ 을 누르면 여기 모입니다(이 기기에만 저장).', en: 'Nothing starred yet. Tap ☆ on a sheet header to collect it here (saved on this device only).' }, st_defs: { ko: '관측 정의', en: 'Observation definitions' }, st_cards: { ko: '지금 낸 확률표', en: 'Sheets issued now' }, st_scored: { ko: '채점한 발행(빠짐없이)', en: 'Issues scored (none left out)' }, st_cats: { ko: '갈래', en: 'Types' }, proOnlyChip: { ko: '프로', en: 'Pro' }, sheetsN: { ko: '개', en: '' },
     precipTot: { ko: '강수량 합계', en: 'Precipitation total' }, snowTot: { ko: '적설 합계', en: 'Snowfall total' }, proLocked: { ko: '{c} 은(는) 프로 등급부터 열립니다.', en: '{c} open from the Pro plan.' }, hzCur: { ko: '이번 기간(진행 중)', en: 'Current period' }, hzNext: { ko: '다음 기간', en: 'Next period' },
     tomorrow: { ko: '내일', en: 'Tomorrow' }, locked: { ko: '관측 잠금', en: 'Observation lock' }, allCities: { ko: '모든 도시', en: 'All cities' },
     noChange: { ko: '지난 발행과 같음', en: 'Same as previous issue' },
@@ -214,7 +220,8 @@
     d.onclose = function () { var v = $('#res-sel').value; if (d.returnValue === 'save' && v) { setCookie(v); location.reload(); } else sess.set('wf_res_later', '1'); };
   }
   function header(ed, s) {
-    var brand = ed.brand || t('noName');
+    // 이름: 설정값(BRAND_NAME)이 기본값이면 언어에 맞는 이름, 운영자가 바꿨으면 그 값 그대로
+    var brand = !ed.brand ? t('noName') : ed.brand === '날씨예측 에이전트' && LANG === 'en' ? 'Weather Forecast Agent' : ed.brand;
     $$('[data-brand]').forEach(function (el) { el.textContent = brand; });
     $$('[data-operator]').forEach(function (el) { el.textContent = ed.operator || t('noOp'); });
     document.title = document.title.split(' · ')[0] + ' · ' + brand;
@@ -343,11 +350,28 @@
       if (state.v === '*fav') {      // 관심 확률표: 하루 확률 · 기간 합계를 함께
         $('#leads').parentNode.hidden = false;
         var fs = fav.all(), dc = DATA.cards.filter(function (c) { return fs.indexOf(c.definition_id) >= 0 && (!state.city || c.city.en === state.city); }), pc = (DATA.period_cards || []).filter(function (c) { return fs.indexOf(c.definition_id) >= 0 && c.horizon === 'current' && (!state.city || c.city.en === state.city); });
-        $('#cards').innerHTML = dc.length + pc.length ? dc.map(dealCard).concat(pc.map(ddCard)).join('') : '<p class="notice">' + esc(t('favNone')) + '</p>';
+        $('#cards').innerHTML = dc.length + pc.length ? dc.map(dealCard).concat(pc.map(ddCard)).join('') + '<p class="favtools"><button type="button" class="btn" id="fav-copy">' + ico('archive') + esc(t('favCopy')) + '</button> <span class="say" id="fav-msg"></span></p>' : '<p class="notice">' + esc(t('favNone')) + '</p>';
+        var fcb = $('#fav-copy'); if (fcb) fcb.onclick = function () {
+          var lines = dc.concat(pc).map(function (c) { var q = c.quantiles_text; return '· ' + t(c.city) + ' ' + (c.period_kind ? hzLabel(c.horizon, c.period_kind) : fmtDay(c.target_date)) + ' ' + t(c.brief) + (q ? ' — ' + t('median') + ' ' + q.q50 + ', 80% ' + q.q10 + '–' + q.q90 : c.top && c.top[0] ? ' — ' + pctS(c.top[0].p) : '') + ' (' + t('issued') + ' ' + fmtAt(c.issued_at, c.utc_offset_hours, c.country) + ')'; });
+          var txt = lines.join('\n') + '\n' + t('discShort');
+          (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { $('#fav-msg').textContent = t('favCopied'); }, function () { $('#fav-msg').textContent = txt; });
+        };
         return;
       }
       var cs = per ? DATA.period_cards.filter(function (c) { return c.category === state.v && (!state.city || c.city.en === state.city); }) : DATA.cards.filter(function (c) { return (!state.v || c.category === state.v) && (!state.city || c.city.en === state.city); });
       $('#cards').innerHTML = cs.length ? cs.map(per ? ddCard : dealCard).join('') : '<p class="notice">' + esc(t('none')) + '</p>';
+    }
+    // 크게 바뀐 확률표(지난 발행 대비) — 숫자만, 방향 제시 없음
+    function drawMovers() {
+      var w = $('#movers-wrap'), el = $('#movers'); if (!w || !el) return;
+      var ms = DATA.movers || []; w.hidden = !ms.length; if (!ms.length) return;
+      var arrow = function (x) { return x > 0 ? '▲ ' : x < 0 ? '▼ ' : ''; };
+      el.innerHTML = ms.map(function (m) {
+        var occ = m.presentation === 'occurrence';
+        var med = !occ && m.q50_text ? '<span><em>' + esc(t('mvMed')) + '</em><b>' + esc(m.q50_text) + '</b>' + (m.dq50 && Math.abs(m.dq50) >= 0.05 ? '<i class="d">' + arrow(m.dq50) + esc(m.dq50_text) + '</i>' : '') + '</span>' : '';
+        var pr = '<span><em>' + esc(occ ? t('mvRain') : t('mvTop') + ' ' + t(m.bin)) + '</em><b>' + pctS(m.p) + '</b>' + (m.dp && Math.abs(Math.round(m.dp * 100)) >= 1 ? '<i class="d">' + arrow(m.dp) + Math.abs(Math.round(m.dp * 100)) + '%p</i>' : '') + '</span>';
+        return '<a class="mv" href="' + esc(dealUrl(m.definition_id, m.target_date)) + '"><span class="mv-t">' + catIco(m.category) + esc(t(m.city)) + ' · ' + esc(dayWord(m.lead_days, m.target_date)) + ' ' + esc(occ ? t('rainQ') : t(m.variable_label)) + '<small>' + esc(m.code) + '</small></span>' + med + pr + '</a>';
+      }).join('');
     }
     // 머리 떠 있는 패널: 지금 가장 가까운 확률표 하나(자료에서 그대로 — 장식 아님)
     function drawFeat() {
@@ -392,7 +416,7 @@
         $('#city-sel').onchange = function (e) { state.city = e.target.value; sess.set('wf_city', state.city); drawCards(); };
         $$('#tile-day [data-day]').forEach(function (b) { b.onclick = function () { state.day = Number(b.dataset.day); sess.set('wf_day', String(state.day)); drawTiles(); }; });
         $('#cycle').textContent = d.free_rules ? t('freeRule', { n: d.free_rules.city_limit, h: d.free_rules.delay_hours }) : '';
-        drawTiles(); drawCards(); drawFeat(); drawStats(); drawCats();
+        drawTiles(); drawCards(); drawFeat(); drawStats(); drawCats(); drawMovers();
         var notes = '';
         if (d.pro_locked && d.pro_locked.length) notes += '<p class="notice">' + esc(t('proLocked', { c: d.pro_locked.map(function (x) { return t(x.label); }).join(' · ') })) + '</p>';
         if (d.hidden && d.free_rules) notes += '<p class="notice">' + esc(t('hiddenFree', { n: d.free_rules.city_limit, h: d.free_rules.delay_hours, k: d.hidden.cities })) + '</p>';
@@ -470,10 +494,27 @@
       }).join('') + '</div>' + (prev ? '<p class="say" style="font-size:var(--t-xs);margin-top:8px">' + esc(t('vsPrev', { at: fmtAt(prev.issued_at, df.utc_offset_hours, df.country) })) + '</p>' : '');
       var bw = cur.bins.length > 2 && cur.bins[1].lo != null && cur.bins[1].hi != null ? cur.bins[1].hi - cur.bins[1].lo + 1 : null;
       if (occ) { $('#calc').closest('.panel').hidden = true; } else calcBox($('#calc'), cur.cdf, df, bw);
+      // 날짜별 기여(기간 합계): 끝난 날 고정 · 남은 날 예보 평균
+      if (d.daily && d.daily.length) {
+        var mx = Math.max.apply(null, d.daily.map(function (x) { return x.value; }).concat([0.0001])), so = 0, sf = 0;
+        d.daily.forEach(function (x) { if (x.observed) so += x.value; else sf += x.value; });
+        var r1 = function (v) { return fv(Math.round(v * 10) / 10); };
+        $('#d-daily-wrap').innerHTML = '<section class="panel" data-fid="d-daily"><div class="panel-h"><h2>' + ico('score') + esc(t('dailyH')) + '</h2><span class="sum"></span><button type="button" class="ibtn fold" aria-expanded="true" aria-label="fold">' + ico('chev') + '</button></div><div class="panel-b">' +
+          '<div class="dbars" role="img" aria-label="' + esc(d.daily.map(function (x) { return x.date.slice(5) + ' ' + x.text; }).join(', ')) + '">' + d.daily.map(function (x) { return '<i class="' + (x.observed ? 'o' : 'f') + '" style="height:' + Math.max(2, Math.round(x.value / mx * 100)) + '%" title="' + esc(x.date + ' · ' + x.text) + '"></i>'; }).join('') + '</div>' +
+          '<div class="maxis"><span>' + esc(fmtDay(d.daily[0].date)) + '</span><span>' + esc(fmtDay(d.daily[d.daily.length - 1].date)) + '</span></div>' +
+          '<p class="dlegend"><span class="k o"></span>' + esc(t('dailyObs')) + ' <span class="k f"></span>' + esc(t('dailyFc')) + '</p>' +
+          '<p class="say" style="font-size:var(--t-xs)">' + esc(t('dailySum', { a: r1(so), b: r1(sf), c: r1(so + sf) })) + '</p></div></section>';
+        wirePanels($('#d-daily-wrap'));
+      }
       // 같은 날 다른 판정 자료
       if (d.compare.length > 1) {
         $('#d-compare-wrap').innerHTML = '<section class="panel" data-fid="d-cmp"><div class="panel-h"><h2>' + ico('compare') + esc(t('compareH')) + '</h2><span class="sum"></span><button type="button" class="ibtn fold" aria-expanded="true" aria-label="fold">' + ico('chev') + '</button></div><div class="panel-b"><div class="chart" id="cmp"></div><p class="say" style="font-size:var(--t-xs)">' + esc(t('compareSay')) + ' ' + help('def') + '</p></div></section>';
-        compareChart($('#cmp'), d.compare); wirePanels($('#d-compare-wrap'));
+        compareChart($('#cmp'), d.compare);
+        if (d.compare_stats && d.compare_stats.length) {
+          var sg = function (v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + fv(Math.abs(v)); };
+          $('#cmp').insertAdjacentHTML('afterend', '<div class="h3">' + esc(t('diffH')) + '</div><div class="rules">' + d.compare_stats.map(function (x) { return '<div class="rule"><span class="chip">' + esc(t(x.brief)) + ' − ' + esc(t(df.brief)) + '</span><span class="num">' + esc(t('diffRow', { m: sg(x.mean), s: fv(x.sd), p: pctS(x.same_share), n: x.n })) + '</span></div>'; }).join('') + '</div>');
+        }
+        wirePanels($('#d-compare-wrap'));
       }
       // 판정 규칙
       var kv = [[t('k_city'), t(df.city) + ' · ' + t(df.station_name) + ' (' + df.station + ')'], [t('k_meas'), df.measurement ? t(df.measurement) : '—'], [t('k_day'), t(df.day_window)], [t('k_min'), df.report_minutes ? t(df.report_minutes) : '—'],
@@ -695,6 +736,31 @@
             sha256hex(canonical(x.hashed)).then(function (h) { out.innerHTML = h === x.fingerprint_sha256 ? '<span class="sig ok">' + esc(t('ok')) + '</span>' : '<span class="sig bad">' + esc(t('bad')) + '</span>'; });
           };
         });
+        // CSV(이 쪽에 보이는 것만, 이 브라우저에서 만든다)
+        $('#csv-btn').onclick = function () {
+          var q = function (v) { v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+          var rows = [['issued_at', 'definition_id', 'target_date', 'lead_days', 'status', 'q10', 'q50', 'q90', 'probs', 'observed', 'brier', 'fingerprint_sha256']].concat(items.map(function (x) {
+            return [x.issued_at, x.definition_id, x.target_date, x.lead_days, x.status, x.quantiles ? x.quantiles.q10 : '', x.quantiles ? x.quantiles.q50 : '', x.quantiles ? x.quantiles.q90 : '', x.bins ? x.bins.map(function (b) { return (LANG === 'ko' ? b.text.ko : b.text.en) + ' ' + Math.round(b.p * 1000) / 10 + '%'; }).join(' | ') : '', x.verification ? x.verification.observed : '', x.verification ? x.verification.brier : '', x.fingerprint_sha256];
+          }));
+          var blob = new Blob(['\ufeff' + rows.map(function (r) { return r.map(q).join(','); }).join('\n')], { type: 'text/csv;charset=utf-8' });
+          var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'issuances-' + (d.offset + 1) + '-' + (d.offset + items.length) + '.csv'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+        };
+        // 하루 묶음 지문(머클 루트) + 행마다 포함 확인
+        if (d.ledger && d.ledger.days) {
+          $('#ledger-rule').textContent = t(d.ledger.rule) + ' · ' + t('ledgerNote');
+          $('#ledger-t thead').innerHTML = '<tr><th>' + esc(t('ledgerT')) + '</th></tr>';
+          $('#ledger-t tbody').innerHTML = d.ledger.days.map(function (x) { return '<tr><td><span class="num">' + esc(x.date) + ' · ' + x.count + '</span><br><span class="mono">' + esc(x.root) + '</span></td></tr>'; }).join('');
+          var roots = {}; d.ledger.days.forEach(function (x) { roots[x.date] = x.root; });
+          $$('#arc tbody tr').forEach(function (tr, i) { var x = items[i]; if (!x || !x.inclusion || !roots[x.inclusion.date]) return; var cell = tr.lastElementChild; cell.insertAdjacentHTML('beforeend', ' <button type="button" class="btn" data-inc="' + i + '">' + esc(t('incl')) + '</button> <span data-incr="' + i + '"></span>'); });
+          $$('[data-inc]').forEach(function (b) { b.onclick = function () {
+            var x = items[Number(b.dataset.inc)], out = $('[data-incr="' + b.dataset.inc + '"]'), root = roots[x.inclusion.date];
+            if (!window.crypto || !crypto.subtle) { out.textContent = '—'; return; }
+            var hx = function (s) { var a = new Uint8Array(s.length / 2); for (var k = 0; k < a.length; k++) a[k] = parseInt(s.substr(k * 2, 2), 16); return a; };
+            var toHex = function (buf) { return Array.prototype.map.call(new Uint8Array(buf), function (v) { return ('0' + v.toString(16)).slice(-2); }).join(''); };
+            var step = function (h, k) { if (k >= x.inclusion.proof.length) return Promise.resolve(h); var s = x.inclusion.proof[k], a = hx(h), o = hx(s.hash), c = new Uint8Array(64); if (s.side === 'L') { c.set(o, 0); c.set(a, 32); } else { c.set(a, 0); c.set(o, 32); } return crypto.subtle.digest('SHA-256', c).then(function (r) { return step(toHex(r), k + 1); }); };
+            step(x.fingerprint_sha256, 0).then(function (r) { out.innerHTML = r === root ? '<span class="sig ok">' + esc(t('inclOk')) + '</span>' : '<span class="sig bad">' + esc(t('inclBad')) + '</span>'; });
+          }; });
+        }
         $('#arc-sum').textContent = d.total;
         $('#pageinfo').textContent = d.total ? t('page', { a: d.offset + 1, b: Math.min(d.total, d.offset + d.limit), n: d.total }) : '';
         $('#prev').disabled = d.offset <= 0; $('#next').disabled = d.offset + d.limit >= d.total;

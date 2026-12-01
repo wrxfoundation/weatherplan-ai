@@ -64,10 +64,17 @@ function issueDD({ def, source, issuedAt, cycleTag, horizon, calib, n, modelVers
   }
   const id = `iss_${def.id}_${cycleTag}_H${horizon}`;
   const f = DD.forecast(def, { comps, clim_comps: climComps, seed: id, n, calib });
+  // 날짜별 기여(「남은 날」 보기): 끝난 날 = 관측으로 센 값(고정), 남은 날 = 예보 하루 평균(보정 편향 반영)으로 센 근사값. 합계 분포는 위 표본에서
+  const r1 = (x) => Math.round(x * 10) / 10;
+  const daily = dates.map((d, k) => {
+    let v = 0, obs = true;
+    for (const c of comps) { const dd = c.days[k]; if (dd.observed === null) obs = false; v += c.weight * DD.ddOf(def.dd_kind, def.base_temp, dd.observed !== null ? dd.observed : dd.mu + ((calib && calib.bias) || 0), def.cap_temp); }
+    return { date: d, value: r1(v), observed: obs };
+  });
   const leadDays = Math.max(0, Math.round((Date.parse(period.start + 'T00:00:00Z') - Date.parse(today + 'T00:00:00Z')) / 864e5));
   const iss = { id, definition_id: def.id, target_date: period.end, issued_at: new Date(issuedAt).toISOString().replace('.000', ''), lead_days: leadDays, horizon, period,
     bins: f.bins, quantiles: f.quantiles, cdf: f.cdf, baselines: f.baselines,
-    method: { engine: 'dd-mc-v1', n, base: source.name, calibration: calib, observed_days: dates.length - remaining / def.components.length, remaining_days: remaining / def.components.length, pred_sd: f.diag.sd },
+    method: { engine: 'dd-mc-v1', n, base: source.name, calibration: calib, observed_days: dates.length - remaining / def.components.length, remaining_days: remaining / def.components.length, pred_sd: f.diag.sd, daily },
     model_version: modelVersion, sample_data: !!sampleData, ledger_ref: null };
   iss.fingerprint_sha256 = fingerprint(iss);
   const lastWin = winFor(def.zone, 'local_standard_time', period.end);
@@ -120,8 +127,11 @@ function issuePrecipPeriod({ def, source, issuedAt, cycleTag, horizon, calib, n,
   const id = `iss_${def.id}_${cycleTag}_H${horizon}`;
   const f = PR.forecast(def, { days, clim_days: cdays, seed: id, n, calib });
   const remaining = days.filter((d) => !Number.isFinite(d.observed)).length;
+  // 날짜별 기여(비 · 강수량 기간만): 끝난 날 = 관측, 남은 날 = 예보 기대량(강수 확률 × 측정 가능 몫 × 비 오는 날 양 × 보정 배율) 근사. 적설은 기온 표본이 필요해 싣지 않는다
+  const share = (def.model && def.model.measurable_share) || 1;
+  const daily = def.precip_kind === 'snow' ? null : days.map((d) => ({ date: d.date, value: Number.isFinite(d.observed) ? d.observed : Math.round(d.pop * share * d.amt * ((calib && calib.spread) || 1) * 10) / 10, observed: Number.isFinite(d.observed) }));
   const leadDays = Math.max(0, Math.round((Date.parse(period.start + 'T00:00:00Z') - Date.parse(today + 'T00:00:00Z')) / 864e5));
-  const iss = finishPrecip(def, id, f, { target_date: period.end, lead_days: leadDays, horizon, period, method: { observed_days: dates.length - remaining, remaining_days: remaining } }, issuedAt, modelVersion, sampleData, n, source, calib);
+  const iss = finishPrecip(def, id, f, { target_date: period.end, lead_days: leadDays, horizon, period, method: Object.assign({ observed_days: dates.length - remaining, remaining_days: remaining }, daily ? { daily } : {}) }, issuedAt, modelVersion, sampleData, n, source, calib);
   return { iss, period, due_window_end: winFor(zone, 'local_standard_time', period.end)[1] };
 }
 

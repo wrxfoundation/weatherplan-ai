@@ -124,6 +124,7 @@ const PAGES = {
     <section class="cats" aria-labelledby="cats-h"><div class="strip-h"><h2 id="cats-h" class="h-sm">${ico('grid')}${L('갈래로 보기', 'Browse by type')}</h2>
       <div class="seg pill sm" role="group" id="cat-tabs"><button type="button" data-g="" aria-pressed="true">${L('전체', 'All')}</button><button type="button" data-g="daily" aria-pressed="false">${L('하루 확률', 'Daily')}</button><button type="button" data-g="period" aria-pressed="false">${L('기간 누적', 'Period totals')}</button></div></div>
       <div class="catgrid" id="catgrid"></div></section>` +
+    `<section class="movers" id="movers-wrap" aria-labelledby="mv-h" hidden><div class="strip-h"><h2 id="mv-h" class="h-sm">${ico('score')}${L('크게 바뀐 확률표', 'Biggest changes')}</h2><span class="say" style="margin:0;font-size:var(--t-xs)">${L('지난 발행 대비 · 정보 그대로', 'Since the previous issue · information only')}</span></div><div class="mv-list" id="movers"></div></section>` +
     `<section class="strip-wrap" aria-labelledby="tiles-h"><div class="strip-h"><h2 id="tiles-h" class="h-sm">${ico('city')}${L('도시 한눈에', 'Cities at a glance')}</h2>
       <div class="seg sm" role="group" id="tile-day"><button type="button" data-day="0" aria-pressed="true">${L('오늘', 'Today')}</button><button type="button" data-day="1" aria-pressed="false">${L('내일', 'Tomorrow')}</button></div></div>
       <div class="strip" id="tiles"></div></section>` +
@@ -140,7 +141,7 @@ const PAGES = {
     panel('d-flow', 'score', L('확률 흐름', 'Probability flow'), `<div class="chart" id="flow"></div><p class="say" id="flow-note" style="font-size:var(--t-xs)"></p>`, 'flow-sum') +
     panel('d-bins', 'rules', L('구간별 확률', 'Probability by range'), `<div id="bins"></div>`, 'bins-sum') +
     panel('d-calc', 'target', L('구간 확률 계산', 'Range calculator'), `<div id="calc"></div>`) +
-    `<div id="d-compare-wrap"></div>` +
+    `<div id="d-daily-wrap"></div><div id="d-compare-wrap"></div>` +
     panel('d-rules', 'info', L('판정 규칙', 'Reporting rules'), `<div id="rules-box"></div>`) +
     panel('d-skill', 'target', L('이 정의의 성적', 'Skill for this definition'), `<div id="skill"></div>`) +
     panel('d-iss', 'archive', L('이 대상일의 발행 기록', 'Issues for this target date'), `<div class="table-wrap"><table id="d-iss-t" class="stack"><thead></thead><tbody></tbody></table></div>`, 'iss-sum')],
@@ -168,8 +169,10 @@ const PAGES = {
     L('발행마다 내용 전체(확률 · 기준선 · 보정 값 · 잠금 값)를 정규화한 JSON의 SHA-256 지문을 남깁니다. 발행값은 고치지 않습니다. 오류는 정정 공지를 따로 내고 원래 값과 지문은 그대로 둡니다.',
       'Each issuance — probabilities, baselines, calibration and lock values — is fingerprinted with SHA-256 over its normalized JSON. Issued values are never edited; errors get a separate correction notice.')) +
     panel('arc-list', 'archive', L('발행 목록', 'Issuances'), `<p class="say" id="ledger-note" style="font-size:var(--t-xs)"></p><div class="filters" style="margin-top:10px"><label for="def-sel">${L('정의', 'Definition')}</label><select id="def-sel"><option value="">—</option></select></div>
+      <div class="filters" style="margin-top:8px"><button type="button" class="btn" id="csv-btn">${ico('archive')}${L('이 쪽 CSV 내려받기', 'Download this page as CSV')}</button></div>
       <div class="table-wrap" style="margin-top:10px"><table id="arc" class="stack"><thead></thead><tbody></tbody></table></div>
       <div class="row" style="justify-content:space-between;margin-top:12px"><button class="btn" id="prev" type="button">←</button><span class="say" id="pageinfo"></span><button class="btn" id="next" type="button">→</button></div>`, 'arc-sum') +
+    panel('arc-ledger', 'target', L('하루 묶음 지문(머클 루트)', 'Daily bundle root (Merkle)'), `<p class="say" id="ledger-rule" style="font-size:var(--t-xs)"></p><div class="table-wrap"><table id="ledger-t" class="stack"><thead></thead><tbody></tbody></table></div>`) +
     panel('arc-corr', 'info', L('정정 공지', 'Correction notices'), `<div id="corr" class="say"></div>`)],
   plans: [{ ko: '요금제', en: 'Plans' }, ph(L('요금제', 'Plans'), L('정액 구독만 받습니다. 성적이나 결과에 연동한 요금은 없습니다. 결제는 아직 열지 않았습니다.', 'Flat subscriptions only. No fee is ever tied to skill or outcomes. Payments are not open yet.')) +
     panel('plans', 'plans', L('등급', 'Tiers'), `<div class="plans" id="plans"></div>`) +
