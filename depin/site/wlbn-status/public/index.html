@@ -785,6 +785,7 @@ tr.gate-next td { background: color-mix(in srgb, var(--accent) 7%, var(--cell));
   table.tcard td.l:not(.tt), table.tcard td.empty { grid-column: 1 / -1; }
   table.tcard td:not(.tt):not(.empty)::before { content: attr(data-th); display: block; margin-bottom: 1px; font-size: var(--t-tag); font-weight: 650; color: var(--faint); }
   table.tcard td.x-rpt { display: none; }
+  table.tcard.rt-tbl td.n { text-align: left; white-space: normal; }      /* 「숫자로 보기」 표(56차): 카드에서는 숫자도 칸 이름 아래 왼쪽 */
   table.tcard td .pc { display: inline; margin: 0 0 0 6px; }
   table.tcard tr.pick:hover td { background: none !important; } table.tcard tr.on { background: color-mix(in srgb, var(--accent) 9%, var(--cell)); border-radius: var(--r-md); }
   .scroll:has(table.tcard td.x-rpt)::after { content: "휴대폰에서는 주요 칸만 보여 준다 — 모든 칸은 넓은 화면이나 「CSV 받기」에서 본다."; display: block; margin: 8px 6px 0; font-size: var(--t-xs); color: var(--faint); }
@@ -1166,7 +1167,7 @@ html.rpt .to-top { display: none !important; } @media print { .to-top { display:
     </figure>
     <details class="rt-num">
       <summary>숫자로 보기</summary>
-      <div class="scroll"><table class="rt-tbl" aria-label="계정 사이 흐름(최근 7일)"><thead><tr><th scope="col">보낸 곳</th><th scope="col">받은 곳</th><th scope="col">무엇</th><th scope="col" class="n">얼마</th></tr></thead><tbody id="rt-rows"></tbody></table></div>
+      <div class="scroll"><table class="rt-tbl tcard" aria-label="계정 사이 흐름(최근 7일)"><thead><tr><th scope="col">보낸 곳</th><th scope="col">받은 곳</th><th scope="col">무엇</th><th scope="col" class="n">얼마</th></tr></thead><tbody id="rt-rows"></tbody></table></div>
       <p class="sub" data-rt-foot></p>
     </details>
     <details data-tail>
@@ -4171,6 +4172,7 @@ html.rpt .to-top { display: none !important; } @media print { .to-top { display:
     RPT = st; closeHelp(); $$('.menu[open]').forEach(function (m) { m.open = false; });
     root.classList.add('rpt'); root.setAttribute('data-theme', 'light'); root.style.removeProperty('--fs'); root.removeAttribute('data-fs');
     if (all) { st.details = $$('main.page details:not([open])'); st.details.forEach(function (d) { d.open = true; }); st.boxes = BOXES.filter(isShut); st.boxes.forEach(function (b) { setFold(b, false, false); }); }
+    $$('main.page details.rt-num:not([open])').forEach(function (d) { d.open = true; st.details.push(d); });      // 56차: 종이에서는 계정 고리 그림 글자가 작아지므로 「숫자로 보기」 표를 늘 같이 찍는다(끝나면 되접음)
     var hd = $('#rpt-head'), c = ctx();
     if (hd) {
       var mk = function (cls, text) { var p = document.createElement('p'); p.className = cls; p.textContent = text; return p; };
@@ -4490,9 +4492,11 @@ html.rpt .to-top { display: none !important; } @media print { .to-top { display:
     var W = 1040, H = 400, NS = 'http://www.w3.org/2000/svg', fmt = fInt;
     var pct = function (x) { return (x * 100).toFixed(1) + '%'; }, sgn = function (x) { return (x < 0 ? '−' : '+') + pct(Math.abs(x)); };
     var wrap = document.createElement('div'); wrap.className = 'rt-wrap'; el.appendChild(wrap);
-    // 글씨 크기(--fs)는 그림 전체 배율로 — 안쪽 글자는 기준 크기(--fs: 1)로 두고 묶음을 fs 배로 키운다(상자 · 글자 비율이 그대로 · 넓어진 만큼 옆으로 민다)
-    var svg = d3.select(wrap).append('svg').attr('viewBox', '0 0 ' + Math.round(W * fs) + ' ' + Math.round(H * fs)).attr('class', 'rt-svg').attr('aria-hidden', 'true').style('--fs', '1')
-      .style('min-width', Math.round(800 * fs) + 'px').style('width', fs > 1 ? Math.round(Math.max(800, el.clientWidth) * fs) + 'px' : null);
+    // 폭(56차): 칸이 800px 이상이면(PC · 보고서 인쇄 제외 없이) 칸 폭에 맞춘다 — 글씨를 키워도 · A4 로 찍어도 칸을 넘지 않는다.
+    // 칸이 800px 보다 좁은 화면만 최소 폭 800px × 글씨 배율로 두고 옆으로 민다(인쇄에서는 밀 수 없으므로 늘 칸 폭). 안쪽 글자는 기준 크기(--fs: 1) — 상자 · 글자 비율이 그대로다
+    var narrow = el.clientWidth < 800 && !document.documentElement.classList.contains('rpt');
+    var svg = d3.select(wrap).append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('class', 'rt-svg').attr('aria-hidden', 'true').style('--fs', '1')
+      .style('min-width', narrow ? Math.round(800 * fs) + 'px' : null);
     // 초점: 위 고리에서 가장 약한 고리(지켜봄 · 주의일 때만)
     var weak = h.index && h.index.weak ? h.index.weak.key : null, wl = (h.links || []).filter(function (l) { return l.key === weak; })[0];
     var fst = wl && (wl.status === 'warn' || wl.status === 'bad') ? wl.status : null;
@@ -4502,7 +4506,7 @@ html.rpt .to-top { display: none !important; } @media print { .to-top { display:
       defs.append('marker').attr('id', 'rt-ar-' + c).attr('viewBox', '0 0 10 10').attr('refX', 9).attr('refY', 5).attr('markerWidth', 7).attr('markerHeight', 7).attr('markerUnits', 'userSpaceOnUse').attr('orient', 'auto')
         .append('path').attr('d', 'M0,0.8 L10,5 L0,9.2 Z').attr('class', 'rt-head ' + c);
     });
-    var g0 = svg.append('g').attr('transform', fs > 1 ? 'scale(' + fs + ')' : null), gE = g0.append('g'), gL = g0.append('g'), gN = g0.append('g');
+    var g0 = svg.append('g'), gE = g0.append('g'), gL = g0.append('g'), gN = g0.append('g');
     var showT = r.funders && r.funders.indexOf('treasury') >= 0;
     // 노드(왼쪽 위 기준) — 윗줄: 결제한 지갑 · operations · bot · treasury / 아랫줄: 보상 받는 지갑 · 풀(가운데 축) · 밖의 사는 지갑
     var N = {
@@ -4540,8 +4544,8 @@ html.rpt .to-top { display: none !important; } @media print { .to-top { display:
       var x0 = e.a === 'middle' ? e.lx - bw / 2 : e.a === 'end' ? e.lx - bw : e.lx;
       m.attr('x', x0 - 4).attr('y', e.ly - 13).attr('width', bw + 8).attr('height', 15 * ts.length + 3);
       if (rows && e.from) {
-        var tr = document.createElement('tr');
-        [e.from, e.to, e.what, e.v || e.t[0]].forEach(function (s, i) { var td = document.createElement('td'); if (i === 3) td.className = 'n'; td.textContent = e.c === 'id' && i === 3 ? e.v : (i === 3 && e.sub1 ? '—' : s); tr.appendChild(td); });
+        var tr = document.createElement('tr'), TH = ['보낸 곳', '받은 곳', '무엇', '얼마'];
+        [e.from, e.to, e.what, e.v || e.t[0]].forEach(function (s, i) { var td = document.createElement('td'); td.className = i === 3 ? 'n' : i === 2 ? 'tt' : ''; td.setAttribute('data-th', TH[i]); td.textContent = e.c === 'id' && i === 3 ? e.v : (i === 3 && e.sub1 ? '—' : s); tr.appendChild(td); });
         rows.appendChild(tr);
       }
     });
