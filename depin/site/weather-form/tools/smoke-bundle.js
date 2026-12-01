@@ -49,7 +49,9 @@ function call(file, { headers = {}, query = {}, method = 'GET', body } = {}) {
     must(f === 'checkout.js' ? r.status === 501 : r.status === 200, f + ': ' + r.status);
   }
   const t = await call('today.js', { headers: auth });
-  must(t.body.groups && t.body.groups.length >= 1, '오늘 화면 자료가 비었다(data/ 가 함수에 안 들어갔을 수 있다)');
+  must(t.body.cards && t.body.cards.length >= 1 && t.body.tiles && t.body.tiles.length >= 1, '오늘 화면 자료가 비었다(data/ 가 함수에 안 들어갔을 수 있다)');
+  const dl = await call('deal.js', { headers: auth });
+  must(dl.body.current && dl.body.history && dl.body.history.length >= 1 && dl.body.current.cdf, '확률표 자세히 자료가 비었다');
   const k = await call('kpi.js', { headers: auth });
   must(k.body.rows && k.body.rows.length > 0, '내부 지표가 비었다');
   if (fails.length) { console.error('묶음 연기 시험 실패:\n  ' + fails.join('\n  ')); process.exit(1); }
