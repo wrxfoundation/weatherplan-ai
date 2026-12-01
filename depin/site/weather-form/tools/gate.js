@@ -1,7 +1,7 @@
 'use strict';
 // 빌드 관문(README 7절) — node tools/gate.js. 하나라도 걸리면 0 이 아닌 값으로 끝나고, tools/build.js 는 묶음을 만들지 않는다.
 // 검사 대상: public/ 의 모든 파일(화면 글 · 스크립트 · 메타 태그)과, 모든 판 × 지역 × 요금제 × 계약 연결 설정에서 서버가 실제로 내는 응답.
-//   1 금지어  2 외부 링크 금지 도메인  3 배당 표기  4 면책  5 한국판 걸름  6 계약 연결  7 한국 도시 × 계약  8 성적표 정직성  9 내부 지표 새지 않음
+//   1 금지어  2 외부 링크 금지 도메인  3 배당 표기  4 면책  5 한국판 걸름  6 계약 연결  7 한국 도시 × 계약  8 성적표 정직성  9 내부 지표 새지 않음  10 도일(한국판 · 등급)
 const fs = require('fs');
 const path = require('path');
 
@@ -166,6 +166,17 @@ async function run() {
     if (!allowed) for (const rx of KPI_MARKS) if (rx.test(s)) fail(9, `${x.api} · ${x.edition} · ${x.scene}: 내부 지표 표식 ${rx}`);
   }
   for (const st of statics) if (/맞힘|적중률|hit rate/i.test(st.text)) fail(9, `${st.name}: 정적 파일에 내부 지표 낱말`);
+
+  // 10 도일: 한국판은 KR_DEGREE_DAY 가 켜지기 전 도일 정의 · 자료 0 · 무료 · 개인 등급의 오늘 · 자세히 응답에는 도일 자료 0(프로 등급부터)
+  const DD_MARK = /"measurement":"degree_days"|"group":"dd"|"dd_kind"|"horizon":"(current|next)"/;
+  for (const x of responses) {
+    const s = JSON.stringify(x.r.body), ed = x.r.body && x.r.body.edition;
+    if (ed && ed.region === 'KR' && DD_MARK.test(s)) fail(10, `${x.api} · ${x.edition} · ${x.scene}: 한국판 응답에 도일 자료`);
+    if (ed && ['free', 'individual'].includes(ed.plan) && ['today.js', 'deal.js'].includes(x.api)) {
+      if (x.r.body.dd_cards && x.r.body.dd_cards.length) fail(10, `${x.api} · ${x.scene}: ${ed.plan} 등급에 도일 카드`);
+      if (x.api === 'deal.js' && x.r.body.current && x.r.body.definition && x.r.body.definition.group === 'dd') fail(10, `deal.js · ${x.scene}: ${ed.plan} 등급에 도일 자세히`);
+    }
+  }
 
   return { fails, checked: { static_files: statics.length, responses: responses.length, totals: tot } };
 }

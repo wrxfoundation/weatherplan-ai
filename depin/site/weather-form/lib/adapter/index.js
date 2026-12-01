@@ -25,7 +25,8 @@ function validate(a) {
   const defs = new Map(a.definitions().map((d) => [d.id, d]));
   for (const d of defs.values()) {
     for (const k of ['id', 'city', 'station', 'variable', 'unit', 'rounding', 'day_window', 'source_report', 'finalized_at_rule', 'revision_rule', 'country']) if (d[k] === undefined) errs.push(`정의 ${d.id}: ${k} 없음`);
-    if (d.measurement && !require('../engine/measure').MEASUREMENTS.includes(d.measurement)) errs.push(`정의 ${d.id}: 측정 방식 ${d.measurement}`);
+    if (d.measurement && d.measurement !== 'degree_days' && !require('../engine/measure').MEASUREMENTS.includes(d.measurement)) errs.push(`정의 ${d.id}: 측정 방식 ${d.measurement}`);
+    if (d.measurement === 'degree_days' && (!Array.isArray(d.components) || Math.abs(d.components.reduce((x, c) => x + c.weight, 0) - 1) > 1e-9)) errs.push(`정의 ${d.id}: 도일 구성 지점 가중치 합 ≠ 1`);
     if (typeof d.kr_city !== 'boolean') errs.push(`정의 ${d.id}: kr_city 는 true/false`);
     if (d.country === 'KR' && !d.kr_city) errs.push(`정의 ${d.id}: 한국 지점인데 kr_city=false`);
   }

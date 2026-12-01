@@ -48,6 +48,7 @@ function get() {
     FREE_DELAY_HOURS: Number(env('FREE_DELAY_HOURS', '6')),
     // 채점
     FEW_SAMPLES: 30,                                   // 표본이 이보다 적으면 「표본 적음」
+    DD_FEW_PERIODS: 8,                                 // 도일: 서로 다른 대상 기간이 이보다 적으면 「표본 적음」
     HALT_WEEKS: 4,                                     // BSS 가 이 주 수만큼 연속 0 미만이면 그 칸 발행을 멈춘다
     MAX_LEAD_DAYS: 15,                                 // 16일 이후는 「참고」
     VERIFY_GRACE_HOURS: Number(env('VERIFY_GRACE_HOURS', '12')),   // 대상일(지방표준시)이 끝난 뒤 이 시간 안에 채점이 없으면 「빠짐」

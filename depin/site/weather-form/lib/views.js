@@ -6,7 +6,7 @@ const G = require('./signals');
 const { CONTRACT_UI } = require('./copy');
 const { verifyFingerprint, issuanceBody } = require('./canon');
 
-const VAR = { tmax: { ko: '최고기온', en: 'Daily high' }, tmin: { ko: '최저기온', en: 'Daily low' }, precip: { ko: '강수량', en: 'Precipitation' }, hdd: { ko: '난방 도일', en: 'Heating degree days' }, cdd: { ko: '냉방 도일', en: 'Cooling degree days' } };
+const VAR = { tdd: { ko: '총 도일', en: 'Total degree days' }, tmax: { ko: '최고기온', en: 'Daily high' }, tmin: { ko: '최저기온', en: 'Daily low' }, precip: { ko: '강수량', en: 'Precipitation' }, hdd: { ko: '난방 도일', en: 'Heating degree days' }, cdd: { ko: '냉방 도일', en: 'Cooling degree days' } };
 const GLOSS = {
   local_standard_time: { ko: '지방표준시 하루', en: 'Local standard time day' },
   local_civil: { ko: '현지 시계 하루(0시~24시)', en: 'Local clock day (midnight to midnight)' },
@@ -23,22 +23,33 @@ const GLOSS = {
   grid_analysis_max: { ko: '시간별 격자 분석의 하루 최고', en: 'Daily maximum of hourly grid analyses' },
   official_daily_min: { ko: '연속 관측의 하루 최저(공식 기후값)', en: 'Daily minimum of continuous observations (official climate value)' },
   hourly_report_min: { ko: '정기 관측 보고값의 하루 최저', en: 'Daily minimum of routine observation reports' },
+  degree_days: { ko: '기간 도일 합계(하루 평균 = 최고 · 최저 평균)', en: 'Period degree-day total (daily mean = high/low average)' },
+  'first CLI after period end': { ko: '기간이 끝난 뒤 처음 나온 기후보고(CLI)', en: 'First CLI after the period ends' },
   grid_analysis_min: { ko: '시간별 격자 분석의 하루 최저', en: 'Daily minimum of hourly grid analyses' },
   F_int: { ko: '°F 정수', en: 'Whole °F' }, C_tenth_to_F_int: { ko: '°C 소수 첫째 자리 → °F 정수', en: '°C to one decimal → whole °F' },
   C_whole: { ko: '°C 정수', en: 'Whole °C' }, F_tenth: { ko: '°F 소수 첫째 자리', en: '°F to one decimal' }, C_tenth: { ko: '°C 소수 첫째 자리', en: '°C to one decimal' },
 };
 const gloss = (v) => GLOSS[v] || { ko: String(v), en: String(v) };
-const SOURCE_KO = { 'NWS Daily Climate Report (CLIMSP)': 'NWS 기후보고(CLIMSP)', 'NWS Daily Climate Report (CLI)': 'NWS 기후보고(CLI)', 'Wunderground daily history (KLGA)': 'Wunderground 일 이력(KLGA)', 'NOAA RTMA hourly analysis (2.5 km)': 'NOAA RTMA 시간별 분석(2.5km)', 'Daily history (LFPB)': '일 이력(LFPB)' };
+const SOURCE_KO = { 'NWS Daily Climate Report (CLIMSP)': 'NWS 기후보고(CLIMSP)', 'NWS Daily Climate Report (CLI)': 'NWS 기후보고(CLI)', 'Wunderground daily history (KLGA)': 'Wunderground 일 이력(KLGA)', 'NOAA RTMA hourly analysis (2.5 km)': 'NOAA RTMA 시간별 분석(2.5km)', 'NWS Daily Climate Report (CLI) daily high and low': 'NWS 기후보고(CLI) 하루 최고 · 최저', 'Daily history (LFPB)': '일 이력(LFPB)' };
 const HOUR = 3600e3;
 const tolOf = (d) => (Number.isFinite(d.tolerance) ? d.tolerance : d.unit === 'C' ? 1 : 2);
 
+const isDD = (d) => d && d.measurement === 'degree_days';
+const RANK = { free: 0, individual: 1, pro: 2, team: 3 };
+const ddOpen = (ctx) => (RANK[ctx.plan] || 0) >= RANK.pro;      // 도일 분포는 프로 등급부터(PRD)
+
+// 판에 따라 아예 빼는 정의: 한국판은 KR_DEGREE_DAY 가 켜지기 전 도일 0(README 4 · 8절)
 function index(ctx) {
   if (ctx._ix) return ctx._ix;
   const a = ctx.adapter;
-  const defs = a.definitions(), defMap = new Map(defs.map((d) => [d.id, d]));
-  const ver = new Map(a.verifications().map((v) => [v.issuance_id, v]));
-  return (ctx._ix = { defs, defMap, ver, iss: a.issuances() });
+  const hideDD = ctx.region === 'KR' && !ctx.cfg.KR_DEGREE_DAY;
+  const defs = a.definitions().filter((d) => !(hideDD && isDD(d))), defMap = new Map(defs.map((d) => [d.id, d]));
+  const iss = a.issuances().filter((i) => defMap.has(i.definition_id)), ids = new Set(iss.map((i) => i.id));
+  const ver = new Map(a.verifications().filter((v) => ids.has(v.issuance_id)).map((v) => [v.issuance_id, v]));
+  return (ctx._ix = { defs, defMap, ver, iss });
 }
+// 성적 칸 열쇠: 기온 = 리드타임(일), 도일 = 0(이번 기간) · 1(다음 기간)
+const keyOf = (i) => (i.horizon ? (i.horizon === 'current' ? 0 : 1) : i.lead_days);
 
 // 채점 기한: 정의의 하루가 끝난 뒤 VERIFY_GRACE_HOURS
 function dueAt(iss, def, cfg) {
@@ -54,7 +65,7 @@ function status(ctx, iss) {
 }
 
 function binLabel(b, unit) {
-  const u = '°' + unit;
+  const u = unit === 'F' || unit === 'C' ? '°' + unit : ' ' + unit;
   if (b.label === 'other') return { ko: '그 밖', en: 'Other' };
   if (b.lo === null) return { ko: `${b.hi}${u} 이하`, en: `${b.hi}${u} or below` };
   if (b.hi === null) return { ko: `${b.lo}${u} 이상`, en: `${b.lo}${u} or above` };
@@ -74,7 +85,12 @@ function defView(d) {
     measurement: d.measurement ? gloss(d.measurement) : null, report_chain: d.report_chain ? gloss(d.report_chain) : null, report_minutes: mins,
     source_report: src, scoring_source: d.scoring_source || null, proxy: !!d.proxy, grid_point: d.grid_point === undefined ? undefined : d.grid_point,
     evidence: d.evidence || [], history: d.history || [], notes: d.notes || null,
-    line: {
+    group: isDD(d) ? 'dd' : 'temp', period: d.period || null, period_label: d.period_label || null, kind_label: d.kind_label || null, base_temp: d.base_temp || null,
+    components: d.components ? d.components.map((c) => ({ station: c.station, city: { ko: c.city_ko, en: c.city }, weight: c.weight })) : null, weights_note: d.weights_note || null,
+    line: isDD(d) ? {
+      ko: `${d.city_ko || d.city} · ${(d.kind_label || v).ko} · ${(d.period_label || {}).ko} 합계 · 기준 ${d.base_temp}°F · 하루 평균 = CLI 최고 · 최저 평균`,
+      en: `${d.city} · ${(d.kind_label || v).en} · ${(d.period_label || {}).en} total · base ${d.base_temp}°F · daily mean = CLI high/low average`,
+    } : {
       ko: `${d.city_ko || d.city} ${d.station_name_ko || d.station_name}(${d.station}) · ${v.ko} · ${src.ko} 기준 · ${d.report_chain ? gloss(d.report_chain).ko : rnd.ko + ' °' + d.unit}`,
       en: `${d.city} ${d.station_name} (${d.station}) · ${v.en} · per ${src.en} · ${d.report_chain ? gloss(d.report_chain).en : rnd.en + ' °' + d.unit}`,
     },
@@ -86,7 +102,7 @@ function entriesBy(ctx, seasonKey) {
   for (const i of iss) {
     const v = ver.get(i.id); if (!v) continue;
     if (seasonKey && seasonKey !== 'all' && S.season(i.target_date) !== seasonKey) continue;
-    const k = i.definition_id + '|' + i.lead_days;
+    const k = i.definition_id + '|' + keyOf(i);
     if (!groups.has(k)) groups.set(k, []);
     const b = i.baselines || {};
     groups.get(k).push({ iss: i, observed: v.observed, backfilled: !!v.backfilled,
@@ -105,6 +121,10 @@ function cells(ctx, seasonKey) {
       reference_only: Number(lead) > ctx.cfg.MAX_LEAD_DAYS, backfilled_n: entries.filter((e) => e.backfilled).length,
       halted: wk.halted, halt_reason: wk.halted ? { ko: `기준선 대비 성적(BSS)이 ${ctx.cfg.HALT_WEEKS}주 연속 0 미만이어서 이 칸의 발행을 멈췄습니다.`, en: `Issuing paused: skill score (BSS) below 0 for ${ctx.cfg.HALT_WEEKS} weeks in a row.` } : null,
       weekly: wk.weekly }, st);
+    if (isDD(d)) {      // 도일: 표본은 「서로 다른 대상 기간 수」로 센다 — 한 달 안의 발행 서른 번은 사실상 표본 하나
+      c.group = 'dd'; c.horizon = Number(lead) === 0 ? 'current' : 'next'; c.period_kind = d.period;
+      c.periods = new Set(entries.map((e) => e.iss.target_date)).size; c.few = c.periods < ctx.cfg.DD_FEW_PERIODS; c.reference_only = false;
+    } else c.group = 'temp';
     c.signal = G.scoreSignal(c, ctx.cfg); c.raw_signal = G.rawSignal(c);
     out.push(c);
   }
@@ -124,7 +144,7 @@ function issuanceView(i, unit) {
 // 무료판에서 열리는 도시: FREE_CITIES(쉼표 목록, 정의 id 또는 도시 이름) — 비면 레지스트리 순서 앞에서 FREE_CITY_LIMIT 곳
 function freeCities(ctx) {
   const { defs } = index(ctx), want = ctx.cfg.FREE_CITIES, cities = [];
-  for (const d of defs) {
+  for (const d of defs.filter((x) => !isDD(x))) {      // 도일 지수는 무료판 도시 수에 넣지 않는다(프로 등급부터)
     const ok = !want.length || want.includes(d.id) || want.includes(d.city);
     if (ok && !cities.includes(d.city)) cities.push(d.city);
   }
@@ -149,10 +169,12 @@ function latestCycles(ctx) {
 }
 
 // 누적 확률로 임의 구간 확률 — F(k) = P(판정 숫자 < k+1)
-function cdfAt(cdf, k) { if (!cdf) return null; if (k < cdf.from) return 0; const i = k - cdf.from; return i >= cdf.le.length ? 1 : cdf.le[i]; }
+// P(X < v) — 눈금 step 이 1 이 아닌 도일 누적 확률도 같은 식으로(le[i] = P(X < from + (i+1)·step))
+function pLess(cdf, v) { if (!cdf) return null; const st = cdf.step || 1; if (v <= cdf.from) return 0; const i = Math.floor((v - cdf.from) / st + 1e-9) - 1; return i < 0 ? 0 : i >= cdf.le.length ? 1 : cdf.le[i]; }
+const cdfAt = (cdf, k) => pLess(cdf, k + 1);
 function binFromCdf(cdf, b) {
   if (!cdf) return null;
-  const hi = b.hi === null ? 1 : cdfAt(cdf, b.hi), lo = b.lo === null ? 0 : cdfAt(cdf, b.lo - 1);
+  const hi = b.hi === null ? 1 : pLess(cdf, b.hi + 1), lo = b.lo === null ? 0 : pLess(cdf, b.lo);
   return Math.round(Math.max(0, hi - lo) * 1000) / 1000;
 }
 const topBins = (i, unit, n) => i.bins.map((b, k) => ({ k, p: b.p, text: binLabel(b, unit) })).sort((a, b) => b.p - a.p).slice(0, n);
@@ -163,7 +185,7 @@ function today(ctx) {
   const cyc = latestCycles(ctx);
   if (!cyc.size) return { tiles: [], cards: [], leads: [], lead: null, hidden: null, paused: [] };
   const current = iss.filter((i) => cyc.get(i.definition_id) === i.issued_at);
-  const leads = [...new Set(current.map((i) => i.lead_days))].sort((a, b) => a - b);
+  const leads = [...new Set(current.filter((i) => !i.horizon).map((i) => i.lead_days))].sort((a, b) => a - b);
   const want = Number(ctx.q.lead);
   const lead = leads.includes(want) ? want : leads.includes(1) ? 1 : leads[0];
   const allowed = ctx.plan === 'free' ? freeCities(ctx) : null;
@@ -175,8 +197,8 @@ function today(ctx) {
 
   // 도시 한눈에: 도시마다 변수(최고 · 최저)별 대표 정의 하나(레지스트리 순서 첫째)
   const tiles = [];
-  for (const city of [...new Set(defs.map((d) => d.city))]) {
-    const ds = defs.filter((d) => d.city === city && cyc.has(d.id)); if (!ds.length || !okCity(ds[0])) continue;
+  for (const city of [...new Set(defs.filter((d) => !isDD(d)).map((d) => d.city))]) {
+    const ds = defs.filter((d) => d.city === city && !isDD(d) && cyc.has(d.id)); if (!ds.length || !okCity(ds[0])) continue;
     const rows = [];
     for (const v of ['tmax', 'tmin']) {
       const d = ds.find((x) => x.variable === v); if (!d) continue;
@@ -193,7 +215,7 @@ function today(ctx) {
 
   // 확률표 카드
   const cards = [];
-  for (const i of current.filter((x) => x.lead_days === lead).sort((a, b) => order.get(a.definition_id) - order.get(b.definition_id))) {
+  for (const i of current.filter((x) => !x.horizon && x.lead_days === lead).sort((a, b) => order.get(a.definition_id) - order.get(b.definition_id))) {
     const d = defMap.get(i.definition_id);
     if (!okCity(d)) continue;
     const sc = scoreMap.get(i.definition_id + '|' + i.lead_days) || null;
@@ -205,9 +227,20 @@ function today(ctx) {
       lock: i.method && i.method.lock !== undefined ? i.method.lock : null, reference_only: i.lead_days > ctx.cfg.MAX_LEAD_DAYS,
       score: sc ? { bss: sc.bss, n: sc.n, signal: sc.signal } : null, sample_data: !!i.sample_data });
   }
+  // 도일 · 날씨 지수 카드(프로 등급부터): 정의마다 이번 기간 · 다음 기간
+  const ddDefs = defs.filter((d) => isDD(d) && cyc.has(d.id)), ddCards = [];
+  if (ddOpen(ctx)) for (const d of ddDefs) for (const i of current.filter((x) => x.definition_id === d.id && x.horizon).sort((a, b) => (a.horizon === 'current' ? -1 : 1))) {
+    const sc = scoreMap.get(d.id + '|' + keyOf(i)) || null;
+    ddCards.push({ definition_id: d.id, city: { ko: d.city_ko || d.city, en: d.city }, code: d.components.length > 1 ? 'US6' : d.station.slice(1), variable: 'dd', dd_kind: d.dd_kind, kind_label: d.kind_label, period: i.period, period_kind: d.period, horizon: i.horizon,
+      brief: d.brief, unit: d.unit, utc_offset_hours: d.std_utc_offset_hours || 0, country: d.country, target_date: i.target_date, issued_at: i.issued_at, top: topBins(i, d.unit, 2), quantiles: i.quantiles || null,
+      observed_days: i.method ? i.method.observed_days : null, remaining_days: i.method ? i.method.remaining_days : null, weights_note: d.weights_note || null, components: d.components.length,
+      score: sc ? { bss: sc.bss, n: sc.n, periods: sc.periods, signal: sc.signal } : null, sample_data: !!i.sample_data });
+  }
+  const variables = [...new Set(cards.map((c) => c.variable))].map((v) => ({ key: v, label: VAR[v] }));
+  if (ddCards.length) variables.push({ key: 'dd', label: { ko: '도일 · 날씨 지수', en: 'Degree days · indices' } });
   return {
-    leads, lead, tiles, cards, paused,
-    variables: [...new Set(cards.map((c) => c.variable))].map((v) => ({ key: v, label: VAR[v] })),
+    leads, lead, tiles, cards, paused, dd_cards: ddCards, dd_locked: !ddOpen(ctx) && ddDefs.length > 0,
+    variables,
     cities: [...new Set(cards.map((c) => c.city.en))].map((en) => ({ en, ko: (cards.find((c) => c.city.en === en) || {}).city.ko })),
     hidden: hiddenCities.size ? { cities: hiddenCities.size } : null,
     free_rules: ctx.plan === 'free' ? { city_limit: ctx.cfg.FREE_CITY_LIMIT, per_day: 1, delay_hours: ctx.cfg.FREE_DELAY_HOURS } : null,
@@ -222,7 +255,8 @@ function deal(ctx) {
   let defId = typeof ctx.q.def === 'string' && defMap.has(ctx.q.def) ? ctx.q.def : null;
   if (!defId) defId = (defs.find((d) => cyc.has(d.id)) || defs[0]).id;
   const d = defMap.get(defId);
-  if (free && !freeCities(ctx).has(d.city)) return { locked: { reason: { ko: '무료판에서 열리지 않는 도시입니다.', en: 'This city is not open on the free plan.' } }, definition: defView(d) };
+  if (isDD(d) && !ddOpen(ctx)) return { locked: { reason: { ko: '도일 분포는 프로 등급부터 열립니다.', en: 'Degree-day distributions open from the Pro plan.' } }, definition: defView(d) };
+  if (free && !isDD(d) && !freeCities(ctx).has(d.city)) return { locked: { reason: { ko: '무료판에서 열리지 않는 도시입니다.', en: 'This city is not open on the free plan.' } }, definition: defView(d) };
   const visible = (i) => { const t = Date.parse(i.issued_at); return t <= ctx.now && (!free || t + delay <= ctx.now); };
   const mine = iss.filter((i) => i.definition_id === defId && visible(i));
   let date = typeof ctx.q.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(ctx.q.date) ? ctx.q.date : null;
@@ -235,21 +269,22 @@ function deal(ctx) {
   if (!hist.length) return { empty: true, definition: defView(d), target_date: date };
   const cur = hist[hist.length - 1], prev = hist.length > 1 ? hist[hist.length - 2] : null;
   const cs = cells(ctx, 'all').filter((c) => c.definition_id === defId);
-  const cell = cs.find((c) => c.lead_days === cur.lead_days) || null;
+  const cell = cs.find((c) => c.lead_days === keyOf(cur)) || null;
   const v = ver.get(cur.id);
-  const compare = defs.filter((x) => x.id !== defId && x.city === d.city && x.variable === d.variable).map((x) => {
+  const compare = defs.filter((x) => x.id !== defId && x.city === d.city && x.variable === d.variable && (x.period || null) === (d.period || null)).map((x) => {
     const it = iss.filter((i) => i.definition_id === x.id && i.target_date === date && visible(i)).sort((a, b) => (a.issued_at < b.issued_at ? 1 : -1))[0];
     return it && it.quantiles ? { definition_id: x.id, brief: x.brief || { ko: x.station, en: x.station }, unit: x.unit, q10: it.quantiles.q10, q50: it.quantiles.q50, q90: it.quantiles.q90 } : null;
   }).filter(Boolean);
   if (cur.quantiles) compare.unshift({ definition_id: defId, brief: d.brief || { ko: d.station, en: d.station }, unit: d.unit, q10: cur.quantiles.q10, q50: cur.quantiles.q50, q90: cur.quantiles.q90, me: true });
   const body = {
     definition: defView(d), target_date: date,
-    current: Object.assign(issuanceView(cur, d.unit), { cdf: cur.cdf || null, status: status(ctx, cur) }),
+    current: Object.assign(issuanceView(cur, d.unit), { cdf: cur.cdf || null, status: status(ctx, cur), period: cur.period || null, horizon: cur.horizon || null,
+      observed_days: cur.method && cur.method.observed_days !== undefined ? cur.method.observed_days : null, remaining_days: cur.method && cur.method.remaining_days !== undefined ? cur.method.remaining_days : null }),
     change: prev && cur.quantiles && prev.quantiles ? { q50: Math.round((cur.quantiles.q50 - prev.quantiles.q50) * 10) / 10, since: prev.issued_at } : null,
-    history: hist.map((i) => ({ id: i.id, issued_at: i.issued_at, lead_days: i.lead_days, q10: i.quantiles ? i.quantiles.q10 : null, q50: i.quantiles ? i.quantiles.q50 : null, q90: i.quantiles ? i.quantiles.q90 : null,
+    history: hist.map((i) => ({ id: i.id, issued_at: i.issued_at, lead_days: i.lead_days, horizon: i.horizon || null, q10: i.quantiles ? i.quantiles.q10 : null, q50: i.quantiles ? i.quantiles.q50 : null, q90: i.quantiles ? i.quantiles.q90 : null,
       probs: cur.bins.map((b) => binFromCdf(i.cdf, b)), fingerprint_sha256: i.fingerprint_sha256, status: status(ctx, i) })),
-    score: cell ? { lead_days: cell.lead_days, bss: cell.bss, bss_raw: cell.bss_raw, brier: cell.brier, n: cell.n, mae: cell.mae, signal: cell.signal, raw_signal: cell.raw_signal } : null,
-    score_row: cs.map((c) => ({ lead_days: c.lead_days, bss: c.bss, n: c.n, signal: c.signal })),
+    score: cell ? { lead_days: cell.lead_days, horizon: cell.horizon || null, periods: cell.periods || null, bss: cell.bss, bss_raw: cell.bss_raw, brier: cell.brier, n: cell.n, mae: cell.mae, signal: cell.signal, raw_signal: cell.raw_signal } : null,
+    score_row: cs.map((c) => ({ lead_days: c.lead_days, horizon: c.horizon || null, bss: c.bss, n: c.n, periods: c.periods || null, signal: c.signal })),
     verification: v ? { observed: v.observed, observed_source: v.observed_source, proxy: !!v.proxy, revision: v.revision || null, backfilled: !!v.backfilled } : null,
     compare: compare.length > 1 ? compare : [],
     other_dates: [...new Set(mine.filter((i) => i.issued_at === cyc.get(defId)).map((i) => i.target_date))].sort(),
@@ -331,12 +366,12 @@ function kpi(ctx) {
   for (const [k, entries] of entriesBy(ctx, 'all')) {
     const [defId, lead] = k.split('|'), d = defMap.get(defId), h = S.hitStats(entries, tolOf(d));
     const sig = {}; for (const m of ['top', 'near', 'within_tol']) sig[m] = G.hitSignal(h[m], target);
-    rows.push(Object.assign({ definition_id: defId, brief: d.brief || { ko: d.station, en: d.station }, unit: d.unit, tolerance: tolOf(d), lead_days: Number(lead), signals: sig }, h));
+    rows.push(Object.assign({ definition_id: defId, brief: d.brief || { ko: d.station, en: d.station }, unit: d.unit, tolerance: tolOf(d), lead_days: Number(lead), group: isDD(d) ? 'dd' : 'temp', horizon: isDD(d) ? (Number(lead) === 0 ? 'current' : 'next') : null, period_kind: d.period || null, signals: sig }, h));
   }
   const order = new Map(defs.map((d, i) => [d.id, i]));
   rows.sort((a, b) => order.get(a.definition_id) - order.get(b.definition_id) || a.lead_days - b.lead_days);
-  const leads = [...new Set(rows.map((r) => r.lead_days))].sort((a, b) => a - b);
-  const byLead = leads.map((L) => { const rs = rows.filter((r) => r.lead_days === L), m = rs.filter((r) => r[metric] !== null && r[metric] >= target).length; return { lead_days: L, cells: rs.length, meeting: m, signal: G.allSignal(m, rs.length) }; });
+  const leads = [...new Set(rows.filter((r) => r.group === 'temp').map((r) => r.lead_days))].sort((a, b) => a - b);
+  const byLead = leads.map((L) => { const rs = rows.filter((r) => r.group === 'temp' && r.lead_days === L), m = rs.filter((r) => r[metric] !== null && r[metric] >= target).length; return { lead_days: L, cells: rs.length, meeting: m, signal: G.allSignal(m, rs.length) }; });
   let through = null;      // 리드타임을 짧은 것부터 보며 모든 칸이 목표 이상인 마지막 리드타임
   for (const x of byLead) { if (x.cells && x.meeting === x.cells) through = x.lead_days; else break; }
   return { target, metric, rows, by_lead: byLead, all_cells_meet_through: through,

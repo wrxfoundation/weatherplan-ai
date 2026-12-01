@@ -108,7 +108,7 @@ const PAGES = {
       <div class="strip" id="tiles"></div></section>` +
     `<section class="browse"><div class="filters bar" role="toolbar">
       <div class="seg" id="var-chips" role="group"></div>
-      <span class="chip off" title="2단계">${L('강수 · 준비 중', 'Rain · coming')}</span><span class="chip off">${L('적설 · 준비 중', 'Snow · coming')}</span><span class="chip off">${L('도일 · 준비 중', 'Degree days · coming')}</span>
+      <span class="chip off" title="2단계">${L('강수 · 준비 중', 'Rain · coming')}</span><span class="chip off">${L('적설 · 준비 중', 'Snow · coming')}</span><span class="chip off" id="dd-off">${L('도일 · 프로 등급부터', 'Degree days · Pro')}</span>
       <label class="sr" for="city-sel">${L('도시', 'City')}</label><select id="city-sel"></select>
     </div>
     <div class="filters" style="margin-top:10px"><span class="say" style="margin:0">${L('리드타임', 'Lead time')}</span><div class="seg sm" id="leads" role="group"></div><span class="say" id="cycle" style="margin:0"></span></div>
@@ -128,6 +128,7 @@ const PAGES = {
     `<div class="tiles" id="tiles" style="margin-top:4px"></div>` +
     panel('sc-grid', 'score', L('정의 × 리드타임', 'Definition × lead time'), `<div class="filters no-print"><label for="season">${L('계절', 'Season')}</label><select id="season"></select><button type="button" class="btn" id="print-btn">${ico('print')}${L('보고서', 'Report')}</button></div>
       <div class="table-wrap" style="margin-top:12px"><table id="grid" class="stack"><thead></thead><tbody></tbody></table></div><p class="say" id="legend" style="margin-top:10px;font-size:var(--t-xs)"></p>`, 'grid-sum') +
+    panel('sc-dd', 'score', L('도일 · 날씨 지수', 'Degree days · indices'), `<p class="say" style="font-size:var(--t-xs)">${L('표본 = 서로 다른 대상 기간 수(한 달 안의 발행은 사실상 표본 하나). 8개 기간 미만은 「표본 적음」.', 'Samples = distinct target periods (issues within one month are effectively one sample). Under 8 periods is marked “few samples”.')}</p><div class="table-wrap" style="margin-top:10px"><table id="grid-dd" class="stack"><thead></thead><tbody></tbody></table></div>`, 'dd-sum') +
     panel('sc-detail', 'target', L('칸 자세히', 'Cell detail'), `<div id="detail" aria-live="polite"></div>`, 'detail-sum') +
     panel('sc-backfilled', 'clock', L('나중에 채운 행', 'Backfilled rows'), `<p class="say">${L('관측값이 늦게 나와 나중에 채점한 행입니다. 성적에는 들어가고, 여기 따로 표시합니다.', 'Rows scored later because the observation arrived late. They are included in the scores and listed here separately.')}</p>
       <div class="table-wrap" style="margin-top:10px"><table id="bf" class="stack"><thead></thead><tbody></tbody></table></div>`, 'bf-sum') +
@@ -154,6 +155,7 @@ const PAGES = {
   kpi: [{ ko: '내부 지표', en: 'Internal metrics' }, ph(L('내부 지표', 'Internal metrics'), L('0단계 내부판 관리자 전용 화면입니다.', 'Phase 0 internal edition, admin only.')) +
     `<div class="tiles" id="k-tiles" style="margin-top:4px"></div>` +
     panel('kpi-grid', 'target', L('정의 × 리드타임', 'Definition × lead time'), `<div class="table-wrap"><table id="k-grid" class="stack"><thead></thead><tbody></tbody></table></div>`, 'k-sum') +
+    panel('kpi-dd', 'target', L('도일 · 날씨 지수', 'Degree days · indices'), `<div class="table-wrap"><table id="k-dd" class="stack"><thead></thead><tbody></tbody></table></div>`) +
     panel('kpi-notes', 'info', L('읽는 법', 'How to read'), `<ul class="say" id="k-notes" style="padding-left:20px"></ul>`)],
   terms: [{ ko: '이용약관', en: 'Terms' }, `
 <div class="page-h"><h1>${L('이용약관(작성 중)', 'Terms of service (draft)')}</h1></div>

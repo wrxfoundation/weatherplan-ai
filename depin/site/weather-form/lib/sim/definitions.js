@@ -110,3 +110,58 @@ module.exports = [
     history: [{ date: '2026-04-19', note: { ko: '지점 변경: 샤를드골(LFPG) → 르부르제(LFPB). 이전 지점에서 비정상 급등이 보고된 뒤', en: 'Station changed: Charles de Gaulle (LFPG) → Le Bourget (LFPB), after abnormal spikes were reported at the former station' } }],
   },
 ];
+
+// ── 도일(날씨 지수) 정의 ── 날씨 지표 그대로 낸다. 정산지수 · 계약 가치로 바꾸지 않는다(README 3절 2). 한국판은 KR_DEGREE_DAY 가 켜져야 보인다.
+// 하루 평균 = 기후보고식 (최고 + 최저) ÷ 2, 기준 65°F. 가중 지수의 가중치는 예시(확인 필요) — 실제 소비 · 수요 비중으로 바꾼다.
+const CITY = {
+  knyc: { city: 'New York', city_ko: '뉴욕', station: 'KNYC', report: 'CLI', std: -5 },
+  kord: { city: 'Chicago', city_ko: '시카고', station: 'KORD', report: 'CLI', std: -6 },
+  kbos: { city: 'Boston', city_ko: '보스턴', station: 'KBOS', report: 'CLI', std: -5 },
+  kmsp: { city: 'Minneapolis', city_ko: '미니애폴리스', station: 'KMSP', report: 'CLI', std: -6 },
+  katl: { city: 'Atlanta', city_ko: '애틀랜타', station: 'KATL', report: 'CLI', std: -5 },
+  kdfw: { city: 'Dallas', city_ko: '댈러스', station: 'KDFW', report: 'CLI', std: -6 },
+};
+const KIND = { hdd: { ko: '난방 도일(HDD)', en: 'Heating degree days (HDD)' }, cdd: { ko: '냉방 도일(CDD)', en: 'Cooling degree days (CDD)' }, tdd: { ko: '총 도일(HDD+CDD)', en: 'Total degree days (HDD+CDD)' } };
+const PER = { week: { ko: '주(월~일)', en: 'week (Mon–Sun)' }, month: { ko: '달', en: 'month' } };
+const SIZE = { week: { bin_width: 10, cdf_step: 2, tolerance: 10 }, month: { bin_width: 25, cdf_step: 5, tolerance: 25 } };
+const DD_EVID = [
+  E('하루 도일: HDD = max(0, 65°F − 하루 평균), CDD = max(0, 하루 평균 − 65°F)', 'Daily degree days: HDD = max(0, 65°F − daily mean), CDD = max(0, daily mean − 65°F)', 'unverified'),
+  E('하루 평균 = 기후보고(CLI)의 하루 최고 · 최저 평균(지방표준시 하루)', 'Daily mean = average of the CLI daily high and low (local standard time day)', 'unverified'),
+  E('끝난 날은 관측값으로 고정하고 남은 날만 예보한다(관측 잠금)', 'Finished days are fixed to observations; only remaining days are forecast (observation lock)', 'opened'),
+  E('정산지수 · 계약 가치로 바꾸지 않는다 — 날씨 지표 그대로', 'Never converted to a settlement index or contract value — weather figure only', 'opened'),
+];
+function dd({ id, kind, period, comps, city, city_ko, station, station_name, station_name_ko, brief, weights_note }) {
+  const first = CITY[comps[0].location];
+  return Object.assign({
+    id, city, city_ko, station, station_name, station_name_ko, location: comps[0].location,
+    variable: kind, unit: kind.toUpperCase(), rounding: 'tenth', day_window: 'local_standard_time', source_report: 'NWS Daily Climate Report (CLI) daily high and low',
+    finalized_at_rule: 'first CLI after period end', revision_rule: 'revisions after finalization ignored', revision: 'ignore_after_final', country: 'US', kr_city: false,
+    measurement: 'degree_days', dd_kind: kind, base_temp: 65, period, components: comps.map((c) => Object.assign({ station: CITY[c.location].station, city: CITY[c.location].city, city_ko: CITY[c.location].city_ko }, c)),
+    report_chain: null, report_minutes: null, model: {},
+    scoring_source: { ko: 'NWS 기후보고(CLI) — 공개 자료', en: 'NWS CLI — public' }, proxy: false,
+    presentation: 'bins', inner_bins: 6, std_utc_offset_hours: first.std, zone: { std: first.std, dst: 'US' },
+    brief, period_label: PER[period], kind_label: KIND[kind], weights_note: weights_note || null,
+    evidence: DD_EVID.concat(weights_note ? [E('가중치는 예시 — 실제 소비 · 수요 비중으로 바꿔야 함', 'Weights are examples — replace with real consumption or load shares', 'unverified')] : []),
+    history: [],
+  }, SIZE[period]);
+}
+const one = (loc, kind, period) => {
+  const c = CITY[loc];
+  return dd({ id: `${c.city.toLowerCase().replace(/\s+/g, '')}-${loc}-${kind}-${period}`, kind, period, comps: [{ location: loc, weight: 1 }], city: c.city, city_ko: c.city_ko, station: c.station,
+    station_name: `${c.station} ${c.report}`, station_name_ko: `${c.station} 기후보고`, brief: { ko: `${c.station} ${KIND[kind].ko} · ${PER[period].ko}`, en: `${c.station} ${KIND[kind].en} · ${PER[period].en}` } });
+};
+const SIX = 'US (6 cities)';
+// 예시 가중치(확인 필요): 가스 = 주거 · 상업 난방 가스 소비 비중을 흉내 낸 값, 전력 = 인구 · 전력 수요 비중을 흉내 낸 값
+const GAS_W = [['knyc', 0.24], ['kord', 0.22], ['kbos', 0.12], ['kmsp', 0.12], ['katl', 0.12], ['kdfw', 0.18]];
+const POW_W = [['knyc', 0.22], ['kord', 0.16], ['kbos', 0.08], ['kmsp', 0.08], ['katl', 0.18], ['kdfw', 0.28]];
+const comp = (w) => w.map(([location, weight]) => ({ location, weight }));
+const multi = (id, kind, period, w, ko, en, note) => dd({ id, kind, period, comps: comp(w), city: SIX, city_ko: '미국 6개 도시', station: '6×CLI', station_name: 'Six-city weighted index', station_name_ko: '6개 도시 가중 지수', brief: { ko, en }, weights_note: note });
+
+module.exports.push(
+  ...['knyc', 'kord', 'kbos', 'kmsp', 'katl', 'kdfw'].map((l) => one(l, 'hdd', 'month')),
+  one('knyc', 'hdd', 'week'), one('kord', 'hdd', 'week'),
+  one('kdfw', 'cdd', 'month'),
+  multi('us6-gas-hdd-week', 'hdd', 'week', GAS_W, '가스 소비 가중 HDD · 주', 'Gas-consumption-weighted HDD · week', 'gas'),
+  multi('us6-gas-hdd-month', 'hdd', 'month', GAS_W, '가스 소비 가중 HDD · 달', 'Gas-consumption-weighted HDD · month', 'gas'),
+  multi('us6-power-tdd-month', 'tdd', 'month', POW_W, '전력 수요 가중 총 도일 · 달', 'Power-demand-weighted total degree days · month', 'power'),
+);

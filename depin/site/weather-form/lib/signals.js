@@ -20,7 +20,7 @@ const sig = (level, key) => ({ level, text: T[key] });
 function scoreSignal(cell, cfg) {
   if (!cell || cell.n === 0 || cell.bss === null) return sig('none', 'none');
   if (cell.halted) return sig('bad', 'paused');
-  if (cell.n < cfg.FEW_SAMPLES) return sig('warn', 'few');
+  if (cell.few || cell.n < cfg.FEW_SAMPLES) return sig('warn', 'few');
   if (Math.round(cell.bss * 100) === 0) return sig('warn', 'even');
   return cell.bss > 0 ? sig('ok', 'better') : sig('bad', 'worse');
 }
