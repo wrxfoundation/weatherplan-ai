@@ -27,11 +27,18 @@ function call(file, { headers = {}, query = {}, method = 'GET', body } = {}) {
 
 (async () => {
   process.env.EDITION = 'internal';
-  process.env.ADMIN_PASSWORD = 'smoke-' + Math.random().toString(36).slice(2);
+  const FILEPW = process.env.SMOKE_FILE_PASSWORD;
+  if (FILEPW) {      // 묶음에 든 초기 비밀번호(해시 파일)로 열리는지 — 환경변수 없이
+    delete process.env.ADMIN_PASSWORD;
+    const hp = path.join(DIR, 'lib', 'admin-pass.json');
+    must(fs.existsSync(hp), '초기 비밀번호 파일이 묶음에 없다');
+    must(!fs.readFileSync(hp, 'utf8').includes(FILEPW), '비밀번호 평문이 묶음에 있다');
+    must((await call('admin.js', { method: 'POST', body: { password: FILEPW + 'x' } })).status === 401, '틀린 비밀번호로 열린다');
+  } else process.env.ADMIN_PASSWORD = 'smoke-' + Math.random().toString(36).slice(2);
   const apis = fs.readdirSync(path.join(DIR, 'api')).filter((f) => f.endsWith('.js'));
   const closed = await call('today.js', { headers: { 'x-vercel-ip-country': 'KR' } });
   must(closed.status === 401, '열쇠 없이 내부판 자료가 열린다');
-  const login = await call('admin.js', { method: 'POST', body: { password: process.env.ADMIN_PASSWORD } });
+  const login = await call('admin.js', { method: 'POST', body: { password: FILEPW || process.env.ADMIN_PASSWORD } });
   must(login.status === 200 && login.body.key, '관리자 열쇠 받기 실패');
   const auth = { authorization: 'Bearer ' + login.body.key, 'x-vercel-ip-country': 'KR' };
   const seen = {};

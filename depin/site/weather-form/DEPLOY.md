@@ -40,6 +40,9 @@ cd depin/site/weather-form && npm run bundle
 
 비밀값은 `ADMIN_PASSWORD` 하나다. 바꾸면 이미 나간 관리자 열쇠(24시간)는 모두 무효가 된다.
 
+**초기 비밀번호를 묶음에 넣기(선택)**: `INITIAL_ADMIN_PASSWORD=… npm run bundle` 로 만들면 묶음에만 `lib/admin-pass.json`(scrypt 해시 · 평문 없음)이 들어가, 환경변수 없이도 그 비밀번호로 열린다. 저장소에는 이 파일을 두지 않는다(.gitignore).
+Vercel 에 `ADMIN_PASSWORD` 를 넣으면 그 값이 이기고 초기 비밀번호는 더는 먹지 않는다 — **첫 배포 뒤 바로 바꾼다.**
+
 ## 4. 배포 뒤 확인
 
 1. `/` 를 연다 → 「0단계 내부판」 비밀번호 창이 뜬다(자료는 열쇠 없이 0).
