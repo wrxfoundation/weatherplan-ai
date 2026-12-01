@@ -70,6 +70,12 @@ K-CARE는 웹앱이다. 플레이에는 **웹을 그대로 여는 안드로이�
    | `ANDROID_PACKAGE_NAME` | 패키지 이름 (예: `com.kcarelife.app`) |
    | `ANDROID_SHA256_FINGERPRINTS` | 4에서 복사한 지문. 여러 개면 쉼표로 잇는다 (`AA:BB:…:FF,11:22:…:99`) |
 
+   K-CARE 값 (2026-12-01 — 앱 서명 키 + 업로드 키, 둘 다 공개돼도 되는 값):
+
+   ```
+   41:DA:F4:08:45:96:45:F9:DA:17:60:8E:5E:77:98:4F:EB:2D:AC:55:9F:01:AB:E0:F5:C2:0F:BA:61:93:25:DB,DB:E5:AD:43:11:55:EA:A7:BE:27:EC:14:60:4C:B6:FF:1C:DA:FB:06:1B:CA:47:CE:5E:E9:7F:59:18:F1:9B:E5
+   ```
+
 6. 확인: 브라우저에서 `https://kcarelife.com/.well-known/assetlinks.json` 을 연다 → 패키지 이름과 지문이 보이면 된다 (값이 없으면 `not-configured` 404).
 7. 내부 테스트 링크로 휴대전화에 설치해 본다 → **주소창 없이** 로그인 화면이 뜨면 연결된 것이다. 주소창이 보이면 지문이 틀린 것이다.
 8. Play Console 의 **App bundle explorer** 에서 **대상 API 수준이 36(Android 16) 이상**인지 본다. 2026-08-31 부터 새 앱은 36 이상이어야 올라간다. 낮으면 도구를 최신판으로 올려 다시 만든다.
