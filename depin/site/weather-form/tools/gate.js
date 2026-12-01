@@ -33,7 +33,7 @@ function call(file, { headers = {}, query = {}, method = 'GET', body } = {}) {
   });
 }
 
-const GET_APIS = ['today.js', 'registry.js', 'scorecard.js', 'archive.js', 'plans.js', 'session.js', 'checkout.js', 'kpi.js'];
+const GET_APIS = ['today.js', 'deal.js', 'registry.js', 'scorecard.js', 'archive.js', 'plans.js', 'session.js', 'checkout.js', 'kpi.js'];
 // 내부 지표(맞힘 비율)를 알아보는 표식 — 관리자 비미리보기 응답 밖에서 나오면 실패
 const KPI_MARKS = [/"within_tol"/, /"raw_top"/, /"cover80"/, /맞힘/];
 const SCENES = [

@@ -29,10 +29,10 @@ test('약관: 고의 · 중과실 면책 조항 없음', () => {
   assert.ok(!/gross negligence[^.]{0,80}(not liable|no liability|exclude)/i.test(s));
 });
 
-test('시뮬레이션 자료: 관측 정의 넷(한국 지점 없음) · 근거 표기 · 예시 표시 · 기준선을 발행 때 고정', () => {
+test('시뮬레이션 자료: 관측 정의 여섯(한국 지점 없음) · 근거 표기 · 예시 표시 · 기준선을 발행 때 고정', () => {
   const a = require('../lib/adapter/sim');
   const d = a.definitions();
-  assert.deepStrictEqual(d.map((x) => x.id), ['nyc-knyc-tmax-cli', 'nyc-klga-tmax-hourly', 'nyc-grid-tmax-rtma', 'par-lfpb-tmax-hourly']);
+  assert.deepStrictEqual(d.map((x) => x.id), ['nyc-knyc-tmax-cli', 'nyc-knyc-tmin-cli', 'nyc-klga-tmax-hourly', 'nyc-grid-tmax-rtma', 'msp-kmsp-tmin-cli', 'par-lfpb-tmax-hourly']);
   assert.ok(d.every((x) => !x.kr_city && x.country !== 'KR' && x.evidence.length && x.evidence.every((e) => ['opened', 'snippet', 'unverified'].includes(e.status))));
   const knyc = d[0];
   assert.deepStrictEqual([knyc.station, knyc.source_report, knyc.day_window, knyc.revision_rule], ['KNYC', 'NWS Daily Climate Report (CLI)', 'local_standard_time', 'revisions after finalization ignored']);

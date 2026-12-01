@@ -1,8 +1,8 @@
 'use strict';
 // 측정 모형 — 「판정 자료가 찍을 숫자 하나」를 만드는 규칙. 시뮬레이션의 참값에도, 예보 엔진의 표본 경로에도 같은 함수를 쓴다.
-//   official_daily_max  : 연속 관측의 하루 최고(공식 기후보고). 시간별 경로만 있으면 시간 사이 최고 초과분(excess)을 더한다
-//   hourly_report_max   : 정해진 분(예: 매시 51분)의 정기 관측 보고값을 보고 해상도대로 바꾼 뒤 그 하루 최고
-//   grid_analysis_max   : 격자 분석(매시 정각)의 하루 최고
+//   official_daily_max/min : 연속 관측의 하루 최고 · 최저(공식 기후보고). 시간별 경로만 있으면 시간 사이 초과분(excess)을 더하거나 뺀다
+//   hourly_report_max/min  : 정해진 분(예: 매시 51분)의 정기 관측 보고값을 보고 해상도대로 바꾼 뒤 그 하루 최고 · 최저
+//   grid_analysis_max/min  : 격자 분석(매시 정각)의 하루 최고 · 최저
 // 보고 해상도(report_chain)
 //   F_int        : °F 정수(반올림 = 0.5 올림)
 //   C_tenth_to_F_int : °C 소수 첫째 자리 → °F 로 바꿔 정수
@@ -34,20 +34,24 @@ function reportTimes(win, minutes) {
 }
 
 // 하나의 경로 → 판정 숫자. lock = { at, so_far } 이면 그 시각 전은 이미 관측된 값(so_far)으로 본다(관측 잠금)
+// *_max 는 하루 최고, *_min 은 하루 최저. 공식 값(연속 관측)은 시간별 경로만 있을 때 시간 사이 초과분(excess)을 최고엔 더하고 최저엔 뺀다
 function measure(def, path, win, opt) {
-  const o = opt || {}, f = chain(def.report_chain), lock = o.lock;
+  const o = opt || {}, f = chain(def.report_chain), lock = o.lock, m = def.measurement;
+  const isMin = /_min$/.test(m), pick = isMin ? Math.min : Math.max;
   const from = lock ? Math.max(win[0], lock.at) : win[0];
-  let mx = -Infinity;
-  if (def.measurement === 'official_daily_max') {
-    if (path.fine) { for (let t = from; t < win[1]; t += path.fine.step) mx = Math.max(mx, at(path.fine, t)); }
-    else { for (const t of reportTimes([from, win[1]], [0])) mx = Math.max(mx, at(path, t)); mx += o.excess || 0; }
-  } else if (def.measurement === 'hourly_report_max') {
-    for (const t of reportTimes([from, win[1]], def.report_minutes)) mx = Math.max(mx, f(at(path, t)));
-  } else if (def.measurement === 'grid_analysis_max') {
-    for (const t of reportTimes([from, win[1]], [0])) mx = Math.max(mx, f(at(path, t)));
-  } else throw new Error('알 수 없는 measurement: ' + def.measurement);
-  if (lock && Number.isFinite(lock.so_far)) mx = Math.max(mx, lock.so_far);
-  return f(mx);
+  let v = isMin ? Infinity : -Infinity;
+  if (m === 'official_daily_max' || m === 'official_daily_min') {
+    if (path.fine) { for (let t = from; t < win[1]; t += path.fine.step) v = pick(v, at(path.fine, t)); }
+    else { for (const t of reportTimes([from, win[1]], [0])) v = pick(v, at(path, t)); if (Number.isFinite(v)) v += isMin ? -(o.excess || 0) : o.excess || 0; }
+  } else if (m === 'hourly_report_max' || m === 'hourly_report_min') {
+    for (const t of reportTimes([from, win[1]], def.report_minutes)) v = pick(v, f(at(path, t)));
+  } else if (m === 'grid_analysis_max' || m === 'grid_analysis_min') {
+    for (const t of reportTimes([from, win[1]], [0])) v = pick(v, f(at(path, t)));
+  } else throw new Error('알 수 없는 measurement: ' + m);
+  if (lock && Number.isFinite(lock.so_far)) v = pick(v, lock.so_far);
+  return f(v);
 }
 
-module.exports = { measure, at, reportTimes, chain, CHAINS, half };
+const MEASUREMENTS = ['official_daily_max', 'official_daily_min', 'hourly_report_max', 'hourly_report_min', 'grid_analysis_max', 'grid_analysis_min'];
+
+module.exports = { measure, at, reportTimes, chain, CHAINS, half, MEASUREMENTS };

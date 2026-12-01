@@ -14,6 +14,7 @@ const START = Date.parse('2026-09-25T00:00:00Z'), END = Date.parse('2026-12-20T0
 // 지역(같은 날씨 편차를 나누는 묶음)과 지점
 const REGIONS = {
   nyc: { unit: 'F', zone: { std: -5, dst: 'US' }, lon: -74, clim: { mean: 55.0, amp: 22.0, peak: 202, diurnal: 7.0 }, anom_sd: 6.5, fine_sd: 0.45 },
+  msp: { unit: 'F', zone: { std: -6, dst: 'US' }, lon: -93.2, clim: { mean: 46.0, amp: 30.0, peak: 200, diurnal: 8.0 }, anom_sd: 8.5, fine_sd: 0.5 },
   par: { unit: 'C', zone: { std: 1, dst: 'EU' }, lon: 2.4, clim: { mean: 12.3, amp: 8.0, peak: 205, diurnal: 4.2 }, anom_sd: 3.5, fine_sd: 0.25 },
 };
 // 지점 차이(가정): offset = 평균 차이, day = 낮 시간 차이(일교차 모양에 곱함), amp = 일교차 배율, noise = 지점만의 잡음
@@ -21,10 +22,12 @@ const LOCATIONS = {
   knyc: { region: 'nyc', offset: 0, day: 0, amp: 1, noise: 0 },
   klga: { region: 'nyc', offset: -0.3, day: -0.8, amp: 1, noise: 0.7 },
   nyc_grid: { region: 'nyc', offset: -0.2, day: 0, amp: 0.92, noise: 0.4 },
+  kmsp: { region: 'msp', offset: 0, day: 0, amp: 1, noise: 0 },
   lfpb: { region: 'par', offset: 0, day: 0, amp: 1, noise: 0 },
 };
 // 예보지수 시뮬레이션의 지점 편향(가정) — 보정이 배워야 할 것
-const MODEL_BIAS = { knyc: { bias: -0.6, peak_miss: -0.6 }, klga: { bias: 0.9, peak_miss: 0 }, nyc_grid: { bias: 0.2, peak_miss: 0 }, lfpb: { bias: -0.4, peak_miss: -0.3 } };
+// peak_miss = 낮 최고 쪽 편향, trough_miss = 밤 최저 쪽 편향(가정)
+const MODEL_BIAS = { knyc: { bias: -0.6, peak_miss: -0.6, trough_miss: 0.5 }, klga: { bias: 0.9, peak_miss: 0, trough_miss: 0 }, nyc_grid: { bias: 0.2, peak_miss: 0, trough_miss: 0 }, kmsp: { bias: 0.4, peak_miss: 0, trough_miss: 0.8 }, lfpb: { bias: -0.4, peak_miss: -0.3, trough_miss: 0 } };
 const API_SD_FACTOR = 0.85;      // 예보지수가 내는 표준편차는 실제 오차보다 조금 작다(가정) — 퍼짐 보정이 배워야 할 것
 
 const doy = (ms) => { const d = new Date(ms); return Math.floor((ms - Date.UTC(d.getUTCFullYear(), 0, 0)) / 864e5); };
@@ -80,8 +83,8 @@ function baseForecast(loc, issuedAt, fromMs, toMs) {
     const lead = (t - issuedAt) / 864e5, rr = Math.exp(-lead / 8), se = s0 + s1 * lead;
     e = 0.93 * e + Math.sqrt(1 - 0.93 * 0.93) * r.g();
     const err = se * (0.6 * ec + 0.8 * e);
-    const s = Math.max(0, diurnalShape(t, R.lon));
-    mean.push(climAt(loc, t) + rr * (anomAt(loc, t) + err) + M.bias * unitK + M.peak_miss * unitK * s);
+    const sh = diurnalShape(t, R.lon);
+    mean.push(climAt(loc, t) + rr * (anomAt(loc, t) + err) + M.bias * unitK + M.peak_miss * unitK * Math.max(0, sh) + (M.trough_miss || 0) * unitK * Math.max(0, -sh));
     sd.push(API_SD_FACTOR * Math.sqrt((rr * se) ** 2 + (1 - rr * rr) * R.anom_sd ** 2));
   }
   return { t0, step: H, mean, sd, rho: 0.93, common: 0.6 };

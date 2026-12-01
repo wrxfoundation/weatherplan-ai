@@ -16,7 +16,7 @@ const OUT = path.join(__dirname, '..', 'data', 'sim');
 const AS_OF = '2026-12-01T06:00:00Z', ASOF = Date.parse(AS_OF);
 const FIRST = '2026-10-01', LAST = '2026-11-30';
 const LEADS = [0, 1, 2, 3, 5, 7, 10, 15];
-const ISSUE_UTC = { nyc: '23:00', par: '17:00' };       // 현지 18시(표준시) 무렵 — 회차는 하루 한 번, 정해진 시각
+const ISSUE_UTC = { nyc: '23:00', msp: '23:00', par: '17:00' };       // 현지 18시(표준시) 무렵 — 회차는 하루 한 번, 정해진 시각
 const MODEL = 'v0.2-sim', N = Number(process.env.SIM_N) || 2000, GRACE = 12 * H;
 const BACKFILLED = new Set(['2026-10-18', '2026-11-07']);     // 관측이 늦게 들어와 나중에 채점한 대상일(예시)
 
@@ -58,8 +58,12 @@ for (let c = FIRST; c <= LAST; c = addDays(c, 1)) {
 
 // 미국판 · CONTRACT_LAYER=on 에서만 나가는 연결(research/market.md (B)). CFTC 규제 거래소 계약만 싣는다(cftc_regulated). 대조 전이면 verified_at = null
 const contractLinks = [
-  { definition_id: 'nyc-knyc-tmax-cli', venue: 'Kalshi', series: 'KXHIGHNY', cftc_regulated: true, verified_at: null, sample: true, settles_on_our_values: false,
-    note: 'Daily climate report settlement per contract terms; a reported switch to another data provider (2026-08) is to be re-checked.' },
+  { definition_id: 'nyc-knyc-tmax-cli', venue: 'Kalshi', series: 'Highest temperature in New York City (KXHIGHNY)', cftc_regulated: true, verified_at: null, sample: true, settles_on_our_values: false,
+    note: 'Same rule family seen 2026-12-01 (Minneapolis low): resolves on the NWS CLI value as reported by The Weather Company. NYC rules page to be re-checked.' },
+  { definition_id: 'nyc-knyc-tmin-cli', venue: 'Kalshi', series: 'Lowest temperature in New York City', cftc_regulated: true, verified_at: null, sample: true, settles_on_our_values: false,
+    note: 'Same rule family as above; NYC rules page to be re-checked.' },
+  { definition_id: 'msp-kmsp-tmin-cli', venue: 'Kalshi', series: 'Lowest temperature in Minneapolis', cftc_regulated: true, verified_at: '2026-12-01', sample: true, settles_on_our_values: false,
+    note: 'Rules page seen 2026-12-01: minimum recorded at Minneapolis (CLIMSP) according to The Weather Company; preliminary data may differ by rounding/conversion.' },
   { definition_id: 'nyc-grid-tmax-rtma', venue: 'ForecastEx', series: 'Daily Temp (NY)', cftc_regulated: true, verified_at: null, sample: true, settles_on_our_values: false,
     note: 'Self-certified 2026-11; grid point coordinates to be confirmed.' },
   { definition_id: 'nyc-klga-tmax-hourly', venue: 'Polymarket', series: 'NYC daily high', cftc_regulated: false, verified_at: null, sample: true, settles_on_our_values: false, note: 'Not CFTC-regulated — not shown.' },

@@ -25,8 +25,8 @@ test('미국판: 계약층 off 면 계약 칸 없음, on 이면 칸만 실린다
   });
   await withEnv({ CONTRACT_LAYER: 'on' }, async () => {
     const r = await call('registry.js', { headers: { 'x-vercel-ip-country': 'US' } });
-    assert.ok(r.body.contract_column && r.body.contract_column.rows.length === 2, 'CFTC 규제 거래소 계약만(2줄)');
-    assert.ok(r.body.contract_column.rows.every((x) => x.verified_at === null));
+    assert.ok(r.body.contract_column && r.body.contract_column.rows.length === 4, 'CFTC 규제 거래소 계약만(4줄)');
+    assert.ok(r.body.contract_column.rows.some((x) => x.verified_at === null));
     assert.ok(!JSON.stringify(r.body).includes('Polymarket'), 'CFTC 규제 밖 거래소는 싣지 않는다');
     const eu = await call('registry.js', { headers: { 'x-vercel-ip-country': 'GB' } });
     assert.strictEqual(eu.body.contract_column, undefined);

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="관측 정의별 날씨 구간 확률과 채점된 성적표 · Weather probabilities by observation definition, with a scored record">
+<title>확률표 · 확률 예보</title>
+<link rel="preload" href="vendor/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/app.css">
+<script>try{var v=JSON.parse(localStorage.getItem('wf-view-1')||'{}')||{},r=document.documentElement;if(v.theme==='dark'||v.theme==='light')r.dataset.theme=v.theme;if([10,20,30].indexOf(+v.fs)>=0)r.style.setProperty('--fs',String(1+v.fs/100));if(v.motion==='off')r.dataset.motion='off';var l=localStorage.getItem('wf_lang');if(l==='en'||l==='ko'){r.dataset.lang=l;r.lang=l}}catch(e){}</script>
+</head>
+<body data-page="deal">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-today" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></symbol><symbol id="i-score" viewBox="0 0 16 16"><path d="M2 14h12M4 12V8M8 12V4M12 12V6.5"/></symbol><symbol id="i-rules" viewBox="0 0 16 16"><path d="M6 4h8M6 8h8M6 12h8"/><circle cx="2.8" cy="4" r=".6"/><circle cx="2.8" cy="8" r=".6"/><circle cx="2.8" cy="12" r=".6"/></symbol><symbol id="i-archive" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="3" rx="1"/><path d="M3 6v7h10V6M6.5 9h3"/></symbol><symbol id="i-plans" viewBox="0 0 16 16"><path d="M2 8.5V3h5.5L14 9.5 9.5 14z"/><circle cx="5" cy="6" r="1"/></symbol><symbol id="i-text" viewBox="0 0 16 16"><path d="M2.5 13l3.8-10 3.8 10M3.9 9.5h4.8M12.5 7v6M10.5 9h4"/></symbol><symbol id="i-moon" viewBox="0 0 16 16"><path d="M13.5 9.5A5.5 5.5 0 1 1 6.5 2.5a4.5 4.5 0 0 0 7 7z"/></symbol><symbol id="i-motion" viewBox="0 0 16 16"><path d="M2 6c2-2 4 2 6 0s4 2 6 0M2 10.5c2-2 4 2 6 0s4 2 6 0"/></symbol><symbol id="i-globe" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c2.2 2.2 2.2 9.8 0 12M8 2c-2.2 2.2-2.2 9.8 0 12"/></symbol><symbol id="i-key" viewBox="0 0 16 16"><circle cx="5" cy="8" r="2.5"/><path d="M7.5 8H14M12 8v2M10 8v1.5"/></symbol><symbol id="i-chev" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></symbol><symbol id="i-up" viewBox="0 0 16 16"><path d="M8 13V3M4 7l4-4 4 4"/></symbol><symbol id="i-clock" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.6"/></symbol><symbol id="i-target" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="3"/><circle cx="8" cy="8" r=".5"/></symbol><symbol id="i-info" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 7.4v3.8M8 5v.2"/></symbol><symbol id="i-print" viewBox="0 0 16 16"><path d="M4 6V2h8v4M4 12H2.5V6.5h11V12H12M4 9.5h8V14H4z"/></symbol><symbol id="i-lock" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></symbol><symbol id="i-city" viewBox="0 0 16 16"><path d="M2 14h12M3 14V4.5L8 2.5V14M8 6.5h5V14M5 6v.1M5 9v.1M10.5 9v.1M10.5 11.5v.1"/></symbol><symbol id="i-compare" viewBox="0 0 16 16"><path d="M2 4.5h12M2 8h12M2 11.5h12"/><circle cx="6" cy="4.5" r="1.3"/><circle cx="9.5" cy="8" r="1.3"/><circle cx="7" cy="11.5" r="1.3"/></symbol></svg>
+<div id="bands"></div>
+<header class="top">
+  <div class="wrap head">
+    <a class="brand" href="./"><span class="logo-slot" aria-hidden="true"></span><span style="min-width:0"><span class="title" data-brand><span lang="ko">(이름 미정)</span><span lang="en">(name TBD)</span></span><br><span class="tagline"><span lang="ko">확률 예보(기상예보업 등록 사업자)</span><span lang="en">Probabilistic forecast (registered weather forecasting business)</span></span></span></a>
+    <div class="tools">
+      <button type="button" class="ibtn" id="fs-btn" aria-label="글씨 크기 · Text size"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-text"/></svg></button>
+      <button type="button" class="ibtn" id="theme-btn" aria-label="어둡게 · Dark mode"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <button type="button" class="ibtn" id="motion-btn" aria-label="움직임 끄기 · Motion off"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-motion"/></svg></button>
+      <button type="button" class="ibtn" id="lang-btn" aria-label="언어 · Language"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-globe"/></svg></button>
+      <button type="button" class="ibtn" id="admin-btn" aria-label="관리자 · Admin" hidden><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-key"/></svg></button>
+    </div>
+  </div>
+  <nav class="chapters" aria-label="장"><div class="wrap" id="chapters"><a href="./"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-today"/></svg><span lang="ko">오늘</span><span lang="en">Today</span></a><a href="scorecard.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-score"/></svg><span lang="ko">성적표</span><span lang="en">Scorecard</span></a><a href="registry.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-rules"/></svg><span lang="ko">관측 정의</span><span lang="en">Definitions</span></a><a href="archive.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-archive"/></svg><span lang="ko">발행 기록</span><span lang="en">Archive</span></a><a href="plans.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-plans"/></svg><span lang="ko">요금제</span><span lang="en">Plans</span></a></div></nav>
+</header>
+<main id="main"><div class="wrap">
+<p class="crumb"><a href="./">← <span lang="ko">오늘의 확률지</span><span lang="en">Today’s probabilities</span></a></p>
+    <div id="deal-head"></div><section class="panel" data-fid="d-flow">
+  <div class="panel-h"><h2><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-score"/></svg><span lang="ko">확률 흐름</span><span lang="en">Probability flow</span></h2><span class="sum" id="flow-sum"></span><button type="button" class="ibtn fold" aria-expanded="true" aria-label="d-flow"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-chev"/></svg></button></div>
+  <div class="panel-b"><div class="chart" id="flow"></div><p class="say" id="flow-note" style="font-size:var(--t-xs)"></p></div>
+</section><section class="panel" data-fid="d-bins">
+  <div class="panel-h"><h2><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-rules"/></svg><span lang="ko">구간별 확률</span><span lang="en">Probability by range</span></h2><span class="sum" id="bins-sum"></span><button type="button" class="ibtn fold" aria-expanded="true" aria-label="d-bins"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-chev"/></svg></button></div>
+  <div class="panel-b"><div id="bins"></div></div>
+</section><section class="panel" data-fid="d-calc">
+  <div class="panel-h"><h2><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-target"/></svg><span lang="ko">구간 확률 계산</span><span lang="en">Range calculator</span></h2><span class="sum"></span><button type="button" class="ibtn fold" aria-expanded="true" aria-label="d-calc"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-chev"/></svg></button></div>
+  <div class="panel-b"><div id="calc"></div></div>
+</section><div id="d-compare-wrap"></div><section class="panel" data-fid="d-rules">
+  <div class="panel-h"><h2><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-info"/></svg><span lang="ko">판정 규칙</span><span lang="en">Reporting rules</span></h2><span class="sum"></span><button type="button" class="ibtn fold" aria-expanded="true" aria-label="d-rules"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-chev"/></svg></button></div>
+  <div class="panel-b"><div id="rules-box"></div></div>
+</section><section class="panel" data-fid="d-skill">
+  <div class="panel-h"><h2><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-target"/></svg><span lang="ko">이 정의의 성적</span><span lang="en">Skill for this definition</span></h2><span class="sum"></span><button type="button" class="ibtn fold" aria-expanded="true" aria-label="d-skill"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-chev"/></svg></button></div>
+  <div class="panel-b"><div id="skill"></div></div>
+</section><section class="panel" data-fid="d-iss">
+  <div class="panel-h"><h2><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-archive"/></svg><span lang="ko">이 대상일의 발행 기록</span><span lang="en">Issues for this target date</span></h2><span class="sum" id="iss-sum"></span><button type="button" class="ibtn fold" aria-expanded="true" aria-label="d-iss"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-chev"/></svg></button></div>
+  <div class="panel-b"><div class="table-wrap"><table id="d-iss-t" class="stack"><thead></thead><tbody></tbody></table></div></div>
+</section>
+</div></main>
+<footer class="bottom">
+  <div class="wrap">
+    <p class="disc" data-disclaimer><span lang="ko">이 정보는 날씨 확률 정보입니다. 투자 · 거래 · 베팅 권유가 아니며, 과거 성적은 미래를 보장하지 않습니다. 이 정보를 써서 내린 판단과 그 결과는 이용자 본인의 책임입니다.</span><span lang="en">Weather probability information only. Not investment, trading or betting advice. Past skill does not guarantee future results. You are responsible for decisions you make with this information.</span></p>
+    <div class="meta">
+      <span><span lang="ko">확률 예보(기상예보업 등록 사업자)</span><span lang="en">Probabilistic forecast (registered weather forecasting business)</span> · <span data-operator><span lang="ko">운영 법인 확정 전</span><span lang="en">Operator to be confirmed</span></span></span>
+      <span data-region-line></span>
+      <button type="button" class="link" id="res-btn"><span lang="ko">거주 국가 바꾸기</span><span lang="en">Change country of residence</span></button>
+      <a href="terms.html"><span lang="ko">이용약관</span><span lang="en">Terms</span></a>
+      <a href="privacy.html"><span lang="ko">개인정보 처리</span><span lang="en">Privacy</span></a>
+    </div>
+  </div>
+</footer>
+<button type="button" class="totop" id="totop" aria-label="맨 위로 · Back to top"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-up"/></svg></button>
+<dialog id="res-dialog" aria-labelledby="res-h">
+  <form method="dialog">
+    <h2 id="res-h"><span lang="ko">거주 국가를 알려 주세요</span><span lang="en">Where do you live?</span></h2>
+    <p class="say"><span lang="ko">지역마다 볼 수 있는 내용이 다릅니다. 고른 나라는 이 기기의 쿠키(wf_res)에 나라 기호만 남습니다. 접속 위치와 신고 국가가 다르면 더 좁은 쪽 판을 보여 드립니다.</span><span lang="en">What you can see depends on where you live. Your choice is kept only as a country code in a cookie (wf_res) on this device. If your network location and your answer differ, the narrower edition is shown.</span></p>
+    <label for="res-sel" class="sr"><span lang="ko">거주 국가</span><span lang="en">Country of residence</span></label>
+    <select id="res-sel" required><option value="">—</option><option value="KR">KR · 대한민국 / Korea</option><option value="US">US · 미국 / United States</option><option value="GB">GB · 영국 / United Kingdom</option><option value="DE">DE · 독일 / Germany</option><option value="FR">FR · 프랑스 / France</option><option value="NL">NL · 네덜란드 / Netherlands</option><option value="IE">IE · 아일랜드 / Ireland</option><option value="ES">ES · 스페인 / Spain</option><option value="IT">IT · 이탈리아 / Italy</option><option value="SE">SE · 스웨덴 / Sweden</option><option value="CH">CH · 스위스 / Switzerland</option><option value="NO">NO · 노르웨이 / Norway</option><option value="SG">SG · 싱가포르 / Singapore</option><option value="JP">JP · 일본 / Japan</option><option value="HK">HK · 홍콩 / Hong Kong</option><option value="TW">TW · 대만 / Taiwan</option><option value="AU">AU · 호주 / Australia</option><option value="CA">CA · 캐나다 / Canada</option><option value="ZZ">ZZ · 그 밖의 나라 / Other</option></select>
+    <div class="row"><button class="btn" value="later" type="submit"><span lang="ko">나중에</span><span lang="en">Later</span></button><button class="btn primary" value="save" type="submit"><span lang="ko">저장</span><span lang="en">Save</span></button></div>
+  </form>
+</dialog>
+<script src="vendor/d3.min.js" defer></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

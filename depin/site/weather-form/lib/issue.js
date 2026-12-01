@@ -18,7 +18,7 @@ function issueOne({ def, source, issuedAt, cycleTag, lead, calib, n, modelVersio
   const id = `iss_${def.id}_${cycleTag}_L${lead}`;
   const f = forecast(def, { base: source.baseForecast(def.location, issuedAt, from, to), clim: source.climForecast(def.location, from, to),
     win, civil_win: civil, seed: id, n, calib, lock: lockVal === null ? null : { at: issuedAt, so_far: lockVal } });
-  const iss = { id, definition_id: def.id, target_date: target, issued_at: new Date(issuedAt).toISOString().replace('.000', ''), lead_days: lead, bins: f.bins, quantiles: f.quantiles };
+  const iss = { id, definition_id: def.id, target_date: target, issued_at: new Date(issuedAt).toISOString().replace('.000', ''), lead_days: lead, bins: f.bins, quantiles: f.quantiles, cdf: f.cdf };
   if (f.exceed) iss.exceed = f.exceed;
   Object.assign(iss, { baselines: f.baselines, method: { engine: 'settle-mc-v1', n, base: source.name, calibration: calib, lock: lockVal, pred_sd: f.diag.sd },
     model_version: modelVersion, sample_data: !!sampleData, ledger_ref: null });

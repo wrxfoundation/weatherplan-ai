@@ -25,7 +25,7 @@ function validate(a) {
   const defs = new Map(a.definitions().map((d) => [d.id, d]));
   for (const d of defs.values()) {
     for (const k of ['id', 'city', 'station', 'variable', 'unit', 'rounding', 'day_window', 'source_report', 'finalized_at_rule', 'revision_rule', 'country']) if (d[k] === undefined) errs.push(`정의 ${d.id}: ${k} 없음`);
-    if (d.measurement && !['official_daily_max', 'hourly_report_max', 'grid_analysis_max'].includes(d.measurement)) errs.push(`정의 ${d.id}: 측정 방식 ${d.measurement}`);
+    if (d.measurement && !require('../engine/measure').MEASUREMENTS.includes(d.measurement)) errs.push(`정의 ${d.id}: 측정 방식 ${d.measurement}`);
     if (typeof d.kr_city !== 'boolean') errs.push(`정의 ${d.id}: kr_city 는 true/false`);
     if (d.country === 'KR' && !d.kr_city) errs.push(`정의 ${d.id}: 한국 지점인데 kr_city=false`);
   }

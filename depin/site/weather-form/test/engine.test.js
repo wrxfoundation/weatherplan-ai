@@ -93,3 +93,13 @@ test('발행은 입력에서 다시 만들 수 있다: 같은 회차를 다시 �
   const { iss } = issueOne({ def, source: SOURCE, issuedAt: Date.parse(stored.issued_at), cycleTag: '20261001T2300Z', lead: 0, calib: stored.method.calibration, n: stored.method.n, modelVersion: stored.model_version, sampleData: true });
   assert.strictEqual(iss.fingerprint_sha256, stored.fingerprint_sha256);
 });
+
+test('하루 최저: 공식 최저는 시간 사이 더 낮은 값을 반영 · 잠금이면 지금까지 최저 위로 못 올라감', () => {
+  const win = [Date.parse('2026-11-30T06:00:00Z'), Date.parse('2026-12-01T06:00:00Z')];
+  const path = { t0: win[0] - 3600e3, step: 3600e3, v: Array.from({ length: 27 }, (_, i) => 20 - 6 * Math.sin((i / 24) * Math.PI)) };
+  const off = M.measure({ measurement: 'official_daily_min', report_chain: 'F_int' }, path, win, { excess: 1.0 });
+  const hr = M.measure({ measurement: 'hourly_report_min', report_chain: 'F_int', report_minutes: [53] }, path, win);
+  assert.ok(off <= hr, `${off} ≤ ${hr}`);
+  const locked = M.measure({ measurement: 'official_daily_min', report_chain: 'F_int' }, path, win, { lock: { at: win[1] - 3600e3, so_far: 5 }, excess: 0 });
+  assert.strictEqual(locked, 5);
+});

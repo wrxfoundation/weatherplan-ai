@@ -21,11 +21,14 @@ const GLOSS = {
   official_daily_max: { ko: '연속 관측의 하루 최고(공식 기후값)', en: 'Daily maximum of continuous observations (official climate value)' },
   hourly_report_max: { ko: '정기 관측 보고값의 하루 최고', en: 'Daily maximum of routine observation reports' },
   grid_analysis_max: { ko: '시간별 격자 분석의 하루 최고', en: 'Daily maximum of hourly grid analyses' },
+  official_daily_min: { ko: '연속 관측의 하루 최저(공식 기후값)', en: 'Daily minimum of continuous observations (official climate value)' },
+  hourly_report_min: { ko: '정기 관측 보고값의 하루 최저', en: 'Daily minimum of routine observation reports' },
+  grid_analysis_min: { ko: '시간별 격자 분석의 하루 최저', en: 'Daily minimum of hourly grid analyses' },
   F_int: { ko: '°F 정수', en: 'Whole °F' }, C_tenth_to_F_int: { ko: '°C 소수 첫째 자리 → °F 정수', en: '°C to one decimal → whole °F' },
   C_whole: { ko: '°C 정수', en: 'Whole °C' }, F_tenth: { ko: '°F 소수 첫째 자리', en: '°F to one decimal' }, C_tenth: { ko: '°C 소수 첫째 자리', en: '°C to one decimal' },
 };
 const gloss = (v) => GLOSS[v] || { ko: String(v), en: String(v) };
-const SOURCE_KO = { 'NWS Daily Climate Report (CLI)': 'NWS 기후보고(CLI)', 'Wunderground daily history (KLGA)': 'Wunderground 일 이력(KLGA)', 'NOAA RTMA hourly analysis (2.5 km)': 'NOAA RTMA 시간별 분석(2.5km)', 'Daily history (LFPB)': '일 이력(LFPB)' };
+const SOURCE_KO = { 'NWS Daily Climate Report (CLIMSP)': 'NWS 기후보고(CLIMSP)', 'NWS Daily Climate Report (CLI)': 'NWS 기후보고(CLI)', 'Wunderground daily history (KLGA)': 'Wunderground 일 이력(KLGA)', 'NOAA RTMA hourly analysis (2.5 km)': 'NOAA RTMA 시간별 분석(2.5km)', 'Daily history (LFPB)': '일 이력(LFPB)' };
 const HOUR = 3600e3;
 const tolOf = (d) => (Number.isFinite(d.tolerance) ? d.tolerance : d.unit === 'C' ? 1 : 2);
 
@@ -145,37 +148,118 @@ function latestCycles(ctx) {
   return by;
 }
 
+// 누적 확률로 임의 구간 확률 — F(k) = P(판정 숫자 < k+1)
+function cdfAt(cdf, k) { if (!cdf) return null; if (k < cdf.from) return 0; const i = k - cdf.from; return i >= cdf.le.length ? 1 : cdf.le[i]; }
+function binFromCdf(cdf, b) {
+  if (!cdf) return null;
+  const hi = b.hi === null ? 1 : cdfAt(cdf, b.hi), lo = b.lo === null ? 0 : cdfAt(cdf, b.lo - 1);
+  return Math.round(Math.max(0, hi - lo) * 1000) / 1000;
+}
+const topBins = (i, unit, n) => i.bins.map((b, k) => ({ k, p: b.p, text: binLabel(b, unit) })).sort((a, b) => b.p - a.p).slice(0, n);
+
+// 오늘(둘러보기): 도시 한눈에(오늘 · 내일) + 확률표 카드(고른 리드타임)
 function today(ctx) {
   const { iss, defs, defMap } = index(ctx);
   const cyc = latestCycles(ctx);
-  if (!cyc.size) return { cycles: [], leads: [], lead: null, groups: [], hidden: null, paused: [] };
+  if (!cyc.size) return { tiles: [], cards: [], leads: [], lead: null, hidden: null, paused: [] };
   const current = iss.filter((i) => cyc.get(i.definition_id) === i.issued_at);
   const leads = [...new Set(current.map((i) => i.lead_days))].sort((a, b) => a - b);
   const want = Number(ctx.q.lead);
   const lead = leads.includes(want) ? want : leads.includes(1) ? 1 : leads[0];
   const allowed = ctx.plan === 'free' ? freeCities(ctx) : null;
   const scoreMap = new Map(cells(ctx, 'all').map((c) => [c.definition_id + '|' + c.lead_days, c]));
-  const order = new Map(defs.map((d, i) => [d.id, i]));
-  const groups = new Map(), paused = [], hiddenCities = new Set();
+  const order = new Map(defs.map((d, k) => [d.id, k]));
+  const byDefLead = new Map(current.map((i) => [i.definition_id + '|' + i.lead_days, i]));
+  const hiddenCities = new Set(), paused = [];
+  const okCity = (d) => { if (allowed && !allowed.has(d.city)) { hiddenCities.add(d.city); return false; } return true; };
+
+  // 도시 한눈에: 도시마다 변수(최고 · 최저)별 대표 정의 하나(레지스트리 순서 첫째)
+  const tiles = [];
+  for (const city of [...new Set(defs.map((d) => d.city))]) {
+    const ds = defs.filter((d) => d.city === city && cyc.has(d.id)); if (!ds.length || !okCity(ds[0])) continue;
+    const rows = [];
+    for (const v of ['tmax', 'tmin']) {
+      const d = ds.find((x) => x.variable === v); if (!d) continue;
+      const by = {};
+      for (const L of [0, 1]) {
+        const i = byDefLead.get(d.id + '|' + L); if (!i) continue;
+        const sc = scoreMap.get(d.id + '|' + L);
+        by[L] = { target_date: i.target_date, top: topBins(i, d.unit, 1)[0], q50: i.quantiles ? i.quantiles.q50 : null, locked: !!(i.method && i.method.lock !== null && i.method.lock !== undefined), signal: sc ? sc.signal : null };
+      }
+      rows.push({ variable: v, variable_label: VAR[v], definition_id: d.id, brief: d.brief || { ko: d.station, en: d.station }, unit: d.unit, by_lead: by });
+    }
+    if (rows.length) tiles.push({ city: { ko: ds[0].city_ko || city, en: city }, code: ds[0].station, rows });
+  }
+
+  // 확률표 카드
+  const cards = [];
   for (const i of current.filter((x) => x.lead_days === lead).sort((a, b) => order.get(a.definition_id) - order.get(b.definition_id))) {
     const d = defMap.get(i.definition_id);
-    if (allowed && !allowed.has(d.city)) { hiddenCities.add(d.city); continue; }
+    if (!okCity(d)) continue;
     const sc = scoreMap.get(i.definition_id + '|' + i.lead_days) || null;
     if (sc && sc.halted) { paused.push({ definition: defView(d), lead_days: i.lead_days, reason: sc.halt_reason }); continue; }
-    const gk = d.city + '|' + i.target_date + '|' + d.variable;
-    if (!groups.has(gk)) groups.set(gk, { city: { ko: d.city_ko || d.city, en: d.city }, target_date: i.target_date, variable_label: VAR[d.variable], unit: d.unit, lead_days: lead, cards: [], compare: [] });
-    const g = groups.get(gk);
-    let top = 0; i.bins.forEach((b, k) => { if (b.p > i.bins[top].p) top = k; });
-    g.cards.push({ definition: defView(d), issuance: issuanceView(i, d.unit), top_index: top, reference_only: i.lead_days > ctx.cfg.MAX_LEAD_DAYS,
-      score: sc ? { lead_days: sc.lead_days, bss: sc.bss, bss_raw: sc.bss_raw, brier: sc.brier, n: sc.n, few: sc.few, mae: sc.mae, signal: sc.signal, raw_signal: sc.raw_signal } : null });
-    if (i.quantiles) g.compare.push({ definition_id: d.id, brief: d.brief || { ko: d.station, en: d.station }, unit: d.unit, q10: i.quantiles.q10, q50: i.quantiles.q50, q90: i.quantiles.q90 });
+    cards.push({ definition_id: d.id, city: { ko: d.city_ko || d.city, en: d.city }, code: d.station, variable: d.variable, variable_label: VAR[d.variable], brief: d.brief || { ko: d.station, en: d.station },
+      unit: d.unit, utc_offset_hours: d.std_utc_offset_hours || 0, country: d.country, proxy: !!d.proxy, presentation: d.presentation || 'bins',
+      target_date: i.target_date, lead_days: i.lead_days, issued_at: i.issued_at, top: topBins(i, d.unit, 2), quantiles: i.quantiles || null,
+      exceed: i.exceed ? i.exceed.filter((e) => e.p > 0.02 && e.p < 0.98).slice(0, 2).map((e) => ({ x: e.x, p: e.p, text: { ko: `${e.x}°${d.unit} 이상`, en: `${e.x}°${d.unit} or above` } })) : null,
+      lock: i.method && i.method.lock !== undefined ? i.method.lock : null, reference_only: i.lead_days > ctx.cfg.MAX_LEAD_DAYS,
+      score: sc ? { bss: sc.bss, n: sc.n, signal: sc.signal } : null, sample_data: !!i.sample_data });
   }
   return {
-    cycles: [...cyc.entries()].map(([definition_id, issued_at]) => ({ definition_id, issued_at })), leads, lead,
-    groups: [...groups.values()], paused,
+    leads, lead, tiles, cards, paused,
+    variables: [...new Set(cards.map((c) => c.variable))].map((v) => ({ key: v, label: VAR[v] })),
+    cities: [...new Set(cards.map((c) => c.city.en))].map((en) => ({ en, ko: (cards.find((c) => c.city.en === en) || {}).city.ko })),
     hidden: hiddenCities.size ? { cities: hiddenCities.size } : null,
     free_rules: ctx.plan === 'free' ? { city_limit: ctx.cfg.FREE_CITY_LIMIT, per_day: 1, delay_hours: ctx.cfg.FREE_DELAY_HOURS } : null,
   };
+}
+
+// 확률표 자세히(정의 × 대상일): 중앙값과 변화 · 발행마다의 확률 흐름 · 구간표 · 누적 확률(구간 확률 계산) · 판정 규칙 · 성적 · 발행 기록 · 같은 날 다른 정의
+function deal(ctx) {
+  const { iss, defs, defMap, ver } = index(ctx);
+  const free = ctx.plan === 'free', delay = ctx.cfg.FREE_DELAY_HOURS * HOUR;
+  const cyc = latestCycles(ctx);
+  let defId = typeof ctx.q.def === 'string' && defMap.has(ctx.q.def) ? ctx.q.def : null;
+  if (!defId) defId = (defs.find((d) => cyc.has(d.id)) || defs[0]).id;
+  const d = defMap.get(defId);
+  if (free && !freeCities(ctx).has(d.city)) return { locked: { reason: { ko: '무료판에서 열리지 않는 도시입니다.', en: 'This city is not open on the free plan.' } }, definition: defView(d) };
+  const visible = (i) => { const t = Date.parse(i.issued_at); return t <= ctx.now && (!free || t + delay <= ctx.now); };
+  const mine = iss.filter((i) => i.definition_id === defId && visible(i));
+  let date = typeof ctx.q.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(ctx.q.date) ? ctx.q.date : null;
+  if (!date || !mine.some((i) => i.target_date === date)) {
+    const cur = mine.filter((i) => i.issued_at === cyc.get(defId));
+    date = (cur.find((i) => i.lead_days === 1) || cur[0] || mine[mine.length - 1] || {}).target_date || null;
+  }
+  let hist = mine.filter((i) => i.target_date === date).sort((a, b) => (a.issued_at < b.issued_at ? -1 : 1));
+  if (free) { const seen = new Set(); hist = hist.filter((i) => { const day = i.issued_at.slice(0, 10); if (seen.has(day)) return false; seen.add(day); return true; }); }
+  if (!hist.length) return { empty: true, definition: defView(d), target_date: date };
+  const cur = hist[hist.length - 1], prev = hist.length > 1 ? hist[hist.length - 2] : null;
+  const cs = cells(ctx, 'all').filter((c) => c.definition_id === defId);
+  const cell = cs.find((c) => c.lead_days === cur.lead_days) || null;
+  const v = ver.get(cur.id);
+  const compare = defs.filter((x) => x.id !== defId && x.city === d.city && x.variable === d.variable).map((x) => {
+    const it = iss.filter((i) => i.definition_id === x.id && i.target_date === date && visible(i)).sort((a, b) => (a.issued_at < b.issued_at ? 1 : -1))[0];
+    return it && it.quantiles ? { definition_id: x.id, brief: x.brief || { ko: x.station, en: x.station }, unit: x.unit, q10: it.quantiles.q10, q50: it.quantiles.q50, q90: it.quantiles.q90 } : null;
+  }).filter(Boolean);
+  if (cur.quantiles) compare.unshift({ definition_id: defId, brief: d.brief || { ko: d.station, en: d.station }, unit: d.unit, q10: cur.quantiles.q10, q50: cur.quantiles.q50, q90: cur.quantiles.q90, me: true });
+  const body = {
+    definition: defView(d), target_date: date,
+    current: Object.assign(issuanceView(cur, d.unit), { cdf: cur.cdf || null, status: status(ctx, cur) }),
+    change: prev && cur.quantiles && prev.quantiles ? { q50: Math.round((cur.quantiles.q50 - prev.quantiles.q50) * 10) / 10, since: prev.issued_at } : null,
+    history: hist.map((i) => ({ id: i.id, issued_at: i.issued_at, lead_days: i.lead_days, q10: i.quantiles ? i.quantiles.q10 : null, q50: i.quantiles ? i.quantiles.q50 : null, q90: i.quantiles ? i.quantiles.q90 : null,
+      probs: cur.bins.map((b) => binFromCdf(i.cdf, b)), fingerprint_sha256: i.fingerprint_sha256, status: status(ctx, i) })),
+    score: cell ? { lead_days: cell.lead_days, bss: cell.bss, bss_raw: cell.bss_raw, brier: cell.brier, n: cell.n, mae: cell.mae, signal: cell.signal, raw_signal: cell.raw_signal } : null,
+    score_row: cs.map((c) => ({ lead_days: c.lead_days, bss: c.bss, n: c.n, signal: c.signal })),
+    verification: v ? { observed: v.observed, observed_source: v.observed_source, proxy: !!v.proxy, revision: v.revision || null, backfilled: !!v.backfilled } : null,
+    compare: compare.length > 1 ? compare : [],
+    other_dates: [...new Set(mine.filter((i) => i.issued_at === cyc.get(defId)).map((i) => i.target_date))].sort(),
+  };
+  if (ctx.layers.contract) {
+    const cftcOnly = ctx.cfg.CONTRACT_VENUES === 'cftc';
+    const rows = ctx.adapter.contractLinks().filter((c) => c.definition_id === defId && !c.settles_on_our_values && !d.kr_city && d.country !== 'KR' && (!cftcOnly || c.cftc_regulated === true));
+    if (rows.length) body.contract_column = { label: CONTRACT_UI.column, note: CONTRACT_UI.note, unverified: CONTRACT_UI.unverified, rows: rows.map((c) => ({ definition_id: c.definition_id, venue: c.venue, series: c.series, verified_at: c.verified_at || null, note: c.note || '' })) };
+  }
+  return body;
 }
 
 function registry(ctx) {
@@ -276,4 +360,4 @@ function session(ctx) {
     internal_kpi: ctx.cfg.EDITION === 'internal' && ctx.admin && !ctx.preview };
 }
 
-module.exports = { today, registry, scorecard, archive, kpi, plans, session, totals, status, cells, defView, binLabel, freeCities, index, latestCycles };
+module.exports = { deal, cdfAt, binFromCdf, today, registry, scorecard, archive, kpi, plans, session, totals, status, cells, defView, binLabel, freeCities, index, latestCycles };

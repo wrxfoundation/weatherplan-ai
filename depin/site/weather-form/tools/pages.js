@@ -101,10 +101,27 @@ const ph = (h1, say) => `<div class="page-h"><h1>${h1}</h1>${say ? `<p class="sa
 
 const PAGES = {
   index: [{ ko: '오늘', en: 'Today' }, ph(L('오늘의 확률지', 'Today’s probabilities'),
-    L('같은 도시 · 같은 날이라도 판정 자료(지점 · 하루 기준 · 보고 시각 · 해상도)가 다르면 확률이 다릅니다. 관측 정의마다 따로 내고, 그 정의 · 리드타임의 지난 성적을 옆에 붙입니다.',
-      'The same city and day can have different probabilities when the reporting rules differ (station, day window, report times, resolution). We issue per observation definition and show past skill for that definition and lead time.')) +
-    panel('today-lead', 'clock', L('리드타임', 'Lead time'), `<div class="seg" id="leads" role="group"></div><p class="say" id="cycle" style="margin-top:10px"></p>`, 'lead-sum') +
-    `<div id="groups" aria-live="polite"></div><div id="home-notes"></div>`],
+    L('판정 자료가 찍을 숫자 하나를 기준으로 낸 구간별 확률입니다. 카드를 누르면 확률 흐름 · 구간 확률 계산 · 판정 규칙 · 지난 성적이 나옵니다.',
+      'Range probabilities for the one number each reporting source will print. Open a card for the probability flow, a range calculator, the reporting rules and past skill.')) +
+    `<section class="strip-wrap" aria-labelledby="tiles-h"><div class="strip-h"><h2 id="tiles-h" class="h-sm">${ico('city')}${L('도시 한눈에', 'Cities at a glance')}</h2>
+      <div class="seg sm" role="group" id="tile-day"><button type="button" data-day="0" aria-pressed="true">${L('오늘', 'Today')}</button><button type="button" data-day="1" aria-pressed="false">${L('내일', 'Tomorrow')}</button></div></div>
+      <div class="strip" id="tiles"></div></section>` +
+    `<section class="browse"><div class="filters bar" role="toolbar">
+      <div class="seg" id="var-chips" role="group"></div>
+      <span class="chip off" title="2단계">${L('강수 · 준비 중', 'Rain · coming')}</span><span class="chip off">${L('적설 · 준비 중', 'Snow · coming')}</span><span class="chip off">${L('도일 · 준비 중', 'Degree days · coming')}</span>
+      <label class="sr" for="city-sel">${L('도시', 'City')}</label><select id="city-sel"></select>
+    </div>
+    <div class="filters" style="margin-top:10px"><span class="say" style="margin:0">${L('리드타임', 'Lead time')}</span><div class="seg sm" id="leads" role="group"></div><span class="say" id="cycle" style="margin:0"></span></div>
+    <div class="deals" id="cards" aria-live="polite"></div><div id="home-notes"></div></section>`],
+  deal: [{ ko: '확률표', en: 'Probability sheet' }, `<p class="crumb"><a href="./">← ${L('오늘의 확률지', 'Today’s probabilities')}</a></p>
+    <div id="deal-head"></div>` +
+    panel('d-flow', 'score', L('확률 흐름', 'Probability flow'), `<div class="chart" id="flow"></div><p class="say" id="flow-note" style="font-size:var(--t-xs)"></p>`, 'flow-sum') +
+    panel('d-bins', 'rules', L('구간별 확률', 'Probability by range'), `<div id="bins"></div>`, 'bins-sum') +
+    panel('d-calc', 'target', L('구간 확률 계산', 'Range calculator'), `<div id="calc"></div>`) +
+    `<div id="d-compare-wrap"></div>` +
+    panel('d-rules', 'info', L('판정 규칙', 'Reporting rules'), `<div id="rules-box"></div>`) +
+    panel('d-skill', 'target', L('이 정의의 성적', 'Skill for this definition'), `<div id="skill"></div>`) +
+    panel('d-iss', 'archive', L('이 대상일의 발행 기록', 'Issues for this target date'), `<div class="table-wrap"><table id="d-iss-t" class="stack"><thead></thead><tbody></tbody></table></div>`, 'iss-sum')],
   scorecard: [{ ko: '성적표', en: 'Scorecard' }, ph(L('공개 성적표', 'Public scorecard'),
     L('낸 확률은 하나도 빼지 않고 채점합니다. 기준선보다 못한 칸도 그대로 보입니다. 「구간을 맞혔다」 대신 「얼마나 빗나갔나」를 씁니다.',
       'Every probability we issue is scored, none left out. Cells that do worse than the baseline stay visible. We report how far off we were, not whether a range was “hit”.')) +

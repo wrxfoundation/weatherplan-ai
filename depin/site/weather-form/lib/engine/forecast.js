@@ -21,7 +21,7 @@ function sample(def, base, win, opt) {
   const o = opt || {}, r = rng(o.seed || 'x'), N = o.n || 2000, out = new Array(N);
   for (let k = 0; k < N; k++) {
     const p = drawPath(base, r, o.calib);
-    const excess = def.measurement === 'official_daily_max' ? r.exp(def.model.subhourly_excess) : 0;
+    const excess = /^official_daily_/.test(def.measurement) ? r.exp(def.model.subhourly_excess) : 0;
     out[k] = measure(def, p, win, { lock: o.lock, excess });
   }
   return out.sort((a, b) => a - b);
@@ -57,11 +57,20 @@ function exceed(def, s, median) {
   return out;
 }
 
-// 정의 반영 전 원본: 기준 예보의 하루(현지 시계) 최고를 정규분포로 보고 정수 반올림 구간에 나눈다(잠금 · 보정 · 보고 규칙 없음)
+// 정의 반영 전 원본: 기준 예보의 하루(현지 시계) 최고(최저)를 정규분포로 보고 정수 반올림 구간에 나눈다(잠금 · 보정 · 보고 규칙 없음)
 function rawProbs(def, base, civilWin, bins) {
-  let mu = -Infinity, sd = 1;
-  for (let i = 0; i < base.mean.length; i++) { const t = base.t0 + i * base.step; if (t >= civilWin[0] && t < civilWin[1] && base.mean[i] > mu) { mu = base.mean[i]; sd = base.sd[i]; } }
+  const isMin = /_min$/.test(def.measurement);
+  let mu = isMin ? Infinity : -Infinity, sd = 1;
+  for (let i = 0; i < base.mean.length; i++) { const t = base.t0 + i * base.step; if (t >= civilWin[0] && t < civilWin[1] && (isMin ? base.mean[i] < mu : base.mean[i] > mu)) { mu = base.mean[i]; sd = base.sd[i]; } }
   return round3(bins.map((b) => (b.hi === null ? 1 : normCdf(b.hi + 0.5, mu, sd)) - (b.lo === null ? 0 : normCdf(b.lo - 0.5, mu, sd))));
+}
+
+// 누적 확률(정수 눈금): le[i] = P(판정 숫자 < from+i+1) — 정수 값이면 P(≤ from+i). 어떤 구간이든 이것으로 다시 셀 수 있다(구간 확률 계산)
+function cdfOf(s) {
+  const lo = Math.floor(q(s, 0.002)), hi = Math.ceil(q(s, 0.998)), le = [];
+  let j = 0;
+  for (let k = lo; k <= hi; k++) { while (j < s.length && s[j] < k + 1) j++; le.push(Math.round((j / s.length) * 1000) / 1000); }
+  return { from: lo, le };
 }
 
 // 발행 1건의 확률 계산. 반환: { bins(p 포함), quantiles, exceed?, baselines, diag }
@@ -72,6 +81,7 @@ function forecast(def, input) {
   const out = {
     bins: bins.map((b, i) => ({ lo: b.lo, hi: b.hi, p: p[i] })),
     quantiles: { q10: r1(q(s, 0.1)), q25: r1(q(s, 0.25)), q50: r1(med), q75: r1(q(s, 0.75)), q90: r1(q(s, 0.9)) },
+    cdf: cdfOf(s),
     baselines: { climatology: probs(bins, clim), raw: rawProbs(def, input.base, input.civil_win, bins) },
     diag: { sd: r1(Math.sqrt(s.reduce((a, v) => a + (v - med) ** 2, 0) / s.length)) },
   };
@@ -79,4 +89,4 @@ function forecast(def, input) {
   return out;
 }
 
-module.exports = { forecast, sample, binsFor, inBin, probs, round3, rawProbs, drawPath, q };
+module.exports = { forecast, sample, binsFor, inBin, probs, round3, rawProbs, drawPath, q, cdfOf };
