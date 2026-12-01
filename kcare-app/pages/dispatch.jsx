@@ -101,6 +101,7 @@ import AuditLog from "../components/ops/AuditLog";
 import Integrations from "../components/ops/Integrations";
 import ModeLink from "../components/ModeLink";
 import { SosBanner, useIncidents } from "../lib/ops-sos";
+import { REPORT_KIND, reportPayload } from "../lib/report";
 
 // 배치관리자(관제) — 핸드오프 09 상세 명세 + REQ-04(긴급 대응 범위, 회의 확정 우선).
 // 데스크톱 전용 · 정보 밀도가 정당한 유일한 화면 (10~13px 활자가 정답 — 09 §0).
@@ -969,9 +970,14 @@ function DispatchConsole() {
         // 어르신 '잘못 눌렀어요'는 열린 SOS 에 대한 것이라 맨 위로 (2026-10-19 점검 E06).
         // 그 SOS 가 이미 끝났으면 위급으로 올리지 않는다 — 끝난 뒤에도 맨 위 위급으로 남아 있었다 (2026-10-26 점검)
         level: m.kind === "sosMistake" && state.demo.sos && (!m.sosAt || m.sosAt === state.demo.sosAt) ? "critical" : "high",
-        title: m.kind === "sosMistake" ? `SOS 잘못 누름${state.demo.sos && (!m.sosAt || m.sosAt === state.demo.sosAt) ? "" : " (끝난 SOS)"} — ${m.from}` : `관제 연락 — ${m.from}`,
-        // 가족 구성원 빼기 요청은 계정 · 권한에서 처리한다 (정지 — '다시 사용'으로 되돌린다 · 2026-10-18)
-        meta: `${m.text}${m.kind === "member" ? " — 계정·권한에서 사용 정지 (다시 사용으로 되돌림)" : ""} · ${new Date(m.at).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false })}`,
+        title:
+          m.kind === "sosMistake"
+            ? `SOS 잘못 누름${state.demo.sos && (!m.sosAt || m.sosAt === state.demo.sosAt) ? "" : " (끝난 SOS)"} — ${m.from}`
+            : m.kind === REPORT_KIND
+              ? `신고 — ${m.from}`
+              : `관제 연락 — ${m.from}`,
+        // 가족 구성원 빼기 요청 · 신고의 차단 요청은 계정 · 권한에서 처리한다 (정지 — '다시 사용'으로 되돌린다 · 2026-10-18 · 2026-12-01)
+        meta: `${m.text}${m.kind === "member" ? " — 계정·권한에서 사용 정지 (다시 사용으로 되돌림)" : ""}${m.kind === REPORT_KIND ? " — 커뮤니케이션에서 내용을 듣고, 필요하면 계정·권한에서 사용 정지" : ""} · ${new Date(m.at).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false })}`,
         act: "확인",
         ticker: ["관제", `관제 연락 확인 — ${m.from}: ${m.text}`, "#8FA9CC"],
         onAct: () => dispatch({ type: "ackOpsMessage", id: m.id, by: "관제" }),
@@ -2633,6 +2639,12 @@ function DispatchConsole() {
           note="AI 제안은 참고용입니다 — 배차 · 해제 등 실행은 관제 담당자 승인으로만 진행됩니다 (L4 · 8.4 Human-in-the-loop)."
           stage={AI_STAGE_NOW}
           evidence={AI_EVIDENCE.dispatch}
+          onReport={(q, a) =>
+            dispatch({
+              type: "addOpsMessage",
+              payload: reportPayload({ who: `관제 ${opsUser?.name || ""}`.trim(), role: "ops", ref: `ai-${Date.now()}`, what: `AI 답변 — "${q || a.slice(0, 40)}"`, reason: "wrong" }),
+            })
+          }
         />
       </div>
     </>

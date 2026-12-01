@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { COMPANY } from "../lib/company";
 
 // AI 어시스턴트 플로팅 챗 — 관제·경영 콘솔 공용 (우측 하단 버튼).
 // 외부 표기는 "AI"로 통일 (모델·제공사 비노출) · /api/ai 503(키 미설정) 시 기록 기반 데모 답변 폴백.
@@ -6,9 +7,15 @@ const NAVY = "#0A1F3C";
 
 // fallback — 준비된 답도 AI 연결도 없을 때의 말. 콘솔에서는 '데모 모드' 안내가 맞지만, 고객이 보는 서비스 소개에서는
 // 그 말을 쓰지 않는다 (2026-11-06 랜딩 요청 2-2) — 화면이 { text, src } 를 넘긴다.
-export default function AiChat({ role, title, subtitle, qa, context, note, intro, stage, evidence, fallback }) {
+// 답변 신고 — onReport 가 없는 화면(로그인 전 서비스 소개)은 회사 전자우편으로 보낸다 (lib/company.js)
+const reportMail = (q, a) =>
+  `mailto:${COMPANY.email}?subject=${encodeURIComponent("[K-CARE] AI 답변 신고")}&body=${encodeURIComponent(`질문: ${String(q).slice(0, 300)}\n답변: ${String(a).slice(0, 600)}\n\n문제라고 생각한 점:\n`)}`;
+
+// onReport(question, answer) — 주면 '답변 신고'가 그 함수를 부른다 (관제 콘솔: 관제 연락으로 남김)
+export default function AiChat({ role, title, subtitle, qa, context, note, intro, stage, evidence, fallback, onReport }) {
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState([]);
+  const [reported, setReported] = useState({}); // 신고한 답변 (말풍선 순번)
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const listRef = useRef(null);
@@ -164,6 +171,29 @@ export default function AiChat({ role, title, subtitle, qa, context, note, intro
                   </div>
                   {m.src && (
                     <div className="mt-1 border-t border-navy/[.06] pt-1 text-[11px] text-muted">근거 — {m.src}</div>
+                  )}
+                  {/* 답변 신고 — 구글 플레이 AI 생성 콘텐츠 정책. 화면이 onReport 를 주면 관제 연락으로, 아니면 회사 전자우편으로 */}
+                  {!m.streaming && (
+                    <div className="mt-1 text-right text-[11px]">
+                      {reported[i] ? (
+                        <span className="font-bold text-muted">신고함 · 확인 뒤 고칩니다</span>
+                      ) : onReport ? (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            onReport(msgs[i - 1]?.who === "me" ? msgs[i - 1].text : "", m.text);
+                            setReported((r) => ({ ...r, [i]: true }));
+                          }}
+                          className="inline-flex min-h-[24px] items-center px-1 font-bold text-muted underline underline-offset-2"
+                        >
+                          답변 신고
+                        </button>
+                      ) : (
+                        <a href={reportMail(msgs[i - 1]?.who === "me" ? msgs[i - 1].text : "", m.text)} className="inline-flex min-h-[24px] items-center px-1 font-bold text-muted underline underline-offset-2">
+                          답변 신고
+                        </a>
+                      )}
+                    </div>
                   )}
                 </div>
               )

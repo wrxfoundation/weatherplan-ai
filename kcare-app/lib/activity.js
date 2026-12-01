@@ -116,7 +116,7 @@ export function summarize(a) {
     case "visitViewed":
       return "보호자 안심방문 리포트 열람";
     case "addOpsMessage":
-      return `관제 연락 · ${clip(p.from, 20)} — ${clip(p.text, 80)}`;
+      return `${p.kind === "report" ? "신고" : "관제 연락"} · ${clip(p.from, 20)} — ${clip(p.text, 80)}`;
     case "ackOpsMessage":
       return `관제 연락 확인${a.reply ? ` · 답: ${clip(a.reply, 60)}` : ""}`;
     case "advanceVisit":

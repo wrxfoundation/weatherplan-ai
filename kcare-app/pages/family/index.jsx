@@ -6,6 +6,7 @@ import FamilyLayout from "../../components/FamilyLayout";
 import { AI_ASSISTANT_QA, CARE_TEAM, ELDER, EVENT_KINDS, FEED_TONE, NEIGHBORHOOD_FEED, OUTING, VITALS, WEEKLY, elderWho } from "../../lib/mock";
 import { trackOf, subjectLabel, honorific, josa } from "../../lib/tracks";
 import VoiceNote from "../../components/VoiceNote";
+import ReportButton from "../../components/ReportButton";
 import MapDialog, { distanceM, prettyDistance } from "../../components/MapDialog";
 import { CONCIERGE_POS, ELDER_HOMES } from "../../lib/console";
 import { eventsFor, useAppState } from "../../lib/state";
@@ -723,6 +724,10 @@ export default function FamilyHome() {
                               새
                             </span>
                           )}
+                          {/* 신고 — 받은 음성이 불쾌하면 관제에 (lib/report.js · 구글 플레이 사용자 생성 콘텐츠 정책) */}
+                          <span className="mt-0.5 block">
+                            <ReportButton refId={`voice-${v.id}`} what={`${honor}이 보낸 목소리 · ${whenLabel(v.at)}`} who={`보호자 ${authUser?.name || "보호자"}`} role="guardian" canBlock />
+                          </span>
                         </td>
                         <td className="py-2 text-right align-middle">
                           <button
@@ -898,6 +903,8 @@ export default function FamilyHome() {
                       <p className="mt-2 pt-2 text-[12px] font-bold" style={{ borderTop: "1px solid #F0ECE4", color: "#5E6270" }}>
                         근거: {askAi.src}
                       </p>
+                      {/* AI 답변 신고 (구글 플레이 AI 생성 콘텐츠 정책) */}
+                      <ReportButton refId={`ai-${askAi.q}`} what={`AI 답변 — "${askAi.q}"`} who={`보호자 ${authUser?.name || "보호자"}`} role="guardian" label="답변 신고" />
                     </>
                   )}
                 </div>

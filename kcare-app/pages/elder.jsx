@@ -28,6 +28,7 @@ import { payHref } from "../lib/payments";
 import { ConfirmSteps, DurationStepper, PeoplePick } from "../components/BookingParts";
 import { ExtraChargeCard, ExtraChargeSheet, myExtraCharges } from "../components/ExtraCharge";
 import ElderMy from "../components/ElderMy";
+import ReportButton from "../components/ReportButton";
 import { assigneeNow, avatarText, elderNameOf, givenName, inCenter, voiceTargetsCenter } from "../lib/people";
 import { josa } from "../lib/tracks";
 import { sentReportState, visitReportOf } from "../lib/live-household";
@@ -2451,6 +2452,7 @@ function ElderHome() {
               onPlay={playFamily}
               server={serverVoice}
               player={player}
+              reporter={elderWho()}
               onSend={(sec, target, clip) => {
                 dispatch({
                   type: "addVoice",
@@ -3268,7 +3270,7 @@ function localPart(tz) {
 // 녹음은 눌렀다 떼는 토글이다 (2026-08-12 시트 가족 1번) — 꾹 누르기는 손 떨림에 끊긴다.
 // 2026-10-14부터 실제로 녹음한다 — 누르면 마이크가 켜지고, 다시 누르면 서버에 올린 뒤에 보낸다 (lib/voice-client.js).
 // 녹음 중 색은 금색 (시안은 빨강 — 빨강은 SOS 전용 · 06 §4.2).
-function FamilyVoices({ targets, sel, onSelect, threadFor, onPlay, onSend, server = false, player, active = true }) {
+function FamilyVoices({ targets, sel, onSelect, threadFor, onPlay, onSend, server = false, player, active = true, reporter }) {
   const [recId, setRecId] = useState(null); // 녹음 중인 사람 id
   const [sending, setSending] = useState(null); // 보내는 중인 사람 id
   const [problem, setProblem] = useState(null); // { id, text, retry? } — 못 보낸 이유
@@ -3419,6 +3421,8 @@ function FamilyVoices({ targets, sel, onSelect, threadFor, onPlay, onSend, serve
                   </span>
                 </button>
                 {m.text && !mine && <p className="max-w-[86%] text-[16px] leading-[1.5]">{m.text}</p>}
+                {/* 받은 목소리 신고 · 차단 요청 — 관제에 (lib/report.js · 구글 플레이 사용자 생성 콘텐츠 정책) */}
+                {!mine && <ReportButton big refId={`voice-${m.id}`} what={`${v.name}의 목소리 · ${spokenTime(m.at)}`} who={reporter} role="elder" canBlock />}
               </div>
             );
           })

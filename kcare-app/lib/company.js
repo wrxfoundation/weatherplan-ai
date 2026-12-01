@@ -39,7 +39,8 @@ export const companyLines = () => [...companyIds(), COMPANY.address, COMPANY.ema
 
 // 약관 4종 — 시행일과 확정 상태. reviewed 를 true 로 바꾸면 문서 위쪽의 '정식 판매 전 안내본' 표시가 사라진다.
 // 2026-11-17 본문은 회사가 보낸 문서로 바꿨다. 아직 남은 확인이 있어 안내본 표시는 둔다
-// (결제 대행사 · 서버 운영사 · 위치기반서비스사업 신고번호 — docs/kcare/decisions/2026-11-17-legal-company.md).
+// (법률 검토 · 국외 이전 항목 · 위치기반서비스사업 신고번호 — docs/kcare/decisions/2026-11-17-legal-company.md.
+//  위탁 업체 목록은 2026-12-01 실제 업체로 맞췄다 — lib/policies.js PROCESSORS).
 export const LEGAL = {
   effective: "2026년 11월 30일", // 정식 판매 시작일에 맞췄다 — 날짜가 바뀌면 여기만 고친다
   reviewed: false, // 남은 확인이 끝나면 true
