@@ -8,6 +8,7 @@
 <title>개인정보 처리 · 날씨예측 에이전트</title>
 <link rel="preload" href="vendor/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/app.css">
+<link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
 <script>try{var v=JSON.parse(localStorage.getItem('wf-view-1')||'{}')||{},r=document.documentElement;if(v.theme==='dark'||v.theme==='light')r.dataset.theme=v.theme;if([10,20,30].indexOf(+v.fs)>=0)r.style.setProperty('--fs',String(1+v.fs/100));if(v.motion==='off')r.dataset.motion='off';var l=localStorage.getItem('wf_lang');if(l==='en'||l==='ko'){r.dataset.lang=l;r.lang=l}}catch(e){}</script>
 </head>
 <body data-page="privacy">
@@ -15,7 +16,7 @@
 <div id="bands"></div>
 <header class="top">
   <div class="wrap head">
-    <a class="brand" href="./"><span class="logo-slot" aria-hidden="true"></span><span style="min-width:0"><span class="title" data-brand><span lang="ko">날씨예측 에이전트</span><span lang="en">Weather Forecast Agent</span></span><br><span class="tagline"><span lang="ko">확률 예보(기상예보업 등록 사업자) · 정보 제공 전용</span><span lang="en">Probabilistic forecast (registered weather forecasting business) · information only</span></span></span></a>
+    <a class="brand" href="./"><img class="logo" src="assets/img/logo.svg" alt="" width="30" height="30"><span style="min-width:0"><span class="title" data-brand><span lang="ko">날씨예측 에이전트</span><span lang="en">Weather Forecast Agent</span></span><br><span class="tagline"><span lang="ko">확률 예보(기상예보업 등록 사업자) · 정보 제공 전용</span><span lang="en">Probabilistic forecast (registered weather forecasting business) · information only</span></span></span></a>
     <div class="tools">
       <button type="button" class="ibtn" id="fs-btn" aria-label="글씨 크기 · Text size"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-text"/></svg></button>
       <button type="button" class="ibtn" id="theme-btn" aria-label="어둡게 · Dark mode"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-moon"/></svg></button>

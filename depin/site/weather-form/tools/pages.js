@@ -46,6 +46,7 @@ function page(key, title, body) {
 <title>${title.ko} · 날씨예측 에이전트</title>
 <link rel="preload" href="vendor/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/app.css">
+<link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
 <script>try{var v=JSON.parse(localStorage.getItem('wf-view-1')||'{}')||{},r=document.documentElement;if(v.theme==='dark'||v.theme==='light')r.dataset.theme=v.theme;if([10,20,30].indexOf(+v.fs)>=0)r.style.setProperty('--fs',String(1+v.fs/100));if(v.motion==='off')r.dataset.motion='off';var l=localStorage.getItem('wf_lang');if(l==='en'||l==='ko'){r.dataset.lang=l;r.lang=l}}catch(e){}</script>
 </head>
 <body data-page="${key}">
@@ -53,7 +54,7 @@ ${SPRITE}
 <div id="bands"></div>
 <header class="top">
   <div class="wrap head">
-    <a class="brand" href="./"><span class="logo-slot" aria-hidden="true"></span><span style="min-width:0"><span class="title" data-brand>${L('날씨예측 에이전트', 'Weather Forecast Agent')}</span><br><span class="tagline">${L(LABEL.ko + ' · 정보 제공 전용', LABEL.en + ' · information only')}</span></span></a>
+    <a class="brand" href="./"><img class="logo" src="assets/img/logo.svg" alt="" width="30" height="30"><span style="min-width:0"><span class="title" data-brand>${L('날씨예측 에이전트', 'Weather Forecast Agent')}</span><br><span class="tagline">${L(LABEL.ko + ' · 정보 제공 전용', LABEL.en + ' · information only')}</span></span></a>
     <div class="tools">
       <button type="button" class="ibtn" id="fs-btn" aria-label="글씨 크기 · Text size">${ico('text')}</button>
       <button type="button" class="ibtn" id="theme-btn" aria-label="어둡게 · Dark mode">${ico('moon')}</button>
@@ -98,9 +99,11 @@ ${body}
 }
 
 const ph = (h1, say) => `<div class="page-h"><h1>${h1}</h1>${say ? `<p class="say">${say}</p>` : ''}</div>`;
+// 홈 머리: 오른쪽에 장식 그림(AI 생성 · 글자 없음 · 자료 아님). 글은 왼쪽 반에만
+const hero = (h1, say) => ph(h1, say).replace('class="page-h"', 'class="page-h hero"');
 
 const PAGES = {
-  index: [{ ko: '오늘', en: 'Today' }, ph(L('오늘의 확률지', 'Today’s probabilities'),
+  index: [{ ko: '오늘', en: 'Today' }, hero(L('오늘의 확률지', 'Today’s probabilities'),
     L('판정 자료가 찍을 숫자 하나를 기준으로 낸 구간별 확률입니다. 카드를 누르면 확률 흐름 · 구간 확률 계산 · 판정 규칙 · 지난 성적이 나옵니다.',
       'Range probabilities for the one number each reporting source will print. Open a card for the probability flow, a range calculator, the reporting rules and past skill.')) +
     `<section class="strip-wrap" aria-labelledby="tiles-h"><div class="strip-h"><h2 id="tiles-h" class="h-sm">${ico('city')}${L('도시 한눈에', 'Cities at a glance')}</h2>

@@ -70,7 +70,7 @@ header.top{background:var(--panel);border-bottom:1px solid var(--line)}
 @media (max-width:560px){.head .brand{flex:1 1 100%}.head .tools{margin-left:0}.ibtn{width:34px;height:34px}}
 .brand{display:flex;align-items:center;gap:10px;color:var(--fg);min-width:0}
 .brand:hover{text-decoration:none}
-.logo-slot{width:30px;height:30px;border-radius:8px;border:1px dashed var(--line-2);flex:none}
+.logo{width:30px;height:30px;border-radius:8px;flex:none;display:block}
 .title{font-size:calc(24px * var(--fs));font-weight:700;letter-spacing:-0.02em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tagline{font-size:var(--t-tag);color:var(--muted);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-block;max-width:100%}
 .tools{display:flex;gap:6px;margin-left:auto}
@@ -355,3 +355,13 @@ dialog select,.login input{width:100%;font:inherit;background:var(--soft);color:
 .tile-row .lbl .ico{width:12px;height:12px;vertical-align:-1px;margin-right:2px;color:var(--accent)}
 .dhead .kick{display:flex;align-items:center;gap:6px}
 .dhead .kick .ico{width:14px;height:14px;color:var(--accent)}
+
+/* 홈 머리 그림(assets/img/hero.webp — AI 생성 장식, 글자 · 숫자 없음). 어두운 화면 · 좁은 화면에서는 옅게 */
+:root{--hero-bg:#F0EEFA;--hero-op:1;--hero-fx:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--hero-bg:var(--panel);--hero-op:.5;--hero-fx:invert(1) hue-rotate(180deg)}}
+:root[data-theme="dark"]{--hero-bg:var(--panel);--hero-op:.5;--hero-fx:invert(1) hue-rotate(180deg)}
+.page-h.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--hero-bg);border:1px solid var(--line);border-radius:14px;padding:24px 22px;min-height:168px;display:flex;flex-direction:column;justify-content:center}
+.page-h.hero::before{content:"";position:absolute;top:0;bottom:0;right:0;aspect-ratio:1344/752;max-width:100%;z-index:-1;background:url(img/hero.webp) right center/cover no-repeat;opacity:var(--hero-op);filter:var(--hero-fx);-webkit-mask-image:linear-gradient(to right,transparent 28%,#000 52%);mask-image:linear-gradient(to right,transparent 28%,#000 52%);pointer-events:none}
+.page-h.hero h1,.page-h.hero .say{max-width:54%}
+@media (max-width:760px){.page-h.hero h1,.page-h.hero .say{max-width:none}.page-h.hero::before{opacity:calc(var(--hero-op) * .45)}.page-h.hero{min-height:0;padding:18px 16px}}
+@media print{.page-h.hero{background:none;border:0;padding:0;min-height:0}.page-h.hero::before{display:none}}

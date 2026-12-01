@@ -1,0 +1,14 @@
+<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" width="1024" height="1024">
+  <title>Weather forecast agent</title>
+  <rect x="8" y="8" width="1008" height="1008" rx="232" fill="#4D4DCE" />
+  <g fill="none" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round" stroke-linejoin="round">
+    <g id="sun">
+      <path d="M301 421a126 126 0 1 1 214-121" />
+      <path d="M400 114v51M236 178l36 37M163 339h54M525 215l38-38" />
+    </g>
+    <path id="cloud" d="M322 644c-58 0-104-45-104-103 0-73 60-130 132-130 19 0 38 5 54 13 20-72 84-125 159-125 72 0 131 53 142 126h9c59 0 106 48 106 108 0 62-47 111-108 111Z" />
+    <g id="probability">
+      <path d="M362 899v-75M511 899V726M660 899V792" />
+    </g>
+  </g>
+</svg>

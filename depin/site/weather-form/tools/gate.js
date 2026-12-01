@@ -13,7 +13,7 @@ const BAN_EN = /\b(recommend\w*|picks?|edge|win\s*rates?|profit\w*|guaranteed|bu
 const BAN_DOMAINS = ['kalshi.com', 'polymarket.com', 'forecastex.com', 'interactivebrokers.com', 'ibkr.com', 'robinhood.com', 'coinbase.com', 'crypto.com',
   'draftkings.com', 'fanduel.com', 'betfair.com', 'bet365.com', 'pinnacle.com', 'williamhill.com', 'paddypower.com', 'skybet.com', 'betmgm.com', 'caesars.com',
   'tradestation.com', 'webull.com', 'etoro.com', 'binance.com', 'bybit.com', 'okx.com', 'kraken.com', 'upbit.com', 'bithumb.com', 'stake.com', 'novig.com', 'prophetx.co'];
-const ALLOWED_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'openapi.vercel.sh'];
+const ALLOWED_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'openapi.vercel.sh', 'www.w3.org'];   // www.w3.org = SVG 이름공간(불러오지 않음)
 const ODDS = [/(?<![\w.\-:/#])[+-]\d{3,4}(?![\d.])/g, /\d+\.\d{2}\s*배/g];
 
 const EXC = JSON.parse(fs.readFileSync(path.join(__dirname, 'gate-exceptions.json'), 'utf8'));

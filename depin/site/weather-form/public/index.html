@@ -8,6 +8,7 @@
 <title>오늘 · 날씨예측 에이전트</title>
 <link rel="preload" href="vendor/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/app.css">
+<link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
 <script>try{var v=JSON.parse(localStorage.getItem('wf-view-1')||'{}')||{},r=document.documentElement;if(v.theme==='dark'||v.theme==='light')r.dataset.theme=v.theme;if([10,20,30].indexOf(+v.fs)>=0)r.style.setProperty('--fs',String(1+v.fs/100));if(v.motion==='off')r.dataset.motion='off';var l=localStorage.getItem('wf_lang');if(l==='en'||l==='ko'){r.dataset.lang=l;r.lang=l}}catch(e){}</script>
 </head>
 <body data-page="index">
@@ -15,7 +16,7 @@
 <div id="bands"></div>
 <header class="top">
   <div class="wrap head">
-    <a class="brand" href="./"><span class="logo-slot" aria-hidden="true"></span><span style="min-width:0"><span class="title" data-brand><span lang="ko">날씨예측 에이전트</span><span lang="en">Weather Forecast Agent</span></span><br><span class="tagline"><span lang="ko">확률 예보(기상예보업 등록 사업자) · 정보 제공 전용</span><span lang="en">Probabilistic forecast (registered weather forecasting business) · information only</span></span></span></a>
+    <a class="brand" href="./"><img class="logo" src="assets/img/logo.svg" alt="" width="30" height="30"><span style="min-width:0"><span class="title" data-brand><span lang="ko">날씨예측 에이전트</span><span lang="en">Weather Forecast Agent</span></span><br><span class="tagline"><span lang="ko">확률 예보(기상예보업 등록 사업자) · 정보 제공 전용</span><span lang="en">Probabilistic forecast (registered weather forecasting business) · information only</span></span></span></a>
     <div class="tools">
       <button type="button" class="ibtn" id="fs-btn" aria-label="글씨 크기 · Text size"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-text"/></svg></button>
       <button type="button" class="ibtn" id="theme-btn" aria-label="어둡게 · Dark mode"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-moon"/></svg></button>
@@ -27,7 +28,7 @@
   <nav class="chapters" aria-label="장"><div class="wrap" id="chapters"><a href="./" aria-current="page"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-today"/></svg><span lang="ko">오늘</span><span lang="en">Today</span></a><a href="scorecard.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-score"/></svg><span lang="ko">성적표</span><span lang="en">Scorecard</span></a><a href="registry.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-rules"/></svg><span lang="ko">관측 정의</span><span lang="en">Definitions</span></a><a href="archive.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-archive"/></svg><span lang="ko">발행 기록</span><span lang="en">Archive</span></a><a href="plans.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-plans"/></svg><span lang="ko">요금제</span><span lang="en">Plans</span></a></div></nav>
 </header>
 <main id="main"><div class="wrap">
-<div class="page-h"><h1><span lang="ko">오늘의 확률지</span><span lang="en">Today’s probabilities</span></h1><p class="say"><span lang="ko">판정 자료가 찍을 숫자 하나를 기준으로 낸 구간별 확률입니다. 카드를 누르면 확률 흐름 · 구간 확률 계산 · 판정 규칙 · 지난 성적이 나옵니다.</span><span lang="en">Range probabilities for the one number each reporting source will print. Open a card for the probability flow, a range calculator, the reporting rules and past skill.</span></p></div><section class="strip-wrap" aria-labelledby="tiles-h"><div class="strip-h"><h2 id="tiles-h" class="h-sm"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-city"/></svg><span lang="ko">도시 한눈에</span><span lang="en">Cities at a glance</span></h2>
+<div class="page-h hero"><h1><span lang="ko">오늘의 확률지</span><span lang="en">Today’s probabilities</span></h1><p class="say"><span lang="ko">판정 자료가 찍을 숫자 하나를 기준으로 낸 구간별 확률입니다. 카드를 누르면 확률 흐름 · 구간 확률 계산 · 판정 규칙 · 지난 성적이 나옵니다.</span><span lang="en">Range probabilities for the one number each reporting source will print. Open a card for the probability flow, a range calculator, the reporting rules and past skill.</span></p></div><section class="strip-wrap" aria-labelledby="tiles-h"><div class="strip-h"><h2 id="tiles-h" class="h-sm"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-city"/></svg><span lang="ko">도시 한눈에</span><span lang="en">Cities at a glance</span></h2>
       <div class="seg sm" role="group" id="tile-day"><button type="button" data-day="0" aria-pressed="true"><span lang="ko">오늘</span><span lang="en">Today</span></button><button type="button" data-day="1" aria-pressed="false"><span lang="ko">내일</span><span lang="en">Tomorrow</span></button></div></div>
       <div class="strip" id="tiles"></div></section><section class="browse"><div class="filters bar" role="toolbar">
       <div class="seg" id="var-chips" role="group"></div>
