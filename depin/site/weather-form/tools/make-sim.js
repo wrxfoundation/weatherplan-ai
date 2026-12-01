@@ -7,10 +7,10 @@ const fs = require('fs');
 const path = require('path');
 const DEFS = require('../lib/sim/definitions');
 const W = require('../lib/sim/world');
-const { fit, fitDD } = require('../lib/engine/calibrate');
+const { fit, fitDD, fitPrecip } = require('../lib/engine/calibrate');
 const { ddOf } = require('../lib/engine/degreedays');
 const { addDays, H } = require('../lib/engine/tz');
-const { issueOne, issueDD } = require('../lib/issue');
+const { issueOne, issueDD, issuePrecipDay, issuePrecipPeriod } = require('../lib/issue');
 const { scoreIssuance } = require('../lib/scoring');
 
 const OUT = path.join(__dirname, '..', 'data', 'sim');
@@ -22,7 +22,12 @@ const MODEL = 'v0.2-sim', N = Number(process.env.SIM_N) || 2000, GRACE = 12 * H;
 const BACKFILLED = new Set(['2026-10-18', '2026-11-07']);     // 관측이 늦게 들어와 나중에 채점한 대상일(예시)
 
 // 예보지수 쪽 어댑터(시뮬레이션) — 실제 API 가 붙으면 같은 네 메서드를 가진 것으로 바꾼다
-const SOURCE = { name: 'sim-forecast-v1', zoneOf: W.zoneOf, baseForecast: W.baseForecast, climForecast: W.climForecast, observedSoFar: (def, date, at) => W.observe(def, date, at), observedDailyAvg: (loc, date) => W.dailyAvg(loc, date) };
+const SOURCE = { name: 'sim-forecast-v1', zoneOf: W.zoneOf, baseForecast: W.baseForecast, climForecast: W.climForecast, observedSoFar: (def, date, at) => W.observe(def, date, at), observedDailyAvg: (loc, date) => W.dailyAvg(loc, date),
+  basePrecip: W.basePrecip, climPrecip: W.climPrecip, observedPrecip: W.observedPrecip, observedSnow: W.observedSnow };
+// 회차 시각: 미국 = 23:00Z(기존과 같게), 그 밖 = 현지 표준시 18시
+const issueAtFor = (def, c) => { const std = def.zone ? def.zone.std : -5; if (std <= -5) return Date.parse(`${c}T23:00:00Z`); const h = (18 - std + 24) % 24; return Date.parse(`${c}T${String(h).padStart(2, '0')}:00:00Z`); };
+const tagOf = (ms) => new Date(ms).toISOString().slice(0, 16).replace(/[-:]/g, '').replace('T', 'T') + 'Z';
+const PRECIP_LEADS = [0, 1, 2, 3, 5, 7];
 const DD_N = Number(process.env.SIM_DD_N) || 2000;
 const ddTotal = (def, p) => { let t = 0; for (let x = p.start; x <= p.end; x = addDays(x, 1)) for (const c of def.components) t += c.weight * ddOf(def.dd_kind, def.base_temp, W.dailyAvg(c.location, x)); return Math.round(t * 10) / 10; };
 const t0 = Date.now();
@@ -34,17 +39,41 @@ for (let c = FIRST; c <= LAST; c = addDays(c, 1)) {
   const monday = new Date(c + 'T00:00:00Z').getUTCDay() === 1;
   for (const def of DEFS) {
     if (def.measurement === 'degree_days') {      // 도일: 이번 기간 · 다음 기간, 회차는 그 지역 시각(동부 23:00Z)
-      const issuedAt = Date.parse(`${c}T23:00:00Z`);
+      const issuedAt = issueAtFor(def, c);
       for (const hz of ['current', 'next']) {
         const key = def.id + '|' + hz;
         if (monday || !calibState[key]) calibState[key] = fitDD(hist[key] || [], issuedAt);
         const calib = calibState[key];
-        const { iss, period, due_window_end, slope } = issueDD({ def, source: SOURCE, issuedAt, cycleTag: `${c.replace(/-/g, '')}T2300Z`, horizon: hz, calib: { bias: calib.bias, spread: calib.spread, n: calib.n }, n: DD_N, modelVersion: MODEL, sampleData: true });
+        const { iss, period, due_window_end, slope } = issueDD({ def, source: SOURCE, issuedAt, cycleTag: tagOf(issuedAt), horizon: hz, calib: { bias: calib.bias, spread: calib.spread, n: calib.n }, n: DD_N, modelVersion: MODEL, sampleData: true });
         issuances.push(iss);
         const due = due_window_end + GRACE, observed = ddTotal(def, period);
         hist[key] = hist[key] || [];
         hist[key].push({ due_at: due, observed, q50: iss.quantiles.q50, sd: iss.method.pred_sd, slope, bias_applied: calib.bias, spread_applied: calib.spread });
         if (due <= ASOF) { const sc = scoreIssuance(iss, observed); verifications.push({ issuance_id: iss.id, observed, observed_source: def.scoring_source.en, proxy: false, brier: sc.brier, rps: sc.rps, abs_error: sc.abs_error, backfilled: false, sample_data: true }); }
+      }
+      continue;
+    }
+    if (def.measurement === 'precip_occurrence' || def.measurement === 'precip_total' || def.measurement === 'snow_total') {
+      const issuedAt = issueAtFor(def, c), occ = def.measurement === 'precip_occurrence';
+      for (const hz of occ ? PRECIP_LEADS : ['current', 'next']) {
+        const key = def.id + '|' + hz;
+        if (monday || !calibState[key]) calibState[key] = fitPrecip(hist[key] || [], issuedAt);
+        const calib = calibState[key], cal = { bias: calib.bias, spread: calib.spread, n: calib.n };
+        hist[key] = hist[key] || [];
+        if (occ) {
+          const { iss, win, target } = issuePrecipDay({ def, source: SOURCE, issuedAt, cycleTag: tagOf(issuedAt), lead: hz, calib: cal, n: N, modelVersion: MODEL, sampleData: true });
+          issuances.push(iss);
+          const due = win[1] + GRACE, observed = W.observedPrecip(def.location, target);
+          hist[key].push({ due_at: due, occ_obs: observed > 0 ? 1 : 0, occ_p: iss.method.p_measurable, bias_applied: calib.bias, spread_applied: calib.spread });
+          if (due <= ASOF) { const sc = scoreIssuance(iss, observed); verifications.push({ issuance_id: iss.id, observed, observed_source: def.scoring_source.en, proxy: false, brier: sc.brier, rps: sc.rps, abs_error: sc.abs_error, backfilled: false, sample_data: true }); }
+        } else {
+          const { iss, period, due_window_end } = issuePrecipPeriod({ def, source: SOURCE, issuedAt, cycleTag: tagOf(issuedAt), horizon: hz, calib: cal, n: N, modelVersion: MODEL, sampleData: true });
+          issuances.push(iss);
+          const due = due_window_end + GRACE, obsFn = def.precip_kind === 'snow' ? W.observedSnow : W.observedPrecip;
+          let observed = 0; for (let x = period.start; x <= period.end; x = addDays(x, 1)) observed += obsFn(def.location, x);
+          hist[key].push({ due_at: due, observed, mean_pred: iss.method.pred_mean, bias_applied: calib.bias, spread_applied: calib.spread });
+          if (due <= ASOF) { const sc = scoreIssuance(iss, observed); verifications.push({ issuance_id: iss.id, observed, observed_source: def.scoring_source.en, proxy: false, brier: sc.brier, rps: sc.rps, abs_error: sc.abs_error, backfilled: false, sample_data: true }); }
+        }
       }
       continue;
     }

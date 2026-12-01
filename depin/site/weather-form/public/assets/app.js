@@ -38,7 +38,8 @@
     cur_week: { ko: '이번 주', en: 'This week' }, next_week: { ko: '다음 주', en: 'Next week' }, cur_month: { ko: '이번 달', en: 'This month' }, next_month: { ko: '다음 달', en: 'Next month' },
     obsDays: { ko: '관측 {o}일 · 남은 {r}일', en: '{o} days observed · {r} to go' }, exWeights: { ko: '예시 가중치', en: 'Example weights' }, ddLocked: { ko: '도일 · 날씨 지수(가스 소비 가중 HDD · 전력 수요 가중 도일 포함)는 프로 등급부터 열립니다.', en: 'Degree days and weighted indices open from the Pro plan.' },
     period: { ko: '기간', en: 'Period' }, comps: { ko: '구성 지점 · 가중치', en: 'Components · weights' }, baseT: { ko: '기준 온도', en: 'Base temperature' }, ddNote: { ko: '날씨 지표 그대로입니다 — 정산지수 · 계약 가치로 바꾸지 않습니다.', en: 'Weather figure only — not converted to any settlement index or contract value.' },
-    periodsN: { ko: '개 기간', en: ' periods' }, hzCur: { ko: '이번 기간(진행 중)', en: 'Current period' }, hzNext: { ko: '다음 기간', en: 'Next period' },
+    periodsN: { ko: '개 기간', en: ' periods' }, wet: { ko: '비(0.01 in 이상)', en: 'Rain (≥ 0.01 in)' }, dry: { ko: '비 없음(미량 포함)', en: 'No rain (incl. trace)' }, rainChance: { ko: '측정 가능한 비가 올 확률', en: 'Chance of measurable rain' }, traceZero: { ko: '0.01 in 이상만 「비」 · 미량은 0', en: 'Only ≥ 0.01 in counts · trace is 0' }, rainQ: { ko: '비(측정 가능)', en: 'Measurable rain' }, rainP: { ko: '측정 가능한 비(0.01 in 이상)가 올 확률 · 미량은 0', en: 'Probability of measurable rain (≥ 0.01 in) · trace counts as 0' },
+    precipTot: { ko: '강수량 합계', en: 'Precipitation total' }, snowTot: { ko: '적설 합계', en: 'Snowfall total' }, proLocked: { ko: '{c} 은(는) 프로 등급부터 열립니다.', en: '{c} open from the Pro plan.' }, hzCur: { ko: '이번 기간(진행 중)', en: 'Current period' }, hzNext: { ko: '다음 기간', en: 'Next period' },
     tomorrow: { ko: '내일', en: 'Tomorrow' }, locked: { ko: '관측 잠금', en: 'Observation lock' }, allCities: { ko: '모든 도시', en: 'All cities' },
     noChange: { ko: '지난 발행과 같음', en: 'Same as previous issue' },
     sincePrev: { ko: '지난 발행보다', en: 'vs previous issue' }, issuesN: { ko: '회 발행', en: ' issues' },
@@ -130,7 +131,10 @@
   }
   function fmtDay(s) { return Number(s.slice(5, 7)) + '/' + Number(s.slice(8, 10)); }
   function leadLabel(L) { return L === 0 ? t('today') : L + t('days'); }
-  function unitS(u) { return u === 'F' || u === 'C' ? '°' + u : ' ' + u; }
+  function unitS(u) { return u === 'F' || u === 'C' ? '°' + u : UNITS[u] ? UNITS[u].l : ' ' + u; }
+  var UNITS = { in100: { s: 100, d: 2, l: ' in' }, in10: { s: 10, d: 1, l: ' in' }, mm: { s: 1, d: 0, l: ' mm' } };
+  // 값 + 단위(강수는 정수로 받은 0.01 in · 0.1 in 를 나눠 보인다)
+  function fmtU(v, u) { if (v == null || v === '') return '—'; var x = UNITS[u]; return x ? (Number(v) / x.s).toFixed(x.d) + x.l : v + unitS(u); }
   function hzLabel(h, kind) { return t((h === 'current' ? 'cur_' : 'next_') + (kind || 'month')); }
 
   // ── 화면 설정(글씨 · 어둡게 · 움직임) — 기기에 기억 ──
@@ -320,17 +324,17 @@
     function drawTiles() {
       $$('#tile-day [data-day]').forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.dataset.day) === state.day)); });
       $('#tiles').innerHTML = DATA.tiles.map(function (tl) {
-        return '<article class="tile-c"><h3><span>' + esc(t(tl.city)) + '</span><span class="muted mono">' + esc(cityCode(tl.city)) + '</span></h3>' + tl.rows.map(function (r) {
+        return '<article class="tile-c"><h3><span>' + esc(t(tl.city)) + '</span><span class="mc-m">' + esc(cityCode(tl.city)) + '</span></h3>' + tl.rows.map(function (r) {
           var x = r.by_lead[state.day]; if (!x) return '';
-          return '<a class="tile-row" href="' + esc(dealUrl(r.definition_id, x.target_date)) + '"><span><span class="lbl">' + esc(t(r.variable_label)) + (x.locked ? ' · ' + esc(t('locked')) : '') + '</span><span class="rng">' + esc(t(x.top.text)) + '</span></span><span class="pct top">' + pctS(x.top.p) + '</span></a>';
+          return '<a class="tile-row" href="' + esc(dealUrl(r.definition_id, x.target_date)) + '"><span><span class="lbl">' + sdot(x.signal) + ' ' + catIco(r.variable) + esc(t(r.variable_label)) + (x.locked ? ' · ' + esc(t('locked')) : '') + '</span><span class="rng">' + esc(t(x.top.text)) + '</span></span><span class="pct top">' + pctS(x.top.p) + '</span></a>';
         }).join('') + '</article>';
       }).join('') || '<p class="say">' + esc(t('none')) + '</p>';
     }
     function drawCards() {
-      var dd = state.v === 'dd';
-      $('#leads').parentNode.hidden = dd;
-      var cs = dd ? DATA.dd_cards.filter(function (c) { return !state.city || c.city.en === state.city; }) : DATA.cards.filter(function (c) { return (!state.v || c.variable === state.v) && (!state.city || c.city.en === state.city); });
-      $('#cards').innerHTML = cs.length ? cs.map(dd ? ddCard : dealCard).join('') : '<p class="notice">' + esc(t('none')) + '</p>';
+      var vv = DATA.variables.filter(function (x) { return x.key === state.v; })[0], per = !!(vv && vv.period);
+      $('#leads').parentNode.hidden = per;
+      var cs = per ? DATA.period_cards.filter(function (c) { return c.category === state.v && (!state.city || c.city.en === state.city); }) : DATA.cards.filter(function (c) { return (!state.v || c.category === state.v) && (!state.city || c.city.en === state.city); });
+      $('#cards').innerHTML = cs.length ? cs.map(per ? ddCard : dealCard).join('') : '<p class="notice">' + esc(t('none')) + '</p>';
     }
     function load() {
       $('#cards').innerHTML = '<p class="say">' + esc(t('loading')) + '</p>';
@@ -338,17 +342,16 @@
         DATA = d; state.lead = d.lead;
         $('#leads').innerHTML = d.leads.map(function (x) { return '<button type="button" data-lead="' + x + '" aria-pressed="' + (x === d.lead ? 'true' : 'false') + '">' + esc(leadLabel(x)) + '</button>'; }).join('') + ' ' + help('lead');
         $$('#leads [data-lead]').forEach(function (b) { b.onclick = function () { state.lead = b.dataset.lead; sess.set('wf_lead', state.lead); load(); }; });
-        $('#var-chips').innerHTML = '<button type="button" data-v="" aria-pressed="' + (!state.v) + '">' + esc(t('all')) + '</button>' + d.variables.map(function (v) { return '<button type="button" data-v="' + v.key + '" aria-pressed="' + (state.v === v.key) + '">' + esc(t(v.label)) + '</button>'; }).join('');
+        $('#var-chips').innerHTML = '<button type="button" data-v="" aria-pressed="' + (!state.v) + '">' + esc(t('all')) + '</button>' + d.variables.map(function (v) { return '<button type="button" data-v="' + v.key + '" aria-pressed="' + (state.v === v.key) + '">' + catIco(v.key) + esc(t(v.label)) + '</button>'; }).join('');
         $$('#var-chips [data-v]').forEach(function (b) { b.onclick = function () { state.v = b.dataset.v; sess.set('wf_var', state.v); $$('#var-chips [data-v]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); drawCards(); }; });
-        if (d.dd_cards && d.dd_cards.length) $('#dd-off').hidden = true;
-        var cityList = d.cities.slice(); (d.dd_cards || []).forEach(function (c) { if (!cityList.some(function (x) { return x.en === c.city.en; })) cityList.push({ en: c.city.en, ko: c.city.ko }); });
+        var cityList = d.cities.slice(); (d.period_cards || []).forEach(function (c) { if (!cityList.some(function (x) { return x.en === c.city.en; })) cityList.push({ en: c.city.en, ko: c.city.ko }); });
         $('#city-sel').innerHTML = '<option value="">' + esc(t('allCities')) + '</option>' + cityList.map(function (c) { return '<option value="' + esc(c.en) + '"' + (state.city === c.en ? ' selected' : '') + '>' + esc(LANG === 'ko' ? c.ko : c.en) + '</option>'; }).join('');
         $('#city-sel').onchange = function (e) { state.city = e.target.value; sess.set('wf_city', state.city); drawCards(); };
         $$('#tile-day [data-day]').forEach(function (b) { b.onclick = function () { state.day = Number(b.dataset.day); sess.set('wf_day', String(state.day)); drawTiles(); }; });
         $('#cycle').textContent = d.free_rules ? t('freeRule', { n: d.free_rules.city_limit, h: d.free_rules.delay_hours }) : '';
         drawTiles(); drawCards();
         var notes = '';
-        if (d.dd_locked) notes += '<p class="notice">' + esc(t('ddLocked')) + '</p>';
+        if (d.pro_locked && d.pro_locked.length) notes += '<p class="notice">' + esc(t('proLocked', { c: d.pro_locked.map(function (x) { return t(x.label); }).join(' · ') })) + '</p>';
         if (d.hidden && d.free_rules) notes += '<p class="notice">' + esc(t('hiddenFree', { n: d.free_rules.city_limit, h: d.free_rules.delay_hours, k: d.hidden.cities })) + '</p>';
         (d.paused || []).forEach(function (p) { notes += '<p class="notice"><span class="sig bad">' + esc(t('paused')) + '</span> ' + esc(t(p.definition.brief)) + ' · ' + esc(leadLabel(p.lead_days)) + ' — ' + esc(t(p.reason)) + '</p>'; });
         $('#home-notes').innerHTML = notes;
@@ -356,38 +359,52 @@
     }
     load();
   }
-  function dealCard(c) {
-    var u = '°' + c.unit, rows = (c.presentation === 'thresholds' && c.exceed && c.exceed.length ? c.exceed : c.top);
-    var title = t(c.city) + ' · ' + dayWord(c.lead_days, c.target_date) + ' ' + t(c.variable_label);
-    return '<a class="deal fx" href="' + esc(dealUrl(c.definition_id, c.target_date)) + '"><div class="deal-h"><span class="code" aria-hidden="true">' + esc(cityCode(c.city)) + '</span><span><span class="deal-t">' + esc(title) + '</span><br><span class="deal-s">' + esc(t(c.brief)) + (c.proxy ? ' · ' + esc(t('proxy')) : '') + '</span></span></div>' +
-      rows.map(function (r, k) {
-        return '<div class="brow' + (k === 0 && c.presentation !== 'thresholds' ? ' top' : '') + '"><span class="nm">' + esc(t(r.text)) + '</span><span class="pct' + (k === 0 && c.presentation !== 'thresholds' ? ' top' : '') + '">' + pctS(r.p) + '</span><span class="barline"><i style="width:' + Math.round(r.p * 100) + '%"></i></span></div>';
-      }).join('') +
-      '<div class="deal-f">' + (c.quantiles ? '<span>' + esc(t('median')) + ' <b class="num">' + esc(c.quantiles.q50) + u + '</b></span>' : '') + (c.lock != null ? '<span class="chip">' + esc(t('locked')) + '</span>' : '') +
-      (c.score ? sig(c.score.signal) : '') + '<span>' + esc(t('issued')) + ' ' + esc(fmtAt(c.issued_at, c.utc_offset_hours, c.country)) + '</span></div></a>';
+  // 모아보기 카드(운용현황판 형식): 머리(판정 표시 · 제목 · 곁글) → 큰 숫자 → 구간 막대 → 짧은 선 → 요점 줄
+  var CAT_ICO = { tmax: 'tup', tmin: 'tdown', rain_day: 'drop', rain_month: 'drop', snow_month: 'snow', energy: 'flame', ag: 'leaf', asia: 'globe' };
+  function catIco(c) { return CAT_ICO[c] ? ico(CAT_ICO[c]) : ''; }
+  function sdot(sg) { return sg ? '<span class="sdot ' + esc(sg.level) + '" title="' + esc(t(sg.text)) + '" aria-label="' + esc(t(sg.text)) + '"></span>' : '<span class="sdot none" aria-hidden="true"></span>'; }
+  function mcard(c, per) {
+    var occ = c.presentation === 'occurrence', th = c.presentation === 'thresholds', bars = c.bars || c.top || [];
+    var top = 0; bars.forEach(function (b, k) { if (b.p > bars[top].p) top = k; });
+    var what = occ ? t('rainQ') : per ? (c.dd_kind ? t(c.kind_label) : t(c.variable === 'snow' ? 'snowTot' : 'precipTot')) : t(c.variable_label);
+    var when = per ? hzLabel(c.horizon, c.period_kind) : dayWord(c.lead_days, c.target_date);
+    var title = t(c.city) + ' · ' + when + ' ' + what;
+    var big, bigL;
+    if (occ) { big = pctS(bars[0].p); bigL = t('rainChance'); top = 0; }
+    else if (th) { big = c.quantiles_text ? c.quantiles_text.q50 : c.quantiles.q50 + unitS(c.unit); bigL = t('median'); top = -1; }
+    else { big = pctS(bars[top].p); bigL = t(bars[top].text); }
+    var chart = '<div class="mbars" role="img" aria-label="' + esc(bars.map(function (b) { return t(b.text) + ' ' + pctS(b.p); }).join(', ')) + '">' + bars.map(function (b, k) {
+      return '<i class="' + (k === top ? 'top' : '') + '" style="height:' + Math.max(3, Math.round(b.p * 100)) + '%"></i>'; }).join('') + '</div>' +
+      '<div class="maxis"><span>' + esc(occ ? t('wet') : t(bars[0].text)) + '</span><span>' + esc(occ ? t('dry') : t(bars[bars.length - 1].text)) + '</span></div>';
+    var q = c.quantiles_text, line1 = occ ? esc(t('traceZero')) :
+      (q ? esc(t('median')) + ' <b>' + esc(q.q50) + '</b> · 80% <b>' + esc(q.q10) + '–' + esc(q.q90) + '</b>' : c.quantiles ? esc(t('median')) + ' <b>' + esc(c.quantiles.q50 + unitS(c.unit)) + '</b>' : '');
+    if (c.score && c.score.bss != null) line1 += ' · BSS <b class="v-' + esc(c.score.signal.level) + '">' + f2(c.score.bss) + '</b>';
+    var line2 = esc(t(c.brief)) + ' · ' + (per && c.observed_days != null ? esc(t('obsDays', { o: c.observed_days, r: c.remaining_days })) : esc(t('issued')) + ' ' + esc(fmtAt(c.issued_at, c.utc_offset_hours, c.country)));
+    var chips = (c.lock != null ? '<span class="chip">' + esc(t('locked')) + '</span>' : '') + (c.proxy ? '<span class="chip">' + esc(t('proxy')) + '</span>' : '') + (c.weights_note ? '<span class="chip">' + esc(t('exWeights')) + '</span>' : '');
+    return '<a class="mcard fx" href="' + esc(dealUrl(c.definition_id, c.target_date)) + '"><div class="mc-h">' + sdot(c.score && c.score.signal) + '<span class="mc-t">' + esc(title) + '</span><span class="mc-m">' + catIco(c.category) + esc(c.code || cityCode(c.city)) + '</span></div>' +
+      '<div class="mc-big"><b>' + esc(big) + '</b><span>' + esc(bigL) + '</span></div>' + chart +
+      '<div class="mc-f"><p>' + line1 + '</p><p class="muted">' + line2 + '</p>' + (chips ? '<p class="mc-chips">' + chips + '</p>' : '') + '</div></a>';
   }
-
-  function ddCard(c) {
-    var u = unitS(c.unit), title = t(c.city) + ' · ' + hzLabel(c.horizon, c.period_kind) + ' ' + t(c.kind_label);
-    return '<a class="deal fx" href="' + esc(dealUrl(c.definition_id, c.target_date)) + '"><div class="deal-h"><span class="code" aria-hidden="true">' + esc(c.code) + '</span><span><span class="deal-t">' + esc(title) + '</span><br><span class="deal-s">' + esc(fmtDay(c.period.start)) + '–' + esc(fmtDay(c.period.end)) + ' · ' + esc(t(c.brief)) + '</span></span></div>' +
-      c.top.map(function (r, k) { return '<div class="brow' + (k === 0 ? ' top' : '') + '"><span class="nm">' + esc(t(r.text)) + '</span><span class="pct' + (k === 0 ? ' top' : '') + '">' + pctS(r.p) + '</span><span class="barline"><i style="width:' + Math.round(r.p * 100) + '%"></i></span></div>'; }).join('') +
-      '<div class="deal-f">' + (c.quantiles ? '<span>' + esc(t('median')) + ' <b class="num">' + esc(c.quantiles.q50) + esc(u) + '</b></span>' : '') + (c.observed_days != null ? '<span>' + esc(t('obsDays', { o: c.observed_days, r: c.remaining_days })) + '</span>' : '') +
-      (c.weights_note ? '<span class="chip">' + esc(t('exWeights')) + '</span>' : '') + (c.score ? sig(c.score.signal) : '') + '</div></a>';
-  }
+  function dealCard(c) { return mcard(c, false); }
+  function ddCard(c) { return mcard(c, true); }
 
   // ── 확률표 자세히 ──
   function renderDeal() {
     var q = new URLSearchParams(location.search);
     api('/api/deal', { def: q.get('def') || '', date: q.get('date') || '' }).then(function (d) {
-      var df = d.definition, u = unitS(df.unit), isDD = df.group === 'dd';
+      var df = d.definition, u = unitS(df.unit), isDD = df.group === 'period', occ = df.presentation === 'occurrence', fv = function (v) { return fmtU(v, df.unit); };
       if (d.locked || d.empty) { $('#deal-head').innerHTML = '<p class="notice">' + esc(d.locked ? t(d.locked.reason) : t('none')) + '</p>'; $$('.panel').forEach(function (p) { p.hidden = true; }); return; }
       var cur = d.current, qv = cur.quantiles || {}, sc = d.score;
-      var title = isDD ? t(df.city) + ' · ' + fmtDay(cur.period.start) + '–' + fmtDay(cur.period.end) + ' ' + t(df.kind_label) : t(df.city) + ' · ' + fmtDay(d.target_date) + ' ' + t(df.variable_label);
+      var what = df.kind_label ? t(df.kind_label) : df.precip_kind ? (occ ? t('rainQ') : t(df.precip_kind === 'snow' ? 'snowTot' : 'precipTot')) : t(df.variable_label);
+      var title = isDD ? t(df.city) + ' · ' + fmtDay(cur.period.start) + '–' + fmtDay(cur.period.end) + ' ' + what : t(df.city) + ' · ' + fmtDay(d.target_date) + ' ' + what;
       document.title = title + ' · ' + document.title.split(' · ').pop();
-      var ch = d.change ? '<span class="delta">' + (d.change.q50 === 0 ? esc(t('noChange')) : (d.change.q50 > 0 ? '▲ ' : '▼ ') + Math.abs(d.change.q50).toFixed(1) + u + ' ' + esc(t('sincePrev'))) + '</span>' : '';
-      $('#deal-head').innerHTML = '<div class="dhead"><span class="code lg" aria-hidden="true">' + esc(cityCode(df.city)) + '</span><div><div class="kick">' + esc(isDD ? t(df.period_label) + ' · ' + t(df.kind_label) : t(df.variable_label) + ' · ' + df.station) + '</div><h1>' + esc(title) + '</h1><div class="deal-s">' + esc(t(df.line)) + '</div></div></div>' +
+      var pNow = occ ? cur.bins[1].p : null, pPrev = occ && d.history.length > 1 ? d.history[d.history.length - 2].probs[1] : null;
+      var ch = occ ? (pPrev != null ? '<span class="delta">' + (Math.round((pNow - pPrev) * 100) === 0 ? esc(t('noChange')) : (pNow > pPrev ? '▲ ' : '▼ ') + Math.abs(Math.round((pNow - pPrev) * 100)) + '%p ' + esc(t('sincePrev'))) + '</span>' : '') :
+        d.change ? '<span class="delta">' + (d.change.q50 === 0 ? esc(t('noChange')) : (d.change.q50 > 0 ? '▲ ' : '▼ ') + esc(fv(Math.abs(d.change.q50))) + ' ' + esc(t('sincePrev'))) + '</span>' : '';
+      $('#deal-head').innerHTML = '<div class="dhead"><span class="code lg" aria-hidden="true">' + esc(cityCode(df.city)) + '</span><div><div class="kick">' + catIco(df.category) + esc(isDD ? t(df.period_label) + ' · ' + what : what + ' · ' + df.station) + '</div><h1>' + esc(title) + '</h1><div class="deal-s">' + esc(t(df.line)) + '</div></div></div>' +
         '<div class="dates">' + d.other_dates.map(function (x) { return '<a class="chip' + (x === d.target_date ? ' accent' : '') + '" href="' + esc(dealUrl(df.id, x)) + '">' + esc(fmtDay(x)) + '</a>'; }).join('') + '</div>' +
-        '<div class="stat-row"><div class="stat"><div class="v">' + esc(qv.q50) + u + ch + '</div><div class="l">' + esc(t('median')) + ' · ' + esc(t('range80')) + ' ' + esc(qv.q10) + '–' + esc(qv.q90) + u + '</div></div>' +
+        (occ ? '<div class="stat-row"><div class="stat"><div class="v">' + pctS(pNow) + ch + '</div><div class="l">' + esc(t('rainP')) + '</div></div>' :
+        '<div class="stat-row"><div class="stat"><div class="v">' + esc(fv(qv.q50)) + ch + '</div><div class="l">' + esc(t('median')) + ' · ' + esc(t('range80')) + ' ' + esc(fv(qv.q10)) + '–' + esc(fv(qv.q90)) + '</div></div>') +
         '<div class="stat"><div class="l">' + esc(t('issued')) + ' ' + esc(fmtAt(cur.issued_at, df.utc_offset_hours, df.country)) + ' · ' + esc(isDD ? hzLabel(cur.horizon, df.period) : t('lead') + ' ' + leadLabel(cur.lead_days)) + '</div>' +
         (isDD && cur.observed_days != null ? '<div class="l">' + esc(t('obsDays', { o: cur.observed_days, r: cur.remaining_days })) + ' ' + help('lock') + '</div>' : '') +
         (cur.method && cur.method.lock != null ? '<div class="l">' + esc(t('lockNote', { v: cur.method.lock + u })) + ' ' + help('lock') + '</div>' : '') + '</div>' +
@@ -395,7 +412,7 @@
         (cur.sample_data ? '<span class="chip">' + esc(t('sampleNums')) + '</span>' : '') + '</div>';
       // 확률 흐름: 발행마다 중앙값과 10~90% 범위
       $('#flow-sum').textContent = d.history.length + t('issuesN');
-      flowChart($('#flow'), d.history, u, isDD ? df.utc_offset_hours : null);
+      flowChart($('#flow'), d.history, fv, isDD ? df.utc_offset_hours : null, occ);
       $('#flow-note').textContent = t('flowNote');
       // 구간별 확률(지난 발행 대비 변화)
       var prev = d.history.length > 1 ? d.history[d.history.length - 2] : null, top = 0;
@@ -407,7 +424,7 @@
         return '<div class="bline' + (r.top ? ' top' : '') + '"><span>' + esc(t(r.text)) + '</span><span class="bar"><i style="width:' + Math.round(r.p * 100) + '%"></i></span><span class="pv">' + pctS(r.p) + '</span><span class="dv">' + (r.dp == null ? '' : (r.dp > 0.004 ? '▲ ' : r.dp < -0.004 ? '▼ ' : '') + Math.abs(Math.round(r.dp * 100)) + '%p') + '</span></div>';
       }).join('') + '</div>' + (prev ? '<p class="say" style="font-size:var(--t-xs);margin-top:8px">' + esc(t('vsPrev', { at: fmtAt(prev.issued_at, df.utc_offset_hours, df.country) })) + '</p>' : '');
       var bw = cur.bins.length > 2 && cur.bins[1].lo != null && cur.bins[1].hi != null ? cur.bins[1].hi - cur.bins[1].lo + 1 : null;
-      calcBox($('#calc'), cur.cdf, df, bw);
+      if (occ) { $('#calc').closest('.panel').hidden = true; } else calcBox($('#calc'), cur.cdf, df, bw);
       // 같은 날 다른 판정 자료
       if (d.compare.length > 1) {
         $('#d-compare-wrap').innerHTML = '<section class="panel" data-fid="d-cmp"><div class="panel-h"><h2>' + ico('compare') + esc(t('compareH')) + '</h2><span class="sum"></span><button type="button" class="ibtn fold" aria-expanded="true" aria-label="fold">' + ico('chev') + '</button></div><div class="panel-b"><div class="chart" id="cmp"></div><p class="say" style="font-size:var(--t-xs)">' + esc(t('compareSay')) + ' ' + help('def') + '</p></div></section>';
@@ -416,7 +433,7 @@
       // 판정 규칙
       var kv = [[t('k_city'), t(df.city) + ' · ' + t(df.station_name) + ' (' + df.station + ')'], [t('k_meas'), df.measurement ? t(df.measurement) : '—'], [t('k_day'), t(df.day_window)], [t('k_min'), df.report_minutes ? t(df.report_minutes) : '—'],
         [t('k_res'), df.report_chain ? t(df.report_chain) : t(df.rounding)], [t('k_src'), t(df.source_report)], [t('k_fin'), t(df.finalized_at_rule)], [t('k_rev'), t(df.revision_rule)], [t('k_score'), df.scoring_source ? t(df.scoring_source) : '—']];
-      if (isDD) kv = [[t('period'), t(df.period_label)], [t('baseT'), df.base_temp + '°F'], [t('comps'), df.components.map(function (c) { return t(c.city) + ' ' + c.station + (df.components.length > 1 ? ' ' + Math.round(c.weight * 100) + '%' : ''); }).join(' · ') + (df.weights_note ? ' (' + t('exWeights') + ')' : '')],
+      if (isDD && df.components) kv = [[t('period'), t(df.period_label)], [t('baseT'), df.base_temp + (df.unit === 'GDD' || /18|10/.test(String(df.base_temp)) && df.base_temp < 30 ? '°C' : '°F')], [t('comps'), df.components.map(function (c) { return t(c.city) + ' ' + c.station + (df.components.length > 1 ? ' ' + Math.round(c.weight * 100) + '%' : ''); }).join(' · ') + (df.weights_note ? ' (' + t('exWeights') + ')' : '')],
         [t('k_meas'), t(df.measurement)], [t('k_day'), t(df.day_window)], [t('k_src'), t(df.source_report)], [t('k_fin'), t(df.finalized_at_rule)], [t('k_rev'), t(df.revision_rule)], [t('k_score'), t(df.scoring_source)], ['', t('ddNote')]];
       var cc = d.contract_column;
       $('#rules-box').innerHTML = '<dl class="kv">' + kv.map(function (p) { return '<dt>' + esc(p[0]) + '</dt><dd>' + esc(p[1]) + '</dd>'; }).join('') +
@@ -425,41 +442,44 @@
         (df.history.length ? '<div class="h3">' + esc(t('hist')) + '</div><div class="rules">' + df.history.map(function (h) { return '<div class="rule"><span class="chip num">' + esc(h.date) + '</span><span>' + esc(t(h.note)) + '</span></div>'; }).join('') + '</div>' : '') +
         '<p class="say" style="margin-top:12px"><a href="registry.html">' + esc(t('allDefs')) + '</a></p>';
       // 성적
-      $('#skill').innerHTML = (sc ? '<p>' + sig(sc.signal) + ' <span class="num">BSS ' + f2(sc.bss) + ' · Brier ' + (sc.brier == null ? '—' : sc.brier.toFixed(3)) + ' · ' + esc(t('mae')) + ' ' + (sc.mae == null ? '—' : sc.mae.toFixed(1) + u) + '</span></p><p style="margin-top:6px">' + esc(t('rawEffect')) + ' ' + sig(sc.raw_signal) + ' <span class="num">' + f2(sc.bss_raw) + '</span> ' + help('raw') + '</p>' : '') +
+      $('#skill').innerHTML = (sc ? '<p>' + sig(sc.signal) + ' <span class="num">BSS ' + f2(sc.bss) + ' · Brier ' + (sc.brier == null ? '—' : sc.brier.toFixed(3)) + ' · ' + esc(t('mae')) + ' ' + (sc.mae == null ? '—' : fv(Math.round(sc.mae * 10) / 10)) + '</span></p><p style="margin-top:6px">' + esc(t('rawEffect')) + ' ' + sig(sc.raw_signal) + ' <span class="num">' + f2(sc.bss_raw) + '</span> ' + help('raw') + '</p>' : '') +
         '<div class="seg" style="margin-top:12px">' + d.score_row.map(function (r) { return '<a class="sig ' + esc(r.signal.level) + '" href="scorecard.html#cell-' + esc(df.id) + '-' + r.lead_days + '">' + esc(r.horizon ? hzLabel(r.horizon, df.period) : leadLabel(r.lead_days)) + ' ' + f2(r.bss) + (r.periods ? ' · ' + r.periods + t('periodsN') : '') + '</a>'; }).join('') + '</div>' +
-        (d.verification ? '<p class="say" style="margin-top:10px">' + esc(t('observed')) + ' <b>' + d.verification.observed + u + '</b>' + (d.verification.proxy ? ' · ' + esc(t('proxy')) : '') + (d.verification.revision ? ' · ' + esc(d.verification.revision.counted ? t('revCounted') : t('revIgnored')) : '') + '</p>' : '');
+        (d.verification ? '<p class="say" style="margin-top:10px">' + esc(t('observed')) + ' <b>' + esc(fv(d.verification.observed)) + '</b>' + (d.verification.proxy ? ' · ' + esc(t('proxy')) : '') + (d.verification.revision ? ' · ' + esc(d.verification.revision.counted ? t('revCounted') : t('revIgnored')) : '') + '</p>' : '');
       // 발행 기록
       $('#iss-sum').textContent = d.history.length;
       var cols = [t('issued'), t('lead'), t('median'), t('range80'), t('status'), t('fp')];
       $('#d-iss-t thead').innerHTML = '<tr>' + cols.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr>';
       $('#d-iss-t tbody').innerHTML = d.history.slice().reverse().map(function (h) {
-        var v = [fmtAt(h.issued_at, df.utc_offset_hours, df.country), h.horizon ? hzLabel(h.horizon, df.period) : leadLabel(h.lead_days), (h.q50 == null ? '—' : h.q50 + u), (h.q10 == null ? '—' : h.q10 + '–' + h.q90 + u), t(h.status)];
+        var v = [fmtAt(h.issued_at, df.utc_offset_hours, df.country), h.horizon ? hzLabel(h.horizon, df.period) : leadLabel(h.lead_days), (occ ? pctS(h.probs[1]) : h.q50 == null ? '—' : fv(h.q50)), (occ ? '—' : h.q10 == null ? '—' : fv(h.q10) + '–' + fv(h.q90)), t(h.status)];
         return '<tr>' + v.map(function (x, k) { return '<td data-l="' + esc(cols[k]) + '" class="num">' + esc(x) + '</td>'; }).join('') + '<td data-l="' + esc(cols[5]) + '"><span class="mono">' + esc(h.fingerprint_sha256.slice(0, 16)) + '…</span></td></tr>';
       }).join('');
     }).catch(function (e) { fail($('#deal-head'), e); });
   }
-  function flowChart(el, hist, u, ddOff) {
+  function flowChart(el, hist, fv, ddOff, occ) {
+    if (occ) hist = hist.map(function (h) { var p = Math.round((h.probs[1] || 0) * 1000) / 10; return Object.assign({}, h, { q10: p, q50: p, q90: p }); });
+    var u = '', fmt = occ ? function (v) { return Math.round(v) + '%'; } : fv;
     var xl = function (h) { return ddOff != null ? fmtDay(new Date(Date.parse(h.issued_at) + ddOff * 3600e3).toISOString().slice(0, 10)) : leadLabel(h.lead_days); };
     var W = widthOf(el, 640), H = 220, m = { l: 40, r: 16, t: 14, b: 28 };
-    var s = svgIn(el, W, H, hist.map(function (h) { return xl(h) + ' ' + h.q50 + u; }).join(', '));
+    var s = svgIn(el, W, H, hist.map(function (h) { return xl(h) + ' ' + fmt(h.q50); }).join(', '));
     var every = Math.max(1, Math.ceil(hist.length / 8));
     var x = d3.scalePoint().domain(hist.map(function (h) { return h.id; })).range([m.l, W - m.r]).padding(0.4);
-    var lo = d3.min(hist, function (h) { return h.q10; }) - 1, hi = d3.max(hist, function (h) { return h.q90; }) + 1;
+    var lo = occ ? 0 : d3.min(hist, function (h) { return h.q10; }) - 1, hi = occ ? 100 : d3.max(hist, function (h) { return h.q90; }) + 1;
     var y = d3.scaleLinear().domain([lo, hi]).nice().range([H - m.b, m.t]);
     var g = s.append('g').attr('class', 'grid');
-    y.ticks(5).forEach(function (v) { g.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(v)).attr('y2', y(v)); g.append('text').attr('x', m.l - 6).attr('y', y(v) + 4).attr('text-anchor', 'end').text(v + (u.charAt(0) === '°' ? '°' : '')); });
+    y.ticks(5).forEach(function (v) { g.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(v)).attr('y2', y(v)); g.append('text').attr('x', m.l - 6).attr('y', y(v) + 4).attr('text-anchor', 'end').text(occ ? v + '%' : String(fmt(v)).replace(/ .*/, '')); });
     hist.forEach(function (h, k) { var last = hist.length - 1; if ((k % every === 0 && last - k >= every / 2) || k === last) s.append('text').attr('x', x(h.id)).attr('y', H - 8).attr('text-anchor', 'middle').text(xl(h)); });
     s.append('path').datum(hist).attr('fill', 'currentColor').attr('class', 'acc').style('opacity', 0.14).attr('stroke', 'none')
       .attr('d', d3.area().x(function (h) { return x(h.id); }).y0(function (h) { return y(h.q10); }).y1(function (h) { return y(h.q90); }));
     var line = s.append('path').datum(hist).style('fill', 'none').attr('class', 'acc').attr('stroke-width', 2.5).attr('d', d3.line().x(function (h) { return x(h.id); }).y(function (h) { return y(h.q50); }));
     if (motionOn()) { var L = line.node().getTotalLength(); line.attr('stroke-dasharray', L + ' ' + L).attr('stroke-dashoffset', L).transition().duration(900).ease(d3.easeCubicOut).attr('stroke-dashoffset', 0); }
     hist.forEach(function (h, k) { s.append('circle').attr('class', 'dot').attr('cx', x(h.id)).attr('cy', y(h.q50)).attr('r', k === hist.length - 1 ? 5.5 : hist.length > 12 ? 2 : 3.5); });
-    var last = hist[hist.length - 1]; s.append('text').attr('class', 'lbl').attr('x', x(last.id)).attr('y', y(last.q50) - 10).attr('text-anchor', 'end').text(last.q50 + u);
+    var last = hist[hist.length - 1]; s.append('text').attr('class', 'lbl').attr('x', x(last.id)).attr('y', y(last.q50) - 10).attr('text-anchor', 'end').text(fmt(last.q50));
   }
   // 구간 확률 계산: 발행 때 고정한 누적 확률로 어떤 구간이든 다시 센다(모든 이용자에게 같은 값)
   function calcBox(el, cdf, df, binW) {
     if (!cdf) { el.innerHTML = '<p class="say">—</p>'; return; }
-    var st = cdf.step || 1, u = unitS(df.unit), w = df.group === 'dd' ? (binW || st * 5) : df.unit === 'C' ? 1 : 2;
+    var st = cdf.step || 1, u = unitS(df.unit), sc = UNITS[df.unit] ? UNITS[df.unit].s : 1, per = df.group === 'period', w = per ? (binW || st * 5) : df.unit === 'C' ? 1 : 2;
+    var lab = function (a, b) { return sc > 1 ? fmtU(a, df.unit).replace(u, '') + '~' + fmtU(b + 1, df.unit) : a + (w > 1 ? '~' + b : '') + u; };
     var P = function (v) { if (v <= cdf.from) return 0; var i = Math.floor((v - cdf.from) / st + 1e-9) - 1; return i < 0 ? 0 : i >= cdf.le.length ? 1 : cdf.le[i]; };
     var F = function (k) { return P(k + 1); };
     var range = function (a, b) { return Math.max(0, F(b) - F(a - 1)); };
@@ -471,11 +491,11 @@
     };
     var parity = 0;
     var draw = function () {
-      var rows = grid(df.group === 'dd' ? w * Math.floor(lo / w) : w === 2 ? (lo % 2 === 0 ? lo + parity : lo + 1 - parity) : lo), m = rows.reduce(function (x, r) { return r.p > x ? r.p : x; }, 0);
-      $('#calc-grid', el).innerHTML = '<div class="btable">' + rows.map(function (r) { var tp = r.p === m; return '<div class="bline' + (tp ? ' top' : '') + '"><span class="num">' + r.a + (w > 1 ? '~' + r.b : '') + u + '</span><span class="bar"><i style="width:' + Math.round(r.p * 100) + '%"></i></span><span class="pv">' + pctS(r.p) + '</span><span class="dv"></span></div>'; }).join('') + '</div>';
+      var rows = grid(per ? w * Math.floor(lo / w) : w === 2 ? (lo % 2 === 0 ? lo + parity : lo + 1 - parity) : lo), m = rows.reduce(function (x, r) { return r.p > x ? r.p : x; }, 0);
+      $('#calc-grid', el).innerHTML = '<div class="btable">' + rows.map(function (r) { var tp = r.p === m; return '<div class="bline' + (tp ? ' top' : '') + '"><span class="num">' + esc(lab(r.a, r.b)) + '</span><span class="bar"><i style="width:' + Math.round(r.p * 100) + '%"></i></span><span class="pv">' + pctS(r.p) + '</span><span class="dv"></span></div>'; }).join('') + '</div>';
     };
     el.innerHTML = '<p class="say" style="margin-bottom:10px">' + esc(t('calcSay')) + '</p>' +
-      (w === 2 && df.group !== 'dd' ? '<div class="seg sm" id="par" role="group"><button type="button" data-p="0" aria-pressed="true">' + esc(t('parEven')) + '</button><button type="button" data-p="1" aria-pressed="false">' + esc(t('parOdd')) + '</button></div>' : '') +
+      (w === 2 && !per ? '<div class="seg sm" id="par" role="group"><button type="button" data-p="0" aria-pressed="true">' + esc(t('parEven')) + '</button><button type="button" data-p="1" aria-pressed="false">' + esc(t('parOdd')) + '</button></div>' : '') +
       '<div id="calc-grid" style="margin-top:10px"></div>' +
       '<div class="h3">' + esc(t('calcOwn')) + '</div><div class="calc-row" style="margin-top:8px"><select id="c-mode"><option value="rng">' + esc(t('cRange')) + '</option><option value="le">' + esc(t('cLe')) + '</option><option value="ge">' + esc(t('cGe')) + '</option></select>' +
       '<input id="c-a" type="number" inputmode="numeric" aria-label="from"><span id="c-sep">~</span><input id="c-b" type="number" inputmode="numeric" aria-label="to"><span>' + esc(u) + '</span><span class="calc-out" id="c-out">—</span></div>';
@@ -508,7 +528,7 @@
       var sel = $('#season');
       sel.innerHTML = '<option value="all">' + esc(t('all')) + '</option>' + d.seasons.map(function (s) { return '<option' + (s === d.season ? ' selected' : '') + '>' + s + '</option>'; }).join('');
       sel.onchange = function () { var q = new URLSearchParams(location.search); q.set('season', sel.value); location.search = q.toString(); };
-      var leads = [], defs = [], tcells = d.cells.filter(function (c) { return c.group !== 'dd'; }), dcells = d.cells.filter(function (c) { return c.group === 'dd'; });
+      var leads = [], defs = [], tcells = d.cells.filter(function (c) { return c.group !== 'period'; }), dcells = d.cells.filter(function (c) { return c.group === 'period'; });
       tcells.forEach(function (c) { if (leads.indexOf(c.lead_days) < 0) leads.push(c.lead_days); if (defs.indexOf(c.definition_id) < 0) defs.push(c.definition_id); });
       leads.sort(function (a, b) { return a - b; });
       ddTable(dcells);
@@ -521,7 +541,7 @@
           if (!c) return '<td data-l="' + esc(leadLabel(L)) + '">—</td>';
           return '<td id="cell-' + esc(id) + '-' + L + '" data-l="' + esc(t('lead')) + ' ' + esc(leadLabel(L)) + '"><button type="button" class="cellbtn" data-cell="' + esc(id + '|' + L) + '" aria-pressed="false">' +
             sig(c.signal) + '<span class="num"><b>BSS ' + f2(c.bss) + '</b></span><span class="num muted" style="font-size:var(--t-xs)">' + esc(t('vsRaw')) + ' ' + f2(c.bss_raw) + '</span>' +
-            '<span class="num muted" style="font-size:var(--t-xs)">Brier ' + (c.brier == null ? '—' : c.brier.toFixed(3)) + ' · ' + esc(t('samples')) + ' ' + c.n + ' · ' + (c.mae == null ? '—' : c.mae.toFixed(1) + '°' + esc(c.unit)) + '</span>' +
+            '<span class="num muted" style="font-size:var(--t-xs)">Brier ' + (c.brier == null ? '—' : c.brier.toFixed(3)) + ' · ' + esc(t('samples')) + ' ' + c.n + ' · ' + (c.mae == null ? '—' : esc(fmtU(Math.round(c.mae * 10) / 10, c.unit))) + '</span>' +
             (c.backfilled_n ? '<span class="chip">' + esc(t('bfChip', { n: c.backfilled_n })) + '</span>' : '') + '</button></td>';
         }).join('') + '</tr>';
       }).join('');
@@ -550,7 +570,7 @@
         if (!c) return '<td data-l="' + esc(lab) + '"><span class="sig none">' + esc(t('pending')) + '</span></td>';
         return '<td id="cell-' + esc(id) + '-' + L + '" data-l="' + esc(lab) + '"><button type="button" class="cellbtn" data-cell="' + esc(id + '|' + L) + '" aria-pressed="false">' + sig(c.signal) +
           '<span class="num"><b>BSS ' + f2(c.bss) + '</b></span><span class="num muted" style="font-size:var(--t-xs)">' + esc(t('vsRaw')) + ' ' + f2(c.bss_raw) + ' · ' + c.periods + esc(t('periodsN')) + ' · ' + esc(t('samples')) + ' ' + c.n + '</span>' +
-          '<span class="num muted" style="font-size:var(--t-xs)">' + esc(t('mae')) + ' ' + (c.mae == null ? '—' : c.mae.toFixed(1) + ' ' + esc(c.unit)) + '</span></button></td>';
+          '<span class="num muted" style="font-size:var(--t-xs)">' + esc(t('mae')) + ' ' + (c.mae == null ? '—' : esc(fmtU(Math.round(c.mae * 10) / 10, c.unit))) + '</span></button></td>';
       }).join('') + '</tr>';
     }).join('');
   }
@@ -563,7 +583,7 @@
     $('#detail').innerHTML = '<div class="split"><div><div class="chart" id="rel"></div><p class="say" style="font-size:var(--t-xs)">' + esc(t('rel')) + ' ' + help('rel') + '</p></div>' +
       '<div><p>' + sig(c.signal) + ' <span class="num">BSS ' + f2(c.bss) + '</span> ' + help('bss') + '</p><p style="margin-top:6px">' + esc(t('rawEffect')) + ' ' + sig(c.raw_signal) + ' <span class="num">' + f2(c.bss_raw) + '</span></p>' +
       '<dl class="kv" style="margin-top:12px"><dt>Brier</dt><dd class="num">' + (c.brier == null ? '—' : c.brier.toFixed(4)) + '</dd><dt>' + esc(t(SC.baseline)) + '</dt><dd class="num">' + (c.brier_ref == null ? '—' : c.brier_ref.toFixed(4)) + '</dd>' +
-      '<dt>RPS</dt><dd class="num">' + (c.rps == null ? '—' : c.rps.toFixed(4)) + '</dd><dt>' + esc(t('mae')) + '</dt><dd class="num">' + (c.mae == null ? '—' : c.mae.toFixed(2) + esc(unitS(c.unit))) + '</dd><dt>' + esc(t('samples')) + '</dt><dd class="num">' + c.n + '</dd></dl>' +
+      '<dt>RPS</dt><dd class="num">' + (c.rps == null ? '—' : c.rps.toFixed(4)) + '</dd><dt>' + esc(t('mae')) + '</dt><dd class="num">' + (c.mae == null ? '—' : esc(fmtU(Math.round(c.mae * 100) / 100, c.unit))) + '</dd><dt>' + esc(t('samples')) + '</dt><dd class="num">' + c.n + '</dd></dl>' +
       (c.halted ? '<p class="notice">' + esc(t(c.halt_reason)) + '</p>' : '') +
       '<div class="h3">' + esc(t('weekly')) + '</div><div class="chart" id="wk"></div></div></div>';
     relChart($('#rel'), c.reliability); weekChart($('#wk'), c.weekly);
@@ -668,7 +688,7 @@
         '<div class="tile wide"><div class="lbl" style="margin:0 0 6px">' + esc(t('k_lead')) + '</div><div class="seg">' + d.by_lead.map(function (x) {
           return '<span class="sig ' + esc(x.signal.level) + '">' + esc(leadLabel(x.lead_days)) + ' ' + x.meeting + '/' + x.cells + '</span>';
         }).join('') + '</div></div>';
-      var leads = [], defs = [], trows = d.rows.filter(function (r) { return r.group !== 'dd'; }), drows = d.rows.filter(function (r) { return r.group === 'dd'; });
+      var leads = [], defs = [], trows = d.rows.filter(function (r) { return r.group !== 'period'; }), drows = d.rows.filter(function (r) { return r.group === 'period'; });
       trows.forEach(function (r) { if (leads.indexOf(r.lead_days) < 0) leads.push(r.lead_days); if (defs.indexOf(r.definition_id) < 0) defs.push(r.definition_id); });
       kpiDD(drows, d, M);
       $('#k-sum').textContent = t('m_' + d.metric) + ' ≥ ' + Math.round(d.target * 100) + '%';

@@ -168,13 +168,14 @@ async function run() {
   for (const st of statics) if (/맞힘|적중률|hit rate/i.test(st.text)) fail(9, `${st.name}: 정적 파일에 내부 지표 낱말`);
 
   // 10 도일: 한국판은 KR_DEGREE_DAY 가 켜지기 전 도일 정의 · 자료 0 · 무료 · 개인 등급의 오늘 · 자세히 응답에는 도일 자료 0(프로 등급부터)
-  const DD_MARK = /"measurement":"degree_days"|"group":"dd"|"dd_kind"|"horizon":"(current|next)"/;
+  const DD_MARK = /"measurement":"degree_days"|"dd_kind":"(hdd|cdd|tdd|gdd)"/;
+  const PRO_CATS = new Set(['energy', 'ag', 'asia']);
   for (const x of responses) {
     const s = JSON.stringify(x.r.body), ed = x.r.body && x.r.body.edition;
     if (ed && ed.region === 'KR' && DD_MARK.test(s)) fail(10, `${x.api} · ${x.edition} · ${x.scene}: 한국판 응답에 도일 자료`);
     if (ed && ['free', 'individual'].includes(ed.plan) && ['today.js', 'deal.js'].includes(x.api)) {
-      if (x.r.body.dd_cards && x.r.body.dd_cards.length) fail(10, `${x.api} · ${x.scene}: ${ed.plan} 등급에 도일 카드`);
-      if (x.api === 'deal.js' && x.r.body.current && x.r.body.definition && x.r.body.definition.group === 'dd') fail(10, `deal.js · ${x.scene}: ${ed.plan} 등급에 도일 자세히`);
+      if ((x.r.body.period_cards || []).some((c) => PRO_CATS.has(c.category))) fail(10, `${x.api} · ${x.scene}: ${ed.plan} 등급에 프로 전용 카드(도일 · 농산물 · 동아시아)`);
+      if (x.api === 'deal.js' && x.r.body.current && x.r.body.definition && x.r.body.definition.tier === 'pro') fail(10, `deal.js · ${x.scene}: ${ed.plan} 등급에 프로 전용 자세히`);
     }
   }
 

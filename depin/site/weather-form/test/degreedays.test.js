@@ -21,19 +21,19 @@ test('모든 날이 관측됐으면 합계는 하나로 정해진다 · 가중 �
   assert.ok(s.every((v) => Math.abs(v - (0.25 * 30 + 0.75 * 60)) < 1e-9));
 });
 
-test('정의: 가중치 합 1 · 도일 정의는 미국 지점만', () => {
+test('정의: 가중치 합 1 · 한국 지점 없음', () => {
   for (const d of sim.definitions().filter((x) => x.measurement === 'degree_days')) {
     assert.ok(Math.abs(d.components.reduce((a, c) => a + c.weight, 0) - 1) < 1e-9, d.id);
-    assert.strictEqual(d.country, 'US');
+    assert.notStrictEqual(d.country, 'KR');
   }
 });
 
 test('등급: 도일 · 날씨 지수는 프로부터(오늘 · 자세히 모두 서버에서)', () => {
   const free = views.today(ctxFor(sim, { plan: 'free' })), ind = views.today(ctxFor(sim, { plan: 'individual' })), pro = views.today(ctxFor(sim, { plan: 'pro' }));
-  assert.strictEqual(free.dd_cards.length, 0); assert.strictEqual(free.dd_locked, true);
-  assert.strictEqual(ind.dd_cards.length, 0);
-  assert.strictEqual(pro.dd_cards.length, 24);
-  assert.ok(pro.dd_cards.some((c) => c.definition_id === 'us6-gas-hdd-month' && c.weights_note === 'gas'));
+  assert.ok(!free.period_cards.some((c) => ['energy', 'ag', 'asia'].includes(c.category))); assert.deepStrictEqual(free.pro_locked.map((x) => x.key).sort(), ['ag', 'asia', 'energy']);
+  assert.ok(!ind.period_cards.some((c) => ['energy', 'ag', 'asia'].includes(c.category)));
+  assert.strictEqual(pro.period_cards.filter((c) => c.category === 'energy').length, 24);
+  assert.ok(pro.period_cards.some((c) => c.definition_id === 'us6-gas-hdd-month' && c.weights_note === 'gas'));
   const locked = views.deal(ctxFor(sim, { plan: 'free', q: { def: 'us6-gas-hdd-week' } }));
   assert.ok(locked.locked && !locked.current);
 });
@@ -41,15 +41,16 @@ test('등급: 도일 · 날씨 지수는 프로부터(오늘 · 자세히 모두
 test('한국판: KR_DEGREE_DAY 가 꺼져 있으면 도일 정의 · 성적 · 기록 0, 켜면 보인다', () => {
   const cfg = require('../lib/config').get();
   const off = ctxFor(sim, { plan: 'pro', region: 'KR', cfg: Object.assign({}, cfg, { KR_DEGREE_DAY: false }) });
-  assert.ok(!views.registry(off).definitions.some((d) => d.group === 'dd'));
-  assert.ok(!views.scorecard(off).cells.some((c) => c.group === 'dd'));
-  assert.strictEqual(views.today(off).dd_cards.length, 0);
+  assert.ok(!views.registry(off).definitions.some((d) => d.components), '도일 정의 0');
+  assert.ok(views.registry(off).definitions.some((d) => d.precip_kind), '강수 · 적설은 한국판에도 보인다(날씨 예보)');
+  assert.ok(!views.scorecard(off).cells.some((c) => ['energy', 'asia'].includes(c.category)));
+  assert.ok(!views.today(off).period_cards.some((c) => c.dd_kind));
   const on = ctxFor(sim, { plan: 'pro', region: 'KR', cfg: Object.assign({}, cfg, { KR_DEGREE_DAY: true }) });
-  assert.ok(views.registry(on).definitions.some((d) => d.group === 'dd'));
+  assert.ok(views.registry(on).definitions.some((d) => d.components));
 });
 
 test('도일 성적 칸: 표본은 서로 다른 대상 기간 수 — 한 달짜리는 「표본 적음」', () => {
-  const cells = views.scorecard(ctxFor(sim, { plan: 'pro' })).cells.filter((c) => c.group === 'dd');
+  const cells = views.scorecard(ctxFor(sim, { plan: 'pro' })).cells.filter((c) => c.group === 'period');
   const month = cells.find((c) => c.definition_id === 'newyork-knyc-hdd-month' && c.horizon === 'current');
   assert.strictEqual(month.periods, 1);
   assert.strictEqual(month.few, true);
@@ -63,4 +64,33 @@ test('자세히: 도일 누적 확률(눈금 5)로 구간 확률을 다시 세�
   assert.strictEqual(d.current.cdf.step, 5);
   const last = d.history[d.history.length - 1];
   d.current.bins.forEach((b, k) => assert.ok(Math.abs(last.probs[k] - b.p) <= 0.02, `${k}: ${last.probs[k]} vs ${b.p}`));
+});
+
+test('강수: 미량은 0 — 발생 확률은 측정 가능(0.01 in 이상)만 · 기간 합계는 끝난 날 관측 고정 · 단위 표기', () => {
+  const PR = require('../lib/engine/precip');
+  const def = { presentation: 'bins', precip_kind: 'rain', model: { measurable_share: 0.8 }, bin_width: 50, inner_bins: 6, cdf_step: 5 };
+  assert.ok(Math.abs(PR.measurableP(def, 0.5, { bias: 0 }) - 0.4) < 1e-9);
+  const done = [1, 2, 3].map((k) => ({ date: '2026-11-0' + k, pop: 0.5, amt: 30, observed: 25 }));
+  assert.ok(PR.sample(def, done, { seed: 's', n: 100 }).every((v) => v === 75));
+  assert.deepStrictEqual(views.binLabel({ lo: 50, hi: 99 }, 'in100'), { ko: '0.50~0.99 in', en: '0.50–0.99 in' });
+  assert.strictEqual(views.binLabel({ lo: 1, hi: null }, 'in100').ko, '0.01 in 이상(측정 가능)');
+  assert.strictEqual(views.binLabel({ lo: 25, hi: 49 }, 'mm').ko, '25~49 mm');
+});
+
+test('농산물 · 동아시아: 프로 전용 · 로사리오 생육 도일은 °C 10/30', () => {
+  const d = sim.definitions().find((x) => x.id === 'rosario-saar-gdd-month');
+  assert.deepStrictEqual([d.dd_kind, d.base_temp, d.cap_temp, d.category], ['gdd', 10, 30, 'ag']);
+  assert.strictEqual(DD.ddOf('gdd', 10, 35, 30), 20);
+  const free = views.deal(ctxFor(sim, { plan: 'free', q: { def: 'cuiaba-sbcy-precip-month' } }));
+  assert.ok(free.locked);
+  const pro = views.deal(ctxFor(sim, { plan: 'pro', q: { def: 'tokyo-tyo47662-hdd-month' } }));
+  assert.ok(pro.current && pro.definition.tier === 'pro');
+});
+
+test('하루 비: 누적 확률로 다시 센 「측정 가능」 확률 = 발행 확률(흐름 그림이 같은 값을 그린다)', () => {
+  const d = views.deal(ctxFor(sim, { plan: 'pro', q: { def: 'dallas-kdfw-rain-day', date: '2026-12-01' } }));
+  for (const h of d.history) {
+    const it = sim.issuances().find((x) => x.id === h.id);
+    assert.ok(Math.abs(h.probs[1] - it.bins[1].p) <= 0.002, `${h.id}: ${h.probs[1]} vs ${it.bins[1].p}`);
+  }
 });

@@ -30,7 +30,7 @@ function get() {
   return {
     // 판: internal = 0단계 내부판(관리자 비밀번호로만 열림, 미리보기 ?as= · ?region=) / public = 1단계 무료판
     EDITION: env('EDITION', 'internal') === 'public' ? 'public' : 'internal',
-    BRAND_NAME: env('BRAND_NAME', ''),                 // 상품 이름 미정 — 비어 있으면 화면은 「(이름 미정)」
+    BRAND_NAME: env('BRAND_NAME', '날씨예측 에이전트'),   // 운영자 결정(12/1). 정보 제공 전용 — 주문 · 자동매매 기능이 아니다(화면에 함께 적는다)
     OPERATOR: env('OPERATOR', ''),                     // 운영 법인 미정 — 면책 · 약관 머리에 들어간다
     PLANS: plans(),
     PLANS_DRAFT: !onOff('PLANS_FINAL', '0'),           // 가격이 확정 전이면 내부판에 「(안)」 표시

@@ -74,4 +74,55 @@ function issueDD({ def, source, issuedAt, cycleTag, horizon, calib, n, modelVers
   return { iss, period, due_window_end: lastWin[1], slope };
 }
 
-module.exports = { issueOne, issueDD, periodOf };
+// 강수 발행 — 하루 발생(리드타임별) · 기간 합계(이번 · 다음 기간, 강수 또는 적설)
+//   source.basePrecip(location, issuedAt, dates) → [{ date, pop, amt, past? }] · source.climPrecip(location, dates)
+//   source.observedPrecip(location, date) · source.observedSnow(location, date) — 끝난 날의 기후보고식 값(미량 = 0)
+const PR = require('./engine/precip');
+function precipDays(def, source, issuedAt, dates) {
+  const zone = source.zoneOf(def.location), base = source.basePrecip(def.location, issuedAt, dates), clim = source.climPrecip(def.location, dates);
+  let tstat = null;
+  if (def.precip_kind === 'snow') {      // 적설은 그날 기온 예보가 필요하다
+    const wins = dates.map((d) => winFor(zone, 'local_standard_time', d));
+    const tb = source.baseForecast(def.location, issuedAt, Math.min(issuedAt, wins[0][0]) - H, wins[wins.length - 1][1] + H);
+    const tc = source.climForecast(def.location, Math.min(issuedAt, wins[0][0]) - H, wins[wins.length - 1][1] + H);
+    tstat = wins.map((w) => ({ b: dailyStats(tb, w), c: dailyStats(tc, w) }));
+  }
+  const obsFn = def.precip_kind === 'snow' ? source.observedSnow : source.observedPrecip;
+  const days = [], cdays = [];
+  dates.forEach((d, k) => {
+    const done = winFor(zone, 'local_standard_time', d)[1] <= issuedAt, obs = done ? obsFn(def.location, d) : null;
+    const t = tstat ? tstat[k] : null;
+    days.push({ date: d, pop: base[k].pop, amt: base[k].amt, observed: obs, t_mu: t ? t.b.mu : null, t_sd: t ? t.b.sd : null });
+    cdays.push({ date: d, pop: clim[k].pop, amt: clim[k].amt, observed: obs, t_mu: t ? t.c.mu : null, t_sd: t ? t.c.sd / 0.9 : null });
+  });
+  return { days, cdays };
+}
+function finishPrecip(def, id, f, extra, issuedAt, modelVersion, sampleData, n, source, calib) {
+  const iss = Object.assign({ id, definition_id: def.id }, extra, { issued_at: new Date(issuedAt).toISOString().replace('.000', ''),
+    bins: f.bins, quantiles: f.quantiles, cdf: f.cdf, baselines: f.baselines,
+    method: Object.assign({ engine: 'precip-mc-v1', n, base: source.name, calibration: calib, pred_sd: f.diag.sd, pred_mean: f.diag.mean }, f.diag.p_meas !== null ? { p_measurable: f.diag.p_meas } : {}, extra.method || {}),
+    model_version: modelVersion, sample_data: !!sampleData, ledger_ref: null });
+  delete iss.method_extra;
+  iss.fingerprint_sha256 = fingerprint(iss);
+  return iss;
+}
+function issuePrecipDay({ def, source, issuedAt, cycleTag, lead, calib, n, modelVersion, sampleData }) {
+  const zone = source.zoneOf(def.location), target = addDays(localDate(zone, issuedAt), lead);
+  const { days, cdays } = precipDays(def, source, issuedAt, [target]);
+  const id = `iss_${def.id}_${cycleTag}_L${lead}`;
+  const f = PR.forecast(def, { days, clim_days: cdays, seed: id, n, calib });
+  const iss = finishPrecip(def, id, f, { target_date: target, lead_days: lead }, issuedAt, modelVersion, sampleData, n, source, calib);
+  return { iss, win: winFor(zone, 'local_standard_time', target), target };
+}
+function issuePrecipPeriod({ def, source, issuedAt, cycleTag, horizon, calib, n, modelVersion, sampleData }) {
+  const zone = source.zoneOf(def.location), today = localDate(zone, issuedAt), period = periodOf(def.period, today, horizon), dates = datesOf(period);
+  const { days, cdays } = precipDays(def, source, issuedAt, dates);
+  const id = `iss_${def.id}_${cycleTag}_H${horizon}`;
+  const f = PR.forecast(def, { days, clim_days: cdays, seed: id, n, calib });
+  const remaining = days.filter((d) => !Number.isFinite(d.observed)).length;
+  const leadDays = Math.max(0, Math.round((Date.parse(period.start + 'T00:00:00Z') - Date.parse(today + 'T00:00:00Z')) / 864e5));
+  const iss = finishPrecip(def, id, f, { target_date: period.end, lead_days: leadDays, horizon, period, method: { observed_days: dates.length - remaining, remaining_days: remaining } }, issuedAt, modelVersion, sampleData, n, source, calib);
+  return { iss, period, due_window_end: winFor(zone, 'local_standard_time', period.end)[1] };
+}
+
+module.exports = { issueOne, issueDD, issuePrecipDay, issuePrecipPeriod, periodOf, datesOf };

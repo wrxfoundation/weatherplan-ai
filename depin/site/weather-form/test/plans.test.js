@@ -47,7 +47,9 @@ test('오늘: 도시 한눈에(오늘 · 내일) · 확률표 카드는 가장 �
   const ny = t.tiles[0];
   assert.deepStrictEqual(ny.rows.map((r) => r.variable), ['tmax', 'tmin']);
   assert.ok(ny.rows[0].by_lead[0] && ny.rows[0].by_lead[1]);
-  for (const c of t.cards) { assert.strictEqual(c.top.length, 2); assert.ok(c.top[0].p >= c.top[1].p); }
+  for (const c of t.cards) { assert.strictEqual(c.top.length, 2); if (c.presentation !== 'occurrence') assert.ok(c.top[0].p >= c.top[1].p); }
+  const rain = t.cards.find((c) => c.category === 'rain_day');
+  assert.ok(rain && rain.top[0].text.ko.includes('0.01 in 이상'), '비 카드는 측정 가능 쪽을 먼저');
   assert.strictEqual(views.today(ctxFor(sim, { plan: 'pro', q: { lead: '3' } })).lead, 3);
 });
 

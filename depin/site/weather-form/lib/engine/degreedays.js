@@ -8,7 +8,8 @@ const { rng } = require('./rng');
 const { binsFor, probs, round3, q } = require('./forecast');
 const { normCdf } = require('../stats');
 
-const ddOf = (kind, base, avg) => (kind === 'hdd' ? Math.max(0, base - avg) : kind === 'cdd' ? Math.max(0, avg - base) : Math.abs(avg - base));
+// gdd = 생육 도일(평균법, 상한 cap): max(0, min(평균, 상한) − 기준)
+const ddOf = (kind, base, avg, cap) => (kind === 'hdd' ? Math.max(0, base - avg) : kind === 'cdd' ? Math.max(0, avg - base) : kind === 'gdd' ? Math.max(0, Math.min(avg, cap === undefined ? Infinity : cap) - base) : Math.abs(avg - base));
 
 // comps: [{ weight, days: [{ date, mu, sd, observed }] }] — observed 가 수이면 그날은 고정
 function sample(def, comps, opt) {
@@ -22,7 +23,7 @@ function sample(def, comps, opt) {
         const d = cp.days[i];
         if (i) e = rho * e + Math.sqrt(1 - rho * rho) * r.g();
         const avg = Number.isFinite(d.observed) ? d.observed : d.mu + b + sp * d.sd * (Math.sqrt(c) * zc + Math.sqrt(1 - c) * e);
-        sum += ddOf(def.dd_kind, def.base_temp, avg);
+        sum += ddOf(def.dd_kind, def.base_temp, avg, def.cap_temp);
       }
       total += cp.weight * sum;
     }
@@ -44,7 +45,7 @@ const r1 = (x) => Math.round(x * 10) / 10;
 // 정의 반영 전 원본: 24시간 평균으로 하루 도일을 계산해 더하고, 관측된 날도 원본 예보 그대로 · 지점 · 날 사이 상관 없이 정규분포로 본다(보정 없음)
 function rawProbs(def, comps, bins) {
   let mu = 0, v = 0;
-  for (const cp of comps) for (const d of cp.days) { mu += cp.weight * ddOf(def.dd_kind, def.base_temp, d.mu_raw !== undefined ? d.mu_raw : d.mu); v += (cp.weight * d.sd) ** 2; }
+  for (const cp of comps) for (const d of cp.days) { mu += cp.weight * ddOf(def.dd_kind, def.base_temp, d.mu_raw !== undefined ? d.mu_raw : d.mu, def.cap_temp); v += (cp.weight * d.sd) ** 2; }
   const sd = Math.max(1, Math.sqrt(v));
   return round3(bins.map((bb) => (bb.hi === null ? 1 : normCdf(bb.hi + 1, mu, sd)) - (bb.lo === null ? 0 : normCdf(bb.lo, mu, sd))));
 }

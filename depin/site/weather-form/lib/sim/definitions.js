@@ -8,7 +8,7 @@ const E = (ko, en, status) => ({ rule: { ko, en }, status });
 module.exports = [
   {
     id: 'nyc-knyc-tmax-cli', city: 'New York', city_ko: '뉴욕', station: 'KNYC', station_name: 'Central Park', station_name_ko: '센트럴파크', location: 'knyc',
-    variable: 'tmax', unit: 'F', rounding: 'integer', day_window: 'local_standard_time', source_report: 'NWS Daily Climate Report (CLI)',
+    variable: 'tmax', category: 'tmax', unit: 'F', rounding: 'integer', day_window: 'local_standard_time', source_report: 'NWS Daily Climate Report (CLI)',
     finalized_at_rule: 'first CLI after day end', revision_rule: 'revisions after finalization ignored', revision: 'ignore_after_final', country: 'US', kr_city: false,
     measurement: 'official_daily_max', report_chain: 'F_int', report_minutes: null, model: { subhourly_excess: 0.75 },
     scoring_source: { ko: 'NWS 기후보고(CLI) — 공개 자료', en: 'NWS CLI — public' }, proxy: false,
@@ -27,7 +27,7 @@ module.exports = [
   },
   {
     id: 'nyc-knyc-tmin-cli', city: 'New York', city_ko: '뉴욕', station: 'KNYC', station_name: 'Central Park', station_name_ko: '센트럴파크', location: 'knyc',
-    variable: 'tmin', unit: 'F', rounding: 'integer', day_window: 'local_standard_time', source_report: 'NWS Daily Climate Report (CLI)',
+    variable: 'tmin', category: 'tmin', unit: 'F', rounding: 'integer', day_window: 'local_standard_time', source_report: 'NWS Daily Climate Report (CLI)',
     finalized_at_rule: 'first CLI after day end', revision_rule: 'revisions after finalization ignored', revision: 'ignore_after_final', country: 'US', kr_city: false,
     measurement: 'official_daily_min', report_chain: 'F_int', report_minutes: null, model: { subhourly_excess: 0.55 },
     scoring_source: { ko: 'NWS 기후보고(CLI) — 공개 자료', en: 'NWS CLI — public' }, proxy: false,
@@ -44,7 +44,7 @@ module.exports = [
   },
   {
     id: 'nyc-klga-tmax-hourly', city: 'New York', city_ko: '뉴욕', station: 'KLGA', station_name: 'LaGuardia', station_name_ko: '라과디아', location: 'klga',
-    variable: 'tmax', unit: 'F', rounding: 'integer', day_window: 'local_civil', source_report: 'Wunderground daily history (KLGA)',
+    variable: 'tmax', category: 'tmax', unit: 'F', rounding: 'integer', day_window: 'local_civil', source_report: 'Wunderground daily history (KLGA)',
     finalized_at_rule: 'next day first data release', revision_rule: 'revisions before next day first data counted', revision: 'count_before_next_day', country: 'US', kr_city: false,
     measurement: 'hourly_report_max', report_chain: 'C_tenth_to_F_int', report_minutes: [51], model: {},
     scoring_source: { ko: '공개 METAR(KLGA)로 대체 채점 — 정산 자료는 상용이라 라이선스 전', en: 'Scored on public METAR (KLGA) as a stand-in — the settlement source is commercial, unlicensed' }, proxy: true,
@@ -61,7 +61,7 @@ module.exports = [
   },
   {
     id: 'nyc-grid-tmax-rtma', city: 'New York', city_ko: '뉴욕', station: 'RTMA', station_name: '2.5 km analysis grid point', station_name_ko: '2.5km 분석 격자점', location: 'nyc_grid',
-    variable: 'tmax', unit: 'F', rounding: 'tenth', day_window: 'local_civil', source_report: 'NOAA RTMA hourly analysis (2.5 km)',
+    variable: 'tmax', category: 'tmax', unit: 'F', rounding: 'tenth', day_window: 'local_civil', source_report: 'NOAA RTMA hourly analysis (2.5 km)',
     finalized_at_rule: 'after the last hourly analysis of the day', revision_rule: 'no station observations or other analyses used', revision: 'none', country: 'US', kr_city: false,
     measurement: 'grid_analysis_max', report_chain: 'F_tenth', report_minutes: null, model: {},
     scoring_source: { ko: 'NOAA RTMA — 공개 자료', en: 'NOAA RTMA — public' }, proxy: false, grid_point: null,
@@ -78,7 +78,7 @@ module.exports = [
   },
   {
     id: 'msp-kmsp-tmin-cli', city: 'Minneapolis', city_ko: '미니애폴리스', station: 'KMSP', station_name: 'Minneapolis–St. Paul Intl', station_name_ko: '미니애폴리스-세인트폴 공항', location: 'kmsp',
-    variable: 'tmin', unit: 'F', rounding: 'integer', day_window: 'local_standard_time', source_report: 'NWS Daily Climate Report (CLIMSP)',
+    variable: 'tmin', category: 'tmin', unit: 'F', rounding: 'integer', day_window: 'local_standard_time', source_report: 'NWS Daily Climate Report (CLIMSP)',
     finalized_at_rule: 'first CLI after day end', revision_rule: 'revisions after finalization ignored', revision: 'ignore_after_final', country: 'US', kr_city: false,
     measurement: 'official_daily_min', report_chain: 'F_int', report_minutes: null, model: { subhourly_excess: 0.55 },
     scoring_source: { ko: 'NWS 기후보고(CLIMSP) — 공개 자료', en: 'NWS CLIMSP — public' }, proxy: false,
@@ -95,7 +95,7 @@ module.exports = [
   },
   {
     id: 'par-lfpb-tmax-hourly', city: 'Paris', city_ko: '파리', station: 'LFPB', station_name: 'Le Bourget', station_name_ko: '르부르제', location: 'lfpb',
-    variable: 'tmax', unit: 'C', rounding: 'integer', day_window: 'local_civil', source_report: 'Daily history (LFPB)',
+    variable: 'tmax', category: 'tmax', unit: 'C', rounding: 'integer', day_window: 'local_civil', source_report: 'Daily history (LFPB)',
     finalized_at_rule: 'next day first data release', revision_rule: 'revisions before next day first data counted', revision: 'count_before_next_day', country: 'FR', kr_city: false,
     measurement: 'hourly_report_max', report_chain: 'C_whole', report_minutes: [0, 30], model: {},
     scoring_source: { ko: '공개 METAR(LFPB)로 대체 채점', en: 'Scored on public METAR (LFPB) as a stand-in' }, proxy: true,
@@ -120,6 +120,9 @@ const CITY = {
   kmsp: { city: 'Minneapolis', city_ko: '미니애폴리스', station: 'KMSP', report: 'CLI', std: -6 },
   katl: { city: 'Atlanta', city_ko: '애틀랜타', station: 'KATL', report: 'CLI', std: -5 },
   kdfw: { city: 'Dallas', city_ko: '댈러스', station: 'KDFW', report: 'CLI', std: -6 },
+  tyo47662: { city: 'Tokyo', city_ko: '도쿄', station: '47662', report: 'JMA', std: 9, dst: null },
+  sha58367: { city: 'Shanghai', city_ko: '상하이', station: '58367', report: 'CMA', std: 8, dst: null },
+  saar: { city: 'Rosario', city_ko: '로사리오', station: 'SAAR', report: 'SMN', std: -3, dst: null },
 };
 const KIND = { hdd: { ko: '난방 도일(HDD)', en: 'Heating degree days (HDD)' }, cdd: { ko: '냉방 도일(CDD)', en: 'Cooling degree days (CDD)' }, tdd: { ko: '총 도일(HDD+CDD)', en: 'Total degree days (HDD+CDD)' } };
 const PER = { week: { ko: '주(월~일)', en: 'week (Mon–Sun)' }, month: { ko: '달', en: 'month' } };
@@ -130,7 +133,7 @@ const DD_EVID = [
   E('끝난 날은 관측값으로 고정하고 남은 날만 예보한다(관측 잠금)', 'Finished days are fixed to observations; only remaining days are forecast (observation lock)', 'opened'),
   E('정산지수 · 계약 가치로 바꾸지 않는다 — 날씨 지표 그대로', 'Never converted to a settlement index or contract value — weather figure only', 'opened'),
 ];
-function dd({ id, kind, period, comps, city, city_ko, station, station_name, station_name_ko, brief, weights_note }) {
+function dd({ id, kind, period, comps, city, city_ko, station, station_name, station_name_ko, brief, weights_note, extra }) {
   const first = CITY[comps[0].location];
   return Object.assign({
     id, city, city_ko, station, station_name, station_name_ko, location: comps[0].location,
@@ -139,11 +142,11 @@ function dd({ id, kind, period, comps, city, city_ko, station, station_name, sta
     measurement: 'degree_days', dd_kind: kind, base_temp: 65, period, components: comps.map((c) => Object.assign({ station: CITY[c.location].station, city: CITY[c.location].city, city_ko: CITY[c.location].city_ko }, c)),
     report_chain: null, report_minutes: null, model: {},
     scoring_source: { ko: 'NWS 기후보고(CLI) — 공개 자료', en: 'NWS CLI — public' }, proxy: false,
-    presentation: 'bins', inner_bins: 6, std_utc_offset_hours: first.std, zone: { std: first.std, dst: 'US' },
+    presentation: 'bins', inner_bins: 6, std_utc_offset_hours: first.std, zone: { std: first.std, dst: first.dst === undefined ? 'US' : first.dst }, category: 'energy',
     brief, period_label: PER[period], kind_label: KIND[kind], weights_note: weights_note || null,
     evidence: DD_EVID.concat(weights_note ? [E('가중치는 예시 — 실제 소비 · 수요 비중으로 바꿔야 함', 'Weights are examples — replace with real consumption or load shares', 'unverified')] : []),
     history: [],
-  }, SIZE[period]);
+  }, SIZE[period], extra || {});
 }
 const one = (loc, kind, period) => {
   const c = CITY[loc];
@@ -164,4 +167,62 @@ module.exports.push(
   multi('us6-gas-hdd-week', 'hdd', 'week', GAS_W, '가스 소비 가중 HDD · 주', 'Gas-consumption-weighted HDD · week', 'gas'),
   multi('us6-gas-hdd-month', 'hdd', 'month', GAS_W, '가스 소비 가중 HDD · 달', 'Gas-consumption-weighted HDD · month', 'gas'),
   multi('us6-power-tdd-month', 'tdd', 'month', POW_W, '전력 수요 가중 총 도일 · 달', 'Power-demand-weighted total degree days · month', 'power'),
+);
+
+// ── 동아시아 도일(기준 18°C, 하루 평균 = 기상청 일 최고 · 최저 평균) · 농산물(남반구 여름 산지) · 강수 · 적설 ──
+const C_EVID = (base, cap) => [
+  E(cap ? `하루 생육 도일 = max(0, min(하루 평균, ${cap}°C) − ${base}°C)(평균법 · 상한)` : `하루 HDD = max(0, ${base}°C − 하루 평균)`, cap ? `Daily GDD = max(0, min(daily mean, ${cap}°C) − ${base}°C) (average method, capped)` : `Daily HDD = max(0, ${base}°C − daily mean)`, 'unverified'),
+  E('하루 평균 = 그 나라 기상청 일 최고 · 최저 평균(0.1°C)', 'Daily mean = national met service daily high/low average (0.1°C)', 'unverified'),
+  E('끝난 날은 관측값으로 고정하고 남은 날만 예보한다(관측 잠금)', 'Finished days are fixed to observations; only remaining days are forecast', 'opened'),
+  E('정산지수 · 계약 가치로 바꾸지 않는다 — 날씨 지표 그대로', 'Never converted to a settlement index or contract value', 'opened'),
+];
+const cdd = (loc, kind, base, cap, cat, brief, src) => {
+  const c = CITY[loc];
+  return dd({ id: `${c.city.toLowerCase()}-${loc}-${kind}-month`, kind, period: 'month', comps: [{ location: loc, weight: 1 }], city: c.city, city_ko: c.city_ko, station: c.station,
+    station_name: `${c.station} ${c.report}`, station_name_ko: `${c.station} ${c.report}`, brief,
+    extra: { unit: kind.toUpperCase(), base_temp: base, cap_temp: cap, category: cat, temp_unit: 'C', source_report: src, scoring_source: { ko: `${c.report} 일 자료 — 공개 자료(가정)`, en: `${c.report} daily data — public (assumed)` },
+      finalized_at_rule: 'after the national daily data for the last day', evidence: C_EVID(base, cap), bin_width: kind === 'gdd' ? 10 : 10, cdf_step: 2, tolerance: 10 } });
+};
+module.exports.push(
+  cdd('tyo47662', 'hdd', 18, undefined, 'asia', { ko: '도쿄 난방 도일(18°C) · 달', en: 'Tokyo HDD (18°C) · month' }, 'JMA daily max/min (Tokyo 47662)'),
+  cdd('sha58367', 'hdd', 18, undefined, 'asia', { ko: '상하이 난방 도일(18°C) · 달', en: 'Shanghai HDD (18°C) · month' }, 'CMA daily max/min (Shanghai 58367)'),
+  cdd('saar', 'gdd', 10, 30, 'ag', { ko: '로사리오 생육 도일(10/30°C) · 달', en: 'Rosario GDD (10/30°C) · month' }, 'SMN daily max/min (Rosario SAAR)'),
+);
+
+const P_EVID = (unit) => [
+  E(unit === 'mm' ? '하루 강수 = 그 나라 기상청 일 강수(mm), 미량은 0' : '하루 강수 = 기후보고(CLI) 일 강수(0.01 in), 미량(T)은 0', unit === 'mm' ? 'Daily precipitation = national daily total (mm), trace = 0' : 'Daily precipitation = CLI daily total (0.01 in), trace (T) = 0', unit === 'mm' ? 'unverified' : 'opened'),
+  E('하루 기준: 지방표준시 하루', 'Day window: local standard time day', 'unverified'),
+  E('엔진 가정: 예보지수의 강수 확률은 미량까지 「강수 있음」으로 센다 — 판정 기준(측정 가능 0.01 in 이상)으로 바꿀 때 미량 몫을 뺀다', 'Engine assumption: the forecast index counts trace as precipitation; converting to the judged rule (measurable ≥ 0.01 in) removes the trace share', 'unverified'),
+];
+const PCITY = { knyc: CITY.knyc, kord: CITY.kord, kbos: CITY.kbos, kmsp: CITY.kmsp, katl: CITY.katl, kdfw: CITY.kdfw,
+  saar: CITY.saar, sbcy: { city: 'Cuiabá', city_ko: '쿠이아바', station: 'SBCY', report: 'INMET', std: -4, dst: null } };
+function pr({ loc, kind, period, cat, tier }) {
+  const c = PCITY[loc], us = !c.dst && c.dst !== null, mm = c.report !== 'CLI';
+  const unit = kind === 'snow' ? 'in10' : mm ? 'mm' : 'in100';
+  const occ = kind === 'occurrence';
+  const label = occ ? { ko: '측정 가능한 비(0.01 in 이상)', en: 'Measurable rain (≥ 0.01 in)' } : kind === 'snow' ? { ko: '적설 합계', en: 'Snowfall total' } : { ko: '강수량 합계', en: 'Precipitation total' };
+  return {
+    id: `${c.city.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '')}-${loc}-${occ ? 'rain-day' : kind === 'snow' ? 'snow-month' : 'precip-month'}`,
+    city: c.city, city_ko: c.city_ko, station: c.station, station_name: `${c.station} ${c.report}`, station_name_ko: `${c.station} ${c.report}`, location: loc,
+    variable: occ ? 'rain' : kind === 'snow' ? 'snow' : 'precip', category: cat, unit, rounding: mm ? 'integer' : 'hundredth', day_window: 'local_standard_time',
+    source_report: mm ? `${c.report} daily precipitation (${c.station})` : `NWS Daily Climate Report (CLI) ${kind === 'snow' ? 'snowfall' : 'precipitation'}`,
+    finalized_at_rule: period ? 'first CLI after period end' : 'first CLI after day end', revision_rule: 'revisions after finalization ignored', revision: 'ignore_after_final',
+    country: mm ? (c.city === 'Rosario' ? 'AR' : 'BR') : 'US', kr_city: false,
+    measurement: occ ? 'precip_occurrence' : kind === 'snow' ? 'snow_total' : 'precip_total', precip_kind: kind === 'snow' ? 'snow' : 'rain', period: period || null,
+    report_chain: null, report_minutes: null, model: { measurable_share: 0.8 },
+    scoring_source: mm ? { ko: `${c.report} 일 자료 — 공개 자료(가정)`, en: `${c.report} daily data — public (assumed)` } : { ko: 'NWS 기후보고(CLI) — 공개 자료', en: 'NWS CLI — public' }, proxy: false,
+    presentation: occ ? 'occurrence' : 'bins', inner_bins: 6, std_utc_offset_hours: c.std, zone: { std: c.std, dst: c.dst === undefined ? 'US' : c.dst },
+    bin_width: kind === 'snow' ? 10 : mm ? (c.city === 'Cuiabá' ? 50 : 25) : 50, cdf_step: occ ? 1 : kind === 'snow' ? 2 : 5,      // 하루 발생은 0 과 0.01 in 를 가를 수 있어야 한다(눈금 1) tolerance: kind === 'snow' ? 10 : mm ? (c.city === 'Cuiabá' ? 50 : 25) : 50,
+    tier: tier || null,
+    brief: { ko: `${c.station} ${label.ko}${period ? ' · 달' : ''}`, en: `${c.station} ${label.en}${period ? ' · month' : ''}` },
+    evidence: kind === 'snow' ? [E('하루 적설 = 기후보고(CLI) 일 적설(0.1 in), 미량은 0', 'Daily snowfall = CLI daily snowfall (0.1 in), trace = 0', 'opened'), E('엔진 가정: 그날 하루 평균 기온 33°F 이하 = 강수 10:1, 33~36°F = 5:1 로 눈', 'Engine assumption: snow at 10:1 when the daily mean ≤ 33°F, 5:1 at 33–36°F', 'unverified')] : P_EVID(unit),
+    history: [],
+  };
+}
+module.exports.push(
+  ...['knyc', 'kord', 'katl', 'kdfw'].map((loc) => pr({ loc, kind: 'occurrence', cat: 'rain_day' })),
+  ...['knyc', 'kord', 'kbos', 'katl', 'kdfw'].map((loc) => pr({ loc, kind: 'rain', period: 'month', cat: 'rain_month' })),
+  ...['knyc', 'kord', 'kbos', 'kmsp'].map((loc) => pr({ loc, kind: 'snow', period: 'month', cat: 'snow_month' })),
+  pr({ loc: 'saar', kind: 'rain', period: 'month', cat: 'ag', tier: 'pro' }),
+  pr({ loc: 'sbcy', kind: 'rain', period: 'month', cat: 'ag', tier: 'pro' }),
 );

@@ -29,11 +29,12 @@ test('약관: 고의 · 중과실 면책 조항 없음', () => {
   assert.ok(!/gross negligence[^.]{0,80}(not liable|no liability|exclude)/i.test(s));
 });
 
-test('시뮬레이션 자료: 기온 정의 여섯 + 도일 열둘(한국 지점 없음) · 근거 표기 · 예시 표시 · 기준선을 발행 때 고정', () => {
+test('시뮬레이션 자료: 기온 여섯 · 도일 열다섯 · 강수 · 적설(한국 지점 없음) · 근거 표기 · 예시 표시 · 기준선을 발행 때 고정', () => {
   const a = require('../lib/adapter/sim');
   const d = a.definitions();
-  assert.deepStrictEqual(d.filter((x) => x.measurement !== 'degree_days').map((x) => x.id), ['nyc-knyc-tmax-cli', 'nyc-knyc-tmin-cli', 'nyc-klga-tmax-hourly', 'nyc-grid-tmax-rtma', 'msp-kmsp-tmin-cli', 'par-lfpb-tmax-hourly']);
-  assert.strictEqual(d.filter((x) => x.measurement === 'degree_days').length, 12);
+  assert.deepStrictEqual(d.filter((x) => ['tmax', 'tmin'].includes(x.variable)).map((x) => x.id), ['nyc-knyc-tmax-cli', 'nyc-knyc-tmin-cli', 'nyc-klga-tmax-hourly', 'nyc-grid-tmax-rtma', 'msp-kmsp-tmin-cli', 'par-lfpb-tmax-hourly']);
+  assert.strictEqual(d.filter((x) => x.measurement === 'degree_days').length, 15);
+  assert.ok(d.every((x) => x.category), '모든 정의에 분류');
   assert.ok(d.every((x) => !x.kr_city && x.country !== 'KR' && x.evidence.length && x.evidence.every((e) => ['opened', 'snippet', 'unverified'].includes(e.status))));
   const knyc = d[0];
   assert.deepStrictEqual([knyc.station, knyc.source_report, knyc.day_window, knyc.revision_rule], ['KNYC', 'NWS Daily Climate Report (CLI)', 'local_standard_time', 'revisions after finalization ignored']);
