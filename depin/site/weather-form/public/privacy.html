@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="관측 정의별 날씨 구간 확률과 채점된 성적표 · Weather probabilities by observation definition, with a scored record">
+<title>개인정보 처리 · 확률 예보</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script>try{var t=localStorage.getItem('wf_theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var l=localStorage.getItem('wf_lang');if(l==='en'||l==='ko'){document.documentElement.dataset.lang=l;document.documentElement.lang=l}}catch(e){}</script>
+</head>
+<body data-page="privacy">
+<div id="bands"></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><span class="logo-slot" aria-hidden="true"></span><span><span data-brand><span lang="ko">(이름 미정)</span><span lang="en">(name TBD)</span></span><br><span class="tagline"><span lang="ko">확률 예보(기상예보업 등록 사업자)</span><span lang="en">Probabilistic forecast (registered weather forecasting business)</span></span></span></a>
+    <nav class="main" aria-label="개인정보 처리"><a href="./"><span lang="ko">오늘의 확률지</span><span lang="en">Today</span></a><a href="scorecard.html"><span lang="ko">성적표</span><span lang="en">Scorecard</span></a><a href="registry.html"><span lang="ko">관측 정의</span><span lang="en">Definitions</span></a><a href="archive.html"><span lang="ko">발행 기록</span><span lang="en">Archive</span></a><a href="plans.html"><span lang="ko">요금제</span><span lang="en">Plans</span></a></nav>
+    <div class="tools"><button type="button" id="lang-btn" aria-label="Language"><span lang="ko">EN</span><span lang="en">한국어</span></button><button type="button" id="theme-btn" aria-label="Theme"><span lang="ko">화면</span><span lang="en">Theme</span></button></div>
+  </div>
+</header>
+<main id="main"><div class="wrap">
+
+<div class="doc">
+<div class="kicker">Privacy</div>
+<h1><span lang="ko">개인정보 처리(작성 중)</span><span lang="en">Privacy (draft)</span></h1>
+<p class="placeholder"><span lang="ko">이 문서는 자리입니다. 처리 주체는 운영 법인이 정해지면 채웁니다.</span><span lang="en">This is a placeholder. The controller will be named once the operating entity is decided.</span></p>
+<h2><span lang="ko">처리 주체</span><span lang="en">Controller</span></h2>
+<p><span data-operator><span lang="ko">운영 법인 확정 전</span><span lang="en">Operator to be confirmed</span></span></p>
+<h2><span lang="ko">1차 판에서 다루는 것</span><span lang="en">What this version handles</span></h2>
+<ul>
+<li><span lang="ko">거주 국가: 이용자가 고른 나라 기호 하나를 이 기기의 쿠키(wf_res)에 둡니다. 서버에는 저장하지 않습니다.</span><span lang="en">Country of residence: the single country code you choose, kept in a cookie (wf_res) on this device. Not stored on the server.</span></li>
+<li><span lang="ko">접속 국가: 요청마다 호스팅 회사가 붙여 주는 나라 기호(x-vercel-ip-country)로 지역판을 고릅니다. 저장하지 않습니다.</span><span lang="en">Network country: the country code the host adds to each request (x-vercel-ip-country) is used to choose the edition. Not stored.</span></li>
+<li><span lang="ko">화면 설정: 언어 · 화면 밝기는 이 기기의 브라우저 저장소에 둡니다.</span><span lang="en">Display settings: language and theme are kept in this browser’s local storage.</span></li>
+<li><span lang="ko">계정 · 결제 정보: 1차 판에는 없습니다.</span><span lang="en">Accounts and payment details: none in this version.</span></li>
+</ul>
+</div>
+</div></main>
+<footer class="bottom">
+  <div class="wrap">
+    <p class="disc" data-disclaimer><span lang="ko">이 정보는 날씨 확률 정보입니다. 투자 · 거래 · 베팅 권유가 아니며, 과거 성적은 미래를 보장하지 않습니다. 이 정보를 써서 내린 판단과 그 결과는 이용자 본인의 책임입니다.</span><span lang="en">Weather probability information only. Not investment, trading or betting advice. Past skill does not guarantee future results. You are responsible for decisions you make with this information.</span></p>
+    <div class="meta">
+      <span><span lang="ko">확률 예보(기상예보업 등록 사업자)</span><span lang="en">Probabilistic forecast (registered weather forecasting business)</span> · <span data-operator><span lang="ko">운영 법인 확정 전</span><span lang="en">Operator to be confirmed</span></span></span>
+      <span data-region-line></span>
+      <button type="button" class="link" id="res-btn"><span lang="ko">거주 국가 바꾸기</span><span lang="en">Change country of residence</span></button>
+      <a href="terms.html"><span lang="ko">이용약관</span><span lang="en">Terms</span></a>
+      <a href="privacy.html"><span lang="ko">개인정보 처리</span><span lang="en">Privacy</span></a>
+    </div>
+  </div>
+</footer>
+<dialog id="res-dialog" aria-labelledby="res-h">
+  <form method="dialog">
+    <h2 id="res-h"><span lang="ko">거주 국가를 알려 주세요</span><span lang="en">Where do you live?</span></h2>
+    <p class="note"><span lang="ko">지역마다 볼 수 있는 내용이 다릅니다. 고른 나라는 이 기기의 쿠키(wf_res)에 나라 기호만 남습니다. 접속 위치와 신고 국가가 다르면 더 좁은 쪽 판을 보여 드립니다.</span><span lang="en">What you can see depends on where you live. Your choice is kept only as a country code in a cookie (wf_res) on this device. If your network location and your answer differ, the narrower edition is shown.</span></p>
+    <label for="res-sel" class="note"><span lang="ko">거주 국가</span><span lang="en">Country of residence</span></label>
+    <select id="res-sel" required><option value="">—</option><option value="KR">KR · 대한민국 / Korea</option><option value="US">US · 미국 / United States</option><option value="GB">GB · 영국 / United Kingdom</option><option value="DE">DE · 독일 / Germany</option><option value="FR">FR · 프랑스 / France</option><option value="NL">NL · 네덜란드 / Netherlands</option><option value="IE">IE · 아일랜드 / Ireland</option><option value="ES">ES · 스페인 / Spain</option><option value="IT">IT · 이탈리아 / Italy</option><option value="SE">SE · 스웨덴 / Sweden</option><option value="CH">CH · 스위스 / Switzerland</option><option value="NO">NO · 노르웨이 / Norway</option><option value="SG">SG · 싱가포르 / Singapore</option><option value="JP">JP · 일본 / Japan</option><option value="HK">HK · 홍콩 / Hong Kong</option><option value="TW">TW · 대만 / Taiwan</option><option value="AU">AU · 호주 / Australia</option><option value="CA">CA · 캐나다 / Canada</option><option value="ZZ">ZZ · 그 밖의 나라 / Other</option></select>
+    <div class="row"><button class="btn" value="later" type="submit"><span lang="ko">나중에</span><span lang="en">Later</span></button><button class="btn primary" value="save" type="submit" id="res-save"><span lang="ko">저장</span><span lang="en">Save</span></button></div>
+  </form>
+</dialog>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

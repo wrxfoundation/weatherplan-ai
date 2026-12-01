@@ -282,3 +282,56 @@ weather-form/
 ```
 
 조사 노트의 숫자 · 날짜는 2026-11-30 기준이고, 원문 차단이 많다. 대외 문구에 인용하기 전에 원출처를 다시 연다.
+
+---
+
+## 15. 1차 빌드 기록(12/1)
+
+5절 표 8개를 만들었다. 묶음: `node tools/build.js` → 시험 31개 → 빌드 관문 → `dist/weather-form.zip`(Vercel zip Redeploy 용, `dist/` 는 커밋하지 않음). 배포는 하지 않았다.
+
+### 구조 · 실행
+
+```
+public/         index · scorecard · registry · archive · plans · terms · privacy(.html) + assets/app.css · app.js
+api/            today · registry · scorecard · archive · plans · session · checkout(501 자리) · admin(내부판 열쇠)
+lib/            config(설정값 한 곳) · copy(면책 · 고정 문구) · region(지역판) · views(요금제 · 지역 걸름) · scoring · canon(지문)
+                http(모든 응답에 disclaimer + 닫힌 판 응답에 예측시장 낱말이 섞이면 응답 자체를 막음) · admin · ledger(자리) · adapter/
+data/sample/    예시 자료(tools/make-sample.js · 고정 씨앗 · KNYC 하나)
+tools/          pages.js(HTML 틀) · make-sample.js · gate.js · build.js · serve.js(로컬)
+test/           node:test
+```
+
+- `npm run dev` → http://localhost:3000 (`DEV_IP_COUNTRY=KR` 처럼 지역 흉내). `npm test` · `npm run gate` · `npm run build`.
+- **Next.js 로 가지 않은 이유**: 운용현황판과 같은 정적 HTML + 서버리스 구조라 `edition.js` 방식(서버 걸름) · zip 재배포 · 의존성 0 을 그대로 쓴다. 화면 7개에 빌드 단계를 더할 이유가 없고, 빌드 관문이 정적 파일 전체와 모든 응답을 그대로 검사할 수 있다.
+- 빌드 관문은 `PUBLIC_BAN` 방식을 Node 로 옮겼다(처리기를 직접 불러 응답까지 검사하려고). 판 2 × 계약층 on/off × 지역 신호 9 · 미리보기 요금제 4 × 지역 5 → 응답 421개 + 정적 파일 9개.
+
+### 환경변수(이름만 — 값은 Vercel 에서)
+
+| 이름 | 기본 | 뜻 |
+|---|---|---|
+| `EDITION` | `internal` | `internal` = 0단계 내부판(관리자만, `?as=` · `?region=` 미리보기, 「(안)」 표시) / `public` = 1단계 무료판 |
+| `ADMIN_PASSWORD` | 없음 | **비밀값.** 없으면 내부판은 아무도 못 연다 |
+| `BRAND_NAME` · `OPERATOR` | 빈 값 | 빈 값이면 「(이름 미정)」 · 「운영 법인 확정 전」 |
+| `PLANS_JSON` · `PLANS_FINAL` | README 4절 (안) | 가격 한 곳. `PLANS_FINAL=1` 이면 내부판 「(안)」을 뗀다 |
+| `CONTRACT_LAYER` | `off` | 켜도 `region=US` 응답에만 계약 칸 |
+| `KR_DEGREE_DAY` | `off` | 1차에는 도일 화면이 없다(자리만) |
+| `DATA_ADAPTER` · `LEDGER_ADAPTER` | `sample` · `none` | 실제 어댑터는 같은 메서드로 채운다(`lib/adapter/index.js` 머리 주석) |
+| `REGION_PRECEDENCE` | `KR,SG,EU,OTHER,US` | 두 신호가 다를 때 더 엄격한 판 |
+| `FREE_CITY_LIMIT` · `FREE_CITIES` · `FREE_DELAY_HOURS` | 3 · 빈 값 · 6 | 무료판 걸름 |
+| `VERIFY_GRACE_HOURS` | 12 | 대상일이 끝난 뒤 이 시간 안에 채점이 없으면 관문 8 실패(「빠짐」) |
+
+### 정하면서 고른 것(4절 밖 · 되돌리기 쉬운 것)
+
+- **지역 판정**: 둘 중 하나라도 KR → 한국판. 그 밖에는 두 신호 가운데 더 엄격한 판이라 US 판은 두 신호가 모두 US(또는 신고 없음)일 때만. 신호가 없으면 OTHER. 1차는 계정이 없어서 「가입 때 거주국 신고」를 **첫 방문 창 → 쿠키 `wf_res`(나라 기호만)** 로 대신했다.
+- **무료판 발행 기록**: 지문은 발행 즉시 보이고, 구간 확률은 채점이 끝난 뒤에 연다(아카이브로 3개 도시 걸름을 우회하지 못하게). 열린 행은 브라우저에서 지문을 다시 계산해 볼 수 있다.
+- **「그 밖」 구간**: PRD 예시 카드(12/2)는 그대로 「그 밖 13%」. 그런데 「그 밖」은 양쪽 끝이 섞여 순서가 없어서 RPS · 평균 오차를 계산하지 않는다(null, 화면 「—」). 지난 예시 발행은 「41°F 이하 · 50°F 이상」처럼 순서 있는 끝 구간을 쓴다. **실제 발행은 순서 있는 끝 구간을 권한다**(RPS 를 낼 수 있게) — 서우 확인 필요.
+- **색**: README 의 밝은 화면 제안값 가운데 금색 `#9A6B12`(4.40:1)과 시안 `#0E7C8C`(회색 카드 위 4.36:1)가 AA 4.5:1 에 못 미쳐 `#8A5F0F` · `#0B6F7E` 로 바꿨다. 어두운 화면 `--faint` 는 글자에 쓰지 않는다(시험이 확인).
+- **계약 연결 예시 1줄**: Kalshi · KXHIGHNY(research/market.md (B) NHIGH 약관). 정산 출처가 TWC 로 바뀌었다는 보도가 있어 `verified_at: null` · 「대조 전」으로 둔다. 기본 꺼짐.
+- **발행 시각 표기**: 정의의 지방표준시로(뉴욕 = EST). PRD 의 「ET」 대신 서머타임과 헷갈리지 않게 EST.
+- 예시 자료의 성적은 일부러 섞었다: 리드타임 1 · 2 · 5일은 기준선보다 낫고 3 · 7 · 10일은 못하다(10일은 표본 19 → 「표본 적음」). 4주 연속 규칙은 시험으로만 확인했고 예시 자료에서는 멈춘 칸이 없다.
+
+### 2단계로 넘긴 것 · 서우 확인
+
+- 남은 4절 항목(이름 · 운영 법인 · 가격 확정 · 결제 수단 · 지역 판정 기준 · 지점 20곳 · 공개 기록 방식 · 출처 표기)은 모두 설정값으로만 두었다.
+- 약관 「책임의 범위」 · 개인정보 처리 주체는 자리만(변호사 검토 뒤).
+- 계약 연결 층의 「하루 2회 규칙 대조 · 24시간 안 표시」는 계약 연결 층을 열 때 만든다.

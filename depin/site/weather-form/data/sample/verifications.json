@@ -1,0 +1,3012 @@
+[
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261001T2300Z_L1",
+  "observed": 63,
+  "observed_source": "NWS CLI",
+  "brier": 0.1785,
+  "rps": 0.2381,
+  "abs_error": 2.9865,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261001T2300Z_L2",
+  "observed": 58,
+  "observed_source": "NWS CLI",
+  "brier": 0.1119,
+  "rps": 0.0761,
+  "abs_error": 1.6429,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261001T2300Z_L3",
+  "observed": 52,
+  "observed_source": "NWS CLI",
+  "brier": 0.1249,
+  "rps": 0.0849,
+  "abs_error": 0.6667,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261001T2300Z_L5",
+  "observed": 61,
+  "observed_source": "NWS CLI",
+  "brier": 0.1455,
+  "rps": 0.1464,
+  "abs_error": 2.8333,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261001T2300Z_L7",
+  "observed": 66,
+  "observed_source": "NWS CLI",
+  "brier": 0.1909,
+  "rps": 0.4833,
+  "abs_error": 6.9615,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261002T2300Z_L1",
+  "observed": 58,
+  "observed_source": "NWS CLI",
+  "brier": 0.1024,
+  "rps": 0.0668,
+  "abs_error": 0.6714,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261002T2300Z_L2",
+  "observed": 52,
+  "observed_source": "NWS CLI",
+  "brier": 0.1403,
+  "rps": 0.1481,
+  "abs_error": 3.0172,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261002T2300Z_L3",
+  "observed": 53,
+  "observed_source": "NWS CLI",
+  "brier": 0.1119,
+  "rps": 0.1738,
+  "abs_error": 5.5,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261002T2300Z_L5",
+  "observed": 63,
+  "observed_source": "NWS CLI",
+  "brier": 0.1482,
+  "rps": 0.1821,
+  "abs_error": 2.6176,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261002T2300Z_L7",
+  "observed": 69,
+  "observed_source": "NWS CLI",
+  "brier": 0.1215,
+  "rps": 0.085,
+  "abs_error": 1.74,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261003T2300Z_L1",
+  "observed": 52,
+  "observed_source": "NWS CLI",
+  "brier": 0.1389,
+  "rps": 0.1329,
+  "abs_error": 1.7105,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261003T2300Z_L2",
+  "observed": 53,
+  "observed_source": "NWS CLI",
+  "brier": 0.1228,
+  "rps": 0.1039,
+  "abs_error": 1.3,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261003T2300Z_L3",
+  "observed": 61,
+  "observed_source": "NWS CLI",
+  "brier": 0.1269,
+  "rps": 0.0953,
+  "abs_error": 1.98,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261003T2300Z_L5",
+  "observed": 66,
+  "observed_source": "NWS CLI",
+  "brier": 0.1533,
+  "rps": 0.1656,
+  "abs_error": 3.3824,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261003T2300Z_L7",
+  "observed": 67,
+  "observed_source": "NWS CLI",
+  "brier": 0.1497,
+  "rps": 0.2594,
+  "abs_error": 8.537,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261004T2300Z_L1",
+  "observed": 53,
+  "observed_source": "NWS CLI",
+  "brier": 0.1824,
+  "rps": 0.2473,
+  "abs_error": 3.0789,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261004T2300Z_L2",
+  "observed": 61,
+  "observed_source": "NWS CLI",
+  "brier": 0.1436,
+  "rps": 0.1535,
+  "abs_error": 2.0862,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261004T2300Z_L3",
+  "observed": 63,
+  "observed_source": "NWS CLI",
+  "brier": 0.1316,
+  "rps": 0.1212,
+  "abs_error": 2.54,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261004T2300Z_L5",
+  "observed": 69,
+  "observed_source": "NWS CLI",
+  "brier": 0.1481,
+  "rps": 0.1506,
+  "abs_error": 2.0294,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261004T2300Z_L7",
+  "observed": 64,
+  "observed_source": "NWS CLI",
+  "brier": 0.1143,
+  "rps": 0.0686,
+  "abs_error": 1.0385,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261005T2300Z_L1",
+  "observed": 61,
+  "observed_source": "NWS CLI",
+  "brier": 0.0957,
+  "rps": 0.0548,
+  "abs_error": 0.3286,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261005T2300Z_L2",
+  "observed": 63,
+  "observed_source": "NWS CLI",
+  "brier": 0.1059,
+  "rps": 0.0569,
+  "abs_error": 0.5345,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261005T2300Z_L3",
+  "observed": 66,
+  "observed_source": "NWS CLI",
+  "brier": 0.1545,
+  "rps": 0.2262,
+  "abs_error": 4.22,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261005T2300Z_L5",
+  "observed": 67,
+  "observed_source": "NWS CLI",
+  "brier": 0.1494,
+  "rps": 0.1598,
+  "abs_error": 2.2647,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261005T2300Z_L7",
+  "observed": 68,
+  "observed_source": "NWS CLI",
+  "brier": 0.153,
+  "rps": 0.2717,
+  "abs_error": 3.6852,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261006T2300Z_L1",
+  "observed": 63,
+  "observed_source": "NWS CLI",
+  "brier": 0.1453,
+  "rps": 0.142,
+  "abs_error": 2.8158,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261006T2300Z_L2",
+  "observed": 66,
+  "observed_source": "NWS CLI",
+  "brier": 0.1031,
+  "rps": 0.0589,
+  "abs_error": 0.0333,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261006T2300Z_L3",
+  "observed": 69,
+  "observed_source": "NWS CLI",
+  "brier": 0.1446,
+  "rps": 0.2658,
+  "abs_error": 4.7,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261006T2300Z_L5",
+  "observed": 64,
+  "observed_source": "NWS CLI",
+  "brier": 0.1349,
+  "rps": 0.3101,
+  "abs_error": 7.6176,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261006T2300Z_L7",
+  "observed": 65,
+  "observed_source": "NWS CLI",
+  "brier": 0.1422,
+  "rps": 0.1646,
+  "abs_error": 3.2692,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261007T2300Z_L1",
+  "observed": 66,
+  "observed_source": "NWS CLI",
+  "brier": 0.1095,
+  "rps": 0.076,
+  "abs_error": 0.8784,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261007T2300Z_L2",
+  "observed": 69,
+  "observed_source": "NWS CLI",
+  "brier": 0.1113,
+  "rps": 0.0674,
+  "abs_error": 0.3571,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261007T2300Z_L3",
+  "observed": 67,
+  "observed_source": "NWS CLI",
+  "brier": 0.1636,
+  "rps": 0.3483,
+  "abs_error": 4.6739,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261007T2300Z_L5",
+  "observed": 68,
+  "observed_source": "NWS CLI",
+  "brier": 0.0961,
+  "rps": 0.1838,
+  "abs_error": 6.7353,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261007T2300Z_L7",
+  "observed": 58,
+  "observed_source": "NWS CLI",
+  "brier": 0.1414,
+  "rps": 0.1554,
+  "abs_error": 3.18,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261008T2300Z_L1",
+  "observed": 69,
+  "observed_source": "NWS CLI",
+  "brier": 0.0922,
+  "rps": 0.0489,
+  "abs_error": 0.1111,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261008T2300Z_L2",
+  "observed": 67,
+  "observed_source": "NWS CLI",
+  "brier": 0.1126,
+  "rps": 0.0772,
+  "abs_error": 0.7069,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261008T2300Z_L3",
+  "observed": 64,
+  "observed_source": "NWS CLI",
+  "brier": 0.1325,
+  "rps": 0.2257,
+  "abs_error": 7.22,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261008T2300Z_L5",
+  "observed": 65,
+  "observed_source": "NWS CLI",
+  "brier": 0.11,
+  "rps": 0.2232,
+  "abs_error": 4.3889,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261008T2300Z_L7",
+  "observed": 62,
+  "observed_source": "NWS CLI",
+  "brier": 0.1655,
+  "rps": 0.3246,
+  "abs_error": 4.2692,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261009T2300Z_L1",
+  "observed": 67,
+  "observed_source": "NWS CLI",
+  "brier": 0.0895,
+  "rps": 0.048,
+  "abs_error": 0.1216,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261009T2300Z_L2",
+  "observed": 64,
+  "observed_source": "NWS CLI",
+  "brier": 0.1228,
+  "rps": 0.1039,
+  "abs_error": 2.3,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261009T2300Z_L3",
+  "observed": 68,
+  "observed_source": "NWS CLI",
+  "brier": 0.1875,
+  "rps": 0.4957,
+  "abs_error": 7.25,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261009T2300Z_L5",
+  "observed": 58,
+  "observed_source": "NWS CLI",
+  "brier": 0.1453,
+  "rps": 0.1497,
+  "abs_error": 1.9444,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261009T2300Z_L7",
+  "observed": 64,
+  "observed_source": "NWS CLI",
+  "brier": 0.1614,
+  "rps": 0.3153,
+  "abs_error": 6.25,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261010T2300Z_L1",
+  "observed": 64,
+  "observed_source": "NWS CLI",
+  "brier": 0.0957,
+  "rps": 0.0548,
+  "abs_error": 1.3286,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261010T2300Z_L2",
+  "observed": 68,
+  "observed_source": "NWS CLI",
+  "brier": 0.117,
+  "rps": 0.0881,
+  "abs_error": 0.9828,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261010T2300Z_L3",
+  "observed": 65,
+  "observed_source": "NWS CLI",
+  "brier": 0.1165,
+  "rps": 0.0705,
+  "abs_error": 0.06,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261010T2300Z_L5",
+  "observed": 62,
+  "observed_source": "NWS CLI",
+  "brier": 0.1014,
+  "rps": 0.1986,
+  "abs_error": 2.9706,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261010T2300Z_L7",
+  "observed": 68,
+  "observed_source": "NWS CLI",
+  "brier": 0.1371,
+  "rps": 0.2227,
+  "abs_error": 3.1154,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261011T2300Z_L1",
+  "observed": 68,
+  "observed_source": "NWS CLI",
+  "brier": 0.1358,
+  "rps": 0.123,
+  "abs_error": 2.5769,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261011T2300Z_L2",
+  "observed": 65,
+  "observed_source": "NWS CLI",
+  "brier": 0.1522,
+  "rps": 0.1821,
+  "abs_error": 2.5,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261011T2300Z_L3",
+  "observed": 58,
+  "observed_source": "NWS CLI",
+  "brier": 0.1237,
+  "rps": 0.0894,
+  "abs_error": 0.7609,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261011T2300Z_L5",
+  "observed": 64,
+  "observed_source": "NWS CLI",
+  "brier": 0.1129,
+  "rps": 0.2316,
+  "abs_error": 3.5,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261011T2300Z_L7",
+  "observed": 66,
+  "observed_source": "NWS CLI",
+  "brier": 0.1103,
+  "rps": 0.0636,
+  "abs_error": 0.6852,
+  "backfilled": true,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261012T2300Z_L1",
+  "observed": 65,
+  "observed_source": "NWS CLI",
+  "brier": 0.1358,
+  "rps": 0.123,
+  "abs_error": 2.5769,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261012T2300Z_L2",
+  "observed": 58,
+  "observed_source": "NWS CLI",
+  "brier": 0.116,
+  "rps": 0.0845,
+  "abs_error": 1.9,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261012T2300Z_L3",
+  "observed": 62,
+  "observed_source": "NWS CLI",
+  "brier": 0.1159,
+  "rps": 0.0697,
+  "abs_error": 0.78,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261012T2300Z_L5",
+  "observed": 68,
+  "observed_source": "NWS CLI",
+  "brier": 0.1281,
+  "rps": 0.2836,
+  "abs_error": 4.2647,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261012T2300Z_L7",
+  "observed": 64,
+  "observed_source": "NWS CLI",
+  "brier": 0.1584,
+  "rps": 0.2986,
+  "abs_error": 4.02,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261013T2300Z_L1",
+  "observed": 58,
+  "observed_source": "NWS CLI",
+  "brier": 0.0885,
+  "rps": 0.0453,
+  "abs_error": 0.9595,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261013T2300Z_L2",
+  "observed": 62,
+  "observed_source": "NWS CLI",
+  "brier": 0.1038,
+  "rps": 0.0584,
+  "abs_error": 0.9667,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261013T2300Z_L3",
+  "observed": 64,
+  "observed_source": "NWS CLI",
+  "brier": 0.144,
+  "rps": 0.1785,
+  "abs_error": 3.5,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261013T2300Z_L5",
+  "observed": 66,
+  "observed_source": "NWS CLI",
+  "brier": 0.1605,
+  "rps": 0.2474,
+  "abs_error": 4.7222,
+  "backfilled": true,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261013T2300Z_L7",
+  "observed": 69,
+  "observed_source": "NWS CLI",
+  "brier": 0.1436,
+  "rps": 0.2396,
+  "abs_error": 8.3148,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261014T2300Z_L1",
+  "observed": 62,
+  "observed_source": "NWS CLI",
+  "brier": 0.0861,
+  "rps": 0.044,
+  "abs_error": 0.0263,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261014T2300Z_L2",
+  "observed": 64,
+  "observed_source": "NWS CLI",
+  "brier": 0.117,
+  "rps": 0.0881,
+  "abs_error": 0.9828,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261014T2300Z_L3",
+  "observed": 68,
+  "observed_source": "NWS CLI",
+  "brier": 0.1369,
+  "rps": 0.1559,
+  "abs_error": 2.2273,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261014T2300Z_L5",
+  "observed": 64,
+  "observed_source": "NWS CLI",
+  "brier": 0.1562,
+  "rps": 0.2316,
+  "abs_error": 4.5,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261014T2300Z_L7",
+  "observed": 60,
+  "observed_source": "NWS CLI",
+  "brier": 0.14,
+  "rps": 0.2338,
+  "abs_error": 5.2692,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261015T2300Z_L1",
+  "observed": 64,
+  "observed_source": "NWS CLI",
+  "brier": 0.0877,
+  "rps": 0.042,
+  "abs_error": 0.6351,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261015T2300Z_L2",
+  "observed": 68,
+  "observed_source": "NWS CLI",
+  "brier": 0.1149,
+  "rps": 0.079,
+  "abs_error": 0.7759,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261015T2300Z_L3",
+  "observed": 66,
+  "observed_source": "NWS CLI",
+  "brier": 0.1344,
+  "rps": 0.1359,
+  "abs_error": 1.8333,
+  "backfilled": true,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261015T2300Z_L5",
+  "observed": 69,
+  "observed_source": "NWS CLI",
+  "brier": 0.1476,
+  "rps": 0.1447,
+  "abs_error": 1.8333,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261015T2300Z_L7",
+  "observed": 60,
+  "observed_source": "NWS CLI",
+  "brier": 0.1655,
+  "rps": 0.3246,
+  "abs_error": 8.2692,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261016T2300Z_L1",
+  "observed": 68,
+  "observed_source": "NWS CLI",
+  "brier": 0.0968,
+  "rps": 0.0577,
+  "abs_error": 1.4429,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261016T2300Z_L2",
+  "observed": 66,
+  "observed_source": "NWS CLI",
+  "brier": 0.1318,
+  "rps": 0.1363,
+  "abs_error": 1.8571,
+  "backfilled": true,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261016T2300Z_L3",
+  "observed": 64,
+  "observed_source": "NWS CLI",
+  "brier": 0.1175,
+  "rps": 0.0722,
+  "abs_error": 0.25,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261016T2300Z_L5",
+  "observed": 60,
+  "observed_source": "NWS CLI",
+  "brier": 0.1353,
+  "rps": 0.0977,
+  "abs_error": 0.0556,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261016T2300Z_L7",
+  "observed": 55,
+  "observed_source": "NWS CLI",
+  "brier": 0.1462,
+  "rps": 0.1688,
+  "abs_error": 2.3462,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261017T2300Z_L1",
+  "observed": 66,
+  "observed_source": "NWS CLI",
+  "brier": 0.1628,
+  "rps": 0.2044,
+  "abs_error": 2.6143,
+  "backfilled": true,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261017T2300Z_L2",
+  "observed": 64,
+  "observed_source": "NWS CLI",
+  "brier": 0.1335,
+  "rps": 0.1322,
+  "abs_error": 2.7667,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261017T2300Z_L3",
+  "observed": 69,
+  "observed_source": "NWS CLI",
+  "brier": 0.1174,
+  "rps": 0.077,
+  "abs_error": 1.25,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261017T2300Z_L5",
+  "observed": 60,
+  "observed_source": "NWS CLI",
+  "brier": 0.1129,
+  "rps": 0.2316,
+  "abs_error": 3.5,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261017T2300Z_L7",
+  "observed": 52,
+  "observed_source": "NWS CLI",
+  "brier": 0.1595,
+  "rps": 0.2933,
+  "abs_error": 5.9074,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261018T2300Z_L1",
+  "observed": 64,
+  "observed_source": "NWS CLI",
+  "brier": 0.1016,
+  "rps": 0.0668,
+  "abs_error": 1.6714,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261018T2300Z_L2",
+  "observed": 69,
+  "observed_source": "NWS CLI",
+  "brier": 0.1522,
+  "rps": 0.1891,
+  "abs_error": 2.5714,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261018T2300Z_L3",
+  "observed": 60,
+  "observed_source": "NWS CLI",
+  "brier": 0.1823,
+  "rps": 0.4404,
+  "abs_error": 10.62,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261018T2300Z_L5",
+  "observed": 55,
+  "observed_source": "NWS CLI",
+  "brier": 0.1414,
+  "rps": 0.1146,
+  "abs_error": 1.9706,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261018T2300Z_L7",
+  "observed": 61,
+  "observed_source": "NWS CLI",
+  "brier": 0.153,
+  "rps": 0.2717,
+  "abs_error": 8.6852,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261019T2300Z_L1",
+  "observed": 69,
+  "observed_source": "NWS CLI",
+  "brier": 0.1191,
+  "rps": 0.0907,
+  "abs_error": 2.1316,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261019T2300Z_L2",
+  "observed": 60,
+  "observed_source": "NWS CLI",
+  "brier": 0.1452,
+  "rps": 0.1721,
+  "abs_error": 2.3571,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261019T2300Z_L3",
+  "observed": 60,
+  "observed_source": "NWS CLI",
+  "brier": 0.1145,
+  "rps": 0.0702,
+  "abs_error": 0.22,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261019T2300Z_L5",
+  "observed": 52,
+  "observed_source": "NWS CLI",
+  "brier": 0.1442,
+  "rps": 0.1207,
+  "abs_error": 1.1667,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261019T2300Z_L7",
+  "observed": 63,
+  "observed_source": "NWS CLI",
+  "brier": 0.179,
+  "rps": 0.3991,
+  "abs_error": 5.1154,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261020T2300Z_L1",
+  "observed": 60,
+  "observed_source": "NWS CLI",
+  "brier": 0.1983,
+  "rps": 0.3437,
+  "abs_error": 4.0556,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261020T2300Z_L2",
+  "observed": 60,
+  "observed_source": "NWS CLI",
+  "brier": 0.1113,
+  "rps": 0.0674,
+  "abs_error": 1.3571,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261020T2300Z_L3",
+  "observed": 55,
+  "observed_source": "NWS CLI",
+  "brier": 0.1203,
+  "rps": 0.1934,
+  "abs_error": 3.7609,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261020T2300Z_L5",
+  "observed": 61,
+  "observed_source": "NWS CLI",
+  "brier": 0.1452,
+  "rps": 0.1533,
+  "abs_error": 3.0294,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261020T2300Z_L7",
+  "observed": 63,
+  "observed_source": "NWS CLI",
+  "brier": 0.1122,
+  "rps": 0.0726,
+  "abs_error": 1.2692,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261021T2300Z_L1",
+  "observed": 60,
+  "observed_source": "NWS CLI",
+  "brier": 0.1417,
+  "rps": 0.1376,
+  "abs_error": 1.7632,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261021T2300Z_L2",
+  "observed": 55,
+  "observed_source": "NWS CLI",
+  "brier": 0.1228,
+  "rps": 0.1039,
+  "abs_error": 1.3,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261021T2300Z_L3",
+  "observed": 52,
+  "observed_source": "NWS CLI",
+  "brier": 0.1416,
+  "rps": 0.2532,
+  "abs_error": 3.54,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261021T2300Z_L5",
+  "observed": 63,
+  "observed_source": "NWS CLI",
+  "brier": 0.1562,
+  "rps": 0.2316,
+  "abs_error": 3.5,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261021T2300Z_L7",
+  "observed": 68,
+  "observed_source": "NWS CLI",
+  "brier": 0.1249,
+  "rps": 0.193,
+  "abs_error": 2.74,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261022T2300Z_L1",
+  "observed": 55,
+  "observed_source": "NWS CLI",
+  "brier": 0.1309,
+  "rps": 0.1177,
+  "abs_error": 1.527,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261022T2300Z_L2",
+  "observed": 52,
+  "observed_source": "NWS CLI",
+  "brier": 0.1492,
+  "rps": 0.1828,
+  "abs_error": 3.5,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261022T2300Z_L3",
+  "observed": 61,
+  "observed_source": "NWS CLI",
+  "brier": 0.1745,
+  "rps": 0.3982,
+  "abs_error": 5.22,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261022T2300Z_L5",
+  "observed": 63,
+  "observed_source": "NWS CLI",
+  "brier": 0.0961,
+  "rps": 0.1838,
+  "abs_error": 3.7353,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261022T2300Z_L7",
+  "observed": 58,
+  "observed_source": "NWS CLI",
+  "brier": 0.1181,
+  "rps": 0.0753,
+  "abs_error": 0.25,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261023T2300Z_L1",
+  "observed": 52,
+  "observed_source": "NWS CLI",
+  "brier": 0.188,
+  "rps": 0.2884,
+  "abs_error": 5.5,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261023T2300Z_L2",
+  "observed": 61,
+  "observed_source": "NWS CLI",
+  "brier": 0.1065,
+  "rps": 0.0588,
+  "abs_error": 0.1207,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261023T2300Z_L3",
+  "observed": 63,
+  "observed_source": "NWS CLI",
+  "brier": 0.1151,
+  "rps": 0.0692,
+  "abs_error": 0.46,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261023T2300Z_L5",
+  "observed": 68,
+  "observed_source": "NWS CLI",
+  "brier": 0.1572,
+  "rps": 0.3994,
+  "abs_error": 8.7222,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261023T2300Z_L7",
+  "observed": 66,
+  "observed_source": "NWS CLI",
+  "brier": 0.1523,
+  "rps": 0.2742,
+  "abs_error": 5.7308,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261024T2300Z_L1",
+  "observed": 61,
+  "observed_source": "NWS CLI",
+  "brier": 0.0847,
+  "rps": 0.0404,
+  "abs_error": 0.5,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261024T2300Z_L2",
+  "observed": 63,
+  "observed_source": "NWS CLI",
+  "brier": 0.1358,
+  "rps": 0.1873,
+  "abs_error": 7.569,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261024T2300Z_L3",
+  "observed": 63,
+  "observed_source": "NWS CLI",
+  "brier": 0.1204,
+  "rps": 0.0787,
+  "abs_error": 1.2391,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261024T2300Z_L5",
+  "observed": 58,
+  "observed_source": "NWS CLI",
+  "brier": 0.1014,
+  "rps": 0.1986,
+  "abs_error": 2.9706,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261024T2300Z_L7",
+  "observed": 60,
+  "observed_source": "NWS CLI",
+  "brier": 0.1182,
+  "rps": 0.073,
+  "abs_error": 1.26,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261025T2300Z_L1",
+  "observed": 63,
+  "observed_source": "NWS CLI",
+  "brier": 0.143,
+  "rps": 0.1358,
+  "abs_error": 1.7308,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261025T2300Z_L2",
+  "observed": 63,
+  "observed_source": "NWS CLI",
+  "brier": 0.1403,
+  "rps": 0.1481,
+  "abs_error": 2.0172,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261025T2300Z_L3",
+  "observed": 68,
+  "observed_source": "NWS CLI",
+  "brier": 0.1235,
+  "rps": 0.202,
+  "abs_error": 2.9167,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261025T2300Z_L5",
+  "observed": 66,
+  "observed_source": "NWS CLI",
+  "brier": 0.1129,
+  "rps": 0.2316,
+  "abs_error": 7.5,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261025T2300Z_L7",
+  "observed": 63,
+  "observed_source": "NWS CLI",
+  "brier": 0.1149,
+  "rps": 0.0777,
+  "abs_error": 1.42,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261026T2300Z_L1",
+  "observed": 63,
+  "observed_source": "NWS CLI",
+  "brier": 0.1652,
+  "rps": 0.2136,
+  "abs_error": 3.7286,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261026T2300Z_L2",
+  "observed": 68,
+  "observed_source": "NWS CLI",
+  "brier": 0.1292,
+  "rps": 0.1252,
+  "abs_error": 1.6724,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261026T2300Z_L3",
+  "observed": 58,
+  "observed_source": "NWS CLI",
+  "brier": 0.1486,
+  "rps": 0.1738,
+  "abs_error": 3.5,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261026T2300Z_L5",
+  "observed": 60,
+  "observed_source": "NWS CLI",
+  "brier": 0.1219,
+  "rps": 0.2653,
+  "abs_error": 4.0294,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261026T2300Z_L7",
+  "observed": 61,
+  "observed_source": "NWS CLI",
+  "brier": 0.1865,
+  "rps": 0.4645,
+  "abs_error": 5.86,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261027T2300Z_L1",
+  "observed": 68,
+  "observed_source": "NWS CLI",
+  "brier": 0.0847,
+  "rps": 0.0405,
+  "abs_error": 0.5526,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261027T2300Z_L2",
+  "observed": 58,
+  "observed_source": "NWS CLI",
+  "brier": 0.1235,
+  "rps": 0.1002,
+  "abs_error": 1.2333,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261027T2300Z_L3",
+  "observed": 66,
+  "observed_source": "NWS CLI",
+  "brier": 0.167,
+  "rps": 0.3587,
+  "abs_error": 7.7609,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261027T2300Z_L5",
+  "observed": 63,
+  "observed_source": "NWS CLI",
+  "brier": 0.1359,
+  "rps": 0.0962,
+  "abs_error": 0.6111,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261027T2300Z_L7",
+  "observed": 59,
+  "observed_source": "NWS CLI",
+  "brier": 0.1221,
+  "rps": 0.1864,
+  "abs_error": 11.66,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261028T2300Z_L1",
+  "observed": 58,
+  "observed_source": "NWS CLI",
+  "brier": 0.12,
+  "rps": 0.0928,
+  "abs_error": 1.1667,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261028T2300Z_L2",
+  "observed": 66,
+  "observed_source": "NWS CLI",
+  "brier": 0.1322,
+  "rps": 0.1821,
+  "abs_error": 2.5,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261028T2300Z_L3",
+  "observed": 60,
+  "observed_source": "NWS CLI",
+  "brier": 0.1507,
+  "rps": 0.2901,
+  "abs_error": 6,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261028T2300Z_L5",
+  "observed": 61,
+  "observed_source": "NWS CLI",
+  "brier": 0.1425,
+  "rps": 0.1282,
+  "abs_error": 1.3889,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261028T2300Z_L7",
+  "observed": 59,
+  "observed_source": "NWS CLI",
+  "brier": 0.1243,
+  "rps": 0.0953,
+  "abs_error": 2.0385,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261029T2300Z_L1",
+  "observed": 66,
+  "observed_source": "NWS CLI",
+  "brier": 0.0847,
+  "rps": 0.0406,
+  "abs_error": 0.3947,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261029T2300Z_L2",
+  "observed": 60,
+  "observed_source": "NWS CLI",
+  "brier": 0.1233,
+  "rps": 0.1038,
+  "abs_error": 1.3,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261029T2300Z_L3",
+  "observed": 63,
+  "observed_source": "NWS CLI",
+  "brier": 0.1208,
+  "rps": 0.1917,
+  "abs_error": 5.75,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261029T2300Z_L5",
+  "observed": 59,
+  "observed_source": "NWS CLI",
+  "brier": 0.1421,
+  "rps": 0.0993,
+  "abs_error": 0.1471,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261029T2300Z_L7",
+  "observed": 62,
+  "observed_source": "NWS CLI",
+  "brier": 0.1315,
+  "rps": 0.2047,
+  "abs_error": 6.8846,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261030T2300Z_L1",
+  "observed": 60,
+  "observed_source": "NWS CLI",
+  "brier": 0.1044,
+  "rps": 0.0697,
+  "abs_error": 1.7286,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261030T2300Z_L2",
+  "observed": 63,
+  "observed_source": "NWS CLI",
+  "brier": 0.1803,
+  "rps": 0.3121,
+  "abs_error": 4.0172,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261030T2300Z_L3",
+  "observed": 61,
+  "observed_source": "NWS CLI",
+  "brier": 0.1674,
+  "rps": 0.357,
+  "abs_error": 6.75,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261030T2300Z_L5",
+  "observed": 59,
+  "observed_source": "NWS CLI",
+  "brier": 0.0961,
+  "rps": 0.1838,
+  "abs_error": 3.7353,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261030T2300Z_L7",
+  "observed": 62,
+  "observed_source": "NWS CLI",
+  "brier": 0.14,
+  "rps": 0.2338,
+  "abs_error": 7.2692,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261031T2300Z_L1",
+  "observed": 63,
+  "observed_source": "NWS CLI",
+  "brier": 0.0861,
+  "rps": 0.044,
+  "abs_error": 0.9737,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261031T2300Z_L2",
+  "observed": 61,
+  "observed_source": "NWS CLI",
+  "brier": 0.1492,
+  "rps": 0.1828,
+  "abs_error": 2.5,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261031T2300Z_L3",
+  "observed": 59,
+  "observed_source": "NWS CLI",
+  "brier": 0.1507,
+  "rps": 0.2901,
+  "abs_error": 7,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261031T2300Z_L5",
+  "observed": 62,
+  "observed_source": "NWS CLI",
+  "brier": 0.1519,
+  "rps": 0.2013,
+  "abs_error": 3.9706,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261031T2300Z_L7",
+  "observed": 57,
+  "observed_source": "NWS CLI",
+  "brier": 0.1292,
+  "rps": 0.1136,
+  "abs_error": 1.4231,
+  "backfilled": true,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261101T2300Z_L1",
+  "observed": 61,
+  "observed_source": "NWS CLI",
+  "brier": 0.1016,
+  "rps": 0.0668,
+  "abs_error": 0.6714,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261101T2300Z_L2",
+  "observed": 59,
+  "observed_source": "NWS CLI",
+  "brier": 0.1335,
+  "rps": 0.1322,
+  "abs_error": 1.7667,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261101T2300Z_L3",
+  "observed": 59,
+  "observed_source": "NWS CLI",
+  "brier": 0.1281,
+  "rps": 0.1148,
+  "abs_error": 1.4167,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261101T2300Z_L5",
+  "observed": 62,
+  "observed_source": "NWS CLI",
+  "brier": 0.1072,
+  "rps": 0.2116,
+  "abs_error": 7.1667,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261101T2300Z_L7",
+  "observed": 57,
+  "observed_source": "NWS CLI",
+  "brier": 0.1293,
+  "rps": 0.1175,
+  "abs_error": 2.5,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261101T2300Z_L10",
+  "observed": 51,
+  "observed_source": "NWS CLI",
+  "brier": 0.114,
+  "rps": 0.2145,
+  "abs_error": 8.2,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261102T2300Z_L1",
+  "observed": 59,
+  "observed_source": "NWS CLI",
+  "brier": 0.1133,
+  "rps": 0.081,
+  "abs_error": 1.9737,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261102T2300Z_L2",
+  "observed": 59,
+  "observed_source": "NWS CLI",
+  "brier": 0.1333,
+  "rps": 0.1278,
+  "abs_error": 1.7,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261102T2300Z_L3",
+  "observed": 62,
+  "observed_source": "NWS CLI",
+  "brier": 0.1377,
+  "rps": 0.1483,
+  "abs_error": 2.02,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261102T2300Z_L5",
+  "observed": 57,
+  "observed_source": "NWS CLI",
+  "brier": 0.1661,
+  "rps": 0.4398,
+  "abs_error": 6.2647,
+  "backfilled": true,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261102T2300Z_L7",
+  "observed": 57,
+  "observed_source": "NWS CLI",
+  "brier": 0.1174,
+  "rps": 0.0698,
+  "abs_error": 0.02,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261102T2300Z_L10",
+  "observed": 56,
+  "observed_source": "NWS CLI",
+  "brier": 0.1288,
+  "rps": 0.0877,
+  "abs_error": 0.2,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261103T2300Z_L1",
+  "observed": 59,
+  "observed_source": "NWS CLI",
+  "brier": 0.1562,
+  "rps": 0.168,
+  "abs_error": 2.1216,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261103T2300Z_L2",
+  "observed": 62,
+  "observed_source": "NWS CLI",
+  "brier": 0.1028,
+  "rps": 0.0559,
+  "abs_error": 0.3,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261103T2300Z_L3",
+  "observed": 62,
+  "observed_source": "NWS CLI",
+  "brier": 0.1474,
+  "rps": 0.193,
+  "abs_error": 3.75,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261103T2300Z_L5",
+  "observed": 57,
+  "observed_source": "NWS CLI",
+  "brier": 0.1377,
+  "rps": 0.0957,
+  "abs_error": 0.0556,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261103T2300Z_L7",
+  "observed": 50,
+  "observed_source": "NWS CLI",
+  "brier": 0.1197,
+  "rps": 0.1767,
+  "abs_error": 2.5,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261103T2300Z_L10",
+  "observed": 55,
+  "observed_source": "NWS CLI",
+  "brier": 0.114,
+  "rps": 0.2145,
+  "abs_error": 6.2,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261104T2300Z_L1",
+  "observed": 62,
+  "observed_source": "NWS CLI",
+  "brier": 0.0847,
+  "rps": 0.0406,
+  "abs_error": 0.3947,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261104T2300Z_L2",
+  "observed": 62,
+  "observed_source": "NWS CLI",
+  "brier": 0.1036,
+  "rps": 0.0566,
+  "abs_error": 0.8333,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261104T2300Z_L3",
+  "observed": 57,
+  "observed_source": "NWS CLI",
+  "brier": 0.1671,
+  "rps": 0.3651,
+  "abs_error": 6.8478,
+  "backfilled": true,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261104T2300Z_L5",
+  "observed": 57,
+  "observed_source": "NWS CLI",
+  "brier": 0.1481,
+  "rps": 0.1506,
+  "abs_error": 2.0294,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261104T2300Z_L7",
+  "observed": 51,
+  "observed_source": "NWS CLI",
+  "brier": 0.118,
+  "rps": 0.0714,
+  "abs_error": 0.18,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261104T2300Z_L10",
+  "observed": 57,
+  "observed_source": "NWS CLI",
+  "brier": 0.1449,
+  "rps": 0.1768,
+  "abs_error": 2.5,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261105T2300Z_L1",
+  "observed": 62,
+  "observed_source": "NWS CLI",
+  "brier": 0.1095,
+  "rps": 0.076,
+  "abs_error": 0.8784,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261105T2300Z_L2",
+  "observed": 57,
+  "observed_source": "NWS CLI",
+  "brier": 0.1361,
+  "rps": 0.1415,
+  "abs_error": 2.9,
+  "backfilled": true,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261105T2300Z_L3",
+  "observed": 57,
+  "observed_source": "NWS CLI",
+  "brier": 0.1357,
+  "rps": 0.1379,
+  "abs_error": 1.8913,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261105T2300Z_L5",
+  "observed": 50,
+  "observed_source": "NWS CLI",
+  "brier": 0.1072,
+  "rps": 0.2154,
+  "abs_error": 3.2778,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261105T2300Z_L7",
+  "observed": 56,
+  "observed_source": "NWS CLI",
+  "brier": 0.1215,
+  "rps": 0.085,
+  "abs_error": 0.74,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261105T2300Z_L10",
+  "observed": 56,
+  "observed_source": "NWS CLI",
+  "brier": 0.1381,
+  "rps": 0.295,
+  "abs_error": 6.2895,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261106T2300Z_L1",
+  "observed": 57,
+  "observed_source": "NWS CLI",
+  "brier": 0.0918,
+  "rps": 0.0514,
+  "abs_error": 1.2222,
+  "backfilled": true,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261106T2300Z_L2",
+  "observed": 57,
+  "observed_source": "NWS CLI",
+  "brier": 0.1203,
+  "rps": 0.0966,
+  "abs_error": 2.1667,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261106T2300Z_L3",
+  "observed": 57,
+  "observed_source": "NWS CLI",
+  "brier": 0.1325,
+  "rps": 0.2257,
+  "abs_error": 6.22,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261106T2300Z_L5",
+  "observed": 51,
+  "observed_source": "NWS CLI",
+  "brier": 0.1519,
+  "rps": 0.2013,
+  "abs_error": 2.9706,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261106T2300Z_L7",
+  "observed": 55,
+  "observed_source": "NWS CLI",
+  "brier": 0.1371,
+  "rps": 0.1387,
+  "abs_error": 1.8846,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261106T2300Z_L10",
+  "observed": 51,
+  "observed_source": "NWS CLI",
+  "brier": 0.161,
+  "rps": 0.2638,
+  "abs_error": 3.9,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261107T2300Z_L1",
+  "observed": 57,
+  "observed_source": "NWS CLI",
+  "brier": 0.0861,
+  "rps": 0.044,
+  "abs_error": 0.9737,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261107T2300Z_L2",
+  "observed": 57,
+  "observed_source": "NWS CLI",
+  "brier": 0.146,
+  "rps": 0.1692,
+  "abs_error": 3.2931,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261107T2300Z_L3",
+  "observed": 50,
+  "observed_source": "NWS CLI",
+  "brier": 0.1208,
+  "rps": 0.0757,
+  "abs_error": 1.25,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261107T2300Z_L5",
+  "observed": 56,
+  "observed_source": "NWS CLI",
+  "brier": 0.1129,
+  "rps": 0.2316,
+  "abs_error": 3.5,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261107T2300Z_L7",
+  "observed": 57,
+  "observed_source": "NWS CLI",
+  "brier": 0.1154,
+  "rps": 0.0782,
+  "abs_error": 0.5,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261107T2300Z_L10",
+  "observed": 48,
+  "observed_source": "NWS CLI",
+  "brier": 0.1168,
+  "rps": 0.2225,
+  "abs_error": 3.3,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261108T2300Z_L1",
+  "observed": 57,
+  "observed_source": "NWS CLI",
+  "brier": 0.0858,
+  "rps": 0.0409,
+  "abs_error": 0.2895,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261108T2300Z_L2",
+  "observed": 50,
+  "observed_source": "NWS CLI",
+  "brier": 0.1492,
+  "rps": 0.1828,
+  "abs_error": 2.5,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261108T2300Z_L3",
+  "observed": 51,
+  "observed_source": "NWS CLI",
+  "brier": 0.1205,
+  "rps": 0.0771,
+  "abs_error": 1.1522,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261108T2300Z_L5",
+  "observed": 55,
+  "observed_source": "NWS CLI",
+  "brier": 0.1517,
+  "rps": 0.1947,
+  "abs_error": 2.8529,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261108T2300Z_L7",
+  "observed": 56,
+  "observed_source": "NWS CLI",
+  "brier": 0.1524,
+  "rps": 0.2055,
+  "abs_error": 3.8846,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261108T2300Z_L10",
+  "observed": 38,
+  "observed_source": "NWS CLI",
+  "brier": 0.1482,
+  "rps": 0.1934,
+  "abs_error": 3.8158,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261109T2300Z_L1",
+  "observed": 50,
+  "observed_source": "NWS CLI",
+  "brier": 0.1217,
+  "rps": 0.0976,
+  "abs_error": 2.2368,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261109T2300Z_L2",
+  "observed": 51,
+  "observed_source": "NWS CLI",
+  "brier": 0.1928,
+  "rps": 0.4475,
+  "abs_error": 5.4333,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261109T2300Z_L3",
+  "observed": 56,
+  "observed_source": "NWS CLI",
+  "brier": 0.1238,
+  "rps": 0.0953,
+  "abs_error": 1.9167,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261109T2300Z_L5",
+  "observed": 57,
+  "observed_source": "NWS CLI",
+  "brier": 0.1614,
+  "rps": 0.2626,
+  "abs_error": 4.0294,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261109T2300Z_L7",
+  "observed": 51,
+  "observed_source": "NWS CLI",
+  "brier": 0.1908,
+  "rps": 0.4858,
+  "abs_error": 8.02,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261109T2300Z_L10",
+  "observed": 50,
+  "observed_source": "NWS CLI",
+  "brier": 0.1082,
+  "rps": 0.2001,
+  "abs_error": 7,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261110T2300Z_L1",
+  "observed": 51,
+  "observed_source": "NWS CLI",
+  "brier": 0.1988,
+  "rps": 0.342,
+  "abs_error": 4.0135,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261110T2300Z_L2",
+  "observed": 56,
+  "observed_source": "NWS CLI",
+  "brier": 0.11,
+  "rps": 0.0626,
+  "abs_error": 1.0714,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261110T2300Z_L3",
+  "observed": 55,
+  "observed_source": "NWS CLI",
+  "brier": 0.1354,
+  "rps": 0.2348,
+  "abs_error": 4.3333,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261110T2300Z_L5",
+  "observed": 56,
+  "observed_source": "NWS CLI",
+  "brier": 0.1429,
+  "rps": 0.1316,
+  "abs_error": 2.5,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261110T2300Z_L7",
+  "observed": 48,
+  "observed_source": "NWS CLI",
+  "brier": 0.1259,
+  "rps": 0.1097,
+  "abs_error": 2.3462,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261110T2300Z_L10",
+  "observed": 49,
+  "observed_source": "NWS CLI",
+  "brier": 0.1666,
+  "rps": 0.2973,
+  "abs_error": 4.3947,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261111T2300Z_L1",
+  "observed": 56,
+  "observed_source": "NWS CLI",
+  "brier": 0.1347,
+  "rps": 0.1246,
+  "abs_error": 1.6053,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261111T2300Z_L2",
+  "observed": 55,
+  "observed_source": "NWS CLI",
+  "brier": 0.1164,
+  "rps": 0.0869,
+  "abs_error": 0.9667,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261111T2300Z_L3",
+  "observed": 57,
+  "observed_source": "NWS CLI",
+  "brier": 0.1177,
+  "rps": 0.0719,
+  "abs_error": 0.8333,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261111T2300Z_L5",
+  "observed": 51,
+  "observed_source": "NWS CLI",
+  "brier": 0.1441,
+  "rps": 0.1024,
+  "abs_error": 1.5,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261111T2300Z_L7",
+  "observed": 38,
+  "observed_source": "NWS CLI",
+  "brier": 0.119,
+  "rps": 0.0895,
+  "abs_error": 1.8846,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261111T2300Z_L10",
+  "observed": 56,
+  "observed_source": "NWS CLI",
+  "brier": 0.1773,
+  "rps": 0.4785,
+  "abs_error": 9.5,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261112T2300Z_L1",
+  "observed": 55,
+  "observed_source": "NWS CLI",
+  "brier": 0.1024,
+  "rps": 0.0668,
+  "abs_error": 1.6714,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261112T2300Z_L2",
+  "observed": 57,
+  "observed_source": "NWS CLI",
+  "brier": 0.1065,
+  "rps": 0.0588,
+  "abs_error": 0.1207,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261112T2300Z_L3",
+  "observed": 56,
+  "observed_source": "NWS CLI",
+  "brier": 0.1204,
+  "rps": 0.0907,
+  "abs_error": 1.7609,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261112T2300Z_L5",
+  "observed": 48,
+  "observed_source": "NWS CLI",
+  "brier": 0.1042,
+  "rps": 0.2087,
+  "abs_error": 7.1667,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261112T2300Z_L7",
+  "observed": 50,
+  "observed_source": "NWS CLI",
+  "brier": 0.1714,
+  "rps": 0.3633,
+  "abs_error": 9.75,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261112T2300Z_L10",
+  "observed": 48,
+  "observed_source": "NWS CLI",
+  "brier": 0.1454,
+  "rps": 0.1547,
+  "abs_error": 3.1842,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261113T2300Z_L1",
+  "observed": 57,
+  "observed_source": "NWS CLI",
+  "brier": 0.1567,
+  "rps": 0.1659,
+  "abs_error": 3.0789,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261113T2300Z_L2",
+  "observed": 56,
+  "observed_source": "NWS CLI",
+  "brier": 0.1125,
+  "rps": 0.0713,
+  "abs_error": 0.569,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261113T2300Z_L3",
+  "observed": 51,
+  "observed_source": "NWS CLI",
+  "brier": 0.1602,
+  "rps": 0.332,
+  "abs_error": 4.5,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261113T2300Z_L5",
+  "observed": 38,
+  "observed_source": "NWS CLI",
+  "brier": 0.1455,
+  "rps": 0.3504,
+  "abs_error": 6.1667,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261113T2300Z_L7",
+  "observed": 49,
+  "observed_source": "NWS CLI",
+  "brier": 0.1867,
+  "rps": 0.4578,
+  "abs_error": 7.7308,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261113T2300Z_L10",
+  "observed": 47,
+  "observed_source": "NWS CLI",
+  "brier": 0.1352,
+  "rps": 0.1038,
+  "abs_error": 1.9,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261114T2300Z_L1",
+  "observed": 56,
+  "observed_source": "NWS CLI",
+  "brier": 0.1059,
+  "rps": 0.0713,
+  "abs_error": 0.7778,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261114T2300Z_L2",
+  "observed": 51,
+  "observed_source": "NWS CLI",
+  "brier": 0.1036,
+  "rps": 0.0566,
+  "abs_error": 0.1667,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261114T2300Z_L3",
+  "observed": 48,
+  "observed_source": "NWS CLI",
+  "brier": 0.1278,
+  "rps": 0.1062,
+  "abs_error": 2.22,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261114T2300Z_L5",
+  "observed": 50,
+  "observed_source": "NWS CLI",
+  "brier": 0.1519,
+  "rps": 0.2013,
+  "abs_error": 3.9706,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261114T2300Z_L7",
+  "observed": 56,
+  "observed_source": "NWS CLI",
+  "brier": 0.1371,
+  "rps": 0.2227,
+  "abs_error": 5.1154,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261114T2300Z_L10",
+  "observed": 44,
+  "observed_source": "NWS CLI",
+  "brier": 0.1482,
+  "rps": 0.3374,
+  "abs_error": 9.8158,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261115T2300Z_L1",
+  "observed": 51,
+  "observed_source": "NWS CLI",
+  "brier": 0.0885,
+  "rps": 0.0443,
+  "abs_error": 0.9054,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261115T2300Z_L2",
+  "observed": 48,
+  "observed_source": "NWS CLI",
+  "brier": 0.1433,
+  "rps": 0.2146,
+  "abs_error": 2.9286,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261115T2300Z_L3",
+  "observed": 38,
+  "observed_source": "NWS CLI",
+  "brier": 0.1244,
+  "rps": 0.1039,
+  "abs_error": 2.1667,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261115T2300Z_L5",
+  "observed": 49,
+  "observed_source": "NWS CLI",
+  "brier": 0.145,
+  "rps": 0.1587,
+  "abs_error": 3.1471,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261115T2300Z_L7",
+  "observed": 48,
+  "observed_source": "NWS CLI",
+  "brier": 0.183,
+  "rps": 0.4314,
+  "abs_error": 8.463,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261115T2300Z_L10",
+  "observed": 53,
+  "observed_source": "NWS CLI",
+  "brier": 0.1316,
+  "rps": 0.0881,
+  "abs_error": 0,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261116T2300Z_L1",
+  "observed": 48,
+  "observed_source": "NWS CLI",
+  "brier": 0.0877,
+  "rps": 0.042,
+  "abs_error": 0.3649,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261116T2300Z_L2",
+  "observed": 38,
+  "observed_source": "NWS CLI",
+  "brier": 0.1065,
+  "rps": 0.0588,
+  "abs_error": 0.8793,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261116T2300Z_L3",
+  "observed": 50,
+  "observed_source": "NWS CLI",
+  "brier": 0.1202,
+  "rps": 0.074,
+  "abs_error": 1.0833,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261116T2300Z_L5",
+  "observed": 56,
+  "observed_source": "NWS CLI",
+  "brier": 0.1452,
+  "rps": 0.1533,
+  "abs_error": 2.0294,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261116T2300Z_L7",
+  "observed": 47,
+  "observed_source": "NWS CLI",
+  "brier": 0.146,
+  "rps": 0.2535,
+  "abs_error": 6.5,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261116T2300Z_L10",
+  "observed": 55,
+  "observed_source": "NWS CLI",
+  "brier": 0.1294,
+  "rps": 0.0867,
+  "abs_error": 0.6,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261117T2300Z_L1",
+  "observed": 38,
+  "observed_source": "NWS CLI",
+  "brier": 0.1118,
+  "rps": 0.0821,
+  "abs_error": 1.9865,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261117T2300Z_L2",
+  "observed": 50,
+  "observed_source": "NWS CLI",
+  "brier": 0.1628,
+  "rps": 0.2715,
+  "abs_error": 3.5667,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261117T2300Z_L3",
+  "observed": 49,
+  "observed_source": "NWS CLI",
+  "brier": 0.1318,
+  "rps": 0.1212,
+  "abs_error": 1.54,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261117T2300Z_L5",
+  "observed": 48,
+  "observed_source": "NWS CLI",
+  "brier": 0.1386,
+  "rps": 0.1177,
+  "abs_error": 2.0556,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261117T2300Z_L7",
+  "observed": 44,
+  "observed_source": "NWS CLI",
+  "brier": 0.1293,
+  "rps": 0.1175,
+  "abs_error": 2.5,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261117T2300Z_L10",
+  "observed": 51,
+  "observed_source": "NWS CLI",
+  "brier": 0.1354,
+  "rps": 0.1027,
+  "abs_error": 1.8158,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261118T2300Z_L1",
+  "observed": 50,
+  "observed_source": "NWS CLI",
+  "brier": 0.1059,
+  "rps": 0.0713,
+  "abs_error": 0.7778,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261118T2300Z_L2",
+  "observed": 49,
+  "observed_source": "NWS CLI",
+  "brier": 0.1028,
+  "rps": 0.0559,
+  "abs_error": 0.7,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261118T2300Z_L3",
+  "observed": 56,
+  "observed_source": "NWS CLI",
+  "brier": 0.1206,
+  "rps": 0.0825,
+  "abs_error": 0.5,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261118T2300Z_L5",
+  "observed": 47,
+  "observed_source": "NWS CLI",
+  "brier": 0.1385,
+  "rps": 0.1013,
+  "abs_error": 1.0294,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261118T2300Z_L7",
+  "observed": 53,
+  "observed_source": "NWS CLI",
+  "brier": 0.1757,
+  "rps": 0.3775,
+  "abs_error": 6.8846,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261118T2300Z_L10",
+  "observed": 51,
+  "observed_source": "NWS CLI",
+  "brier": 0.1288,
+  "rps": 0.2597,
+  "abs_error": 8.8,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261119T2300Z_L1",
+  "observed": 49,
+  "observed_source": "NWS CLI",
+  "brier": 0.1309,
+  "rps": 0.1177,
+  "abs_error": 1.527,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261119T2300Z_L2",
+  "observed": 56,
+  "observed_source": "NWS CLI",
+  "brier": 0.1005,
+  "rps": 0.0536,
+  "abs_error": 0.5968,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261119T2300Z_L3",
+  "observed": 48,
+  "observed_source": "NWS CLI",
+  "brier": 0.1545,
+  "rps": 0.2262,
+  "abs_error": 4.22,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261119T2300Z_L5",
+  "observed": 44,
+  "observed_source": "NWS CLI",
+  "brier": 0.1219,
+  "rps": 0.2653,
+  "abs_error": 8.0294,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261119T2300Z_L7",
+  "observed": 55,
+  "observed_source": "NWS CLI",
+  "brier": 0.1557,
+  "rps": 0.2871,
+  "abs_error": 6.8846,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261119T2300Z_L10",
+  "observed": 44,
+  "observed_source": "NWS CLI",
+  "brier": 0.1198,
+  "rps": 0.2303,
+  "abs_error": 7.4,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261120T2300Z_L1",
+  "observed": 56,
+  "observed_source": "NWS CLI",
+  "brier": 0.0876,
+  "rps": 0.0417,
+  "abs_error": 0.527,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261120T2300Z_L2",
+  "observed": 48,
+  "observed_source": "NWS CLI",
+  "brier": 0.1026,
+  "rps": 0.0565,
+  "abs_error": 0.2333,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261120T2300Z_L3",
+  "observed": 47,
+  "observed_source": "NWS CLI",
+  "brier": 0.1178,
+  "rps": 0.0712,
+  "abs_error": 0.6667,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261120T2300Z_L5",
+  "observed": 53,
+  "observed_source": "NWS CLI",
+  "brier": 0.1362,
+  "rps": 0.0956,
+  "abs_error": 0.5,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261120T2300Z_L7",
+  "observed": 51,
+  "observed_source": "NWS CLI",
+  "brier": 0.1627,
+  "rps": 0.2535,
+  "abs_error": 3.5,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261121T2300Z_L1",
+  "observed": 48,
+  "observed_source": "NWS CLI",
+  "brier": 0.1309,
+  "rps": 0.1177,
+  "abs_error": 2.527,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261121T2300Z_L2",
+  "observed": 47,
+  "observed_source": "NWS CLI",
+  "brier": 0.1061,
+  "rps": 0.0635,
+  "abs_error": 1.2241,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261121T2300Z_L3",
+  "observed": 44,
+  "observed_source": "NWS CLI",
+  "brier": 0.1435,
+  "rps": 0.176,
+  "abs_error": 3.5,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261121T2300Z_L5",
+  "observed": 55,
+  "observed_source": "NWS CLI",
+  "brier": 0.1385,
+  "rps": 0.1173,
+  "abs_error": 0.9706,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261121T2300Z_L7",
+  "observed": 51,
+  "observed_source": "NWS CLI",
+  "brier": 0.1326,
+  "rps": 0.1257,
+  "abs_error": 2.6538,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261122T2300Z_L1",
+  "observed": 47,
+  "observed_source": "NWS CLI",
+  "brier": 0.0888,
+  "rps": 0.046,
+  "abs_error": 0.0135,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261122T2300Z_L2",
+  "observed": 44,
+  "observed_source": "NWS CLI",
+  "brier": 0.1065,
+  "rps": 0.0588,
+  "abs_error": 0.8793,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261122T2300Z_L3",
+  "observed": 53,
+  "observed_source": "NWS CLI",
+  "brier": 0.1235,
+  "rps": 0.202,
+  "abs_error": 3.9167,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261122T2300Z_L5",
+  "observed": 51,
+  "observed_source": "NWS CLI",
+  "brier": 0.1072,
+  "rps": 0.2154,
+  "abs_error": 4.2778,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261122T2300Z_L7",
+  "observed": 44,
+  "observed_source": "NWS CLI",
+  "brier": 0.1454,
+  "rps": 0.1782,
+  "abs_error": 3.5,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261123T2300Z_L1",
+  "observed": 44,
+  "observed_source": "NWS CLI",
+  "brier": 0.116,
+  "rps": 0.0873,
+  "abs_error": 1.0789,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261123T2300Z_L2",
+  "observed": 53,
+  "observed_source": "NWS CLI",
+  "brier": 0.1028,
+  "rps": 0.0555,
+  "abs_error": 0.5667,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261123T2300Z_L3",
+  "observed": 55,
+  "observed_source": "NWS CLI",
+  "brier": 0.1265,
+  "rps": 0.0985,
+  "abs_error": 2.06,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261123T2300Z_L5",
+  "observed": 51,
+  "observed_source": "NWS CLI",
+  "brier": 0.1014,
+  "rps": 0.1986,
+  "abs_error": 3.9706,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261124T2300Z_L1",
+  "observed": 53,
+  "observed_source": "NWS CLI",
+  "brier": 0.0853,
+  "rps": 0.042,
+  "abs_error": 0.8158,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261124T2300Z_L2",
+  "observed": 55,
+  "observed_source": "NWS CLI",
+  "brier": 0.105,
+  "rps": 0.0612,
+  "abs_error": 0.1667,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261124T2300Z_L3",
+  "observed": 51,
+  "observed_source": "NWS CLI",
+  "brier": 0.1357,
+  "rps": 0.1379,
+  "abs_error": 1.8913,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261124T2300Z_L5",
+  "observed": 44,
+  "observed_source": "NWS CLI",
+  "brier": 0.1014,
+  "rps": 0.1986,
+  "abs_error": 2.9706,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261125T2300Z_L1",
+  "observed": 55,
+  "observed_source": "NWS CLI",
+  "brier": 0.0853,
+  "rps": 0.042,
+  "abs_error": 0.8158,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261125T2300Z_L2",
+  "observed": 51,
+  "observed_source": "NWS CLI",
+  "brier": 0.1147,
+  "rps": 0.0754,
+  "abs_error": 1.6429,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261125T2300Z_L3",
+  "observed": 51,
+  "observed_source": "NWS CLI",
+  "brier": 0.1606,
+  "rps": 0.3285,
+  "abs_error": 5.4167,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261126T2300Z_L1",
+  "observed": 51,
+  "observed_source": "NWS CLI",
+  "brier": 0.1059,
+  "rps": 0.0713,
+  "abs_error": 1.7778,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261126T2300Z_L2",
+  "observed": 51,
+  "observed_source": "NWS CLI",
+  "brier": 0.1261,
+  "rps": 0.1115,
+  "abs_error": 1.4333,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261126T2300Z_L3",
+  "observed": 44,
+  "observed_source": "NWS CLI",
+  "brier": 0.1477,
+  "rps": 0.2759,
+  "abs_error": 3.8333,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261127T2300Z_L1",
+  "observed": 51,
+  "observed_source": "NWS CLI",
+  "brier": 0.0853,
+  "rps": 0.0402,
+  "abs_error": 0.5526,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261127T2300Z_L2",
+  "observed": 44,
+  "observed_source": "NWS CLI",
+  "brier": 0.1026,
+  "rps": 0.0605,
+  "abs_error": 0.1,
+  "backfilled": false,
+  "sample_data": true
+ },
+ {
+  "issuance_id": "iss_nyc-knyc-tmax-cli_20261128T2300Z_L1",
+  "observed": 44,
+  "observed_source": "NWS CLI",
+  "brier": 0.0944,
+  "rps": 0.0537,
+  "abs_error": 0.2714,
+  "backfilled": false,
+  "sample_data": true
+ }
+]
