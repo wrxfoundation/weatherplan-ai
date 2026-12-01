@@ -39,4 +39,4 @@ fs.mkdirSync(CHECK);
 execFileSync('unzip', ['-q', path.join(DIST, 'weather-form.zip'), '-d', CHECK]);
 step('묶음 연기 시험', process.execPath, [path.join('tools', 'smoke-bundle.js'), CHECK], INIT ? { SMOKE_FILE_PASSWORD: INIT } : {});
 fs.rmSync(CHECK, { recursive: true, force: true });
-console.log(JSON.stringify({ initial_password: INIT ? 'bundled (hash only)' : 'none — set ADMIN_PASSWORD on Vercel', out: path.relative(ROOT, path.join(DIST, 'weather-form.zip')), files: walk(OUT).length, bytes: fs.statSync(path.join(DIST, 'weather-form.zip')).size }));
+console.log(JSON.stringify({ initial_password: INIT ? 'bundled (hash only)' : 'none — open by default (ADMIN_LOCK off; set ADMIN_LOCK=on + ADMIN_PASSWORD to lock)', out: path.relative(ROOT, path.join(DIST, 'weather-form.zip')), files: walk(OUT).length, bytes: fs.statSync(path.join(DIST, 'weather-form.zip')).size }));

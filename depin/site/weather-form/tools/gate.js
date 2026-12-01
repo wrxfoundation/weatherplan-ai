@@ -49,11 +49,12 @@ const SCENES = [
 ];
 
 async function collect() {
-  const keep = { EDITION: process.env.EDITION, CONTRACT_LAYER: process.env.CONTRACT_LAYER, ADMIN_PASSWORD: process.env.ADMIN_PASSWORD };
+  const keep = { EDITION: process.env.EDITION, CONTRACT_LAYER: process.env.CONTRACT_LAYER, ADMIN_PASSWORD: process.env.ADMIN_PASSWORD, ADMIN_LOCK: process.env.ADMIN_LOCK };
   const out = [];
   const admin = require('../lib/admin');
   try {
     process.env.ADMIN_PASSWORD = 'gate-only-' + Math.random().toString(36).slice(2);
+    process.env.ADMIN_LOCK = 'on';      // 잠금 길도 계속 검사한다(기본은 꺼짐 — 아래 「잠금 꺼짐」 장면)
     for (const layer of ['off', 'on']) {
       process.env.CONTRACT_LAYER = layer;
       // 1단계 무료판: 손님이 받는 그대로
@@ -71,6 +72,11 @@ async function collect() {
         const q = Object.assign({ region, as }, f === 'archive.js' ? { limit: '400' } : {});
         out.push({ api: f, layer, edition: 'internal', scene: `미리보기 ${as} · ${region}`, kr: region === 'KR', us: region === 'US', r: await call(f, { headers: auth, query: q }) });
       }
+      // 잠금 꺼짐(기본): 열쇠 없는 손님 = 관리자. 그래도 지역판 미리보기 · 한국판 걸름은 똑같이 적용된다
+      process.env.ADMIN_LOCK = 'off';
+      for (const f of GET_APIS) out.push({ api: f, layer, edition: 'internal', scene: '잠금 꺼짐 · 열쇠 없음', kr: false, us: true, adminFull: true, r: await call(f, { headers: { 'x-vercel-ip-country': 'US' }, query: f === 'archive.js' ? { limit: '400' } : {} }) });
+      for (const region of ['KR', 'US']) for (const f of GET_APIS) out.push({ api: f, layer, edition: 'internal', scene: `잠금 꺼짐 · 미리보기 ${region}`, kr: region === 'KR', us: region === 'US', r: await call(f, { headers: { 'x-vercel-ip-country': 'US' }, query: Object.assign({ region }, f === 'archive.js' ? { limit: '400' } : {}) }) });
+      process.env.ADMIN_LOCK = 'on';
     }
     process.env.EDITION = 'internal';
     out.push({ api: 'admin.js', layer: 'off', edition: 'internal', scene: '비밀번호 틀림', kr: false, us: false, r: await call('admin.js', { method: 'POST', body: { password: 'x' } }) });

@@ -36,6 +36,13 @@ function call(file, { headers = {}, query = {}, method = 'GET', body } = {}) {
     must((await call('admin.js', { method: 'POST', body: { password: FILEPW + 'x' } })).status === 401, '틀린 비밀번호로 열린다');
   } else process.env.ADMIN_PASSWORD = 'smoke-' + Math.random().toString(36).slice(2);
   const apis = fs.readdirSync(path.join(DIR, 'api')).filter((f) => f.endsWith('.js'));
+  // 기본(잠금 꺼짐): 열쇠 없이 열린다 · 내부 지표도
+  delete process.env.ADMIN_LOCK;
+  const open = await call('today.js', { headers: { 'x-vercel-ip-country': 'US' } });
+  must(open.status === 200 && open.body.edition.admin === true && open.body.edition.locked === false, '잠금이 꺼졌는데 내부판이 닫혀 있다');
+  must((await call('kpi.js', { headers: { 'x-vercel-ip-country': 'US' } })).status === 200, '잠금 꺼짐: 내부 지표가 안 열린다');
+  // 잠금 켬(ADMIN_LOCK=on): 예전처럼 비밀번호로만
+  process.env.ADMIN_LOCK = 'on';
   const closed = await call('today.js', { headers: { 'x-vercel-ip-country': 'KR' } });
   must(closed.status === 401, '열쇠 없이 내부판 자료가 열린다');
   const login = await call('admin.js', { method: 'POST', body: { password: FILEPW || process.env.ADMIN_PASSWORD } });

@@ -55,6 +55,9 @@ function get() {
     BASELINE_NAME: { ko: '기후 평년 빈도', en: 'climatological frequency' },
     RAW_BASELINE_NAME: { ko: '정의 반영 전 원본(같은 예보, 판정 기준 변환 · 보정 없음)', en: 'raw forecast (same input, no settlement-rule transform or calibration)' },
     ADMIN_PASSWORD_SET: !!env('ADMIN_PASSWORD', ''),
+    // 내부판 잠금: 기본 꺼짐(운영자 12/1 「암호 없애」) — 주소를 아는 사람은 누구나 내부판 전체(내부 지표 · 미리보기 포함)를 본다.
+    // 다시 잠그려면 ADMIN_LOCK=on + ADMIN_PASSWORD. 공개판(EDITION=public)에는 영향 없음
+    ADMIN_LOCK: onOff('ADMIN_LOCK', 'off'),
     // 내부판 관리자가 미리보기 없이 볼 기본 지역판(예: US). 비우면 접속 위치대로. 미리보기(?region=)가 아니므로 내부 지표도 함께 보인다
     ADMIN_DEFAULT_REGION: env('ADMIN_DEFAULT_REGION', ''),
     // 내부 지표(맞힘 비율) — 내부판 관리자 화면에만. 공개 성적은 채점 지표로만 낸다(README 3절 9)

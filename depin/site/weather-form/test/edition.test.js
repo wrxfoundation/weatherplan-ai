@@ -59,7 +59,7 @@ test('내부 지표: 공개판 · 열쇠 없는 요청에는 없다', () => with
   assert.strictEqual((await call('kpi.js', { headers: { 'x-vercel-ip-country': 'US' } })).status, 404);
 }));
 
-test('0단계 내부판: 열쇠 없으면 닫힘 · 비밀번호 없으면 아무도 못 연다 · 미리보기는 손님 응답과 같게 거른다', () => withEnv({ EDITION: 'internal', ADMIN_PASSWORD: undefined }, async () => {
+test('0단계 내부판: 열쇠 없으면 닫힘 · 비밀번호 없으면 아무도 못 연다 · 미리보기는 손님 응답과 같게 거른다', () => withEnv({ EDITION: 'internal', ADMIN_PASSWORD: undefined, ADMIN_LOCK: 'on' }, async () => {
   const closed = await call('today.js', {});
   assert.strictEqual(closed.status, 401);
   assert.strictEqual(closed.body.admin_set, false);
@@ -80,6 +80,22 @@ test('0단계 내부판: 열쇠 없으면 닫힘 · 비밀번호 없으면 아�
     assert.strictEqual(kpi.status, 200);
     assert.ok(kpi.body.rows.length > 0 && kpi.body.target === 0.7);
     assert.strictEqual((await call('kpi.js', { headers: auth, query: { as: 'pro' } })).status, 404, '미리보기에는 내부 지표 없음');
+  });
+}));
+
+test('0단계 내부판 잠금 꺼짐(기본): 열쇠 없이 열린다 · 내부 지표 · 미리보기 걸름은 그대로 · 공개판은 영향 없음', () => withEnv({ EDITION: 'internal', ADMIN_LOCK: undefined, ADMIN_PASSWORD: undefined, CONTRACT_LAYER: 'on' }, async () => {
+  const t = await call('today.js', { headers: { 'x-vercel-ip-country': 'KR' } });
+  assert.strictEqual(t.status, 200);
+  assert.strictEqual(t.body.edition.admin, true);
+  assert.strictEqual(t.body.edition.locked, false);
+  assert.strictEqual((await call('kpi.js', { headers: {} })).status, 200);
+  const kr = await call('registry.js', { query: { region: 'KR' } });
+  assert.strictEqual(kr.body.edition.region, 'KR');
+  assert.strictEqual(kr.body.contract_column, undefined);
+  assert.strictEqual((await call('kpi.js', { query: { as: 'pro' } })).status, 404, '미리보기에는 내부 지표 없음');
+  await withEnv({ EDITION: 'public' }, async () => {
+    assert.strictEqual((await call('kpi.js', { headers: { 'x-vercel-ip-country': 'US' } })).status, 404);
+    assert.strictEqual((await call('today.js', { headers: { 'x-vercel-ip-country': 'US' } })).body.edition.admin, false);
   });
 }));
 

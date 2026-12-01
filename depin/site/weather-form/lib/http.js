@@ -22,7 +22,7 @@ function context(req, opts) {
   const cookies = region.parseCookies(h.cookie);
   const ipCountry = h['x-vercel-ip-country'] || '';
   const declared = region.bucket(cookies.wf_res) ? String(cookies.wf_res).toUpperCase() : '';
-  const isAdmin = cfg.EDITION === 'internal' && admin.fromReq(req);
+  const isAdmin = cfg.EDITION === 'internal' && (!cfg.ADMIN_LOCK || admin.fromReq(req));      // 잠금이 꺼져 있으면 내부판 손님 = 관리자
   let reg = region.resolve(ipCountry, declared, cfg.REGION_PRECEDENCE);
   let plan = 'free', preview = null;
   if (isAdmin) {
@@ -44,7 +44,7 @@ function editionMeta(ctx) {
   const c = ctx.cfg;
   return {
     edition: c.EDITION, region: ctx.region, plan: ctx.plan, brand: c.BRAND_NAME || null, operator: c.OPERATOR || null,
-    label: LABEL, sample_data: !!ctx.adapter.sample_data, layers: ctx.layers, preview: ctx.preview, admin: ctx.admin,
+    label: LABEL, sample_data: !!ctx.adapter.sample_data, layers: ctx.layers, preview: ctx.preview, admin: ctx.admin, locked: c.EDITION === 'internal' && !!c.ADMIN_LOCK,
   };
 }
 
