@@ -55,7 +55,7 @@ ${SPRITE}
 <div id="bands"></div>
 <header class="top">
   <div class="wrap head">
-    <a class="brand" href="./"><img class="logo" src="assets/img/logo.svg" alt="" width="30" height="30"><span style="min-width:0"><span class="title" data-brand>${L('날씨예측 에이전트', 'Weather Forecast Agent')}</span><br><span class="tagline">${L('도시별 날씨 확률 정보', 'Weather probabilities by city')}</span></span></a>
+    <a class="brand" href="./"><img class="logo tl-l" src="assets/img/logo.svg" alt="" width="30" height="30"><img class="logo tl-d" src="assets/img/logo-dark.svg" alt="" width="30" height="30"><span style="min-width:0"><span class="title" data-brand>${L('날씨예측 에이전트', 'Weather Forecast Agent')}</span><br><span class="tagline">${L('도시별 날씨 확률 정보', 'Weather probabilities by city')}</span></span></a>
     <div class="tools">
       <button type="button" class="ibtn" id="fs-btn" aria-label="글씨 크기 · Text size">${ico('text')}</button>
       <button type="button" class="ibtn" id="theme-btn" aria-label="어둡게 · Dark mode">${ico('moon')}</button>

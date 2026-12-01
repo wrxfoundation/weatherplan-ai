@@ -1,13 +1,5 @@
 <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" width="1024" height="1024">
-  <defs>
-    <linearGradient id="background-gradient" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#4D4DCE" />
-      <stop offset="1" stop-color="#6E5BF2" />
-    </linearGradient>
-  </defs>
-  <rect id="background" width="1024" height="1024" rx="225" fill="url(#background-gradient)" />
-  <g id="cloud-histogram" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
-    <path id="cloud-outline" d="M320 438C328 338 410 260 512 260C614 260 696 338 704 438H718C807 438 879 510 879 600C879 689 807 761 718 761H306C217 761 145 689 145 600C145 510 217 438 306 438Z" stroke-width="56" />
-    <path id="histogram-bars" d="M371 751V597M512 751V470M653 751V597" stroke-width="102" />
-  </g>
+  <title>날씨예측 에이전트</title>
+  <path id="upper-horizon" fill="#4D4DCE" d="M89.224 708 A466 466 0 1 1 934.776 708 C731 688 664 503 512 503 C360 503 293 688 89.224 708 Z" />
+  <path id="lower-crescent" fill="#8B7BFF" d="M100.136 730 C299 710 365 525 512 525 C659 525 725 710 923.864 730 A466 466 0 0 1 100.136 730 Z" />
 </svg>

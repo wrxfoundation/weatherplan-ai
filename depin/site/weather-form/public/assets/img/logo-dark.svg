@@ -1,0 +1,5 @@
+<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" width="1024" height="1024">
+  <title>날씨예측 에이전트</title>
+  <path id="upper-horizon" fill="#8B82FF" d="M89.224 708 A466 466 0 1 1 934.776 708 C731 688 664 503 512 503 C360 503 293 688 89.224 708 Z" />
+  <path id="lower-crescent" fill="#C9C2FF" d="M100.136 730 C299 710 365 525 512 525 C659 525 725 710 923.864 730 A466 466 0 0 1 100.136 730 Z" />
+</svg>
