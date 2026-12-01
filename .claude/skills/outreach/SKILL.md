@@ -38,7 +38,8 @@ description: 새 제휴 상대(「해외 날씨 사업 기회」 길 1·2·3·4�
    - 영문(`draft.lang` 이 `en`): `sender.name` / `sender.title`, `sender.org` / `sender.email` / `sender.web`
    - 국문(`ko`): `sender.ko.name` / `sender.ko.org` `sender.ko.title` / `sender.email` / `sender.web`
    - `sender.web` 은 케이웨더와 wellbian 두 사이트를 병기한다(서우 11/30). 연결된 Gmail 계정이 `sender.email` 이 아니면 보내지 않는다.
-5. `mcp__Gmail__send_message`: `to=[t.to]` 하나, `subject`, `body`(일반 텍스트). cc · bcc · 첨부 없음.
+5. `mcp__Gmail__send_message`: `to=[t.to]` 하나, `subject`, `body`(일반 텍스트) **+ `htmlBody`**(같은 문단을 `<p>` 로, 서명의 사이트는 `<a href="https://www.kweather.co.kr">kweather.co.kr</a>` · `<a href="https://wellbianlabs.io">wellbianlabs.io</a>`). cc · bcc · 첨부 없음.
+   - 12/1 확인: `body` 만 보내면 발송 도구가 서명의 사이트 주소를 긴 구글 이동 링크(`google.com/url?q=…`)로 바꿔 상대 화면에 그대로 보인다(11/30 발송분 전부). `htmlBody` 를 같이 보내면 상대에게는 `kweather.co.kr` 글자 그대로 보인다(링크 주소만 이동 링크).
    후속 건(`replyThreadId` 필드가 있는 건)은 `replyThreadId`를 넘겨 같은 대화로 보낸다.
 6. 성공하면 그 문서를 `update`(if_version): `status:"sent"`, `sent:{at, to, messageId, threadId}`, `updatedAt`.
    `log`에 `send` 기록. 실패하면 다시 보내지 않고 오류를 `log`에 남기고 사용자에게 알린다.
