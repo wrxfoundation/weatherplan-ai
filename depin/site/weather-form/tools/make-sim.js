@@ -42,7 +42,7 @@ for (let c = FIRST; c <= LAST; c = addDays(c, 1)) {
   for (const def of DEFS) {
     if (def.measurement === 'degree_days') {      // 도일: 이번 기간 · 다음 기간, 회차는 그 지역 시각(동부 23:00Z)
       // 앞으로 15일(d15)은 하루 네 번(05 · 11 · 17 · 23Z — 예보 모델 00 · 06 · 12 · 18Z 계산 뒤), 그 밖은 저녁 한 번
-      for (const issuedAt of def.period === 'd15' ? [5, 11, 17, 23].map((h) => Date.parse(`${c}T${String(h).padStart(2, '0')}:00:00Z`)) : [issueAtFor(def, c)]) {
+      for (const issuedAt of def.period === 'd15' && def.category === 'energy' ? [5, 11, 17, 23].map((h) => Date.parse(`${c}T${String(h).padStart(2, '0')}:00:00Z`)) : [issueAtFor(def, c)]) {
       if (issuedAt > ASOF) continue;
       for (const hz of def.period === 'd15' ? ['current'] : ['current', 'next']) {
         const key = def.id + '|' + hz;
@@ -61,7 +61,7 @@ for (let c = FIRST; c <= LAST; c = addDays(c, 1)) {
     if (def.measurement === 'precip_occurrence' || def.measurement === 'precip_total' || def.measurement === 'snow_total') {
       const issuedAt = issueAtFor(def, c), occ = def.measurement === 'precip_occurrence';
       if (issuedAt > ASOF) continue;
-      for (const hz of occ ? PRECIP_LEADS : ['current', 'next']) {
+      for (const hz of occ ? PRECIP_LEADS : def.period === 'd15' ? ['current'] : ['current', 'next']) {
         const key = def.id + '|' + hz;
         if (monday || !calibState[key]) calibState[key] = fitPrecip(hist[key] || [], issuedAt);
         const calib = calibState[key], cal = { bias: calib.bias, spread: calib.spread, n: calib.n };

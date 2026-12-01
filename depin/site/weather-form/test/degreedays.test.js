@@ -32,7 +32,7 @@ test('등급: 도일 · 날씨 지수는 프로부터(오늘 · 자세히 모두
   const free = views.today(ctxFor(sim, { plan: 'free' })), ind = views.today(ctxFor(sim, { plan: 'individual' })), pro = views.today(ctxFor(sim, { plan: 'pro' }));
   assert.ok(!free.period_cards.some((c) => ['energy', 'ag', 'asia'].includes(c.category))); assert.deepStrictEqual(free.pro_locked.map((x) => x.key).sort(), ['ag', 'asia', 'energy']);
   assert.ok(!ind.period_cards.some((c) => ['energy', 'ag', 'asia'].includes(c.category)));
-  assert.strictEqual(pro.period_cards.filter((c) => c.category === 'energy').length, 25);      // 12개 정의 × 이번 · 다음 + 앞으로 15일 하나
+  assert.strictEqual(pro.period_cards.filter((c) => c.category === 'energy').length, 26);      // 12개 정의 × 이번 · 다음 + 앞으로 15일 둘(가스 · 전력)
   // 15일 전망: 프로부터 · 한국판에는 없음 · 날짜별 합 = 합계 · 지난 발행 대비는 겹치는 날만
   const o = views.outlook(ctxFor(sim, { plan: 'pro' }));
   assert.ok(o.available && o.days.length === 15 && o.runs.length >= 4);
@@ -41,6 +41,17 @@ test('등급: 도일 · 날씨 지수는 프로부터(오늘 · 자세히 모두
   assert.ok(o.total.q10 <= o.total.q50 && o.total.q50 <= o.total.q90 && o.change.days <= 15);
   assert.ok(views.outlook(ctxFor(sim, { plan: 'free' })).locked && !views.outlook(ctxFor(sim, { plan: 'individual' })).days);
   assert.strictEqual(views.outlook(ctxFor(sim, { plan: 'pro', region: 'KR' })).available, false);
+  // 15일 전망은 가스 말고도 고를 수 있다: 에너지 둘 · 동아시아 셋 · 농산물 산지 여덟(생육 도일 넷 + 강수 넷). 고른 정의마다 같은 약속이 성립한다
+  assert.deepStrictEqual(['energy', 'asia', 'ag'].map((g) => o.options.filter((x) => x.group === g).length), [2, 3, 8]);
+  assert.strictEqual(o.kind, 'hdd'); assert.strictEqual(o.definition.id, 'us6-gas-hdd-15d');
+  for (const x of o.options) {
+    const v = views.outlook(ctxFor(sim, { plan: 'pro', q: { def: x.id } }));
+    assert.strictEqual(v.definition.id, x.id); assert.strictEqual(v.days.length, 15, x.id);
+    assert.ok(Math.abs(v.days.reduce((a, y) => a + y.value, 0) - v.total.mean) < (v.kind === 'precip' ? 0.8 : 0.3), x.id + ' 날짜별 합 = 합계');
+    assert.ok(v.days.every((y) => Number.isFinite(y.normal)) && v.total.q10 <= v.total.q90, x.id);
+    assert.ok(['hdd', 'cdd', 'tdd', 'gdd', 'precip'].includes(v.kind), x.id);
+  }
+  assert.strictEqual(views.outlook(ctxFor(sim, { plan: 'pro', q: { def: 'no-such' } })).definition.id, 'us6-gas-hdd-15d');     // 모르는 id는 첫 전망으로
   assert.ok(pro.period_cards.some((c) => c.definition_id === 'us6-gas-hdd-month' && c.weights_note === 'gas'));
   const locked = views.deal(ctxFor(sim, { plan: 'free', q: { def: 'us6-gas-hdd-week' } }));
   assert.ok(locked.locked && !locked.current);

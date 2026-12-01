@@ -48,6 +48,8 @@ const REGIONS = {
   las: { unit: 'F', zone: { std: -8, dst: 'US' }, lon: -115.2, clim: { mean: 70.0, amp: 21.5, peak: 200, diurnal: 11.0 }, anom_sd: 5.0, fine_sd: 0.45 },
   ldn: { unit: 'C', zone: { std: 0, dst: 'EU' }, lon: 0.05, clim: { mean: 11.8, amp: 6.8, peak: 205, diurnal: 3.5 }, anom_sd: 2.8, fine_sd: 0.25 },
   muc: { unit: 'C', zone: { std: 1, dst: 'EU' }, lon: 11.8, clim: { mean: 9.5, amp: 9.5, peak: 200, diurnal: 4.5 }, anom_sd: 3.8, fine_sd: 0.3 },
+  bjs: { unit: 'C', zone: { std: 8, dst: null }, lon: 116.5, clim: { mean: 13.0, amp: 15.5, peak: 200, diurnal: 5.5 }, anom_sd: 3.2, fine_sd: 0.3 },
+  osa: { unit: 'C', zone: { std: 9, dst: null }, lon: 135.5, clim: { mean: 17.0, amp: 11.0, peak: 215, diurnal: 4.0 }, anom_sd: 2.6, fine_sd: 0.25 },
   yyz: { unit: 'C', zone: { std: -5, dst: 'US' }, lon: -79.6, clim: { mean: 8.8, amp: 13.5, peak: 202, diurnal: 4.5 }, anom_sd: 4.5, fine_sd: 0.3 },
 };
 // 지점 차이(가정): offset = 평균 차이, day = 낮 시간 차이(일교차 모양에 곱함), amp = 일교차 배율, noise = 지점만의 잡음
@@ -74,6 +76,7 @@ const LOCATIONS = {
   hrb50953: { region: 'hrb', offset: 0, day: 0, amp: 1, noise: 0 },
   cch54161: { region: 'cch', offset: 0, day: 0, amp: 1, noise: 0 },
   kmdw: { region: 'chi', offset: 0.6, day: 0.3, amp: 1, noise: 0.5 },
+  bjs54511: { region: 'bjs', offset: 0, day: 0, amp: 1, noise: 0 }, osa47772: { region: 'osa', offset: 0, day: 0, amp: 1, noise: 0 },
   kmia: { region: 'mia', offset: 0, day: 0, amp: 1, noise: 0 }, kaus: { region: 'aus', offset: 0, day: 0, amp: 1, noise: 0 }, klax: { region: 'lax', offset: 0, day: 0, amp: 1, noise: 0 },
   kden: { region: 'den', offset: 0, day: 0, amp: 1, noise: 0 }, kphl: { region: 'phl', offset: 0, day: 0, amp: 1, noise: 0 }, khou: { region: 'hou', offset: 0, day: 0, amp: 1, noise: 0 },
   kphx: { region: 'phx', offset: 0, day: 0, amp: 1, noise: 0 }, ksea: { region: 'sea', offset: 0, day: 0, amp: 1, noise: 0 }, ksfo: { region: 'sfo', offset: 0, day: 0, amp: 1, noise: 0 },
@@ -83,7 +86,7 @@ const LOCATIONS = {
 // 예보지수 시뮬레이션의 지점 편향(가정) — 보정이 배워야 할 것
 // peak_miss = 낮 최고 쪽 편향, trough_miss = 밤 최저 쪽 편향(가정)
 const MODEL_BIAS = { knyc: { bias: -0.6, peak_miss: -0.6, trough_miss: 0.5 }, klga: { bias: 0.9, peak_miss: 0, trough_miss: 0 }, nyc_grid: { bias: 0.2, peak_miss: 0, trough_miss: 0 }, kmsp: { bias: 0.4, peak_miss: 0, trough_miss: 0.8 }, kord: { bias: -0.5, peak_miss: 0, trough_miss: 0.4 }, kbos: { bias: 0.3, peak_miss: -0.3, trough_miss: 0 }, katl: { bias: 0.6, peak_miss: 0, trough_miss: 0.3 }, kdfw: { bias: -0.4, peak_miss: -0.5, trough_miss: 0 }, lfpb: { bias: -0.4, peak_miss: -0.3, trough_miss: 0 }, tyo47662: { bias: 0.2, peak_miss: 0, trough_miss: 0.3 }, sha58367: { bias: -0.3, peak_miss: -0.2, trough_miss: 0 }, saar: { bias: 0.3, peak_miss: -0.4, trough_miss: 0 }, sbcy: { bias: -0.2, peak_miss: -0.3, trough_miss: 0.2 }, kdsm: { bias: 0.5, peak_miss: 0, trough_miss: 0.6 }, kpia: { bias: -0.3, peak_miss: -0.2, trough_miss: 0.3 }, saco: { bias: 0.4, peak_miss: -0.3, trough_miss: 0 }, sblo: { bias: -0.3, peak_miss: -0.2, trough_miss: 0.2 }, a904: { bias: -0.2, peak_miss: -0.3, trough_miss: 0.2 }, plt33506: { bias: 0.4, peak_miss: 0, trough_miss: 0.5 }, hrb50953: { bias: -0.5, peak_miss: 0, trough_miss: 0.7 }, cch54161: { bias: 0.3, peak_miss: -0.2, trough_miss: 0.4 } };
-Object.assign(MODEL_BIAS, { kmdw: { bias: -0.4, peak_miss: 0, trough_miss: 0.4 }, kmia: { bias: 0.3, peak_miss: -0.2, trough_miss: 0 }, kaus: { bias: -0.5, peak_miss: -0.4, trough_miss: 0 }, klax: { bias: 0.6, peak_miss: 0.5, trough_miss: 0 },
+Object.assign(MODEL_BIAS, { bjs54511: { bias: -0.4, peak_miss: 0, trough_miss: 0.5 }, osa47772: { bias: 0.2, peak_miss: 0, trough_miss: 0.2 }, kmdw: { bias: -0.4, peak_miss: 0, trough_miss: 0.4 }, kmia: { bias: 0.3, peak_miss: -0.2, trough_miss: 0 }, kaus: { bias: -0.5, peak_miss: -0.4, trough_miss: 0 }, klax: { bias: 0.6, peak_miss: 0.5, trough_miss: 0 },
   kden: { bias: -0.7, peak_miss: -0.5, trough_miss: 0.6 }, kphl: { bias: 0.4, peak_miss: 0, trough_miss: 0.3 }, khou: { bias: -0.3, peak_miss: -0.3, trough_miss: 0 }, kphx: { bias: 0.5, peak_miss: 0.4, trough_miss: 0 },
   ksea: { bias: -0.4, peak_miss: 0, trough_miss: 0.3 }, ksfo: { bias: 0.7, peak_miss: 0.6, trough_miss: 0 }, kdca: { bias: 0.3, peak_miss: -0.3, trough_miss: 0 }, klas: { bias: -0.4, peak_miss: -0.3, trough_miss: 0.4 },
   eglc: { bias: 0.3, peak_miss: 0.2, trough_miss: 0 }, rjtt: { bias: -0.2, peak_miss: 0, trough_miss: 0.2 }, eddm: { bias: -0.4, peak_miss: -0.2, trough_miss: 0.3 }, cyyz: { bias: 0.3, peak_miss: 0, trough_miss: 0.4 } });

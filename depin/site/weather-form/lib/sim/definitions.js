@@ -124,6 +124,8 @@ const CITY = {
   kdfw: { city: 'Dallas', city_ko: '댈러스', station: 'KDFW', report: 'CLI', std: -6 },
   tyo47662: { city: 'Tokyo', city_ko: '도쿄', station: '47662', report: 'JMA', std: 9, dst: null },
   sha58367: { city: 'Shanghai', city_ko: '상하이', station: '58367', report: 'CMA', std: 8, dst: null },
+  bjs54511: { city: 'Beijing', city_ko: '베이징', station: '54511', report: 'CMA', std: 8, dst: null, country: 'CN' },
+  osa47772: { city: 'Osaka', city_ko: '오사카', station: '47772', report: 'JMA', std: 9, dst: null, country: 'JP' },
   saar: { city: 'Rosario', city_ko: '로사리오', station: 'SAAR', report: 'SMN', std: -3, dst: null, country: 'AR' },
   saco: { city: 'Córdoba', city_ko: '코르도바', station: 'SACO', report: 'SMN', std: -3, dst: null, country: 'AR' },
   sblo: { city: 'Londrina', city_ko: '론드리나', station: 'SBLO', report: 'INMET', std: -3, dst: null, country: 'BR' },
@@ -139,7 +141,7 @@ const CITY = {
 const CROPS = { saar: 'cs', saco: 'cs', sblo: 'cs', sbcy: 's', kdsm: 'cs', kpia: 'cs', a904: 'cs', plt33506: 'c', hrb50953: 'cs', cch54161: 'c' };
 const CROP_LABEL = { cs: { ko: '옥수수 · 대두 주산지', en: 'Corn · soybean region' }, s: { ko: '대두 주산지', en: 'Soybean region' }, c: { ko: '옥수수 주산지', en: 'Corn region' } };
 // 지점 번호를 원문(그 나라 기상청 지점 목록)에서 아직 대조하지 못한 곳 — 화면 근거에 「확인 필요」로 붙는다
-const STN_UNVERIFIED = new Set(['a904', 'plt33506', 'cch54161']);
+const STN_UNVERIFIED = new Set(['a904', 'plt33506', 'cch54161', 'bjs54511', 'osa47772']);
 const STN_EVID = E('지점 번호는 그 나라 기상청 지점 목록 원문과 대조 전', 'Station number not yet checked against the national station list', 'unverified');
 const extraEvid = (loc) => (cropOf(loc) ? [CROP_EVID] : []).concat(STN_UNVERIFIED.has(loc) ? [STN_EVID] : []);
 const cropOf = (loc) => (CROPS[loc] ? CROP_LABEL[CROPS[loc]] : null);
@@ -189,6 +191,7 @@ module.exports.push(
   multi('us6-power-tdd-month', 'tdd', 'month', POW_W, '전력 수요 가중 총 도일 · 달', 'Power-demand-weighted total degree days · month', 'power'),
   // 앞으로 15일 가스 소비 가중 HDD — 하루 네 번(예보 모델이 도는 때마다) 낸다. 「15일 전망」 화면(gas.html)의 자료
   multi('us6-gas-hdd-15d', 'hdd', 'd15', GAS_W, '가스 소비 가중 HDD · 앞으로 15일', 'Gas-consumption-weighted HDD · next 15 days', 'gas'),
+  multi('us6-power-tdd-15d', 'tdd', 'd15', POW_W, '전력 수요 가중 총 도일 · 앞으로 15일', 'Power-demand-weighted total degree days · next 15 days', 'power'),
 );
 
 // ── 동아시아 도일(기준 18°C, 하루 평균 = 기상청 일 최고 · 최저 평균) · 농산물(남반구 여름 산지) · 강수 · 적설 ──
@@ -201,9 +204,9 @@ const C_EVID = (base, cap) => [
   E('끝난 날은 관측값으로 고정하고 남은 날만 예보한다(관측 잠금)', 'Finished days are fixed to observations; only remaining days are forecast', 'opened'),
   E('정산지수 · 계약 가치로 바꾸지 않는다 — 날씨 지표 그대로', 'Never converted to a settlement index or contract value', 'opened'),
 ];
-const cdd = (loc, kind, base, cap, cat, brief, src) => {
+const cdd = (loc, kind, base, cap, cat, brief, src, period = 'month') => {
   const c = CITY[loc];
-  return dd({ id: `${SLUG(c.city)}-${loc}-${kind}-month`, kind, period: 'month', comps: [{ location: loc, weight: 1 }], city: c.city, city_ko: c.city_ko, station: c.station,
+  return dd({ id: `${SLUG(c.city)}-${loc}-${kind}-${period === 'd15' ? '15d' : period}`, kind, period, comps: [{ location: loc, weight: 1 }], city: c.city, city_ko: c.city_ko, station: c.station,
     station_name: `${c.station} ${c.report}`, station_name_ko: `${c.station} ${c.report}`, brief,
     extra: { unit: kind.toUpperCase(), base_temp: base, cap_temp: cap, category: cat, temp_unit: 'C', source_report: src, scoring_source: { ko: `${c.report} 일 자료 — 공개 자료(가정)`, en: `${c.report} daily data — public (assumed)` },
       finalized_at_rule: 'after the national daily data for the last day', evidence: C_EVID(base, cap).concat(extraEvid(loc), REGIONS_N.has(loc) && kind === 'gdd' ? [WINTER_EVID_C] : []), bin_width: kind === 'gdd' ? 10 : 10, cdf_step: 2, tolerance: 10,
@@ -217,6 +220,16 @@ module.exports.push(
   cdd('sblo', 'gdd', 10, 30, 'ag', { ko: '론드리나 생육 도일(10/30°C) · 달', en: 'Londrina GDD (10/30°C) · month' }, 'INMET daily max/min (Londrina SBLO)'),
   cdd('sbcy', 'gdd', 10, 30, 'ag', { ko: '쿠이아바 생육 도일(10/30°C) · 달', en: 'Cuiabá GDD (10/30°C) · month' }, 'INMET daily max/min (Cuiabá SBCY)'),
   cdd('a904', 'gdd', 10, 30, 'ag', { ko: '소히주 생육 도일(10/30°C) · 달', en: 'Sorriso GDD (10/30°C) · month' }, 'INMET daily max/min (Sorriso A904)'),
+  // 원자재 쪽 확장(12/1 운영자): 동아시아 도일에 베이징 · 오사카, 앞으로 15일 전망(동아시아 난방 도일 셋 · 남미 여름 산지 생육 도일 넷)
+  cdd('bjs54511', 'hdd', 18, undefined, 'asia', { ko: '베이징 난방 도일(18°C) · 달', en: 'Beijing HDD (18°C) · month' }, 'CMA daily max/min (Beijing 54511)'),
+  cdd('osa47772', 'hdd', 18, undefined, 'asia', { ko: '오사카 난방 도일(18°C) · 달', en: 'Osaka HDD (18°C) · month' }, 'JMA daily max/min (Osaka 47772)'),
+  cdd('tyo47662', 'hdd', 18, undefined, 'asia', { ko: '도쿄 난방 도일(18°C) · 앞으로 15일', en: 'Tokyo HDD (18°C) · next 15 days' }, 'JMA daily max/min (Tokyo 47662)', 'd15'),
+  cdd('sha58367', 'hdd', 18, undefined, 'asia', { ko: '상하이 난방 도일(18°C) · 앞으로 15일', en: 'Shanghai HDD (18°C) · next 15 days' }, 'CMA daily max/min (Shanghai 58367)', 'd15'),
+  cdd('bjs54511', 'hdd', 18, undefined, 'asia', { ko: '베이징 난방 도일(18°C) · 앞으로 15일', en: 'Beijing HDD (18°C) · next 15 days' }, 'CMA daily max/min (Beijing 54511)', 'd15'),
+  cdd('saar', 'gdd', 10, 30, 'ag', { ko: '로사리오 생육 도일(10/30°C) · 앞으로 15일', en: 'Rosario GDD (10/30°C) · next 15 days' }, 'SMN daily max/min (Rosario SAAR)', 'd15'),
+  cdd('saco', 'gdd', 10, 30, 'ag', { ko: '코르도바 생육 도일(10/30°C) · 앞으로 15일', en: 'Córdoba GDD (10/30°C) · next 15 days' }, 'SMN daily max/min (Córdoba SACO)', 'd15'),
+  cdd('sblo', 'gdd', 10, 30, 'ag', { ko: '론드리나 생육 도일(10/30°C) · 앞으로 15일', en: 'Londrina GDD (10/30°C) · next 15 days' }, 'INMET daily max/min (Londrina SBLO)', 'd15'),
+  cdd('a904', 'gdd', 10, 30, 'ag', { ko: '소히주 생육 도일(10/30°C) · 앞으로 15일', en: 'Sorriso GDD (10/30°C) · next 15 days' }, 'INMET daily max/min (Sorriso A904)', 'd15'),
   // 북반구 겨울 산지도 지금부터 낸다(운영자 12/1) — 이 계절엔 거의 0 에 몰린 분포. 그대로 보여 주고 성적은 기준선이 0 이면 BSS 를 내지 않는다
   cdd('hrb50953', 'gdd', 10, 30, 'ag', { ko: '하얼빈 생육 도일(10/30°C) · 달', en: 'Harbin GDD (10/30°C) · month' }, 'CMA daily max/min (Harbin 50953)'),
   cdd('cch54161', 'gdd', 10, 30, 'ag', { ko: '창춘 생육 도일(10/30°C) · 달', en: 'Changchun GDD (10/30°C) · month' }, 'CMA daily max/min (Changchun 54161)'),
@@ -250,7 +263,7 @@ function pr({ loc, kind, period, cat, tier }) {
   const occ = kind === 'occurrence';
   const label = occ ? { ko: '측정 가능한 비(0.01 in 이상)', en: 'Measurable rain (≥ 0.01 in)' } : kind === 'snow' ? { ko: '적설 합계', en: 'Snowfall total' } : { ko: '강수량 합계', en: 'Precipitation total' };
   return {
-    id: `${SLUG(c.city)}-${loc}-${occ ? 'rain-day' : kind === 'snow' ? 'snow-month' : 'precip-month'}`,
+    id: `${SLUG(c.city)}-${loc}-${occ ? 'rain-day' : kind === 'snow' ? 'snow-month' : period === 'd15' ? 'precip-15d' : 'precip-month'}`,
     city: c.city, city_ko: c.city_ko, station: c.station, station_name: `${c.station} ${c.report}`, station_name_ko: `${c.station} ${c.report}`, location: loc,
     variable: occ ? 'rain' : kind === 'snow' ? 'snow' : 'precip', category: cat, unit, rounding: mm ? 'integer' : 'hundredth', day_window: 'local_standard_time',
     source_report: mm ? `${c.report} daily precipitation (${c.station})` : `NWS Daily Climate Report (CLI) ${kind === 'snow' ? 'snowfall' : 'precipitation'}`,
@@ -264,7 +277,8 @@ function pr({ loc, kind, period, cat, tier }) {
     cdf_step: occ ? 1 : kind === 'snow' ? 2 : 5,      // 하루 발생은 0 과 0.01 in 를 가를 수 있어야 한다(눈금 1)
     tolerance: kind === 'snow' ? 10 : mm ? (WIDE[loc] || 25) : 50,
     tier: tier || null,
-    brief: { ko: `${c.station} ${label.ko}${period ? ' · 달' : ''}`, en: `${c.station} ${label.en}${period ? ' · month' : ''}` },
+    brief: { ko: `${c.station} ${label.ko}${period === 'd15' ? ' · 앞으로 15일' : period ? ' · 달' : ''}`, en: `${c.station} ${label.en}${period === 'd15' ? ' · next 15 days' : period ? ' · month' : ''}` },
+    period_label: period ? PER[period] : null,
     evidence: extraEvid(loc).concat(kind === 'snow' ? [E('하루 적설 = 기후보고(CLI) 일 적설(0.1 in), 미량은 0', 'Daily snowfall = CLI daily snowfall (0.1 in), trace = 0', 'opened'), E('엔진 가정: 그날 하루 평균 기온 33°F 이하 = 강수 10:1, 33~36°F = 5:1 로 눈', 'Engine assumption: snow at 10:1 when the daily mean ≤ 33°F, 5:1 at 33–36°F', 'unverified')] : P_EVID(unit)),
     history: [],
   };
@@ -278,6 +292,8 @@ module.exports.push(
   ...['saco', 'sblo', 'kdsm', 'kpia'].map((loc) => pr({ loc, kind: 'rain', period: 'month', cat: 'ag', tier: 'pro' })),
   // 마투그로수 북부(여름 우기) · 우크라이나 중부 · 중국 동북(지금은 겨울 — 강수만, 생육 도일은 봄부터)
   ...['a904', 'plt33506', 'hrb50953', 'cch54161'].map((loc) => pr({ loc, kind: 'rain', period: 'month', cat: 'ag', tier: 'pro' })),
+  // 앞으로 15일 강수량 — 남미 여름 산지 넷
+  ...['saar', 'saco', 'sblo', 'a904'].map((loc) => pr({ loc, kind: 'rain', period: 'd15', cat: 'ag', tier: 'pro' })),
 );
 
 // ── 기온 도시 확대(12/1 운영자 「시뮬레이션으로 먼저」) ── 하루 기온이 실제로 거래되는 도시들. 지점 · 규칙은 모두 「확인 필요」 — 규칙 원문을 대조하기 전이다.

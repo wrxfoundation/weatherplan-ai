@@ -521,6 +521,8 @@ function plans(ctx) {
 // 15일 전망(가스 소비 가중 난방 도일) — 날짜별 예보 평균 · 평년 · 지난 발행 대비, 15일 합계 분포, 발행마다 변화.
 // 날씨 지표 그대로(정산지수 · 계약 가치로 바꾸지 않는다). 프로 등급부터 · 한국판은 KR_DEGREE_DAY 가 켜져야(도일 정의가 걸러지면 available:false)
 function outlook(ctx) {
+  // 한국판은 도일 화면 설정(KR_DEGREE_DAY)이 켜져야 이 화면을 연다 — 강수 15일만 따로 열지 않는다(화면 전체를 한 묶음으로)
+  if (ctx.region === 'KR' && !ctx.cfg.KR_DEGREE_DAY) return { available: false };
   const { iss, defs } = index(ctx), list = defs.filter((d) => d.period === 'd15');
   if (!list.length) return { available: false };
   if (!ddOpen(ctx)) return { available: true, locked: { reason: { ko: '도일 · 날씨 지수는 프로 등급부터 열립니다.', en: 'Degree days and indices open from the Pro plan.' } } };
@@ -537,7 +539,10 @@ function outlook(ctx) {
     return { issued_at: i.issued_at, from: i.period.start, to: i.period.end, total: tot, normal: nor, vs_normal: r1(tot - nor), change: p ? diffCommon(i, p) : null, q10: i.quantiles.q10, q90: i.quantiles.q90 }; }).reverse();
   const cell = cells(ctx, 'all').find((c) => c.definition_id === d.id) || null;
   const total = sum(days, 'value'), normal = sum(days, 'normal');
-  return { available: true, definition: defView(d), issued_at: cur.issued_at, period: cur.period, unit: d.unit,
+  const OG = { energy: { ko: '에너지', en: 'Energy' }, asia: { ko: '동아시아', en: 'East Asia' }, ag: { ko: '농산물 산지', en: 'Crop regions' } };
+  const options = list.map((x) => ({ id: x.id, group: catOf(x), group_label: OG[catOf(x)] || CAT[catOf(x)], city: { ko: x.city_ko || x.city, en: x.city }, what: x.kind_label || (x.precip_kind ? { ko: '강수량', en: 'Precipitation' } : VAR[x.variable]), weighted: !!x.weights_note }));
+  return { available: true, definition: defView(d), options, issued_at: cur.issued_at, period: cur.period, unit: d.unit,
+    kind: d.dd_kind || (d.precip_kind ? 'precip' : null), display: UNITS[d.unit] ? { scale: UNITS[d.unit].s, decimals: UNITS[d.unit].d, label: UNITS[d.unit].l.trim() } : null,
     total: { mean: total, normal, vs_normal: r1(total - normal), vs_normal_pct: normal > 0 ? Math.round(((total - normal) / normal) * 1000) / 10 : null, q10: cur.quantiles.q10, q50: cur.quantiles.q50, q90: cur.quantiles.q90 },
     change: prev ? Object.assign({ prev_issued_at: prev.issued_at }, diffCommon(cur, prev)) : null,
     week1: part(0, 7), week2: part(7, days.length), days, runs,
@@ -546,7 +551,7 @@ function outlook(ctx) {
 }
 
 function session(ctx) {
-  return { residence: ctx.residence, regions: ['KR', 'US', 'EU', 'SG', 'OTHER'], plan_keys: ctx.cfg.PLANS.map((p) => p.key), degree_day_screen: index(ctx).defs.some((d) => d.period === 'd15'),
+  return { residence: ctx.residence, regions: ['KR', 'US', 'EU', 'SG', 'OTHER'], plan_keys: ctx.cfg.PLANS.map((p) => p.key), degree_day_screen: !(ctx.region === 'KR' && !ctx.cfg.KR_DEGREE_DAY) && index(ctx).defs.some((d) => d.period === 'd15'),
     internal_kpi: ctx.cfg.EDITION === 'internal' && ctx.admin && !ctx.preview };
 }
 

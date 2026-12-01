@@ -184,7 +184,7 @@ const PAGES = {
     panel('kpi-dd', 'target', L('기간 합계(도일 · 강수량 · 적설 · 지수)', 'Period totals'), `<div class="table-wrap"><table id="k-dd" class="stack"><thead></thead><tbody></tbody></table></div>`) +
     panel('kpi-cycle', 'clock', L('발행 시각별 — 기온 · 오늘과 내일', 'By issue time — temperature, today and tomorrow'), `<div class="table-wrap"><table id="k-cycle" class="stack"><thead></thead><tbody></tbody></table></div><p class="say" id="k-cycle-say" style="font-size:var(--t-xs)"></p>`) +
     panel('kpi-notes', 'info', L('읽는 법', 'How to read'), `<ul class="say" id="k-notes" style="padding-left:20px"></ul>`)],
-  gas: [{ ko: '15일 전망', en: '15-day outlook' }, `<section class="dband"><span class="dband-map" aria-hidden="true"></span><p class="crumb"><a href="./">← ${L('오늘의 확률지', 'Today’s probabilities')}</a></p><div id="gas-head"></div></section>
+  gas: [{ ko: '15일 전망', en: '15-day outlook' }, `<section class="dband"><span class="dband-map" aria-hidden="true"></span><p class="crumb"><a href="./">← ${L('오늘의 확률지', 'Today’s probabilities')}</a></p><div class="gsel" id="gas-sel"></div><div id="gas-head"></div></section>
     <div class="statband" id="gas-tiles"></div>` +
     panel('g-days', 'score', L('날짜별 — 예보 · 평년 · 지난 발행', 'By day — forecast, normal, previous issue'), `<div class="gchart" id="gas-chart"></div><div class="glabels" id="gas-labels"></div><p class="dlegend" id="gas-legend"></p>
       <div class="table-wrap" style="margin-top:10px"><table id="gas-days" class="gt"><thead></thead><tbody></tbody></table></div>`, 'g-days-sum') +
@@ -235,6 +235,11 @@ const PAGES = {
       <p>${L('기간 합계(도일 · 강수량 · 적설)는 <b>이미 끝난 날을 관측값으로 고정</b>하고 남은 날만 예보해 더합니다(관측 잠금). 「관측 n일 · 남은 m일」을 보면 얼마나 정해졌는지 알 수 있습니다.', 'Period totals (degree days, precipitation, snow) <b>fix finished days to observations</b> and forecast only the remaining days (observation lock). “observed n · remaining m” tells you how much is settled.')}</p>
       <p class="gtip">${L('날씨 지표 그대로 냅니다 — 정산지수 · 계약 가치로 바꾸지 않습니다. 6개 도시 가중치는 예시입니다.', 'Weather figures only — never converted to a settlement index or contract value. The six-city weights are examples.')}</p></div>
       ${gfig('dd', 740, 251, '기간 합계 — 중앙값 · 80% 범위 · 관측 n일 · 남은 m일', 'Period total — median, 80% range, observed and remaining days')}</div>
+    <div class="gstep"><div class="gtxt"><span class="gnum">2</span><h3>${L('앞으로 15일 — 날짜별로 보기', 'The next 15 days — day by day')}</h3>
+      <p>${L('「15일 전망」은 오늘부터 15일 합계를 <b>날짜별 예보 · 평년 · 지난 발행</b>으로 나눠 보여 줍니다. 막대가 검은 선(평년)보다 높으면 그날 지표가 평년보다 큽니다. 동그라미(지난 발행)와 막대가 벌어진 날이 예보가 바뀐 날입니다.', 'The 15-day outlook splits the next 15 days into <b>daily forecast, normal and the previous issue</b>. A bar above the black line (normal) means a larger figure than normal that day; a gap between the circle (previous issue) and the bar is where the forecast changed.')}</p>
+      <p>${L('위쪽 탭에서 <b>에너지</b>(가스 · 전력 가중 도일) · <b>동아시아</b>(도쿄 · 상하이 · 베이징 난방 도일) · <b>농산물 산지</b>(생육 도일 · 강수량)를 고릅니다. 에너지는 하루 네 번, 나머지는 하루 한 번 새로 냅니다.', 'Use the tabs for <b>Energy</b> (gas- and power-weighted degree days), <b>East Asia</b> (Tokyo, Shanghai, Beijing heating degree days) and <b>Crop regions</b> (growing degree days, precipitation). Energy is issued four times a day, the others once a day.')}</p>
+      <p><a class="btn ghost" href="gas.html">${L('15일 전망 열기', 'Open the 15-day outlook')}${ico('arrow')}</a></p></div>
+      ${gfig('outlook', 740, 331, '15일 전망 — 날짜별 예보(막대) · 평년(선) · 지난 발행(동그라미)', '15-day outlook — daily forecast (bars), normal (line), previous issue (circles)')}</div>
   </section>
 
   <section class="gsec" id="g-ex3"><h2>${ico('drop')}${L('예시 3 — 「내일 뉴욕에 비가 올까」 (측정 가능한 비)', 'Example 3 — “Will it rain in New York tomorrow?” (measurable rain)')}</h2>

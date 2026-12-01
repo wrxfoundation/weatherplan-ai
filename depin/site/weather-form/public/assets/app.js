@@ -42,6 +42,11 @@
     axisTh: { ko: '막대 = 그 값 이상일 확률', en: 'Bar = probability of at or above that value' },
     k_legend: { ko: '작은 줄 = 가장 높은 구간 · ±1 구간 · 80% 범위 포함 · 원본의 가장 높은 구간', en: 'Small line = top range · ±1 range · 80% coverage · raw top range' },
     cur_d15: { ko: '앞으로 15일', en: 'Next 15 days' }, next_d15: { ko: '앞으로 15일', en: 'Next 15 days' },
+    ddF_hdd: { ko: '난방 도일 = max(0, {b} − 하루 평균)을 15일 더한 값입니다.', en: 'Heating degree days = max(0, {b} − daily mean), summed over 15 days.' }, ddF_cdd: { ko: '냉방 도일 = max(0, 하루 평균 − {b})을 15일 더한 값입니다.', en: 'Cooling degree days = max(0, daily mean − {b}), summed over 15 days.' },
+    ddF_tdd: { ko: '총 도일 = 난방 도일 + 냉방 도일(기준 {b})을 15일 더한 값입니다.', en: 'Total degree days = heating + cooling degree days (base {b}), summed over 15 days.' },
+    ddF_gdd: { ko: '생육 도일 = max(0, min(하루 평균, {c}) − {b})을 15일 더한 값입니다.', en: 'Growing degree days = max(0, min(daily mean, {c}) − {b}), summed over 15 days.' },
+    ddF_precip: { ko: '강수량 = 하루 강수량을 15일 더한 값입니다. 날짜별 값은 강수 확률 × 비 오는 날 양으로 센 기대량입니다.', en: 'Precipitation = daily totals summed over 15 days. Daily values are expected amounts (chance of rain × wet-day amount).' },
+    wNote: { ko: '여러 도시를 비중으로 가중합니다 — 지금 가중치는 예시입니다.', en: 'Several cities are combined by weight — the current weights are examples.' }, gasSelL: { ko: '15일 전망 고르기', en: 'Choose an outlook' },
     gasNA: { ko: '이 판에서는 15일 전망을 싣지 않습니다.', en: 'The 15-day outlook is not available in this edition.' }, gasPlans: { ko: '요금제 보기', en: 'See plans' },
     gasKick: { ko: '가스 소비 가중 난방 도일 · 앞으로 15일 · 하루 네 번 발행', en: 'Gas-weighted heating degree days · next 15 days · four issues a day' }, gasTot: { ko: '15일 합계', en: '15-day total' },
     gasPrev: { ko: '지난 발행보다(겹치는 {n}일)', en: 'vs previous issue ({n} common days)' }, gasNorm: { ko: '평년', en: 'Normal' }, gasVsN: { ko: '평년 대비', en: 'vs normal' },
@@ -52,6 +57,7 @@
     gasN1: { ko: '날씨 지표 그대로입니다 — 정산지수 · 계약 가치 · 가격으로 바꾸지 않습니다.', en: 'Weather figures only — never converted to a settlement index, contract value or price.' },
     gasN2: { ko: '도일 = max(0, 65°F − 하루 평균). 6개 도시를 가스 소비 비중으로 가중합니다 — 지금 가중치는 예시입니다.', en: 'Degree days = max(0, 65°F − daily mean), weighted across six cities by gas consumption share — the current weights are examples.' },
     gasN3: { ko: '날짜별 값은 예보 하루 평균으로 센 근사입니다. 15일 합계의 확률은 아래 구간별 확률과 80% 범위가 정본입니다.', en: 'Daily values are an approximation from the forecast daily mean. For the 15-day total, the range probabilities and 80% range are the reference.' },
+    gasN3p: { ko: '15일 합계의 확률은 아래 구간별 확률과 80% 범위가 정본입니다. 비는 하루 차이로도 합계가 크게 달라집니다.', en: 'For the 15-day total, the range probabilities and 80% range are the reference. One wet day can move the total a lot.' }, gasFcP: { ko: '예보 기대량', en: 'Expected amount' },
     gasN4: { ko: '평년 = 같은 날짜의 기후 평년으로 센 값. 2주차는 1주차보다 범위가 넓습니다.', en: 'Normal = the same dates under climatology. Week 2 is less certain than week 1.' }, gasFull: { ko: '확률표 자세히(성적 · 발행 기록)', en: 'Full sheet (skill and issue log)' },
     cur_week: { ko: '이번 주', en: 'This week' }, next_week: { ko: '다음 주', en: 'Next week' }, cur_month: { ko: '이번 달', en: 'This month' }, next_month: { ko: '다음 달', en: 'Next month' },
     obsDays: { ko: '관측 {o}일 · 남은 {r}일', en: '{o} days observed · {r} to go' }, exWeights: { ko: '예시 가중치', en: 'Example weights' }, ddLocked: { ko: '도일 · 날씨 지수(가스 소비 가중 HDD · 전력 수요 가중 도일 포함)는 프로 등급부터 열립니다.', en: 'Degree days and weighted indices open from the Pro plan.' },
@@ -465,7 +471,7 @@
     if (c.score && c.score.bss != null) line1 += ' · BSS <b class="v-' + esc(c.score.signal.level) + '">' + f2(c.score.bss) + '</b>';
     var line2 = esc(t(c.brief)) + ' · ' + (per && c.observed_days != null ? esc(t('obsDays', { o: c.observed_days, r: c.remaining_days })) : esc(t('issued')) + ' ' + esc(fmtAt(c.issued_at, c.utc_offset_hours, c.country)));
     var chips = (c.lock != null ? '<span class="chip">' + esc(t('locked')) + '</span>' : '') + (c.proxy ? '<span class="chip">' + esc(t('proxy')) + '</span>' : '') + (c.weights_note ? '<span class="chip">' + esc(t('exWeights')) + '</span>' : '') + (c.crops ? '<span class="chip">' + esc(t(c.crops)) + '</span>' : '');
-    return '<a class="mcard fx" href="' + esc(dealUrl(c.definition_id, c.target_date)) + '"><div class="mc-h">' + sdot(c.score && c.score.signal) + '<span class="mc-t">' + esc(title) + '</span><span class="mc-m">' + (fav.has(c.definition_id) ? '<span class="favmark" title="' + esc(t('favChip')) + '">★</span>' : '') + catIco(c.category) + esc(c.code || cityCode(c.city)) + '</span></div>' +
+    return '<a class="mcard fx" href="' + esc(c.period_kind === 'd15' ? 'gas.html?def=' + encodeURIComponent(c.definition_id) : dealUrl(c.definition_id, c.target_date)) + '"><div class="mc-h">' + sdot(c.score && c.score.signal) + '<span class="mc-t">' + esc(title) + '</span><span class="mc-m">' + (fav.has(c.definition_id) ? '<span class="favmark" title="' + esc(t('favChip')) + '">★</span>' : '') + catIco(c.category) + esc(c.code || cityCode(c.city)) + '</span></div>' +
       '<div class="mc-big"><b>' + esc(big) + '</b><span>' + esc(bigL) + '</span></div>' + chart +
       '<div class="mc-f"><p>' + line1 + '</p><p class="muted">' + line2 + '</p>' + (chips ? '<p class="mc-chips">' + chips + '</p>' : '') + '</div></a>';
   }
@@ -571,7 +577,9 @@
     var y = d3.scaleLinear().domain([lo, hi]).nice().range([H - m.b, m.t]);
     var g = s.append('g').attr('class', 'grid');
     y.ticks(5).forEach(function (v) { g.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(v)).attr('y2', y(v)); g.append('text').attr('x', m.l - 6).attr('y', y(v) + 4).attr('text-anchor', 'end').text(occ ? v + '%' : String(fmt(v)).replace(/ .*/, '')); });
-    hist.forEach(function (h, k) { var last = hist.length - 1; if ((k % every === 0 && last - k >= every / 2) || k === last) s.append('text').attr('x', x(h.id)).attr('y', H - 8).attr('text-anchor', 'middle').text(xl(h)); });
+    // 가로축 글: 같은 글이 이어지면(하루 여러 번 발행) 마지막 것만 적는다
+    var marks = []; hist.forEach(function (h, k) { var last = hist.length - 1; if ((k % every === 0 && last - k >= every / 2) || k === last) marks.push(k); });
+    marks.forEach(function (k, j) { var tx = xl(hist[k]); if (j < marks.length - 1 && xl(hist[marks[j + 1]]) === tx) return; s.append('text').attr('x', x(hist[k].id)).attr('y', H - 8).attr('text-anchor', 'middle').text(tx); });
     s.append('path').datum(hist).attr('fill', 'currentColor').attr('class', 'acc').style('opacity', 0.14).attr('stroke', 'none')
       .attr('d', d3.area().x(function (h) { return x(h.id); }).y0(function (h) { return y(h.q10); }).y1(function (h) { return y(h.q90); }));
     var line = s.append('path').datum(hist).style('fill', 'none').attr('class', 'acc').attr('stroke-width', 2.5).attr('d', d3.line().x(function (h) { return x(h.id); }).y(function (h) { return y(h.q50); }));
@@ -799,18 +807,24 @@
 
   // ── 15일 전망(가스 소비 가중 난방 도일) ──
   function renderGas() {
-    api('/api/outlook').then(function (d) {
+    api('/api/outlook', { def: new URLSearchParams(location.search).get('def') || '' }).then(function (d) {
       var head = $('#gas-head'), hideAll = function () { $$('.panel').forEach(function (p) { p.hidden = true; }); $('#gas-tiles').hidden = true; };
       if (!d.available) { head.innerHTML = '<p class="notice">' + esc(t('gasNA')) + '</p>'; hideAll(); $$('#chapters a[href="gas.html"]').forEach(function (x) { x.hidden = true; }); return; }
       if (d.locked || d.empty) { head.innerHTML = '<p class="notice">' + esc(d.locked ? t(d.locked.reason) : t('none')) + (d.locked ? ' <a href="plans.html">' + esc(t('gasPlans')) + '</a>' : '') + '</p>'; hideAll(); return; }
-      var df = d.definition, U = ' ' + d.unit, loc = LANG === 'ko' ? 'ko-KR' : 'en-US';
+      var df = d.definition, U = ' ' + (d.display ? d.display.label : d.unit), loc = LANG === 'ko' ? 'ko-KR' : 'en-US';
+      // 고르기: 묶음(에너지 · 동아시아 · 농산물 산지) → 그 안의 전망
+      var groups = []; d.options.forEach(function (o) { if (groups.indexOf(o.group) < 0) groups.push(o.group); });
+      var lab = function (o) { return t(o.city) + ' · ' + t(o.what).replace(/\(.*\)/, '').trim(); };
+      $('#gas-sel').innerHTML = '<div class="seg pill" role="group" aria-label="' + esc(t('gasSelL')) + '">' + groups.map(function (g) { var first = d.options.filter(function (o) { return o.group === g; })[0]; return '<a class="gp-g' + (g === df.category ? ' on' : '') + '" href="gas.html?def=' + esc(first.id) + '">' + catIco(g) + esc(t(first.group_label)) + '</a>'; }).join('') + '</div>' +
+        '<div class="gp-list">' + d.options.filter(function (o) { return o.group === df.category; }).map(function (o) { return '<a class="chip' + (o.id === df.id ? ' accent' : '') + '" href="gas.html?def=' + esc(o.id) + '">' + esc(lab(o)) + '</a>'; }).join('') + '</div>';
+      var what = df.kind_label ? t(df.kind_label) : t('precipTot'), multi = df.components && df.components.length > 1;
       var n1 = function (v) { return (Math.round(v * 10) / 10).toLocaleString(loc, { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }, n0 = function (v) { return Math.round(v).toLocaleString(loc); };
       var sg = function (v, f) { return (v > 0 ? '+' : v < 0 ? '−' : '') + (f || n1)(Math.abs(v)); }, ar = function (v) { return v > 0 ? '▲ ' : v < 0 ? '▼ ' : ''; };
       var T = d.total, ch = d.change;
       document.title = t('gasTot') + ' · ' + document.title.split(' · ').pop();
-      head.innerHTML = '<div class="dhead"><span class="code lg" aria-hidden="true">US6</span><div><div class="kick">' + ico('flame') + esc(t('gasKick')) + '</div><h1>' + esc(t(df.city)) + ' · ' + esc(fmtDay(d.period.start)) + '–' + esc(fmtDay(d.period.end)) + ' ' + esc(t('gasTot')) + '</h1><div class="deal-s">' + esc(t(df.line)) + '</div>' +
-        '<p class="mc-chips"><span class="chip">' + esc(t('exWeights')) + '</span>' + (df.components || []).map(function (c) { return '<span class="chip">' + esc(t(c.city)) + ' ' + Math.round(c.weight * 100) + '%</span>'; }).join('') + '</p></div>' +
-        '<span class="dh-m" aria-hidden="true"><img src="assets/img/cat/energy.webp" alt="" decoding="async"></span></div>' +
+      head.innerHTML = '<div class="dhead"><span class="code lg" aria-hidden="true">' + esc(multi ? 'US6' : cityCode(df.city)) + '</span><div><div class="kick">' + catIco(df.category) + esc(what + ' · ' + t('cur_d15')) + '</div><h1>' + esc(t(df.city)) + ' · ' + esc(fmtDay(d.period.start)) + '–' + esc(fmtDay(d.period.end)) + ' ' + esc(t('gasTot')) + '</h1><div class="deal-s">' + esc(t(df.line)) + '</div>' +
+        '<p class="mc-chips">' + (multi ? '<span class="chip">' + esc(t('exWeights')) + '</span>' + df.components.map(function (c) { return '<span class="chip">' + esc(t(c.city)) + ' ' + Math.round(c.weight * 100) + '%</span>'; }).join('') : '') + (df.crops ? '<span class="chip">' + ico('leaf') + esc(t(df.crops)) + '</span>' : '') + '</p></div>' +
+        '<span class="dh-m" aria-hidden="true"><img src="assets/img/cat/' + esc(df.category) + '.webp" alt="" decoding="async"></span></div>' +
         '<div class="stat-row"><div class="stat"><div class="v">' + esc(n1(T.mean) + U) + (ch ? '<span class="delta">' + ar(ch.total) + esc(n1(Math.abs(ch.total)) + U) + ' ' + esc(t('gasPrev', { n: ch.days })) + '</span>' : '') + '</div><div class="l">' + esc(t('gasNorm')) + ' ' + esc(n1(T.normal) + U) + ' · ' + esc(t('gasVsN')) + ' ' + esc(sg(T.vs_normal)) + (T.vs_normal_pct != null ? ' (' + esc(sg(T.vs_normal_pct)) + '%)' : '') + '</div></div>' +
         '<div class="stat"><div class="l">' + esc(t('issued')) + ' ' + esc(fmtAt(d.issued_at, df.utc_offset_hours, df.country)) + '</div><div class="l">' + esc(t('gasRange')) + ' ' + esc(n1(T.q10)) + '–' + esc(n1(T.q90) + U) + '</div></div>' +
         (d.score ? '<div class="stat">' + sig(d.score.signal) + ' <span class="l num">BSS ' + f2(d.score.bss) + ' · ' + esc(t('samples')) + ' ' + d.score.n + '</span> ' + help('bss') + '</div>' : '') + (d.sample_data ? '<span class="chip">' + esc(t('sampleNums')) + '</span>' : '') + '</div>';
@@ -824,7 +838,7 @@
       $('#gas-labels').innerHTML = d.days.map(function (x) { return '<span>' + esc(fmtDay(x.date)) + '</span>'; }).join('');
       $('#gas-legend').innerHTML = '<span class="k o"></span>' + esc(t('gasLgF')) + ' <span class="k n"></span>' + esc(t('gasLgN')) + ' <span class="k p"></span>' + esc(t('gasLgP'));
       $('#g-days-sum').textContent = d.issues + t('issuesN');
-      var c1 = [t('gasDate'), t('gasFc'), t('gasNorm'), t('gasVsN'), t('gasChg')];
+      var c1 = [t('gasDate'), t(d.kind === 'precip' ? 'gasFcP' : 'gasFc'), t('gasNorm'), t('gasVsN'), t('gasChg')];
       $('#gas-days thead').innerHTML = '<tr>' + c1.map(function (c, k) { return '<th' + (k ? ' class="n"' : '') + '>' + esc(c) + '</th>'; }).join('') + '</tr>';
       $('#gas-days tbody').innerHTML = d.days.map(function (x) { var v = [fmtDay(x.date) + (x.day === 8 ? ' · ' + t('gasW2').split('(')[0] : ''), n1(x.value), n1(x.normal), sg(x.vs_normal), x.change == null ? '—' : sg(x.change)];
         return '<tr' + (x.day === 8 ? ' class="wsep"' : '') + '>' + v.map(function (c, k) { return '<td data-l="' + esc(c1[k]) + '" class="num' + (k ? ' n' : '') + '">' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('');
@@ -836,7 +850,8 @@
       var top = 0; d.bins.forEach(function (b, k) { if (b.p > d.bins[top].p) top = k; });
       $('#gas-bins').innerHTML = '<div class="btable">' + d.bins.map(function (b, k) { return '<div class="bline' + (k === top ? ' top' : '') + '"><span>' + esc(t(b.text)) + '</span><span class="bar"><i style="width:' + Math.round(b.p * 100) + '%"></i></span><span class="pv">' + pctS(b.p) + '</span><span class="dv"></span></div>'; }).join('') + '</div>' +
         '<p class="say" style="margin-top:12px"><a href="' + esc(dealUrl(df.id, d.period.end)) + '">' + esc(t('gasFull')) + '</a></p>';
-      $('#gas-notes').innerHTML = ['gasN1', 'gasN2', 'gasN3', 'gasN4'].map(function (k) { return '<li>' + esc(t(k)) + '</li>'; }).join('');
+      var tu = '°' + (df.temp_unit || 'F'), fml = d.kind === 'precip' ? t('ddF_precip') : t('ddF_' + d.kind, { b: df.base_temp + tu, c: df.cap_temp ? df.cap_temp + tu : '' });
+      $('#gas-notes').innerHTML = [t('gasN1'), fml + (multi ? ' ' + t('wNote') : ''), t(d.kind === 'precip' ? 'gasN3p' : 'gasN3'), t('gasN4')].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
     }).catch(function (e) { fail($('#gas-head'), e); });
   }
 
