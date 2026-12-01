@@ -105,6 +105,27 @@ DePIN 은 왼쪽 아래 「Degen graveyard(죽어 가는 투기)」 칸에 있�
 3. ④ 원화 스테이블코인 실사용처 한 장을 본부장 보고로 만들지.
 4. ⑤ 날씨 확률지 변호사 질의에 「퍼프 오라클 공급」을 더할지.
 
+## 6. 제휴 메일을 보낼 수 있는 곳 점검 (12/1 오후 — 서우 「우선 외부 제휴 메일 보낼수있는데를 꼽아보자」)
+
+콘솔 제외 목록(기존 영업처 133곳) · 길 보류(7 · 8 · 9) · 금지 표현(토큰 · 투자 · 수익 · 예측시장)과 대조했다.
+상대 주소는 저장소에 적지 않는다(콘솔 db 에만).
+
+**dClimate 는 콘솔 제외 목록에 이미 있다**(Arbol · Descartes · CelsiusPro/Global Parametrics · Parameter Climate · Swiss Re · Munich Re 도). Arbol 과 겹치는지 따질 필요 없이 보내지 않는다.
+
+| 후보 | 길 | 판정 | 공개 창구 | 메모 |
+|---|---|---|---|---|
+| Re(Resilience Foundation, re.xyz) | 4 | **보낼 수 있음** | 공식 FAQ의 대표 주소 · 메일 서버 확인 | 온체인 재보험 자본. 맞음 보통 — 미국 재산 위험 위주로 보임 |
+| OnRe(옛 Nayms) | 4 | **보낼 수 있음 — 양식** | 공식 문의 양식(사람이 붙여 넣기). 보도자료 언론 연락처는 맞지 않아 쓰지 않음 · 문서의 상업팀 주소는 페이지 이동(404)으로 확인 못 함 | **Rhodium Re(두바이 MGA)는 같은 묶음**으로 본다 — OnRe 문서의 재보험 총괄과 Rhodium Re 보도의 임원이 같은 이름. 둘 중 OnRe 하나만 |
+| Etherisc | 4 | 보낼 수 있음 — 맞음 낮음 | 2026-05 회사 발표 자료의 대표 주소 · 메일 서버 확인 | 여행 날씨 보험 · 아프리카 작물. 파트너 ACRE Africa 는 제외 목록이라 그 사업 이야기는 꺼내지 않음 |
+| Howden Re(국제 대안 솔루션 · 파라메트릭 전담) | 4 | 맞음 높음 · **주소 먼저 찾기** | 공개 주소 미확인 | 아시아 재해 분석 팀 보강(2026-02) · 제외 목록 밖(같은 업종 Guy Carpenter · Lockton 은 안) |
+| Nephila Climate | 4 | 이미 콘솔 카드(양식 대기) | — | 새로 넣을 것 없음 |
+| Ensuro | 4 | 보류 | 검색에서 확인 못 함 | — |
+| Kairos(날씨 데이터 플랫폼) | — | 넣지 않음 | — | 경쟁사 성격 |
+
+**지금 메일을 보낼 수 없는 것**: ① USD.AI(데이터 구매자 아님 — 기기 금융은 경영진 안건 먼저) ③ Justoken · YPF Luz(관측망 밖 · 관찰) ④ 원화 스테이블코인 은행(법 시행 전 · 대외 0) ⑤ HIP-3 빌더(파생 · 카운슬 먼저 · 제휴 길 금지어) ⑦ 트레이딩 앱(Robinhood · IBKR 제외 목록 · 카운슬) ⑧ 토큰증권 플랫폼(관찰).
+
+**쓸 말**: 크립토 쪽 상대라도 제휴 메일 금지 표현 그대로 — 토큰 · 수익 · 투자 0, 「아시아 트리거 · 대체(fallback) 관측값 · 공개 원장 기록」 데이터 공급만. 상세는 상호 NDA 뒤(11/30 제안 원칙).
+
 ## 출처 (검색 요약 기준 — 원문 대조 전 대외 인용 금지)
 
 - USD.AI: [Yahoo Finance](https://finance.yahoo.com/news/ai-infrastructure-firm-secures-500-152539686.html) · [PYMNTS(Bullish 1억 달러)](https://www.pymnts.com/?p=4131576) · [cryptodaily(금리)](https://cryptodaily.co.uk/2026/06/gpu-loans-on-chain) · [USD.AI(DePIN)](https://usd.ai/stories/breaking-the-depin-trilemma)
@@ -114,4 +135,5 @@ DePIN 은 왼쪽 아래 「Degen graveyard(죽어 가는 투기)」 칸에 있�
 - 원화 스테이블코인: [한국경제 2026-01](https://www.hankyung.com/article/2026010651751) · [디지털데일리](https://www.ddaily.co.kr/page/view/2026010715264368259) · [ZDNet 2026-10-27](https://zdnet.co.kr/view?no=20261027105613) · [이코노미스트](https://economist.co.kr/article/view/ecn202604140058)
 - HIP-3: [Hyperliquid 문서](https://hyperliquid.gitbook.io/Hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-3-builder-deployed-perpetuals) · [Datawallet](https://www.datawallet.com/de/crypto/hip-3-explained-hyperliquid-upgrade) · [CrowdFundInsider 2026-09](https://www.crowdfundinsider.com/2026/09/306361-hyperliquid-extends-hip-3-with-opt-in-permissioned-perpetual-markets/)
 - XRPL 금고 · 대출: [opensource.ripple.com XLS-66](https://opensource.ripple.com/docs/xls-66-lending-protocol) · [crypto.news](https://crypto.news/xrp-ledger-lending-vote-what-xrp-holders-should-know/) — 투표 · 활성 일정은 `intel/business-directions.md` 기술 대비 표(2차)
+- 제휴 메일 점검: [Re FAQ](https://re.xyz/faq) · [OnRe 파트너십](https://www.onre.finance/resources/partnerships) · [Chainwire(OnRe · Rhodium Re)](https://chainwire.org/2026/01/15/onre-delegates-150m-to-middle-east-mga-partner-rhodium-re-to-expand-global-underwriting-distribution-for-onyc/) · [Etherisc 발표 자료 2026-05](https://anrblockfi.github.io/official-website/pdf/defi-workshop-2026-05-22/2026-05-22%20Etherisc%20Sorbonne%20IHP.pdf) · [Howden Re 파라메트릭](https://www.howdenre.com/howden-re-launches-international-alternative-solutions-practice-dedicated-parametric-capability) · [Howden Re 아시아 분석](https://www.reinsurancene.ws/howden-re-enhances-apac-cat-analytics-capabilities-with-new-senior-appointments/)
 - 토큰증권: [법률신문](https://www.lawtimes.co.kr/news/articleViewAmp.html?idxno=215101) · [디지털데일리 2026-01-15](https://www.ddaily.co.kr/page/view/2026011516135418851)
