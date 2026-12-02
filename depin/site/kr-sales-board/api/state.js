@@ -22,7 +22,7 @@ module.exports = async function handler(req, res) {
   if (req.method === 'GET') {
     if (!inn && !admin.publicRead()) return res.status(401).json({ ok: false, error: 'admin', set: admin.set() });
     let s; try { s = await current(); } catch (e) { return res.status(500).json({ ok: false, error: 'load' }); }
-    return res.status(200).json({ ok: true, can: inn, store: store.enabled(), set: admin.set(), v: s.v, at: s.at, state: { orgs: s.orgs, queue: s.queue, log: s.log, files: s.files } });
+    return res.status(200).json({ ok: true, can: inn, open: admin.open(), store: store.enabled(), set: admin.set(), v: s.v, at: s.at, state: { orgs: s.orgs, queue: s.queue, log: s.log, files: s.files } });
   }
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
   if (!inn) return res.status(401).json({ ok: false, error: 'admin', set: admin.set() });
@@ -32,6 +32,7 @@ module.exports = async function handler(req, res) {
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = null; } }
   if (!plain(b)) return res.status(400).json({ ok: false, error: 'body' });
   let s; try { s = await current(); } catch (e) { return res.status(500).json({ ok: false, error: 'load' }); }
+  const prev = JSON.parse(JSON.stringify(s));
   const changed = [];
   if (plain(b.import)) {
     const im = b.import;
@@ -54,7 +55,10 @@ module.exports = async function handler(req, res) {
   // 바뀐 기록(log)은 최근 1,000건만 둔다
   const lk = Object.keys(s.log);
   if (lk.length > 1000) lk.sort((x, y) => String((s.log[x] || {}).at).localeCompare(String((s.log[y] || {}).at))).slice(0, lk.length - 1000).forEach((k) => { delete s.log[k]; });
-  s.v += 1; s.at = new Date().toISOString();
+  // 날이 바뀐 뒤 처음 고칠 때, 고치기 전 기록을 날짜 이름으로 한 벌 남긴다(잘못 고쳤을 때 되돌릴 거리)
+  const now = new Date().toISOString(), day = String(prev.at || '').slice(0, 10) || 'start';
+  if (day !== now.slice(0, 10)) { try { await store.backup(day, prev); } catch (e) { /* 남기지 못해도 고치기는 계속한다 */ } }
+  s.v += 1; s.at = now;
   try { await store.save(s); } catch (e) { return res.status(500).json({ ok: false, error: 'save' }); }
   return res.status(200).json(b.import ? { ok: true, v: s.v, state: { orgs: s.orgs, queue: s.queue, log: s.log, files: s.files } } : { ok: true, v: s.v, changed });
 };

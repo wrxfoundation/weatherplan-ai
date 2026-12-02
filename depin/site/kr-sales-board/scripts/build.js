@@ -1,6 +1,7 @@
 'use strict';
 // 배포 묶음 만들기
-//   [ADMIN_PASSWORD='…'] node scripts/build.js <만들 폴더> --seed <출발 기록.json> [--files <PDF 폴더>] [--font <PretendardVariable.woff2>]
+//   [ADMIN_PASSWORD='…'] node scripts/build.js <만들 폴더> --seed <출발 기록.json> [--files <PDF 폴더>] [--font <PretendardVariable.woff2>] [--open]
+//   --open: 비밀번호 없이 누구나 보고 고치는 묶음(lib/open.json). 뒤에 Vercel 환경변수 ADMIN_PASSWORD 를 넣으면 그때부터 잠긴다
 // 하는 일
 //   · api · lib · public · vercel.json · package.json · README.md 를 옮긴다
 //   · public/index.html 을 혼자 서는 문서로 감싸고(doctype · viewport · noindex) 화면 코드 앞에 shim.js 를 끼운다
@@ -15,7 +16,7 @@ if (!OUT || !arg('seed')) { console.error("사용: node scripts/build.js <만들
 if (fs.existsSync(OUT) && fs.readdirSync(OUT).length) { console.error('비어 있지 않은 폴더다: ' + OUT); process.exit(2); }
 fs.mkdirSync(OUT, { recursive: true });
 ['api', 'lib', 'public', 'vercel.json', 'package.json', 'README.md'].forEach((rel) => fs.cpSync(path.join(ROOT, rel), path.join(OUT, rel), { recursive: true }));
-['lib/seed.json', 'lib/admin-pass.json'].forEach((rel) => { const p = path.join(OUT, rel); if (fs.existsSync(p)) fs.rmSync(p); });
+['lib/seed.json', 'lib/admin-pass.json', 'lib/open.json'].forEach((rel) => { const p = path.join(OUT, rel); if (fs.existsSync(p)) fs.rmSync(p); });
 
 const seed = JSON.parse(fs.readFileSync(arg('seed'), 'utf8'));
 if (!seed.orgs || !Object.keys(seed.orgs).length) { console.error('출발 기록에 회사가 없다'); process.exit(2); }
@@ -43,6 +44,8 @@ html = '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="v
   + html.slice(0, at) + '<script src="shim.js"></script>\n' + html.slice(at) + '\n</body></html>\n';
 fs.writeFileSync(ip, html);
 
+const OPEN = process.argv.indexOf('--open') > 0;
+if (OPEN) fs.writeFileSync(path.join(OUT, 'lib/open.json'), JSON.stringify({ open: true }) + '\n');
 const pw = String(process.env.ADMIN_PASSWORD || '');
 if (pw) fs.writeFileSync(path.join(OUT, 'lib/admin-pass.json'), JSON.stringify(require('../lib/admin').hashFile(pw)) + '\n');
-console.log(JSON.stringify({ out: OUT, orgs: Object.keys(seed.orgs).length, files: want.size - missing.length, missing_files: missing, font: fs.existsSync(path.join(OUT, 'public/fonts/PretendardVariable.woff2')), admin_pass_file: !!pw }));
+console.log(JSON.stringify({ out: OUT, orgs: Object.keys(seed.orgs).length, files: want.size - missing.length, missing_files: missing, font: fs.existsSync(path.join(OUT, 'public/fonts/PretendardVariable.woff2')), admin_pass_file: !!pw, open: OPEN && !pw }));

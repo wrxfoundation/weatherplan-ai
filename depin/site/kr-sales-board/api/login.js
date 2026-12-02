@@ -7,7 +7,7 @@ const admin = require('../lib/admin');
 
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
-  if (req.method === 'GET') return res.status(200).json({ ok: true, set: admin.set(), in: admin.verify(req), open: admin.publicRead() });
+  if (req.method === 'GET') return res.status(200).json({ ok: true, set: admin.set(), in: admin.verify(req), open: admin.open(), read: admin.publicRead() });
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
   if (!admin.sameOrigin(req)) return res.status(403).json({ ok: false, error: 'origin' });
   let b = req.body;

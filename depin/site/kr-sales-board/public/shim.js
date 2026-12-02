@@ -49,7 +49,7 @@ function chrome(){
   box.appendChild(el("button",{class:"btn",title:"기록 전체를 파일로 받습니다",onclick:exportFile},[ico("inn"),"내보내기"]));
   box.appendChild(el("button",{class:"btn",title:"내보낸 파일로 기록 전체를 바꿉니다",onclick:function(){pick.click();}},[ico("out"),"가져오기"]));
   box.appendChild(pick);
-  box.appendChild(el("button",{class:"btn",title:"이 기기의 열쇠를 지웁니다",onclick:function(){api("POST","/api/login",{logout:true}).then(function(){location.reload();},function(){location.reload();});}},[ico("lock"),"잠그기"]));
+  if(!info.open)box.appendChild(el("button",{class:"btn",title:"이 기기의 열쇠를 지웁니다",onclick:function(){api("POST","/api/login",{logout:true}).then(function(){location.reload();},function(){location.reload();});}},[ico("lock"),"잠그기"]));
  }else box.appendChild(el("button",{class:"btn",onclick:function(){gate(false,true);}},[ico("key"),"관리자 열기"]));
  tools.appendChild(box);
  if(!info.store)strip("저장소(Blob)가 아직 연결되지 않았습니다. 지금은 묶음에 든 기록만 보이고 고친 내용은 남지 않습니다 — Vercel 프로젝트의 Storage 에서 Blob 을 연결하고 다시 배포해 주세요.");

@@ -41,4 +41,15 @@ async function save(state) {
   }
   throw lastErr;
 }
-module.exports = { enabled, load, save };
+// 고치기 전 기록 한 벌(kr-sales-board/backup-<날짜>.json). 같은 날짜는 한 번만 남긴다
+async function backup(day, state) {
+  const name = 'kr-sales-board/backup-' + String(day).replace(/[^0-9a-z-]/gi, '') + '.json';
+  if (LOCAL()) { const fs = require('fs'), p = LOCAL() + '.' + name.split('/').pop(); if (!fs.existsSync(p)) fs.writeFileSync(p, JSON.stringify(state)); return true; }
+  if (!enabled()) return false;
+  const { put, list } = require('@vercel/blob');
+  const r = await list({ prefix: name, limit: 1 });
+  if (r && r.blobs && r.blobs.length) return true;
+  await put(name, JSON.stringify(state), { access: access || 'private', allowOverwrite: false, addRandomSuffix: false, contentType: 'application/json' });
+  return true;
+}
+module.exports = { enabled, load, save, backup };
