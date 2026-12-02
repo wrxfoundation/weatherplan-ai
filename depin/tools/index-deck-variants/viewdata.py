@@ -2,7 +2,7 @@
 
 쓰는 법: python3 -I build.py <덱 폴더> && python3 -I viewdata.py <덱 폴더>
   읽는 것: <덱 폴더>/variants/<회사>.html · keys.json · board-assets.json(그림 파일 이름 → 현황판에 올린 그림 id)
-  만드는 것: <덱 폴더>/variants/view/<회사>.json = { v, title, css, slides[14] }
+  만드는 것: <덱 폴더>/variants/view/<회사>.json = { v, title, css, slides[쪽 수] }
 현황판은 이 파일을 올린 뒤 회사 기록의 deck.view 로 가리키고, 「열기」를 누르면 화면 위에 슬라이드로 펼친다.
 그림 주소는 /_blob/<현황판 그림 id> 로 바꿔 둔다(claude.ai 판 · Vercel 판에서 같은 주소로 열린다).
 """
@@ -13,6 +13,7 @@ V = D + 'variants/'
 keys = json.load(open(V + 'keys.json', encoding='utf-8'))
 img = json.load(open(V + 'board-assets.json', encoding='utf-8'))
 os.makedirs(V + 'view', exist_ok=True)
+NPAGE = len(json.load(open(D + 'project/deck.json', encoding='utf-8'))['order'])   # 쪽 수는 원본 순서표에서
 for key in keys:
     src = open(V + key + '.html', encoding='utf-8').read()
     css = re.search(r'<style>(.*?)</style>', src, re.S).group(1)
@@ -23,7 +24,7 @@ for key in keys:
     assert not re.search(r'(^|\})\s*body\b', css), key      # .body 같은 클래스는 그대로 둔다
     body = src[src.index('</style>') + 8:]
     secs = re.findall(r'<section\b.*?</section>', body, re.S)
-    assert len(secs) == 14, (key, len(secs))
+    assert len(secs) == NPAGE, (key, len(secs))
     out = []
     for s in secs:
         s = re.sub(r'\.\./img/out/([A-Za-z0-9._-]+)', lambda m: '/_blob/' + img[m.group(1)], s)

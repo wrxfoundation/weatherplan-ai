@@ -12,7 +12,7 @@ const {chromium}=require('playwright');
    return (mb>925||iss.length||new Set(ws).size>1)?s.id+' bottom '+Math.round(mb)+' w'+[...new Set(ws)].join('/')+' '+iss.join('|'):null;}).filter(Boolean));
   console.log(key,r.length?r.join(' ; '):'ok');
   const pre={'KRX':'m','KIS자산평가':'k','한국자산평가':'a','에프앤가이드':'f','한국경제신문':'h','딥서치':'ds','아크로스테크놀로지스':'ak','NH투자증권':'nh','연합인포맥스':'ym','한국화재보험협회':'kf'}[key]||'x';
-  const ids=key==='KRX'?['summary','climate','why-now','kweather','roles','precedent','steps']:['cover','summary','roles','precedent','steps','ask'];
+  const ids=key==='KRX'?['cover','summary','scope','examples','spec','uses','ask']:['cover','summary','spec','roles','uses','ask'];
   for(const id of ids){await p.locator('#'+id).screenshot({path:d+'/variants/'+pre+'-'+id+'.png'});}
   await p.pdf({path:d+'/variants/날씨 지수 공동 개발 제안 - '+(key==='KRX'?'한국거래소':key)+'.pdf',width:'1920px',height:'1080px',printBackground:true});
   await p.close();}
