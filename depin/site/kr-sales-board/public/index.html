@@ -169,7 +169,18 @@ ul.plain.gate li>.hi{margin-top:-1px}
 .gh{display:grid;grid-template-columns:minmax(0,1fr) 18px;gap:10px;align-items:center}
 .gh .gm{display:flex;gap:6px 12px;align-items:center;justify-content:space-between;flex-wrap:wrap;min-width:0}
 .gh .chev{width:18px;height:18px}
-.gh .gt{align-items:flex-start}.gh .gt>.hi{margin-top:-1px}
+.gh .gt{align-items:flex-start}
+/* 아이콘은 바탕 · 테두리 없이 선만 */
+.hi,.hi.sm{background:none;border:0;border-radius:0;color:var(--accent-ink)}
+.hi{width:20px;height:20px}.hi .ico{width:20px;height:20px}
+.hi.sm{width:18px;height:18px}.hi.sm .ico{width:18px;height:18px}
+.mark,.mark.ok,.mark.warn,.mark.bad{background:none;border-radius:0;width:16px;height:16px}
+.mark.ok{color:var(--ok)}.mark.warn{color:var(--warn)}.mark.bad{color:var(--bad)}
+.mark .ico{width:15px;height:15px;stroke-width:2}
+.lh>.hi,.nmw>.hi{margin-top:3px}
+.gh .gt>.hi{margin-top:2px}
+ul.plain.gate li>.hi{margin-top:1px}
+ul.plain.gate li>.mark{margin-top:3px}
 #list-sec .tools>input,#list-sec .tools>select,#list-sec .tools>.seg,#list-sec .tools>.btn{height:36px}
 #list-sec .tools>.btn{padding:0 12px;font-size:13px;border-radius:10px}
 #list-sec .tools .seg button{height:100%;padding:0 11px}
@@ -241,11 +252,11 @@ ul.plain.gate li>.hi{margin-top:-1px}
     <div class="phead"><h2 id="h-ask" data-ico="ask">갈래마다 무엇을 묻나</h2><span class="small">조사에서 나온 결론을 제안 방식으로 옮긴 것</span></div>
     <div class="cards">
       <div class="card"><h3 data-ico="chart">지수 · 금융정보 회사</h3><p><b>제안</b> 케이웨더 관측 자료로 만든 한국 날씨 지수를 함께 낸다. 계산은 케이웨더, 관리 · 공표 · 배포는 상대.</p><p><b>먼저 묻기</b> 밖에서 계산한 지수를 받아 공표한 적이 있는지 · 자료를 받는 방식(API · 파일) · 주식 아닌 지수 경험 · 배포 경로.</p><p><b>조사 결론</b> 국내 19곳은 모두 「자료를 받아 직접 계산」하는 쪽이었다. 역할 나누기를 첫 통화에서 먼저 맞춘다.</p></div>
-      <div class="card"><h3 data-ico="umbrella">지수형 보험 · 날씨 · 공공</h3><p><b>제안</b> 지수형 날씨보험 · 에너지 · 농업 계약의 기준 값으로 쓴다.</p><p><b>조사 결론</b> 날씨 지수는 ETF 보다 파생 · ETN · 보험의 기준 값 쪽이다. 날씨 파생 상장 움직임은 2020년 뒤로 흔적이 없고, 지금은 지수형 날씨보험 쪽이 움직인다.</p><p><b>주의</b> 협회 · 공공기관은 본부장 창구 · 해외 창구와 겹치는지 먼저 본다.</p></div>
+      <div class="card"><h3 data-ico="umbrella">지수형 보험 · 날씨 · 공공</h3><p><b>제안</b> 지수형 날씨보험 · 에너지 · 농업 계약의 기준 값으로 쓴다.</p><p><b>조사 결론</b> 날씨 지수는 ETF 보다 파생 · ETN · 보험의 기준 값 쪽이다. 날씨 파생 상장 움직임은 2020년 뒤로 흔적이 없고, 지금은 지수형 날씨보험 쪽이 움직인다.</p><p><b>주의</b> 협회 · 공공기관은 다른 창구와 겹치는지 먼저 본다.</p></div>
       <div class="card"><h3 data-ico="box">총판(재고를 사는 곳)</h3><p><b>제안</b> 「100대를 한 번에」는 받을 곳이 없었다. 확정형 · 판매 목표형 · 수주형 · 순차 공급 가운데 상대가 고르게 한다.</p><p><b>먼저 묻기</b> 자기 돈으로 재고를 살 수 있는지 · 영업 인력 · 지금 다니는 매장 수.</p><p><b>하지 않는 말</b> 측정 대체 · 면제 보장 · 무료 · 모집 보상. 결제는 총판 명의로만.</p></div>
       <div class="card"><h3 data-ico="network">취급 제휴 · 매장 플랫폼</h3><p><b>제안</b> 재고 없이 주문을 넘겨받는 방식. POS · VAN 본사와 매장 플랫폼은 사는 곳이 아니라 통로(마켓 · 지면 · 제휴 서비스)로 묻는다.</p><p><b>주의</b> 한 그룹은 창구 하나로 묶는다. 스마트상점 사업과 엮일 때는 리베이트 금지 규정을 먼저 본다.</p></div>
       <div class="card"><h3 data-ico="repeat">렌탈사</h3><p><b>제안</b> 렌탈사는 계약이 생긴 건만 산다(먼저 사 둔 선례 없음). 월 납부와 자산 처리 역할로 묻는다.</p><p><b>먼저 정할 것</b> 렌탈 값 · 보상이 누구에게 가는지 · 렌탈 피해 사건과 겉모양이 닮지 않게 하는 설명.</p></div>
-      <div class="card"><h3 data-ico="landmark">기관 납품 · 다점포 본사</h3><p><b>사실</b> 같은 기기가 학교장터에 44만~95.5만 원으로 이미 유통된다. 케이웨더도 등록된 실내공기질 측정대행업체다.</p><p><b>순서</b> 값 · 겹침 · 우수시설 지정제 적격을 본부장과 맞춘 뒤 접촉한다.</p><p><b>빈칸</b> 매장 100곳 넘는 본사(끝 구매자)는 아직 조사 전이다.</p></div>
+      <div class="card"><h3 data-ico="landmark">기관 납품 · 다점포 본사</h3><p><b>사실</b> 같은 기기가 학교장터에 44만~95.5만 원으로 이미 유통된다. 케이웨더도 등록된 실내공기질 측정대행업체다.</p><p><b>순서</b> 값 · 겹침 · 우수시설 지정제 적격을 안에서 맞춘 뒤 접촉한다.</p><p><b>빈칸</b> 매장 100곳 넘는 본사(끝 구매자)는 아직 조사 전이다.</p></div>
     </div>
   </section>
 
@@ -265,7 +276,7 @@ ul.plain.gate li>.hi{margin-top:-1px}
     <div class="phead"><h2 id="h-queue" data-ico="checksq">확인 · 결정</h2><span class="small">끝난 것은 표시해 두면 아래로 내려갑니다</span></div>
     <div class="qcols" id="queue"></div>
     <div class="form" id="q-add" hidden>
-      <label>묶음<select id="qa-kind"><option value="boss">본부장 확인</option><option value="decide">먼저 정할 것</option><option value="todo">할 일</option></select></label>
+      <label>묶음<select id="qa-kind"><option value="decide">먼저 정할 것</option><option value="todo">할 일</option></select></label>
       <label>기한(없으면 비움)<input type="date" id="qa-due"></label>
       <label class="wide">내용<input type="text" id="qa-text" maxlength="160" placeholder="한 줄로"></label>
       <div class="wide"><button class="btn sm pri" id="qa-save">올리기</button></div>
@@ -276,8 +287,8 @@ ul.plain.gate li>.hi{margin-top:-1px}
     <div class="phead"><h2 id="h-gate" data-ico="shield">연락하기 전에</h2><span class="small">회사를 펼치면 같은 다섯 가지를 그 회사 기준으로 보여 줍니다</span></div>
     <ul class="plain gate">
       <li><span class="hi sm" data-ico="ban"></span><span><b>제외 목록</b> — 기존 영업처와 제외 목록에 있는 곳은 연락하지 않는다.</span></li>
-      <li><span class="hi sm" data-ico="user"></span><span><b>한 회사 한 창구</b> — 해외 창구(네오) · 본부장 창구가 이미 닿은 회사는 그 창구가 맡는다. 같은 회사에 두 사람이 따로 보내지 않는다.</span></li>
-      <li><span class="hi sm" data-ico="usercheck"></span><span><b>본부장 확인</b> — 케이웨더와 이미 관계가 있거나 사업이 겹치는 곳은 확인이 먼저다.</span></li>
+      <li><span class="hi sm" data-ico="user"></span><span><b>한 회사 한 창구</b> — 다른 창구가 이미 닿은 회사는 그 창구가 맡는다. 같은 회사에 두 사람이 따로 보내지 않는다.</span></li>
+      <li><span class="hi sm" data-ico="usercheck"></span><span><b>겹침 확인</b> — 케이웨더와 이미 관계가 있거나 사업이 겹치는 곳은 확인이 먼저다.</span></li>
       <li><span class="hi sm" data-ico="link"></span><span><b>공식 창구만</b> — 회사가 직접 공개한 양식 · 주소만 쓴다. 주소를 짐작해서 만들지 않는다.</span></li>
       <li><span class="hi sm" data-ico="send"></span><span><b>승인 뒤 발송</b> — 문안은 금지 표현을 본 뒤 승인받고 보낸다. 양식으로 보낸 건은 자동 후속이 없으니 후속일을 적어 둔다.</span></li>
     </ul>
@@ -299,7 +310,7 @@ var LANES=[
  ["platform","POS · VAN 본사 · 플랫폼","사지 않는 통로","network"],
  ["chain","다점포 본사","끝 구매자 — 조사 전","layers"]];
 var STAGES=[["cand","후보","","circle"],["hold","확인 대기","s-hold","pause"],["draft","초안","s-go","pencil"],["sent","보냄","s-go","send"],["replied","답 옴","s-ok","reply"],["meet","미팅","s-ok","cal"],["doc","문서","s-ok","file"],["won","계약","s-ok","okcircle"],["skip","제외","s-skip","ban"]];
-var FLAG={boss:["본부장 확인","warn"],overlap:["케이웨더 겹침","warn"],line:["다른 창구 담당","warn"],group:["그룹 한 창구","warn"],block:["제외 목록","bad"],rival:["경쟁 제품","bad"],nameonly:["이름만 확인",""],channel_unverified:["창구 확인 필요",""]};
+var FLAG={boss:["확인 필요","warn"],overlap:["케이웨더 겹침","warn"],line:["다른 창구 담당","warn"],group:["그룹 한 창구","warn"],block:["제외 목록","bad"],rival:["경쟁 제품","bad"],nameonly:["이름만 확인",""],channel_unverified:["창구 확인 필요",""]};
 var FITR={"상":0,"중":1,"하":2}, ACTIVE=["sent","replied","meet","doc"];
 var S={orgs:null,queue:[],log:[],can:false,uid:null,err:null,open:null,draft:{},limit:40,view:"grp",grp:{},grpF:{},f:{q:"",lane:"",stage:"",role:"",fit:"",flag:false,due:false}};
 var db=null, raf=0;
@@ -378,7 +389,7 @@ function renderNow(){
  var T=[
   ["후보",L.length,"제외 "+(all.length-L.length)+"곳은 따로",resetF(),"building"],
   ["맞음 높음",count(function(o){return o.fit==="상";}),"먼저 볼 곳",Object.assign(resetF(),{fit:"상"}),"target"],
-  ["확인 대기",count(function(o){return o.stage==="hold";}),"본부장 · 다른 창구",Object.assign(resetF(),{stage:"hold"}),"hourglass"],
+  ["확인 대기",count(function(o){return o.stage==="hold";}),"겹침 · 다른 창구 확인",Object.assign(resetF(),{stage:"hold"}),"hourglass"],
   ["연락 중",count(function(o){return ACTIVE.indexOf(o.stage)>=0;}),"보냄 · 답 옴 · 미팅 · 문서",Object.assign(resetF(),{stage:"active"}),"send"],
   ["계약",count(function(o){return o.stage==="won";}),"",Object.assign(resetF(),{stage:"won"}),"signed"],
   ["후속 기한 지남",count(overdue),"양식으로 보낸 건은 손으로 챙긴다",Object.assign(resetF(),{due:true}),"clock"]];
@@ -410,7 +421,7 @@ function gate(o){var f=o.flags||[],ch=o.channels||[];
  return [
   f.indexOf("block")>=0?["bad","제외 목록에 있다 — 연락하지 않는다"]:["ok","제외 목록에 없다"],
   f.indexOf("line")>=0?["warn","다른 창구가 맡는 회사 — 조율이 먼저"]:f.indexOf("group")>=0?["warn","그룹 창구를 하나로 묶는다"]:["ok","다른 창구와 겹친 기록 없다"],
-  (f.indexOf("boss")>=0||f.indexOf("overlap")>=0)?(o.bossOk?["ok","본부장 확인 끝"]:["warn","본부장 확인 전"]):["ok","케이웨더와 겹친 기록 없다"],
+  (f.indexOf("boss")>=0||f.indexOf("overlap")>=0)?(o.bossOk?["ok","케이웨더와 겹치는지 확인 끝"]:["warn","케이웨더와 겹치는지 확인 전"]):["ok","케이웨더와 겹친 기록 없다"],
   !ch.length?["warn","공식 창구를 찾지 못했다 — 브라우저로 확인"]:seen?["ok","공식 창구를 직접 열어 확인했다"]:["warn","창구가 검색요약뿐 — 원문 확인"],
   stageIdx(o.stage)>=3&&o.stage!=="skip"?["ok","보냄 — 후속일 "+(o.followUp?md(o.followUp):"미정")]:["warn","문안 승인 전"]];}
 
@@ -481,7 +492,7 @@ function renderGroups(F){
   return h("div",{class:"grp"},kids);}));}
 
 function renderQueue(){
- var G=[["boss","본부장 확인","usercheck"],["decide","먼저 정할 것","flag"],["todo","할 일","checksq"]];
+ var G=[["decide","먼저 정할 것","flag"],["todo","할 일","checksq"]];
  fill($("queue"),G.map(function(g){var items=S.queue.filter(function(q){return q.kind===g[0];}).sort(function(a,b){return (!!a.done)-(!!b.done)||(a.order||0)-(b.order||0);});
   return h("div",{class:"box"},[hd(g[2],g[1]+" "+items.filter(function(q){return !q.done;}).length)].concat(items.length?items.map(function(q){
    return h("label",{class:"qi"+(q.done?" done":"")},[h("input",{type:"checkbox",checked:!!q.done,disabled:!S.can,onchange:function(e){toggleQ(q,e.target);}}),h("span",null,[q.text,q.due?" ":null,q.due?chip(md(q.due)+"까지",!q.done&&q.due<today()?"warn":""):null])]);}):[h("p",{class:"small",text:"올라온 것이 없습니다."})]));}));
@@ -519,9 +530,9 @@ function sentN(D){return D.filter(function(o){return stageIdx(o.stage)>=3&&o.sta
 function renderDecks(){
  var D=decks(),g0=S.guide&&blobOk(S.guide.blob)?S.guide:null;
  $("deck-sec").hidden=!D.length&&!g0;if(!D.length&&!g0)return;
- var boss=S.queue.filter(function(q){return q.kind==="boss"&&!q.done;}).length,sent=sentN(D);
+ var sent=sentN(D);
  fill($("deck-note"),[chip("소개서 "+D.length+"곳 준비","acc"),chip("보냄 "+sent,sent?"ok":""),
-  boss?chip("본부장 확인 "+boss+"건 남음 — 닫히기 전에는 보내지 않습니다","warn"):chip("본부장 확인 끝","ok"),h("span",{class:"sp"})].concat(g0?fileBtns(g0,"영업 가이드 PDF"):[]));
+  h("span",{class:"sp"})].concat(g0?fileBtns(g0,"영업 가이드 PDF"):[]));
  var base=webBase();fill($("deck-web"),webRow(base));
  fill($("decks"),D.map(function(o){var dk=o.deck,g=gate(o),okn=g.filter(function(x){return x[0]==="ok";}).length,ch=o.channels||[];
   var cnt={};ch.forEach(function(c){var t=c.type==="email"?"메일":c.type==="form"?"양식":"누리집";cnt[t]=(cnt[t]||0)+1;});
@@ -562,8 +573,6 @@ function addQ(){var t=$("qa-text").value.trim();if(!t){toast("내용을 적어 �
 function summary(){var L=live(),t=today(),n=function(s){return count(function(o){return o.stage===s;});};
  var lines=["[국내 영업 현황] "+md(t)+" 기준","· 후보 "+L.length+"곳 (맞음 높음 "+count(function(o){return o.fit==="상";})+")","· 확인 대기 "+n("hold")+" · 초안 "+n("draft")+" · 보냄 "+n("sent")+" · 답 옴 "+n("replied"),"· 미팅 "+n("meet")+" · 문서 "+n("doc")+" · 계약 "+n("won"),"· 후속 기한 지남 "+count(overdue)];
  var D=decks();if(D.length)lines.push("· 날씨 지수 소개서 "+D.length+"곳 준비 · 보냄 "+sentN(D));
- var b=S.queue.filter(function(q){return q.kind==="boss"&&!q.done;});
- if(b.length){lines.push("","본부장 확인 "+b.length+"건");b.slice(0,5).forEach(function(q){lines.push("- "+q.text);});}
  return lines.join("\n");}
 
 function init(){
