@@ -1,0 +1,8 @@
+{
+  "name": "kr-sales-board",
+  "version": "1.0.0",
+  "private": true,
+  "description": "국내 영업 현황판 — 비밀번호로 열어 보고 고치는 화면",
+  "engines": { "node": "22.x" },
+  "dependencies": { "@vercel/blob": "^2.9.0" }
+}
