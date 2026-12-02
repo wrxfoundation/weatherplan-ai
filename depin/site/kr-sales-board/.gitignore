@@ -1,6 +1,7 @@
 lib/seed.json
 lib/admin-pass.json
 lib/open.json
+lib/patch.json
 files/
 public/fonts/
 node_modules/
