@@ -59,7 +59,7 @@ function issueDD({ def, source, issuedAt, cycleTag, horizon, calib, n, modelVers
       const st = dailyStats(base, wins[k]), cs = dailyStats(clim, wins[k]);
       days.push({ date: d, mu: st.mu, sd: st.sd, observed: obs });
       cdays.push({ date: d, mu: cs.mu, sd: cs.sd / 0.9 * 0.95, observed: obs });
-      if (obs === null) { remaining++; slope += c.weight * (def.dd_kind === 'cdd' ? 1 : -1); }
+      if (obs === null) { remaining++; slope += c.weight * (def.aggregate === 'mean' ? 1 / dates.length : def.dd_kind === 'cdd' ? 1 : -1); }
     });
     comps.push({ weight: c.weight, days }); climComps.push({ weight: c.weight, days: cdays });
   }

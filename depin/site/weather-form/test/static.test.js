@@ -34,7 +34,8 @@ test('시뮬레이션 자료: 기온 여섯 · 도일 서른넷 · 강수 · 적
   const d = a.definitions();
   const temps = d.filter((x) => ['tmax', 'tmin'].includes(x.variable));
   assert.deepStrictEqual(temps.map((x) => x.id).slice(0, 6), ['nyc-knyc-tmax-cli', 'nyc-knyc-tmin-cli', 'nyc-klga-tmax-hourly', 'nyc-grid-tmax-rtma', 'msp-kmsp-tmin-cli', 'par-lfpb-tmax-hourly']);
-  assert.strictEqual(temps.length, 28);
+  assert.strictEqual(temps.length, 40);      // 미국 15개 도시는 최고 · 최저 모두(최저 17곳)
+  assert.strictEqual(temps.filter((x) => x.variable === 'tmin').length, 17);
   // 확대한 도시는 지점 · 규칙 근거가 「확인 필요」로 시작한다
   assert.ok(temps.slice(6).every((x) => x.evidence[0].status === 'unverified' && x.evidence[1].status === 'unverified'));
   assert.strictEqual(d.filter((x) => x.measurement === 'degree_days').length, 34);

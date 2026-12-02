@@ -51,6 +51,8 @@ const REGIONS = {
   bjs: { unit: 'C', zone: { std: 8, dst: null }, lon: 116.5, clim: { mean: 13.0, amp: 15.5, peak: 200, diurnal: 5.5 }, anom_sd: 3.2, fine_sd: 0.3 },
   osa: { unit: 'C', zone: { std: 9, dst: null }, lon: 135.5, clim: { mean: 17.0, amp: 11.0, peak: 215, diurnal: 4.0 }, anom_sd: 2.6, fine_sd: 0.25 },
   yyz: { unit: 'C', zone: { std: -5, dst: 'US' }, lon: -79.6, clim: { mean: 8.8, amp: 13.5, peak: 202, diurnal: 4.5 }, anom_sd: 4.5, fine_sd: 0.3 },
+  // 전지구 기온 편차(가정) — 눈금 0.01°C: 평균 +0.62°C(1991~2020 기준 꼴), 일교차 · 계절 없음, 하루하루 변동 0.09°C · 기억이 길다(mem), 예보는 평년 쪽으로 천천히(fc_tau)
+  glb: { unit: 'C', zone: { std: 0, dst: null }, lon: 0, clim: { mean: 62, amp: 0, peak: 0, diurnal: 0 }, anom_sd: 9, fine_sd: 0.3, mem: 0.998, fc_tau: 20 },
 };
 // 지점 차이(가정): offset = 평균 차이, day = 낮 시간 차이(일교차 모양에 곱함), amp = 일교차 배율, noise = 지점만의 잡음
 const LOCATIONS = {
@@ -82,11 +84,12 @@ const LOCATIONS = {
   kphx: { region: 'phx', offset: 0, day: 0, amp: 1, noise: 0 }, ksea: { region: 'sea', offset: 0, day: 0, amp: 1, noise: 0 }, ksfo: { region: 'sfo', offset: 0, day: 0, amp: 1, noise: 0 },
   kdca: { region: 'dca', offset: 0, day: 0, amp: 1, noise: 0 }, klas: { region: 'las', offset: 0, day: 0, amp: 1, noise: 0 },
   eglc: { region: 'ldn', offset: 0, day: 0, amp: 1, noise: 0 }, rjtt: { region: 'tyo', offset: 0.5, day: 0.2, amp: 0.95, noise: 0.3 }, eddm: { region: 'muc', offset: 0, day: 0, amp: 1, noise: 0 }, cyyz: { region: 'yyz', offset: 0, day: 0, amp: 1, noise: 0 },
+  glb_era5: { region: 'glb', offset: 0, day: 0, amp: 1, noise: 0.6 }, glb_giss: { region: 'glb', offset: 66, day: 0, amp: 1, noise: 0.8 }, glb_noaa: { region: 'glb', offset: 69, day: 0, amp: 1, noise: 0.8 },
 };
 // 예보지수 시뮬레이션의 지점 편향(가정) — 보정이 배워야 할 것
 // peak_miss = 낮 최고 쪽 편향, trough_miss = 밤 최저 쪽 편향(가정)
 const MODEL_BIAS = { knyc: { bias: -0.6, peak_miss: -0.6, trough_miss: 0.5 }, klga: { bias: 0.9, peak_miss: 0, trough_miss: 0 }, nyc_grid: { bias: 0.2, peak_miss: 0, trough_miss: 0 }, kmsp: { bias: 0.4, peak_miss: 0, trough_miss: 0.8 }, kord: { bias: -0.5, peak_miss: 0, trough_miss: 0.4 }, kbos: { bias: 0.3, peak_miss: -0.3, trough_miss: 0 }, katl: { bias: 0.6, peak_miss: 0, trough_miss: 0.3 }, kdfw: { bias: -0.4, peak_miss: -0.5, trough_miss: 0 }, lfpb: { bias: -0.4, peak_miss: -0.3, trough_miss: 0 }, tyo47662: { bias: 0.2, peak_miss: 0, trough_miss: 0.3 }, sha58367: { bias: -0.3, peak_miss: -0.2, trough_miss: 0 }, saar: { bias: 0.3, peak_miss: -0.4, trough_miss: 0 }, sbcy: { bias: -0.2, peak_miss: -0.3, trough_miss: 0.2 }, kdsm: { bias: 0.5, peak_miss: 0, trough_miss: 0.6 }, kpia: { bias: -0.3, peak_miss: -0.2, trough_miss: 0.3 }, saco: { bias: 0.4, peak_miss: -0.3, trough_miss: 0 }, sblo: { bias: -0.3, peak_miss: -0.2, trough_miss: 0.2 }, a904: { bias: -0.2, peak_miss: -0.3, trough_miss: 0.2 }, plt33506: { bias: 0.4, peak_miss: 0, trough_miss: 0.5 }, hrb50953: { bias: -0.5, peak_miss: 0, trough_miss: 0.7 }, cch54161: { bias: 0.3, peak_miss: -0.2, trough_miss: 0.4 } };
-Object.assign(MODEL_BIAS, { bjs54511: { bias: -0.4, peak_miss: 0, trough_miss: 0.5 }, osa47772: { bias: 0.2, peak_miss: 0, trough_miss: 0.2 }, kmdw: { bias: -0.4, peak_miss: 0, trough_miss: 0.4 }, kmia: { bias: 0.3, peak_miss: -0.2, trough_miss: 0 }, kaus: { bias: -0.5, peak_miss: -0.4, trough_miss: 0 }, klax: { bias: 0.6, peak_miss: 0.5, trough_miss: 0 },
+Object.assign(MODEL_BIAS, { glb_era5: { bias: 0.6, peak_miss: 0, trough_miss: 0 }, glb_giss: { bias: 0.9, peak_miss: 0, trough_miss: 0 }, glb_noaa: { bias: -0.7, peak_miss: 0, trough_miss: 0 }, bjs54511: { bias: -0.4, peak_miss: 0, trough_miss: 0.5 }, osa47772: { bias: 0.2, peak_miss: 0, trough_miss: 0.2 }, kmdw: { bias: -0.4, peak_miss: 0, trough_miss: 0.4 }, kmia: { bias: 0.3, peak_miss: -0.2, trough_miss: 0 }, kaus: { bias: -0.5, peak_miss: -0.4, trough_miss: 0 }, klax: { bias: 0.6, peak_miss: 0.5, trough_miss: 0 },
   kden: { bias: -0.7, peak_miss: -0.5, trough_miss: 0.6 }, kphl: { bias: 0.4, peak_miss: 0, trough_miss: 0.3 }, khou: { bias: -0.3, peak_miss: -0.3, trough_miss: 0 }, kphx: { bias: 0.5, peak_miss: 0.4, trough_miss: 0 },
   ksea: { bias: -0.4, peak_miss: 0, trough_miss: 0.3 }, ksfo: { bias: 0.7, peak_miss: 0.6, trough_miss: 0 }, kdca: { bias: 0.3, peak_miss: -0.3, trough_miss: 0 }, klas: { bias: -0.4, peak_miss: -0.3, trough_miss: 0.4 },
   eglc: { bias: 0.3, peak_miss: 0.2, trough_miss: 0 }, rjtt: { bias: -0.2, peak_miss: 0, trough_miss: 0.2 }, eddm: { bias: -0.4, peak_miss: -0.2, trough_miss: 0.3 }, cyyz: { bias: 0.3, peak_miss: 0, trough_miss: 0.4 } });
@@ -107,7 +110,7 @@ function truth() {
   const n = Math.floor((END - START) / MIN5), out = {};
   const anom = {};
   for (const [rk, R] of Object.entries(REGIONS)) {      // 날씨 편차: 시간 단위 자기상관(약 3일) — 지역 안 지점이 함께 쓴다
-    const r = rng('truth:' + rk), a = new Float64Array(n), phi = Math.pow(0.985, 1 / 12);
+    const r = rng('truth:' + rk), a = new Float64Array(n), phi = Math.pow(R.mem || 0.985, 1 / 12);
     let x = r.g() * R.anom_sd, ampf = 1;
     // 미국 지역들은 큰 날씨 흐름을 일부 함께 나눈다(가중 지수의 분산이 너무 작아지지 않게) — 공통 성분 + 지역 성분
     const cr = ['nyc', 'msp', 'chi', 'bos', 'atl', 'dfw'].includes(rk) ? 0.45 : 0, rc = rng('truth:us-common');
@@ -145,7 +148,7 @@ function baseForecast(loc, issuedAt, fromMs, toMs) {
   for (let i = 0; i < n; i++) {
     const t = t0 + i * H;
     if (t <= issuedAt) { mean.push(truthAt(loc, t)); sd.push(0.3 * unitK); continue; }      // 이미 지난 시각은 관측값
-    const lead = (t - issuedAt) / 864e5, rr = Math.exp(-lead / 8), se = s0 + s1 * lead;
+    const lead = (t - issuedAt) / 864e5, rr = Math.exp(-lead / (R.fc_tau || 8)), se = s0 + s1 * lead;
     e = 0.93 * e + Math.sqrt(1 - 0.93 * 0.93) * r.g();
     const err = se * (0.6 * ec + 0.8 * e);
     const sh = diurnalShape(t, R.lon);

@@ -31,7 +31,11 @@ const issueAtFor = (def, c) => { const std = def.zone ? def.zone.std : -5; if (s
 const tagOf = (ms) => new Date(ms).toISOString().slice(0, 16).replace(/[-:]/g, '').replace('T', 'T') + 'Z';
 const PRECIP_LEADS = [0, 1, 2, 3, 5, 7];
 const DD_N = Number(process.env.SIM_DD_N) || 2000;
-const ddTotal = (def, p) => { let t = 0; for (let x = p.start; x <= p.end; x = addDays(x, 1)) for (const c of def.components) t += c.weight * ddOf(def.dd_kind, def.base_temp, W.dailyAvg(c.location, x)); return Math.round(t * 10) / 10; };
+const { rng } = require('../lib/engine/rng');
+const ddTotal = (def, p) => { let t = 0, nd = 0; for (let x = p.start; x <= p.end; x = addDays(x, 1)) { nd++; for (const c of def.components) t += c.weight * ddOf(def.dd_kind, def.base_temp, W.dailyAvg(c.location, x)); }
+  // 기간 평균 정의(전지구 기온): 일 자료 평균 + 기관 발표값과의 차이(가정) → 0.01°C 단위 정수
+  if (def.aggregate === 'mean') return Math.round(t / nd + (def.report_sd || 0) * rng(`agency:${def.id}:${p.start}`).g());
+  return Math.round(t * 10) / 10; };
 const t0 = Date.now();
 W.truth();
 const issuances = [], verifications = [], hist = {};      // hist[def|lead] = 보정용 기록
@@ -40,7 +44,7 @@ const calibState = {};
 for (let c = FIRST; c <= LAST; c = addDays(c, 1)) {
   const monday = new Date(c + 'T00:00:00Z').getUTCDay() === 1;
   for (const def of DEFS) {
-    if (def.measurement === 'degree_days') {      // 도일: 이번 기간 · 다음 기간, 회차는 그 지역 시각(동부 23:00Z)
+    if (def.measurement === 'degree_days' || def.measurement === 'period_mean') {      // 도일 · 기간 평균(전지구 기온): 이번 기간 · 다음 기간, 회차는 그 지역 시각(동부 23:00Z)
       // 앞으로 15일(d15)은 하루 네 번(05 · 11 · 17 · 23Z — 예보 모델 00 · 06 · 12 · 18Z 계산 뒤), 그 밖은 저녁 한 번
       for (const issuedAt of def.period === 'd15' && def.category === 'energy' ? [5, 11, 17, 23].map((h) => Date.parse(`${c}T${String(h).padStart(2, '0')}:00:00Z`)) : [issueAtFor(def, c)]) {
       if (issuedAt > ASOF) continue;
@@ -50,7 +54,7 @@ for (let c = FIRST; c <= LAST; c = addDays(c, 1)) {
         const calib = calibState[key];
         const { iss, period, due_window_end, slope } = issueDD({ def, source: SOURCE, issuedAt, cycleTag: tagOf(issuedAt), horizon: hz, calib: { bias: calib.bias, spread: calib.spread, n: calib.n }, n: DD_N, modelVersion: MODEL, sampleData: true });
         issuances.push(iss);
-        const due = due_window_end + GRACE, observed = ddTotal(def, period);
+        const due = due_window_end + GRACE + (def.publish_lag_days || 0) * 864e5, observed = ddTotal(def, period);      // 기관 월 발표는 달이 끝나고 며칠 뒤
         hist[key] = hist[key] || [];
         hist[key].push({ due_at: due, observed, q50: iss.quantiles.q50, sd: iss.method.pred_sd, slope, bias_applied: calib.bias, spread_applied: calib.spread });
         if (due <= ASOF) { const sc = scoreIssuance(iss, observed); verifications.push({ issuance_id: iss.id, observed, observed_source: def.scoring_source.en, proxy: false, brier: sc.brier, rps: sc.rps, abs_error: sc.abs_error, backfilled: false, sample_data: true }); }

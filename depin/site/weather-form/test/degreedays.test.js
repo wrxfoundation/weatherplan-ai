@@ -60,12 +60,14 @@ test('등급: 도일 · 날씨 지수는 프로부터(오늘 · 자세히 모두
 test('한국판: KR_DEGREE_DAY 가 꺼져 있으면 도일 정의 · 성적 · 기록 0, 켜면 보인다', () => {
   const cfg = require('../lib/config').get();
   const off = ctxFor(sim, { plan: 'pro', region: 'KR', cfg: Object.assign({}, cfg, { KR_DEGREE_DAY: false }) });
-  assert.ok(!views.registry(off).definitions.some((d) => d.components), '도일 정의 0');
+  // 전지구 기온(기간 평균)은 도일이 아니다 — 한국판에도 보인다(날씨 · 기후 지표)
+  assert.ok(!views.registry(off).definitions.some((d) => d.components && d.category !== 'climate'), '도일 정의 0');
+  assert.ok(views.registry(off).definitions.some((d) => d.category === 'climate'));
   assert.ok(views.registry(off).definitions.some((d) => d.precip_kind), '강수 · 적설은 한국판에도 보인다(날씨 예보)');
   assert.ok(!views.scorecard(off).cells.some((c) => ['energy', 'asia'].includes(c.category)));
-  assert.ok(!views.today(off).period_cards.some((c) => c.dd_kind));
+  assert.ok(!views.today(off).period_cards.some((c) => c.dd_kind && c.category !== 'climate'));
   const on = ctxFor(sim, { plan: 'pro', region: 'KR', cfg: Object.assign({}, cfg, { KR_DEGREE_DAY: true }) });
-  assert.ok(views.registry(on).definitions.some((d) => d.components));
+  assert.ok(views.registry(on).definitions.some((d) => d.components && d.category !== 'climate'));
 });
 
 test('도일 성적 칸: 표본은 서로 다른 대상 기간 수 — 한 달짜리는 「표본 적음」', () => {
@@ -112,4 +114,27 @@ test('하루 비: 누적 확률로 다시 센 「측정 가능」 확률 = 발�
     const it = sim.issuances().find((x) => x.id === h.id);
     assert.ok(Math.abs(h.probs[1] - it.bins[1].p) <= 0.002, `${h.id}: ${h.probs[1]} vs ${it.bins[1].p}`);
   }
+});
+
+// 전지구 기온(달 평균 편차): 기관별 정의 셋 — 기간 「평균」 · 0.01°C 눈금 · 발표 지연 · 프로 전용 아님 · 무료판 도시에는 없음
+test('전지구 기온: 기관별 달 평균 편차 — 평균 집계 · 발표 지연 뒤 채점 · 한국판에도 보이고 무료판에는 없음', () => {
+  const defs = sim.definitions().filter((d) => d.category === 'climate');
+  assert.deepStrictEqual(defs.map((d) => d.id), ['global-giss-anom-month', 'global-noaa-anom-month', 'global-era5-anom-month']);
+  assert.ok(defs.every((d) => d.measurement === 'period_mean' && d.aggregate === 'mean' && d.unit === 'cC' && d.publish_lag_days >= 5 && d.evidence[0].status === 'unverified' && !d.kr_city));
+  const iss = sim.issuances().filter((i) => i.definition_id === 'global-giss-anom-month');
+  assert.ok(iss.length >= 100 && iss.every((i) => i.quantiles.q10 <= i.quantiles.q50 && i.quantiles.q50 <= i.quantiles.q90 && i.quantiles.q50 > 80 && i.quantiles.q50 < 200));     // +0.8 ~ +2.0°C 안(가정한 수준)
+  // 달이 지날수록 범위가 좁아진다(관측 잠금): 11월 첫날 발행 대 끝 무렵 발행
+  const nov = iss.filter((i) => i.horizon === 'current' && i.period.start === '2026-11-01').sort((a, b) => (a.issued_at < b.issued_at ? -1 : 1));
+  const w = (i) => i.quantiles.q90 - i.quantiles.q10;
+  assert.ok(w(nov[nov.length - 1]) < w(nov[0]) * 0.6, '끝 무렵 범위 < 첫날 범위');
+  // 채점: 10월 값은 발표 지연 뒤 채점됐고, 11월 값은 아직 발표 전(대기) — 빠짐이 아니다
+  const ver = new Map(sim.verifications().map((v) => [v.issuance_id, v]));
+  assert.ok(iss.filter((i) => i.period.start === '2026-10-01').every((i) => ver.has(i.id)) && !nov.some((i) => ver.has(i.id)));
+  const pro = views.today(ctxFor(sim, { plan: 'pro' })), kr = views.today(ctxFor(sim, { plan: 'pro', region: 'KR' })), free = views.today(ctxFor(sim, { plan: 'free' })), ind = views.today(ctxFor(sim, { plan: 'individual' }));
+  assert.strictEqual(pro.period_cards.filter((c) => c.category === 'climate').length, 6);
+  assert.strictEqual(kr.period_cards.filter((c) => c.category === 'climate').length, 6);
+  assert.strictEqual(ind.period_cards.filter((c) => c.category === 'climate').length, 6);
+  assert.strictEqual(free.period_cards.filter((c) => c.category === 'climate').length, 0);
+  const c = pro.period_cards.find((x) => x.definition_id === 'global-giss-anom-month');
+  assert.match(c.quantiles_text.q50, /^\d\.\d\d°C$/); assert.match(c.bars[2].text.ko, /°C/);
 });

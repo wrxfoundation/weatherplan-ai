@@ -7,7 +7,7 @@ const G = require('./signals');
 const { CONTRACT_UI } = require('./copy');
 const { verifyFingerprint, issuanceBody } = require('./canon');
 
-const VAR = { rain: { ko: '비', en: 'Rain' }, precip: { ko: '강수량', en: 'Precipitation' }, snow: { ko: '적설', en: 'Snowfall' }, gdd: { ko: '생육 도일', en: 'Growing degree days' }, tdd: { ko: '총 도일', en: 'Total degree days' }, tmax: { ko: '최고기온', en: 'Daily high' }, tmin: { ko: '최저기온', en: 'Daily low' }, precip: { ko: '강수량', en: 'Precipitation' }, hdd: { ko: '난방 도일', en: 'Heating degree days' }, cdd: { ko: '냉방 도일', en: 'Cooling degree days' } };
+const VAR = { tanom: { ko: '전지구 기온 편차', en: 'Global temperature anomaly' }, rain: { ko: '비', en: 'Rain' }, precip: { ko: '강수량', en: 'Precipitation' }, snow: { ko: '적설', en: 'Snowfall' }, gdd: { ko: '생육 도일', en: 'Growing degree days' }, tdd: { ko: '총 도일', en: 'Total degree days' }, tmax: { ko: '최고기온', en: 'Daily high' }, tmin: { ko: '최저기온', en: 'Daily low' }, precip: { ko: '강수량', en: 'Precipitation' }, hdd: { ko: '난방 도일', en: 'Heating degree days' }, cdd: { ko: '냉방 도일', en: 'Cooling degree days' } };
 const GLOSS = {
   local_standard_time: { ko: '지방표준시 하루', en: 'Local standard time day' },
   local_civil: { ko: '현지 시계 하루(0시~24시)', en: 'Local clock day (midnight to midnight)' },
@@ -27,7 +27,9 @@ const GLOSS = {
   precip_occurrence: { ko: '하루 측정 가능한 강수(0.01 in 이상) 여부', en: 'Measurable daily precipitation (≥ 0.01 in) or not' },
   precip_total: { ko: '기간 강수량 합계(미량 = 0)', en: 'Period precipitation total (trace = 0)' },
   snow_total: { ko: '기간 적설 합계(미량 = 0)', en: 'Period snowfall total (trace = 0)' },
-  hundredth: { ko: '0.01 in', en: '0.01 in' }, 'after the national daily data for the last day': { ko: '마지막 날의 국가 일 자료가 나온 뒤', en: 'After the national daily data for the last day' },
+  hundredth: { ko: '0.01 in', en: '0.01 in' }, hundredth_c: { ko: '0.01°C', en: '0.01°C' },
+  period_mean: { ko: '달 평균 전지구 지표 기온 편차(기준 기간 대비)', en: 'Monthly global mean surface temperature anomaly (vs the baseline period)' },
+  'first monthly release': { ko: '그 달 값의 첫 발표', en: 'First release for the month' }, 'later revisions of past months ignored': { ko: '뒤에 고쳐진 지난달 값은 반영하지 않음', en: 'Later revisions of past months not counted' }, 'after the national daily data for the last day': { ko: '마지막 날의 국가 일 자료가 나온 뒤', en: 'After the national daily data for the last day' },
   degree_days: { ko: '기간 도일 합계(하루 평균 = 최고 · 최저 평균)', en: 'Period degree-day total (daily mean = high/low average)' },
   'first CLI after period end': { ko: '기간이 끝난 뒤 처음 나온 기후보고(CLI)', en: 'First CLI after the period ends' },
   grid_analysis_min: { ko: '시간별 격자 분석의 하루 최저', en: 'Daily minimum of hourly grid analyses' },
@@ -48,12 +50,12 @@ const proOnly = (d) => isDD(d) || (d && d.tier === 'pro');
 const CAT = {
   tmax: { ko: '최고기온', en: 'Daily high' }, tmin: { ko: '최저기온', en: 'Daily low' }, rain_day: { ko: '비(하루)', en: 'Rain (day)' },
   rain_month: { ko: '강수량(달)', en: 'Rain (month)' }, snow_month: { ko: '적설(달)', en: 'Snow (month)' },
-  energy: { ko: '도일 · 에너지 지수', en: 'Degree days · energy' }, ag: { ko: '농산물 산지', en: 'Crop regions' }, asia: { ko: '동아시아 도일', en: 'East Asia degree days' },
+  climate: { ko: '전지구 기온', en: 'Global temperature' }, energy: { ko: '도일 · 에너지 지수', en: 'Degree days · energy' }, ag: { ko: '농산물 산지', en: 'Crop regions' }, asia: { ko: '동아시아 도일', en: 'East Asia degree days' },
 };
-const CAT_ORDER = ['tmax', 'tmin', 'rain_day', 'rain_month', 'snow_month', 'energy', 'ag', 'asia'];
+const CAT_ORDER = ['tmax', 'tmin', 'rain_day', 'rain_month', 'snow_month', 'climate', 'energy', 'ag', 'asia'];
 const catOf = (d) => d.category || d.variable;
 // 단위: 미국 강수 = 0.01 in · 적설 = 0.1 in · 그 밖 mm — 정수로 두고 화면에서 나눈다
-const UNITS = { in100: { s: 100, d: 2, l: ' in' }, in10: { s: 10, d: 1, l: ' in' }, mm: { s: 1, d: 0, l: ' mm' } };
+const UNITS = { in100: { s: 100, d: 2, l: ' in' }, in10: { s: 10, d: 1, l: ' in' }, mm: { s: 1, d: 0, l: ' mm' }, cC: { s: 100, d: 2, l: '°C' } };      // cC = 0.01°C 눈금(전지구 기온 편차)
 const fmtU = (v, unit) => { const u = UNITS[unit]; return u ? (v / u.s).toFixed(u.d) + u.l : unit === 'F' || unit === 'C' ? v + '°' + unit : v + ' ' + unit; };
 
 // 판에 따라 아예 빼는 정의: 한국판은 KR_DEGREE_DAY 가 켜지기 전 도일 0(README 4 · 8절)
@@ -74,7 +76,7 @@ function dueAt(iss, def, cfg) {
   const { windowFor } = require('./engine/tz');
   const zone = def.zone || { std: def.std_utc_offset_hours || 0, dst: null };
   const w = def.day_window ? windowFor(zone, def.day_window, iss.target_date) : [0, Date.parse(iss.target_date + 'T00:00:00Z') + 864e5 - (def.std_utc_offset_hours || 0) * HOUR];
-  return w[1] + cfg.VERIFY_GRACE_HOURS * HOUR;
+  return w[1] + cfg.VERIFY_GRACE_HOURS * HOUR + (def.publish_lag_days || 0) * 864e5;      // 기관 월 발표는 달이 끝나고 며칠 뒤
 }
 function status(ctx, iss) {
   const { ver, defMap } = index(ctx);
@@ -113,10 +115,14 @@ function defView(d) {
     source_report: src, scoring_source: d.scoring_source || null, proxy: !!d.proxy, grid_point: d.grid_point === undefined ? undefined : d.grid_point,
     evidence: d.evidence || [], history: d.history || [], notes: d.notes || null,
     group: isPeriod(d) ? 'period' : 'daily', category: catOf(d), tier: proOnly(d) ? 'pro' : null, display: UNITS[d.unit] ? { scale: UNITS[d.unit].s, decimals: UNITS[d.unit].d, label: UNITS[d.unit].l.trim() } : null, precip_kind: d.precip_kind || null, period: d.period || null, period_label: d.period_label || null, kind_label: d.kind_label || null, base_temp: d.base_temp || null, temp_unit: d.temp_unit || (d.base_temp ? 'F' : null), cap_temp: d.cap_temp || null,
+    aggregate: d.aggregate || null, baseline: d.baseline || null,
     components: d.components ? d.components.map((c) => ({ station: c.station, city: { ko: c.city_ko, en: c.city }, weight: c.weight })) : null, weights_note: d.weights_note || null, crops: d.crops || null,
     line: isDD(d) ? {
       ko: `${d.city_ko || d.city} · ${(d.kind_label || v).ko} · ${(d.period_label || {}).ko} 합계 · 기준 ${d.base_temp}°${d.temp_unit || 'F'}${d.cap_temp ? ` · 상한 ${d.cap_temp}°${d.temp_unit || 'F'}` : ''} · 하루 평균 = ${d.temp_unit === 'C' ? `${d.station_name} 일 최고 · 최저` : 'CLI 최고 · 최저'} 평균`,
       en: `${d.city} · ${(d.kind_label || v).en} · ${(d.period_label || {}).en} total · base ${d.base_temp}°${d.temp_unit || 'F'}${d.cap_temp ? ` · cap ${d.cap_temp}°${d.temp_unit || 'F'}` : ''} · daily mean = ${d.temp_unit === 'C' ? `${d.station_name} daily high/low` : 'CLI high/low'} average`,
+    } : d.aggregate === 'mean' ? {
+      ko: `${d.station_name_ko || d.station_name} · ${(d.period_label || {}).ko} 평균 ${v.ko} · 기준 기간 ${(d.baseline || {}).ko} · ${rnd.ko} 단위`,
+      en: `${d.station_name} · ${(d.period_label || {}).en}ly mean ${v.en.toLowerCase()} · baseline ${(d.baseline || {}).en} · to ${rnd.en}`,
     } : d.precip_kind ? {
       ko: `${d.city_ko || d.city} ${d.station} · ${(d.brief || v).ko} · ${src.ko} 기준 · 미량은 0`,
       en: `${d.city} ${d.station} · ${(d.brief || v).en} · per ${src.en} · trace counts as 0`,

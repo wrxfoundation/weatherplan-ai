@@ -61,11 +61,12 @@
     gasN4: { ko: '평년 = 같은 날짜의 기후 평년으로 센 값. 2주차는 1주차보다 범위가 넓습니다.', en: 'Normal = the same dates under climatology. Week 2 is less certain than week 1.' }, gasFull: { ko: '확률표 자세히(성적 · 발행 기록)', en: 'Full sheet (skill and issue log)' },
     cur_week: { ko: '이번 주', en: 'This week' }, next_week: { ko: '다음 주', en: 'Next week' }, cur_month: { ko: '이번 달', en: 'This month' }, next_month: { ko: '다음 달', en: 'Next month' },
     obsDays: { ko: '관측 {o}일 · 남은 {r}일', en: '{o} days observed · {r} to go' }, exWeights: { ko: '예시 가중치', en: 'Example weights' }, ddLocked: { ko: '도일 · 날씨 지수(가스 소비 가중 HDD · 전력 수요 가중 도일 포함)는 프로 등급부터 열립니다.', en: 'Degree days and weighted indices open from the Pro plan.' },
-    period: { ko: '기간', en: 'Period' }, comps: { ko: '구성 지점 · 가중치', en: 'Components · weights' }, baseT: { ko: '기준 온도', en: 'Base temperature' }, ddNote: { ko: '날씨 지표 그대로입니다 — 정산지수 · 계약 가치로 바꾸지 않습니다.', en: 'Weather figure only — not converted to any settlement index or contract value.' },
+    period: { ko: '기간', en: 'Period' }, comps: { ko: '구성 지점 · 가중치', en: 'Components · weights' }, baseT: { ko: '기준 온도', en: 'Base temperature' }, baseP: { ko: '기준 기간', en: 'Baseline period' }, ddNote: { ko: '날씨 지표 그대로입니다 — 정산지수 · 계약 가치로 바꾸지 않습니다.', en: 'Weather figure only — not converted to any settlement index or contract value.' },
     periodsN: { ko: '개 기간', en: ' periods' }, wet: { ko: '비(0.01 in 이상)', en: 'Rain (≥ 0.01 in)' }, dry: { ko: '비 없음(미량 포함)', en: 'No rain (incl. trace)' }, rainChance: { ko: '측정 가능한 비가 올 확률', en: 'Chance of measurable rain' }, traceZero: { ko: '0.01 in 이상만 「비」 · 미량은 0', en: 'Only ≥ 0.01 in counts · trace is 0' }, rainQ: { ko: '비(측정 가능)', en: 'Measurable rain' }, rainP: { ko: '측정 가능한 비(0.01 in 이상)가 올 확률 · 미량은 0', en: 'Probability of measurable rain (≥ 0.01 in) · trace counts as 0' },
     featH: { ko: '확률표 미리 보기', en: 'Sheet preview' }, cyHour: { ko: '발행 시각(지방표준시)', en: 'Issue time (local standard)' }, cyEve: { ko: '저녁 정규 회차', en: 'Evening main cycle' }, cyN: { ko: '채점 수', en: 'Scored' },
     cySay: { ko: '같은 「오늘」이라도 아침에 낸 것은 하루가 거의 남아 있고, 저녁에 낸 것은 관측이 거의 끝난 뒤입니다. 아침 · 오전 줄이 실제 실력에 가깝습니다. 낮 회차는 11/1부터 냈습니다(시뮬레이션).', en: 'For “today”, a morning issue has most of the day ahead while an evening issue comes after most observations. The morning rows are closer to real skill. Daytime cycles started on Nov 1 (simulation).' }, mvTop: { ko: '가장 높은 구간', en: 'Top range' }, mvRain: { ko: '비 올 확률', en: 'Chance of rain' }, mvMed: { ko: '중앙값', en: 'Median' },
     dailyH: { ko: '날짜별 기여 — 끝난 날 · 남은 날', en: 'By day — finished vs remaining' }, dailyObs: { ko: '끝난 날(관측으로 고정)', en: 'Finished (fixed to observations)' }, dailyFc: { ko: '남은 날(예보 평균 근사)', en: 'Remaining (forecast mean, approx.)' },
+    dailyMean: { ko: '끝난 날 {n}일 평균 {a} · 남은 날 {m}일 예보 평균 {b} → 달 평균 약 {c} — 확률은 위 확률 흐름 · 구간표가 정본입니다', en: 'Finished days ({n}) average {a} · remaining days ({m}) forecast average {b} → monthly mean about {c} — the probability flow and range table are the reference' },
     dailySum: { ko: '고정 {a} + 남은 날 예보 평균 {b} ≈ {c} — 합계 확률은 위 확률 흐름 · 구간표가 정본입니다', en: 'Fixed {a} + remaining forecast mean {b} ≈ {c} — the probability flow and range table are the reference' },
     diffH: { ko: '판정 자료끼리 관측 차이(지난 채점)', en: 'Observed differences between sources (past scoring)' }, diffRow: { ko: '평균 {m} · 표준편차 {s} · 같은 값 {p} · {n}일', en: 'mean {m} · SD {s} · identical {p} · {n} days' },
     csvDone: { ko: 'CSV 를 만들었습니다', en: 'CSV ready' }, ledgerT: { ko: '날짜(UTC) · 발행 수 · 루트', en: 'Date (UTC) · issues · root' }, incl: { ko: '묶음 확인', en: 'Check bundle' }, inclOk: { ko: '루트에 포함', en: 'In the root' }, inclBad: { ko: '불일치', en: 'Mismatch' },
@@ -167,7 +168,7 @@
   function fmtDay(s) { return Number(s.slice(5, 7)) + '/' + Number(s.slice(8, 10)); }
   function leadLabel(L) { return L === 0 ? t('today') : L + t('days'); }
   function unitS(u) { return u === 'F' || u === 'C' ? '°' + u : UNITS[u] ? UNITS[u].l : ' ' + u; }
-  var UNITS = { in100: { s: 100, d: 2, l: ' in' }, in10: { s: 10, d: 1, l: ' in' }, mm: { s: 1, d: 0, l: ' mm' } };
+  var UNITS = { in100: { s: 100, d: 2, l: ' in' }, in10: { s: 10, d: 1, l: ' in' }, mm: { s: 1, d: 0, l: ' mm' }, cC: { s: 100, d: 2, l: '°C' } };
   // 값 + 단위(강수는 정수로 받은 0.01 in · 0.1 in 를 나눠 보인다)
   function fmtU(v, u) { if (v == null || v === '') return '—'; var x = UNITS[u]; return x ? (Number(v) / x.s).toFixed(x.d) + x.l : v + unitS(u); }
   function hzLabel(h, kind) { return t((h === 'current' ? 'cur_' : 'next_') + (kind || 'month')); }
@@ -315,14 +316,14 @@
     var lo = d3.min(rows, function (r) { return r.q10; }) - 1, hi = d3.max(rows, function (r) { return r.q90; }) + 1;
     var x = d3.scaleLinear().domain([lo, hi]).nice().range([m.l, W - m.r]);
     var g = s.append('g').attr('class', 'grid');
-    x.ticks(6).forEach(function (v) { g.append('line').attr('x1', x(v)).attr('x2', x(v)).attr('y1', m.t).attr('y2', H - m.b); g.append('text').attr('x', x(v)).attr('y', H - 6).attr('text-anchor', 'middle').text(v + '°' + rows[0].unit); });
+    x.ticks(6).forEach(function (v) { g.append('line').attr('x1', x(v)).attr('x2', x(v)).attr('y1', m.t).attr('y2', H - m.b); g.append('text').attr('x', x(v)).attr('y', H - 6).attr('text-anchor', 'middle').text(fmtU(v, rows[0].unit)); });
     rows.forEach(function (r, i) {
       var cy = m.t + i * rowH + rowH / 2 + (narrow ? 7 : 0);
       if (narrow) s.append('text').attr('class', 'lbl').attr('x', m.l).attr('y', cy - 11).text(t(r.brief));
       else s.append('text').attr('class', 'lbl').attr('x', m.l - 10).attr('y', cy + 4).attr('text-anchor', 'end').text(t(r.brief));
       s.append('line').attr('class', 'rng').attr('y1', cy).attr('y2', cy).attr('x1', x(r.q50)).attr('x2', x(r.q50)).transition().duration(dur(700)).attr('x1', x(r.q10)).attr('x2', x(r.q90));
       s.append('circle').attr('class', 'dot').attr('cy', cy).attr('cx', x(r.q50)).attr('r', 5);
-      s.append('text').attr('x', x(r.q90) + 8).attr('y', cy + 4).text(r.q50 + '°');
+      s.append('text').attr('x', x(r.q90) + 8).attr('y', cy + 4).text(UNITS[r.unit] ? fmtU(r.q50, r.unit) : r.q50 + '°');
     });
   }
   function relChart(el, rel) {
@@ -450,7 +451,7 @@
     load();
   }
   // 모아보기 카드(운용현황판 형식): 머리(판정 표시 · 제목 · 곁글) → 큰 숫자 → 구간 막대 → 짧은 선 → 요점 줄
-  var CAT_ICO = { tmax: 'tup', tmin: 'tdown', rain_day: 'drop', rain_month: 'drop', snow_month: 'snow', energy: 'flame', ag: 'leaf', asia: 'globe' };
+  var CAT_ICO = { tmax: 'tup', tmin: 'tdown', rain_day: 'drop', rain_month: 'drop', snow_month: 'snow', climate: 'globe', energy: 'flame', ag: 'leaf', asia: 'city' };
   function catIco(c) { return CAT_ICO[c] ? ico(CAT_ICO[c]) : ''; }
   function sdot(sg) { return sg ? '<span class="sdot ' + esc(sg.level) + '" title="' + esc(t(sg.text)) + '" aria-label="' + esc(t(sg.text)) + '"></span>' : '<span class="sdot none" aria-hidden="true"></span>'; }
   function mcard(c, per) {
@@ -521,12 +522,14 @@
       if (d.daily && d.daily.length) {
         var mx = Math.max.apply(null, d.daily.map(function (x) { return x.value; }).concat([0.0001])), so = 0, sf = 0;
         d.daily.forEach(function (x) { if (x.observed) so += x.value; else sf += x.value; });
-        var r1 = function (v) { return fv(Math.round(v * 10) / 10); };
+        var r1 = function (v) { return fv(Math.round(v * 10) / 10); }, nO = d.daily.filter(function (x) { return x.observed; }).length, nF = d.daily.length - nO;
+        // 기간 평균 정의(전지구 기온)는 더하지 않고 평균으로 말한다
+        var sumTxt = df.aggregate === 'mean' ? t('dailyMean', { n: nO, a: nO ? r1(so / nO) : '—', m: nF, b: nF ? r1(sf / nF) : '—', c: r1((so + sf) / d.daily.length) }) : t('dailySum', { a: r1(so), b: r1(sf), c: r1(so + sf) });
         $('#d-daily-wrap').innerHTML = '<section class="panel" data-fid="d-daily"><div class="panel-h"><h2>' + ico('score') + esc(t('dailyH')) + '</h2><span class="sum"></span><button type="button" class="ibtn fold" aria-expanded="true" aria-label="fold">' + ico('chev') + '</button></div><div class="panel-b">' +
           '<div class="dbars" role="img" aria-label="' + esc(d.daily.map(function (x) { return x.date.slice(5) + ' ' + x.text; }).join(', ')) + '">' + d.daily.map(function (x) { return '<i class="' + (x.observed ? 'o' : 'f') + '" style="height:' + Math.max(2, Math.round(x.value / mx * 100)) + '%" title="' + esc(x.date + ' · ' + x.text) + '"></i>'; }).join('') + '</div>' +
           '<div class="maxis"><span>' + esc(fmtDay(d.daily[0].date)) + '</span><span>' + esc(fmtDay(d.daily[d.daily.length - 1].date)) + '</span></div>' +
           '<p class="dlegend"><span class="k o"></span>' + esc(t('dailyObs')) + ' <span class="k f"></span>' + esc(t('dailyFc')) + '</p>' +
-          '<p class="say" style="font-size:var(--t-xs)">' + esc(t('dailySum', { a: r1(so), b: r1(sf), c: r1(so + sf) })) + '</p></div></section>';
+          '<p class="say" style="font-size:var(--t-xs)">' + esc(sumTxt) + '</p></div></section>';
         wirePanels($('#d-daily-wrap'));
       }
       // 같은 날 다른 판정 자료
@@ -542,7 +545,8 @@
       // 판정 규칙
       var kv = [[t('k_city'), t(df.city) + ' · ' + t(df.station_name) + ' (' + df.station + ')'], [t('k_meas'), df.measurement ? t(df.measurement) : '—'], [t('k_day'), t(df.day_window)], [t('k_min'), df.report_minutes ? t(df.report_minutes) : '—'],
         [t('k_res'), df.report_chain ? t(df.report_chain) : t(df.rounding)], [t('k_src'), t(df.source_report)], [t('k_fin'), t(df.finalized_at_rule)], [t('k_rev'), t(df.revision_rule)], [t('k_score'), df.scoring_source ? t(df.scoring_source) : '—']];
-      if (isDD && df.components) kv = [[t('period'), t(df.period_label)], [t('baseT'), df.base_temp + '°' + (df.temp_unit || 'F') + (df.cap_temp ? ' · ' + (LANG === 'ko' ? '상한 ' : 'cap ') + df.cap_temp + '°' + (df.temp_unit || 'F') : '')], [t('comps'), df.components.map(function (c) { return t(c.city) + ' ' + c.station + (df.components.length > 1 ? ' ' + Math.round(c.weight * 100) + '%' : ''); }).join(' · ') + (df.weights_note ? ' (' + t('exWeights') + ')' : '')],
+      if (df.aggregate === 'mean') kv = [[t('period'), t(df.period_label)], [t('baseP'), t(df.baseline)], [t('k_meas'), t(df.measurement)], [t('k_res'), t(df.rounding)], [t('k_src'), t(df.source_report)], [t('k_fin'), t(df.finalized_at_rule)], [t('k_rev'), t(df.revision_rule)], [t('k_score'), t(df.scoring_source)], ['', t('ddNote')]];
+      else if (isDD && df.components) kv = [[t('period'), t(df.period_label)], [t('baseT'), df.base_temp + '°' + (df.temp_unit || 'F') + (df.cap_temp ? ' · ' + (LANG === 'ko' ? '상한 ' : 'cap ') + df.cap_temp + '°' + (df.temp_unit || 'F') : '')], [t('comps'), df.components.map(function (c) { return t(c.city) + ' ' + c.station + (df.components.length > 1 ? ' ' + Math.round(c.weight * 100) + '%' : ''); }).join(' · ') + (df.weights_note ? ' (' + t('exWeights') + ')' : '')],
         [t('k_meas'), t(df.measurement)], [t('k_day'), t(df.day_window)], [t('k_src'), t(df.source_report)], [t('k_fin'), t(df.finalized_at_rule)], [t('k_rev'), t(df.revision_rule)], [t('k_score'), t(df.scoring_source)], ['', t('ddNote')]];
       var cc = d.contract_column;
       $('#rules-box').innerHTML = '<dl class="kv">' + kv.map(function (p) { return '<dt>' + esc(p[0]) + '</dt><dd>' + esc(p[1]) + '</dd>'; }).join('') +
