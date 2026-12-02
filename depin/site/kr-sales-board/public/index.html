@@ -449,6 +449,13 @@ function webRow(base){if(!base)return [];
  if(S.can){kids.push(h("input",{type:"url",class:"webin","aria-label":"웹 배포 주소",placeholder:"https://….vercel.app",value:S.webDraft==null?base:S.webDraft,oninput:function(e){S.webDraft=e.target.value;}}));kids.push(h("button",{class:"btn sm",onclick:function(e){saveBase(e.currentTarget);}},"주소 저장"));}
  else kids.push(h("span",{class:"num",text:base}));
  return kids;}
+function deckForm(o){var D=(S.deckDraft=S.deckDraft||{}),d=D[o.id]||(D[o.id]={route:o.deck.route||"",dept:o.deck.dept||"",lead:o.deck.lead||"",snag:o.deck.snag||""});
+ var f=function(k,label,max){return h("label",{class:"wide"},[label,h("input",{type:"text",maxlength:String(max),value:d[k],oninput:function(e){d[k]=e.target.value;}})]);};
+ return h("div",{class:"form"},[f("route","경로",40),f("dept","낼 부서",80),f("lead","앞세운 선례",200),f("snag","걸릴 점 (비우면 이 줄은 보이지 않습니다)",200),
+  h("div",{class:"wide tools"},[h("button",{class:"btn sm pri",onclick:function(e){saveDeck(o,e.currentTarget);}},"저장"),h("button",{class:"btn sm",onclick:function(){delete S.deckDraft[o.id];S.deckEdit=null;render();}},"닫기")])]);}
+function saveDeck(o,btn){var d=S.deckDraft&&S.deckDraft[o.id];if(!d)return;var nd=Object.assign({},o.deck),ch=false;["route","dept","lead","snag"].forEach(function(k){var v=String(d[k]||"").trim();if(v!==(o.deck[k]||""))ch=true;nd[k]=v;});
+ if(!ch){toast("바뀐 것이 없습니다");return;}btn.disabled=true;
+ db.doc("orgs/"+o.id).update({deck:nd,updatedAt:new Date().toISOString()}).then(function(){delete S.deckDraft[o.id];S.deckEdit=null;logAdd(o,"컨택 리스트 고침");toast("저장했습니다");},function(){btn.disabled=false;toast("저장하지 못했습니다");});}
 function decks(){return (S.orgs||[]).filter(function(o){return o.deck&&typeof o.deck==="object";}).sort(function(a,b){return (+a.deck.seq||0)-(+b.deck.seq||0);});}
 function sentN(D){return D.filter(function(o){return stageIdx(o.stage)>=3&&o.stage!=="skip";}).length;}
 function renderDecks(){
@@ -468,7 +475,7 @@ function renderDecks(){
    h("div",{class:"chips"},[stageChip(o.stage),dk.route?chip(dk.route,"acc"):null,chip("연락 전 확인 "+okn+"/"+g.length,okn===g.length?"ok":"warn"),overdue(o)?chip("후속 지남","warn"):null]),
    dl,
    h("p",{class:"small",text:[dk.pages?"PDF "+dk.pages+"쪽":"",dk.at?md(dk.at)+" 판":""].filter(Boolean).join(" · ")}),
-   h("div",{class:"act"},fileBtns(dk).concat([base&&webPath(dk)?h("button",{class:"btn sm",onclick:function(){copyText(base+webPath(dk),"링크를 복사했습니다");}},[ico("link"),"링크 복사"]):null,h("button",{class:"btn sm",onclick:function(){S.open=o.id;setF(Object.assign(resetF(),{q:o.name}),true);}},[ico("list"),"회사 카드"])]))]);}));
+   h("div",{class:"act"},fileBtns(dk).concat([base&&webPath(dk)?h("button",{class:"btn sm",onclick:function(){copyText(base+webPath(dk),"링크를 복사했습니다");}},[ico("link"),"링크 복사"]):null,h("button",{class:"btn sm",onclick:function(){S.open=o.id;setF(Object.assign(resetF(),{q:o.name}),true);}},[ico("list"),"회사 카드"]),S.can?h("button",{class:"btn sm","aria-expanded":String(S.deckEdit===o.id),onclick:function(){S.deckEdit=S.deckEdit===o.id?null:o.id;render();}},[ico("pencil"),"고치기"]):null])),S.can&&S.deckEdit===o.id?deckForm(o):null]);}));
 }
 
 function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){$("mode").textContent=S.can?"고칠 수 있음":"보기 전용";if(S.orgs){renderNow();renderMap();renderDecks();}renderList();renderQueue();});}
