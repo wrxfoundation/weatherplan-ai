@@ -9,7 +9,7 @@
 회사별로 달라지는 것: 표지 머리말 · 한 장 요약의 「왜 ○○인가」 · 04 장 두 쪽(가진 것 · 시범) 전체 · 마지막 장 부탁 문구.
 나머지 쪽은 「귀사」 그대로 둔다(상대에게 보내는 제안서라 자연스럽다).
 지킬 것: 코인 · 토큰 · 가상자산 낱말 0, 「측정 대체 · 면제 보장 · 무료 · 공식 · 공인 · 인증(제품 인증 줄 제외) · 최대 · 1위 · 유일」 0 —
-아래 BAN 이 막는다. 연락처는 마스터 마지막 장(저장소 밖)에만 있다 — 이 파일에 쓰지 않는다.
+아래 BAN 이 막는다. 「XRP」는 이름 셋(XRP Ledger(XRPL) · XRPL · XRP SEOUL 2026, 04장 기록 · 무대 쪽)만 허용. 연락처는 마스터 마지막 장(저장소 밖)에만 있다 — 이 파일에 쓰지 않는다.
 회사 사실(V)은 research_notes/기업 제휴 스핀오프 덱/ 의 공개 자료에서 확인한 것만 넣는다.
 """
 import json,re,sys
@@ -100,6 +100,8 @@ for key,v in [('마스터',None)]+list(V.items()):
         s=rep(s,'이 자료를 맡으실 분과 30분 미팅을 부탁드립니다. 나머지는 저희가 준비합니다.',v['ASKL'])
     txt=re.sub(r'<[^>]+>',' ',s)
     t2=txt.replace('KC 인증 · 성능인증','')
+    for ok in ('XRP Ledger(XRPL)','XRP SEOUL 2026','XRPL'):   # 기록 · 무대 쪽(ledger)의 이름만 허용 — 코인 · 토큰 · 가상자산 낱말은 그대로 막는다
+        t2=t2.replace(ok,'')
     hit=[w for w in BAN if re.search(('(?<![가-힣])' if w in ('코인','토큰') else '')+re.escape(w),t2)]   # 「세스코인가」 같은 낱말 속은 빼고 센다
     assert not hit,(key,'BAN',hit)
     s=re.sub(r'/_blob/([0-9a-f]{32})',lambda m:'../img/out/'+M[m.group(1)],s)
