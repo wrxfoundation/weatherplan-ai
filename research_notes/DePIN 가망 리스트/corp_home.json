@@ -329,8 +329,8 @@
       "channels": [
         {
           "type": "email",
-          "value": "skmp@sk.com",
-          "purpose": "제휴문의(SK플래닛 「제휴」 페이지에 공개된 대표 주소)",
+          "value": "",
+          "purpose": "제휴문의(SK플래닛 「제휴」 페이지에 공개된 대표 주소) — 주소 값은 저장소 밖(현황판 db)",
           "verified": "열람"
         },
         {
@@ -416,8 +416,8 @@
         },
         {
           "type": "email",
-          "value": "databada@shinhan.com",
-          "purpose": "DataBada(데이터 마켓) 사업제휴",
+          "value": "",
+          "purpose": "DataBada(데이터 마켓) 사업제휴 — 주소 값은 저장소 밖(현황판 db)",
           "verified": "검색요약"
         }
       ],
@@ -456,8 +456,8 @@
       "channels": [
         {
           "type": "email",
-          "value": "contact@daangn.com",
-          "purpose": "제휴 문의(홈페이지 하단 공개 대표 주소)",
+          "value": "",
+          "purpose": "제휴 문의(홈페이지 하단 공개 대표 주소) — 주소 값은 저장소 밖(현황판 db)",
           "verified": "열람"
         },
         {
@@ -528,8 +528,8 @@
         },
         {
           "type": "email",
-          "value": "newidea@kyowon.co.kr",
-          "purpose": "사업제안 문의(같은 페이지에 공개)",
+          "value": "",
+          "purpose": "사업제안 문의(같은 페이지에 공개) — 주소 값은 저장소 밖(현황판 db)",
           "verified": "열람"
         }
       ],
@@ -771,8 +771,8 @@
         },
         {
           "type": "email",
-          "value": "ht_info@hyundaiht.co.kr",
-          "purpose": "CONTACT US(홈페이지 하단 대표 주소)",
+          "value": "",
+          "purpose": "CONTACT US(홈페이지 하단 대표 주소) — 주소 값은 저장소 밖(현황판 db)",
           "verified": "열람"
         }
       ],
