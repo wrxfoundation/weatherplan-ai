@@ -6,6 +6,7 @@
 
 짝 문서: 덱 원칙 · 보내기 전 정할 것 6 = `content/enterprise-deck-1203.md` · 법 근거 = `research_notes/기업 제휴 스핀오프 덱/policy_legal.md`.
 커피 본사 조사(8곳) = `research_notes/DePIN 가망 리스트/coffee.md`(조사 중 — 오면 이 문서 6장 순위를 채운다).
+내부 보고 한 장(12/3, GE-맥킨지 매트릭스 차용 — 업종 11 × 시장 매력 · 이길 힘 + 업종별 길 · 피로 장치 · 다섯 주체 득 · 명분) = https://claude.ai/artifact/WYY7UuHMYJdoHf7LC6sfuS (비공개) · 원본 `content/enterprise-strategy-matrix-1203.html`(글꼴 파일은 저장소 밖 — 옆에 PretendardVariable.woff2 를 두고 `node tools/enterprise-deck/render-matrix.js <폴더>` 로 PNG · PDF).
 
 ## 1. 한 줄
 

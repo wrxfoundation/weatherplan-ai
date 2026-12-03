@@ -1,0 +1,243 @@
+<title>실내 데이터 영업 매트릭스</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 한 장 보고서(가로 A4 비율 1920×1358)를 화면 폭에 맞춰 줄여 보여 준다 · 종이 한 장이라 밝은 판 하나로 고정 */
+:root{
+  --desk:#E3E7F1; --paper:#F3F5FB; --card:#FFFFFF; --ink:#0D1638; --muted:#4A556B; --line:#D7DDEF;
+  --blue:#2F45D0; --navy:#0D1638; --teal:#0E8C7E; --amber:#C46F14; --gray:#8A93A6;
+  --z1:#D9E1FD; --z2:#ECEFF8; --z3:#FBFCFE;
+  --sans:'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',Arial,sans-serif;
+  color-scheme:light;
+}
+@font-face{font-family:Pretendard;src:url(PretendardVariable.woff2) format('woff2');font-weight:45 920;font-display:swap}
+html,body{background:var(--desk);color:var(--ink)}
+body{font-family:var(--sans);word-break:keep-all;overflow-wrap:break-word;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.fit{width:100%;max-width:1920px;margin:0 auto;position:relative;overflow:hidden;aspect-ratio:1920/1358}
+.sheet{position:absolute;left:0;top:0;width:1920px;height:1358px;box-sizing:border-box;transform-origin:0 0;background:var(--paper);padding:50px 56px 44px;display:grid;grid-template-rows:auto 1fr auto;gap:24px;box-shadow:0 2px 18px rgba(13,22,56,.10)}
+.flat body{padding:0;background:var(--paper)} .flat .fit{width:1920px;max-width:none;aspect-ratio:auto;height:1358px} .flat .sheet{transform:none!important;box-shadow:none}
+p,h1{margin:0}
+b{font-weight:700;color:var(--ink)}
+
+.hd{display:grid;grid-template-columns:1fr 830px;gap:40px;align-items:stretch}
+.kick{font-size:17px;font-weight:600;color:var(--blue);letter-spacing:.02em}
+h1{font-size:48px;font-weight:700;letter-spacing:-1.2px;line-height:1.15;margin:8px 0 10px}
+.thesis{font-size:24px;font-weight:600;color:var(--ink);line-height:1.35}
+.thesis span{color:var(--blue)}
+.vision{background:var(--navy);border-radius:12px;padding:20px 28px;display:flex;flex-direction:column;gap:9px;justify-content:center}
+.vlabel{font-size:14px;font-weight:600;color:#B9C1E6;letter-spacing:.08em}
+.vrow{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.vline{font-size:31px;font-weight:700;color:#FFFFFF;letter-spacing:-.6px}
+.pills{display:flex;gap:10px}
+.pill{font-size:17px;font-weight:700;border-radius:999px;padding:6px 15px}
+.pill.w{background:#3A4CD0;color:#FFFFFF}
+.pill.a{background:#F1B562;color:#2A1A05}
+.vsub{font-size:15.5px;line-height:1.45;color:#C9D0EE}
+
+.bd{display:grid;grid-template-columns:760px 1fr;gap:40px;min-height:0}
+.sec{font-size:20px;font-weight:700;margin:0 0 10px;display:flex;align-items:baseline;gap:12px}
+.sec span{font-size:14px;font-weight:500;color:var(--muted)}
+.mx svg{display:block;width:760px;height:716px;font-family:var(--sans)}
+.legend{display:grid;gap:7px;font-size:14px;color:var(--muted);margin-top:6px}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.lg i{display:inline-block;width:14px;height:14px;border-radius:3px;box-sizing:border-box;border:1px solid #C9D1E8;vertical-align:-2px;margin-right:6px}
+.lg i.c{border-radius:50%}
+.lg em{font-style:normal;font-weight:700;color:var(--ink);margin-right:2px}
+
+table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
+th{font-size:14px;font-weight:700;color:var(--muted);text-align:left;padding:0 10px 8px;border-bottom:2px solid var(--ink);vertical-align:bottom;line-height:1.3}
+td{font-size:15.5px;line-height:1.4;color:#2C3650;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.who{display:flex;gap:10px;align-items:flex-start}
+.n{flex:none;width:26px;height:26px;border-radius:50%;color:#FFFFFF;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.n.b{background:var(--blue)} .n.t{background:var(--teal)} .n.a{background:var(--amber)} .n.g{background:var(--gray)}
+.nm{font-size:16.5px;font-weight:700;color:var(--ink);line-height:1.3}
+.sub{display:block;font-size:13.5px;font-weight:500;color:var(--muted);line-height:1.35;margin-top:2px}
+.z{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.z.go{background:var(--z1);color:var(--blue)} .z.sel{background:var(--z2);color:var(--muted)}
+.mk{display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+.m{font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 9px;border:1.5px solid}
+.m.w.on{background:var(--blue);border-color:var(--blue);color:#FFFFFF} .m.a.on{background:#F1B562;border-color:#F1B562;color:#2A1A05}
+.m.off{background:transparent;border-color:var(--line);color:var(--gray)}
+tr.hold td{background:var(--z3);font-size:14.5px;color:var(--muted);border-bottom:0}
+tr.hold b{color:var(--muted)}
+
+.ft{display:grid;grid-template-columns:1fr 590px;gap:28px}
+.five{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.pc{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:13px 15px;display:flex;flex-direction:column;gap:5px}
+.pn{font-size:18px;font-weight:700;color:var(--ink)}
+.pk{font-size:12.5px;font-weight:700;color:var(--blue);letter-spacing:.04em;margin-top:3px}
+.pv{font-size:15px;line-height:1.4;color:#2C3650}
+.ex{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:13px 18px;display:flex;flex-direction:column;gap:7px}
+.et{font-size:15px;font-weight:700;color:var(--blue)}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sp{font-size:14.5px;line-height:1.4;color:#2C3650}
+.sp b{display:block;font-size:16px;color:var(--ink)}
+.dec{font-size:14.5px;line-height:1.45;color:#2C3650;border-top:1px solid var(--line);padding-top:7px}
+.fn{grid-column:1/-1;font-size:13px;color:var(--muted);line-height:1.4}
+</style>
+
+<div class="fit"><div class="sheet" id="sheet">
+
+<header class="hd">
+  <div>
+    <p class="kick">내부 보고 · 2026-12-03 · wellbian 기업 트랙(코인 없는 실내 데이터 제휴)</p>
+    <h1>업종별 영업 성공 전략</h1>
+    <p class="thesis">매장부터, <span>파트너 영업망</span>을 타고, 누구에게도 일을 더 얹지 않는다.<br>다섯 주체(본사 · 파트너 · 영업인 · 점주 · 유저)가 모두 얻는 구조로만 들어간다.</p>
+  </div>
+  <div class="vision">
+    <p class="vlabel">비전 · 명분</p>
+    <div class="vrow"><p class="vline">날씨 AI의 빈칸은 실내다</p>
+      <div class="pills"><span class="pill w">AI 날씨데이터 학습 고도화</span><span class="pill a">AI 공기질 개선 · 데이터 보상</span></div></div>
+    <p class="vsub">실외 날씨(케이웨더 30년)에 같은 시각의 실내 공기를 붙여, 날씨가 공간 · 사람 · 매출에 주는 영향을 AI가 배운다.<br>데이터를 낸 곳에는 그 몫을 제휴사가 이미 쓰는 할인 · 포인트(원화 기준)로 돌려준다. 금액 약속 없음.</p>
+  </div>
+</header>
+
+<div class="bd">
+  <section class="mx">
+    <p class="sec">어디부터 갈까 <span>GE-맥킨지 매트릭스 차용 · 12/3 내부 판단</span></p>
+    <svg viewBox="0 0 760 716" role="img" aria-label="세로 시장 매력, 가로 이길 힘의 3×3 매트릭스. 지금 집중 영역에 커피 · 편의점, 결제 단말망, AI 데이터, 보안 · 건물, 환기 가전. 선별 영역에 아파트 · 렌탈, 포인트 플랫폼, 공공 돌봄. 보류 영역에 대형 가전, 방역, 직접 영업.">
+      <g stroke="#F3F5FB" stroke-width="4">
+        <rect x="86" y="8" width="220.67" height="220" fill="#ECEFF8"/>
+        <rect x="306.67" y="8" width="220.67" height="220" fill="#D9E1FD"/>
+        <rect x="527.33" y="8" width="220.67" height="220" fill="#D9E1FD"/>
+        <rect x="86" y="228" width="220.67" height="220" fill="#FBFCFE"/>
+        <rect x="306.67" y="228" width="220.67" height="220" fill="#ECEFF8"/>
+        <rect x="527.33" y="228" width="220.67" height="220" fill="#D9E1FD"/>
+        <rect x="86" y="448" width="220.67" height="220" fill="#FBFCFE"/>
+        <rect x="306.67" y="448" width="220.67" height="220" fill="#FBFCFE"/>
+        <rect x="527.33" y="448" width="220.67" height="220" fill="#ECEFF8"/>
+      </g>
+      <g font-size="15" font-weight="700">
+        <text x="738" y="32" text-anchor="end" fill="#2F45D0">지금 집중</text>
+        <text x="518" y="438" text-anchor="end" fill="#4A556B">조건 맞춰 선별</text>
+        <text x="96" y="656" fill="#8A93A6">보류 · 나중</text>
+      </g>
+      <g font-size="16" font-weight="700" fill="#4A556B" text-anchor="middle">
+        <text x="66" y="124">상</text><text x="66" y="344">중</text><text x="66" y="564">하</text>
+        <text x="196" y="692">하</text><text x="417" y="692">중</text><text x="638" y="692">상</text>
+      </g>
+      <g font-size="15" font-weight="700" fill="#0D1638" text-anchor="middle">
+        <text transform="translate(26 338) rotate(-90)">시장 매력 →</text>
+        <text x="417" y="713">이길 힘 →</text>
+      </g>
+      <g font-size="15" font-weight="700" fill="#0D1638" stroke="#F3F5FB" stroke-width="5" stroke-linejoin="round" paint-order="stroke">
+        <text x="382" y="63">커피 · 편의점</text>
+        <text x="359" y="175">AI 데이터</text>
+        <text x="470" y="204" text-anchor="middle">결제 단말망</text>
+        <text x="632" y="145">보안 · 건물</text>
+        <text x="656" y="335">환기 가전</text>
+        <text x="420" y="305">포인트 플랫폼</text>
+        <text x="424" y="403">공공 돌봄</text>
+        <text x="203" y="115">아파트 · 렌탈</text>
+        <text x="190" y="305">대형 가전</text>
+        <text x="239" y="403">방역</text>
+        <text x="424" y="565">직접 영업</text>
+      </g>
+      <g stroke="#FFFFFF" stroke-width="2.5">
+        <circle cx="350" cy="58" r="24" fill="#2F45D0"/>
+        <circle cx="335" cy="170" r="18" fill="#C46F14"/>
+        <circle cx="470" cy="150" r="32" fill="#0E8C7E"/>
+        <circle cx="600" cy="140" r="24" fill="#2F45D0"/>
+        <circle cx="632" cy="330" r="18" fill="#2F45D0"/>
+        <circle cx="380" cy="300" r="32" fill="#0E8C7E"/>
+        <circle cx="400" cy="398" r="18" fill="#C46F14"/>
+        <circle cx="165" cy="110" r="32" fill="#2F45D0"/>
+        <circle cx="150" cy="300" r="32" fill="#C46F14"/>
+        <circle cx="215" cy="398" r="18" fill="#2F45D0"/>
+        <circle cx="400" cy="560" r="18" fill="#8A93A6"/>
+      </g>
+      <g font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">
+        <text x="350" y="63">1</text><text x="335" y="175">5</text><text x="470" y="155">3</text><text x="600" y="145">2</text>
+        <text x="632" y="335">4</text><text x="380" y="305">6</text><text x="400" y="403">7</text><text x="165" y="115">8</text>
+        <text x="150" y="305">9</text><text x="215" y="403" font-size="13">10</text><text x="400" y="565" font-size="13">11</text>
+      </g>
+    </svg>
+    <div class="legend">
+      <div class="lg"><span><i style="background:#D9E1FD"></i>지금 집중</span><span><i style="background:#ECEFF8"></i>조건 맞춰 선별</span><span><i style="background:#FBFCFE;border:1px solid #D7DDEF"></i>보류 · 나중</span><span>원 크기 = 닿는 매장 · 세대 · 회원 규모</span></div>
+      <div class="lg"><span><i class="c" style="background:#2F45D0"></i>데이터 제휴 본사</span><span><i class="c" style="background:#0E8C7E"></i>파트너 영업망(설치 · 지급)</span><span><i class="c" style="background:#C46F14"></i>데이터 수요 · 공공</span><span><i class="c" style="background:#8A93A6"></i>피할 방식</span></div>
+      <div class="lg"><span><em>시장 매력</em> 닿는 규모 · 날씨 민감도 · 리워드 채널 · 데이터 가치</span></div>
+      <div class="lg"><span><em>이길 힘</em> 파트너 영업망 · 편승 피로 낮음 · 겹침 적음 · 창구 확보</span></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="sec">업종별 전략 <span>번호 = 왼쪽 원 · 회사는 예시 · 연락 0</span></p>
+    <table>
+      <colgroup><col style="width:212px"><col style="width:212px"><col style="width:212px"><col><col style="width:92px"></colgroup>
+      <thead><tr><th>업종 · 대표 회사</th><th>들어가는 길 (파트너 영업망)</th><th>편승 피로 줄이는 장치</th><th>누구에게 무엇이 좋은가</th><th>명분</th></tr></thead>
+      <tbody>
+        <tr><td class="who"><span class="n b">1</span><span><span class="nm">매장 프랜차이즈<span class="z go">집중</span></span><span class="sub">커피 메가MGC · 컴포즈 · 편의점 CU</span></span></td>
+          <td>본사 슈퍼바이저 점포 방문 · 결제 단말 · 키오스크 대리점이 설치</td>
+          <td>직영 · 자원 매장부터 · 필수품목 아님 · 점주 부담 없음</td>
+          <td><b>본사</b> 날씨→매출 · 발주 예측 <b>점주</b> 월 1장 리포트 · 데이터 몫 <b>유저</b> 앱 스탬프 <b>영업인(SV)</b> 방문 이야깃거리</td>
+          <td><div class="mk"><span class="m w on">날씨 AI</span><span class="m a on">공기 보상</span></div></td></tr>
+        <tr><td class="who"><span class="n b">2</span><span><span class="nm">보안 · 건물관리<span class="z go">집중</span></span><span class="sub">에스원 · SK쉴더스</span></span></td>
+          <td>기존 출동 · 점검 기사 동선 · 건물관리 플랫폼에 채널 추가</td>
+          <td>측정값만 다룸(영상 · 출입 제외) · 공기 제품이 없어 겹침 적음</td>
+          <td><b>본사</b> 매장 · 사무실 새 서비스 <b>영업인 · 기사</b> 방문 명분 <b>고객사</b> 이용료 할인 리워드</td>
+          <td><div class="mk"><span class="m w on">날씨 AI</span><span class="m a on">공기 보상</span></div></td></tr>
+        <tr><td class="who"><span class="n t">3</span><span><span class="nm">매장 결제 단말망<span class="z go">집중</span></span><span class="sub">토스플레이스 · VAN · 키오스크 대리점</span></span></td>
+          <td>설치 · A/S 방문에 얹기 · 토스플레이스 대리점 2,000곳 이상</td>
+          <td>손님 화면 플러그인 · 기기 판매 압박 없음 · 창구는 한 곳으로</td>
+          <td><b>단말사</b> 매장 서비스 추가 <b>대리점</b> 설치 · 관리 용역비 <b>점주</b> 손님 화면 정보</td>
+          <td><div class="mk"><span class="m off">날씨 AI</span><span class="m a on">공기 보상</span></div></td></tr>
+        <tr><td class="who"><span class="n b">4</span><span><span class="nm">환기 · 공조 가전<span class="z go">집중</span></span><span class="sub">힘펠 · 경동나비엔</span></span></td>
+          <td>설치 · A/S 기사 + 자사 앱 · 힘펠은 케이웨더와 같은 실내공기 협약</td>
+          <td>자사 앱에 실외 날씨 · 기준 값만 더함 · 새 앱 없음</td>
+          <td><b>본사</b> 환기 제어 고도화 <b>기사</b> 점검 근거 <b>사용자</b> 앱 리워드</td>
+          <td><div class="mk"><span class="m w on">날씨 AI</span><span class="m a on">공기 보상</span></div></td></tr>
+        <tr><td class="who"><span class="n a">5</span><span><span class="nm">AI 데이터 수요<span class="z go">집중</span></span><span class="sub">NIA AI허브 공모 · 데이터바우처 · 셀렉트스타</span></span></td>
+          <td>공모 컨소시엄 · 데이터 총판이 AI 기업에 대신 판매</td>
+          <td>상대가 할 일 없음 · 데이터와 품질은 우리가 낸다</td>
+          <td><b>네트워크</b> 데이터 이용료 = 리워드 재원 <b>AI 기업</b> 드문 실내 × 날씨 학습 데이터</td>
+          <td><div class="mk"><span class="m w on">날씨 AI</span><span class="m off">공기 보상</span></div></td></tr>
+        <tr><td class="who"><span class="n t">6</span><span><span class="nm">포인트 플랫폼<span class="z sel">선별</span></span><span class="sub">OK캐쉬백 · 롯데멤버스 L.POINT (지급 창구)</span></span></td>
+          <td>이미 있는 제휴 포인트 적립 구조로 지급</td>
+          <td>새 포인트를 만들지 않음 (선불전자지급수단 피함) · 정산 한 곳</td>
+          <td><b>플랫폼</b> 데이터 리워드 상품 추가 <b>유저</b> 쓰던 포인트로 받음</td>
+          <td><div class="mk"><span class="m off">날씨 AI</span><span class="m a on">공기 보상</span></div></td></tr>
+        <tr><td class="who"><span class="n a">7</span><span><span class="nm">공공 · 돌봄<span class="z sel">선별</span></span><span class="sub">어린이집 · 요양시설 협약 · 지자체 IoT 돌봄 · hy</span></span></td>
+          <td>케이웨더가 이미 있는 협약 자리 (내부 확인 먼저) · 지자체 공모</td>
+          <td>돌봄 인력을 대신하지 않음 · 방문을 먼저 부르는 신호로만</td>
+          <td><b>기관</b> 취약시설 상시 값 <b>돌봄 인력</b> 방문 우선순위 <b>어르신 가구</b> 더위 · 추위 알림</td>
+          <td><div class="mk"><span class="m w on">날씨 AI</span><span class="m a on">공기 보상</span></div></td></tr>
+        <tr><td class="who"><span class="n b">8</span><span><span class="nm">집 · 2단계<span class="z sel">선별</span></span><span class="sub">아파트아이 · 아파트너 · 교원웰스 · 코웨이</span></span></td>
+          <td>관리사무소 · 렌탈 방문 관리(코디 · 매니저) 동선</td>
+          <td>별도 동의 · 동네 단위 · 관리비 · 렌탈료 차감으로 지급</td>
+          <td><b>플랫폼</b> 세대 서비스 <b>방문 인력</b> 점검 근거 <b>유저</b> 관리비 · 렌탈료 할인</td>
+          <td><div class="mk"><span class="m w on">날씨 AI</span><span class="m a on">공기 보상</span></div></td></tr>
+        <tr class="hold"><td colspan="5"><b>보류 · 나중</b> &nbsp; <b>9 대형 가전</b>(삼성 · LG · SK인텔릭스) 자체 공기 제품과 정면 겹침 → 데이터 구매자로만 &nbsp;·&nbsp; <b>10 방역</b>(세스코) 정면 경쟁 &nbsp;·&nbsp; <b>11 매장 · 가정 1곳씩 직접 영업</b> 피로가 커서 기업 트랙에서는 하지 않음 → 본사 · 파트너망으로만</td></tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<footer class="ft">
+  <div class="five">
+    <div class="pc"><p class="pn">본사</p><p class="pk">얻는 것</p><p class="pv">날씨 × 매장 데이터 공동 이용 · ESG 소재</p><p class="pk">하는 일</p><p class="pv">시범 매장 고르기 · 공지 1회</p></div>
+    <div class="pc"><p class="pn">파트너</p><p class="pk">얻는 것</p><p class="pv">설치 · 관리 용역비 · 새 일감</p><p class="pk">하는 일</p><p class="pv">원래 가는 방문에 함께 설치</p></div>
+    <div class="pc"><p class="pn">영업인</p><p class="pk">얻는 것</p><p class="pv">점주에게 줄 월 1장 리포트</p><p class="pk">하는 일</p><p class="pv">전달만 · 건별 모집 보상 없음</p></div>
+    <div class="pc"><p class="pn">점주</p><p class="pk">얻는 것</p><p class="pv">부담 없음 · 리포트 · 데이터 몫</p><p class="pk">하는 일</p><p class="pv">참여 선택 · 언제든 해지</p></div>
+    <div class="pc"><p class="pn">유저</p><p class="pk">얻는 것</p><p class="pv">쓰던 앱 · 포인트로 혜택</p><p class="pk">하는 일</p><p class="pv">새 앱 · 새 가입 없음</p></div>
+  </div>
+  <div class="ex">
+    <p class="et">실행 순서</p>
+    <div class="st">
+      <p class="sp"><b>① 시범</b>30~50곳 · 3개월 · 성공 기준 미리 합의 · 못 넘으면 철수</p>
+      <p class="sp"><b>② 확대</b>희망 매장만 · 데이터 수익이 생기면 몫 배분</p>
+      <p class="sp"><b>③ 공공</b>매장망을 측정 거점으로 공모에 함께 지원</p>
+    </div>
+    <p class="dec"><b>정할 것</b> 기업 트랙 명의 · 시범 기기 재원(대당 44만 원, 50곳 약 2,200만 원) · 원화 리워드 재원 · 케이웨더 Air365 영업과 선 긋기</p>
+  </div>
+  <p class="fn">원 위치는 12/3 조사 노트(대기업 · 플랫폼 40곳 · 데이터 · 공공 40곳 · 기업 제휴 소개서 5곳)를 바탕으로 한 내부 판단이며 확정이 아니다. 커피 본사 8곳 조사는 진행 중. 측정기는 간이측정기(성능인증 = 이산화탄소 · 초미세먼지)이며 법정 측정을 대신하지 않는다.</p>
+</footer>
+
+</div></div>
+
+<script>
+(function(){
+  var root=document.documentElement, fit=document.querySelector('.fit'), sheet=document.getElementById('sheet');
+  function size(){ if(root.classList.contains('flat')) return; var s=fit.clientWidth/1920; sheet.style.transform='scale('+s+')'; }
+  size();
+  if('ResizeObserver' in window){ new ResizeObserver(size).observe(fit); } else { window.addEventListener('resize',size); }
+})();
+</script>
