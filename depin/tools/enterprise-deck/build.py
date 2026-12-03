@@ -51,15 +51,15 @@ def fit_section(v):
                   for i,(t,ic,h,b) in enumerate(v['FIT']))
     deco='<img class="deco" src="../img/out/bg-%s.jpg" alt="%s">\n'%(v['DECO'],v['DECOALT']) if v.get('DECO') else ''
     return ('<section id="fit" data-transition="fade">\n'+deco+'<div class="bar"><p class="bl">05 %s%s 함께</p><p class="br">실내 공기 데이터 제휴 제안</p></div>\n'
-            '<p class="kick">%s</p>\n<h2>%s</h2>\n<div class="row">\n%s</div>\n<p class="call">%s</p>\n<p class="src">%s</p>\n%s\n</section>\n')%(
-            v['N'],v['WA'],v['FITK'],v['FITH'],cards,v['FITC'],v['FITS'],FOOT)
+            '<h2>%s</h2>\n<p class="kick">%s</p>\n<div class="row">\n%s</div>\n<p class="call">%s</p>\n<p class="src">%s</p>\n%s\n</section>\n')%(
+            v['N'],v['WA'],v['FITH'],v['FITK'],cards,v['FITC'],v['FITS'],FOOT)
 def scn_section(v):
     rows=''.join('<div class="sr%s"><p class="sk">%s</p><p class="sv">%s</p></div>\n'%(' first' if i==0 else '',k,x) for i,(k,x) in enumerate(v['SCN']))
     minis=''.join('<div class="card mini%s" style="--i:%d"><p class="tag">%s</p><p class="cts">%s</p><p class="cbs">%s</p></div>\n'%(' blue' if i==0 else '',i+1,t,h,b)
                   for i,(t,h,b) in enumerate(v['GET']))
     return ('<section id="scenario" data-transition="fade">\n<div class="bar"><p class="bl">05 %s%s 함께</p><p class="br">실내 공기 데이터 제휴 제안</p></div>\n'
-            '<p class="kick">%s</p>\n<h2>%s</h2>\n<div class="dev">\n<div class="card spec" style="--i:0">\n%s</div>\n<div class="scol">\n%s</div>\n</div>\n%s\n</section>\n')%(
-            v['N'],v['WA'],v['SCNK'],v['SCNH'],rows,minis,FOOT)
+            '<h2>%s</h2>\n<p class="kick">%s</p>\n<div class="dev">\n<div class="card spec" style="--i:0">\n%s</div>\n<div class="scol">\n%s</div>\n</div>\n%s\n</section>\n')%(
+            v['N'],v['WA'],v['SCNH'],v['SCNK'],rows,minis,FOOT)
 V={}
 import os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))   # -I 로 돌려도 같은 폴더의 companies.py 를 읽는다
