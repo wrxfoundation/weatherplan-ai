@@ -4,6 +4,7 @@
   읽는 것(저장소):
     research_notes/DePIN 가망 리스트/corp_home.json · data_public.json   — 대기업 · 플랫폼 · 데이터 · 공공(조사 결과)
     research_notes/DePIN 가망 리스트/corp5.json                           — 기업 제휴 소개서를 만든 다섯 곳
+    research_notes/DePIN 가망 리스트/coffee.json                          — 커피 프랜차이즈 8곳(매장 갈래)
     reports/DePIN 하드웨어 리셀러 유통사 리스트.md                        — 해외 리셀러 표
     reports/GEODNET Aethir 유통망과 컨택 창구.md                          — 순위표
     reports/WeatherXM 유럽 유통사 심층 조사.md                            — 유럽 순위표
@@ -22,13 +23,17 @@ NOW='2026-12-03T00:00:00.000Z'
 orgs={}
 def core(n): return re.split(r'[(（]| · ',re.sub(r'^\s*(\(주\)|㈜|주식회사)\s*','',n))[0].strip()
 def norm(n): return re.sub(r'\.(io|tech|com)$','',re.sub(r'[\s·,㈜]|주식회사|\(주\)','',core(n)).lower())
-def add(prefix,o):
+def add(prefix,o,merge=False):
     o.setdefault('stage','cand'); o.setdefault('flags',[]); o.setdefault('channels',[]); o.setdefault('more',[])
     for k in ('sub','region','fit','role','what','why','size','caution','next','notes','pitch','src','followUp'): o.setdefault(k,'')
     o['bossOk']=False; o['updatedAt']=NOW
     if o['role'] and ' · ' in o['role'] and o['role'] not in ('유통 · 리셀러','행사 · 커뮤니티'): o['more'].append(['다른 역할',o['role']]); o['role']=o['role'].split(' · ')[0]
     for k,v in list(orgs.items()):
         if norm(v['name'])==norm(o['name']):
+            if merge and o.get('why'):   # 다른 조사 갈래에서 또 나온 회사 — 그 각도를 버리지 않고 덧붙인다
+                v['more'].append(['다른 갈래 조사',(o.get('sub') or o['lane'])+' — '+o['why']])
+                urls={c.get('url') for c in v['channels']}
+                v['channels']+=[c for c in o['channels'] if c.get('url') and c['url'] not in urls]
             return k
     n=sum(1 for k in orgs if k.startswith(prefix+'-'))+1
     k='%s-%02d'%(prefix,n); orgs[k]=o; return k
@@ -38,10 +43,10 @@ def link(t):
     m=re.search(r'\((https?://[^)\s]+)\)',t); return m.group(1) if m else ''
 
 # 1) 조사 결과 JSON
-LANEP={'rental':'corp_rental','pay':'corp_pay','visit':'corp_visit','home':'home','maker':'maker','data':'data','public':'public',
+LANEP={'store':'store','rental':'corp_rental','pay':'corp_pay','visit':'corp_visit','home':'home','maker':'maker','data':'data','public':'public',
        'corp_rental':'corp_rental','corp_pay':'corp_pay','corp_visit':'corp_visit'}
 NOTE=os.path.join(ROOT,'research_notes','DePIN 가망 리스트')
-for fn,tag in (('corp5.json','기업 제휴 소개서 조사'),('corp_home.json','DePIN 가망 조사 corp_home'),('data_public.json','DePIN 가망 조사 data_public')):
+for fn,tag in (('corp5.json','기업 제휴 소개서 조사'),('corp_home.json','DePIN 가망 조사 corp_home'),('data_public.json','DePIN 가망 조사 data_public'),('coffee.json','DePIN 가망 조사 coffee')):
     p=os.path.join(NOTE,fn)
     if not os.path.exists(p): print('없음',fn); continue
     for r in json.load(open(p,encoding='utf-8'))['orgs']:
@@ -54,7 +59,7 @@ for fn,tag in (('corp5.json','기업 제휴 소개서 조사'),('corp_home.json'
                  src=tag+(' · '+r['src'] if r.get('src') else ''))
         if r.get('deck'):
             o['deck']=dict(r['deck'],pages=14,at='2026-12-03',**DECKS.get(r['name'],{}))
-        add(lane,o)
+        add(lane,o,merge=True)
 
 # 2) 해외 리셀러 표
 R=os.path.join(ROOT,'reports')
@@ -166,6 +171,16 @@ Q=[('decide','원화 리워드 트랙 — 토큰 없이 「이용료의 정해�
 queue={('q-%02d'%(n+1)):{'done':False,'due':d,'kind':k,'order':n+1,'text':t} for n,(k,t,d) in enumerate(Q)}
 seed={'v':0,'at':'','orgs':orgs,'queue':queue,'log':{},'files':{'web':{'base':'','at':''}}}
 os.makedirs(OUT,exist_ok=True)
+# 현황판 낱말 규칙(12/2 서우): 「본부장 확인」 · 「학교장터」는 화면에 쓰지 않는다
+WORDS=[('학교장터(S2B)','학교 조달 경로'),('학교장터','학교 조달'),('본부장 확인','케이웨더 내부 확인')]
+def tidy(x):
+    if isinstance(x,str):
+        for w,r in WORDS: x=x.replace(w,r)
+        return x
+    if isinstance(x,list): return [tidy(i) for i in x]
+    if isinstance(x,dict): return {k:tidy(v) for k,v in x.items()}
+    return x
+seed['orgs']={k:tidy(v) for k,v in seed['orgs'].items()}
 json.dump(seed,open(os.path.join(OUT,'seed.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=1)
 from collections import Counter
 print('orgs',len(orgs),dict(Counter(o['lane'] for o in orgs.values())),'fit',dict(Counter(o['fit'] for o in orgs.values())))
