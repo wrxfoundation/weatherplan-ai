@@ -20,7 +20,8 @@ M={'44a16ce9566eb04db500a303cce9c42a':'cover-full.jpg','dbb0f157589af12eca68b7cf
    'f870d1e9ee68132d52ab9848e0b1a73c':'bg-gift.jpg','4d245888e660502483d0a15b7fa22767':'bg-ai.jpg',
    '5c6f09032e15298d03f1136bf104d786':'bg-shield.jpg','a7ff9506dfb5fb438ff4f1cc4feb755d':'device.png',
    'b94f92b8e697cf678453b97c900f04b8':'bg-roles.jpg','de52963e6d2afa68c480d6aa87786e09':'bg-steps.jpg',
-   '56f18b46418007cd6751c34f1359a402':'bg-flow.jpg','b785e54762062590440bfe7bb8738e4a':'bg-loop.jpg'}
+   '56f18b46418007cd6751c34f1359a402':'bg-flow.jpg','b785e54762062590440bfe7bb8738e4a':'bg-loop.jpg',
+   '3e3cce275a9f4761d8c6302e54b8adfd':'bg-everyday.jpg'}
 P={'home':'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6',
    'users':'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 6.8M18 14.8c1.8.7 3 2.5 3.5 5.2',
    'gift':'M4 9h16v4H4zM5 13v8h14v-8M12 9v12M12 9c-1.5-3-5-3.5-5-1.5S10 9 12 9zM12 9c1.5-3 5-3.5 5-1.5S14 9 12 9z',
@@ -49,14 +50,14 @@ def fit_section(v):
     cards=''.join('<div class="card" style="--i:%d"><div class="hrow"><p class="tag">%s</p>%s</div><h3 class="ct">%s</h3><p class="cb">%s</p></div>\n'%(i,t,svg(ic),h,b)
                   for i,(t,ic,h,b) in enumerate(v['FIT']))
     deco='<img class="deco" src="../img/out/bg-%s.jpg" alt="%s">\n'%(v['DECO'],v['DECOALT']) if v.get('DECO') else ''
-    return ('<section id="fit" data-transition="fade">\n'+deco+'<div class="bar"><p class="bl">04 %s%s 함께</p><p class="br">실내 공기 데이터 제휴 제안</p></div>\n'
+    return ('<section id="fit" data-transition="fade">\n'+deco+'<div class="bar"><p class="bl">05 %s%s 함께</p><p class="br">실내 공기 데이터 제휴 제안</p></div>\n'
             '<p class="kick">%s</p>\n<h2>%s</h2>\n<div class="row">\n%s</div>\n<p class="call">%s</p>\n<p class="src">%s</p>\n%s\n</section>\n')%(
             v['N'],v['WA'],v['FITK'],v['FITH'],cards,v['FITC'],v['FITS'],FOOT)
 def scn_section(v):
     rows=''.join('<div class="sr%s"><p class="sk">%s</p><p class="sv">%s</p></div>\n'%(' first' if i==0 else '',k,x) for i,(k,x) in enumerate(v['SCN']))
     minis=''.join('<div class="card mini%s" style="--i:%d"><p class="tag">%s</p><p class="cts">%s</p><p class="cbs">%s</p></div>\n'%(' blue' if i==0 else '',i+1,t,h,b)
                   for i,(t,h,b) in enumerate(v['GET']))
-    return ('<section id="scenario" data-transition="fade">\n<div class="bar"><p class="bl">04 %s%s 함께</p><p class="br">실내 공기 데이터 제휴 제안</p></div>\n'
+    return ('<section id="scenario" data-transition="fade">\n<div class="bar"><p class="bl">05 %s%s 함께</p><p class="br">실내 공기 데이터 제휴 제안</p></div>\n'
             '<p class="kick">%s</p>\n<h2>%s</h2>\n<div class="dev">\n<div class="card spec" style="--i:0">\n%s</div>\n<div class="scol">\n%s</div>\n</div>\n%s\n</section>\n')%(
             v['N'],v['WA'],v['SCNK'],v['SCNH'],rows,minis,FOOT)
 V={}

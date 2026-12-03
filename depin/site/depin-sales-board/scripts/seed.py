@@ -58,7 +58,7 @@ for fn,tag in (('corp5.json','기업 제휴 소개서 조사'),('corp_home.json'
         o.update(lane=lane,channels=ch,flags=[f for f in r.get('flags') or [] if f in ('rival','group','channel_unverified','nameonly','overlap','line','boss','kr')],
                  src=tag+(' · '+r['src'] if r.get('src') else ''))
         if r.get('deck'):
-            o['deck']=dict(r['deck'],pages=14,at='2026-12-03',**DECKS.get(r['name'],{}))
+            o['deck']=dict(r['deck'],pages=17,at='2026-12-03',**DECKS.get(r['name'],{}))
         add(lane,o,merge=True)
 
 # 2) 해외 리셀러 표
