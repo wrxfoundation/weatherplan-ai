@@ -108,6 +108,28 @@ tr.hold b{color:var(--muted)}
 .money .mb b{font-size:17px;color:var(--ink)}
 .money .mb span{font-size:14px;color:var(--muted);line-height:1.35}
 .money i{flex:none;align-self:center;width:22px;height:12px;background:var(--blue);clip-path:polygon(0 35%,60% 35%,60% 0,100% 50%,60% 100%,60% 65%,0 65%)}
+.req{background:var(--card);border:1.5px solid var(--navy);border-radius:12px;padding:12px 20px;display:grid;gap:8px}
+.req .rt{font-size:17px;font-weight:700;color:var(--navy);display:flex;align-items:baseline;gap:12px}
+.req .rt span{font-size:13.5px;font-weight:500;color:var(--muted)}
+.req .rg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 26px}
+.req .ri{font-size:14.5px;line-height:1.42;color:#2C3650}
+.req .ri b{color:var(--blue);margin-right:4px}
+.req .rn{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:6px}
+.s2 .c2{padding:18px 22px;gap:8px}
+.s2 .c2 h3{font-size:24px}
+.s2 .c2 li{font-size:15px;line-height:1.42}
+.low{display:grid;grid-template-columns:minmax(0,1fr) 560px;gap:24px;align-items:start}
+.meth tr.pick td{background:#EEF1FD}
+.s2 .meth td{padding:8px 10px}
+.lv.bad{background:#FBEBD5;color:#8A4B08}
+.real{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:10px}
+.real .sec{margin:0}
+.rl{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:7px 12px;align-items:baseline;font-size:14.5px;line-height:1.38;color:#2C3650}
+.rl .rk{font-weight:700;color:var(--ink);white-space:nowrap}
+.vv{font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap;text-align:center}
+.vv.y{background:#D9E1FD;color:var(--blue)} .vv.c{background:#FBEBD5;color:#8A4B08} .vv.n{background:#ECEFF8;color:var(--muted)} .vv.x{background:#F4F5FA;color:#6B7389}
+.real .cc{font-size:14.5px;line-height:1.48;background:var(--paper);border-radius:10px;padding:10px 13px;color:#2C3650;margin:0}
+.real .cc b{color:var(--blue)}
 /* 시뮬레이터 */
 .sim{max-width:1180px;margin:48px auto 0;background:var(--card);border-radius:18px;padding:32px clamp(18px,3vw,40px);box-shadow:0 2px 18px rgba(13,22,56,.08)}
 .sim h2{font-size:clamp(24px,3vw,32px);font-weight:700;letter-spacing:-.6px;margin:6px 0 6px}
@@ -139,8 +161,8 @@ tr.hold b{color:var(--muted)}
 .kpi .d{font-size:12.5px;color:var(--muted)}
 .chartbox{background:var(--paper);border-radius:12px;padding:12px 14px}
 .chartbox svg{display:block;width:100%;height:auto}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-top:6px}
-.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.chartbox .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-top:6px}
+.chartbox .legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
 .assume{font-size:13px;color:var(--muted);margin-top:16px;line-height:1.55}
 @media (max-width:820px){.sgrid{grid-template-columns:1fr}}
 </style>
@@ -164,7 +186,7 @@ tr.hold b{color:var(--muted)}
 <div class="bd">
   <section class="mx">
     <p class="sec">어디부터 갈까 <span>GE-맥킨지 매트릭스 차용 · 12/3 내부 판단</span></p>
-    <svg viewBox="0 0 760 716" role="img" aria-label="세로 시장 매력, 가로 이길 힘의 3×3 매트릭스. 지금 집중 영역에 커피 · 편의점, 결제 단말망, AI 데이터, 보안 · 건물, 환기 가전. 선별 영역에 아파트 · 렌탈, 포인트 플랫폼, 공공 돌봄. 보류 영역에 대형 가전, 방역, 직접 영업.">
+    <svg viewBox="0 0 760 716" role="img" aria-label="세로 시장 매력, 가로 이길 힘의 3×3 매트릭스. 지금 집중 영역에 커피 · 편의점, 보안 · 건물, 결제 단말망, 포인트 플랫폼, 공공 돌봄. 선별 영역에 AI 데이터, 아파트 · 렌탈. 보류 영역에 대형 가전, 방역, 직접 영업.">
       <g stroke="#F3F5FB" stroke-width="4">
         <rect x="86" y="8" width="220.67" height="220" fill="#ECEFF8"/>
         <rect x="306.67" y="8" width="220.67" height="220" fill="#D9E1FD"/>
@@ -191,12 +213,11 @@ tr.hold b{color:var(--muted)}
       </g>
       <g font-size="15" font-weight="700" fill="#0D1638" stroke="#F3F5FB" stroke-width="5" stroke-linejoin="round" paint-order="stroke">
         <text x="382" y="63">커피 · 편의점</text>
-        <text x="359" y="175">AI 데이터</text>
+        <text x="360" y="204" text-anchor="middle">포인트 플랫폼</text>
         <text x="470" y="204" text-anchor="middle">결제 단말망</text>
         <text x="632" y="145">보안 · 건물</text>
-        <text x="656" y="335">환기 가전</text>
-        <text x="420" y="305">포인트 플랫폼</text>
-        <text x="424" y="403">공공 돌봄</text>
+        <text x="656" y="335">공공 돌봄</text>
+        <text x="404" y="305">AI 데이터</text>
         <text x="203" y="115">아파트 · 렌탈</text>
         <text x="190" y="305">대형 가전</text>
         <text x="239" y="403">방역</text>
@@ -204,21 +225,20 @@ tr.hold b{color:var(--muted)}
       </g>
       <g stroke="#FFFFFF" stroke-width="2.5">
         <circle cx="350" cy="58" r="24" fill="#2F45D0"/>
-        <circle cx="335" cy="170" r="18" fill="#C46F14"/>
+        <circle cx="360" cy="150" r="32" fill="#0E8C7E"/>
         <circle cx="470" cy="150" r="32" fill="#0E8C7E"/>
         <circle cx="600" cy="140" r="24" fill="#2F45D0"/>
-        <circle cx="632" cy="330" r="18" fill="#2F45D0"/>
-        <circle cx="380" cy="300" r="32" fill="#0E8C7E"/>
-        <circle cx="400" cy="398" r="18" fill="#C46F14"/>
+        <circle cx="632" cy="330" r="18" fill="#C46F14"/>
+        <circle cx="380" cy="300" r="18" fill="#C46F14"/>
         <circle cx="165" cy="110" r="32" fill="#2F45D0"/>
         <circle cx="150" cy="300" r="32" fill="#C46F14"/>
         <circle cx="215" cy="398" r="18" fill="#2F45D0"/>
         <circle cx="400" cy="560" r="18" fill="#8A93A6"/>
       </g>
       <g font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">
-        <text x="350" y="63">1</text><text x="335" y="175">5</text><text x="470" y="155">3</text><text x="600" y="145">2</text>
-        <text x="632" y="335">4</text><text x="380" y="305">6</text><text x="400" y="403">7</text><text x="165" y="115">8</text>
-        <text x="150" y="305">9</text><text x="215" y="403" font-size="13">10</text><text x="400" y="565" font-size="13">11</text>
+        <text x="350" y="63">1</text><text x="360" y="155">4</text><text x="470" y="155">3</text><text x="600" y="145">2</text>
+        <text x="632" y="335">4</text><text x="380" y="305">5</text><text x="165" y="115">6</text>
+        <text x="150" y="305">7</text><text x="215" y="403">8</text><text x="400" y="565">9</text>
       </g>
     </svg>
     <div class="legend">
@@ -250,32 +270,27 @@ tr.hold b{color:var(--muted)}
           <td>손님 화면 플러그인 · 기기 판매 압박 없음 · 창구는 한 곳으로</td>
           <td><b>단말사</b> 매장 서비스 추가 <b>대리점</b> 설치 · 관리 용역비 <b>점주</b> 손님 화면 정보</td>
           <td><div class="mk"><span class="m off">날씨 AI</span><span class="m a on">공기 보상</span></div></td></tr>
-        <tr><td class="who"><span class="n b">4</span><span><span class="nm">환기 · 공조 가전<span class="z go">집중</span></span><span class="sub">힘펠 · 경동나비엔</span></span></td>
-          <td>설치 · A/S 기사 + 자사 앱 · 힘펠은 케이웨더와 같은 실내공기 협약</td>
-          <td>자사 앱에 실외 날씨 · 기준 값만 더함 · 새 앱 없음</td>
-          <td><b>본사</b> 환기 제어 고도화 <b>기사</b> 점검 근거 <b>사용자</b> 앱 리워드</td>
-          <td><div class="mk"><span class="m w on">날씨 AI</span><span class="m a on">공기 보상</span></div></td></tr>
-        <tr><td class="who"><span class="n a">5</span><span><span class="nm">AI 데이터 수요<span class="z go">집중</span></span><span class="sub">NIA AI허브 공모 · 데이터바우처 · 셀렉트스타</span></span></td>
-          <td>공모 컨소시엄 · 데이터 총판이 AI 기업에 대신 판매</td>
-          <td>상대가 할 일 없음 · 데이터와 품질은 우리가 낸다</td>
-          <td><b>네트워크</b> 데이터 이용료 = 리워드 재원 <b>AI 기업</b> 드문 실내 × 날씨 학습 데이터</td>
-          <td><div class="mk"><span class="m w on">날씨 AI</span><span class="m off">공기 보상</span></div></td></tr>
-        <tr><td class="who"><span class="n t">6</span><span><span class="nm">포인트 플랫폼<span class="z sel">선별</span></span><span class="sub">OK캐쉬백 · 롯데멤버스 L.POINT (지급 창구)</span></span></td>
-          <td>이미 있는 제휴 포인트 적립 구조로 지급</td>
+        <tr><td class="who"><span class="n t">4</span><span><span class="nm">포인트 플랫폼<span class="z go">집중</span></span><span class="sub">OK캐쉬백 · 롯데멤버스 L.POINT (지급 창구)</span></span></td>
+          <td>이미 있는 제휴 포인트 적립 구조로 지급 · 1~3번 파트너의 보상 창구로 함께 붙인다</td>
           <td>새 포인트를 만들지 않음 (선불전자지급수단 피함) · 정산 한 곳</td>
           <td><b>플랫폼</b> 데이터 리워드 상품 추가 <b>유저</b> 쓰던 포인트로 받음</td>
           <td><div class="mk"><span class="m off">날씨 AI</span><span class="m a on">공기 보상</span></div></td></tr>
-        <tr><td class="who"><span class="n a">7</span><span><span class="nm">공공 · 돌봄<span class="z sel">선별</span></span><span class="sub">어린이집 · 요양시설 협약 · 지자체 IoT 돌봄 · hy</span></span></td>
-          <td>케이웨더가 이미 있는 협약 자리 (내부 확인 먼저) · 지자체 공모</td>
-          <td>돌봄 인력을 대신하지 않음 · 방문을 먼저 부르는 신호로만</td>
+        <tr><td class="who"><span class="n a">4</span><span><span class="nm">공공 · 돌봄<span class="z go">집중</span></span><span class="sub">지자체 · 복지 예산 · 어린이집 · 요양시설 · hy 안부 확인망</span></span></td>
+          <td>지자체 · 복지 예산 조달 · 공모 · 케이웨더 기존 협약 자리(내부 확인 먼저) · hy는 이미 가는 안부 가구에 설치 · 확인</td>
+          <td>돌봄 인력을 대신하지 않음 · 방문을 먼저 부르는 신호로만 · 돌봄 가구엔 데이터 보상 없음(동의 분리)</td>
           <td><b>기관</b> 취약시설 상시 값 <b>돌봄 인력</b> 방문 우선순위 <b>어르신 가구</b> 더위 · 추위 알림</td>
           <td><div class="mk"><span class="m w on">날씨 AI</span><span class="m a on">공기 보상</span></div></td></tr>
-        <tr><td class="who"><span class="n b">8</span><span><span class="nm">집 · 2단계<span class="z sel">선별</span></span><span class="sub">아파트아이 · 아파트너 · 교원웰스 · 코웨이</span></span></td>
+        <tr><td class="who"><span class="n a">5</span><span><span class="nm">AI 데이터 수요<span class="z sel">선별</span></span><span class="sub">NIA AI허브 공모 · 데이터바우처 · 셀렉트스타</span></span></td>
+          <td>공모 컨소시엄 · 데이터 총판이 AI 기업에 대신 판매</td>
+          <td>상대가 할 일 없음 · 데이터 권리 · 판매 수익은 케이웨더 몫이라 판매는 케이웨더와 함께</td>
+          <td><b>네트워크</b> 데이터 이용료 = 리워드 재원 <b>AI 기업</b> 드문 실내 × 날씨 학습 데이터</td>
+          <td><div class="mk"><span class="m w on">날씨 AI</span><span class="m off">공기 보상</span></div></td></tr>
+        <tr><td class="who"><span class="n b">6</span><span><span class="nm">집 · 2단계<span class="z sel">선별</span></span><span class="sub">아파트아이 · 아파트너 · 교원웰스 · 코웨이</span></span></td>
           <td>관리사무소 · 렌탈 방문 관리(코디 · 매니저) 동선</td>
           <td>별도 동의 · 동네 단위 · 관리비 · 렌탈료 차감으로 지급</td>
           <td><b>플랫폼</b> 세대 서비스 <b>방문 인력</b> 점검 근거 <b>유저</b> 관리비 · 렌탈료 할인</td>
           <td><div class="mk"><span class="m w on">날씨 AI</span><span class="m a on">공기 보상</span></div></td></tr>
-        <tr class="hold"><td colspan="5"><b>보류 · 나중</b> &nbsp; <b>9 대형 가전</b>(삼성 · LG · SK인텔릭스) 자체 공기 제품과 정면 겹침 → 데이터 구매자로만 &nbsp;·&nbsp; <b>10 방역</b>(세스코) 정면 경쟁 &nbsp;·&nbsp; <b>11 매장 · 가정 1곳씩 직접 영업</b> 피로가 커서 기업 트랙에서는 하지 않음 → 본사 · 파트너망으로만</td></tr>
+        <tr class="hold"><td colspan="5"><b>보류 · 나중</b> &nbsp; <b>7 대형 가전</b>(삼성 · LG · SK인텔릭스) 자체 공기 제품과 정면 겹침 → 데이터 구매자로만 &nbsp;·&nbsp; <b>8 방역</b>(세스코) 정면 경쟁 &nbsp;·&nbsp; <b>9 매장 · 가정 1곳씩 직접 영업</b> 피로가 커서 기업 트랙에서는 하지 않음 → 본사 · 파트너망으로만</td></tr>
       </tbody>
     </table>
   </section>
@@ -283,7 +298,7 @@ tr.hold b{color:var(--muted)}
 
 <footer class="ft">
   <div class="five">
-    <div class="pc"><p class="pn">본사</p><p class="pk">얻는 것</p><p class="pv">날씨 × 매장 데이터 공동 이용 · ESG 소재</p><p class="pk">하는 일</p><p class="pv">시범 매장 고르기 · 공지 1회</p></div>
+    <div class="pc"><p class="pn">본사</p><p class="pk">얻는 것</p><p class="pv">날씨 × 매장 데이터 공동 이용 · ESG 소재</p><p class="pk">하는 일</p><p class="pv">직영 시범분 구매 · 공지 1회</p></div>
     <div class="pc"><p class="pn">파트너</p><p class="pk">얻는 것</p><p class="pv">설치 · 관리 용역비 · 새 일감</p><p class="pk">하는 일</p><p class="pv">원래 가는 방문에 함께 설치</p></div>
     <div class="pc"><p class="pn">영업인</p><p class="pk">얻는 것</p><p class="pv">점주에게 줄 월 1장 리포트</p><p class="pk">하는 일</p><p class="pv">전달만 · 건별 모집 보상 없음</p></div>
     <div class="pc"><p class="pn">점주</p><p class="pk">얻는 것</p><p class="pv">부담 없음 · 리포트 · 데이터 몫</p><p class="pk">하는 일</p><p class="pv">참여 선택 · 언제든 해지</p></div>
@@ -292,11 +307,11 @@ tr.hold b{color:var(--muted)}
   <div class="ex">
     <p class="et">실행 순서</p>
     <div class="st">
-      <p class="sp"><b>① 시범</b>30~50곳 · 3개월 · 성공 기준 미리 합의 · 못 넘으면 철수</p>
+      <p class="sp"><b>① 첫 구매 시범</b>직영 · 자사 거점용 30~50대를 처음부터 산다 · 30일 안 반품 · 3개월 기준 합의</p>
       <p class="sp"><b>② 확대</b>희망 매장만 · 데이터 수익이 생기면 몫 배분</p>
       <p class="sp"><b>③ 공공</b>매장망을 측정 거점으로 공모에 함께 지원</p>
     </div>
-    <p class="dec"><b>정할 것</b> 기업 트랙 명의 · 시범 기기 재원(대당 44만 원, 50곳 약 2,200만 원) · 원화 리워드 재원 · 케이웨더 Air365 영업과 선 긋기</p>
+    <p class="dec"><b>정할 것</b> 기업 트랙 명의 · 기업 판매가와 첫 구매 조건(반품 · 다음 물량 합산) · 원화 리워드 재원 · 데이터 몫 케이웨더 합의 · Air365 영업과 선 긋기</p>
   </div>
   <p class="fn">원 위치는 12/3 조사 노트(대기업 · 플랫폼 40 · 데이터 · 공공 40 · 커피 본사 8 · 기업 소개서 5곳)를 바탕으로 한 내부 판단이며 확정이 아니다. 측정기는 간이측정기(성능인증 = 이산화탄소 · 초미세먼지)이며 법정 측정을 대신하지 않는다.</p>
 </footer>
@@ -308,30 +323,40 @@ tr.hold b{color:var(--muted)}
   <div>
     <p class="kick">내부 보고 · 2026-12-03 · 업종별 영업 성공 전략 2/2 · 파트너 공유 금지</p>
     <h1>기기는 누가 사고, 보상은 어디서 나오나</h1>
-    <p class="thesis">기기는 <span>파트너 창구로 팔고</span>, 보상은 <span>들어온 돈 안에서만</span> 돌려주고,<br>우리 돈은 <span>시범 한도만</span> 먼저 쓴다.</p>
+    <p class="thesis">기기는 <span>처음부터 사게</span> 하되 그 위험은 작게 덜어 주고,<br>보상은 <span>들어온 돈 안에서만</span>, 우리 돈은 <span>시범 상한만</span> 쓴다.</p>
   </div>
   <div class="vision">
     <p class="vlabel">한 줄 원칙</p>
     <p class="vline" style="font-size:28px">기기 한 대에 매달 주는 보상 ≤ 그 기기로 매달 들어오는 돈</p>
-    <p class="vsub">들어오는 돈 = 기기 값에 미리 넣어 둔 적립분 ÷ 나눠 쓸 개월 + 데이터 매출 × 보상 몫(%)<br>이 줄을 넘는 보상은 시범 기간에만, 정해 둔 상한 안에서 우리가 낸다.</p>
+    <p class="vsub">들어오는 돈 = 기기 값에 미리 넣어 둔 적립분 ÷ 나눠 쓸 개월 + 데이터 매출 × 보상 몫(%)<br>이 줄을 넘는 보상은 첫 구매 시범 기간에만, 정해 둔 상한 안에서 우리가 메운다.</p>
   </div>
 </header>
 
-<div style="display:grid;gap:20px;align-content:start">
+<div style="display:grid;gap:16px;align-content:start">
+  <div class="req">
+    <p class="rt">우리 기본요건 <span>계약 포털(2026-11 v26 · 정책 v5)에서 확인 · 기업 제안도 이 안에서 만든다</span></p>
+    <div class="rg">
+      <p class="ri"><b>결제</b> 공급사 명의 계좌 · 카드로만. 영업인 · 파트너는 대금을 받지 않는다 · 가상자산 결제 없음</p>
+      <p class="ri"><b>30일 선택</b> 설치 뒤 30일 안에 A 공간 제공(공급사 소유 · 2년 유지 · 중도 반납 비용) 또는 B 매입(소유권 이전 · 14일 청약 철회)</p>
+      <p class="ri"><b>최소 물량</b> 총판은 계약 때 100대 이상 구매 · 하위 파트너는 최소 물량 없음</p>
+      <p class="ri"><b>설치 기준 7</b> 높이 1.2~1.5m · 바람 · 열원에서 1m · 24시간 전원 · 와이파이 · 보이는 화면 · 안내물 · 실제 위치 일치</p>
+      <p class="ri"><b>데이터</b> 측정값 · 가공물 권리와 판매 수익은 케이웨더 전속 → 「데이터 매출 몫」은 케이웨더와 합의가 먼저</p>
+      <p class="ri"><b>말</b> 보상 가격 · 수익 약속 금지 · 점주 연락처 비공개 · 측정값 조작 금지 · 매입 전 기기 이동 금지</p>
+    </div>
+    <p class="rn">역할: 공급사 = 계약 · 대금 · 보상 정산 · 설치 · 점검 · 케이웨더 = 제조 · 데이터 권리 · wellbian = 플랫폼. 프로그램 보상은 토큰이고, 기업 트랙의 원화 혜택은 따로 정할 일이다.</p>
+  </div>
+
   <div class="b3">
     <div class="c2">
       <p class="no">① 기기 · 누가 사나</p>
-      <h3>파트너가 사서 팔거나,<br>고객이 파트너 창구에서 산다</h3>
-      <p class="lab">업종별로 파는 법</p>
+      <h3>처음부터 산다,<br>공급사 명의로</h3>
       <ul>
-        <li><b>렌탈</b> 렌탈료에 매달 조금 얹어 고객이 나눠 낸다</li>
-        <li><b>커피 · 편의점</b> 본사가 직영점용으로 먼저 사고, 가맹점은 원하는 곳만 산다(강제 구매 금지)</li>
-        <li><b>결제 단말 · 앱</b> 앱에서 팔고 할부로 받는다</li>
-        <li><b>보안 · 환기</b> 기존 서비스 · 제품에 묶음이나 구독 옵션으로 붙인다</li>
-      </ul>
-      <p class="lab">파트너가 사는 이유</p>
-      <ul>
-        <li>팔 상품이 하나 늘고(판매 마진 · 렌탈료), 고객이 앱을 더 쓰고, 보상으로 일부를 돌려받는다</li>
+        <li><b>커피 · 편의점</b> 본사가 직영점용으로 먼저 산다 · 가맹점은 원하는 곳만(강제 구매 금지)</li>
+        <li><b>보안 · 건물</b> 장비를 사서 기존 서비스에 구독 옵션으로 붙인다</li>
+        <li><b>렌탈</b> 계약된 건만 산다 → 수주한 만큼 차례로 공급</li>
+        <li><b>결제 단말</b> 본사는 통로 · 대리점 · 점주가 산다</li>
+        <li><b>공공 · 돌봄</b> 지자체 · 복지 예산으로 산다(조달 · 공모)</li>
+        <li><b>포인트 플랫폼</b> 사지 않는다 · 보상 지급 창구</li>
       </ul>
     </div>
     <div class="c2">
@@ -339,104 +364,119 @@ tr.hold b{color:var(--muted)}
       <h3>들어온 돈 안에서만,<br>계약한 회사에게 준다</h3>
       <p class="lab">돈이 나오는 곳 세 군데</p>
       <ul>
-        <li><b>기기 값 속 적립분</b> 기기가 팔릴 때 바로 생긴다</li>
-        <li><b>데이터 매출의 일부</b> 데이터가 팔리기 시작하면 커진다</li>
-        <li><b>우리 예산</b> 시범 기간에만, 상한을 정해 둔다</li>
+        <li><b>기기 값 속 적립분</b> 첫 구매 날부터 생긴다</li>
+        <li><b>데이터 매출 몫</b> 권리 · 수익이 케이웨더 것이라 합의한 만큼만</li>
+        <li><b>우리 예산</b> 첫 구매 시범 3개월만 · 상한</li>
       </ul>
       <p class="lab">받는 곳</p>
       <ul>
-        <li><b>파트너 회사</b>가 받아 <b>자기 포인트 · 인센티브</b>로 영업 담당 · 점주 · 고객에게 나눈다</li>
-        <li>상대 회사 직원 개인에게 직접 주지 않는다 · 금액 약속 없음 · 하위 모집 보상 없음</li>
+        <li><b>파트너 회사</b>가 받아 <b>자기 포인트 · 인센티브</b>로 나눈다</li>
+        <li>상대 직원 개인 지급 없음 · 금액 약속 없음 · 돌봄 가구엔 보상 없음</li>
       </ul>
     </div>
     <div class="c2 dark">
       <p class="no">③ 우리 부담 · 얼마까지</p>
-      <h3>시범 한도만<br>먼저 낸다</h3>
+      <h3>첫 구매의 위험만<br>작게 덜어 준다</h3>
       <ul>
-        <li><b>시범</b> 기기 30~50대를 빌려주고, 보상 예산에 상한을 둔다(기기는 회수할 수 있다)</li>
-        <li><b>3개월 뒤</b> 가동률 · 재방문 · 해지율 같은 미리 정한 기준을 넘으면 파트너 구매 · 판매로 넘어간다</li>
-        <li><b>못 넘으면</b> 기기를 회수하고, 손실은 상한 안에서 끝난다</li>
-        <li><b>규모가 커질수록</b> 데이터 매출이 우리 예산 자리를 대신한다</li>
+        <li><b>첫 구매 시범</b> 30~50대 · 30일 안 반품 · 첫 구매분은 다음 물량 구간에 합산</li>
+        <li><b>시범 3개월 보상</b> 모자라는 만큼만 우리가 메우고 상한을 둔다</li>
+        <li><b>무상 설치(A)</b> 공공 · 돌봄처럼 예산 주기가 있는 곳만 · 대수 상한</li>
+        <li><b>빌려준 기기가 없다</b> 회수 일이 없고 손실은 보상 상한까지</li>
       </ul>
-      <p class="lab">보상 지급 · 정산은 wellbian (케이웨더는 기기 파트너)</p>
+      <p class="lab">계약 · 대금 · 보상 정산 = 공급사 · 케이웨더 = 제조 · 데이터 권리</p>
     </div>
   </div>
 
   <div class="money" aria-label="돈의 흐름">
     <p class="mt">돈의 흐름</p>
-    <div class="mb"><b>고객 · 파트너</b><span>기기 값을 낸다</span></div><i></i>
-    <div class="mb"><b>wellbian · 케이웨더</b><span>값 속 적립분을 보상 통에 넣는다</span></div><i></i>
-    <div class="mb hl"><b>보상 통</b><span>적립분 + 데이터 매출 몫 (시범 땐 우리 예산)</span></div><i></i>
+    <div class="mb"><b>파트너 · 고객</b><span>공급사 명의로 기기 값을 낸다</span></div><i></i>
+    <div class="mb"><b>공급사 · wellbian</b><span>값 속 적립분을 보상 통에 넣는다</span></div><i></i>
+    <div class="mb hl"><b>보상 통</b><span>적립분 + 케이웨더와 합의한 데이터 몫 (시범 땐 우리 예산 상한)</span></div><i></i>
     <div class="mb"><b>파트너 회사</b><span>계약에 따라 받는다</span></div><i></i>
     <div class="mb"><b>영업 담당 · 점주 · 고객</b><span>회사의 자기 포인트로 받는다</span></div>
   </div>
 
-  <section>
-    <p class="sec">영업 성공률을 높이는 방법 · 7가지 비교 <span>정도는 내부 판단</span></p>
-    <table class="meth">
-      <colgroup><col style="width:220px"><col><col style="width:110px"><col style="width:110px"><col style="width:110px"><col style="width:200px"></colgroup>
-      <thead><tr><th>방법</th><th>어떻게</th><th>빠르기</th><th>우리 부담</th><th>파트너 부담</th><th>잘 맞는 곳</th></tr></thead>
-      <tbody>
-        <tr><td><b>① 무료 시범 → 구매</b></td><td>30~50대 빌려주고 3개월 뒤 기준을 넘으면 사기로 미리 약속</td><td><span class="lv hi">빠름</span></td><td><span class="lv mid">중간</span></td><td><span class="lv lo">낮음</span></td><td>전 업종 · 첫 단계</td></tr>
-        <tr><td><b>② 성과에 따른 보상</b></td><td>가동률 · 데이터 품질만큼 매달 돌려준다(들어온 돈 안에서)</td><td><span class="lv mid">보통</span></td><td><span class="lv lo">낮음</span></td><td><span class="lv lo">낮음</span></td><td>전 업종 · 기본 장치</td></tr>
-        <tr><td><b>③ 렌탈 · 구독</b></td><td>고객은 매달 조금씩 내고, 파트너는 매달 수수료를 받는다</td><td><span class="lv mid">보통</span></td><td><span class="lv lo">낮음</span></td><td><span class="lv lo">낮음</span></td><td>렌탈 · 보안</td></tr>
-        <tr><td><b>④ 판촉비 나눠 내기</b></td><td>파트너 앱 캠페인 비용 일부를 우리가 함께 낸다</td><td><span class="lv hi">빠름</span></td><td><span class="lv mid">중간</span></td><td><span class="lv lo">낮음</span></td><td>커피 · 결제 앱</td></tr>
-        <tr><td><b>⑤ 업종별 1호 사례</b></td><td>첫 한 곳을 함께 만든 사례로 같은 업종에 보여 준다</td><td><span class="lv lo">느림</span></td><td><span class="lv lo">낮음</span></td><td><span class="lv lo">낮음</span></td><td>전 업종 · 확산</td></tr>
-        <tr><td><b>⑥ 판매 창구 수수료</b></td><td>설치 · 결제 대리점 회사에 팔린 대수만큼 수수료(회사 대 회사)</td><td><span class="lv mid">보통</span></td><td><span class="lv mid">중간</span></td><td><span class="lv lo">낮음</span></td><td>결제 단말망 · 설치망</td></tr>
-        <tr><td><b>⑦ 공모 · 바우처 활용</b></td><td>공공 사업 · 데이터 바우처로 구매 부담을 던다</td><td><span class="lv lo">느림</span></td><td><span class="lv lo">낮음</span></td><td><span class="lv lo">낮음</span></td><td>공공 · 데이터 구매</td></tr>
-      </tbody>
-    </table>
-    <p class="rec"><b>추천 조합</b> ① 시범 + ② 성과 보상으로 시작 → 업종에 맞게 ③ 렌탈 또는 ④ 판촉비 나눠 내기 → ⑤ 1호 사례로 같은 업종 확산</p>
-  </section>
+  <div class="low">
+    <section>
+      <p class="sec">영업 성공률을 높이는 방법 · 7가지 비교 <span>정도는 내부 판단</span></p>
+      <table class="meth">
+        <colgroup><col style="width:196px"><col><col style="width:84px"><col style="width:84px"><col style="width:96px"><col style="width:150px"></colgroup>
+        <thead><tr><th>방법</th><th>어떻게</th><th>빠르기</th><th>우리 부담</th><th>파트너 부담</th><th>잘 맞는 곳</th></tr></thead>
+        <tbody>
+          <tr class="pick"><td><b>① 첫 구매 시범</b></td><td>30~50대를 처음부터 산다 · 30일 안 반품 · 다음 물량에 합산</td><td><span class="lv mid">보통</span></td><td><span class="lv lo">낮음</span></td><td><span class="lv mid">중간</span></td><td>커피 직영 · 보안</td></tr>
+          <tr><td><b>② 무상 설치 → 30일 선택</b></td><td>프로그램 기본형(A 공간 제공 · B 매입) · 기기는 공급사 소유</td><td><span class="lv hi">빠름</span></td><td><span class="lv bad">높음</span></td><td><span class="lv lo">낮음</span></td><td>공공 · 돌봄만</td></tr>
+          <tr><td><b>③ 성과에 따른 보상</b></td><td>가동률 · 데이터 품질만큼 매달 돌려준다(들어온 돈 안에서)</td><td><span class="lv mid">보통</span></td><td><span class="lv lo">낮음</span></td><td><span class="lv lo">낮음</span></td><td>전 업종 · 기본</td></tr>
+          <tr><td><b>④ 렌탈 · 구독</b></td><td>고객은 매달 나눠 내고, 파트너는 매달 수수료를 받는다</td><td><span class="lv mid">보통</span></td><td><span class="lv lo">낮음</span></td><td><span class="lv lo">낮음</span></td><td>렌탈 · 보안</td></tr>
+          <tr><td><b>⑤ 수주형 차례 공급</b></td><td>판매 목표를 정하고 수주한 만큼 공급 · 창구 회사에 대수만큼 수수료</td><td><span class="lv mid">보통</span></td><td><span class="lv lo">낮음</span></td><td><span class="lv lo">낮음</span></td><td>렌탈 · 결제 대리점</td></tr>
+          <tr><td><b>⑥ 판촉비 나눠 내기</b></td><td>파트너 앱 캠페인 비용 일부를 우리가 함께 낸다</td><td><span class="lv hi">빠름</span></td><td><span class="lv mid">중간</span></td><td><span class="lv lo">낮음</span></td><td>커피 · 포인트</td></tr>
+          <tr><td><b>⑦ 예산 · 공모 · 바우처</b></td><td>지자체 · 복지 예산, 데이터 바우처로 구매 부담을 던다</td><td><span class="lv lo">느림</span></td><td><span class="lv lo">낮음</span></td><td><span class="lv lo">낮음</span></td><td>공공 · 돌봄</td></tr>
+        </tbody>
+      </table>
+      <p class="rec"><b>추천 조합</b> ① 첫 구매 시범 + ③ 성과 보상으로 시작 → 업종에 맞게 ④ · ⑤ · ⑥ → 업종별 1호 사례로 같은 업종 확산 · ② 무상 설치는 공공 · 돌봄에만</p>
+    </section>
+    <aside class="real" aria-labelledby="realt">
+      <p class="sec" id="realt">무상 1개월 대신 첫 구매, 현실성은</p>
+      <div class="rl">
+        <span class="rk">커피 본사</span><span class="vv y">있음</span><span>직영점용 소량 · 가맹점 강제 구매는 하지 않는다</span>
+        <span class="rk">보안 · 건물</span><span class="vv y">있음</span><span>장비를 사서 구독에 묶는 것이 원래 방식</span>
+        <span class="rk">렌탈</span><span class="vv c">조건부</span><span>계약된 건만 산다(선매입 선례 없음) → 수주분만</span>
+        <span class="rk">결제 단말</span><span class="vv n">낮음</span><span>본사는 매입하지 않는다 → 대리점 · 점주 구매</span>
+        <span class="rk">공공 · 돌봄</span><span class="vv c">예산 주기</span><span>다음 해 예산 · 공모에 맞춘다 · hy 돌봄은 사회공헌 예산</span>
+        <span class="rk">포인트</span><span class="vv x">해당 없음</span><span>사지 않는 지급 창구</span>
+        <span class="rk">총판</span><span class="vv y">기본요건</span><span>계약 때 100대 — 이미 우리 조건</span>
+      </div>
+      <p class="cc"><b>판단</b> 무조건 대량 선구매는 결재선 · 재고 부담 때문에 어렵다. 「작게 사고, 위험은 우리가 덜어 주는」 조건 붙은 첫 구매는 현실적이다. 50대면 44만 원 기준 약 2,200만 원, 프로그램 정가(108.3만 원) 기준 약 5,400만 원.</p>
+    </aside>
+  </div>
 </div>
 
 <footer class="ft" style="grid-template-columns:1fr">
-  <p class="fn">정할 것: 기기 값 속 적립분 · 데이터 매출 중 보상 몫 · 시범 보상 상한 · 시범 성공 기준 · 법무 확인(상대 직원 지급 금지 범위 · 포인트 정산 · 회계 처리). 숫자는 원가 · 데이터 단가가 정해진 뒤 채운다. 아래 시뮬레이터의 숫자는 모두 예시 가정이다.</p>
+  <p class="fn">정할 것: 기업 판매가 · 첫 구매 조건(대수 · 반품 기간 · 다음 물량 합산) · 기기 값 속 적립분 · 데이터 몫(케이웨더 합의) · 시범 보상 상한 · 시범 성공 기준 · 원화 리워드 트랙 · 법무(상대 직원 지급 금지 범위 · 포인트 정산 · 회계 · 가맹사업법). 숫자는 원가 · 데이터 단가가 정해진 뒤 채운다. 아래 시뮬레이터 숫자는 모두 예시 가정이다.</p>
 </footer>
 </div></div>
 
 
 <section class="sim" aria-labelledby="simt">
   <p class="ey">업종별 시뮬레이터 · 내부 검토용</p>
-  <h2 id="simt">숫자를 바꿔 보면, 우리 돈이 얼마나 드는지 보입니다</h2>
-  <p class="sub">모든 숫자는 예시 가정입니다. 원가 · 데이터 단가 · 보상 몫은 아직 정해지지 않았습니다.</p>
+  <h2 id="simt">처음부터 사게 하면, 우리 돈이 얼마나 드는지 보입니다</h2>
+  <p class="sub">모든 숫자는 예시 가정입니다. 기업 판매가 · 원가 · 데이터 단가 · 보상 몫은 아직 정해지지 않았습니다.</p>
   <div class="presets" role="group" aria-label="업종 고르기">
-    <button type="button" data-p="rental" aria-pressed="true">렌탈</button>
-    <button type="button" data-p="coffee" aria-pressed="false">커피 프랜차이즈</button>
+    <button type="button" data-p="coffee" aria-pressed="true">커피 프랜차이즈</button>
     <button type="button" data-p="security" aria-pressed="false">보안 · 건물</button>
+    <button type="button" data-p="rental" aria-pressed="false">렌탈</button>
     <button type="button" data-p="pay" aria-pressed="false">결제 단말</button>
-    <button type="button" data-p="vent" aria-pressed="false">환기 가전</button>
+    <button type="button" data-p="care" aria-pressed="false">공공 · 돌봄</button>
   </div>
   <p class="how" id="how"></p>
   <div class="sgrid">
     <div class="inputs">
-      <p class="grp">시범</p>
-      <div class="inp"><label for="iP">시범 대수 (우리가 빌려줌) <span id="vP"></span></label><input id="iP" type="range" min="10" max="200" step="10"></div>
-      <div class="inp"><label for="iC">시범 뒤 구매로 넘어가는 비율 <span id="vC"></span></label><input id="iC" type="range" min="0" max="100" step="5"></div>
-      <p class="grp">확대 (시범 뒤 9개월)</p>
+      <p class="grp">첫 구매 시범 (1~3개월)</p>
+      <div class="inp"><label for="iP">첫 구매 대수 (파트너가 공급사에서 삼) <span id="vP"></span></label><input id="iP" type="range" min="10" max="200" step="10"></div>
+      <div class="inp"><label for="iV">기업 판매가 (대당 · 부가세 포함) <span id="vV"></span></label><input id="iV" type="range" min="300000" max="1100000" step="10000"><small>미정 · 참고: 국내판 44만 원 · 프로그램 정가 108.3만 원</small></div>
+      <p class="grp">확대 (4~12개월)</p>
       <div class="inp"><label for="iT">12개월 차 목표 설치 대수 <span id="vT"></span></label><input id="iT" type="range" min="100" max="5000" step="100"></div>
-      <div class="inp"><label for="iA">기기 값 속 보상 적립분 (대당) <span id="vA"></span></label><input id="iA" type="range" min="0" max="100000" step="5000"><small>판매가 44만 원 중 보상용으로 떼어 두는 돈 · 24개월에 나눠 씀</small></div>
-      <div class="inp"><label for="iD">데이터 매출 (대당 · 월) <span id="vD"></span></label><input id="iD" type="range" min="0" max="10000" step="500"><small>아직 계약 0건 · 0원으로 놓고도 버티는지 보세요</small></div>
-      <div class="inp"><label for="iS">데이터 매출 중 보상 몫 <span id="vS"></span></label><input id="iS" type="range" min="0" max="60" step="5"></div>
+      <div class="inp"><label for="iA">기기 값 속 보상 적립분 (대당) <span id="vA"></span></label><input id="iA" type="range" min="0" max="100000" step="5000"><small>판매가 중 보상용으로 떼어 두는 돈 · 24개월에 나눠 씀</small></div>
+      <div class="inp"><label for="iD">데이터 매출 (대당 · 월) <span id="vD"></span></label><input id="iD" type="range" min="0" max="10000" step="500"><small>아직 계약 0건 · 권리와 수익은 케이웨더 — 0원으로 놓고도 버티는지 보세요</small></div>
+      <div class="inp"><label for="iS">데이터 매출 중 보상 몫 (케이웨더와 합의) <span id="vS"></span></label><input id="iS" type="range" min="0" max="60" step="5"></div>
       <div class="inp"><label for="iR">보상 (대당 · 월) <span id="vR"></span></label><input id="iR" type="range" min="0" max="10000" step="500"><small>파트너 회사가 받아 자기 포인트로 나눔</small></div>
     </div>
     <div class="outs">
       <div class="verdict" id="verdict" role="status"></div>
       <div class="kpis">
-        <div class="kpi"><p class="k">시범 3개월 우리 보상 부담</p><p class="v" id="kPilot"></p><p class="d">상한 안에서 끝</p></div>
-        <div class="kpi"><p class="k">시범 기기 빌려줌</p><p class="v" id="kLend"></p><p class="d">판매가 기준 · 회수할 수 있음</p></div>
+        <div class="kpi"><p class="k">파트너 첫 구매 (공급사 명의 결제)</p><p class="v" id="kBuy"></p><p class="d" id="kBuyD"></p></div>
+        <div class="kpi"><p class="k">무상 설치로 시작했다면 우리가 먼저 낼 돈</p><p class="v" id="kFree"></p><p class="d">기기 값 + 시범 3개월 보상 전액 · 기기는 2년 뒤 회수</p></div>
         <div class="kpi"><p class="k">12개월 차 · 매달 주는 보상</p><p class="v" id="kOut"></p><p class="d" id="kOutD"></p></div>
         <div class="kpi"><p class="k">12개월 차 · 매달 들어오는 돈</p><p class="v" id="kIn"></p><p class="d">적립분(24개월 나눔) + 데이터 몫</p></div>
-        <div class="kpi"><p class="k">1년간 우리가 더 메운 돈</p><p class="v" id="kTop"></p><p class="d">시범 뒤, 쓸 수 있는 돈보다 보상이 많았던 만큼</p></div>
+        <div class="kpi"><p class="k">1년간 우리가 메운 돈</p><p class="v" id="kTop"></p><p class="d" id="kTopD"></p></div>
         <div class="kpi"><p class="k">파트너가 얻는 것 (12개월 차 · 월)</p><p class="v" id="kPart"></p><p class="d" id="kPartD"></p></div>
       </div>
       <div class="chartbox">
         <svg id="chart" viewBox="0 0 560 240" role="img" aria-label="12개월 누적 그래프"></svg>
-        <div class="legend"><span><i style="background:#2F45D0"></i>쓸 수 있는 돈 누적 (적립분 24개월 나눔 + 데이터 몫)</span><span><i style="background:#C46F14"></i>나간 보상 누적 (점선)</span><span><i style="background:#ECEFF8;height:10px"></i>시범 3개월</span></div>
+        <div class="legend"><span><i style="background:#2F45D0"></i>쓸 수 있는 돈 누적 (적립분 24개월 나눔 + 데이터 몫)</span><span><i style="background:#C46F14"></i>나간 보상 누적 (점선)</span><span><i style="background:#ECEFF8;height:10px"></i>첫 구매 시범 3개월</span></div>
       </div>
     </div>
   </div>
-  <p class="assume">계산 방식: 1~3개월은 시범 대수만 설치되고 보상은 우리 예산에서 나갑니다(데이터 몫은 들어옴). 4개월 차에 시범 기기 중 구매 비율만큼 팔리고 나머지는 회수합니다. 이후 9개월 동안 목표 대수까지 매달 같은 수로 팔립니다. 팔린 기기의 적립분은 24개월에 나눠 쓰는 돈으로 셉니다(한꺼번에 쓰면 뒤에 모자람). 설치된 모든 기기가 매달 데이터 몫을 만들고 보상을 받습니다. 기기 원가 · 설치비 · 통신비 · 세금은 넣지 않았습니다.</p>
+  <p class="assume">계산 방식: 1개월 차에 파트너가 첫 구매 대수를 공급사 명의로 사서 설치합니다(30일 안 반품은 계산에 넣지 않음). 산 날부터 그 기기의 적립분(24개월에 나눠 씀)과 데이터 몫이 보상 통에 들어오고, 모자라는 만큼만 우리가 메웁니다. 4개월 차부터 9개월 동안 목표 대수까지 매달 같은 수로 더 팔립니다. 「무상 설치로 시작했다면」은 같은 대수를 우리가 먼저 사서 두고, 시범 3개월 보상을 모두 우리 예산으로 낸 경우입니다. 기기 원가 · 설치비 · 통신비 · 세금 · 공급사 마진은 넣지 않았습니다.</p>
 </section>
 
 
@@ -449,14 +489,14 @@ tr.hold b{color:var(--muted)}
   if('ResizeObserver' in window){ var ro=new ResizeObserver(size); pairs.forEach(function(p){ro.observe(p[0]);}); } else { window.addEventListener('resize',size); }
 
   var P={
-    rental:{P:50,C:60,T:2000,A:40000,D:3000,S:30,R:2500,gain:3000,gainNote:'렌탈료 추가분(대당 월 3,000원 가정)',how:'<b>렌탈</b> · 코디 · 매니저가 원래 가는 방문에서 설치합니다. 고객은 렌탈료에 매달 조금 얹어 나눠 내고, 보상은 렌탈 회사가 받아 렌탈료 할인 · 멤버십 포인트로 돌려줍니다.'},
-    coffee:{P:30,C:50,T:300,A:30000,D:4000,S:30,R:3000,gain:0,gainNote:'날씨 × 매출 리포트 · 앱 캠페인 소재(돈으로 셈하지 않음)',how:'<b>커피 프랜차이즈</b> · 본사가 직영점용으로 먼저 사고, 가맹점은 원하는 곳만 삽니다(강제 구매 금지). 보상은 본사가 받아 앱 스탬프 · 쿠폰으로 고객 · 점주에게 나눕니다.'},
-    security:{P:50,C:60,T:1000,A:40000,D:3000,S:30,R:2000,gain:5000,gainNote:'공기 측정 구독 옵션 이용료(대당 월 5,000원 가정)',how:'<b>보안 · 건물</b> · 출동 · 점검 기사가 원래 가는 매장 · 사무실에 설치하고, 기존 서비스에 구독 옵션으로 붙입니다. 보상은 보안 회사가 받아 이용료 할인으로 돌려줍니다.'},
-    pay:{P:50,C:40,T:3000,A:30000,D:2500,S:30,R:2000,gain:0,gainNote:'대리점 판매 수수료는 대당 한 번(따로 계산)',how:'<b>결제 단말</b> · 대리점이 설치 · A/S 방문 때 함께 팔고, 앱에서 할부로 받습니다. 보상은 플랫폼 회사가 받아 자기 포인트로 점주 · 고객에게 나눕니다.'},
-    vent:{P:30,C:60,T:1500,A:50000,D:3000,S:30,R:2500,gain:0,gainNote:'환기 제품 묶음 판매(제품 마진은 따로)',how:'<b>환기 가전</b> · 설치 기사가 환기 제품과 묶어 설치하고, 자사 앱에 실외 날씨와 기준 값을 더합니다. 보상은 제조사가 받아 앱 포인트 · 필터 할인으로 돌려줍니다.'}
+    coffee:{P:30,V:440000,T:300,A:30000,D:4000,S:30,R:3000,gain:0,gainNote:'날씨 × 매출 리포트 · 앱 캠페인 소재(돈으로 셈하지 않음)',how:'<b>커피 프랜차이즈</b> · 본사가 직영점용으로 처음부터 삽니다(예: 직영 30곳). 가맹점은 원하는 곳만 사고 강제 구매는 하지 않습니다. 보상은 본사가 받아 앱 스탬프 · 쿠폰으로 고객 · 점주에게 나눕니다.'},
+    security:{P:50,V:440000,T:1000,A:40000,D:3000,S:30,R:2000,gain:5000,gainNote:'공기 측정 구독 옵션 이용료(대당 월 5,000원 가정)',how:'<b>보안 · 건물</b> · 장비를 사서 기존 서비스에 구독 옵션으로 붙이는 것이 원래 방식이라, 시범분 구매가 자연스럽습니다. 출동 · 점검 기사가 원래 가는 매장 · 사무실에 설치하고, 보상은 보안 회사가 받아 이용료 할인으로 돌려줍니다.'},
+    rental:{P:50,V:440000,T:2000,A:40000,D:3000,S:30,R:2500,gain:3000,gainNote:'렌탈료 추가분(대당 월 3,000원 가정)',how:'<b>렌탈</b> · 렌탈 회사는 계약된 건만 삽니다. 첫 구매 = 첫 달 수주분이고, 이후 수주한 만큼 차례로 공급합니다. 코디 · 매니저가 원래 가는 방문에서 설치하고, 보상은 렌탈 회사가 받아 렌탈료 할인 · 멤버십 포인트로 돌려줍니다.'},
+    pay:{P:30,V:440000,T:3000,A:30000,D:2500,S:30,R:2000,gain:0,gainNote:'대리점 판매 수수료는 대당 한 번(따로 계산)',how:'<b>결제 단말</b> · 본사는 사지 않습니다. 첫 구매는 대리점 · 점주가 하고, 대리점이 설치 · A/S 방문 때 함께 팝니다. 보상은 플랫폼 회사가 받아 자기 포인트로 점주 · 고객에게 나눕니다.'},
+    care:{P:50,V:440000,T:500,A:0,D:3000,S:30,R:0,gain:0,gainNote:'실내 고온 · 저온 확인 · 방문 우선순위(돈으로 셈하지 않음)',how:'<b>공공 · 돌봄</b> · 지자체 · 복지 예산으로 삽니다(조달 · 공모). hy 같은 안부 확인망이 이미 가는 가구에 두고, 값은 방문을 먼저 부르는 신호로만 씁니다. 돌봄 가구에는 데이터 보상을 주지 않습니다(돌봄용과 학습용 동의 분리).'}
   };
-  var PRICE=440000, N=24, cur='rental';
-  var ids=['P','C','T','A','D','S','R'], el={};
+  var N=24, cur='coffee';
+  var ids=['P','V','T','A','D','S','R'], el={};
   ids.forEach(function(k){ el[k]=document.getElementById('i'+k); el[k].addEventListener('input',calc); });
   function won(v){ var a=Math.abs(v), sgn=v<0?'-':''; if(a>=1e8) return sgn+(a/1e8).toFixed(1).replace(/[.]0$/,'')+'억 원'; if(a>=1e4) return sgn+Math.round(a/1e4).toLocaleString('ko-KR')+'만 원'; return sgn+Math.round(a).toLocaleString('ko-KR')+'원'; }
   function n(v){ return Math.round(v).toLocaleString('ko-KR'); }
@@ -467,16 +507,16 @@ tr.hold b{color:var(--muted)}
   [].slice.call(document.querySelectorAll('.presets button')).forEach(function(b){ b.addEventListener('click',function(){ setPreset(b.getAttribute('data-p')); }); });
   function calc(){
     var v={}; ids.forEach(function(k){ v[k]=+el[k].value; });
-    document.getElementById('vP').textContent=n(v.P)+'대'; document.getElementById('vC').textContent=v.C+'%';
+    document.getElementById('vP').textContent=n(v.P)+'대'; document.getElementById('vV').textContent=won(v.V);
     document.getElementById('vT').textContent=n(v.T)+'대'; document.getElementById('vA').textContent=won(v.A);
     document.getElementById('vD').textContent=won(v.D); document.getElementById('vS').textContent=v.S+'%'; document.getElementById('vR').textContent=won(v.R);
     var perIn=v.A/N + v.D*v.S/100, ok=v.R<=perIn+0.5;
-    var conv=Math.round(v.P*v.C/100), per=Math.max(0,(v.T-conv))/9;
-    var cumIn=[0], cumOut=[0], inst=0, pool=0, minPool=0, pilotPaid=0;
+    var start=Math.min(v.P,v.T), per=Math.max(0,(v.T-start))/9;
+    var cumIn=[0], cumOut=[0], inst=0, pool=0, minPool=0, pilotMin=0;
     for(var m=1;m<=12;m++){
-      var inflow=0, out=0;
-      if(m<=3){ inst=v.P; out=inst*v.R; pilotPaid+=out; inflow=inst*v.D*v.S/100; }
-      else { inst=conv+per*(m-3); inflow=inst*(v.A/N) + inst*v.D*v.S/100; out=inst*v.R; pool+=inflow-out; if(pool<minPool) minPool=pool; }
+      inst = m<=3 ? start : start+per*(m-3);
+      var inflow=inst*perIn, out=inst*v.R;
+      pool+=inflow-out; if(pool<minPool) minPool=pool; if(m===3) pilotMin=minPool;
       cumIn.push(cumIn[m-1]+inflow); cumOut.push(cumOut[m-1]+out);
     }
     var vd=document.getElementById('verdict');
@@ -484,11 +524,11 @@ tr.hold b{color:var(--muted)}
     var crs='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
     vd.className='verdict '+(ok?'ok':'bad');
     vd.innerHTML=(ok?chk:crs)+'<div><b>'+(ok?'버팁니다 · 보상이 들어오는 돈 안에 있습니다':'모자랍니다 · 보상이 들어오는 돈보다 큽니다')+'</b><p>기기 한 대에 매달 들어오는 돈 '+won(perIn)+' / 매달 주는 보상 '+won(v.R)+(ok?'':' → 대당 매달 '+won(v.R-perIn)+'을 우리가 메워야 합니다')+'</p></div>';
-    document.getElementById('kPilot').textContent=won(pilotPaid);
-    document.getElementById('kLend').textContent=won(v.P*PRICE);
+    document.getElementById('kBuy').textContent=won(start*v.V); document.getElementById('kBuyD').textContent=n(start)+'대 × '+won(v.V)+' · 30일 안 반품(예시 조건)';
+    document.getElementById('kFree').textContent=won(start*v.V + start*v.R*3);
     document.getElementById('kOut').textContent=won(v.T*v.R); document.getElementById('kOutD').textContent=n(v.T)+'대 × '+won(v.R);
     document.getElementById('kIn').textContent=won(v.T*perIn);
-    document.getElementById('kTop').textContent=won(Math.max(0,-minPool));
+    document.getElementById('kTop').textContent=won(Math.max(0,-minPool)); document.getElementById('kTopD').textContent='그중 첫 구매 시범 3개월 '+won(Math.max(0,-pilotMin))+' · 쓸 돈보다 보상이 많았던 만큼';
     var g=P[cur].gain; document.getElementById('kPart').textContent=g?won(v.T*g):'돈 외 효과'; document.getElementById('kPartD').textContent=P[cur].gainNote;
     draw(cumIn,cumOut);
   }
@@ -505,6 +545,6 @@ tr.hold b{color:var(--muted)}
     var c=document.getElementById('chart'); c.innerHTML=s;
     c.setAttribute('aria-label','12개월 누적: 들어온 돈 '+won(a[12])+', 나간 보상 '+won(b[12]));
   }
-  setPreset('rental');
+  setPreset('coffee');
 })();
 </script>

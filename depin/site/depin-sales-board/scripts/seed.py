@@ -46,10 +46,13 @@ def link(t):
 LANEP={'store':'store','rental':'corp_rental','pay':'corp_pay','visit':'corp_visit','home':'home','maker':'maker','data':'data','public':'public',
        'corp_rental':'corp_rental','corp_pay':'corp_pay','corp_visit':'corp_visit'}
 NOTE=os.path.join(ROOT,'research_notes','DePIN 가망 리스트')
+# 넣지 않는 회사 — 환기 · 공조 가전은 직접 경쟁이라 뺀다(서우 12/3: 「힘펠 · 경동나비엔은 직접 경쟁사라 제거 · 환기 공조가전 제거」)
+DROP={'힘펠','경동나비엔','귀뚜라미','오텍캐리어'}
 for fn,tag in (('corp5.json','기업 제휴 소개서 조사'),('corp_home.json','DePIN 가망 조사 corp_home'),('data_public.json','DePIN 가망 조사 data_public'),('coffee.json','DePIN 가망 조사 coffee')):
     p=os.path.join(NOTE,fn)
     if not os.path.exists(p): print('없음',fn); continue
     for r in json.load(open(p,encoding='utf-8'))['orgs']:
+        if core(r['name']) in DROP: print('뺌(직접 경쟁)',r['name']); continue
         lane=LANEP.get(r.get('lane'),r.get('lane'))
         ch=[]
         for c in r.get('channels') or []:
