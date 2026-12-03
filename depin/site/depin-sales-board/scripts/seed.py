@@ -5,6 +5,7 @@
     research_notes/DePIN 가망 리스트/corp_home.json · data_public.json   — 대기업 · 플랫폼 · 데이터 · 공공(조사 결과)
     research_notes/DePIN 가망 리스트/corp5.json                           — 기업 제휴 소개서를 만든 다섯 곳
     research_notes/DePIN 가망 리스트/coffee.json                          — 커피 프랜차이즈 8곳(매장 갈래)
+    research_notes/DePIN 가망 리스트/franchise.json · terminal_rental.json · focus_from_pool.json — 12/3 집중 3갈래(매장 프랜차이즈 · 결제 단말망 · 렌탈) 보강
     reports/DePIN 하드웨어 리셀러 유통사 리스트.md                        — 해외 리셀러 표
     reports/GEODNET Aethir 유통망과 컨택 창구.md                          — 순위표
     reports/WeatherXM 유럽 유통사 심층 조사.md                            — 유럽 순위표
@@ -50,7 +51,8 @@ NOTE=os.path.join(ROOT,'research_notes','DePIN 가망 리스트')
 DROP={'힘펠','경동나비엔','귀뚜라미','오텍캐리어'}
 # 공공 돌봄도 뺀다 — 우리 분야가 아님(서우 12/3: 「공공돌봄은 우리 분야가 아닌 듯 · 그럼 빼버려」)
 DROP|={'보건복지부(응급안전안심서비스)','한국사회보장정보원','서울특별시(취약어르신 안전관리 솔루션)','관악구'}
-for fn,tag in (('corp5.json','기업 제휴 소개서 조사'),('corp_home.json','DePIN 가망 조사 corp_home'),('data_public.json','DePIN 가망 조사 data_public'),('coffee.json','DePIN 가망 조사 coffee')):
+for fn,tag in (('corp5.json','기업 제휴 소개서 조사'),('corp_home.json','DePIN 가망 조사 corp_home'),('data_public.json','DePIN 가망 조사 data_public'),('coffee.json','DePIN 가망 조사 coffee'),
+               ('franchise.json','DePIN 가망 조사 franchise(12/3 집중 3갈래)'),('terminal_rental.json','DePIN 가망 조사 terminal_rental(12/3 집중 3갈래)'),('focus_from_pool.json','12/1 국내 총판 조사에서 옮김(12/3 집중 3갈래)')):
     p=os.path.join(NOTE,fn)
     if not os.path.exists(p): print('없음',fn); continue
     for r in json.load(open(p,encoding='utf-8'))['orgs']:
