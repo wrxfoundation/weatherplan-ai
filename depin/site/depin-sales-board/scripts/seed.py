@@ -47,6 +47,8 @@ def link(t):
 LANEP={'store':'store','rental':'corp_rental','pay':'corp_pay','visit':'corp_visit','home':'home','maker':'maker','data':'data','public':'public',
        'corp_rental':'corp_rental','corp_pay':'corp_pay','corp_visit':'corp_visit'}
 NOTE=os.path.join(ROOT,'research_notes','DePIN 가망 리스트')
+# 갈래를 옮긴 회사 — 편의점은 방문 갈래가 아니라 매장 · 프랜차이즈로(12/3 집중 3갈래)
+LANEFIX={'BGF리테일(CU)':'store','GS리테일(GS25)':'store'}
 # 넣지 않는 회사 — 환기 · 공조 가전은 직접 경쟁이라 뺀다(서우 12/3: 「힘펠 · 경동나비엔은 직접 경쟁사라 제거 · 환기 공조가전 제거」)
 DROP={'힘펠','경동나비엔','귀뚜라미','오텍캐리어'}
 # 공공 돌봄도 뺀다 — 우리 분야가 아님(서우 12/3: 「공공돌봄은 우리 분야가 아닌 듯 · 그럼 빼버려」)
@@ -58,6 +60,7 @@ for fn,tag in (('corp5.json','기업 제휴 소개서 조사'),('corp_home.json'
     for r in json.load(open(p,encoding='utf-8'))['orgs']:
         if core(r['name']) in DROP or r['name'] in DROP: print('뺌',r['name']); continue
         lane=LANEP.get(r.get('lane'),r.get('lane'))
+        if r['name'] in LANEFIX: lane=LANEFIX[r['name']]
         ch=[]
         for c in r.get('channels') or []:
             ch.append({'type':c.get('type','page'),'url':c.get('url',''),'value':c.get('value',''),'purpose':c.get('purpose',''),'verified':c.get('verified','')})

@@ -30,3 +30,8 @@ python3 -I scripts/seed.py <출력 폴더> [국내판 seed.json] [제휴 콘솔 
 ## Vercel 판
 
 국내판 묶음 스크립트(`../kr-sales-board/scripts/build.js`)에 이 판 `public/index.html` 을 끼워 같은 방식으로 묶을 수 있다(로컬 점검 12/3 — 목록 · 소개서 카드 · 슬라이드 열기 · 화면 오류 0). 배포는 서우가 원할 때.
+
+## 집중 3갈래 보강(12/3)
+
+- 서우 「매장 결제 단말망 · 매장 프랜차이즈 · 렌탈사에 집중 · 리스팅」 → `seed.py` 가 `franchise.json`(커피 밖 프랜차이즈 19) · `terminal_rental.json`(단말 · 방문망 12) · `focus_from_pool.json`(12/1 총판 조사에서 단말 · 렌탈 7)을 더 읽는다. 편의점 CU · GS25 는 `LANEFIX` 로 방문 갈래 → 매장 · 프랜차이즈.
+- 현황판 기록에는 새 회사 36곳만 새 번호로 더했다(기존 기록의 번호 · 고친 내용은 그대로). 순위 표는 저장소 루트 `reports/기업 트랙 집중 3갈래 리스트.md`.
