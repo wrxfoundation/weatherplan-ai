@@ -6,6 +6,7 @@
     research_notes/DePIN 가망 리스트/corp5.json                           — 기업 제휴 소개서를 만든 다섯 곳
     research_notes/DePIN 가망 리스트/coffee.json                          — 커피 프랜차이즈 8곳(매장 갈래)
     research_notes/DePIN 가망 리스트/franchise.json · terminal_rental.json · focus_from_pool.json — 12/3 집중 3갈래(매장 프랜차이즈 · 결제 단말망 · 렌탈) 보강
+    research_notes/DePIN 가망 리스트/fr100_a~d.json — 12/3 가맹점주 상생형 프랜차이즈(업종 무관 · 이메일 값은 저장소 밖)
     reports/DePIN 하드웨어 리셀러 유통사 리스트.md                        — 해외 리셀러 표
     reports/GEODNET Aethir 유통망과 컨택 창구.md                          — 순위표
     reports/WeatherXM 유럽 유통사 심층 조사.md                            — 유럽 순위표
@@ -49,18 +50,23 @@ LANEP={'store':'store','rental':'corp_rental','pay':'corp_pay','visit':'corp_vis
 NOTE=os.path.join(ROOT,'research_notes','DePIN 가망 리스트')
 # 갈래를 옮긴 회사 — 편의점은 방문 갈래가 아니라 매장 · 프랜차이즈로(12/3 집중 3갈래)
 LANEFIX={'BGF리테일(CU)':'store','GS리테일(GS25)':'store'}
+# 같은 회사를 두 조사가 다른 이름으로 적은 경우 — 한 기록으로 합친다
+ALIAS={'본죽&비빔밥 · 본죽(본아이에프)':'본도시락 · 본죽(본아이에프)'}
 # 넣지 않는 회사 — 환기 · 공조 가전은 직접 경쟁이라 뺀다(서우 12/3: 「힘펠 · 경동나비엔은 직접 경쟁사라 제거 · 환기 공조가전 제거」)
 DROP={'힘펠','경동나비엔','귀뚜라미','오텍캐리어'}
 # 공공 돌봄도 뺀다 — 우리 분야가 아님(서우 12/3: 「공공돌봄은 우리 분야가 아닌 듯 · 그럼 빼버려」)
 DROP|={'보건복지부(응급안전안심서비스)','한국사회보장정보원','서울특별시(취약어르신 안전관리 솔루션)','관악구'}
 for fn,tag in (('corp5.json','기업 제휴 소개서 조사'),('corp_home.json','DePIN 가망 조사 corp_home'),('data_public.json','DePIN 가망 조사 data_public'),('coffee.json','DePIN 가망 조사 coffee'),
-               ('franchise.json','DePIN 가망 조사 franchise(12/3 집중 3갈래)'),('terminal_rental.json','DePIN 가망 조사 terminal_rental(12/3 집중 3갈래)'),('focus_from_pool.json','12/1 국내 총판 조사에서 옮김(12/3 집중 3갈래)')):
+               ('franchise.json','DePIN 가망 조사 franchise(12/3 집중 3갈래)'),('terminal_rental.json','DePIN 가망 조사 terminal_rental(12/3 집중 3갈래)'),('focus_from_pool.json','12/1 국내 총판 조사에서 옮김(12/3 집중 3갈래)'),
+               ('fr100_a.json','가맹점주 상생 100곳 조사 a(치킨 · 피자 · 분식 · 도시락)'),('fr100_b.json','가맹점주 상생 100곳 조사 b(한식 · 주점 · 카페 · 디저트)'),
+               ('fr100_c.json','가맹점주 상생 100곳 조사 c(소매 · 생활 서비스)'),('fr100_d.json','가맹점주 상생 100곳 조사 d(교육 · 운동 · 여가)')):
     p=os.path.join(NOTE,fn)
     if not os.path.exists(p): print('없음',fn); continue
     for r in json.load(open(p,encoding='utf-8'))['orgs']:
         if core(r['name']) in DROP or r['name'] in DROP: print('뺌',r['name']); continue
         lane=LANEP.get(r.get('lane'),r.get('lane'))
         if r['name'] in LANEFIX: lane=LANEFIX[r['name']]
+        if r['name'] in ALIAS: r=dict(r,name=ALIAS[r['name']])
         ch=[]
         for c in r.get('channels') or []:
             ch.append({'type':c.get('type','page'),'url':c.get('url',''),'value':c.get('value',''),'purpose':c.get('purpose',''),'verified':c.get('verified','')})
