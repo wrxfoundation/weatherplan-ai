@@ -60,6 +60,8 @@ def scn_section(v):
             '<p class="kick">%s</p>\n<h2>%s</h2>\n<div class="dev">\n<div class="card spec" style="--i:0">\n%s</div>\n<div class="scol">\n%s</div>\n</div>\n%s\n</section>\n')%(
             v['N'],v['WA'],v['SCNK'],v['SCNH'],rows,minis,FOOT)
 V={}
+import os
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))   # -I 로 돌려도 같은 폴더의 companies.py 를 읽는다
 try:
     from companies import V as _V
     V.update(_V)
@@ -96,7 +98,8 @@ for key,v in [('마스터',None)]+list(V.items()):
         s=rep(s,'<h2>신사업 담당자와<br>30분이면 됩니다</h2>','<h2>%s</h2>'%v['ASKH2'])
         s=rep(s,'이 자료를 맡으실 분과 30분 미팅을 부탁드립니다. 나머지는 저희가 준비합니다.',v['ASKL'])
     txt=re.sub(r'<[^>]+>',' ',s)
-    hit=[w for w in BAN if w in txt.replace('KC 인증 · 성능인증','')]
+    t2=txt.replace('KC 인증 · 성능인증','')
+    hit=[w for w in BAN if re.search(('(?<![가-힣])' if w in ('코인','토큰') else '')+re.escape(w),t2)]   # 「세스코인가」 같은 낱말 속은 빼고 센다
     assert not hit,(key,'BAN',hit)
     s=re.sub(r'/_blob/([0-9a-f]{32})',lambda m:'../img/out/'+M[m.group(1)],s)
     assert '/_blob/' not in s
