@@ -8,6 +8,7 @@
     reports/GEODNET Aethir 유통망과 컨택 창구.md                          — 순위표
     reports/WeatherXM 유럽 유통사 심층 조사.md                            — 유럽 순위표
     reports/일본 진출 컨택과 협업 지도.md                                 — 3장 상대별 카드(3.6 기존 영업처 · 3.2.1 은 넣지 않음)
+  네 번째 인자(소개서 파일 id JSON)를 주면 corp5.json 의 deck 에 blob · view · file 을 채운다.
   국내판 seed.json 을 주면 같은 이름의 회사에 「국내판에도 있음」(kr) 표시를 단다.
   콘솔 config.json 을 주면 제외 목록(blocklist)과 겹치는 회사는 넣지 않고 이름을 찍는다.
 결과: <출력 폴더>/seed.json — 회사 창구가 들어 있으니 저장소에 두지 않는다(아티팩트 db 로 넣는다).
@@ -15,9 +16,11 @@
 import json,os,re,sys
 ROOT=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','..','..'))
 OUT=sys.argv[1]; KR=sys.argv[2] if len(sys.argv)>2 else None; CFG=sys.argv[3] if len(sys.argv)>3 else None
+DECKF=sys.argv[4] if len(sys.argv)>4 else None   # 소개서 파일 id(회사 → blob · view · file) — 현황판에 올린 뒤 생김, 저장소 밖
+DECKS=json.load(open(DECKF,encoding='utf-8')) if DECKF and os.path.exists(DECKF) else {}
 NOW='2026-12-03T00:00:00.000Z'
 orgs={}
-def core(n): return re.split(r'[(（]| · ',n)[0].strip()
+def core(n): return re.split(r'[(（]| · ',re.sub(r'^\s*(\(주\)|㈜|주식회사)\s*','',n))[0].strip()
 def norm(n): return re.sub(r'\.(io|tech|com)$','',re.sub(r'[\s·,㈜]|주식회사|\(주\)','',core(n)).lower())
 def add(prefix,o):
     o.setdefault('stage','cand'); o.setdefault('flags',[]); o.setdefault('channels',[]); o.setdefault('more',[])
@@ -47,9 +50,10 @@ for fn,tag in (('corp5.json','기업 제휴 소개서 조사'),('corp_home.json'
         for c in r.get('channels') or []:
             ch.append({'type':c.get('type','page'),'url':c.get('url',''),'value':c.get('value',''),'purpose':c.get('purpose',''),'verified':c.get('verified','')})
         o={k:r.get(k,'') for k in ('name','sub','region','fit','role','what','why','size','caution','next','pitch','notes')}
-        o.update(lane=lane,channels=ch,flags=[f for f in r.get('flags') or [] if f in ('rival','group','channel_unverified','nameonly','overlap','line','boss')],
+        o.update(lane=lane,channels=ch,flags=[f for f in r.get('flags') or [] if f in ('rival','group','channel_unverified','nameonly','overlap','line','boss','kr')],
                  src=tag+(' · '+r['src'] if r.get('src') else ''))
-        if r.get('deck'): o['deckKey']=r['deck']
+        if r.get('deck'):
+            o['deck']=dict(r['deck'],pages=14,at='2026-12-03',**DECKS.get(r['name'],{}))
         add(lane,o)
 
 # 2) 해외 리셀러 표
@@ -149,7 +153,6 @@ if CFG and os.path.exists(CFG):
 for o in orgs.values():
     o['more'].append(['확인 수준',', '.join(sorted({c.get('verified','') for c in o['channels'] if c.get('verified')})) or '창구 없음'])
     if not o['channels'] and 'channel_unverified' not in o['flags']: o['flags'].append('channel_unverified')
-    o.pop('deckKey',None) if False else None
 
 Q=[('decide','원화 리워드 트랙 — 토큰 없이 「이용료의 정해진 몫을 제휴사 혜택으로」 돌리는 설계(누가 이용료를 받고 몇 %를 돌리나)를 경영진이 정한다',''),
    ('decide','기업용 이름 · 소개 페이지 — 「wellbian」을 검색하면 보상 프로그램 사이트가 먼저 나온다. 기업용 소개 페이지 또는 스핀오프 이름이 필요한지',''),
