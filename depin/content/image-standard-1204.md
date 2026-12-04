@@ -59,6 +59,19 @@
 - 업체별 제안 7곳은 그림(`.pic`)이 패널과 겹치지 않아 그대로(겹침 0).
 - 마스터 덱의 회사별 5판: `build.py` 가 `img/deco-blur.json` 의 새 자산 id 를 읽고, `node deco_rects.js <덱> <판> img/deco-rects-<판>.json` → `deco_blur.py <덱> <판>` 이 패널 자리가 마스터와 다른 장(회사별 요약 · 04 맞춤 장)만 `deco-<판>-<장>.jpg` 로 따로 구워 회사별 HTML 에 넣는다 → `pdf.js` → `viewdata.py`(한글 파일 이름 허용). 현황판(LK8P)에 그림 16장 · PDF 5 · 보기 5를 올리고 회사 기록 5곳의 deck.blob · view 를 바꿈.
 
+## 표지 포인트 색(12/4 밤 채택)
+
+서우 12/4: (요아정 · 골프존 표지를 보고) 「약간의 포인트로 컬러감이 배합되는 게 좋네 · KTis 랑 외식인 FC다움 먼저 적용해 봐」 → 「좋네 · 다른 표지들도 이렇게 넣어 봐」.
+
+| 칸 | 값 |
+|---|---|
+| 방법 | 확정 Recraft 원본(1:1 · 2k)을 **Seedream 5.5 편집**(`seedream_5_5` · 2k · 1:1)에 넣어 구도 · 선 · 음영 · 바탕은 그대로, 작은 물건 2~3곳에만 색을 얹는다(편집 2장 뽑아 고름) |
+| 색 | 잎 초록 · 테라코타 · 토마토 빨강 · 겨자 노랑 · 코럴 · 황금빛 갈색(빵) — 장면 안 물건의 제 색만. 벽 · 바닥 · 받침 · 건물은 흰색 · 옅은 하늘 · 페리윙클 그대로 |
+| 문구 틀 | 「Edit this illustration. Keep everything exactly the same: composition, camera angle, every shape and object, fine dark outlines, soft gradient shading, plain white background and the white / pale blue / periwinkle palette. Do not move, add or remove anything except what is described here. Add just a few small accent colors, like a calm children's picture book: (1) ⟨…⟩ (2) ⟨…⟩ (3) ⟨…⟩. Everything else stays white, pale blue and periwinkle. Matte, soft daylight. No glow, no neon, no text, no logos, no numbers, no people.」 |
+| 앉히기 | 같은 자리 · 크기(860px · (1040,125), 곱하기 #F3F5FB) — 바탕 가까운 화소(차이 4~12)는 슬라이드 바탕색으로 부드럽게 눌러 이음매를 없앰. 코웨이는 1040px · (840,20) · 곱하기 없음(원본 바탕이 이미 #F3F5FB) |
+| 넣은 것 | KTis(화분 초록 · 테라코타 화분 · 선반 그릇에 빨강 · 노랑 음식 · 식탁 샐러드 · 주황 접시) · 외식인(빵 황금빛 · 문 옆 작은 화분 둘 · 식당 식탁 빨강 · 주황 음식) · 토스플레이스(옷걸이 옷 코럴 · 겨자 · 카페 화분과 주황 컵 · 계산대 사과 · 오렌지 바구니) · 디저트39(케이크 위 딸기 · 크림 · 분홍 케이크 · 선반 파스텔 마카롱 · 화분 초록) · 코웨이(집 안 화분 · 코럴 깔개 · 가게 문 옆 화분 · 진열창 과일) |
+| 그대로 | 요아정(과일 그릇) · 골프존(초록 화면)은 처음부터 포인트 색이 있어 그대로 — 이번 기준의 본보기 |
+
 ## 다음
 
 새 덱을 만들 때 표준 순서: intro.py(또는 build.py) → deco_rects.js → deco_blur.py → 구운 그림 올리고 `.deco` src 교체 → pdf.js. 샘플 파일은 저장소 밖.
