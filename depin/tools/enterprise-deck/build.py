@@ -22,6 +22,9 @@ M={'44a16ce9566eb04db500a303cce9c42a':'cover-full.jpg','dbb0f157589af12eca68b7cf
    'b94f92b8e697cf678453b97c900f04b8':'bg-roles.jpg','de52963e6d2afa68c480d6aa87786e09':'bg-steps.jpg',
    '56f18b46418007cd6751c34f1359a402':'bg-flow.jpg','b785e54762062590440bfe7bb8738e4a':'bg-loop.jpg',
    '3e3cce275a9f4761d8c6302e54b8adfd':'bg-everyday.jpg'}
+import os
+if os.path.exists(D+'img/deco-blur.json'):   # 패널 뒤 블러로 구운 그림(deco_blur.py) — 마스터 슬라이드가 가리키는 새 자산 id
+    M.update({v['id']:v['file'] for v in json.load(open(D+'img/deco-blur.json',encoding='utf-8')).values() if v.get('id')})
 P={'home':'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6',
    'users':'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 6.8M18 14.8c1.8.7 3 2.5 3.5 5.2',
    'gift':'M4 9h16v4H4zM5 13v8h14v-8M12 9v12M12 9c-1.5-3-5-3.5-5-1.5S10 9 12 9zM12 9c1.5-3 5-3.5 5-1.5S14 9 12 9z',

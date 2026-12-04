@@ -27,7 +27,8 @@ for key in [k for k in keys if k != '마스터']:   # 마스터(「귀사」판)
     assert len(secs) == NPAGE, (key, len(secs))
     out = []
     for s in secs:
-        s = re.sub(r'\.\./img/out/([A-Za-z0-9._-]+)', lambda m: '/_blob/' + img[m.group(1)], s)
+        # 회사별 블러 그림(deco-<판>-<장>.jpg)은 한글 이름이라 파일 이름 글자를 넓게 받는다
+        s = re.sub(r'\.\./img/out/([^"\'\s)]+)', lambda m: '/_blob/' + img[m.group(1)], s)
         assert '../' not in s
         out.append(s)
     label = key
