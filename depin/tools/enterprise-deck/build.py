@@ -15,7 +15,8 @@
 import json,re,sys
 D=sys.argv[1].rstrip('/')+'/'
 ONLY=sys.argv[2:]
-M={'44a16ce9566eb04db500a303cce9c42a':'cover-full.jpg','dbb0f157589af12eca68b7cfd77adb0c':'ask-full.jpg',
+M={'44a16ce9566eb04db500a303cce9c42a':'cover-full.jpg','e2a1f5315788f54d49ab7d2cbe8bf11c':'cover-accent.jpg',  # 12/4 표지 포인트 색
+   'dbb0f157589af12eca68b7cfd77adb0c':'ask-full.jpg',
    '97f9e84620c9357937d47f0c3987719d':'bg-places.jpg','446dd4e2744dc6de30f9d748caee48ba':'bg-room.jpg',
    'f870d1e9ee68132d52ab9848e0b1a73c':'bg-gift.jpg','4d245888e660502483d0a15b7fa22767':'bg-ai.jpg',
    '5c6f09032e15298d03f1136bf104d786':'bg-shield.jpg','a7ff9506dfb5fb438ff4f1cc4feb755d':'device.png',
