@@ -6,7 +6,7 @@
   <덱 폴더>/img/out/ · <덱 폴더>/fonts/PretendardVariable.woff2
 결과: <덱 폴더>/variants/소개.html · keys.json
 
-지킬 것은 build.py 와 같다: 코인 · 토큰 · 가상자산 · 블록체인 · WLBN 0, 「XRP」는 이름 셋(XRP Ledger(XRPL) · XRPL · XRP SEOUL 2026)만,
+지킬 것은 build.py 와 같다: 코인 · 토큰 · 가상자산 · 블록체인 · WLBN 0, 「XRP」는 이름 셋(XRP Ledger(XRPL) · XRPL · XRP SEOUL 2026)과 N서울타워 쪽 로고 표기(XRP × wellbian · XRP × KWEATHER · XRP와 두 브랜드)만,
 「측정 대체 · 면제 · 무료 · 공식 · 공인 · 최대 · 1위 · 유일 · 수익률 · 이자 · 보장」 0. 연락처는 마지막 장(저장소 밖)에만 있다 — 이 파일에 쓰지 않는다.
 """
 import json,os,re,sys
@@ -19,7 +19,7 @@ M=json.load(open(D+'img/blobmap.json',encoding='utf-8'))
 s=''.join(open(D+'project/slides/%s.html'%i,encoding='utf-8').read() for i in idx['order'])
 s=re.sub(r'<aside>.*?</aside>','',s,flags=re.S)
 t=re.sub(r'<[^>]+>',' ',s).replace('KC 인증 · 성능인증','')
-for ok in ('XRP Ledger(XRPL)','XRP SEOUL 2026','XRPL'):
+for ok in ('XRP Ledger(XRPL)','XRP SEOUL 2026','XRPL','XRP × wellbian','XRP × KWEATHER','XRP와 두 브랜드'):   # 뒤 셋 = N서울타워 쪽(12/4 서우) — 타워에 실제로 나간 로고 표기만
     t=t.replace(ok,'')
 hit=[w for w in BAN if re.search(('(?<![가-힣])' if w in ('코인','토큰') else '')+re.escape(w),t)]
 assert not hit,('BAN',hit)
