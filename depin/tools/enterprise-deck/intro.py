@@ -19,7 +19,8 @@ M=json.load(open(D+'img/blobmap.json',encoding='utf-8'))
 s=''.join(open(D+'project/slides/%s.html'%i,encoding='utf-8').read() for i in idx['order'])
 s=re.sub(r'<aside>.*?</aside>','',s,flags=re.S)
 t=re.sub(r'<[^>]+>',' ',s).replace('KC 인증 · 성능인증','')
-for ok in ('XRP Ledger(XRPL)','XRP SEOUL 2026','XRPL','XRP Ledger','XRP 시가총액','XRP × wellbian','XRP × KWEATHER','XRP와 두 브랜드'):   # XRP Ledger · XRP 시가총액 = Ripple 소개 쪽(12/4 서우)   # 뒤 셋 = N서울타워 쪽(12/4 서우) — 타워에 실제로 나간 로고 표기만
+for ok in ('XRP Ledger(XRPL)','XRP SEOUL 2026','XRPL','XRP Ledger','XRP 시가총액','XRP × wellbian','XRP × KWEATHER','XRP와 두 브랜드','소상공인'):   # 소상공인 = 「공인」 금지어와 겹치는 일반 낱말(12/4 업체별 제안 — KTis · 하이오더 쪽)
+      # XRP Ledger · XRP 시가총액 = Ripple 소개 쪽(12/4 서우)   # 뒤 셋 = N서울타워 쪽(12/4 서우) — 타워에 실제로 나간 로고 표기만
     t=t.replace(ok,'')
 hit=[w for w in BAN if re.search(('(?<![가-힣])' if w in ('코인','토큰') else '')+re.escape(w),t)]
 assert not hit,('BAN',hit)
