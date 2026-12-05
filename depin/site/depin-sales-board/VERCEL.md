@@ -1,5 +1,7 @@
 # DePIN 영업 현황판 — Vercel 판
 
+> **12/5 오후 서우 「vercel 하지 말고 그럼 지금 우리 클로드에서 내재화하자 · 나만 보면 되니까」 → 쓰지 않는다.** 현황판은 claude.ai 판(https://claude.ai/artifact/LK8PsULktZY4yLFCeEUxUP)만 쓴다. 아래 장치 · 순서는 나중을 위해 남겨 둔 기록이다(마지막 묶음은 풀면 118MB 라 Hobby 한도도 넘었다).
+
 wellbian 기기 · 데이터 쪽 가망 리스트(회사 · 단계 · 다음 할 일 · 확인/결정 · **기업 제휴 제안 — 컨택 리스트**와 회사별 소개서 — 웹 슬라이드 · PDF)를
 claude.ai 밖에서 열어 보고 고치는 화면이다. claude.ai 판(https://claude.ai/artifact/LK8PsULktZY4yLFCeEUxUP)과 화면은 같은 파일이고, 기록을 두는 곳만 다르다.
 연결부(api · lib · shim)는 국내 영업 현황판 Vercel 판과 같은 코드다 — 기록 파일 이름만 `depin-sales-board/state.json` 으로 다르다.

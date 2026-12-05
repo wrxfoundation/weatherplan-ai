@@ -27,7 +27,9 @@ python3 -I scripts/seed.py <출력 폴더> [국내판 seed.json] [제휴 콘솔 
 - 출발 기록 · 소개서 파일 id 는 저장소 밖(scratch). db 에는 `ArtifactData batch`(50건씩)로 넣었다.
 - 기업 제휴 소개서: `depin/tools/enterprise-deck/` 에서 PDF · 슬라이드 보기 자료(`viewdata.py`)를 뽑아 이 아티팩트에 올리고 회사 기록 `deck.blob` · `deck.view` 로 가리킨다.
 
-## Vercel 판
+## Vercel 판 — 쓰지 않음(12/5 오후 서우 「클로드에서 내재화 · 나만 보면 되니까」)
+
+claude.ai 판이 유일한 정본이다. 아래는 장치 기록.
 
 국내판 묶음 스크립트(`../kr-sales-board/scripts/build.js`)에 이 판 `public/index.html` 을 끼워 같은 방식으로 묶을 수 있다(로컬 점검 12/3 — 목록 · 소개서 카드 · 슬라이드 열기 · 화면 오류 0). 배포는 서우가 원할 때.
 
