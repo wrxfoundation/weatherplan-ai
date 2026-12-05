@@ -6,7 +6,8 @@
   <덱 폴더>/fonts/PretendardVariable.woff2               글꼴
 결과: <덱 폴더>/variants/<회사>.html — pdf.js 가 PDF 로 뽑는다.
 
-회사별로 달라지는 것: 표지 머리말 · 한 장 요약의 「왜 ○○인가」 · 04 장 두 쪽(가진 것 · 시범) 전체 · 마지막 장 부탁 문구.
+회사별로 달라지는 것: 표지 머리말 · 한 장 요약의 「왜 ○○인가」 · 04 장 두 쪽(가진 것 · 시범) 전체 · 한 장 정리(부탁 장 앞, 12/5) · 마지막 장 부탁 문구.
+마스터의 한 장 정리 쪽(project/slides/brief.html)은 `python3 -I build.py <덱 폴더> --brief` 로 만든다(아래 GEN — 순서표에 brief 를 넣는다).
 나머지 쪽은 「귀사」 그대로 둔다(상대에게 보내는 제안서라 자연스럽다).
 지킬 것: 코인 · 토큰 · 가상자산 낱말 0, 「측정 대체 · 면제 보장 · 무료 · 공식 · 공인 · 인증(제품 인증 줄 제외) · 최대 · 1위 · 유일」 0 —
 아래 BAN 이 막는다. 「XRP」는 이름 셋(XRP Ledger(XRPL) · XRPL · XRP SEOUL 2026, 04장 기록 · 무대 쪽)만 허용. 연락처는 마스터 마지막 장(저장소 밖)에만 있다 — 이 파일에 쓰지 않는다.
@@ -64,6 +65,57 @@ def scn_section(v):
     return ('<section id="scenario" data-transition="fade">\n<div class="bar"><p class="bl">05 %s%s 함께</p><p class="br">실내 공기 데이터 제휴 제안</p></div>\n'
             '<p class="kick">%s</p>\n<h2>%s</h2>\n<div class="dev">\n<div class="card spec" style="--i:0">\n%s</div>\n<div class="scol">\n%s</div>\n</div>\n%s\n</section>\n')%(
             v['N'],v['WA'],v['SCNK'],v['SCNH'],rows,minis,FOOT)
+def _has(n):   # 끝 글자에 받침이 있나(영문 · 숫자는 읽는 소리로)
+    ch=n[-1]
+    if '가'<=ch<='힣': return (ord(ch)-0xAC00)%28!=0
+    return ch in '013678LMNR'
+def _ro(n):    # 으로 / 로
+    ch=n[-1]
+    if '가'<=ch<='힣':
+        j=(ord(ch)-0xAC00)%28; return '로' if j in (0,8) else '으로'
+    return '로' if ch in '24579L' else '으로'
+GEN=dict(N='귀사',BH='귀사의 고객 접점에 실내 공기 데이터와 리워드를 더합니다',
+  NOW=['고객 공간에 들어가는 동선','동의를 받을 창구','혜택을 돌려줄 채널'],
+  NOSELL='새 앱 · 새 포인트를 만들지 않습니다. 이미 가진 동선 · 창구 · 혜택 위에 얹습니다.',
+  GAIN=[('고객','우리 공간 공기를 알고, 데이터를 내면 혜택을 받습니다'),('귀사','고객이 다시 찾을 이유와 새 학습 데이터'),('함께','동의받은 실내 데이터와 누구나 대조할 수 있는 기록')],
+  PILOT='동의한 고객 100~300곳 · 8~12주 — 참여 유지율 · 빠짐없이 잰 비율 · 고객 반응으로 판단합니다.')
+def brief_section(v,aside=False):
+    """한 장 정리 — 지금(가진 것 셋) · 제안 · 새 영업 없이 | 함께 얻는 것 · 시범(안). v=None 이면 마스터(「귀사」판)."""
+    if v is None: b=GEN
+    else:
+        sc=dict(v['SCN'])
+        b=dict(N=v['N'],BH=v['BH'],NOSELL=v['NOSELL'],
+               NOW=['%s <span class="d">· %s</span>'%(t,tag) for tag,_,t,_ in v['FIT']],
+               GAIN=[v.get('GAINC',GEN['GAIN'][0]),(v['N'],v['GET'][0][1]),('함께',v['GET'][1][1])],
+               PILOT='%s — %s%s 판단합니다.'%(sc['규모'],sc['판단 기준'],_ro(sc['판단 기준'])))
+    N=b['N']
+    prop=[v.get('PROP1') if v and v.get('PROP1') else '측정기는 기기 파트너 케이웨더가 설치 · A/S',
+          '동의받은 실내 공기를 AI 학습 데이터로','데이터가 쓰이면 이용료의 정해진 몫을 %s의 기존 혜택으로'%N]
+    li=lambda xs:'\n'.join('<li>%s</li>'%x for x in xs)
+    gains='\n'.join('<li><span style="font-weight:700;color:#0D1638">%s</span> — %s</li>'%g for g in b['GAIN'])
+    jo='은' if _has(N) else '는'
+    pl=lambda x:re.sub(r'<[^>]+>','',x)
+    side=('<aside>마지막으로 한 장에 정리합니다. 지금 %s%s %s을 갖고 계십니다. 제안은 세 가지입니다 — %s. %s 함께 얻는 것 — %s. 시범은 %s 혜택 금액은 약속하지 않고, 지급 방식은 미팅에서 함께 정합니다.</aside>\n'
+          %(N,jo,', '.join(pl(x) for x in b['NOW']),'; '.join(prop),b['NOSELL'],' / '.join('%s: %s'%g for g in b['GAIN']),b['PILOT'])) if aside else ''
+    return ('<section id="brief" data-transition="fade">\n'
+            '<div class="bar"><p class="bl">정리 · 한 장 제안</p><p class="br">실내 공기 데이터 제휴 제안</p></div>\n'
+            '<h2 style="font-size:56px;margin:0 0 40px">%s</h2>\n'
+            '<div class="co">\n<div class="cl">\n'
+            '<p class="lab">지금 %s%s</p>\n<ul class="list">\n%s\n</ul>\n'
+            '<p class="lab n2">제안</p>\n<ul class="list">\n%s\n</ul>\n'
+            '<div class="nosell"><p class="nt">새 영업 없이</p><p class="nb">%s</p></div>\n'
+            '</div>\n<div class="cr">\n'
+            '<div class="card" style="--i:0;padding:32px 36px;gap:12px;flex:none"><p class="lab" style="margin:0">함께 얻는 것</p><ul class="list">\n%s\n</ul></div>\n'
+            '<div class="pilot"><p class="ptt">시범(안)</p><p class="pb">%s</p></div>\n'
+            '</div>\n</div>\n%s\n%s</section>\n')%(b['BH'],N,jo,li(b['NOW']),li(prop),b['NOSELL'],gains,b['PILOT'],FOOT,side)
+if '--brief' in sys.argv:   # 마스터에 한 장 정리 쪽을 넣는다(부탁 장 앞)
+    open(D+'project/slides/brief.html','w',encoding='utf-8').write(brief_section(None,aside=True))
+    dj=json.load(open(D+'project/deck.json',encoding='utf-8'))
+    if 'brief' not in dj['order']: dj['order'].insert(dj['order'].index('ask'),'brief')
+    s7=dj['sections']['s7']
+    if '한 장 정리' not in s7['description']: s7['description']=s7['description'].replace('진행 순서, 부탁','진행 순서, 한 장 정리와 부탁')
+    json.dump(dj,open(D+'project/deck.json','w',encoding='utf-8'),ensure_ascii=False)
+    print('brief.html', dj['order'][-3:], s7['description']); sys.exit()
 V={}
 import os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))   # -I 로 돌려도 같은 폴더의 companies.py 를 읽는다
@@ -99,11 +151,11 @@ for key,v in [('마스터',None)]+list(V.items()):
         s=rep(s,'<h3 class="ct">고객과 매일 닿아 계십니다</h3><p class="cb">측정기를 둘 수 있는 동선, 동의를 받을 수 있는 창구, 혜택을 돌려줄 수 있는 채널을 이미 갖고 계십니다.</p>',
               '<h3 class="ct">%s</h3><p class="cb">%s</p>'%v['WHY'])
         s=rep(s,'신사업 · 데이터를 맡으신 분과 30분 미팅을 부탁드립니다.','%s 담당자와 30분 미팅을 부탁드립니다.'%v['DEPT'])   # 「비용 요청은 없습니다」는 12/3 서우 지시로 뺌
-        s=swap(s,'fit',fit_section(v)); s=swap(s,'scenario',scn_section(v))
+        s=swap(s,'fit',fit_section(v)); s=swap(s,'scenario',scn_section(v)); s=swap(s,'brief',brief_section(v))
         s=rep(s,'<h2>신사업 담당자와<br>30분이면 됩니다</h2>','<h2>%s</h2>'%v['ASKH2'])
         s=rep(s,'이 자료를 맡으실 분과 30분 미팅을 부탁드립니다. 나머지는 저희가 준비합니다.',v['ASKL'])
     txt=re.sub(r'<[^>]+>',' ',s)
-    t2=txt.replace('KC 인증 · 성능인증','')
+    t2=txt.replace('KC 인증 · 성능인증','').replace('소상공인','')   # 「소상공인」 속 「공인」은 금지어가 아니다
     for ok in ('XRP Ledger(XRPL)','XRP SEOUL 2026','XRPL'):   # 기록 · 무대 쪽(ledger)의 이름만 허용 — 코인 · 토큰 · 가상자산 낱말은 그대로 막는다
         t2=t2.replace(ok,'')
     hit=[w for w in BAN if re.search(('(?<![가-힣])' if w in ('코인','토큰') else '')+re.escape(w),t2)]   # 「세스코인가」 같은 낱말 속은 빼고 센다

@@ -31,6 +31,9 @@ python3 -I scripts/seed.py <출력 폴더> [국내판 seed.json] [제휴 콘솔 
 
 국내판 묶음 스크립트(`../kr-sales-board/scripts/build.js`)에 이 판 `public/index.html` 을 끼워 같은 방식으로 묶을 수 있다(로컬 점검 12/3 — 목록 · 소개서 카드 · 슬라이드 열기 · 화면 오류 0). 배포는 서우가 원할 때.
 
+- **12/5 묶음 장치**: `python3 -I scripts/vercel.py <저장소 밖 폴더> --export <db 내보낸 폴더> --deck <기업 덱 폴더> --open` — 국내판 장치를 임시로 베껴 화면을 이 판으로 바꾸고, 기록 파일 이름(`depin-sales-board/state.json` · `backup-<날짜>`) · 내보내기 파일 이름 · 비밀번호 화면 제목 · 열쇠 서명 이름을 `depin-sales-board` 로 바꾼 뒤 `build.js` 를 부른다(바꿀 자리가 사라지면 멈춤). 출발 기록 = db 내보내기(orgs · queue · log · files), 파일 = 회사 기록 `deck.blob` · `deck.view` 가 가리키는 PDF · 보기 자료와 그 자료의 그림(기업 덱 폴더 `variants/` · `board-assets.json` 에서 찾음). 묶음 README = `VERCEL.md`(배포 순서 · 잠그는 법).
+- 12/5 묶음: 회사 261 · 소개서 25(19쪽) · 파일 83 · zip 62.5MB(풀면 91MB — 대부분 PDF). 비밀번호 없이 열림(국내판 12/2 서우 지시와 같은 방식). 로컬 흉내 서버 점검: 컨택 리스트 카드 25 · 「소개서 25곳 준비」 · 슬라이드 열기(19장 · 한 장 정리 포함) · PDF 200 · 넓은 화면 · 휴대폰 폭 가로 넘침 없음 · 화면 오류 0. 실제 Vercel 에서의 Blob 쓰기 · 함수 크기는 올린 뒤 확인.
+
 ## 집중 3갈래 보강(12/3)
 
 - 서우 「매장 결제 단말망 · 매장 프랜차이즈 · 렌탈사에 집중 · 리스팅」 → `seed.py` 가 `franchise.json`(커피 밖 프랜차이즈 19) · `terminal_rental.json`(단말 · 방문망 12) · `focus_from_pool.json`(12/1 총판 조사에서 단말 · 렌탈 7)을 더 읽는다. 편의점 CU · GS25 는 `LANEFIX` 로 방문 갈래 → 매장 · 프랜차이즈.
