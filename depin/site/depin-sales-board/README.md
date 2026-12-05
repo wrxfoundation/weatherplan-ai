@@ -31,8 +31,10 @@ python3 -I scripts/seed.py <출력 폴더> [국내판 seed.json] [제휴 콘솔 
 
 국내판 묶음 스크립트(`../kr-sales-board/scripts/build.js`)에 이 판 `public/index.html` 을 끼워 같은 방식으로 묶을 수 있다(로컬 점검 12/3 — 목록 · 소개서 카드 · 슬라이드 열기 · 화면 오류 0). 배포는 서우가 원할 때.
 
-- **12/5 묶음 장치**: `python3 -I scripts/vercel.py <저장소 밖 폴더> --export <db 내보낸 폴더> --deck <기업 덱 폴더> --open` — 국내판 장치를 임시로 베껴 화면을 이 판으로 바꾸고, 기록 파일 이름(`depin-sales-board/state.json` · `backup-<날짜>`) · 내보내기 파일 이름 · 비밀번호 화면 제목 · 열쇠 서명 이름을 `depin-sales-board` 로 바꾼 뒤 `build.js` 를 부른다(바꿀 자리가 사라지면 멈춤). 출발 기록 = db 내보내기(orgs · queue · log · files), 파일 = 회사 기록 `deck.blob` · `deck.view` 가 가리키는 PDF · 보기 자료와 그 자료의 그림(기업 덱 폴더 `variants/` · `board-assets.json` 에서 찾음). 묶음 README = `VERCEL.md`(배포 순서 · 잠그는 법).
-- 12/5 묶음: 회사 261 · 소개서 25(19쪽) · 파일 83 · zip 62.5MB(풀면 91MB — 대부분 PDF). 비밀번호 없이 열림(국내판 12/2 서우 지시와 같은 방식). 로컬 흉내 서버 점검: 컨택 리스트 카드 25 · 「소개서 25곳 준비」 · 슬라이드 열기(19장 · 한 장 정리 포함) · PDF 200 · 넓은 화면 · 휴대폰 폭 가로 넘침 없음 · 화면 오류 0. 실제 Vercel 에서의 Blob 쓰기 · 함수 크기는 올린 뒤 확인.
+- **12/5 묶음 장치**: `python3 -I scripts/vercel.py <저장소 밖 폴더> --export <db 내보낸 폴더> --deck <기업 덱 폴더> [--more <파일 폴더>] --open` — 국내판 장치를 임시로 베껴 화면을 이 판으로 바꾸고, 기록 파일 이름(`depin-sales-board/state.json` · `backup-<날짜>`) · 내보내기 파일 이름 · 비밀번호 화면 제목 · 열쇠 서명 이름을 `depin-sales-board` 로 바꾼 뒤 `build.js` 를 부른다(바꿀 자리가 사라지면 멈춤). 출발 기록 = db 내보내기(orgs · queue · log · files), 파일 = 회사 기록 `deck.blob` · `deck.view` 가 가리키는 PDF · 보기 자료와 그 자료의 그림(기업 덱 폴더 `variants/` · `board-assets.json` 에서 찾음). 묶음 README = `VERCEL.md`(배포 순서 · 잠그는 법).
+- **12/5 오후 — 업체별 전용 덱 여섯을 컨택 리스트에(서우 「현황판 PDF도 새 판으로」)**: 토스(→ 토스플레이스 전용 덱) · 코웨이(→ 코웨이 전용 덱, 20쪽)는 마스터 회사판을 바꿔 끼우고, KTis(corp_pay-12) · 외식인(새 기록 corp_pay-22) · 디저트39(store-54) · 골프존(store-19)은 새로 올림(순서 = 토스 뒤 3.1~3.4). 요아정(store-50)은 올리지 않고 보류(맞음 하 · 다음 할 일에 사유). 전용 덱은 `depin/tools/enterprise-deck/intro.py` 판(`variants/소개.html`)에서 보기 자료를 만들고 그림은 내용이 같은 파일끼리 하나로 올림(29장). 이름 규칙 밖 소개서라 묶음은 `--more <파일 폴더>`(현황판 파일 id 이름으로 모은 PDF · 보기 자료 · 그림)로 넣는다.
+- 12/5 오후 묶음: 회사 262 · 소개서 29 · 파일 117 · zip 85.3MB(**풀면 약 118MB** — Vercel Hobby 요금제는 CLI 로 올리는 원본이 100MB까지라 넘는다 · Pro 는 1GB). PDF 가 거의 전부(가변 서체가 Type 3 글꼴로 박혀 한 벌 3~5MB).
+- 12/5 오전 묶음: 회사 261 · 소개서 25(19쪽) · 파일 83 · zip 62.5MB(풀면 91MB — 대부분 PDF). 비밀번호 없이 열림(국내판 12/2 서우 지시와 같은 방식). 로컬 흉내 서버 점검: 컨택 리스트 카드 25 · 「소개서 25곳 준비」 · 슬라이드 열기(19장 · 한 장 정리 포함) · PDF 200 · 넓은 화면 · 휴대폰 폭 가로 넘침 없음 · 화면 오류 0. 실제 Vercel 에서의 Blob 쓰기 · 함수 크기는 올린 뒤 확인.
 
 ## 집중 3갈래 보강(12/3)
 

@@ -4,10 +4,12 @@
 기록을 두는 Blob 이름 · 내보내기 파일 이름 · 비밀번호 화면 제목은 「depin-sales-board」로 바꾼다(국내판과 같은 Blob 저장소에 이어도 섞이지 않게).
 
 쓰는 법:
-  python3 -I scripts/vercel.py <만들 폴더> --export <db 내보낸 폴더> --deck <기업 덱 폴더> [--font <woff2>] [--open]
+  python3 -I scripts/vercel.py <만들 폴더> --export <db 내보낸 폴더> --deck <기업 덱 폴더> [--more <파일 폴더>] [--font <woff2>] [--open]
     <db 내보낸 폴더>  ArtifactData list(out_dir)로 받은 orgs/ · queue/ · log/ · files/ (문서 하나에 JSON 하나)
     <기업 덱 폴더>    depin/tools/enterprise-deck 로 만든 폴더 — variants/<회사>.pdf 이름은 기록의 deck.file,
                       variants/view/<회사>.json(viewdata.py), variants/board-assets.json(그림 파일 이름 → 현황판 그림 id), img/out/
+    --more           이름 규칙(「실내 공기 데이터 제휴 제안 - ○○.pdf」) 밖의 소개서 — 업체별 전용 덱 등(12/5). 현황판 파일 id 이름
+                     (<id>.pdf · <id>.json · 그림 <id>.jpg/png)으로 모아 둔 폴더. 기록의 deck.blob · deck.view 와 보기 자료가 부르는 그림을 여기서 찾는다
     --open           비밀번호 없이 열리는 묶음(국내판과 같음). 뒤에 Vercel 환경변수 ADMIN_PASSWORD 를 넣으면 그때부터 잠긴다.
 결과: <만들 폴더>/depin-sales-board-vercel/ (풀어 둔 묶음) · <만들 폴더>/depin-sales-board-vercel.zip
 
@@ -32,7 +34,7 @@ def die(msg):
 
 if len(sys.argv) < 2 or sys.argv[1].startswith('--'):
     die(__doc__)
-OUT = os.path.abspath(sys.argv[1]); EXP = arg('export'); DECK = arg('deck')
+OUT = os.path.abspath(sys.argv[1]); EXP = arg('export'); DECK = arg('deck'); MORE = arg('more')
 if not EXP or not DECK:
     die('--export 와 --deck 이 필요하다')
 if os.path.abspath(OUT).startswith(os.path.abspath(os.path.join(BOARD, '..', '..', '..'))):
@@ -61,13 +63,39 @@ V = os.path.join(DECK, 'variants')
 assets = json.load(open(os.path.join(V, 'board-assets.json'), encoding='utf-8'))
 img_of = {i: f for f, i in assets.items()}
 miss = []
+
+
+def by_id(i):   # --more 폴더에서 <id>.<확장자> 하나
+    if not (MORE and ID.match(str(i or ''))):
+        return ''
+    fs = [f for f in os.listdir(MORE) if f.startswith(i + '.')]
+    return os.path.join(MORE, fs[0]) if len(fs) == 1 else ''
+
+
+def more_deck(oid, dk):   # 이름 규칙 밖 소개서 — PDF · 보기 자료 · 그림을 id 그대로 옮긴다
+    for i in (dk.get('blob'), dk.get('view')):
+        p = by_id(i)
+        if not p:
+            miss.append((oid, 'more ' + str(i))); return
+        shutil.copyfile(p, os.path.join(FILES, os.path.basename(p)))
+    for im in set(re.findall(r'/_blob/([0-9a-f]{32})', open(by_id(dk['view']), encoding='utf-8').read())):
+        p = by_id(im) or (os.path.join(DECK, 'img', 'out', img_of[im]) if im in img_of else '')
+        if p and os.path.exists(p):
+            shutil.copyfile(p, os.path.join(FILES, im + os.path.splitext(p)[1]))
+        else:
+            miss.append((oid, 'img ' + im))
+
 for oid, o in seed['orgs'].items():
     dk = o.get('deck') if isinstance(o, dict) else None
     if not isinstance(dk, dict):
         continue
     m = re.match(r'^실내 공기 데이터 제휴 제안 - (.+)\.pdf$', str(dk.get('file', '')))
     if not m:
-        miss.append((oid, 'file 이름')); continue
+        if MORE:
+            more_deck(oid, dk)
+        else:
+            miss.append((oid, 'file 이름'))
+        continue
     key = m.group(1)
     pdf = os.path.join(V, dk['file']); view = os.path.join(V, 'view', key + '.json')
     for i, src, ext in ((dk.get('blob'), pdf, 'pdf'), (dk.get('view'), view, 'json')):
