@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/state.js": { "maxDuration": 30 },
+    "api/login.js": { "maxDuration": 10 },
+    "api/file.js": { "maxDuration": 30, "includeFiles": "files/**" }
+  },
+  "rewrites": [
+    { "source": "/_blob/:id", "destination": "/api/file?id=:id" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        { "key": "X-Frame-Options", "value": "DENY" }
+      ]
+    }
+  ]
+}
