@@ -6,13 +6,13 @@
   <덱 폴더>/img/out/ · <덱 폴더>/fonts/PretendardVariable.woff2
 결과: <덱 폴더>/variants/소개.html · keys.json
 
-지킬 것은 build.py 와 같다: 코인 · 토큰 · 가상자산 · 블록체인 · WLBN 0, 「XRP」는 이름 셋(XRP Ledger(XRPL) · XRPL · XRP SEOUL 2026), N서울타워 쪽 로고 표기(XRP × wellbian · XRP × KWEATHER · XRP와 두 브랜드), Ripple 소개 쪽(XRP Ledger · XRP 시가총액)만,
+지킬 것은 build.py 와 같다: 코인 · 토큰 · 가상자산 · WLBN 0(「블록체인」은 12/6 서우 결정으로 씀 — 코인 이야기 대신), 「XRP」는 이름 셋(XRP Ledger(XRPL) · XRPL · XRP SEOUL 2026), N서울타워 쪽 로고 표기(XRP × wellbian · XRP × KWEATHER · XRP와 두 브랜드), Ripple 소개 쪽(XRP Ledger · XRP 시가총액)만,
 「측정 대체 · 면제 · 무료 · 공식 · 공인 · 최대 · 1위 · 유일 · 수익률 · 이자 · 보장」 0. 연락처는 마지막 장(저장소 밖)에만 있다 — 이 파일에 쓰지 않는다.
 """
 import json,os,re,sys
 D=sys.argv[1].rstrip('/')+'/'
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-BAN=['코인','토큰','가상자산','암호화폐','WLBN','XRP','블록체인','측정 대체','면제','무료','공식','공인','최대','1위','유일','수익률','이자','보장합','보장됩']
+BAN=['코인','토큰','가상자산','암호화폐','WLBN','XRP','측정 대체','면제','무료','공식','공인','최대','1위','유일','수익률','이자','보장합','보장됩']
 idx=json.load(open(D+'project/deck.json',encoding='utf-8'))
 css=open(D+'project/deck.css',encoding='utf-8').read()
 M=json.load(open(D+'img/blobmap.json',encoding='utf-8'))

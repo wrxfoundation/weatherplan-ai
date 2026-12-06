@@ -124,7 +124,7 @@ try:
     V.update(_V)
 except ImportError:
     pass
-BAN=['코인','토큰','가상자산','암호화폐','WLBN','XRP','블록체인','측정 대체','면제','무료','공식','공인','최대','1위','유일','수익률','이자','보장합']
+BAN=['코인','토큰','가상자산','암호화폐','WLBN','XRP','측정 대체','면제','무료','공식','공인','최대','1위','유일','수익률','이자','보장합']
 idx=json.load(open(D+'project/deck.json',encoding='utf-8'))
 css=open(D+'project/deck.css',encoding='utf-8').read()
 master=''.join(open(D+'project/slides/%s.html'%i,encoding='utf-8').read() for i in idx['order'])
