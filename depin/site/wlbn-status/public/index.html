@@ -4902,6 +4902,11 @@ html.rpt .to-top { display: none !important; } @media print { .to-top { display:
     try { zCal(grid, r); } catch (e) { if (window.console) console.error(e); }
     try { zDumbbell(grid); } catch (e) { if (window.console) console.error(e); }
     try { zTree(grid, r); } catch (e) { if (window.console) console.error(e); }
+    try { zFall(grid, k); } catch (e) { if (window.console) console.error(e); }      // ⑧~⑫ 58차(서우가 보낸 차트 30종 가운데 우리 자료로 새로 말할 수 있는 다섯)
+    try { zStackArea(grid, r); } catch (e) { if (window.console) console.error(e); }
+    try { zKeep(grid, r); } catch (e) { if (window.console) console.error(e); }
+    try { zDiverge(grid, r); } catch (e) { if (window.console) console.error(e); }
+    try { zFunnel(grid, r); } catch (e) { if (window.console) console.error(e); }
     var sec = $('#h-zc'); if (sec) { var none = !grid.children.length; sec.hidden = none; if (sec.nextElementSibling) sec.nextElementSibling.hidden = none; }
   }
   // ① 생키: 판 쪽(묶음) → 거친 풀 → 산 쪽(묶음). 강조 = 가장 많이 산 묶음
@@ -5016,6 +5021,93 @@ html.rpt .to-top { display: none !important; } @media print { .to-top { display:
     cells.append('rect').attr('width', function (d) { return Math.max(0, d.x1 - d.x0); }).attr('height', function (d) { return Math.max(0, d.y1 - d.y0); }).attr('rx', 6).style('fill', function (d) { return d.data === big ? ZA : ZN; });
     cells.each(function (d) { var w = d.x1 - d.x0, h = d.y1 - d.y0, s = d3.select(this), on = d.data === big ? 'var(--z-on-accent)' : 'var(--z-ink)'; if (w > 64 && h > 34) { s.append('text').attr('class', 'z-labb z-in').attr('x', 8).attr('y', 18).style('fill', on).text(String(d.data.name).replace(/ 지갑$/, '').slice(0, Math.floor(w / 13))); s.append('text').attr('class', 'z-lab z-in').attr('x', 8).attr('y', 34).style('fill', on).text(pc0(d.data.balance / T)); } });
     zTip(f, cells, function (d) { return [d.data.name, [{ label: '지금 잔액', value: fInt(d.data.balance) + ' · ' + pc0(d.data.balance / T) }, { label: '지갑', value: fInt(d.data.wallets) + '곳' }]]; });
+  }
+  // ⑧ 폭포: 일반 사용자 지갑의 WLBN — 받은 양 + 도로 산 양 − 판 양 = 팔지 않은 양(모아보기 「팔지 않은 몫」과 같은 셈). 강조 = 끝 막대
+  //   풀에 넣은 양은 넣지 않는다 — 지갑끼리 옮긴 물량 · 기간 전부터 든 물량이 섞여 받은 양보다 클 수 있다(카드 설명에 적음)
+  function zFall(grid, k) {
+    var P = k.user_paid || 0, B = k.user_bought || 0, S0 = k.user_sold || 0, E = P + B - S0; if (!(P > 0) || E < 0) return;
+    var steps = [{ l: '받은 양', v: P, t: 'up' }, { l: '도로 산 양', v: B, t: 'up' }, { l: '판 양', v: -S0, t: 'down' }, { l: '팔지 않은 양', v: E, t: 'end' }].filter(function (d) { return d.t === 'end' || Math.abs(d.v) >= 1; });
+    var el = zCard(grid, { key: 'fall', title: '받은 WLBN은 어디로 갔나', sub: '일반 사용자 지갑 · 고른 기간 · 풀에 넣은 양 · 지갑끼리 옮긴 양은 셈에 넣지 않음', legend: [{ label: '팔지 않은 양', color: ZA }, { label: '더함', color: ZS }, { label: '뺌', color: ZI }], tk: '받은 양의 ' + pc0(E / P) + '는 팔지 않았다(도로 산 양 포함)' });
+    var f = setup(el, 230), m = { t: 22, r: 6, b: 34, l: 6 }, run = 0, top = 0;
+    steps.forEach(function (d) { if (d.t === 'end') { d.y0 = 0; d.y1 = E; } else { d.y0 = run; run += d.v; d.y1 = run; } top = Math.max(top, d.y0, d.y1); });
+    var x = d3.scaleBand().domain(steps.map(function (d) { return d.l; })).range([m.l, f.w - m.r]).padding(0.28), y = d3.scaleLinear().domain([0, top * 1.08]).range([f.h - m.b, m.t]), g = f.svg.append('g');
+    g.append('line').attr('x1', m.l).attr('x2', f.w - m.r).attr('y1', y(0) + 0.5).attr('y2', y(0) + 0.5).style('stroke', 'var(--axis)');
+    steps.forEach(function (d, i) { if (i < steps.length - 1) { var nx = steps[i + 1]; g.append('line').attr('x1', x(d.l) + x.bandwidth()).attr('x2', x(nx.l)).attr('y1', y(d.y1) + 0.5).attr('y2', y(d.y1) + 0.5).style('stroke', 'var(--axis)').style('stroke-dasharray', '2 3'); } });
+    var bs = g.selectAll('rect.z-mark').data(steps).enter().append('rect').attr('class', 'z-mark').attr('x', function (d) { return x(d.l); }).attr('width', x.bandwidth()).attr('y', function (d) { return y(Math.max(d.y0, d.y1)); }).attr('height', function (d) { return Math.max(1, Math.abs(y(d.y0) - y(d.y1))); }).attr('rx', 4)
+      .style('fill', function (d) { return d.t === 'end' ? ZA : d.t === 'up' ? ZS : ZI; });
+    zTip(f, bs, function (d) { return [d.l, [{ label: 'WLBN', value: (d.t === 'down' ? '−' : d.t === 'up' ? '+' : '') + fInt(Math.abs(d.v)) }, { label: '받은 양 대비', value: pc0(Math.abs(d.v) / P) }], x(d.l) + x.bandwidth() / 2, y(Math.max(d.y0, d.y1))]; });
+    steps.forEach(function (d) { var cx = x(d.l) + x.bandwidth() / 2; g.append('text').attr('class', d.t === 'end' ? 'z-labb' : 'z-lab').attr('x', cx).attr('text-anchor', 'middle').attr('y', y(Math.max(d.y0, d.y1)) - 6).text((d.t === 'down' ? '−' : '') + abbr(Math.abs(d.v)));
+      g.append('text').attr('class', 'z-lab').attr('x', cx).attr('text-anchor', 'middle').attr('y', f.h - 12).text(x.bandwidth() < 54 ? d.l.replace('팔지 않은 양', '안 판 양').replace('도로 산 양', '도로 삼') : d.l); });
+  }
+  // ⑨ 누적 영역: 날짜별 시장 전체 산 양을 누가 샀나(bot · 밖의 지갑 · 사고팔기 · 그 밖). 강조 = bot
+  function zStackArea(grid, r) {
+    var rows = DATA.daily.filter(function (d) { return d.date >= r.from && d.date <= r.to; }); if (rows.length < 5) return;
+    var K = [{ k: 'bot', l: 'Wellbian bot', c: ZA, f: function (d) { return +d.buy_bot || 0; } }, { k: 'out', l: '밖의 지갑', c: ZI, f: function (d) { return (+d.buy_user || 0) + (+d.buy_other || 0); } }, { k: 'arb', l: '사고팔기', c: ZN, f: function (d) { return +d.buy_arb || 0; } }, { k: 'co', l: '그 밖 회사 계정', c: ZS, f: function (d) { return (+d.buy_kweather || 0) + (+d.buy_company || 0); } }];
+    var data = rows.map(function (d) { var o = { date: d.date, partial: d.partial }; K.forEach(function (q) { o[q.k] = q.f(d); }); return o; });
+    K = K.filter(function (q) { return d3.sum(data, function (d) { return d[q.k]; }) > 0; }); if (!K.length || K[0].k !== 'bot') return;
+    var T = d3.sum(data, function (d) { return d3.sum(K, function (q) { return d[q.k]; }); }); if (!(T > 0)) return;
+    var half = Math.floor(data.length / 2), sh = function (list) { var t = d3.sum(list, function (d) { return d3.sum(K, function (q) { return d[q.k]; }); }); return t > 0 ? d3.sum(list, function (d) { return d.bot; }) / t : 0; }, a = sh(data.slice(0, half)), b = sh(data.slice(half));
+    var el = zCard(grid, { key: 'starea', wide: 1, title: '산 양은 누가 샀나 — 날짜별', sub: '시장 전체 산 양(WLBN) · 쌓은 영역 · 고른 기간', legend: K.map(function (q) { return { label: q.l, color: q.c }; }), tk: 'bot 몫: 기간 앞 절반 ' + pc0(a) + ' → 뒤 절반 ' + pc0(b) });
+    var f = setup(el, 240), m = { t: 10, r: 8, b: 22, l: 42 }, st = d3.stack().keys(K.map(function (q) { return q.k; }))(data);
+    var x = d3.scaleUtc().domain(d3.extent(data, function (d) { return new Date(d.date + 'T00:00:00Z'); })).range([m.l, f.w - m.r]), y = d3.scaleLinear().domain([0, d3.max(st[st.length - 1], function (d) { return d[1]; }) * 1.05]).nice().range([f.h - m.b, m.t]), g = f.svg.append('g');
+    y.ticks(3).forEach(function (v) { g.append('line').attr('x1', m.l).attr('x2', f.w - m.r).attr('y1', y(v) + 0.5).attr('y2', y(v) + 0.5).style('stroke', 'var(--grid)'); g.append('text').attr('class', 'z-lab').attr('x', m.l - 6).attr('text-anchor', 'end').attr('y', y(v) + 4).text(abbr(v)); });
+    var ar = d3.area().x(function (d) { return x(new Date(d.data.date + 'T00:00:00Z')); }).y0(function (d) { return y(d[0]); }).y1(function (d) { return y(d[1]); }).curve(d3.curveMonotoneX);
+    st.forEach(function (sr, i) { g.append('path').attr('class', 'z-mark').attr('d', ar(sr)).style('fill', K[i].c).style('fill-opacity', K[i].k === 'bot' ? 0.85 : 0.6); });
+    var xt = x.ticks(Math.max(2, Math.min(6, Math.floor(f.w / 110)))); xt.forEach(function (t) { g.append('text').attr('class', 'z-lab').attr('x', x(t)).attr('text-anchor', 'middle').attr('y', f.h - 5).text(md(t.toISOString().slice(0, 10))); });
+    var hit = g.selectAll('rect.zh').data(data).enter().append('rect').attr('class', 'zh').attr('x', function (d, i) { return x(new Date(d.date + 'T00:00:00Z')) - (f.w - m.l - m.r) / data.length / 2; }).attr('width', (f.w - m.l - m.r) / data.length).attr('y', m.t).attr('height', f.h - m.t - m.b).style('fill', 'transparent');
+    zTip(f, hit, function (d) { var t = d3.sum(K, function (q) { return d[q.k]; }); return [md(d.date) + (d.partial ? ' · 기준 시각까지' : ''), K.map(function (q) { return { label: q.l, value: fInt(d[q.k]) + (t ? ' · ' + pc0(d[q.k] / t) : '') }; }), x(new Date(d.date + 'T00:00:00Z')), m.t + 10]; });
+  }
+  // ⑩ 리텐션 커브: 처음 보상받은 뒤 며칠이 지나도 한 번도 팔지 않은 지갑의 몫(생존 곡선 — 아직 날이 덜 찬 지갑은 그날까지만 센다). 강조 = 곡선
+  function zKeep(grid, r) {
+    var W = (r.wallets || []).filter(function (w) { return w.g === 'user' && w.first_paid && w.days_in >= 0; }); if (W.length < 10) return;
+    var maxD = Math.min(60, d3.max(W, function (w) { return w.days_in; }) || 0); if (maxD < 7) return;
+    var pts = [], surv = 1;
+    for (var d = 0; d <= maxD; d++) {
+      var risk = W.filter(function (w) { var ev = w.sell_lag !== null && w.sell_lag !== undefined; return (ev ? w.sell_lag : w.days_in) >= d; }).length;
+      var ev = W.filter(function (w) { return w.sell_lag === d; }).length;
+      if (risk < 5) break; surv *= 1 - ev / risk; pts.push({ d: d, v: surv, n: risk });
+    }
+    if (pts.length < 8) return;
+    var at = function (dd) { var p = pts.filter(function (q) { return q.d <= dd; }); return p.length ? p[p.length - 1] : null; }, p7 = at(7), pL = pts[pts.length - 1];
+    var el = zCard(grid, { key: 'keep', title: '처음 받은 뒤 얼마나 안 파나', sub: '일반 사용자 지갑 · 처음 보상받은 날부터 · 한 번도 팔지 않은 몫', legend: [{ label: '아직 안 판 몫', color: ZA }], tk: '7일 뒤 ' + pc0(p7.v) + ' · ' + pL.d + '일 뒤 ' + pc0(pL.v) + '가 아직 한 번도 팔지 않았다' });
+    var f = setup(el, 230), m = { t: 12, r: 12, b: 24, l: 40 }, x = d3.scaleLinear().domain([0, pL.d]).range([m.l, f.w - m.r]), y = d3.scaleLinear().domain([0, 1]).range([f.h - m.b, m.t]), g = f.svg.append('g');
+    [0, 0.5, 1].forEach(function (v) { g.append('line').attr('x1', m.l).attr('x2', f.w - m.r).attr('y1', y(v) + 0.5).attr('y2', y(v) + 0.5).style('stroke', 'var(--grid)'); g.append('text').attr('class', 'z-lab').attr('x', m.l - 6).attr('text-anchor', 'end').attr('y', y(v) + 4).text(d3.format('.0%')(v)); });
+    g.append('path').attr('d', d3.area().x(function (q) { return x(q.d); }).y0(y(0)).y1(function (q) { return y(q.v); }).curve(d3.curveStepAfter)(pts)).style('fill', ZA).style('fill-opacity', 0.12);
+    g.append('path').attr('class', 'z-mark').attr('d', d3.line().x(function (q) { return x(q.d); }).y(function (q) { return y(q.v); }).curve(d3.curveStepAfter)(pts)).style('fill', 'none').style('stroke', ZA).style('stroke-width', '2.2px');
+    [p7, pL].forEach(function (q, i) { g.append('circle').attr('cx', x(q.d)).attr('cy', y(q.v)).attr('r', 4).style('fill', ZA); g.append('text').attr('class', 'z-labb').attr('x', x(q.d) + (i ? -6 : 6)).attr('text-anchor', i ? 'end' : 'start').attr('y', y(q.v) - 8).text(pc0(q.v)); });
+    [0, 7, pL.d].forEach(function (v, i) { if (i === 1 && (x(7) - x(0) < 96 || x(pL.d) - x(7) < 40)) return; g.append('text').attr('class', 'z-lab').attr('x', x(v)).attr('text-anchor', i === 0 ? 'start' : i === 2 ? 'end' : 'middle').attr('y', f.h - 6).text(v === 0 ? '처음 받은 날' : v + '일'); });
+    var hit = g.selectAll('rect.zh').data(pts).enter().append('rect').attr('class', 'zh').attr('x', function (q) { return x(q.d) - (f.w - m.l - m.r) / pts.length / 2; }).attr('width', (f.w - m.l - m.r) / pts.length).attr('y', m.t).attr('height', f.h - m.t - m.b).style('fill', 'transparent');
+    zTip(f, hit, function (q) { return [q.d + '일째', [{ label: '아직 안 판 몫', value: pc0(q.v) }, { label: '센 지갑', value: fInt(q.n) + '곳' }], x(q.d), y(q.v)]; });
+  }
+  // ⑪ 발산형 막대(bot 은 뺀다 — 생키가 이미 말한다): 지갑 유형별 판 양 − 산 양(0 기준 — 오른쪽 = 판 양이 많다 · 왼쪽 = 산 양이 많다). 강조 = 차이가 가장 큰 유형
+  function zDiverge(grid, r) {
+    var T0 = (r.types || []).filter(function (t) { return t.key !== 'bot'; }).map(function (t) { return { k: t.key, l: String(t.name).replace(/ 지갑$/, ''), v: (t.sold || 0) - (t.bought || 0), s: t.sold || 0, b: t.bought || 0 }; }).filter(function (t) { return Math.abs(t.v) >= 1; }).sort(function (a, b) { return b.v - a.v; });
+    if (T0.length < 3) return;
+    var big = T0.slice().sort(function (a, b) { return Math.abs(b.v) - Math.abs(a.v); })[0];
+    var el = zCard(grid, { key: 'diverge', title: '유형별로 더 판 쪽 · 더 산 쪽', sub: '판 양 − 산 양(WLBN · 고른 기간 · 회사 계정 bot 빼고) · 오른쪽 = 더 팔았다', legend: [{ label: big.l, color: ZA }, { label: '그 밖', color: ZN }], tk: big.l + ': ' + (big.v > 0 ? '판 양이 ' : '산 양이 ') + abbr(Math.abs(big.v)) + '개 더 많다' });
+    var rh = 24, f = setup(el, Math.max(150, T0.length * rh + 26)), lw = Math.min(150, f.w * 0.38), m = { t: 6, r: 52, b: 20, l: lw + 52 }, mx = d3.max(T0, function (t) { return Math.abs(t.v); });
+    var x = d3.scaleLinear().domain([-mx, mx]).range([m.l, f.w - m.r]), g = f.svg.append('g');
+    g.append('line').attr('x1', x(0) + 0.5).attr('x2', x(0) + 0.5).attr('y1', m.t).attr('y2', f.h - m.b).style('stroke', 'var(--axis)');
+    var rows = g.selectAll('g.z-mark').data(T0).enter().append('g').attr('class', 'z-mark').attr('transform', function (t, i) { return 'translate(0,' + (m.t + i * rh) + ')'; });
+    rows.append('text').attr('class', function (t) { return t === big ? 'z-labb' : 'z-lab'; }).attr('x', 0).attr('y', rh / 2 + 4).text(function (t) { return t.l.length > 11 && lw < 130 ? t.l.slice(0, 10) + '…' : t.l; });
+    rows.append('rect').attr('x', function (t) { return x(Math.min(0, t.v)); }).attr('width', function (t) { return Math.max(1, Math.abs(x(t.v) - x(0))); }).attr('y', 4).attr('height', rh - 8).attr('rx', 3).style('fill', function (t) { return t === big ? ZA : ZN; });
+    rows.append('text').attr('class', 'z-lab').attr('x', function (t) { return t.v > 0 ? x(t.v) + 5 : x(t.v) - 5; }).attr('text-anchor', function (t) { return t.v > 0 ? 'start' : 'end'; }).attr('y', rh / 2 + 4).text(function (t) { return (t.v > 0 ? '+' : '−') + abbr(Math.abs(t.v)); });
+    g.append('text').attr('class', 'z-lab').attr('x', x(0) - 6).attr('text-anchor', 'end').attr('y', f.h - 4).text('← 더 샀다'); g.append('text').attr('class', 'z-lab').attr('x', x(0) + 6).attr('y', f.h - 4).text('더 팔았다 →');
+    zTip(f, rows, function (t) { return [t.l, [{ label: '판 양', value: fInt(t.s) }, { label: '산 양', value: fInt(t.b) }, { label: '판 양 − 산 양', value: (t.v > 0 ? '+' : '−') + fInt(Math.abs(t.v)) }]]; });
+  }
+  // ⑫ 퍼널: 보상 받은 지갑 → 그 가운데 판 지갑 → 판 지갑 가운데 기기 · 이용권을 다시 산 지갑(operations 계정으로 RLUSD 를 보낸 지갑). 강조 = 끝 단계
+  function zFunnel(grid, r) {
+    var W = (r.wallets || []).filter(function (w) { return w.g === 'user' && w.paid > 0; }); if (W.length < 5) return;
+    var S1 = W.filter(function (w) { return w.sold > 0; }), S2 = S1.filter(function (w) { return w.rebuy_rlusd > 0; }); if (!S1.length) return;
+    var st = [{ l: '보상 받은 지갑', n: W.length }, { l: '그 가운데 판 지갑', n: S1.length }, { l: '그 가운데 다시 산 지갑', n: S2.length }];
+    var el = zCard(grid, { key: 'funnel', title: '받고 → 팔고 → 다시 사고', sub: '일반 사용자 지갑 수 · 고른 기간 · 다시 산 = 기기 · 이용권 값을 operations 계정으로 보냄', legend: [{ label: '끝 단계', color: ZA }, { label: '앞 단계', color: ZN }], tk: '판 지갑 ' + fInt(S1.length) + '곳 가운데 ' + fInt(S2.length) + '곳(' + pc0(S2.length / S1.length) + ')이 다시 샀다' });
+    var rh = 52, f = setup(el, st.length * rh + 8), cx = f.w / 2, maxW = f.w - 8, g = f.svg.append('g');
+    var rows = g.selectAll('g.z-mark').data(st).enter().append('g').attr('class', 'z-mark').attr('transform', function (d, i) { return 'translate(0,' + (4 + i * rh) + ')'; });
+    var lab = function (d, i) { return (i ? pc0(d.n / st[i - 1].n) + ' · ' : '') + d.l; }, bw = function (d, i) { return Math.min(maxW, Math.max(maxW * d.n / st[0].n, textW(f.svg, [lab(d, i)], 'z-lab') + 28)); };      // 좁은 단계도 글자가 막대 안에 들게
+    rows.append('rect').attr('x', function (d, i) { return cx - bw(d, i) / 2; }).attr('width', bw).attr('y', 0).attr('height', rh - 8).attr('rx', 6).style('fill', function (d, i) { return i === st.length - 1 ? ZA : ZN; });
+    rows.append('text').attr('class', 'z-labb z-in').attr('x', cx).attr('text-anchor', 'middle').attr('y', 18).style('fill', function (d, i) { return i === st.length - 1 ? 'var(--z-on-accent)' : 'var(--z-ink)'; }).text(function (d) { return fInt(d.n) + '곳'; });
+    rows.append('text').attr('class', 'z-lab z-in').attr('x', cx).attr('text-anchor', 'middle').attr('y', 35).style('fill', function (d, i) { return i === st.length - 1 ? 'var(--z-on-accent)' : 'var(--z-ink)'; }).text(lab);
+    zTip(f, rows, function (d, i) { var ix = st.indexOf(d); return [d.l, [{ label: '지갑', value: fInt(d.n) + '곳' }, { label: '앞 단계 대비', value: ix ? pc0(d.n / st[ix - 1].n) : '—' }, { label: '처음 단계 대비', value: pc0(d.n / st[0].n) }]]; });
   }
   function drawBoard() {
     var sec = $('#board'); if (!sec) return;
