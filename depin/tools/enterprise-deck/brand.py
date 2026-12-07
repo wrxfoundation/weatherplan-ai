@@ -13,7 +13,7 @@ PART = [('이지만', '지만'), ('이에요', '예요'), ('으로', '로'), ('�
 RX = re.compile(r'(?<![A-Za-z0-9@./])wellbian(?![A-Za-z0-9.])(?:( ?)(%s)(?![가-힣]))?' % '|'.join(a for a, _ in PART))
 PM = dict(PART)
 PHRASE = [(' 스테이블코인 부문 ', ' '), ('공개 원장', '공개 블록체인'), ('원장은 기록을', '블록체인은 기록을'), ('고객이 원장에', '고객이 블록체인에'),
-          ('원장에 따로 가입', '블록체인에 따로 가입')]
+          ('원장에 따로 가입', '블록체인에 따로 가입'), ('이 원장 위에', '이 블록체인 위에')]
 def _txt(t):
     for i, k in enumerate(KEEP): t = t.replace(k, '\x00%d\x00' % i)
     t = RX.sub(lambda m: 'Wellbian Labs' + (PM[m.group(2)] if m.group(2) else ''), t)

@@ -160,6 +160,8 @@ for key,v in [('마스터',None)]+list(V.items()):
         t2=t2.replace(ok,'')
     hit=[w for w in BAN if re.search(('(?<![가-힣])' if w in ('코인','토큰') else '')+re.escape(w),t2)]   # 「세스코인가」 같은 낱말 속은 빼고 센다
     assert not hit,(key,'BAN',hit)
+    from brand import br as _br   # 12/6 서우 「wellbian → Wellbian Labs · 코인 대신 블록체인」 — 회사판 글(바닥글 · 회사별 쪽)에도
+    s=_br(s)
     s=re.sub(r'/_blob/([0-9a-f]{32})',lambda m:'../img/out/'+M[m.group(1)],s)
     assert '/_blob/' not in s
     open(D+'variants/%s.html'%key,'w',encoding='utf-8').write('<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Pretendard;src:url(../fonts/PretendardVariable.woff2);font-weight:45 920}'+base+css+'*{animation:none!important}</style>'+s)
