@@ -5005,3 +5005,76 @@ Same idea on both sides: data anyone can check, not just trust.
 What caught your eye, the device or the data side? If you'd like to run one yourself, happy to send the details.
 ```
 
+## 서우 개인 게시 — Agentic Payments Korea(12/7) 김성환 대표 발표 후기 (2026-12-07, 서우 현장 사진 5장 + 「개인 sns 스크립트 써줘」)
+
+현장: 「Agentic Payments Korea · 2026.12.7」(행사 화면 「The Trust Layer for the Agentic Economy」) · 대표 발표 「에이전트 결제와 날씨 경제」 — 표지 「XRP 원장 위의 x402 · 172개 도시 · 11개 소스 · 에이전트가 API 호출 안에서 결제하고, 5초 안팎에 확정됩니다」 · 「날씨는 이미 수많은 결정에 들어갑니다」(물류 · 보험 · 에너지 · 예측시장 → 판단 주체가 AI 에이전트로) · 「날씨를 만드는 기계 — 자기 데이터를 직접 파는 측정기」(1분마다 기록 · 지우지 않음). 자리 모자라 선 청중 다수.
+문안은 위 슬라이드에 나온 것 + 정본(11개 출처 · 172개 도시 · x402 RLUSD 호출당 결제 · XRPL 확정)만. **안 쓴 것**: 측정기 장의 「3,400+ 실내외 측정 노드」 · 「770 행정동」 · 「행정동 1곳 · 하루 · 1단위 0.005 RLUSD」 — 0.005 는 정본 x402 단가(집계 0.002 RLUSD/호출)와 다르고, 3,400 은 9/14 「보도 전 근거 확정」 · 3만과 충돌 기록(위 9/15 항목). **사진 1(측정기 장)은 이 숫자가 화면에 보여 올리지 않거나 대표 확인 뒤** · 사진 순서 권장 3(표지 · 무대) → 4(날씨가 들어가는 결정) → 5(꽉 찬 방). 주최사 이름 · 행사 중 언급된 「XRP AI 허브」는 확인 전이라 안 씀 · WLBN · 보상 · 가격 · 리플 0 · 「스테이블코인」은 RLUSD 설명(코인 금칙 대상 아님).
+
+### 링크드인 — 국문 (712자)
+```
+오늘 Agentic Payments Korea에서 김성환 대표가 「에이전트 결제와 날씨 경제」를 발표했습니다. 자리가 모자라 뒤에 서서 들으신 분이 많았습니다. 와 주신 분들께 감사드립니다.
+
+출발점은 단순합니다. 날씨는 이미 수많은 결정에 들어가 있습니다.
+
+물류는 비 · 눈 · 폭염이 오면 배송 경로와 배차를 바꿉니다.
+보험은 강수량 · 기온 조건이 맞으면 보험금을 정산합니다.
+에너지는 냉난방 수요와 태양광 발전량을 예측해 거래합니다.
+예측시장은 「내일 서울이 30도를 넘을까?」에 누군가 답을 판정해야 합니다.
+
+그리고 이 판단을 내리는 주체가 점점 AI 에이전트로 바뀌고 있습니다.
+
+에이전트는 돈을 낼 수는 있어도 계약서에 서명하거나 청구서를 기다리지는 못합니다. 그래서 Wellbian Labs는 날씨 데이터를 호출 한 번 단위로 팝니다. XRP Ledger 위의 x402로, 에이전트가 API 호출 안에서 달러 스테이블코인(RLUSD)으로 결제하고 5초 안팎에 확정됩니다.
+
+파는 데이터는 두 층입니다. 11개 출처를 합친 172개 도시의 날씨 값, 그리고 실제 공간의 측정기가 1분마다 남기는 공기질 · 온도 · 습도 기록입니다. 한 번 남긴 값은 지우지 않습니다.
+
+날씨를 사는 쪽이 에이전트가 되면, 날씨를 파는 방식도 바뀌어야 합니다. 오늘 발표를 한 줄로 줄이면 이렇습니다.
+
+에이전트 결제나 데이터 판매를 고민하시는 분과 이야기 나누고 싶습니다.
+```
+
+### 링크드인 — 영문 (1243자)
+```
+Today at Agentic Payments Korea, our CEO Kim Seong-hwan gave a talk on agent payments and the weather economy. The room filled up and many people listened standing. Thank you to everyone who came.
+
+The starting point is simple: weather already sits inside countless decisions.
+
+Logistics reroutes deliveries when rain, snow or a heatwave hits.
+Insurance settles a claim when rainfall or temperature crosses a set line.
+Energy trades on forecasts of heating and cooling demand and solar output.
+A prediction market asks "Will Seoul top 30°C tomorrow?" and someone has to settle the answer.
+
+More and more, the one making those calls is an AI agent.
+
+An agent can pay, but it can't sign a contract or wait on an invoice. So we sell weather data one call at a time: x402 on the XRP Ledger, paid in RLUSD inside the API call, settled in about five seconds.
+
+The data has two layers: weather values for 172 cities built from 11 sources, and sensors in real spaces that log air quality, temperature and humidity every minute. Nothing gets overwritten.
+
+When the buyer of weather becomes an agent, the way weather is sold has to change. That was the talk in one line.
+
+If you're working on agent payments or data licensing, I'd like to compare notes.
+```
+
+### X — 영문 원글 + 타래 답글 1 (가중 277 · 236)
+```
+Agentic Payments Korea: our CEO on agent payments and the weather economy.
+
+Weather already shapes decisions in logistics, insurance, energy and prediction markets. Agents now make more of them.
+
+So data sells per call: x402 on the XRP Ledger, paid in RLUSD, settled in ~5 sec.
+```
+```
+Two layers behind each call: weather values for 172 cities built from 11 sources, and sensors in real spaces logging air quality, temperature and humidity every minute.
+
+Nothing gets overwritten.
+
+Thanks to everyone who packed the room.
+```
+
+### X — 국문 원글 (가중 248)
+```
+오늘 Agentic Payments Korea에서 김성환 대표가 「에이전트 결제와 날씨 경제」를 발표했습니다.
+
+물류 · 보험 · 에너지 · 예측시장. 날씨가 들어가는 결정을 이제 AI 에이전트가 내립니다.
+
+그래서 데이터도 호출 한 번 단위로. x402 · RLUSD 결제 · 5초 안팎 확정.
+```
