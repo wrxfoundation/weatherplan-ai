@@ -84,7 +84,7 @@
      Transfer of its Digital Asset Treasury Holdings」 · 2026-02-05 「… Advances Strategic Exit from Digital Asset Holdings with No Realized or
      Unrealized Losses」. 2차 요약(미검증)은 리플 지분의 경제적 권리 이전·케이웨더 지분 교환·VivoPower 의 AI 데이터센터 전환을 말한다 —
      지분율·금액은 원문 확인 전 인용 0. Adam Traidman 은 2025 년 VivoPower 자문위원회 의장으로 합류(Nasdaq 게재 보도 제목 기준).
-   - **작성 원칙** — 두 회사 모두 상장사(나스닥 VVPR · 코스닥 090100): VivoPower·지분 문장은 두 회사 공시 범위 안에서만.
+   - **작성 원칙** — 두 회사 모두 상장사(나스닥 VVPR · 코스닥 068100): VivoPower·지분 문장은 두 회사 공시 범위 안에서만.
      캡테이블 세부는 Kurt 대표·법무 결정. 리플 지분 대목은 리플 규칙(NDA·논의 사실 비언급)과 겹치므로 공시 문장 그대로만.
      「WeatherCoin」(VivoPower 보도자료의 이름)과 wellbian 의 관계는 한 문장으로 — Kurt 대표 확인. 우리 표기에서 WLBN 을 coin 으로 부르지 않는 규칙은 유지.
      구조 답의 정본 = 약관 제3조(운영·발행 Wellbian Labs) · 제4조(케이웨더 = 기기·국내 위탁).
