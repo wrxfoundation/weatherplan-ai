@@ -34,7 +34,8 @@ node with_server.js \
   "echo '== zc48'; node zc48_test.js | grep -E '$F' | tail -4" \
   "echo '== trace'; node trace_test.js | grep -E '$F' | tail -4" \
   "echo '== dep'; node dep_test.js | grep -E '$F' | tail -4" \
-  "echo '== rt56'; node rt56_test.js | grep -E '$F' | tail -4" 2>&1 | cut -c1-420
+  "echo '== rt56'; node rt56_test.js | grep -E '$F' | tail -4" \
+  "echo '== zc58'; node zc58_test.js | grep -E '$F' | tail -4" 2>&1 | cut -c1-420
 echo '== lib'; node review_lib_test.js 2>&1 | tail -1
 echo '== admin'; node admin_test.js 2>&1 | grep -E "$F" | tail -4
 echo '== pv50'; node pv50_test.js 2>&1 | grep -E "$F" | tail -4
