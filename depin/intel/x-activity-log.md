@@ -5093,3 +5093,8 @@ Per call, by place and time, not by source. The 11 sources are reconciled into o
 
 What are you building at AgentFi?
 ```
+
+## 서우 개인 인용 — @XRPAsiaOfficial 「Agentic Payments Korea 약 200명 · @wellbianlabs 포함 연사 태그」 (2026-12-08)
+원글 사진 속 숫자(x402 결제 건수 · 등록 판매자 수 · 「5개월 16배」)는 남의 집계라 인용 0. 원글의 「빈번하고 소액인 자동 결제」를 받아 날씨 데이터로 잇는다. 리플 · 가격 · WLBN 0.
+- 영문(가중 258 · 권장): 「Frequent, small, automatic payments: that's exactly what weather data looks like when an agent is the buyer. / One forecast for one route, right now. x402 on the XRP Ledger, paid in RLUSD, settled in seconds. / Thanks @t54ai and @XRPAsiaOfficial for the stage.」
+- 국문(가중 212): 「어젯밤 t54 Agentic Payments Korea에서 김성환 대표가 발표했습니다. / 자주 · 작게 · 자동으로. 에이전트가 날씨를 살 때의 모습입니다. / 경로 하나에 예보 하나, 지금 바로. XRP Ledger 위 x402 · RLUSD 결제 · 몇 초 안 확정.」
