@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Card, SectionLabel, PrimaryButton, Badge } from "../components/ui";
 import { SAFETY_SECTIONS, gradeOf, scoreSafety } from "../lib/safety";
-import { SAFETY_GOODS } from "../lib/store";
+import { SAFETY_GOODS_ON_SALE } from "../lib/store";
 import { fmtWon } from "../lib/config";
 import { useAppState } from "../lib/state";
 
@@ -26,7 +26,7 @@ export default function SafetyCheckPage() {
 
   const finish = () => {
     if (!allAnswered || done) return;
-    const goods = SAFETY_GOODS.filter((g) => fixes.includes(g.id));
+    const goods = SAFETY_GOODS_ON_SALE.filter((g) => fixes.includes(g.id)); // 판매 중지 상품은 담지 않는다
     setDone({ earned, goods });
     // 스토어 자동 담기 + 관제 이벤트 — 보호자 스토어가 safetyCart 를 읽는다
     dispatch({ type: "demo", payload: { safetyCart: goods.map((g) => g.id) } });

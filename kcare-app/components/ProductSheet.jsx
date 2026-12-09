@@ -93,7 +93,7 @@ export default function ProductSheet({ item, image, category, selected = false, 
           </>
         ) : (
           <span className={`font-bold ${elder ? "text-[18px]" : "text-[15px]"}`} style={{ color: TONE.gold.fg }}>
-            {item.pending || "가격 확정 전"} — 아직 담을 수 없습니다
+            {item.stopped ? `${item.pending} — 지금은 팔지 않습니다` : `${item.pending || "가격 확정 전"} — 아직 담을 수 없습니다`}
           </span>
         )}
       </div>
@@ -147,7 +147,7 @@ export default function ProductSheet({ item, image, category, selected = false, 
         </button>
       ) : (
         <p className={`text-center font-bold ${elder ? "text-[17px]" : "text-[13px]"}`} style={{ color: "#5E6270" }}>
-          가격이 확정되면 담을 수 있습니다.
+          {item.stopped ? "지금은 판매하지 않는 물건입니다." : "가격이 확정되면 담을 수 있습니다."}
         </p>
       )}
       <WhiteBtn h={elder ? 56 : 50} className={elder ? "text-[18px]" : "text-[15px]"} onClick={onClose}>

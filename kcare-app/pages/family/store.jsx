@@ -33,8 +33,9 @@ export default function StorePage() {
   const auth = useAuth();
   const router = useRouter();
   const images = state.productImages || {};
-  // 첫 방문 안전진단(컨시어지)이 담아 둔 생활안전용품 — 자동으로 선택된 채 시작
-  const safetyCart = state.demo.safetyCart || [];
+  // 첫 방문 안전진단(컨시어지)이 담아 둔 생활안전용품 — 자동으로 선택된 채 시작.
+  // 지금 살 수 없는 것(판매 중지 · 가격 확정 전)은 빼고 시작한다 — 판매 중지 전에 담긴 기록이 남아 있을 수 있다
+  const safetyCart = (state.demo.safetyCart || []).filter((id) => STORE_INDEX[id]?.price);
   const safetyPick = new Set(safetyCart);
   const [sel, setSel] = useState(() => Object.fromEntries(safetyCart.map((id) => [id, true])));
   const [tab, setTab] = useState("shop"); // shop | orders — 구매내역 조회 (2026-08-12 시트)
@@ -48,7 +49,7 @@ export default function StorePage() {
   const items = Object.keys(sel)
     .filter((id) => sel[id])
     .map((id) => STORE_INDEX[id])
-    .filter(Boolean);
+    .filter((i) => i && i.price); // 살 수 없는 물건은 결제에 넣지 않는다 (결제 서버도 그 장바구니를 받지 않는다)
   const total = items.reduce((s, i) => s + (i.price || 0) + (i.ship || 0), 0);
 
   // 결제 — 토스페이먼츠 결제창으로 보낸다 (2026-09-23). 승인이 끝나야 주문이 선다.

@@ -441,11 +441,14 @@ export const EARNINGS = {
 // 케어 제안 — 제안은 반드시 근거(trigger)를 동반한다 (도메인 규칙 1.1).
 // 스토어는 생활안전용품만 판다 (2026-10-02 운영 결정) — 제안 품목과 금액도 스토어 카탈로그에서 가져온다.
 // 전에는 '미끄럼 방지 매트 28,000원'처럼 스토어(80,000원)와 다른 값이 따로 있었다.
+// 판매 중지 상품(2026-12-02 전달본 — 센서등 · 회전 좌석 쿠션)은 제안하지 않는다 — 살 수 없는 물건을 권하게 된다.
 const safetyGood = (id) => SAFETY_GOODS.find((g) => g.id === id);
 export const CARE_SUGGESTIONS = [
-  { item: safetyGood("mat").name, trigger: "근거: 욕실 낙상 위험물 관찰 2회 (최근 안심방문 리포트 두 번)", est: safetyGood("mat").price },
-  { item: safetyGood("sensorLight").name, trigger: "근거: 야간 화장실 이동 · 복도 조명 어두움 (홈 안전진단)", est: safetyGood("sensorLight").price },
-];
+  { id: "mat", trigger: "근거: 욕실 낙상 위험물 관찰 2회 (최근 안심방문 리포트 두 번)" },
+  { id: "sensorLight", trigger: "근거: 야간 화장실 이동 · 복도 조명 어두움 (홈 안전진단)" },
+]
+  .filter((s) => safetyGood(s.id) && !safetyGood(s.id).stopped)
+  .map((s) => ({ item: safetyGood(s.id).name, trigger: s.trigger, est: safetyGood(s.id).price }));
 
 // ─── AI 활용 지점 — 원칙: 8.4 사람 검수 · 근거 동반 · 어르신 무부담(앰비언트) ────
 
