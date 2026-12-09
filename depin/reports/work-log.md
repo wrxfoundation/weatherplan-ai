@@ -2952,3 +2952,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - **무인 프랜차이즈 56곳 추가(12/8)** — 조사 C · D, 현황판 store-143~198 · 시트 262~317행(상 4 · 중 22 · 하 30). 기록 `content/four-pitch-1204.md` 끝
 - **무인 6곳 전용 덱 PDF(12/8)** — 슈가맨워크 · 드림캐쳐스 · 세븐스타 · 코인홀릭 · 공간샘·렛미업 · 제로100피씨, 무인 공통 틀 · 표지 넷. `tools/enterprise-deck/intro.py` 금칙어에 상호 「코인노래 · 코인홀릭」 예외. 기록 `content/four-pitch-1204.md` 끝
 - 12/9 물류창고 · 풀필먼트 가망 30곳 조사 → 상 · 중 19곳 현황판(store-199~217) · 시트(318~336행) 등록. 콜드콜 플레이북 한 장(docx) 작성. 기록: `depin/content/four-pitch-1204.md`.
+- 12/9 마이프차 전용 덱(19장 PDF) 제작 — 소개 · 무대 · 판매 파트너 세 방식. 시트 203행 「중 · 덱 준비」. 기록: `depin/content/four-pitch-1204.md`.
