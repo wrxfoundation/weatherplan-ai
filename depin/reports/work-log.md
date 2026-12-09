@@ -2958,3 +2958,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - 12/9 나이스가이 · 블루클럽 전용 덱(각 19장 PDF · 표지 새 그림) 제작, 아이센스 덱 누리집 내용 반영. 기록: `depin/content/four-pitch-1204.md`.
 - 12/9 꿀잼키즈룸 전용 덱(19장 PDF) 제작. 기록: `depin/content/four-pitch-1204.md`.
 - 12/9 강아지고양이편의점 전용 덱(19장 PDF · 표지 새 그림) 제작(내부 판정 하). 블루클럽 메일 서우 발송. 기록: `depin/content/four-pitch-1204.md`.
+- 12/9 안경매니져 전용 덱(19장 PDF) 제작, 다비치안경 덱 재전달. 기록: `depin/content/four-pitch-1204.md`.
