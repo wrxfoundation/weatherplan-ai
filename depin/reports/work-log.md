@@ -2956,3 +2956,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - 12/9 아이센스 블랙라벨 PC존 전용 덱(19장 PDF) 제작. 마이프차 담당자 통화 — 내부 보고 뒤 회신 대기. 기록: `depin/content/four-pitch-1204.md`.
 - 12/9 뽑아핑 전용 덱(19장 PDF · 표지 새 그림) 제작, 슈가맨워크 덱 재전달. 기록: `depin/content/four-pitch-1204.md`.
 - 12/9 나이스가이 · 블루클럽 전용 덱(각 19장 PDF · 표지 새 그림) 제작, 아이센스 덱 누리집 내용 반영. 기록: `depin/content/four-pitch-1204.md`.
+- 12/9 꿀잼키즈룸 전용 덱(19장 PDF) 제작. 기록: `depin/content/four-pitch-1204.md`.
