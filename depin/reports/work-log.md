@@ -2954,3 +2954,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - 12/9 물류창고 · 풀필먼트 가망 30곳 조사 → 상 · 중 19곳 현황판(store-199~217) · 시트(318~336행) 등록. 콜드콜 플레이북 한 장(docx) 작성. 기록: `depin/content/four-pitch-1204.md`.
 - 12/9 마이프차 전용 덱(19장 PDF) 제작 — 소개 · 무대 · 판매 파트너 세 방식. 시트 203행 「중 · 덱 준비」. 기록: `depin/content/four-pitch-1204.md`.
 - 12/9 아이센스 블랙라벨 PC존 전용 덱(19장 PDF) 제작. 마이프차 담당자 통화 — 내부 보고 뒤 회신 대기. 기록: `depin/content/four-pitch-1204.md`.
+- 12/9 뽑아핑 전용 덱(19장 PDF · 표지 새 그림) 제작, 슈가맨워크 덱 재전달. 기록: `depin/content/four-pitch-1204.md`.
