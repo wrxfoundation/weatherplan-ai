@@ -975,7 +975,9 @@ function DispatchConsole() {
             ? `SOS 잘못 누름${state.demo.sos && (!m.sosAt || m.sosAt === state.demo.sosAt) ? "" : " (끝난 SOS)"} — ${m.from}`
             : m.kind === REPORT_KIND
               ? `신고 — ${m.from}`
-              : `관제 연락 — ${m.from}`,
+              : m.kind === "payAsk"
+                ? `결제 안내 요청 — ${m.from}` // 결제 키가 없는 배포의 결제 화면에서 (pages/pay.jsx · 2026-12-09)
+                : `관제 연락 — ${m.from}`,
         // 가족 구성원 빼기 요청 · 신고의 차단 요청은 계정 · 권한에서 처리한다 (정지 — '다시 사용'으로 되돌린다 · 2026-10-18 · 2026-12-01)
         meta: `${m.text}${m.kind === "member" ? " — 계정·권한에서 사용 정지 (다시 사용으로 되돌림)" : ""}${m.kind === REPORT_KIND ? " — 커뮤니케이션에서 내용을 듣고, 필요하면 계정·권한에서 사용 정지" : ""} · ${new Date(m.at).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false })}`,
         act: "확인",

@@ -172,6 +172,19 @@ export default function PayPage() {
   };
 
   const testMode = isTestKey();
+  // 결제 키가 없는 배포 (2026-12-09 구글 플레이 심사 준비) — 빈 결제칸 · 눌리지 않는 '결제하기'를 보이지 않고,
+  // '카드 결제 준비 중'과 '결제 안내 요청'(관제 연락)을 보인다. 데모(로그인 설정 없음)는 예전처럼 '데모 승인'으로 시연을 잇는다.
+  // 결제 방법을 화면이 정하지 않는다 — 관제가 연락해 안내한다 (월 요금의 '결제 방법 → 관제 안내 요청'과 같은 길)
+  const keyMissing = phase === "error" && error?.code === "CLIENT_KEY_MISSING";
+  const askRef = `${kind}:${refId || "cart"}`;
+  const payAsk = (state.opsMessages || []).find((m) => m.kind === "payAsk" && m.ref === askRef && !m.ackAt) || null;
+  const askPay = () => {
+    if (payAsk) return;
+    const who = `${payerRole === "elder" ? "어르신" : "보호자"} ${buyerName}`.trim();
+    const text = `결제 안내 요청 — ${meta.label} · ${String(orderName).slice(0, 60)} · ${fmtWon(value)}`;
+    dispatch({ type: "addOpsMessage", payload: { from: who, role: payerRole, kind: "payAsk", ref: askRef, text } });
+    dispatch({ type: "pushEvent", payload: { kind: "결제", text: `${who} — ${text}`, color: "#F0D9A8" } });
+  };
 
   // ── 데모 가상 승인 — 토스를 부르지 않는다. 결제 기록에 '데모 · 실제 결제 없음'을 남기고,
   // 결제가 끝났을 때와 같은 다음 단계(해주세요는 컨시어지 승인 대기 · 확정, 스토어는 주문)를 세운다. 시연 흐름이 결제 키 없이도 이어지게.
@@ -234,14 +247,37 @@ export default function PayPage() {
               )}
             </Card>
 
-            {/* 설정 안내 — 키가 없으면 결제창이 뜨지 않는다. 가짜로 성공시키지 않는다. */}
-            {phase === "error" && error?.code === "CLIENT_KEY_MISSING" && (
+            {/* 설정 안내 — 키가 없으면 결제창이 뜨지 않는다. 가짜로 성공시키지 않는다.
+                로그인한 이용자에게는 '카드 결제 준비 중' + 관제에 결제 안내 요청 (2026-12-09) */}
+            {keyMissing && demo && (
               <Card className="border border-amber/30 p-4" style={{ background: "#FFF7E8" }}>
                 <div className="text-[14px] font-bold text-amber">결제창을 준비하고 있습니다</div>
                 <p className="mt-1.5 text-[12.5px] leading-[1.7] text-[#5A4A22]">
-                  아직 결제 연결이 설정되지 않아 결제창이 열리지 않습니다. 금액은 청구되지 않았습니다.
-                  {demo ? " 시연에서는 아래 '데모 승인'으로 다음 단계를 보실 수 있습니다." : " 관제센터에 문의해 주세요."}
+                  아직 결제 연결이 설정되지 않아 결제창이 열리지 않습니다. 금액은 청구되지 않았습니다. 시연에서는 아래 &lsquo;데모 승인&rsquo;으로 다음 단계를 보실 수 있습니다.
                 </p>
+              </Card>
+            )}
+            {keyMissing && !demo && (
+              <Card className="p-[18px]">
+                <div className="text-[16px] font-black text-navy">카드 결제는 지금 준비 중입니다</div>
+                <p className="mt-1.5 text-[13.5px] leading-[1.7] text-ink">
+                  앱에서 바로 결제하는 기능을 준비하고 있습니다. 아래 단추를 누르시면 관제가 연락드려 결제 방법을 안내해 드립니다. 금액은 청구되지 않았습니다.
+                </p>
+                {payAsk ? (
+                  <p role="status" className="mt-3 rounded-xl px-3 py-2.5 text-[14px] font-bold leading-[1.6] text-[#1E7A5A]" style={{ background: "rgba(30,122,90,.1)" }}>
+                    결제 안내를 요청했습니다 — 관제가 확인한 뒤 연락드립니다.
+                  </p>
+                ) : (
+                  <PrimaryButton onClick={askPay} className="mt-3">
+                    결제 안내 요청
+                  </PrimaryButton>
+                )}
+                <p className="mt-2 text-[12.5px] leading-[1.7] text-muted">
+                  급한 문의는 고객센터 <KeepTel text={TEL.label} />
+                </p>
+                <Link href={backTo} className="tap mt-3 flex w-full items-center justify-center rounded-xl border border-navy/20 bg-white py-3 text-[14px] font-bold text-navy">
+                  돌아가기
+                </Link>
               </Card>
             )}
             {phase === "error" && error?.code !== "CLIENT_KEY_MISSING" && (
@@ -266,7 +302,7 @@ export default function PayPage() {
             )}
 
             {/* 결제위젯 — 토스가 이 자리에 결제수단·약관 UI 를 그린다 */}
-            {phase !== "blocked" && (
+            {phase !== "blocked" && !keyMissing && (
               <Card className="overflow-hidden p-0">
                 <div id="toss-payment-methods" />
                 <div id="toss-agreement" />
@@ -300,7 +336,7 @@ export default function PayPage() {
               </Card>
             )}
 
-            {!demoDone && phase !== "blocked" && (
+            {!demoDone && phase !== "blocked" && !keyMissing && (
             <PrimaryButton
               onClick={pay}
               disabled={phase !== "ready"}
@@ -323,7 +359,7 @@ export default function PayPage() {
 
             <div className="px-1">
               {/* 월 요금 안내 화면에는 토스 결제 안내를 붙이지 않는다 */}
-              {!isBilling(kind) && PAY_NOTICE.map((n) => (
+              {!isBilling(kind) && !keyMissing && PAY_NOTICE.map((n) => (
                 <p key={n} className="mt-1.5 text-[11.5px] leading-[1.7] text-muted">
                   · {n}
                 </p>
