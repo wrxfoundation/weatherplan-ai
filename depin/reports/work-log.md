@@ -2976,3 +2976,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - 12/10 골프존점주 친목방 덱(18장 PDF) 제작. 기록: `depin/content/four-pitch-1204.md`.
 - 12/10 무라카 방장 연결(통화 전). 보낸 글의 보상 금액 표현을 통화에서 바로잡도록 알림. 기록: `depin/content/four-pitch-1204.md`.
 - 12/10 레드포스PC아레나 본사 본부장 연결 · 제안 메일 문안 작성(미발송). 기록: `depin/content/four-pitch-1204.md`.
+- 12/10 레드포스PC아레나 본사용 덱(19장 PDF) 제작. 기록: `depin/content/four-pitch-1204.md`.
