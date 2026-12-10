@@ -2964,3 +2964,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - 12/10 메가커피 점주모임 방장용 덱(19장 PDF) 제작 — 소개 수수료를 밝히고 받는 구성. 기록: `depin/content/four-pitch-1204.md`.
 - 12/10 점주방 덱 네 벌(이디야 점주 협의회 · 매머드 점주모임 · 우지커피 점주모임 · 전국 편의점 협회) 제작, 메가커피 점주모임 덱 수정(방장 몫 문구 · 시범 장 삭제). 기록: `depin/content/four-pitch-1204.md`.
 - 12/10 무인 매장 점주방 덱 두 벌(아이스크림할인점 정보공유방 · 무인 문구 완구 모임방 · 표지 새 그림) 제작. 기록: `depin/content/four-pitch-1204.md`.
+- 12/10 코인노래방 점주 단톡방 덱(18장 PDF) 제작. 기록: `depin/content/four-pitch-1204.md`.
