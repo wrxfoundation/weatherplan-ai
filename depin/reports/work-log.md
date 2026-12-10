@@ -2962,3 +2962,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - 12/9 오렌즈 전용 덱(19장 PDF) 제작. 기록: `depin/content/four-pitch-1204.md`.
 - 12/9 슈가맨워크 본사 회신(호의적 · 전용 할인코드 · 시범 설치 협의 가능). 오렌즈 표지 교체, 안경매니져 덱 갱신. 기록: `depin/content/four-pitch-1204.md`.
 - 12/10 메가커피 점주모임 방장용 덱(19장 PDF) 제작 — 소개 수수료를 밝히고 받는 구성. 기록: `depin/content/four-pitch-1204.md`.
+- 12/10 점주방 덱 네 벌(이디야 점주 협의회 · 매머드 점주모임 · 우지커피 점주모임 · 전국 편의점 협회) 제작, 메가커피 점주모임 덱 수정(방장 몫 문구 · 시범 장 삭제). 기록: `depin/content/four-pitch-1204.md`.
