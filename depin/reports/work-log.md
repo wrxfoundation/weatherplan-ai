@@ -2966,3 +2966,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - 12/10 무인 매장 점주방 덱 두 벌(아이스크림할인점 정보공유방 · 무인 문구 완구 모임방 · 표지 새 그림) 제작. 기록: `depin/content/four-pitch-1204.md`.
 - 12/10 코인노래방 점주 단톡방 덱(18장 PDF) 제작. 기록: `depin/content/four-pitch-1204.md`.
 - 12/10 ABK 무인 점주연합 덱(18장 PDF) 제작 — 유통사 취급 품목 구성. 기록: `depin/content/four-pitch-1204.md`.
+- 12/10 BBQ 점주모임 덱(18장 PDF) 제작. 기록: `depin/content/four-pitch-1204.md`.
