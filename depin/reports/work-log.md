@@ -2987,3 +2987,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - 12/10 지코바치킨 사장님모임 덱(18장 PDF) 제작. 기록: `depin/content/four-pitch-1204.md`.
 - 12/10 경북설빙점주방 덱(18장 PDF) 제작. 기록: `depin/content/four-pitch-1204.md`.
 - 12/10 청년피자 점주방 덱(18장 PDF · 인원 미기재) 제작. 기록: `depin/content/four-pitch-1204.md`.
+- 12/10 메가커피 알바생 방 — 숨은 입소문은 하지 않기로 정리, 공개 제휴 대안 제시. 기록: `depin/content/four-pitch-1204.md`.
