@@ -2974,3 +2974,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - 12/10 무라카 천원빵 · 디저트방 덱(18장 PDF) 제작. 기록: `depin/content/four-pitch-1204.md`.
 - 12/10 워시팡팡 점주모임 덱(18장 PDF · 빨래방 표지 새로) 제작. 기록: `depin/content/four-pitch-1204.md`.
 - 12/10 골프존점주 친목방 덱(18장 PDF) 제작. 기록: `depin/content/four-pitch-1204.md`.
+- 12/10 무라카 방장 연결(통화 전). 보낸 글의 보상 금액 표현을 통화에서 바로잡도록 알림. 기록: `depin/content/four-pitch-1204.md`.
