@@ -2971,3 +2971,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - 12/10 이마트24 경영주 참여방 덱(18장 PDF) 제작. 기록: `depin/content/four-pitch-1204.md`.
 - 12/10 PC방 점주님들방 덱(18장 PDF) 제작. 기록: `depin/content/four-pitch-1204.md`.
 - 12/10 컴포즈 점주소통방 덱(18장 PDF) 제작. 기록: `depin/content/four-pitch-1204.md`.
+- 12/10 무라카 천원빵 · 디저트방 덱(18장 PDF) 제작. 기록: `depin/content/four-pitch-1204.md`.
