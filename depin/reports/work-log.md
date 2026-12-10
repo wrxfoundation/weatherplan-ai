@@ -2967,3 +2967,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - 12/10 코인노래방 점주 단톡방 덱(18장 PDF) 제작. 기록: `depin/content/four-pitch-1204.md`.
 - 12/10 ABK 무인 점주연합 덱(18장 PDF) 제작 — 유통사 취급 품목 구성. 기록: `depin/content/four-pitch-1204.md`.
 - 12/10 BBQ 점주모임 덱(18장 PDF) 제작. 기록: `depin/content/four-pitch-1204.md`.
+- 12/10 푸라닭 점주 모임 덱(18장 PDF) 제작. 기록: `depin/content/four-pitch-1204.md`.
