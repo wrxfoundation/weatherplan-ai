@@ -2984,3 +2984,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - 12/10 전국 자영업자 모임방 · 자영업 창업 정보 소통방 덱(각 18장 PDF) 제작. 기록: `depin/content/four-pitch-1204.md`.
 - 12/10 토론토 사장님들 모임 — 수출 전 확인 항목 정리(덱 보류). 기록: `depin/content/four-pitch-1204.md`.
 - 12/10 토론토 사장님들 모임 덱(18장 PDF) 제작. 기록: `depin/content/four-pitch-1204.md`.
+- 12/10 지코바치킨 사장님모임 덱(18장 PDF) 제작. 기록: `depin/content/four-pitch-1204.md`.
