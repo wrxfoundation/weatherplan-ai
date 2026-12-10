@@ -2993,3 +2993,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - 12/10 맥스케어 본사용 덱(18장 PDF) 제작. 기록: `depin/content/four-pitch-1204.md`.
 - 12/10 하루 컨택 결과 보고문(카톡 형태) 작성. 미팅 1건 확정 · 다음 주 초 미팅 3건 예정. 기록: `depin/content/four-pitch-1204.md`.
 - 12/10 자영업나라 덱(18장 PDF) 제작. 기록: `depin/content/four-pitch-1204.md`.
+- 12/10 가맹점 증가 브랜드 표 페이지 게시(외식 2,984곳 · 최근 1년 증감). 기록: `depin/content/four-pitch-1204.md`.
