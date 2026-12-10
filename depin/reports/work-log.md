@@ -2979,3 +2979,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - 12/10 레드포스PC아레나 본사용 덱(19장 PDF) 제작. 기록: `depin/content/four-pitch-1204.md`.
 - 12/10 맥스케어 카페 점주방 덱(18장 PDF) 제작. 기록: `depin/content/four-pitch-1204.md`.
 - 12/10 무인키즈카페 창업방 덱(18장 PDF) 제작. 기록: `depin/content/four-pitch-1204.md`.
+- 12/10 맘스터치 사장님들 소통방 덱(18장 PDF) 제작. 기록: `depin/content/four-pitch-1204.md`.
