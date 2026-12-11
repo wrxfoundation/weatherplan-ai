@@ -3009,3 +3009,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - 12/11 가마치통닭 본사 덱(19장 PDF)과 제안 메일 문안. 기록: `depin/content/four-pitch-1204.md`.
 - 12/11 카페만월경 · 무인카페 점주 안내 덱(18장 PDF · 점주 직접 안내판). 기록: `depin/content/four-pitch-1204.md`.
 - 12/11 미니창고 다락 덱(19장 PDF · 새 표지)과 제안 메일 문안. 기록: `depin/content/four-pitch-1204.md`.
+- 12/11 카페인24 본사 덱(19장 PDF)과 제안 메일 문안. 기록: `depin/content/four-pitch-1204.md`.
