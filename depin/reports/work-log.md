@@ -3007,3 +3007,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - 12/11 슈가맨워크 덱 새 판(공동구매 · 한 달 먼저 써 보기 · 19장 PDF). 기록: `depin/content/four-pitch-1204.md`.
 - 12/11 덱 지침 변경 — 「매달 혜택 · 정해진 금액을 약속하지 않음」을 모든 덱에서 뺌(빌드 공통 처리). 슈가맨워크 · 프린트카페 다시 빌드.
 - 12/11 가마치통닭 본사 덱(19장 PDF)과 제안 메일 문안. 기록: `depin/content/four-pitch-1204.md`.
+- 12/11 카페만월경 · 무인카페 점주 안내 덱(18장 PDF · 점주 직접 안내판). 기록: `depin/content/four-pitch-1204.md`.
