@@ -3004,3 +3004,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - 12/11 보배반점 본사 덱(19장 PDF)과 제안 메일 문안. 기록: `depin/content/four-pitch-1204.md`.
 - 12/11 공유오피스 후보 17곳 조사 — 구글 시트에 탭 추가(새 파일). 기록: `depin/content/four-pitch-1204.md`.
 - 12/11 프린트카페 본사 덱(19장 PDF)과 제휴제안 게시글 문안 · 시트에 웍앤코 · 무인 프린트 탭. 기록: `depin/content/four-pitch-1204.md`.
+- 12/11 슈가맨워크 덱 새 판(공동구매 · 한 달 먼저 써 보기 · 19장 PDF). 기록: `depin/content/four-pitch-1204.md`.
