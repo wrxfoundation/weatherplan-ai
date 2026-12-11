@@ -2995,3 +2995,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - 12/10 자영업나라 덱(18장 PDF) 제작. 기록: `depin/content/four-pitch-1204.md`.
 - 12/10 가맹점 증가 브랜드 표 페이지 게시(외식 2,984곳 · 최근 1년 증감). 기록: `depin/content/four-pitch-1204.md`.
 - 12/11 가맹점 증가 브랜드 폐업률 낮은 순 구글 시트 생성(139곳 · 탭 셋). 기록: `depin/content/four-pitch-1204.md`.
+- 12/11 슈가맨워크 미팅 브리핑 · 역전할머니맥주1982 본사 덱(19장 PDF)과 메일 문안. 기록: `depin/content/four-pitch-1204.md`.
