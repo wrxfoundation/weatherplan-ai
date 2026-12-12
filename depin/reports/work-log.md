@@ -3016,3 +3016,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - 12/12 SR컴팩트 호텔 덱(19장 PDF) · 토요코인 확인 · 약점방 방장 1:1 문안. 기록: `depin/content/four-pitch-1204.md`.
 - 12/12 약점방 방장 덱(18장 PDF). 기록: `depin/content/four-pitch-1204.md`.
 - 12/12 약국개국연구소 방장 덱(18장 PDF) · 1:1 문안. 기록: `depin/content/four-pitch-1204.md`.
+- 12/12 SR호텔 덱(19장 PDF)과 지점별 메일 4통 문안. 기록: `depin/content/four-pitch-1204.md`.
