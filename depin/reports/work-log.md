@@ -3017,3 +3017,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - 12/12 약점방 방장 덱(18장 PDF). 기록: `depin/content/four-pitch-1204.md`.
 - 12/12 약국개국연구소 방장 덱(18장 PDF) · 1:1 문안. 기록: `depin/content/four-pitch-1204.md`.
 - 12/12 SR호텔 덱(19장 PDF)과 지점별 메일 4통 문안. 기록: `depin/content/four-pitch-1204.md`.
+- 12/12 방장판 덱 3개(음식점 사장님모임 · 꽃집 공유방 · 제자모, 각 18장 PDF)와 방장 1:1 문안. 기록: `depin/content/four-pitch-1204.md`.
