@@ -3013,3 +3013,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - 12/11 슈가맨워크 본사 미팅 결과 요약(카톡 보고용). 기록: `depin/content/four-pitch-1204.md`.
 - 12/12 아늑호텔 · 아늑 시그니처 덱(각 19장 PDF · 새 표지)과 메일 · 양식 문안. 기록: `depin/content/four-pitch-1204.md`.
 - 12/12 덱 지침 변경 — 「3개월 시범」 · 물러서는 문구를 모든 덱에서 뺌(빌드 공통 처리). 12/11~12 덱 14개 다시 뽑음.
+- 12/12 SR컴팩트 호텔 덱(19장 PDF) · 토요코인 확인 · 약점방 방장 1:1 문안. 기록: `depin/content/four-pitch-1204.md`.
