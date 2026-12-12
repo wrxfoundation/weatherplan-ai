@@ -3011,3 +3011,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - 12/11 미니창고 다락 덱(19장 PDF · 새 표지)과 제안 메일 문안. 기록: `depin/content/four-pitch-1204.md`.
 - 12/11 카페인24 본사 덱(19장 PDF)과 제안 메일 문안. 기록: `depin/content/four-pitch-1204.md`.
 - 12/11 슈가맨워크 본사 미팅 결과 요약(카톡 보고용). 기록: `depin/content/four-pitch-1204.md`.
+- 12/12 아늑호텔 · 아늑 시그니처 덱(각 19장 PDF · 새 표지)과 메일 · 양식 문안. 기록: `depin/content/four-pitch-1204.md`.
