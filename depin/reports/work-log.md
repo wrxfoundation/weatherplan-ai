@@ -3020,3 +3020,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - 12/12 방장판 덱 3개(음식점 사장님모임 · 꽃집 공유방 · 제자모, 각 18장 PDF)와 방장 1:1 문안. 기록: `depin/content/four-pitch-1204.md`.
 
 - 12/12 SVKoreans 덱(18장, 커뮤니티 후원 틀) · 밴쿠버 집방 덱(18장, 집 중심) 완성 · 운영진/방장 1:1 문안. 해외 판매 인증(FCC · ISED) · 현지 거주자 리워드 법률 검토는 미팅 전 확인 과제.
+- 12/12 해외 한인방 덱 확장 — KAITA · 맘방 4 · 정보방 8 (각 18장) · 구글시트 「해외 한인방」 19곳.
