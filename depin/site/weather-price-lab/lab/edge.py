@@ -97,6 +97,21 @@ if __name__ == "__main__":
     E["H4_futures_from_spot_signal"] = split_eval(m.dropna(subset=[f"exante_{GFS_MODEL}"]), f"exante_{GFS_MODEL}", "fut")
     E["H5_futures_gfs_jma_agree"] = split_eval(agree(fut), "sig", "fut")
     E["H5_spot_gfs_jma_agree"] = split_eval(agree(spot), "sig", "spot")
+    # 합격한 가설은 더 엄하게: 신호를 주끼리 섞는 순열 검정(방향 비율 · 손익) — 추세(그 겨울 내내 내림)만 탄 것인지 가린다
+    def permutation(X, col):
+        X = X.dropna(subset=[col, "ret"]); X = X[(X[col] != 0) & (X["ret"] != 0)]
+        out = {}
+        for part, d in (("holdout", X[X["D"] >= HOLD["fut"]]), ("all", X)):
+            s_, r_ = np.sign(d[col].values), d["ret"].values; rng = np.random.default_rng(1)
+            hit, pnl_ = np.mean(s_ == np.sign(r_)), np.sum(s_ * r_)
+            ph = np.array([np.mean(rng.permutation(s_) == np.sign(r_)) for _ in range(20000)])
+            pp = np.array([np.sum(rng.permutation(s_) * r_) for _ in range(20000)])
+            out[part] = dict(n=int(len(d)), hit=float(hit), p_hit=float(np.mean(ph >= hit)), pnl=float(pnl_), p_pnl=float(np.mean(pp >= pnl_)),
+                             short_share=float(np.mean(s_ < 0)), mean_ret=float(np.mean(r_)))
+        d = X.assign(wid=X["D"].map(A.winter_id))
+        out["by_winter"] = {w: dict(n=int(len(g)), hit=float(np.mean(np.sign(g[col]) == np.sign(g["ret"])))) for w, g in d.groupby("wid")}
+        return out
+    E["H1_futures_weekly"]["permutation"] = permutation(weekly_next(fut), "sig")
     E["_rules"] = dict(holdout_from=HOLD, pass_rule="same sign search/holdout · holdout hit ≥ 55% · HAC t ≥ 2 (weekly ≥ 1.5) · futures net P&L > 0 (cost 0.05%/side)")
     json.dump(E, open(os.path.join(REPORT, "edge.json"), "w"), indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))
     for k, v in E.items():

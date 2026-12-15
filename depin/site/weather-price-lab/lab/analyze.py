@@ -58,10 +58,12 @@ def load_models():
     return out
 FC = load_models()
 MODELS = [m for m in MODELS_COMPARE if m in FC]
-if len(MODELS) > 2:      # 여러 모델 평균(같은 대상일 · 리드에 모두 있을 때만)
-    keys = set.intersection(*[set(FC[m]) for m in MODELS])
-    FC["mean_of_models"] = {k: float(np.mean([FC[m][k] for m in MODELS])) for k in keys}
-    MODELS.append("mean_of_models")
+SPARSE = {"gfs_graphcast025"}      # 보관본이 듬성듬성(2024~2026 중 약 160일) — 공통 비교 · 평균에서 빼고 따로 본다
+CORE = [m for m in MODELS if m not in SPARSE]
+if len(CORE) > 2:      # 다섯 모델 평균(같은 대상일 · 리드에 모두 있을 때만)
+    keys = set.intersection(*[set(FC[m]) for m in CORE])
+    FC["mean_of_models"] = {k: float(np.mean([FC[m][k] for m in CORE])) for k in keys}
+    MODELS.append("mean_of_models"); CORE.append("mean_of_models")
 
 # ── Q1 날씨 ──
 def peirce(f_anom, o_anom):
@@ -286,7 +288,7 @@ def weekly(X, cols):
     return agg[agg["n"] >= 3].reset_index()
 
 if __name__ == "__main__":
-    R = {"generated": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "window": [START, END], "truth": "GHCN-D airport stations", "models": MODELS}
+    R = {"generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "window": [START, END], "truth": "GHCN-D airport stations", "models": MODELS}
     R["q1"] = {m: q1_model(m) for m in MODELS}
     R["q1_common"] = {m: q1_model(m, COMMON_FROM) for m in MODELS}
     R["q1_cpc"] = q1_cpc()
@@ -322,8 +324,13 @@ if __name__ == "__main__":
     R["spot_exante_by_winter"] = {k: hac(F(g, f"exante_{GFS_MODEL}"), F(g, "ret")) for k, g in sw2.groupby("wid")}
     nt = fw[fw["D2"].dt.dayofweek != 3]
     R["sens_futures_no_thursday"] = hac(F(nt, "gfs_lag"), F(nt, "ret"))
-    common = sw[sw["D"] >= COMMON_FROM].dropna(subset=[f"exante_{m}" for m in MODELS])
-    R["q5"] = {m: dict(test=hac(F(common, f"exante_{m}"), F(common, "ret")), walk_forward=walk_forward(common, f"exante_{m}", min_train=30)) for m in MODELS}
+    common = sw[sw["D"] >= COMMON_FROM].dropna(subset=[f"exante_{m}" for m in CORE])
+    R["q5"] = {m: dict(test=hac(F(common, f"exante_{m}"), F(common, "ret")), walk_forward=walk_forward(common, f"exante_{m}", min_train=30)) for m in CORE}
+    # 듬성듬성한 모델은 자기 표본에서 GFS 와 나란히
+    R["q5_sparse"] = {}
+    for m in SPARSE & set(MODELS):
+        rows = sw.dropna(subset=[f"exante_{m}", f"exante_{GFS_MODEL}"])
+        R["q5_sparse"][m] = dict(n=int(len(rows)), model=hac(F(rows, f"exante_{m}"), F(rows, "ret"), min_n=15), gfs_same_rows=hac(F(rows, f"exante_{GFS_MODEL}"), F(rows, "ret"), min_n=15))
     R["q5_n"] = int(len(common))
     R["q5_period"] = [str(common["D"].min().date()), str(common["D2"].max().date())] if len(common) else None
     R["q5_full_period"] = {m: dict(test=hac(F(sw, f"exante_{m}"), F(sw, "ret")), walk_forward=walk_forward(sw, f"exante_{m}")) for m in ("gfs_global", "jma_gsm") if f"exante_{m}" in sw}

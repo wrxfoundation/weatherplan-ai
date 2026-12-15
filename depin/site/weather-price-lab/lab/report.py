@@ -96,8 +96,37 @@ def q5_block():
         rows.append(f"| {NAME.get(m, m)} | {pc1(t['hit'])} ({ci(t['hit_ci95'])}) | {t['ic']:+.2f} | {t['t_hac']:+.2f} | {wf} | {err} |")
     full = " · ".join(f"{NAME.get(m, m)} {pc1(v['test']['hit'])}(95% {ci(v['test']['hit_ci95'])}), Brier 기술 점수 {v['walk_forward']['bss'] * 100:+.1f}%"
                       for m, v in R.get("q5_full_period", {}).items() if v["test"] and v["walk_forward"])
-    return head + "\n".join(rows) + "\n\n![모델 비교](q5_models.png)\n\n" + (f"5년 전체(GFS · JMA 둘만): {full}\n" if full else "")
+    sp = ""
+    for m, v in R.get("q5_sparse", {}).items():
+        if v.get("model") and v.get("gfs_same_rows"):
+            sp += (f"{NAME.get(m, m)}는 보관본이 듬성듬성해(2024~2026 중 약 160일) 공통 비교에서 뺐다 — 자기 표본 {v['n']}구간에서 {pc1(v['model']['hit'])}, "
+                   f"같은 구간 GFS {pc1(v['gfs_same_rows']['hit'])}(표본이 너무 작아 판단 불가).\n")
+    return head + "\n".join(rows) + "\n\n![모델 비교](q5_models.png)\n\n" + (f"5년 전체(GFS · JMA 둘만): {full}\n\n" if full else "") + sp
 Q5BLOCK = q5_block()
+
+def edge_block():
+    p = os.path.join(REPORT, "edge.json")
+    if not os.path.exists(p): return "아직 돌리지 않았다.\n"
+    E = json.load(open(p))
+    NM = {"H1": "지난 주 예보 수정 → 다음 주", "H2": "저장량 보고 주 날씨 놀람 → 목요일", "H3": "CPC 강한 추위 · 따뜻함 전망(수준) → 다음 5거래일",
+          "H4": "현물 인도일 신호 → 선물 다음 날", "H5": "GFS · JMA 수정이 같은 쪽일 때만 → 다음 날"}
+    rows = ["| 가설 | 상품 | 탐색(같은 방향 · t) | 남겨 둔 겨울(같은 방향 · t) | 합격 |", "|---|---|---|---|---|"]
+    f = lambda t: "—" if not t else f"{pc1(t['hit'])} · {t['t_hac']:+.2f} (n {t['n']})"
+    for k, v in E.items():
+        if k.startswith("_"): continue
+        h, inst = k.split("_")[0], "선물" if "futures" in k else "현물"
+        rows.append(f"| {h} {NM[h]} | {inst} | {f(v.get('search'))} | {f(v.get('holdout'))} | {'**합격**' if v['pass'] else '불합격'} |")
+    txt = ("시험 기간 나누기: 선물 = 탐색 2021-22 · 2022-23 겨울 / 남겨 둔 시험 2023-24 겨울, 현물 = 탐색 2021-22 ~ 2023-24 / 남겨 둔 시험 2024-25 ~ 2026-27(일부). "
+           "합격 기준은 돌리기 전에 정했다: 탐색 · 시험 방향 같음 · 시험 같은 방향 ≥ 55% · 기울기 t ≥ 2(주 단위 ≥ 1.5) · 선물은 비용 뒤 손익 > 0.\n\n" + "\n".join(rows) + "\n")
+    pm = E.get("H1_futures_weekly", {}).get("permutation")
+    if pm:
+        h, a = pm["holdout"], pm["all"]
+        txt += (f"\n**H1 이 합격했지만 우위로 보지 않는다.** 남겨 둔 2023-24 겨울은 기록적으로 따뜻해 가격이 계속 내렸고(주 평균 {h['mean_ret'] * 100:+.1f}%), 신호도 {pc(h['short_share'])}가 「따뜻해짐(숏)」이었다. "
+                f"신호를 주끼리 섞어도 이만한 같은 방향 비율이 나올 확률 {h['p_hit']:.2f} · 손익 {h['p_pnl']:.2f}(5년 전체 {a['p_hit']:.2f} · {a['p_pnl']:.2f}). "
+                f"겨울별 같은 방향: " + " · ".join(f"{w} {pc(v['hit'])}" for w, v in pm["by_winter"].items()) + ". "
+                "즉 주마다 때를 맞힌 게 아니라 「따뜻한 겨울 = 내림」이라는 철 하나를 탔다 — 겨울 하나가 사실상 표본 하나라 우연과 가를 수 없다.\n")
+    return txt
+EDGEBLOCK = edge_block()
 
 md = f"""# 날씨 예보는 맞았나, 그리고 가격 오르내림을 맞혔나 — 5년 검토 v2 (내부 연구)
 
@@ -192,6 +221,10 @@ NYMEX 천연가스 근월물(EIA 공개 {P1['period'][0]} ~ {P1['period'][1]}), 
 - **`_lag`(미리 아는 신호) 칸은 현물 인도일 신호 말고는 하나도 남지 않았다.**
 - `cpc_content` 가 선물에서 가장 강하다 — 시장은 CPC 가 공개되기 전에 같은 정보(앙상블 모델)로 이미 움직였다.
 - 실제 날씨 「수준」(`real_level`)은 현물에서 반대 부호가 나온다 — 추위가 「온 날」은 이미 값이 오른 뒤라서. 변화(`actual_delivery`)로 재면 같은 부호다.
+
+## 미리 적은 가설로 「사고팔 수 있는 우위」 찾기(edge.py)
+
+{EDGEBLOCK}
 
 ## Q5. 어떤 모델을 보면 적중이 오르나 — 현물 인도일 신호(P2 와 같은 방법)
 
