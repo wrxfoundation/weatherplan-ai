@@ -64,7 +64,14 @@ def cpc(workers=6):
             if i % 400 == 0: print(i, len(names), n, flush=True)
     print("cpc", n)
 
+def ghcn():
+    # NOAA NCEI 공개 API(열쇠 없음) — 하루 최고 · 최저(°F 정수, 기후보고와 같은 값). 평년용 1991~ 부터
+    for c, st in GHCN.items():
+        u = ("https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations={st}"
+             "&startDate={a}&endDate={b}&dataTypes=TMAX,TMIN&format=csv&units=standard").format(st=st, a=NORMAL_FROM, b=END)
+        print(c, get(u, os.path.join(CACHE, "ghcn", c + ".csv"), pause=2))
+
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "all"
-    for f in ([prices, era5, gfs, cpc] if what == "all" else [globals()[what]]):
+    for f in ([prices, era5, gfs, cpc, ghcn] if what == "all" else [globals()[what]]):
         f()

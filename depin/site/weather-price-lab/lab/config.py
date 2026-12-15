@@ -23,6 +23,10 @@ CITIES = {
     "dallas":       dict(lat=32.90, lon=-97.04, tz="America/Chicago",     w_winter=0.08, w_summer=0.25),
     "houston":      dict(lat=29.98, lon=-95.34, tz="America/Chicago",     w_winter=0.00, w_summer=0.25),
 }
+# 공항 관측소(NOAA GHCN-Daily) — 기상 쪽 검증의 「정답」. ERA5 격자값은 하루 최고 · 최저를 무디게 잡는 버릇이 있어 함께 본다
+GHCN = {"chicago": "USW00094846", "new_york": "USW00094728", "detroit": "USW00094847", "philadelphia": "USW00013739",
+        "columbus": "USW00014821", "boston": "USW00014739", "minneapolis": "USW00014922", "atlanta": "USW00013874",
+        "dallas": "USW00003927", "houston": "USW00012960"}
 WINTER_MONTHS = (11, 12, 1, 2, 3)      # 난방철 — 천연가스 날씨 민감도가 가장 큰 때
 SUMMER_MONTHS = (6, 7, 8)              # 냉방철 — 발전용 가스(냉방 전력)
 BASE_F = 65.0                          # 도일 기준 65°F
