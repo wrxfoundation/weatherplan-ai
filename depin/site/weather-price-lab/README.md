@@ -27,12 +27,29 @@
 - GFS 지난 실행은 하루 단위로만 꺼낸다(「k일 전에 낸 예보」). 같은 구간 검정(Q2)은 반나절쯤 흐리고, 미리 맞히기 검정(Q3)은 **D−2 → D−1 에 낸 예보 변화**(D 정산 전에 모두 공개)만 쓴다.
 - Q3 확률 모형은 「그 앞 겨울들」로만 맞추고 다음 겨울에 적용한다(걸어가며 검증).
 
+## v2 (12/15 — 금융 · 기상 전문가 관점 독립 검토 두 건 반영)
+
+검토 판정은 둘 다 「그대로는 안 받아준다」였다. 고친 것 · 못 고친 것 표는 `report/report.md` 「전문가 검토」 절.
+- 정답 = 공항 관측소(NOAA GHCN-D) · 평년 · 3분위도 관측소 1991~2020. (v1 의 「ERA5」는 Open-Meteo 기본 묶음이라 2017 년에 자료가 바뀌었다.)
+- 미리 정한 주 검정 둘 — **P1 선물**(구간 전에 공개된 GFS 수정 → 다음 날) · **P2 현물**(D−1 예보로 본 인도일 수요 변화). 나머지는 탐색(Benjamini–Hochberg).
+- `lab/edge.py` — 돌리기 전에 적은 가설 5개를 남겨 둔 겨울로 시험(합격 기준도 먼저 정함).
+- `lab/gefs.py` · `lab/gefs_analyze.py` — NOAA 공개 GEFS 앙상블(AWS, 실행별)에서 15일 가스 가중 도일을 만들어 **실행 공개 시각**에 맞춰 검정.
+- 비교 모델(Open-Meteo 지난 실행): GFS · JMA(2021~), ECMWF IFS · ICON · GEM(2024~), GraphCast(듬성듬성) — `lab/fetch.py models_winter`.
+- `lab/analyze_v1.py` 는 기록으로만 둔다.
+
 ## 돌리는 법
 
 ```bash
 python3 lab/fetch.py all      # 원자료 → .cache/ (저장소에 넣지 않음). 동시 6개로 CPC 3,700여 파일
 python3 lab/build.py          # → data/processed/*.csv
-python3 lab/analyze.py        # → report/results.json · report/*.png
+python3 lab/fetch.py ghcn       # 공항 관측소(정답)
+python3 lab/fetch.py models_winter   # 비교 모델(겨울만)
+python3 lab/build.py models     # → data/processed/models.csv
+python3 lab/gefs.py 2021-11-01 2024-03-31 && python3 lab/gefs.py 2024-11-01 2026-12-12   # GEFS 앙상블(실행별 지점 값)
+python3 lab/analyze.py          # → report/results.json
+python3 lab/edge.py             # → report/edge.json
+python3 lab/gefs_analyze.py     # → report/gefs.json
+python3 lab/report.py           # → report/report.md · 그림
 ```
 
 ## 자료와 이용 조건

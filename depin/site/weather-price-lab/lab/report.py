@@ -128,6 +128,22 @@ def edge_block():
     return txt
 EDGEBLOCK = edge_block()
 
+def gefs_block():
+    p = os.path.join(REPORT, "gefs.json")
+    if not os.path.exists(p): return "아직 돌리지 않았다.\n"
+    G = json.load(open(p)); w = G.get("G2_walk_forward"); pn = G.get("G2_pnl"); g3 = G.get("G3_futures_weekly", {})
+    t = lambda x: test_line(x) if x else "—"
+    return (f"NOAA 공개 GEFS 앙상블 평균(실행 {G['runs']}개, {G['first'][:10]} ~ {G['last'][:10]} 겨울 00z · 12z)에서 지점 10곳 값을 뽑아, 실행마다 다음 15일 가스 가중 난방 도일을 만들고 "
+            "**실행이 공개된 시각**(00z ≈ 05:30 UTC, 12z ≈ 17:30 UTC — 선물 정산 19:30 UTC 전)에 맞춰 정산 구간에 붙였다(두 검토의 시간 맞춤 지적).\n\n"
+            f"- **G1 같은 구간**(D 정산 뒤 ~ D2 정산 전 공개된 실행의 변화, 선물): {t(G.get('G1_futures_same_window'))}. 같은 표본 결정론 GFS: {t(G.get('G1_compare_gfs_det_same'))}\n"
+            f"- **G2 미리**(D 정산 전 마지막 실행 변화 → D~D2, 선물): {t(G.get('G2_futures_exante'))}"
+            + (f" · {wf_line(w)} · 부호대로 롱/숏 비용 뒤 샤프 {f2(pn['sharpe_net'])}(이긴 날 {pc1(pn['win_rate'])}, 몇몇 큰 날에 기댐)" if w and pn else "") + "\n"
+            f"- **G3 주간 뒤늦은 반영**(지난 주 실행 변화 합 → 다음 주, 선물): 탐색 {pc1((g3.get('search') or {}).get('hit'))} · 남겨 둔 겨울 {pc1((g3.get('holdout') or {}).get('hit'))} → {'합격' if g3.get('pass') else '불합격'}\n"
+            f"- **G4 현물 인도일 신호**: GEFS {t(G.get('G4_spot_exante_gefs'))} / 같은 구간 결정론 GFS {t(G.get('G4_spot_exante_gfs_same_rows'))}\n\n"
+            "읽기: GEFS 앙상블 평균의 같은 구간 변화는 결정론 GFS 보다 가격과 잘 붙지만, 「CPC 를 하루 당긴 것」(탐색 표, 선물 t ≈ 4.8)보다 약하다. "
+            "시장은 GEFS 평균 하나보다 ECMWF 앙상블이나 여러 모델을 합친 판단을 더 따르는 것으로 보인다. 정산 전에 공개된 앙상블 변화로 다음 날 선물을 맞히는 길은 여기서도 통계적으로 보이지 않았다.\n")
+GEFSBLOCK = gefs_block()
+
 md = f"""# 날씨 예보는 맞았나, 그리고 가격 오르내림을 맞혔나 — 5년 검토 v2 (내부 연구)
 
 > 날씨예측 에이전트에서 갈라져 나온 **내부 연구**. 투자 · 거래 권유가 아니며 밖에 인용하지 않는다. 만든 날 {R['generated']} · 기간 {R['window'][0]} ~ {R['window'][1]}.
@@ -225,6 +241,10 @@ NYMEX 천연가스 근월물(EIA 공개 {P1['period'][0]} ~ {P1['period'][1]}), 
 ## 미리 적은 가설로 「사고팔 수 있는 우위」 찾기(edge.py)
 
 {EDGEBLOCK}
+
+## 시장이 실제로 보는 것에 가깝게 — GEFS 앙상블 15일 가스 가중 도일, 실행 시각 기준(gefs_analyze.py)
+
+{GEFSBLOCK}
 
 ## Q5. 어떤 모델을 보면 적중이 오르나 — 현물 인도일 신호(P2 와 같은 방법)
 
