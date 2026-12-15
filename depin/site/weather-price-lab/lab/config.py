@@ -40,3 +40,6 @@ PRICE_URLS = {
 CPC_BASE = "https://ftp.cpc.ncep.noaa.gov/GIS/us_tempprcpfcst"      # 미국 기후예측센터 6~10일 · 8~14일 기온 전망(공공 자료)
 GFS_MODEL = "gfs_global"      # Open-Meteo 지난 실행(previous runs) — 1~7일 전에 낸 예보를 그대로 꺼낼 수 있다
 PREV_DAYS = 7
+# 모델 비교(12/15 운영자 「어떤 모델을 보면 롱/숏 적중이 오르나」) — Open-Meteo 지난 실행 보관본이 있는 모델과 시작일(12/15 확인)
+MODELS_COMPARE = {"gfs_global": "2021-11-01", "jma_gsm": "2021-11-01", "ecmwf_ifs025": "2024-01-01", "icon_global": "2024-01-01",
+                  "gem_global": "2024-01-01", "gfs_graphcast025": "2024-01-01"}

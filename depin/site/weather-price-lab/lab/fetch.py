@@ -64,6 +64,40 @@ def cpc(workers=6):
             if i % 400 == 0: print(i, len(names), n, flush=True)
     print("cpc", n)
 
+def models():
+    # 비교 모델들의 지난 실행(GFS 는 gfs() 가 받은 것을 그대로 쓴다). 서버가 끊기면 다시 돌리면 이어 받는다
+    vars_ = ",".join(["temperature_2m"] + [f"temperature_2m_previous_day{k}" for k in range(1, PREV_DAYS + 1)])
+    for m, a0 in MODELS_COMPARE.items():
+        if m == GFS_MODEL: continue
+        for c, v in CITIES.items():
+            for y in range(int(a0[:4]), int(END[:4]) + 1):
+                a = max(a0, START, f"{y}-01-01"); b = min(END, f"{y}-12-31")
+                u = ("https://previous-runs-api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&start_date={a}&end_date={b}"
+                     "&hourly={vars}&models={m}&temperature_unit=fahrenheit&timezone={tz}").format(a=a, b=b, vars=vars_, m=m, **v)
+                print(m, c, y, get(u, os.path.join(CACHE, "models", m, f"{c}_{y}.json"), tries=6, pause=4), flush=True)
+
+def models_winter(workers=2):
+    """비교 모델은 겨울(11~3월)만 · 겨울 가중치가 있는 지점만 · 리드 1~7 만 받는다 — 무료 API 가 요청 크기만큼 호출을 무겁게 세서(12/15)"""
+    from concurrent.futures import ThreadPoolExecutor
+    vars_ = ",".join(f"temperature_2m_previous_day{k}" for k in range(1, PREV_DAYS + 1))
+    jobs = []
+    for m, a0 in MODELS_COMPARE.items():
+        if m == GFS_MODEL: continue
+        for c, v in CITIES.items():
+            if not v["w_winter"]: continue
+            for y in range(int(START[:4]), int(END[:4]) + 1):
+                a, b = max(a0, START, f"{y}-11-01"), min(END, f"{y + 1}-03-31")
+                if a > b: continue
+                done = all(os.path.exists(os.path.join(CACHE, "models", m, f"{c}_{yy}.json")) for yy in {a[:4], b[:4]})
+                if done: continue      # 앞서 받은 해 단위 파일로 이미 덮임
+                u = ("https://previous-runs-api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&start_date={a}&end_date={b}"
+                     "&hourly={vars}&models={m}&temperature_unit=fahrenheit&timezone={tz}").format(a=a, b=b, vars=vars_, m=m, **v)
+                jobs.append((m, c, y, u, os.path.join(CACHE, "models_w", m, f"{c}_{y}w.json")))
+    print("jobs", len(jobs), flush=True)
+    def run(j):
+        m, c, y, u, path = j; r = get(u, path, tries=6, pause=3); print(m, c, y, r, flush=True); return r
+    with ThreadPoolExecutor(workers) as ex: list(ex.map(run, jobs))
+
 def ghcn():
     # NOAA NCEI 공개 API(열쇠 없음) — 하루 최고 · 최저(°F 정수, 기후보고와 같은 값). 평년용 1991~ 부터
     for c, st in GHCN.items():

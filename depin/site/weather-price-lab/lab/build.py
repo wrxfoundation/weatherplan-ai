@@ -36,8 +36,9 @@ def build_prices():
     # 근월물 만기: 인도월 첫날 전 3번째 영업일(= 그 달 거래일 중 끝에서 세 번째). 만기 다음 거래일은 「어제 차월물 → 오늘 근월물」로 잰다
     days = df.index
     expiry = set()
+    last = (days[-1].year, days[-1].month)      # 자료가 끝나는 달은 아직 덜 찬 달 — 그 달 만기는 정하지 않는다(가짜 갈아타기 방지)
     for (y, m), g in pd.Series(days, index=days).groupby([days.year, days.month]):
-        if len(g) >= 3: expiry.add(g.iloc[-3])
+        if len(g) >= 3 and (y, m) != last: expiry.add(g.iloc[-3])
     roll = pd.Series(False, index=days)
     for e in expiry:
         nxt = days[days > e]
@@ -59,14 +60,16 @@ def build_prices():
 
 # ── 관측(ERA5 재분석) · 평년 ──
 def build_obs():
+    # 정답 = 공항 관측소 하루 최고 · 최저(NOAA GHCN-D — 기후보고 · 도일 정산과 같은 값). 12/15 검토: Open-Meteo 「archive」 기본값은
+    # ERA5 하나가 아니라 2017 년에 다른 재분석으로 갈아타는 묶음이라 평년(1991~2020)과 검증 기간이 다른 자료가 된다 → 관측소로 바꿈
     rows = []
     for c in CITIES:
-        j = json.load(open(os.path.join(CACHE, "era5", c + ".json")))
-        d = pd.DataFrame(j["daily"]); d["city"] = c
+        d = pd.read_csv(os.path.join(CACHE, "ghcn", c + ".csv")); d["city"] = c
         rows.append(d)
     df = pd.concat(rows)
-    df["date"] = pd.to_datetime(df["time"])
-    df["t"] = (df["temperature_2m_max"] + df["temperature_2m_min"]) / 2      # 기후보고식 하루 평균
+    df["date"] = pd.to_datetime(df["DATE"])
+    df["t"] = (pd.to_numeric(df["TMAX"], errors="coerce") + pd.to_numeric(df["TMIN"], errors="coerce")) / 2      # 기후보고식 하루 평균
+    df = df.dropna(subset=["t"])
     df["hdd"] = np.maximum(0, BASE_F - df["t"]); df["cdd"] = np.maximum(0, df["t"] - BASE_F)
     df["doy"] = df["date"].dt.dayofyear.clip(upper=365)
     base = df[(df["date"] >= NORMAL_FROM) & (df["date"] <= NORMAL_TO)]
@@ -110,6 +113,29 @@ def build_gfs():
     df.to_csv(f"{PROCESSED}/gfs.csv", index=False, float_format="%.2f")
     print("gfs", len(df), df["date"].min(), df["date"].max())
 
+# ── 비교 모델까지 한 표로(models.csv): gfs_global = .cache/gfs, 나머지 = .cache/models/<모델>/ · .cache/models_w/<모델>/ ──
+def daily_from_hourly(path, model, city):
+    h = pd.DataFrame(json.load(open(path))["hourly"]); h["date"] = pd.to_datetime(h["time"]).dt.normalize()
+    rows = []
+    for k in range(0, PREV_DAYS + 1):
+        col = "temperature_2m" if k == 0 else f"temperature_2m_previous_day{k}"
+        if col not in h: continue
+        g = h.groupby("date")[col].agg(["max", "min", "count"]); g = g[g["count"] >= 20]
+        rows += [(d.date(), city, k, (r["max"] + r["min"]) / 2, model) for d, r in g.iterrows()]
+    return rows
+
+def build_models():
+    rows = []
+    for f in glob.glob(os.path.join(CACHE, "gfs", "*.json")):
+        rows += daily_from_hourly(f, GFS_MODEL, os.path.basename(f).rsplit("_", 1)[0])
+    for d in ("models", "models_w"):
+        for f in glob.glob(os.path.join(CACHE, d, "*", "*.json")):
+            m = os.path.basename(os.path.dirname(f)); c = os.path.basename(f).rsplit("_", 1)[0]
+            rows += daily_from_hourly(f, m, c)
+    df = pd.DataFrame(rows, columns=["date", "city", "lead", "t", "model"]).drop_duplicates(["model", "date", "city", "lead"])
+    df.to_csv(f"{PROCESSED}/models.csv", index=False, float_format="%.2f")
+    print("models", df.groupby("model")["date"].agg(["min", "max", "count"]).to_string())
+
 # ── CPC 전망: 지점이 든 다각형의 범주 · 확률(겹친 다각형은 가장 높은 확률). 어디에도 안 들면 「같은 확률」(33/33/33) ──
 def inside(x, y, shape):
     pts, parts = shape.points, list(shape.parts) + [len(shape.points)]
@@ -142,10 +168,13 @@ def build_cpc():
                 if not (bx[0] <= v["lon"] <= bx[2] and bx[1] <= v["lat"] <= bx[3]): continue
                 if inside(v["lon"], v["lat"], shp):
                     cat = rec["Cat"]; best[cat] = max(best.get(cat, 0), float(rec["Prob"]))
+            # 등치선 Prob(33 · 40 · 50 … 90)은 음영 구간의 아래 끝 — 구간 가운데 값으로 읽고(33→36.5, 40→45, 50→55 …),
+            # 반대 범주 = 100 − 기운 범주 − 33.33(최소 3.33 — 63.33% 를 넘으면 보통 범주를 줄인다, CPC 관례). 12/15 기상 검토 반영
+            mid = lambda p: {33: 36.5, 40: 45.0, 50: 55.0, 60: 65.0, 70: 75.0, 80: 85.0, 90: 95.0}.get(int(round(p)), p)
             pa = pb = 100 / 3
-            if "Above" in best: pa = best["Above"]; pb = max(0.0, 100 - pa - 100 / 3)
-            elif "Below" in best: pb = best["Below"]; pa = max(0.0, 100 - pb - 100 / 3)
-            elif "Normal" in best: pa = pb = (100 - best["Normal"]) / 2
+            if "Above" in best: pa = mid(best["Above"]); pb = max(10 / 3, 100 - pa - 100 / 3)
+            elif "Below" in best: pb = mid(best["Below"]); pa = max(10 / 3, 100 - pb - 100 / 3)
+            elif "Normal" in best: pa = pb = (100 - mid(best["Normal"])) / 2
             rows.append((fd, kind, sd, ed, c, round(pa, 2), round(pb, 2)))
     df = pd.DataFrame(rows, columns=["issued", "kind", "start", "end", "city", "p_above", "p_below"])
     df.to_csv(f"{PROCESSED}/cpc.csv", index=False)

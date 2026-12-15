@@ -1,114 +1,226 @@
-"""results.json → report/report.md (한국어). python3 lab/report.py"""
+"""results.json(v2) → report/report.md(한국어) + 그림. python3 lab/report.py"""
 import os, sys, json
+import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from config import REPORT
+from config import REPORT, GFS_MODEL
 
 R = json.load(open(os.path.join(REPORT, "results.json")))
 pc = lambda v: "—" if v is None else f"{v * 100:.0f}%"
+pc1 = lambda v: "—" if v is None else f"{v * 100:.1f}%"
 f2 = lambda v: "—" if v is None else f"{v:.2f}"
+ci = lambda c: "—" if not c else f"{c[0] * 100:.0f}~{c[1] * 100:.0f}%"
+cis = lambda c: "—" if not c else f"{c[0] * 100:+.1f} ~ {c[1] * 100:+.1f}%"
 def pv(p): return "—" if p is None else ("< 0.001" if p < 0.001 else f"{p:.3f}")
+NAME = {"gfs_global": "GFS(미국)", "jma_gsm": "JMA(일본)", "ecmwf_ifs025": "ECMWF IFS(유럽)", "icon_global": "ICON(독일)", "gem_global": "GEM(캐나다)",
+        "gfs_graphcast025": "GraphCast(구글 AI, GFS 초기값)", "mean_of_models": "여러 모델 평균"}
 
-def q1_table(s):
-    rows = [r for r in R["q1_gfs"][s] if r["lead"] in (1, 3, 5, 7)]
-    out = ["| 며칠 전 예보 | 그대로 오차 | 지난 30일 편향 뺀 오차 | 평년으로 찍었을 때 | 평년보다 나은 정도(편향 뺀 것) | 춥다/덥다 방향 적중 |", "|---|---|---|---|---|---|"]
-    for r in rows:
-        out.append(f"| {r['lead']}일 | {f2(r['mae'])} | {f2(r['mae_debiased'])} | {f2(r['mae_clim'])} | {pc(r['skill_debiased'])} | {pc(r['dir_hit'])} |")
+# ── 그림 ──
+def charts():
+    import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
+    ACC, ACC2, GREY, OK = "#4D4DCE", "#D98A00", "#A3A1BA", "#0E8A66"
+    for f in os.listdir(REPORT):
+        if f.endswith(".png"): os.remove(os.path.join(REPORT, f))
+    # 1 예보 오차 vs 기준 예보(관측소 정답)
+    fig, axs = plt.subplots(1, 2, figsize=(9, 3.6), dpi=160)
+    for ax, s, u in zip(axs, ("winter", "summer"), ("HDD", "CDD")):
+        rows = R["q1"][GFS_MODEL][s]["rows"]; L = [r["lead"] for r in rows]
+        ax.plot(L, [r["mae_raw"] for r in rows], "-o", ms=3, color=GREY, label="GFS raw")
+        ax.plot(L, [r["mae_debiased"] for r in rows], "-o", ms=3, color=ACC, label="GFS, last-30-day bias removed")
+        ax.plot(L, [r["mae_normal_debiased"] for r in rows], "--", color=ACC2, label="Normal, same bias removal")
+        ax.plot(L, [r["mae_persistence"] for r in rows], ":", color=OK, label="Persistence")
+        ax.set_title(f"{s.title()} ({u}) vs airport stations"); ax.set_xlabel("Lead (days)"); ax.set_ylim(0, None)
+    axs[0].set_ylabel("MAE, gas-weighted degree days"); axs[1].legend(frameon=False, fontsize=7.5)
+    fig.tight_layout(); fig.savefig(os.path.join(REPORT, "q1_forecast_error.png")); plt.close(fig)
+    # 2 CPC 믿음도
+    fig, ax = plt.subplots(figsize=(4.6, 4.2), dpi=160); ax.plot([0, 1], [0, 1], "--", color=GREY)
+    for k, c in (("610", ACC), ("814", ACC2)):
+        rel = R["q1_cpc"][k]["reliability_above"]
+        ax.plot([r["p"] for r in rel], [r["obs"] for r in rel], "-o", color=c, label=f"{k[0]}-{k[1:]} day" if k == "610" else "8-14 day")
+    ax.set_xlabel("CPC probability of above-normal"); ax.set_ylabel("Observed frequency"); ax.legend(frameon=False)
+    ax.set_title("CPC outlooks are under-confident", loc="left"); fig.tight_layout(); fig.savefig(os.path.join(REPORT, "q1_cpc_reliability.png")); plt.close(fig)
+    # 3 주 검정 두 개 + 겨울별
+    bw = {k: v for k, v in R["spot_exante_by_winter"].items() if v}
+    fig, ax = plt.subplots(figsize=(6.4, 3.4), dpi=160)
+    ks = list(bw); hs = [bw[k]["hit"] * 100 for k in ks]
+    ax.bar(ks, hs, color=ACC, width=.55); ax.axhline(50, color=ACC2, ls="--", lw=1)
+    for i, k in enumerate(ks):
+        lo, hi = bw[k]["hit_ci95"]; ax.plot([i, i], [lo * 100, hi * 100], color="#16142B", lw=1)
+        ax.text(i + .3, hs[i], f"{hs[i]:.0f}%", fontsize=8, va="center")
+    ax.set_ylim(30, 85); ax.set_ylabel("Same-direction share (%)"); ax.set_title("P2  Henry Hub spot, ex-ante delivery-day forecast, by winter", loc="left", fontsize=9.5)
+    fig.tight_layout(); fig.savefig(os.path.join(REPORT, "p2_by_winter.png")); plt.close(fig)
+    # 4 모델 비교
+    q5 = {m: v for m, v in R.get("q5", {}).items() if v["test"]}
+    if q5:
+        ms = sorted(q5, key=lambda m: -q5[m]["test"]["hit"])
+        fig, ax = plt.subplots(figsize=(6.8, 0.5 * len(ms) + 1.4), dpi=160)
+        ys = np.arange(len(ms))[::-1]
+        for y, m in zip(ys, ms):
+            t = q5[m]["test"]; ax.plot([t["hit_ci95"][0] * 100, t["hit_ci95"][1] * 100], [y, y], color=GREY, lw=3)
+            ax.plot(t["hit"] * 100, y, "o", color=ACC); ax.text(t["hit_ci95"][1] * 100 + .5, y, f"{t['hit'] * 100:.1f}%", va="center", fontsize=8)
+        ax.axvline(50, color=ACC2, ls="--", lw=1); ax.set_yticks(ys); ax.set_yticklabels([m for m in ms], fontsize=8)
+        ax.set_xlabel("Same-direction share, 95% interval (%)"); ax.set_title(f"Q5  Models, Henry Hub spot ex-ante ({R['q5_period'][0]} ~ {R['q5_period'][1]}, n={R['q5_n']})", loc="left", fontsize=9)
+        fig.tight_layout(); fig.savefig(os.path.join(REPORT, "q5_models.png")); plt.close(fig)
+
+def q1_rows(m, s, leads=(1, 3, 5, 7)):
+    out = ["| 리드 | GFS 그대로 | 편향 뺀 GFS | 평년(같은 방식 편향 뺌) | 지속성(k일 전 실제값) | 가장 나은 기준보다 | 방향 점수(Peirce) GFS / 지속성 |", "|---|---|---|---|---|---|---|"]
+    for r in R["q1"][m][s]["rows"]:
+        if r["lead"] in leads:
+            out.append(f"| {r['lead']}일 | {f2(r['mae_raw'])} | {f2(r['mae_debiased'])} | {f2(r['mae_normal_debiased'])} | {f2(r['mae_persistence'])} | {pc(r['skill_vs_best_ref'])} | {f2(r['peirce'])} / {f2(r['peirce_persistence'])} |")
     return "\n".join(out)
 
-def hit_row(name, e, extra=""):
-    if not e: return f"| {name} | — | — | — | — |"
-    return f"| {name} | {e['n']} | **{pc(e['hit'])}** (무관하면 {pc(e['hit_expected'])}) | {pv(e['p_value'])} | {pc(e.get('hit_top_third'))}{extra} |"
+def test_line(t):
+    if not t: return "—"
+    return f"같은 방향 {pc1(t['hit'])}(95% {ci(t['hit_ci95'])}, n {t['hit_n']}) · 순위 상관 {t['ic']:+.2f} · 기울기 t {t['t_hac']:+.2f}(p {pv(t['p_hac'])}) · 설명력 {t['r2'] * 100:.1f}%"
 
-def inst_table(inst, s):
-    r = R["q234"][inst][s]; w = r["weekly"]
-    out = ["| 비교 | 구간 수 | 같은 방향 비율 | p 값 | 소식이 큰 1/3 만 |", "|---|---|---|---|---|"]
-    out += [hit_row("하루: GFS 예보 변화(같은 구간)", r["gfs"]), hit_row("하루: CPC 전망 변화(같은 구간)", r["cpc"]),
-            hit_row("하루: 실제 인도일 날씨 변화(사후)", r.get("real_delta")),
-            hit_row("주: GFS+CPC 변화 합(같은 주)", w.get("gfs+cpc")), hit_row("주: CPC 전망 변화(같은 주)", w.get("cpc")),
-            hit_row("**미리**: 어제까지 나온 GFS 변화 → 오늘~다음 거래일", r["gfs_lag"]), hit_row("**미리**: 어제까지 나온 CPC 변화 → 오늘~다음 거래일", r["cpc_lag"])]
-    return "\n".join(out)
+def wf_line(w):
+    if not w: return "—"
+    return f"오를 확률 모형(걸어가며 검증, {', '.join(w['seasons'])}) Brier 기술 점수 {w['bss'] * 100:+.1f}%(90% {cis(w['bss_ci90'])}) · AUC {w['auc']:.2f}"
 
-def wf_table(inst):
-    r = R["q234"][inst]["winter"]; out = ["| 확률 모형(겨울마다 앞 겨울들로 맞춤) | 예측한 구간 | Brier(낮을수록 좋음) | 「오른 비율」만 쓴 기준 | 기준보다 나은 정도 | AUC(0.5 = 무작위) |", "|---|---|---|---|---|---|"]
-    names = {"gfs_lag": "하루 · 미리: 어제까지 GFS 변화", "cpc_lag": "하루 · 미리: 어제까지 CPC 변화", "gfs+cpc": "하루 · 같은 구간: GFS+CPC(참고 — 미리 알 수 없음)"}
-    for k, nm in names.items():
-        x = r["walk_forward"].get(k)
-        if x: out.append(f"| {nm} | {x['n']} | {x['brier']:.4f} | {x['brier_clim']:.4f} | {x['bss'] * 100:+.1f}% | {x['auc']:.2f} |")
-    x = r.get("weekly_walk_forward", {}).get("combo")
-    if x: out.append(f"| 주 · 같은 주: GFS+CPC(참고 — 미리 알 수 없음) | {x['n']} | {x['brier']:.4f} | {x['brier_clim']:.4f} | {x['bss'] * 100:+.1f}% | {x['auc']:.2f} |")
-    return "\n".join(out)
-
-hh = R["q234"]["henry_hub_spot"]; fut = R["q234"]["ng_futures_front"]
-byw = hh["winter"]["weekly"]["by_year"]
+charts()
+P1, P2 = R["primary"]["P1_futures_gfs_lag"], R["primary"]["P2_spot_exante_gfs"]
 c6, c8 = R["q1_cpc"]["610"], R["q1_cpc"]["814"]
-g1w = R["q1_gfs"]["winter"][0]; g1s = R["q1_gfs"]["summer"][0]
-md = f"""# 날씨 예보는 맞았나, 그리고 가격 방향도 맞혔나 — 5년 검토 (내부 연구)
+w0, s0 = R["q1"][GFS_MODEL]["winter"], R["q1"][GFS_MODEL]["summer"]
+EX = R["exploratory"]; sig = [c for c in EX if c["q_bh"] < 0.05]
+q5 = {m: v for m, v in R.get("q5", {}).items() if v["test"]}
 
-> 날씨예측 에이전트에서 갈라져 나온 내부 연구. **투자 · 거래 권유가 아니며 밖에 인용하지 않는다.** 만든 날 {R['generated']} · 기간 {R['window'][0]} ~ {R['window'][1]}.
-> 상품: 헨리허브 천연가스 현물(5년) · NYMEX 천연가스 근월물 선물({fut['period'][0]} ~ {fut['period'][1]}, EIA 공개 중단) · 뉴욕항 난방유 · 몽벨뷰 프로판 현물.
-> 예보: GFS 수치모델의 1~7일 전 예보(지난 실행 보관본) · 미국 기후예측센터(CPC) 6~10일 · 8~14일 기온 전망(위 · 보통 · 아래 확률). 실제 날씨: ERA5 재분석. 방법은 README.
+def q5_block():
+    if not q5: return "모델 비교 자료가 아직 없다.\n"
+    head = (f"같은 기간({R['q5_period'][0]} ~ {R['q5_period'][1]}, 겨울 {R['q5_n']}구간 — 비교 모델 보관본이 2024년부터라 겨울 약 2.5번):\n\n"
+            "| 모델 | 같은 방향(95% 구간) | 순위 상관 | 기울기 t | 오를 확률 모형 Brier 기술 점수(90% 구간) · AUC | 겨울 1일 · 5일 전 오차(편향 뺀 것, 같은 기간) |\n|---|---|---|---|---|---|\n")
+    rows = []
+    for m, v in sorted(q5.items(), key=lambda kv: -kv[1]["test"]["hit"]):
+        t, w = v["test"], v["walk_forward"]
+        wf = f"{w['bss'] * 100:+.1f}% ({cis(w['bss_ci90'])}) · {w['auc']:.2f}" if w else "—"
+        err = " · ".join(f2(r["mae_debiased"]) for r in R["q1_common"][m]["winter"]["rows"] if r["lead"] in (1, 5))
+        rows.append(f"| {NAME.get(m, m)} | {pc1(t['hit'])} ({ci(t['hit_ci95'])}) | {t['ic']:+.2f} | {t['t_hac']:+.2f} | {wf} | {err} |")
+    full = " · ".join(f"{NAME.get(m, m)} {pc1(v['test']['hit'])}(95% {ci(v['test']['hit_ci95'])}), Brier 기술 점수 {v['walk_forward']['bss'] * 100:+.1f}%"
+                      for m, v in R.get("q5_full_period", {}).items() if v["test"] and v["walk_forward"])
+    return head + "\n".join(rows) + "\n\n![모델 비교](q5_models.png)\n\n" + (f"5년 전체(GFS · JMA 둘만): {full}\n" if full else "")
+Q5BLOCK = q5_block()
 
-## 한 줄 결론
+md = f"""# 날씨 예보는 맞았나, 그리고 가격 오르내림을 맞혔나 — 5년 검토 v2 (내부 연구)
 
-**날씨 예보는 잘 맞았지만, 그 예보로 가격 오르내림을 「미리」 맞히지는 못했다.** 예보가 크게 바뀐 주에는 가격이 같은 쪽으로 움직인 비율이 높아(헨리허브 현물 겨울 {pc(hh['winter']['weekly']['gfs+cpc']['hit'])}, 소식이 큰 1/3 은 {pc(hh['winter']['weekly']['gfs+cpc']['hit_top_third'])}),
-날씨가 가격에 들어가는 길은 분명히 있다. 하지만 예보는 공개되는 순간 가격에 반영돼, 하루 전에 나온 예보로 다음 날 방향을 맞힌 비율은 동전 던지기와 같았다(확률 모형의 기준 대비 개선 ≈ 0).
+> 날씨예측 에이전트에서 갈라져 나온 **내부 연구**. 투자 · 거래 권유가 아니며 밖에 인용하지 않는다. 만든 날 {R['generated']} · 기간 {R['window'][0]} ~ {R['window'][1]}.
+> v2 = 금융(퀀트 · 계량) 쪽과 기상(예보 검증) 쪽 관점의 독립 검토 두 건을 반영해 다시 잰 판. v1 의 결론 일부가 바뀌었다(아래 「v1 에서 바뀐 것」).
 
-## Q1. 날씨 예보 자체는 맞았나 — 맞았다(편향만 빼면)
+## 한눈에
 
-가스 소비 지역 10곳을 가중한 「수요 도일」 하루 값으로 잰 오차(겨울 = 난방 도일, 여름 = 냉방 도일).
+| 질문 | 답 | 근거 |
+|---|---|---|
+| 날씨 예보는 맞았나 | **맞았다.** 겨울 GFS 1일 전 예보는 가장 나은 기준 예보보다 오차가 {pc(w0['rows'][0]['skill_vs_best_ref'])} 작고, 7일 전도 {pc(w0['rows'][-1]['skill_vs_best_ref'])} 작다. CPC 6~10일 전망은 RPS 기술 점수 {pc(c6['n30']['rpss'])}(추세 반영 기준으로 {pc(c6['n10']['rpss'])}) | Q1 |
+| 선물 오르내림을 미리 맞히나 | **못 맞혔다.** 구간이 열리기 전에 공개된 GFS 예보 수정으로 근월물 방향을 맞힌 비율 {pc1(P1['test']['hit'])} · 비용 뺀 연환산 샤프 {f2(P1['pnl']['sharpe_net'])} | P1(미리 정한 주 검정) |
+| 현물 오르내림을 미리 맞히나 | **맞혔다 — 하지만 사고팔 수 있는 값이 아니다.** 「다음 인도일이 지난 인도일보다 추울까」 예보로 헨리허브 현물 방향 {pc1(P2['test']['hit'])}(95% {ci(P2['test']['hit_ci95'])}), 다섯 겨울 모두 50% 위 | P2(미리 정한 주 검정) |
+| 시장은 예보를 언제 반영하나 | CPC 전망이 공개되기 **전에** 이미 움직인다(같은 내용을 하루 당겨 맞추면 선물과 뚜렷하게 같이 움직임) — 시장은 앙상블 모델이 도는 순간 반응하고, CPC 는 그 요약이다 | 탐색 |
+| 어떤 모델을 보면 적중이 오르나 | 아래 Q5 — 같은 기간 · 같은 방법으로 견준 모델별 현물 적중 | Q5 |
 
-**겨울**
-{q1_table('winter')}
+## 전문가 검토 — 무엇을 지적했고 무엇을 고쳤나
 
-**여름**
-{q1_table('summer')}
+| 지적(검토자 등급) | 쪽 | 처리 |
+|---|---|---|
+| 「ERA5」 정답이 사실 2017년에 자료가 바뀌는 묶음 — 평년과 검증 기간이 다른 자료(치명) | 기상 | **고침** — 정답을 공항 관측소(NOAA GHCN-D, 기후보고 · 도일 정산과 같은 값)로, 평년 · 3분위도 같은 관측소 1991~2020 으로 |
+| 여름 「GFS +3 도일 편향」은 예보 오차가 아니라 격자 대 지점 차이(치명) | 기상 | **고침** — 관측소 기준으로 다시 재고, 분석 시각(리드 0) 차이를 따로 적음(겨울 {f2(w0['lead0_offset'])} · 여름 {f2(s0['lead0_offset'])}). 「우리 보정이 값을 만드는 자리」라는 v1 문장은 뺐다 |
+| 기준 예보가 불공평(평년만 편향 안 뺌) · 지속성 없음(중대) | 기상 | **고침** — 평년에도 같은 30일 편향 빼기, 지속성 추가, 「가장 나은 기준보다」로 잰다 |
+| 방향 적중에 우연 기준이 없음(중대) | 기상 | **고침** — Peirce 점수(맞힌 비율 − 헛짚은 비율)로, 지속성의 점수와 나란히 |
+| CPC 확률 변환 오류(등치선 값 = 구간 아래 끝) · 추세가 점수를 부풀림(중대) | 기상 | **고침** — 구간 가운데 값 · 반대 범주 최소 3.33%(CPC 관례), 기준을 「발표 해 바로 앞 10년 3분위」로도 · 발표 달 묶음 부트스트랩 구간 · HSS · 믿음도 |
+| 「k일 전 예보」가 실제로는 실행 넷을 이어 붙인 값(중대) | 기상 | **일부** — 정의를 바로 적음(각 시각마다 24k~24k+5시간 전 실행). 실행 하나씩 다시 짜려면 실행별 보관본이 필요 — 무료로는 5년치를 못 받음 |
+| 현물에 맞지 않는 「미리 아는 신호」 — 현물은 인도일 날씨가 움직인다(치명) | 금융 | **고침** — P2 를 「D−1 예보로 본 인도일 수요 도일 변화」로(주말 묶음 인도일 포함) |
+| 시간 맞춤이 공개 시각 기준 — 시장은 모델이 도는 순간 반응(치명) | 금융 | **일부** — CPC 를 하루 당긴 「내용 기준」 검정을 탐색에 넣어 확인. 모델 실행 시각 단위 정렬은 장중 가격과 실행별 보관본이 있어야 함(무료 자료 없음) |
+| 상품 · 예보 제품이 실제 거래와 다름(근월물 · ECMWF/GEFS 앙상블 15일)(중대) | 금융 | **못 함(자료)** — 선물 공개 가격은 2024-04 에 끊김, 앙상블 보관본은 무료로 없음. Q5 에서 ECMWF 결정론 모델까지는 견줌 |
+| 다중 비교(중대) | 금융 | **고침** — 주 검정 둘을 미리 정하고, 나머지 {len(EX)}칸은 Benjamini–Hochberg 로 함께 보정 |
+| 적중률만 보고 크기를 버림(중대) | 금융 | **고침** — 회귀 기울기 · HAC(Newey–West) t · 순위 상관 · 설명력 · 비용 뺀 손익 |
+| 걸어가며 검증의 검정력 부족(중대) | 금융 | **고침** — Brier 기술 점수에 10거래일 묶음 부트스트랩 90% 구간 |
+| 빠진 요인(저장량 발표 · LNG · 위기)(중대) | 금융 | **일부** — 목요일(저장량 발표) 뺀 민감도 · 겨울별 결과. 저장량 「예상 대비」는 시장 예상치가 공개 자료가 아니라 못 넣음 |
+| 불리한 결과 빼고 보고(작음) | 금융 | **고침** — 실제 날씨 「수준」(틀린 쪽 부호)도 표에 둠 |
+| 끝 달 가짜 만기 갈아타기 · 전체 기간 표준편차로 합친 신호(작음) | 금융 | **고침** |
 
-- 그대로 쓴 GFS 는 겨울에 약간 따뜻하게(1일 전 편향 {g1w['bias']:+.2f}), 여름에 크게 덥게({g1s['bias']:+.2f}) 본다. 여름은 그대로 쓰면 평년으로 찍은 것보다도 못하지만, **지난 30일 편향만 빼도 오차가 {f2(g1s['mae'])} → {f2(g1s['mae_debiased'])} 로 줄어 평년보다 훨씬 낫다.** 날씨예측 에이전트의 지점 보정(편향 빼기)이 값을 만드는 자리가 바로 여기다.
-- CPC 범주 확률(지점별, 위 · 보통 · 아래 3분위로 채점): 6~10일 Brier 기술 점수 {c6['bss'] * 100:.0f}%(겨울 {c6['winter_bss'] * 100:.0f}%) · 가장 높게 본 범주가 맞은 비율 {pc(c6['favored_hit'])}, 8~14일 {c8['bss'] * 100:.0f}%(겨울 {c8['winter_bss'] * 100:.0f}%) · {pc(c8['favored_hit'])}. 가스 가중 신호의 방향은 {pc(R['q1_cpc_weighted']['dir_hit'])} 맞았다(연이은 날이 거의 같은 창이라 실제 표본은 훨씬 적다). 기후가 따뜻해지는 추세를 전망도 알고 있어 점수가 조금 부풀었을 수 있다.
+## Q1. 날씨 예보 자체 — 공항 관측소 기준
 
-## Q2 · Q3. 가격 방향은 맞혔나 — 헨리허브 천연가스 현물, 겨울(11~3월)
+가스 소비 지역 10곳을 가중한 하루 수요 도일(겨울 = 난방 · 여름 = 냉방)의 평균 절대 오차.
 
-![같은 방향 비율](q2_hit_rates.png)
+![예보 오차](q1_forecast_error.png)
 
-{inst_table('henry_hub_spot', 'winter')}
+**겨울** (분석 시각 차이 {f2(w0['lead0_offset'])} — 겨울 GFS 는 관측소와 거의 같은 수준에서 출발)
+{q1_rows(GFS_MODEL, 'winter')}
 
-- **하루 단위로는 예보 변화와 가격 방향이 무관**하다(약 50%). 현물은 「다음 날 인도」 가격이라 1~2주 앞 예보보다 **인도일의 실제 날씨**와 더 붙어 움직인다({pc(hh['winter']['real_delta']['hit'])}, p {pv(hh['winter']['real_delta']['p_value'])}).
-- **주 단위로 모으면 같은 방향이 뚜렷해진다**: 예보가 추운 쪽으로 바뀐 주에 오른 비율 {pc(hh['winter']['weekly']['gfs+cpc']['hit'])}(p {pv(hh['winter']['weekly']['gfs+cpc']['p_value'])}), 변화가 큰 1/3 은 {pc(hh['winter']['weekly']['gfs+cpc']['hit_top_third'])}, 가장 큰 10%({hh['winter']['weekly']['top_decile']['n']}주)는 {pc(hh['winter']['weekly']['top_decile']['hit'])}.
-- **그러나 해마다 크게 다르다** — 겨울별 CPC 주간 일치율: {" · ".join(f"{k} {pc(v['hit'])}" for k, v in byw.items() if v and v['n'] >= 10)}. 2022-23 겨울처럼 날씨보다 큰 요인(유럽 가스 위기 뒤 가격 급락 · 저장량 · LNG 수출 설비 사고)이 이기는 해에는 반대로 움직였다.
+**여름** (분석 시각 차이 {f2(s0['lead0_offset'])} — 격자가 관측소보다 더 덥게 잡는 몫. 편향 빼기가 지우는 건 주로 이것이다)
+{q1_rows(GFS_MODEL, 'summer')}
 
-![겨울별](q2_by_winter.png)
+**CPC 6~10일 · 8~14일 기온 전망**(지점별 3범주, 관측소 3분위)
 
-**확률이 맞았나(Q3)** — 「오를 확률」을 내는 모형을 앞 겨울들로 맞추고 다음 겨울에 적용:
+| 전망 | RPS 기술 점수(1991~2020 3분위) | 추세 반영 기준(앞 10년 3분위) | 가장 높게 본 범주 적중 · HSS | 검증 기간 「위」 · 「아래」 비율(1991~2020 기준) |
+|---|---|---|---|---|
+| 6~10일 | {pc(c6['n30']['rpss'])} (90% {ci(c6['n30']['ci90'])}) | {pc(c6['n10']['rpss'])} (90% {ci(c6['n10']['ci90'])}) | {pc(c6['favored_hit'])} · {f2(c6['hss'])} | {pc(c6['n30']['above_share'])} · {pc(c6['n30']['below_share'])} |
+| 8~14일 | {pc(c8['n30']['rpss'])} (90% {ci(c8['n30']['ci90'])}) | {pc(c8['n10']['rpss'])} (90% {ci(c8['n10']['ci90'])}) | {pc(c8['favored_hit'])} · {f2(c8['hss'])} | {pc(c8['n30']['above_share'])} · {pc(c8['n30']['below_share'])} |
 
-{wf_table('henry_hub_spot')}
+![CPC 믿음도](q1_cpc_reliability.png)
 
-- **미리 알 수 있는 정보(어제까지 나온 예보)로 낸 오를 확률은 「그냥 오른 비율」보다 나아지지 않았다.** 예보가 공개되자마자 가격에 들어가기 때문이다(효율적 시장과 맞는 결과).
-- 같은 주의 예보 변화를 안다고 쳐도(미리는 알 수 없음) 기준보다 몇 % 나아지는 데 그친다 — 날씨는 가격 변화의 일부만 설명한다.
+- 따뜻해진 기후 탓에 1991~2020 기준으로는 「위」가 절반 가까이 나왔다 — 추세를 반영한 기준으로 재면 점수가 몇 %p 줄지만 여전히 뚜렷하다.
+- CPC 는 **자신감이 모자란다** — 「위 65%」라고 한 창이 실제로는 80% 넘게 위였다. 확률을 보정하면 더 쓸모 있다.
 
-## 다른 상품
+## 주 검정 P1 — 선물(사고팔 수 있는 상품), 미리 아는 신호
 
-| 상품 · 철 | 주: 예보 변화 합 → 같은 방향 | 큰 1/3 | 하루 · 미리(어제 CPC) |
-|---|---|---|---|
-""" + "\n".join(
-    f"| {nm} · {'겨울' if s == 'winter' else '여름'} | {pc(R['q234'][k][s]['weekly']['gfs+cpc']['hit'])} (n {R['q234'][k][s]['weekly']['gfs+cpc']['n']}, p {pv(R['q234'][k][s]['weekly']['gfs+cpc']['p_value'])}) | {pc(R['q234'][k][s]['weekly']['gfs+cpc']['hit_top_third'])} | {pc(R['q234'][k][s]['cpc_lag']['hit'])} |"
-    for k, nm in (("henry_hub_spot", "헨리허브 현물"), ("ng_futures_front", "천연가스 선물(~2024-04)"), ("heating_oil_spot", "난방유 현물"), ("propane_spot", "프로판 현물"))
-    for s in ("winter", "summer") if R["q234"][k].get(s) and R["q234"][k][s]["weekly"].get("gfs+cpc")) + f"""
+NYMEX 천연가스 근월물(EIA 공개 {P1['period'][0]} ~ {P1['period'][1]}), 겨울, 하루 수익률 ~ 구간이 열리기 전에 공개된 GFS 가스 가중 도일 예보 수정(D−2 → D−1 발행, 대상 D ~ D+5일).
 
-- 천연가스 선물은 공개 자료가 2.5년뿐이라 표본이 적다. 난방유 · 프로판은 날씨 말고 원유 가격에 크게 끌려가 관계가 더 약하다.
+- {test_line(P1['test'])}
+- {wf_line(P1['walk_forward'])}
+- 부호대로 롱/숏(편도 비용 0.05% 가정): 거래 {P1['pnl']['trades']}번 · 이긴 날 {pc1(P1['pnl']['win_rate'])} · 연환산 샤프 비용 전 {f2(P1['pnl']['sharpe_gross'])} / 비용 뒤 {f2(P1['pnl']['sharpe_net'])}
+- 목요일(저장량 발표) 뺀 민감도: 기울기 t {R['sens_futures_no_thursday']['t_hac']:+.2f}
 
-## 그래서 우리에게 뜻하는 것
+**판정: 미리 공개된 GFS 예보로는 선물 방향을 맞히지 못했다.** 예보 수정은 공개되자마자(또는 그 전에, 모델이 도는 순간) 가격에 들어간다. 이 결론은 **하루 정산 가격 · 공개 GFS 에 대한 것**이다 — 장중에 모델 실행을 남보다 빨리 읽는 쪽(실제 트레이딩 데스크의 방식)은 이 자료로 잴 수 없다.
 
-1. **날씨 확률은 그 자체로 값이 있다** — 예보를 보정하면 평년보다 훨씬 잘 맞는다(Q1). 날씨예측 에이전트가 「날씨만 판다」는 원칙과 맞다.
-2. **「날씨로 가격 방향을 맞혀 준다」는 말은 근거가 없다** — 미리 맞히기는 동전 던지기 수준(Q3). 가격 방향 · 오를 확률을 상품으로 내면 안 되고, 낼 근거도 없다.
-3. 가격과 이어지는 건 **「예보가 크게 바뀌었다」는 소식의 크기**다(큰 주일수록 같은 방향). 정보 상품으로 쓴다면 「이번 주 가스 가중 도일 예보가 평년 대비 얼마나 바뀌었나」까지가 날씨 층이고, 그 뒤 해석은 이용자 몫이다.
-4. **우리 예보의 5년 기록은 없다** — 이번 검토는 우리가 입력으로 쓸 공개 예보(GFS · CPC)로 했다. 우리 보정값의 기록은 Forecast Watch(2026-10-14 부터)와 날씨예측 에이전트 발행부터 쌓인다.
+## 주 검정 P2 — 현물, 미리 아는 신호
+
+헨리허브 현물({P2['period'][0]} ~ {P2['period'][1]}), 겨울, 하루 변화 ~ D−1 에 낸 GFS 로 본 「새 인도일 − 지난 인도일」 수요 도일 변화(주말 묶음 인도일 평균).
+
+- {test_line(P2['test'])}
+- {wf_line(P2['walk_forward'])}
+
+![겨울별](p2_by_winter.png)
+
+**판정: 현물은 「내일(인도일) 날씨가 오늘보다 추운가」 예보로 미리 방향을 맞혔다.** 다섯 겨울 모두 50% 위. 다만 현물은 실물 가스의 다음 날 인도 가격이라 **개인이 그대로 사고팔 수 없다** — 날마다 다른 인도일의 값이라 「예측 가능」이 「투자 가능」이 아니다(검토 지적).
+
+## 탐색 — {len(EX)}칸을 함께 보정(Benjamini–Hochberg)
+
+보정 뒤에도 남는 칸(q < 0.05):
+
+| 칸 | n | 같은 방향 | 순위 상관 | 기울기 t | q |
+|---|---|---|---|---|---|
+""" + "\n".join(f"| {c['cell']} | {c['n']} | {pc1(c['hit'])} | {c['ic']:+.2f} | {c['t_hac']:+.2f} | {c['q_bh']:.3f} |" for c in sig) + f"""
+
+읽는 법: `*_same` = 같은 구간에 나온 소식(미리는 모름), `*_lag` = 구간 전에 공개(미리 앎), `cpc_content` = CPC 를 하루 당긴 것(공개 전 — 시장이 먼저 아는지), `actual_delivery` = 실제 인도일 날씨 변화(사후), `exante_*` = P2 와 같은 현물 신호를 모델마다.
+- **`_lag`(미리 아는 신호) 칸은 현물 인도일 신호 말고는 하나도 남지 않았다.**
+- `cpc_content` 가 선물에서 가장 강하다 — 시장은 CPC 가 공개되기 전에 같은 정보(앙상블 모델)로 이미 움직였다.
+- 실제 날씨 「수준」(`real_level`)은 현물에서 반대 부호가 나온다 — 추위가 「온 날」은 이미 값이 오른 뒤라서. 변화(`actual_delivery`)로 재면 같은 부호다.
+
+## Q5. 어떤 모델을 보면 적중이 오르나 — 현물 인도일 신호(P2 와 같은 방법)
+
+{Q5BLOCK}
+
+- 모델 사이 차이는 대부분 **95% 구간이 서로 겹친다** — 이 표본(겨울 2.5번)으로는 「어느 모델이 확실히 낫다」고 말할 수 없다.
+- 날씨 예보로서 더 정확한 모델이 가격 적중도 조금 높은 경향은 있지만, 가격을 움직이는 건 「누가 더 정확한가」보다 「시장이 무엇을 보고 있나」(ECMWF · GEFS 앙상블)와 「얼마나 빨리 읽나」다.
+
+## 롱/숏 · AI 에이전트에 맡기는 문제에 뜻하는 것
+
+1. **사고팔 수 있는 상품(선물)에서, 공개 예보를 하루 단위로 보고 미리 방향을 맞히는 길은 이 자료로는 보이지 않았다**(P1: 동전 던지기 · 비용 뒤 손익 ≈ 0). 「70% 적중」은 근처에도 없다.
+2. 날씨로 맞힐 수 있었던 건 **현물의 다음 날 인도분**(약 59%) — 개인이 사고팔 수 없는 값이다.
+3. 남은 가능성은 **속도**(모델 실행이 나오는 순간 장중에 반응)와 **시장이 보는 제품**(ECMWF · GEFS 앙상블 15일 가스 가중 도일)이다. 이것을 재려면 장중 선물 가격(CME 라이선스)과 앙상블 실행별 보관본(유료)이 필요하다 — 무료 공개 자료로는 여기까지가 끝이다.
+4. 에이전트에 맡기기 전에 필요한 것: 신호 하나를 미리 고정 → 실제 돈 없이 6~12개월 앞으로 기록 → 비용 뒤 손익 · 최대 손실 · 겨울마다 안정성 확인 → 사람 승인 단계 · 손실 한도 · 자동 정지. 남의 돈이나 신호 판매는 규제 영역(법률 확인 먼저). 날씨예측 에이전트(제품)와는 섞지 않는다.
+
+## v1 에서 바뀐 것
+
+- 정답: ERA5(사실은 자료가 바뀌는 묶음) → 공항 관측소. 겨울 「GFS 가 따뜻하게 본다」(−1.5)는 **정답 자료 탓**이었다(관측소 기준 거의 0).
+- 「편향 빼기로 우리 예보가 값을 만든다」 → 여름의 편향 빼기 효과는 주로 격자 대 지점 차이(분석 시각부터 있는 차이)를 지우는 것.
+- 「하루 전 예보로는 동전 던지기」 → **선물은 그렇고, 현물은 인도일 신호로 맞힌다**(59%).
+- 「주 단위 61% · 큰 주 71%」 → 다중 비교 보정 뒤 현물 주 단위는 남지 않는다(q {next((f"{c['q_bh']:.2f}" for c in EX if c['cell'] == 'henry_hub_spot/winter/weekly/cpc_same'), '—')}). 같은 구간 소식이라 미리 쓸 수도 없다.
+- 「공개되는 순간 반영」 → 공개 **전에** 반영(앙상블이 도는 순간).
 
 ## 한계
 
-- 가스 가중치 · 지점 10곳은 가정. 실제 날씨는 ERA5 격자값(공항 관측 아님).
-- 가격을 움직이는 다른 요인(주간 저장량 · LNG · 생산 · 사고)을 빼지 않았다. 하루 수익률은 서로 기대어 있어 p 값이 실제보다 작게 나올 수 있다 — 0.05 근처 숫자는 「약한 신호」로만 읽는다.
-- GFS 지난 실행은 하루 단위라 「같은 구간」 검정은 반나절쯤 흐리다(「미리」 검정은 하루 늦춰 흐림을 없앴다).
-- 현물은 주말 · 연휴 묶음 거래가 있다. 선물 근월물은 만기 갈아타는 날을 차월물 기준으로 이었다.
+- 가스 가중치 · 지점 10곳은 가정. 관측소 10곳(GHCN-D)은 실제 도일 지수 구성 지점과 다를 수 있다.
+- 「k일 전 예보」는 각 시각마다 24k~24k+5시간 전 실행을 이어 붙인 값(Open-Meteo 지난 실행) — 실제 발행된 예보 하나와 똑같지 않다.
+- 선물 공개 가격은 2.5년뿐, 장중 가격 없음, 앙상블 없음, 저장량 예상치 없음.
+- Open-Meteo 무료 API 는 비상업용 — 이 연구는 내부용. 계속 쓰려면 유료 계획이나 원천(NOAA · ECMWF)에서 직접.
 """
 open(os.path.join(REPORT, "report.md"), "w").write(md)
-print("report.md", len(md))
+print("report.md", len(md), "sig cells", len(sig))
