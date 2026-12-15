@@ -71,7 +71,13 @@ def q1_gfs():
                     n += 1; hit += np.sign(f - r["dd_norm"]) == np.sign(r["anom"])
             e, c = np.array(e), np.array(c)
             if not len(e): continue
+            # 지난 30일(대상일 기준 k일 이상 지난 것만 — 그때 이미 채점된 것)의 평균 오차를 빼고 다시 잰 MAE
+            ts = [T for T, r in OBS[OBS["season"] == s].iterrows() if fc(T.date(), k) is not None and not pd.isna(r["dd"]) and T >= pd.Timestamp(START)]
+            err = pd.Series(e, index=ts)
+            corr = [abs(v - err[(err.index < T - pd.Timedelta(days=k)) & (err.index >= T - pd.Timedelta(days=k + 30))].mean()) for T, v in err.items()]
+            corr = [x for x in corr if not np.isnan(x)]
             rows.append(dict(lead=k, n=len(e), mae=float(np.mean(abs(e))), bias=float(np.mean(e)), mae_clim=float(np.mean(abs(c))),
+                             mae_debiased=float(np.mean(corr)) if corr else None, skill_debiased=float(1 - np.mean(corr) / np.mean(abs(c))) if corr else None,
                              skill=float(1 - np.mean(abs(e)) / np.mean(abs(c))), dir_hit=float(hit / n) if n else None, dir_n=n))
         out[s] = rows
     return out
@@ -156,6 +162,11 @@ def cpc_news(D, D2, lag=0):
     if a not in SIGd or b not in SIGd: return np.nan
     return SIGd[b] - SIGd[a]
 
+def realized_delta(D, D2):
+    # 현물은 「다음 날 인도」 — 인도일(D2+1)의 실제 수요 도일 이상치 − 앞 인도일(D+1)의 것
+    a, b = OBS["anom"].get(D + pd.Timedelta(days=1)), OBS["anom"].get(D2 + pd.Timedelta(days=1))
+    return np.nan if a is None or b is None or pd.isna(a) or pd.isna(b) else b - a
+
 def realized(D, D2):
     days = pd.date_range(D + pd.Timedelta(days=1), D2)
     a = OBS["anom"].reindex(days).dropna()
@@ -174,6 +185,11 @@ def evaluate(x, y):
                 hit_top_third=float(agree[big].mean()), n_top_third=int(big.sum()),
                 spearman=float(stats.spearmanr(x, y).statistic), up_share=float(p_up))
 
+def evaluate_small(x, y):
+    m = ~(np.isnan(x) | np.isnan(y)) & (y != 0) & (x != 0)
+    x, y = x[m], y[m]
+    return dict(n=int(len(x)), hit=float(np.mean(np.sign(x) == np.sign(y)))) if len(x) else None
+
 def logistic_fit(x, y, l2=1.0):
     X = np.c_[np.ones_like(x), x]; b = np.zeros(2)
     for _ in range(50):
@@ -186,14 +202,14 @@ def auc(p, y):
     r = stats.rankdata(p); n1 = y.sum(); n0 = len(y) - n1
     return float((r[y == 1].sum() - n1 * (n1 + 1) / 2) / (n1 * n0)) if n1 and n0 else None
 
-def walk_forward(df, col):
+def walk_forward(df, col, min_train=40):
     """겨울마다: 그 앞 겨울들로 P(오름) = 로지스틱(소식) 을 맞추고 이번 겨울을 예측 → Brier · 기준(앞 겨울들의 오른 비율) 대비"""
     df = df.dropna(subset=[col, "ret"]); df = df[df["ret"] != 0].copy()
     df["up"] = (df["ret"] > 0).astype(float); df["wid"] = df["D"].map(winter_id)
     preds = []
     for s in sorted(df["wid"].unique())[1:]:
         tr, te = df[df["wid"] < s], df[df["wid"] == s]
-        if len(tr) < 40 or not len(te): continue
+        if len(tr) < min_train or not len(te): continue
         sd = tr[col].std() or 1
         b = logistic_fit(tr[col].values / sd, tr["up"].values)
         p = 1 / (1 + np.exp(-(b[0] + b[1] * te[col].values / sd)))
@@ -218,15 +234,27 @@ def q234():
         W["cpc"] = [cpc_news(a, b) for a, b in zip(W["D"], W["D2"])]
         W["cpc_lag"] = [cpc_news(a, b, lag=1) for a, b in zip(W["D"], W["D2"])]
         W["real"] = [realized(a, b) for a, b in zip(W["D"], W["D2"])]
+        W["real_delta"] = [realized_delta(a, b) for a, b in zip(W["D"], W["D2"])]
         r = {"period": [str(W["D"].min().date()), str(W["D2"].max().date())]}
         for s in ("winter", "summer"):
             X = W[W["season"] == s]
             if not len(X): continue
-            r[s] = {k: evaluate(X[k].values.astype(float), X["ret"].values) for k in ("gfs", "cpc", "real", "gfs_lag", "cpc_lag")}
+            r[s] = {k: evaluate(X[k].values.astype(float), X["ret"].values) for k in ("gfs", "cpc", "real", "real_delta", "gfs_lag", "cpc_lag")}
             # 주 단위(금요일까지): 하루 소식 합 vs 주간 변화
             wk = X.assign(week=X["D2"].dt.to_period("W-FRI")).groupby("week").agg(ret=("ret", "sum"), gfs=("gfs", "sum"), cpc=("cpc", "sum"), real=("real", "sum"), n=("ret", "size"))
             wk = wk[wk["n"] >= 3]
             r[s]["weekly"] = {k: evaluate(wk[k].values.astype(float), wk["ret"].values) for k in ("gfs", "cpc", "real")}
+            wk["combo"] = wk["gfs"] / (wk["gfs"].std() or 1) + wk["cpc"] / (wk["cpc"].std() or 1)
+            r[s]["weekly"]["gfs+cpc"] = evaluate(wk["combo"].values.astype(float), wk["ret"].values)
+            # 소식이 가장 큰 주 10% 의 방향 일치 · 겨울(해)마다 CPC 주간 일치율(한 해만 그런 건지)
+            big = wk[wk["combo"].abs() >= wk["combo"].abs().quantile(0.9)].dropna(subset=["combo"])
+            big = big[big["ret"] != 0]
+            r[s]["weekly"]["top_decile"] = dict(n=int(len(big)), hit=float((np.sign(big["combo"]) == np.sign(big["ret"])).mean())) if len(big) else None
+            wk["wid"] = [winter_id(p.end_time) if s == "winter" else str(p.end_time.year) for p in wk.index]
+            r[s]["weekly"]["by_year"] = {y: evaluate_small(g["cpc"].values.astype(float), g["ret"].values) for y, g in wk.groupby("wid")}
+            if s == "winter":
+                wkd = wk.reset_index().assign(D=lambda d: d["week"].map(lambda p: p.end_time.normalize()))
+                r[s]["weekly_walk_forward"] = {k: walk_forward(wkd, k, min_train=20) for k in ("cpc", "gfs", "combo")}
             if s == "winter":
                 r[s]["walk_forward"] = {k: walk_forward(X, k) for k in ("gfs", "cpc", "gfs_lag", "cpc_lag")}
                 both = X.assign(combo=lambda d: d["gfs"].fillna(0) / (d["gfs"].std() or 1) + d["cpc"].fillna(0) / (d["cpc"].std() or 1))
@@ -238,33 +266,51 @@ def q234():
 def charts(R):
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
-    ACC, GREY = "#4D4DCE", "#A3A1BA"
-    # 1 GFS 리드별 오차
-    g = pd.DataFrame(R["q1_gfs"]["winter"])
-    fig, ax = plt.subplots(figsize=(6.4, 3.6), dpi=160)
-    ax.plot(g["lead"], g["mae"], "-o", color=ACC, label="GFS forecast")
-    ax.plot(g["lead"], g["mae_clim"], "--", color=GREY, label="Climatology (normal)")
-    ax.set_xlabel("Lead (days before)"); ax.set_ylabel("MAE, gas-weighted HDD"); ax.set_title("Q1  Winter: how wrong was the weather forecast?")
-    ax.legend(frameon=False); fig.tight_layout(); fig.savefig(os.path.join(REPORT, "q1_gfs_mae.png")); plt.close(fig)
-    # 2 주간 소식 vs 주간 가격 변화(헨리허브 현물, 겨울)
+    ACC, ACC2, GREY = "#4D4DCE", "#D98A00", "#A3A1BA"
+    # 1 예보 오차: 그대로 · 지난 30일 편향 뺀 것 · 평년(겨울 · 여름)
+    fig, axs = plt.subplots(1, 2, figsize=(9, 3.6), dpi=160, sharey=False)
+    for ax, s, unit in zip(axs, ("winter", "summer"), ("HDD", "CDD")):
+        g = pd.DataFrame(R["q1_gfs"][s])
+        ax.plot(g["lead"], g["mae"], "-o", color=GREY, ms=4, label="GFS raw")
+        ax.plot(g["lead"], g["mae_debiased"], "-o", color=ACC, ms=4, label="GFS minus last-30-day bias")
+        ax.plot(g["lead"], g["mae_clim"], "--", color=ACC2, label="Climatology (normal)")
+        ax.set_title(f"{s.title()} ({unit})"); ax.set_xlabel("Lead (days before)"); ax.set_ylim(0, None)
+    axs[0].set_ylabel("MAE, gas-weighted degree days"); axs[0].legend(frameon=False, fontsize=8)
+    fig.suptitle("Q1  Weather forecasts were good (after removing bias)", x=0.02, ha="left"); fig.tight_layout(); fig.savefig(os.path.join(REPORT, "q1_forecast_error.png")); plt.close(fig)
+    # 2 같은 방향 비율 한눈에(헨리허브 현물, 겨울)
+    w = R["q234"]["henry_hub_spot"]["winter"]
+    items = [("Daily: GFS forecast change", w["gfs"]["hit"]), ("Daily: CPC outlook change", w["cpc"]["hit"]),
+             ("Daily: actual delivery-day weather", w["real_delta"]["hit"]), ("Weekly: GFS+CPC change", w["weekly"]["gfs+cpc"]["hit"]),
+             ("Weekly: biggest 1/3 of changes", w["weekly"]["gfs+cpc"]["hit_top_third"]), ("Ahead of time: yesterday's GFS", w["gfs_lag"]["hit"]),
+             ("Ahead of time: yesterday's CPC", w["cpc_lag"]["hit"])]
+    fig, ax = plt.subplots(figsize=(7.2, 3.8), dpi=160)
+    ys = range(len(items))[::-1]
+    ax.barh(list(ys), [v * 100 for _, v in items], color=[ACC if "Ahead" not in k else GREY for k, _ in items], height=.6)
+    ax.axvline(50, color=ACC2, ls="--", lw=1); ax.text(50.3, len(items) - .4, "coin flip", color=ACC2, fontsize=8)
+    for y, (_, v) in zip(ys, items): ax.text(v * 100 + .4, y, f"{v * 100:.0f}%", va="center", fontsize=8)
+    ax.set_yticks(list(ys)); ax.set_yticklabels([k for k, _ in items], fontsize=8); ax.set_xlim(40, 75)
+    ax.set_xlabel("Share of periods where price moved the way the weather pointed (%)")
+    ax.set_title("Q2/Q3  Henry Hub spot, winters 2021-26", loc="left"); fig.tight_layout(); fig.savefig(os.path.join(REPORT, "q2_hit_rates.png")); plt.close(fig)
+    # 3 해마다(겨울) 주간 일치율 — 한 해만 그런 건지
+    by = w["weekly"]["by_year"]
+    ks = [k for k, v in by.items() if v and v["n"] >= 10]
+    fig, ax = plt.subplots(figsize=(6.4, 3.2), dpi=160)
+    ax.bar(ks, [by[k]["hit"] * 100 for k in ks], color=ACC, width=.6)
+    ax.axhline(50, color=ACC2, ls="--", lw=1)
+    for i, k in enumerate(ks): ax.text(i, by[k]["hit"] * 100 + 1, f"{by[k]['hit'] * 100:.0f}% (n={by[k]['n']})", ha="center", fontsize=8)
+    ax.set_ylim(0, 100); ax.set_ylabel("%"); ax.set_title("Weekly CPC outlook change vs Henry Hub spot, by winter", loc="left")
+    fig.tight_layout(); fig.savefig(os.path.join(REPORT, "q2_by_winter.png")); plt.close(fig)
+    # 4 주간 산점도(GFS+CPC 합친 소식)
     W = pd.read_csv(os.path.join(PROCESSED, "windows_henry_hub_spot.csv"), parse_dates=["D", "D2"])
-    X = W[W["season"] == "winter"].assign(week=lambda d: d["D2"].dt.to_period("W-FRI")).groupby("week").agg(ret=("ret", "sum"), gfs=("gfs", "sum"), n=("ret", "size"))
-    X = X[X["n"] >= 3].dropna()
+    X = W[W["season"] == "winter"].assign(week=lambda d: d["D2"].dt.to_period("W-FRI")).groupby("week").agg(ret=("ret", "sum"), gfs=("gfs", "sum"), cpc=("cpc", "sum"), n=("ret", "size"))
+    X = X[X["n"] >= 3].dropna(); X["combo"] = X["gfs"] / X["gfs"].std() + X["cpc"] / X["cpc"].std()
     fig, ax = plt.subplots(figsize=(6.4, 4), dpi=160)
     ax.axhline(0, color=GREY, lw=.8); ax.axvline(0, color=GREY, lw=.8)
-    ax.scatter(X["gfs"], X["ret"] * 100, s=14, color=ACC, alpha=.65, edgecolor="none")
-    ax.set_xlabel("Weekly change in GFS 1-7 day forecast (gas-weighted HDD, + = colder)"); ax.set_ylabel("Henry Hub spot weekly change (%)")
-    ax.set_title("Q2  Winter weeks: forecast turned colder vs price"); fig.tight_layout(); fig.savefig(os.path.join(REPORT, "q2_weekly_scatter.png")); plt.close(fig)
-    # 3 확률 모형 신뢰도(GFS+CPC, 현물)
-    wf = R["q234"]["henry_hub_spot"]["winter"]["walk_forward"]["gfs+cpc"]
-    if wf:
-        rel = pd.DataFrame(wf["reliability"])
-        fig, ax = plt.subplots(figsize=(4.6, 4.2), dpi=160)
-        ax.plot([0.3, 0.7], [0.3, 0.7], "--", color=GREY)
-        ax.scatter(rel["p_mean"], rel["up_rate"], s=rel["n"] * 1.2, color=ACC, alpha=.7)
-        for _, r in rel.iterrows(): ax.annotate(int(r["n"]), (r["p_mean"], r["up_rate"]), fontsize=8, xytext=(4, 4), textcoords="offset points")
-        ax.set_xlim(.3, .7); ax.set_ylim(.2, .8); ax.set_xlabel("Model P(up)"); ax.set_ylabel("Share of days that went up")
-        ax.set_title("Q2/Q3  Calibration (same-window news)"); fig.tight_layout(); fig.savefig(os.path.join(REPORT, "q3_reliability.png")); plt.close(fig)
+    ax.scatter(X["combo"], X["ret"] * 100, s=16, color=ACC, alpha=.65, edgecolor="none")
+    ax.set_xlabel("Weekly forecast change, GFS+CPC (std units, + = colder)"); ax.set_ylabel("Henry Hub spot weekly change (%)")
+    ax.set_title("Winter weeks: forecast turned colder vs price", loc="left"); fig.tight_layout(); fig.savefig(os.path.join(REPORT, "q2_weekly_scatter.png")); plt.close(fig)
+    for old in ("q1_gfs_mae.png", "q3_reliability.png"):
+        if os.path.exists(os.path.join(REPORT, old)): os.remove(os.path.join(REPORT, old))
 
 if __name__ == "__main__":
     R = {"generated": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "window": [START, END]}
