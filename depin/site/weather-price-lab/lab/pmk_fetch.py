@@ -141,8 +141,8 @@ def obs(kind="H", since="2025-11-25"):
                 with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "research-client"}), timeout=180) as r: b = r.read()
                 if b.startswith(b"station"): open(p, "wb").write(b); break
             except Exception: pass
-            time.sleep(30 * (i + 1))
-        print(icao, os.path.getsize(p) if os.path.exists(p) else 0, flush=True); time.sleep(6)
+            time.sleep(120 * (i + 1))                        # IEM 은 많이 받으면 429 — 길게 쉰다
+        print(icao, os.path.getsize(p) if os.path.exists(p) else 0, flush=True); time.sleep(45)
     print("EXIT", flush=True)
 
 FC_MODELS = ["gfs_global", "ecmwf_ifs025", "icon_global", "gem_global", "jma_gsm"]
