@@ -131,13 +131,13 @@ def prob_table(V, venue):
         if not OB or not FC: continue
         dates = [d for d in OB] + [d for m in FC.values() for (d, _) in m]
         idx = pd.date_range(min(dates), max(dates), freq="D")
-        O = pd.Series({pd.Timestamp(d): v for d, v in OB.items()}).reindex(idx)
+        O = pd.Series({pd.Timestamp(d): v for d, v in OB.items()}, dtype=float).reindex(idx)
         for k in (1, 2):
             rows = g[g.k == k]
             if rows.empty: continue
             at = pd.DatetimeIndex(pd.to_datetime(rows.date))
             Fm = pd.DataFrame({m: pd.Series({pd.Timestamp(d): v for (d, kk), v in FC[m].items() if kk == k}) for m in models if m in FC}).reindex(idx)
-            Fm = Fm.reindex(columns=models)
+            Fm = Fm.reindex(columns=models).astype(float)
             Err = Fm.sub(O, axis=0)
             for w in WINS:
                 mp = MINP[w]
@@ -369,7 +369,100 @@ def write_md(out):
         ch = v["cheat"]
         if ch: L.append(f"- {v['venue']}: 「{ch['rule']}」 판정 때 계약당 {c(ch['h_mean'])}센트({ch['h_n']}개) — 같은 규칙이 고를 때는 {c(ch['d_mean'])}센트({ch['d_n']}개).")
     L += ["", "수십만 개 중 가장 좋은 것은 언제나 좋아 보인다. 그래서 판정은 미리 고른 20개만 본다.", ""]
+    ck = out.get("poly", {}).get("checks")
+    if ck:
+        L += ["## 5. 살아남은 폴리마켓 규칙 점검(돌린 뒤 — 판정은 바꾸지 않음)", "",
+              "세 개는 사실상 한 규칙이다: **전날 현지 01:00, 정산 재현 97% 이상 도시에서, 우리 확률보다 시장이 20%p 넘게 비싸게 매긴 구간에 「아니오」**.", "",
+              "| 규칙 | 판정 때 계약당 | +1센트 | +2센트 | +3센트 | +5센트 | 달마다(센트) | 가격 칸 1시간 / 3시간 | 플러스 도시 | 현지 18시까지 예보만 | 예보 없이 같은 조건 |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+        for x in ck:
+            cs = lambda k: f"{x['cost'][k]['mean'] * 100:+.1f} ({x['cost'][k]['q_lo'] * 100:+.1f})"
+            bm = " · ".join(f"{k[5:]}월 {v['mean'] * 100:+.0f}" for k, v in x["by_month"].items())
+            br = " / ".join(f"{v['mean'] * 100:+.1f}({v['n']})" for v in x["by_res"].values())
+            L.append(f"| {x['rule']} | {cs('+0')} | {cs('+1')} | {cs('+2')} | {cs('+3')} | {cs('+5')} | {bm} | {br} | {x['cities_pos']}/{x['cities']} | {x['hours18']['mean'] * 100:+.1f} ({x['hours18']['q_lo'] * 100:+.1f}) | {x['no_forecast']['mean'] * 100:+.1f}({x['no_forecast']['n']}) |")
+        x0 = ck[0]
+        L += ["", "괄호 = 한쪽 하한(0.25%). +n센트 = 사는 값을 그만큼 더 비싸게 쳤을 때.", "",
+              f"- 이 구간들에 시장은 평균 {x0['p_mkt']:.0%}, 우리는 {x0['p_ours']:.0%} 를 매겼고 실제로 일어난 것은 {x0['p_hit']:.0%} — 시장은 비싸게, 우리는 너무 낮게 봤다. 방향만 우리가 맞았다.",
+              "- 묵은 가격(3시간 칸) 탓이 아니다: 1시간 칸 기간에도 비슷하다. 늦게 공개된 예보 탓도 아니다: 현지 18시까지 예보만 써도 같다.",
+              "- 예보 없이 같은 조건(전날 · 같은 도시 · 아니오)만으로는 판정 때 +1 ~ +2센트 — 나머지는 예보에서 온다."]
+        ls = out["poly"].get("live_spread") or {}
+        if ls.get("n"):
+            L.append(f"- **실제로 살 수 있는 값은 확인 못 함**: 가격 기록은 한 값뿐이다. {ls['at']} 에 열린 섭씨 묶음 {ls['events']}개 중 가운데 값 30~50센트 구간 {ls['n']}개의 매수 · 매도 차는 가운데 {ls['spread_median'] * 100:.0f}센트 · 넓은 쪽(75%) {ls['spread_p75'] * 100:.0f}센트, 호가 물량 가운데 ${ls['liq_median']:,.0f}. "
+                     "반 차만큼 더 비싸게 사면 +1.5 ~ +3센트, 거래 수수료(날씨 시장 받는 쪽 요율 1%)까지 더하면 +2 ~ +3센트 칸이 현실에 가깝다 — 평균은 남지만 엄격한 하한은 0 언저리다. 전날 새벽 1시의 호가는 이보다 얇을 수 있다.")
+        L += ["- 그래서 이것은 **「찾았다」가 아니라 「앞으로 실제 호가로 확인할 첫 후보」**다. 확인은 판정 뒤 기간(12/16~)에 실제 매수 · 매도 호가와 물량을 기록하며 같은 규칙을 종이로만 따라가 본다.", ""]
     open(os.path.join(REPORT, "swarm.md"), "w").write("\n".join(L) + "\n")
+
+# ───────────────────────── 살아남은 규칙 점검(돌린 뒤 — 판정은 바꾸지 않는다) ─────────────────────────
+def _hours_capped_fc(icao, hmax=18):
+    """하루 최고를 현지 0~18시로만 — 이 시각 값의 실행은 A(전날 01:00) 전에 반드시 공개돼 있다"""
+    import pmk_analyze as PA, pmk_fetch as PF
+    out = {}
+    for m in PF.FC_MODELS:
+        p = os.path.join(PA.O, "fc", m, icao + ".json")
+        if not os.path.exists(p): continue
+        j = json.load(open(p))
+        if "hourly" not in j: continue
+        h = pd.DataFrame(j["hourly"]); t = pd.to_datetime(h["time"]); h["d"] = t.dt.date; h = h[t.dt.hour <= hmax]
+        for k in (1, 2):
+            c = f"temperature_2m_previous_day{k}"
+            if c not in h: continue
+            g = h.groupby("d")[c].agg(["max", "count"]); g = g[g["count"] >= 15]
+            for d, r in g.iterrows(): out.setdefault(m, {})[(d, k)] = float(r["max"])
+    return out
+
+def _live_spread():
+    """지금 열린 섭씨 묶음의 매수 · 매도 호가 차(한 번 찍은 값 — 시각에 따라 다르다)"""
+    import pmk_fetch as PF, re, statistics as st
+    ev, cur = [], None
+    for _ in range(6):
+        j = PF.get("https://gamma-api.polymarket.com/events/keyset?limit=100&closed=false&tag_slug=weather&order=endDate&ascending=false" + (f"&after_cursor={cur}" if cur else ""))
+        ev += j.get("events", []); cur = j.get("next_cursor")
+        if not cur: break
+    ev = [e for e in ev if "Highest temperature in" in e.get("title", "") and any("°C" in (m.get("groupItemTitle") or "") for m in e["markets"]) and not re.search("Seoul|Incheon|Busan|Hong Kong", e["title"])]
+    rows = [((m.get("bestBid") or 0.0), m["bestAsk"], m.get("liquidityClob") or 0, m.get("feeType"), m.get("feeSchedule")) for e in ev for m in e["markets"] if m.get("bestAsk") is not None]
+    sel = [r for r in rows if 0.3 <= (r[0] + r[1]) / 2 < 0.5]
+    sp = sorted(r[1] - r[0] for r in sel)
+    return dict(at=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), events=len(ev), n=len(sel), spread_median=st.median(sp) if sp else None,
+                spread_p75=sp[int(0.75 * len(sp))] if sp else None, liq_median=st.median(r[2] for r in sel) if sel else None,
+                fee=next((dict(type=r[3], schedule=r[4]) for r in rows if r[3]), None))
+
+def check_poly():
+    out = json.load(open(os.path.join(REPORT, "swarm.json")))
+    names = [r["rule"] for r in out["poly"]["top"] if r["verdict"] == "살아남음"]
+    if not names: return
+    V = pickle.load(open(os.path.join(SW, "poly.pkl"), "rb")); C = Ctx(V, "poly"); keys, MU, SD = prob_table(V, "poly")
+    V2 = dict(V); V2["fc"] = {i: _hours_capped_fc(i) for i in V["fc"]}; k2, MU2, SD2 = prob_table(V2, "poly")
+    St = pd.read_pickle(os.path.join(SW, "poly_strategies.pkl"))
+    top = St[St.dn >= MIN_DISC].sort_values("dtst", ascending=False).head(TOPK)
+    res = pd.read_csv(os.path.join(REPORT, "pmk_events.csv"))[["icao", "date", "tag", "res_h"]]
+    E = C.E.assign(ds=C.E.date.astype(str)).merge(res.rename(columns={"icao": "site", "date": "ds"}), on=["site", "ds", "tag"], how="left").set_index("eid")
+    chk = []
+    for _, r in top.iterrows():
+        if describe(r, "poly") not in names: continue
+        T = materialize(C, keys, MU, SD, r); H = T[T.hold]
+        # 같은 줄을 다시 골라 도시 · 가격 칸 길이를 붙인다(쓸기와 같은 조건)
+        j = keys.index((r["src"], int(r["W"]))); P = C.probs(MU[:, j], SD[:, j] * r["s"]); ok = ~np.isnan(P)
+        side = r["side"]; e = np.where(ok, ((1 - P) - C.buy_n) if side == "아니오" else (P - C.buy_y), -np.inf)
+        m = C.filt[r["filt"]] & (C.time == "AB".index(r["time"])) & np.isin(C.band, BANDSETS[r["band"]]) & (e >= r["th"]) & ok & C.hold
+        X = pd.DataFrame(dict(eid=C.ev[m], pnl=C.pnl[side][m], P=P[m], mid=C.B.mid.to_numpy()[m], y=C.y[m]))
+        X = X.join(E[["city", "res_h"]], on="eid")
+        assert len(X) == len(H)
+        T2 = materialize(C, k2, MU2, SD2, r); H2 = T2[T2.hold]
+        base = St[(St.src == "예보 없음") & (St.time == r["time"]) & (St.side == side) & (St.band == r["band"]) & (St.filt == r["filt"])].iloc[0]
+        bycity = X.groupby("city").pnl.agg(["size", "mean"])
+        chk.append(dict(rule=describe(r, "poly"),
+                        cost={f"+{int(c * 100)}": dict(mean=float(H.pnl.mean() - c), q_lo=boot_q(H.assign(pnl=H.pnl - c), [ALPHA_Q])[0]) for c in (0.0, 0.01, 0.02, 0.03, 0.05)},
+                        by_month={k: dict(n=int(len(g)), mean=float(g.pnl.mean())) for k, g in H.groupby(H.date.astype(str).str[:7])},
+                        by_res={f"{k:g}": dict(n=int(len(g)), mean=float(g.pnl.mean())) for k, g in X.groupby("res_h")},
+                        cities=int(len(bycity)), cities_pos=int((bycity["mean"] > 0).sum()),
+                        top_city=dict(city=str(bycity["size"].idxmax()), n=int(bycity["size"].max())),
+                        p_ours=float(X.P.mean()), p_mkt=float(X.mid.mean()), p_hit=float(X.y.mean()),
+                        hours18=dict(n=int(len(H2)), mean=float(H2.pnl.mean()), q_lo=boot_q(H2, [ALPHA_Q])[0]),
+                        no_forecast=dict(n=int(base.hn), mean=float(base.hmean))))
+    out["poly"]["checks"] = chk
+    try: out["poly"]["live_spread"] = _live_spread()
+    except Exception as ex: out["poly"]["live_spread"] = dict(error=str(ex)[:120])
+    json.dump(out, open(os.path.join(REPORT, "swarm.json"), "w"), indent=1, ensure_ascii=False, default=lambda o: o.item() if hasattr(o, "item") else str(o))
+    write_md(out)
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "run"
@@ -389,3 +482,6 @@ if __name__ == "__main__":
         json.dump(out, open(os.path.join(REPORT, "swarm.json"), "w"), indent=1, ensure_ascii=False, default=lambda o: o.item() if hasattr(o, "item") else str(o))
         pd.DataFrame(tops).to_csv(os.path.join(REPORT, "swarm_top.csv"), index=False)
         write_md(out)
+        if "poly" in out: check_poly()
+    elif cmd == "check":
+        check_poly()
