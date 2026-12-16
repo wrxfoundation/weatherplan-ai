@@ -3,7 +3,7 @@
    미국 밖 도시는 미국 기상청 지점 예보 같은 강한 공개 예보가 없고 참여자도 적을 수 있다 — 거기서도 시장이 이기는지 잰다.
 한국 도시(서울 · 인천 · 부산 등) 계약은 받지 않는다(날씨예측 에이전트 절대 규칙 6 — 어느 지역판에서도 한국 도시 계약 확률을 내지 않음).
    python3 lab/pmk_fetch.py events   → .cache/polymarket/events.jsonl(닫힌 「Highest/Lowest temperature in …」 묶음)"""
-import os, sys, json, time, re, gzip, urllib.request, urllib.parse
+import os, sys, json, time, re, gzip, urllib.request, urllib.parse, datetime as dt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from config import CACHE
 
@@ -126,6 +126,28 @@ def prices(kind="H", since="2026-01-15"):
     with ThreadPoolExecutor(4) as ex:
         for i, n in enumerate(ex.map(one, toks)):
             if i % 500 == 0: print(i, n, flush=True)
+    print("EXIT", flush=True)
+
+def prices3h(kind="H", since="2026-01-15", workers=4):
+    """시간별 가격이 빈 구간(대략 한 달 넘은 시장 — 보관소가 시간 칸을 지움)을 3시간 칸으로 다시 받음.
+    창 = 대상일 3일 전 00 UTC ~ 다음 날 00 UTC(15일 한도 안). 칸마다 resolution_seconds 가 같이 온다."""
+    from concurrent.futures import ThreadPoolExecutor
+    st = stations(kind, since); ev = [e for e in load_events(kind) if str(e["date"]) >= since and e["icao"] in st]
+    d = os.path.join(O, "prices"); job = []
+    for e in ev:
+        a = int(dt.datetime.combine(e["date"] - dt.timedelta(days=3), dt.time(0), tzinfo=dt.timezone.utc).timestamp()); b = a + 4 * 86400
+        for x in e["markets"]:
+            p = os.path.join(d, x["token"][-24:] + ".json")
+            if os.path.exists(p) and os.path.getsize(p) > 2: continue
+            job.append((x["token"], a, b, p))
+    print("events", len(ev), "tokens to refill", len(job), flush=True)
+    def one(t):
+        tok, a, b, p = t
+        j = get(f"https://data-api.polymarket.com/v2/prices-history?tokenId={tok}&start={a}&end={b}&bucketSeconds=10800")
+        json.dump(j.get("data", []), open(p, "w")); return len(j.get("data", []))
+    with ThreadPoolExecutor(workers) as ex:
+        for i, n in enumerate(ex.map(one, job)):
+            if i % 1000 == 0: print(i, n, flush=True)
     print("EXIT", flush=True)
 
 def obs(kind="H", since="2025-11-25"):

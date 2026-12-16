@@ -10,6 +10,9 @@
   시장 확률: 비교 시각 전에 끝난 시간 칸의 가격(체결가 기준 한 값 — 호가가 없다), 구간 합이 1 이 되게 나눔(모든 구간에 값이 있을 때만).
   주 판정: B 시점 여러 범주 Brier 차(우리 − 시장)의 날짜 묶음 부트스트랩 90% 구간. 전부 0 아래 = 우리 우위 · 전부 0 위 = 시장 우위 · 걸치면 가름 못 함.
   매매 흉내(참고): 호가가 없어 가격 ±1센트에 산다고 가정, 수수료 0. 실제 체결 가능성 · 물량은 모른다.
+  12/16 돌린 뒤 바꾼 것(자료 문제 — 모형 · 판정 기준은 그대로): 가격 보관소가 대략 한 달 넘은 시장의 시간 칸을 지워서
+    첫 판은 11/16 이후 30일만 남았다. 지워진 시장은 3시간 칸(pmk_fetch.prices3h)으로 다시 받고, 「비교 시각 전에 끝난 칸」을
+    칸 길이(resolution_seconds)로 따진다. 3시간 칸은 시장 값이 최대 3시간 묵는다 — 시장에 불리한 쪽(우리에게 유리)이다.
    python3 lab/pmk_analyze.py → report/pmk.md · pmk.json · pmk_events.csv"""
 import os, sys, json, math, re, datetime as dt
 from zoneinfo import ZoneInfo
@@ -86,13 +89,13 @@ def blend_sd(OB, MM, D, k, window=45):
     if len(errs) < 15: return None
     return max(SD_FLOOR, float(np.sqrt(np.mean(np.square(errs)))))
 
-def price_at(tok, ts):
+def price_at(tok, ts, res=False):
     p = os.path.join(O, "prices", tok[-24:] + ".json")
     if not os.path.exists(p): return None
-    best = None
+    best = r = None
     for c in json.load(open(p)):
-        if c["timestamp"] + 3600 <= ts: best = c["price"]      # 비교 시각 전에 끝난 칸만
-    return best
+        if c["timestamp"] + (c.get("resolution_seconds") or 0) <= ts and c.get("resolution_seconds"): best, r = c["price"], c["resolution_seconds"]   # 비교 시각 전에 끝난 칸만
+    return (best, r) if res else best
 
 def run():
     ev = [e for e in F.load_events("H") if e["date"] >= START]
@@ -112,14 +115,16 @@ def run():
                 ts = int(dt.datetime.combine(day, dt.time(1), tzinfo=z).timestamp())
                 r = our_prob(OB, MM, D, k); sd = blend_sd(OB, MM, D, k) if r else None
                 if not (r and sd): continue
-                px = [price_at(x["token"], ts) for x in mk]
-                if any(p is None for p in px) or sum(px) <= 0: continue
+                pr = [price_at(x["token"], ts, True) for x in mk]
+                if any(p is None or p[0] is None for p in pr): continue
+                px = [p[0] for p in pr]; res = max(p[1] for p in pr)
+                if sum(px) <= 0: continue
                 zm = sum(px); mkt = [p / zm for p in px]
                 ours = [bracket_p(r[0], sd, x["lo"], x["hi"]) for x in mk]; zo = sum(ours); ours = [p / zo for p in ours]
                 y = [1.0 if i == win else 0.0 for i in range(len(mk))]
                 bs = lambda P: sum((a - b) ** 2 for a, b in zip(P, y)); lg = lambda P: -math.log(max(0.01, P[win]))
                 mix = [(a + b) / 2 for a, b in zip(ours, mkt)]
-                rows.append(dict(icao=icao, city=e["city"], region=REGION(icao), rule=e["rule"], date=str(D), tag=tag, n_br=len(mk), sum_px=zm, volume=e["volume"],
+                rows.append(dict(icao=icao, city=e["city"], region=REGION(icao), rule=e["rule"], date=str(D), tag=tag, n_br=len(mk), sum_px=zm, volume=e["volume"], res_h=res / 3600,
                                  brier_ours=bs(ours), brier_mkt=bs(mkt), brier_mix=bs(mix), log_ours=lg(ours), log_mkt=lg(mkt),
                                  p_win_ours=ours[win], p_win_mkt=mkt[win], mu=r[0], sd=sd, obs=tb, truth_ok=truth_ok, models=r[1]))
                 for i, x in enumerate(mk):
@@ -138,6 +143,50 @@ def summarize(X):
                 p_win_ours=float(X.p_win_ours.mean()), p_win_mkt=float(X.p_win_mkt.mean()), better=float((X.d < 0).mean()),
                 verdict=("우리 우위" if ci and ci[1] < 0 else ("시장 우위" if ci and ci[0] > 0 else "가름 못 함")))
 
+def write_md(out):
+    """report/pmk.md — 숫자는 pmk.json 에서만"""
+    f = lambda x, n=3: "—" if x is None else f"{x:.{n}f}"
+    ci = lambda c, n=3: "—" if not c else f"[{c[0]:+.{n}f}, {c[1]:+.{n}f}]"
+    TAG = {"A": "A 전날 현지 01:00", "B": "B 당일 현지 01:00"}
+    RULE = {"wu": "웨더언더그라운드(~8/23)", "noaa": "NOAA 시계열(8/24~10/22)", "metar": "METAR(10/23~)"}
+    row = lambda name, o: (f"| {name} | {o['n']} | {o['days']} | {o['cities']} | {f(o['brier_ours'])} | {f(o['brier_mkt'])} | {ci(o['d_ci90'])} | "
+                           f"{o['p_win_ours']:.0%} / {o['p_win_mkt']:.0%} | {o['better']:.0%} | {o['verdict']} |")
+    H = ["| 묶음 | 날·도시 | 날 수 | 도시 | Brier 우리 | Brier 시장 | 차이 90% 구간 | 맞는 구간에 건 확률 우리 / 시장 | 우리가 나은 날 | 판정 |", "|---|---|---|---|---|---|---|---|---|---|"]
+    L = ["# 폴리마켓 미국 밖 도시 최고기온 시장 vs 우리 확률", "",
+         "> 내부 연구 — 투자 권유 아님 · 대외 인용 금지 · 날씨예측 에이전트(제품)와 섞지 않음. 한국 거주자의 예측시장 이용 · 그에 대한 조언은 법적 문제가 있을 수 있다(2026-08 방심위 폴리마켓 접속 차단). 한국 도시는 뺐다.", "",
+         "만든 법: `lab/pmk_fetch.py`(시장 · 가격 · 관측 · 예보) · `lab/pmk_analyze.py`(이 문서 · `pmk.json` · `pmk_events.csv`). 규칙은 `pmk_analyze.py` 머리말 — 시장 가격을 보기 전에 정했다(가격 칸 길이만 돌린 뒤 바꿈, 머리말에 적음).", "",
+         f"정산값과 METAR 로 다시 계산한 최고의 일치(B): " + " · ".join(f"{RULE.get(k, k)} {v:.0%}" for k, v in out["truth_match"].items()), "",
+         "## 1. 주 판정 — 확률 점수(낮을수록 좋다)", ""] + H
+    for tag in ("A", "B"):
+        if tag in out: L.append(row(TAG[tag], out[tag]) + f" ")
+    L += ["", f"차이 = 우리 − 시장(양수면 시장이 낫다). 구간은 날짜 묶음 부트스트랩. 우리 예보 평균 오차(B) {out['B']['mae_ours']:.2f}°C · A {out['A']['mae_ours']:.2f}°C.", "",
+          "## 2. 나눠 보기(B 시점)", "", "**지역**", ""] + H
+    for k, v in out["B"]["by_region"].items(): L.append(row(k, v))
+    L += ["", "**정산 규칙 시기**", ""] + H
+    for k, v in out["B"]["by_rule"].items(): L.append(row(RULE.get(k, k), v))
+    L += ["", "**가격 칸 길이**(1시간 = 최근 한 달 · 3시간 = 그 전)", ""] + H
+    for k, v in out["B"]["by_res"].items(): L.append(row(f"{k}시간", v))
+    L += ["", "**시장 거래량 세 등분**(돌린 뒤 덧붙인 탐색 — 판정 아님. 「덜 보는 시장이면 틈이 있나」)", ""] + H
+    for k, v in out["B"]["by_volume"].items(): L.append(row(k, v))
+    L += ["", "**도시별**(B · 날 수 순)", "", "| 도시 | 날 | Brier 우리 | Brier 시장 | 거래량 가운데($) |", "|---|---|---|---|---|"]
+    for k, v in sorted(out["B"]["by_city"].items(), key=lambda kv: -kv[1]["n"]):
+        L.append(f"| {k} | {v['n']} | {f(v['brier_ours'])} | {f(v['brier_mkt'])} | {v['volume']:,.0f} |")
+    L += ["", "## 3. 시장 쪽 점검", "", "**가격대별 실제 적중**(B · 구간 하나하나)", "", "| 가격대 | 구간 수 | 가격 평균 | 실제 적중 |", "|---|---|---|---|"]
+    for r in out["B"]["calib"]: L.append(f"| {r['bin']} | {r['n']} | {r['price']:.3f} | {r['hit']:.3f} |")
+    L += ["", "**시장 가격에 우리 확률을 섞으면 나아지나**(앞 절반에서 비중을 고르고 뒤 절반에서 채점)", "",
+          "| 시점 | 고른 기간 | 채점 기간 | 고른 비중 | 채점 Brier 시장만 | 고른 비중 | 기울기(우리−시장 → 결과−시장) |", "|---|---|---|---|---|---|---|"]
+    for tag in ("A", "B"):
+        q = out[tag]["pool"]
+        L.append(f"| {TAG[tag]} | {q['train'][0]} ~ {q['train'][1]} | {q['test'][0]} ~ {q['test'][1]} | {float(q['w_best']):.2f} | {q['test_brier_mkt']:.4f} | {q['test_brier_wbest']:.4f} | {q['slope']:+.3f} |")
+    L += ["", "기울기가 0 보다 크면 「우리가 시장과 다르게 볼 때 결과가 우리 쪽으로 기운다」. 0 이하면 다르게 본 만큼 시장이 맞았다.", "",
+          "## 4. 매매 흉내(참고 — 호가 없음 · 가격 ±1센트 · 수수료 0)", "", "| 시점 | θ | 계약 | 날 | 이긴 비율 | 계약당 손익($) | 90% 구간 | 투입 대비 |", "|---|---|---|---|---|---|---|---|"]
+    for tag in ("A", "B"):
+        for th in (0.05, 0.10):
+            t = out[tag].get(f"trades_{th}")
+            if t: L.append(f"| {TAG[tag]} | {th:.2f} | {t['n']} | {t['days']} | {t['win']:.0%} | {t['pnl']:+.3f} | {ci(t['ci90'])} | {t['roi']:+.1%} |")
+    L += ["", "가격 한 값(체결 기준)만 있어 실제로 그 값에 살 수 있었는지 · 몇 계약까지인지는 모른다. 플러스여도 판정 근거가 아니다.", ""]
+    open(os.path.join(REPORT, "pmk.md"), "w").write("\n".join(L) + "\n")
+
 if __name__ == "__main__":
     R, T, K = run()
     R.to_csv(os.path.join(REPORT, "pmk_events.csv"), index=False, float_format="%.4f")
@@ -149,6 +198,10 @@ if __name__ == "__main__":
         o["period"] = [X.date.min(), X.date.max()]
         o["by_region"] = {k: summarize(g) for k, g in X.groupby("region")}
         o["by_rule"] = {k: summarize(g) for k, g in X.groupby("rule")}
+        o["by_res"] = {f"{k:g}": summarize(g) for k, g in X.groupby("res_h")}
+        vq = X.volume.quantile([1 / 3, 2 / 3]).tolist()
+        vb = X.volume.apply(lambda v: f"적음(<${vq[0]:,.0f})" if v < vq[0] else (f"중간" if v < vq[1] else f"많음(≥${vq[1]:,.0f})"))
+        o["by_volume"] = {k: summarize(g) for k, g in X.groupby(vb)}
         o["by_city"] = {k: dict(n=int(len(g)), brier_ours=float(g.brier_ours.mean()), brier_mkt=float(g.brier_mkt.mean()), volume=float(g.volume.median()))
                         for k, g in X.groupby("city")}
         o["mae_ours"] = float((X.mu - X.obs).abs().mean())
@@ -166,6 +219,7 @@ if __name__ == "__main__":
             o[f"trades_{th}"] = None if tt.empty else dict(n=int(len(tt)), days=int(tt.date.nunique()), win=float((tt.pnl > 0).mean()),
                                                             pnl=float(tt.pnl.mean()), ci90=boot(tt, "pnl"), roi=float(tt.pnl.sum() / tt.price.sum()))
     json.dump(out, open(os.path.join(REPORT, "pmk.json"), "w"), indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))
+    write_md(out)
     print("truth match", out["truth_match"])
     for tag in ("A", "B"):
         o = out.get(tag)
