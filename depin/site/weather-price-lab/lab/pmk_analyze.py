@@ -185,6 +185,30 @@ def write_md(out):
             t = out[tag].get(f"trades_{th}")
             if t: L.append(f"| {TAG[tag]} | {th:.2f} | {t['n']} | {t['days']} | {t['win']:.0%} | {t['pnl']:+.3f} | {ci(t['ci90'])} | {t['roi']:+.1%} |")
     L += ["", "가격 한 값(체결 기준)만 있어 실제로 그 값에 살 수 있었는지 · 몇 계약까지인지는 모른다. 플러스여도 판정 근거가 아니다.", ""]
+    x = out.get("explore")
+    if x:
+        L += ["## 5. 돌린 뒤 찾은 것(탐색 — 판정 아님 · 앞으로 열리는 도시로만 확인 가능)", "",
+              "**도시가 열린 지 며칠째인가**(도시별 첫 대상일 기준)", ""] + H
+        for tag in ("A", "B"):
+            for k, v in out[tag]["by_age"].items(): L.append(row(f"{TAG[tag][:1]} · {k}", v))
+        L += ["", "| 시점 | θ | " + " | ".join(out["A"]["trades_by_age_0.05"].keys()) + " |", "|---|---|" + "---|" * len(out["A"]["trades_by_age_0.05"])]
+        for tag in ("A", "B"):
+            for th in (0.05, 0.10):
+                d = out[tag][f"trades_by_age_{th}"]
+                L.append(f"| {TAG[tag][:1]} | {th:.2f} | " + " | ".join(f"{v['pnl'] * 100:+.1f}센트 ({v['n']}) {ci([c * 100 for c in v['ci90']], 1) if v['ci90'] else ''}" for v in d.values()) + " |")
+        L += ["", "**달별 매매 흉내(θ 0.05 · 계약당 센트)**", "", "| 시점 | " + " | ".join(m[5:] for m in out["A"]["trades_by_month_0.05"]) + " |", "|---|" + "---|" * len(out["A"]["trades_by_month_0.05"])]
+        for tag in ("A", "B"):
+            d = out[tag]["trades_by_month_0.05"]; L.append(f"| {TAG[tag][:1]} | " + " | ".join(f"{v['pnl'] * 100:+.1f}" for v in d.values()) + " |")
+        tb = x["truth_by_city"]
+        L += ["", "**공개 METAR 로 정산 구간을 다시 만들 수 있나**(B · 도시별 일치율, 낮은 순 6)", "",
+              " · ".join(f"{k} {v:.0%}" for k, v in list(tb.items())[:6]) + f" … 97% 이상 {sum(v >= 0.97 for v in tb.values())}개 도시 / {len(tb)}", ""]
+    L += ["## 6. 읽는 법", "",
+          "- 주 판정: 시점 둘 · 지역 넷 · 정산 규칙 시기 셋 · 도시 하나하나 모두 시장이 낫다. 차이는 칼시(B 0.15)보다 작지만(0.06) 시기가 갈수록 커진다(웨더언더그라운드 시기 → METAR 시기).",
+          "- 「덜 보는 시장」 가정은 맞지 않았다 — 거래량이 적은 묶음에서 시장이 오히려 더 앞선다(대개 날씨가 고른 도시).",
+          f"- A 시점 매매 흉내의 작은 플러스는 예보 없이 「5~35센트 구간에 아니오」만 사도 비슷하게 나온다(A {out['A']['longshot_no']['pnl'] * 100:+.1f}센트 · B {out['B']['longshot_no']['pnl'] * 100:+.1f}센트) — 날씨 정보가 아니라 싼 구간이 조금 비싸게 매겨지는 시장 버릇이고, 호가 없이 ±1센트로 가정한 값이라 실제 스프레드에 먹힐 크기다.",
+          "- 정산 재현율이 97% 이상인 도시만 봐도 시장이 낫다 → 우리 정답 자료의 어긋남 탓이 아니다.",
+          "- 남는 흔적은 「도시가 처음 열린 한 달」뿐이고 거의 다 2~5월(거래소 날씨 시장이 막 커지던 때)에 열린 도시다. 그 뒤 새로 열린 도시는 정저우(8월) 하나라 지금도 창이 있는지는 모른다.",
+          "  돌린 뒤 찾은 무늬라 판정이 아니다. 확인하려면 규칙을 먼저 적고, 앞으로 새로 열리는 도시에서 호가(매수 · 매도)까지 기록해야 한다.", ""]
     open(os.path.join(REPORT, "pmk.md"), "w").write("\n".join(L) + "\n")
 
 if __name__ == "__main__":
@@ -218,6 +242,27 @@ if __name__ == "__main__":
             tt = T[(T.tag == tag) & (T.th == th)] if not T.empty else T
             o[f"trades_{th}"] = None if tt.empty else dict(n=int(len(tt)), days=int(tt.date.nunique()), win=float((tt.pnl > 0).mean()),
                                                             pnl=float(tt.pnl.mean()), ci90=boot(tt, "pnl"), roi=float(tt.pnl.sum() / tt.price.sum()))
+    # 돌린 뒤 덧붙인 탐색(판정 아님) — 도시가 열린 지 며칠째인가 · 달별 매매 · 정산값 재현율
+    first = {}
+    for e in F.load_events("H"): first[e["city"]] = min(first.get(e["city"], e["date"]), e["date"])   # 도시 기준(파리 · 카라치는 중간에 공항이 바뀜)
+    city = R.drop_duplicates("icao").set_index("icao").city.to_dict()
+    age = lambda D: (pd.to_datetime(D.date) - pd.to_datetime(D.icao.map(lambda i: str(first[city[i]])))).dt.days
+    AB = [-1, 30, 60, 120, 10000]; AL = ["열린 지 30일 안", "31~60일", "61~120일", "120일 넘음"]
+    R["age"] = age(R)
+    if not T.empty: T["age"] = age(T)
+    X = R[R.tag == "B"]; tc = X[X.truth_ok.notna()].groupby("city").truth_ok.mean()
+    out["explore"] = dict(first_listed={k: str(v) for k, v in sorted(first.items(), key=lambda kv: kv[1])},
+                          truth_by_city={k: float(v) for k, v in tc.sort_values().items()})
+    for tag in ("A", "B"):
+        X = R[R.tag == tag]; o = out[tag]
+        o["by_age"] = {l: summarize(g) for l, g in X.groupby(pd.cut(X.age, AB, labels=AL), observed=True)}
+        for th in (0.05, 0.10):
+            tt = T[(T.tag == tag) & (T.th == th)]
+            o[f"trades_by_age_{th}"] = {l: dict(n=int(len(g)), pnl=float(g.pnl.mean()), ci90=boot(g, "pnl")) for l, g in tt.groupby(pd.cut(tt.age, AB, labels=AL), observed=True)}
+            o[f"trades_by_month_{th}"] = {m: dict(n=int(len(g)), pnl=float(g.pnl.mean())) for m, g in tt.groupby(tt.date.str[:7])}
+        k = K[(K.tag == tag) & (K.px > 0.05) & (K.px <= 0.35)].copy(); k["pnl"] = (1 - k.y) - np.minimum(0.99, 1 - k.px + 0.01)   # 예보 없이 「싼 구간에 아니오」
+        o["longshot_no"] = dict(n=int(len(k)), pnl=float(k.pnl.mean()), ci90=boot(k, "pnl"),
+                                by_month={m: float(g.pnl.mean()) for m, g in k.groupby(k.date.str[:7])})
     json.dump(out, open(os.path.join(REPORT, "pmk.json"), "w"), indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))
     write_md(out)
     print("truth match", out["truth_match"])
