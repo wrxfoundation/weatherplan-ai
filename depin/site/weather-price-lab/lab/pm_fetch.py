@@ -27,13 +27,17 @@ SERIES = list(STATIONS)
 HIST_SERIES = ["KXHIGHNY", "KXHIGHCHI"]      # 과거 자료(2026-10-16 이전)는 호출이 무거워 두 도시만
 UA = {"User-Agent": "weather-price-lab/0.1 (research)", "Accept": "application/json"}
 
-def get(url, tries=8):
+def get(url, tries=12):
+    """서버가 알려 주는 남은 몫 · 다시 채워지는 시각(x-ratelimit-*)만큼만 기다린다 — 막혀도 대기를 늘리지 않는다"""
     for k in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
-                time.sleep(1.1); return json.loads(r.read())
+                rem, cost, reset = (float(r.headers.get(h) or d) for h, d in (("x-ratelimit-remaining", 600), ("x-ratelimit-cost", 10), ("x-ratelimit-reset", 1)))
+                data = json.loads(r.read())
+                if rem < 2 * cost: time.sleep(reset + 0.3)
+                return data
         except urllib.error.HTTPError as e:
-            if e.code == 429: time.sleep(5 * (k + 1)); continue
+            if e.code == 429: time.sleep(float(e.headers.get("x-ratelimit-reset") or 3) + 0.5); continue
             if e.code == 404: return None
             time.sleep(3 * (k + 1))
         except Exception:
@@ -72,16 +76,11 @@ def candles():
             if n % 100 == 0 and n: print(s, n, e, flush=True)
         print(s, "candles done", flush=True)
 
-def hist(since="2025-10-01"):
+def hist(since="2026-04-01"):      # 호출 하나가 무거워(50/600) 뉴욕 · 시카고의 2026-04 이후만 — 봄 · 여름 · 가을을 더한다
     """과거 자료: 계약 목록(1000개씩) → 계약마다 시간별 호가. 호출 한 번이 무겁게 세져 6초 간격(몇 시간 걸린다, 이어 받기 됨)"""
     global get
     base_get = get
-    def slow(url, tries=10):
-        for k in range(tries):
-            j = base_get(url, tries=1)
-            if j is not None: time.sleep(5); return j
-            time.sleep(10 * (k + 1))
-        return None
+    def slow(url, tries=12): return base_get(url, tries)
     for s in HIST_SERIES:
         d = os.path.join(OUT, "hist", s); os.makedirs(d, exist_ok=True)
         lp = os.path.join(d, "_markets.json")
