@@ -2,11 +2,12 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>날씨 리허설</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <style>
+@font-face{font-family:"Pretendard Local";src:url("fonts/PretendardVariable.woff2") format("woff2-variations");font-weight:45 920;font-display:swap}
 :root{
   --fs-xs:11.5px; --fs-sm:12.5px; --fs-md:13.5px; --fs-base:15px; --fs-lg:17px; --fs-xl:21px; --fs-num:28px; --fs-title:26px;
   --fw-r:400; --fw-m:500; --fw-sb:600; --fw-b:700;
@@ -30,7 +31,7 @@
   --ev-std:#72a8e1; --ev-stat:#5fb38a; --ev-res:#5cc0c7; --ev-news:#e2b24e; --ev-asm:#c49ad6;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:var(--fs-base);line-height:1.55}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable","Pretendard Local",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:var(--fs-base);line-height:1.55}
 .wrap{max-width:1140px;margin:0 auto;padding:22px 16px 60px}
 code{font-size:.9em}
 .head{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-bottom:12px}
@@ -104,6 +105,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .mapbox{overflow-x:auto}
 #map{display:block;max-width:100%;image-rendering:pixelated;border-radius:4px;cursor:crosshair}
 .axis{display:flex;justify-content:space-between;font-size:var(--fs-xs);color:var(--muted);margin-top:4px;max-width:706px}
+@media (max-width:640px){.axis{max-width:304px}}
 #tip{position:fixed;pointer-events:none;z-index:20;background:var(--ink);color:var(--bg);font-size:var(--fs-sm);padding:8px 10px;border-radius:7px;max-width:330px;display:none;line-height:1.45}
 .cliff{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px 12px;align-items:center;font-size:var(--fs-md)}
 .track{position:relative;height:20px;background:var(--ok-soft);border-radius:4px}
@@ -205,6 +207,50 @@ body{word-break:keep-all;overflow-wrap:break-word}
 #evtbl td:last-child{font-size:var(--fs-sm);color:var(--ink2)}
 #single td:first-child,#cmp td:first-child{font-weight:var(--fw-r)}
 #cmp tr:nth-last-child(-n+3) td:first-child{font-weight:var(--fw-m)}
+
+/* 휴대폰 — 위 막대는 접고 탭만 붙어 다님 · 누르는 자리 44px · 입력 글씨 16px(확대 방지) */
+@media (max-width:640px){
+  .wrap{padding:14px max(14px,env(safe-area-inset-left)) calc(48px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-right))}
+  .head{gap:4px 10px;margin-bottom:8px}
+  .head p{font-size:var(--fs-md);flex-basis:100%}
+  .bar{position:static;margin:0 -14px;padding:10px 14px;backdrop-filter:none}
+  .bar-in{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .bar-in .field select,.bar-in button{width:100%}
+  .runinfo{grid-column:1/-1;margin:0}
+  select,input,button{font-size:16px;min-height:44px}
+  button.ev{font-size:var(--fs-xs);min-height:0}
+  input[type=number]{width:100%}
+  .mine .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .mine .row button{grid-column:1/-1}
+  .tabs{position:sticky;top:0;z-index:6;background:var(--bg);margin:8px -14px 12px;padding:0 6px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:1 0 auto;min-height:46px;padding:10px 12px;font-size:var(--fs-base)}
+  .panel,.verdict{padding:14px}
+  .g4{gap:10px}.kpi .val{font-size:var(--fs-xl)}
+  .todo .it{grid-template-columns:24px minmax(0,1fr);row-gap:4px}
+  .todo .r{grid-column:2;text-align:left;display:flex;gap:10px;align-items:baseline}
+  .todo .r b{display:inline;font-size:var(--fs-base)}
+  .v3ctl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .v3ctl .field:first-child{grid-column:1/-1}
+  .v3ctl select,.v3ctl button{width:100%}
+  #v3d{height:58vh;min-height:340px}
+  .v3top{left:8px;right:8px;top:8px}
+  .v3mid{bottom:8px;padding:5px 10px;font-size:var(--fs-xs)}
+  #v3-date{font-size:var(--fs-base)}
+  #v3-strip{height:56px}
+  #v3-seek{min-height:36px}
+  .legend{gap:4px 10px}
+  .bf-idx{gap:6px}.bf-i{padding:7px 8px}.bf-i b{font-size:var(--fs-base)}
+  .how{grid-template-columns:1fr 1fr;gap:6px}
+  .cliff{grid-template-columns:1fr;gap:2px 0}.cliff>div:nth-child(odd){font-weight:var(--fw-m);margin-top:8px}
+  .rounds div{flex:1 1 100%}
+  #cmp td,#single td,#causes td{padding:9px 6px}
+  #tip{left:8px!important;right:8px;max-width:none;top:auto!important;bottom:calc(10px + env(safe-area-inset-bottom))}
+}
+@media (pointer:coarse){
+  .ev{padding:5px 10px;line-height:1.4;position:relative}
+  .ev::after{content:"";position:absolute;inset:-8px}
+}
 </style>
 </head>
 <body>
@@ -282,6 +328,8 @@ body{word-break:keep-all;overflow-wrap:break-word}
       <label class="field"><span>보여 줄 해</span><select id="v3-pick"></select></label>
       <button id="v3-play" class="primary" aria-pressed="true">멈춤</button>
       <label class="field"><span>속도</span><select id="v3-speed"><option value="3">천천히</option><option value="6" selected>보통</option><option value="14">빠르게</option></select></label>
+      <button id="v3-night" class="ghost" aria-pressed="false">밤으로</button>
+      <button id="v3-cine" class="ghost" aria-pressed="false">카메라 연출</button>
     </div>
     <div class="ahead" id="v3-ahead" hidden></div>
     <div class="v3wrap">
@@ -317,7 +365,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
 <section role="tabpanel" id="p-cmp" aria-labelledby="t-cmp" hidden>
   <div class="panel">
     <h2>운영안 × 날씨 한 해</h2>
-    <p class="lead">한 줄이 운영안 하나, 한 칸이 날씨 한 해입니다. 위쪽일수록 잘 버틴 운영안, 오른쪽일수록 거친 해입니다. 칸에 올리면 내용이 나옵니다.</p>
+    <p class="lead">한 줄이 운영안 하나, 한 칸이 날씨 한 해입니다. 위쪽일수록 잘 버틴 운영안, 오른쪽일수록 거친 해입니다. 칸을 누르거나 올리면 내용이 나옵니다.</p>
     <div class="mapbox"><canvas id="map" width="100" height="100" aria-label="운영안별 시나리오 결과 지도"></canvas></div>
     <div class="axis"><span>← 순한 해</span><span>거친 해 →</span></div>
     <div class="legend">
@@ -466,14 +514,14 @@ body{word-break:keep-all;overflow-wrap:break-word}
 
   function draw(){
     var N = res.planOrder.length, M = res.scenOrder.length;
-    var c = $('map'), cell = 7, ch = 4, pad = 6;
+    var small = window.innerWidth < 640, c = $('map'), cell = small ? 3 : 7, ch = small ? 3 : 4, pad = small ? 4 : 6, gap = small ? 0 : 1;
     c.width = M*cell + pad; c.height = N*ch;
     var g = c.getContext('2d');
     var col = [css('--ok'), css('--warn'), css('--bad')];
     g.fillStyle = css('--panel'); g.fillRect(0,0,c.width,c.height);
     res.planOrder.forEach(function(pi, y){
       if (pi === 0) { g.fillStyle = css('--accent'); g.fillRect(0, y*ch, pad-2, ch); }
-      res.scenOrder.forEach(function(sj, x){ g.fillStyle = col[res.grid[pi][sj].status]; g.fillRect(pad + x*cell, y*ch, cell-1, ch-1); });
+      res.scenOrder.forEach(function(sj, x){ g.fillStyle = col[res.grid[pi][sj].status]; g.fillRect(pad + x*cell, y*ch, cell-gap, ch-gap); });
     });
     c.onmousemove = function(e){
       var r = c.getBoundingClientRect(), sx = c.width / r.width, sy = c.height / r.height;
@@ -485,7 +533,9 @@ body{word-break:keep-all;overflow-wrap:break-word}
       var t = $('tip'); t.style.display='block';
       t.style.left = Math.min(window.innerWidth - 340, e.clientX + 14) + 'px'; t.style.top = (e.clientY + 14) + 'px';
     };
-    c.onmouseleave = function(){ $('tip').style.display='none'; };
+    c.onclick = c.onmousemove;
+    c.onmouseleave = function(){ if (!matchMedia('(pointer:coarse)').matches) $('tip').style.display='none'; };
+    document.addEventListener('scroll', function(){ $('tip').style.display='none'; }, { passive: true, once: false });
   }
 
   function render(){

@@ -3054,3 +3054,8 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 ## 12/17 날씨 리허설 v0.2.1 (서우 — Weather Plan AI 흡수 · 글씨 · 표 정돈)
 - Weather Plan AI: 예보 전날 광고 · 픽업 쿠폰을 크로스셀 줄 · 이날 할 일로 연결, 근거 `weather-ad`(원문 미확인 · 계산 미반영). 최상급 · 센서 수 문구는 가져오지 않음.
 - Pretendard 크기 7단계 · 굵기 4단계 토큰, 표 머리글/줄 이름/숫자 층 정돈, 근거 표 휴대폰 카드화.
+
+## 12/17 날씨 리허설 v0.3 (서우 — 실사 참고 · Vercel 전 내부 구현 · 모바일)
+- 실사 참고 캡처(공항 · 월미도 AI 장면)의 빛 · 바닥 반사 · 카메라 움직임을 3D 에: 젖은 바닥 반사 · 밤 불빛 · 카메라 연출.
+- 휴대폰 최적화(탭 고정 · 44px · 지도 · 3D 가볍게), Pretendard 동봉.
+- 「Vercel 올리기 전에 내부에서」 → claude.ai 비공개 페이지로 게시(README 에 주소). Vercel 배포는 하지 않음.
