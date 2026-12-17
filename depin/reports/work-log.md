@@ -3075,3 +3075,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - 서우 「스캠퍼 기법으로 비즈니스 · 서비스 모델 고도화」 → `content/scamper-store-model-1217.md`(매장 대상 흐름 기준 14안 · 추천 셋). 대상 모델은 내가 잡은 가정 — 서우 확인 필요.
 - 서우 판단: 스캠퍼 추천 1번(상인회 묶음 한 달 대여)은 「대여 100% 예상이 커서」 우선 보류. 메모에 반영.
 - 서우 「ㅇㅋ」 → 날씨 리허설 v0.6: 「앞으로 2주」 탭 + 카톡 한 줄 복사. 날씨는 예시(평년)이고 실제 예보 연결 · 자동 발송은 아직 없음.
+- 스탠다드에그 보고본을 DSRV 보고 형식으로 다시 정리(이건준 과장 동행 · 「점주 컨택」) → `content/standardegg-memo-1217.md` 보고본 v2.
