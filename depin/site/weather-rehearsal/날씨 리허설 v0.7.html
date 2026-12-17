@@ -128,9 +128,13 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .v3wrap{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
 #v3d{height:min(560px,62vh);min-height:380px;background:#bfe0f5;touch-action:none}
 #v3d>canvas{display:block;width:100%!important;height:100%!important}
-#v3d{position:relative}
+#v3d{position:relative;isolation:isolate}
 .v3photo{position:absolute;inset:0;overflow:hidden;background:#11151c}
 .v3photo[hidden]{display:none}
+.v3photo.gl{background:none}.v3photo.gl img{display:none}
+#v3d::before,#v3d::after{content:'';position:absolute;left:0;right:0;height:0;background:#000;z-index:3;transition:height .6s ease;pointer-events:none}
+#v3d::before{top:0}#v3d::after{bottom:0}
+#v3d.bars::before,#v3d.bars::after{height:11%}
 .v3photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease;animation:v3kb 40s ease-in-out infinite alternate}
 .v3photo img.on{opacity:1}
 .v3photo canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -518,7 +522,7 @@ thead th,tr:first-child th{border-bottom-width:var(--edge-w);border-bottom-color
   </div>
 </section>
 
-<p class="foot">날씨 리허설 v0.6 · 아이디어는 공개된 해커톤 사례(운영안 × 위기 시나리오 공방)에서 얻었고, 코드 · 이름 · 화면은 새로 만들었습니다.</p>
+<p class="foot">날씨 리허설 v0.7 · 아이디어는 공개된 해커톤 사례(운영안 × 위기 시나리오 공방)에서 얻었고, 코드 · 이름 · 화면은 새로 만들었습니다.</p>
 </div>
 <div id="tip" role="tooltip"></div>
 <button id="top" aria-label="맨 위로"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></button>
@@ -1419,11 +1423,46 @@ const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, 
 composer.addPass(new RenderPass(scene, camera));
 const bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), 0.0, 0.5, 0.9);
 composer.addPass(bloom);
-// 색 보정 — 가장자리 어둡게 · 대비 · 채도 조금
+// ---------- 필름 룩 (v0.7) ----------
+// Prithvi-Web/cinematic-city-blender(MIT)의 pipeline/comp.py grade() 순서를 GLSL 로 옮겼다:
+// 노출 → 채도 → 피벗 대비 → 어두운 곳/밝은 곳 색 나눔 → 타원 비네트 → 모서리 태움 → 중간 밝기에 가장 센 필름 그레인.
+// 값 묶음(LOOKS)은 그쪽 look.json 처럼 날씨마다 한 줄. 코드는 새로 썼다.
+const FILM_GLSL = `
+float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h21(i), h21(i + vec2(1., 0.)), f.x), mix(h21(i + vec2(0., 1.)), h21(i + vec2(1., 1.)), f.x), f.y); }
+float fbm(vec2 p){ return vn(p) * .5 + vn(p * 2.03) * .3 + vn(p * 4.1) * .2; }
+vec3 film(vec3 c, vec2 uv, vec4 L1, vec4 L2, vec3 sh, vec3 hi, float t){
+  c *= L1.x; float l = dot(c, vec3(.2126, .7152, .0722));
+  c = max(vec3(l) + (c - vec3(l)) * L1.z, 0.);
+  c = L2.w * pow(max(c, vec3(1e-4)) / L2.w, vec3(L1.y));
+  c *= mix(sh, hi, clamp(l / (l + .25), 0., 1.));
+  vec2 q = (uv - .5) * 2.; float r2 = q.x * q.x * .92 + q.y * q.y * .42;
+  c *= pow(1. / (1. + L1.w * r2), 2.6);
+  c *= 1. - .34 * L2.x * smoothstep(.45, 1.15, length(q * vec2(.8, 1.)));
+  float l2 = clamp(dot(c, vec3(.3333)), 0., 1.); float n = h21(uv * vec2(1920., 1080.) + fract(t) * 91.7) - .5;
+  c += n * 2. * L2.y * (.35 + 1.2 * sqrt(l2 * (1. - l2)));
+  return max(c, 0.);
+}`;
+// [노출, 대비, 채도, 비네트, 태움, 그레인, 글로, 어두운 곳 색, 밝은 곳 색, 헤이즈, 헤이즈 색, 빛줄기, 아지랑이]
+const LOOKS = {
+  clear:     { e: 1.10, c: 1.06, s: 1.08, v: .14, b: .12, g: .016, gl: .22, sh: [.98, 1, 1.04], hi: [1.03, 1.01, .97], hz: .07, hc: [.82, .88, .96], sf: .50, sm: 0 },
+  rain:      { e: 1.04, c: 1.08, s: .94,  v: .20, b: .22, g: .022, gl: .20, sh: [.95, 1, 1.06], hi: [1, 1.01, 1.02],   hz: .16, hc: [.62, .67, .72], sf: 0,   sm: 0 },
+  snow:      { e: 1.08, c: 1.03, s: .92,  v: .14, b: .10, g: .020, gl: .28, sh: [.96, 1, 1.06], hi: [1.02, 1.02, 1.03], hz: .18, hc: [.90, .93, .97], sf: .10, sm: 0 },
+  heat:      { e: 1.12, c: 1.08, s: 1.05, v: .16, b: .14, g: .018, gl: .40, sh: [1, .99, .95],  hi: [1.06, 1.02, .93], hz: .12, hc: [1, .93, .80],   sf: .70, sm: .35 },
+  dust:      { e: 1.08, c: .97,  s: .86,  v: .18, b: .16, g: .024, gl: .28, sh: [1.01, 1, .95], hi: [1.04, 1, .92],    hz: .30, hc: [.85, .79, .64], sf: .30, sm: 0 },
+  night:     { e: 1.10, c: 1.10, s: 1.06, v: .24, b: .28, g: .030, gl: .85, sh: [.94, .98, 1.08], hi: [1.05, 1, .92],  hz: .05, hc: [.10, .13, .20], sf: 0,   sm: 0 },
+  nightrain: { e: 1.08, c: 1.10, s: 1.03, v: .26, b: .30, g: .034, gl: .95, sh: [.92, .98, 1.1], hi: [1.05, 1, .92],   hz: .10, hc: [.12, .15, .22], sf: 0,   sm: 0 }
+};
+const lookNow = JSON.parse(JSON.stringify(LOOKS.clear));
+function lookStep(st, k) {
+  const T = LOOKS[st] || LOOKS.clear;
+  for (const key in T) { if (Array.isArray(T[key])) T[key].forEach((x, n) => { lookNow[key][n] += (x - lookNow[key][n]) * k; }); else lookNow[key] += (T[key] - lookNow[key]) * k; }
+}
+const wxState = (d, rainy, haze, snowing) => nightOn ? (rainy && !snowing ? 'nightrain' : 'night') : snowing ? 'snow' : rainy ? 'rain' : haze ? 'dust' : d.tmax >= 33 ? 'heat' : 'clear';
 const grade = new ShaderPass({
-  uniforms: { tDiffuse: { value: null }, vig: { value: 0.32 }, sat: { value: 1.08 }, con: { value: 1.05 } },
+  uniforms: { tDiffuse: { value: null }, L1: { value: new THREE.Vector4(1, 1.05, 1.08, .3) }, L2: { value: new THREE.Vector4(.25, .015, 0, .18) }, sh: { value: new THREE.Vector3(1, 1, 1) }, hi: { value: new THREE.Vector3(1, 1, 1) }, t: { value: 0 } },
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-  fragmentShader: 'uniform sampler2D tDiffuse; uniform float vig; uniform float sat; uniform float con; varying vec2 vUv; void main(){ vec4 c = texture2D(tDiffuse, vUv); float l = dot(c.rgb, vec3(0.2126, 0.7152, 0.0722)); c.rgb = mix(vec3(l), c.rgb, sat); c.rgb = (c.rgb - 0.18) * con + 0.18; vec2 q = vUv - 0.5; c.rgb *= 1.0 - vig * smoothstep(0.25, 0.85, dot(q, q) * 2.0); gl_FragColor = c; }'
+  fragmentShader: 'uniform sampler2D tDiffuse; uniform vec4 L1; uniform vec4 L2; uniform vec3 sh; uniform vec3 hi; uniform float t; varying vec2 vUv;' + FILM_GLSL + 'void main(){ vec4 c = texture2D(tDiffuse, vUv); c.rgb = film(c.rgb, vUv, L1, L2, sh, hi, t); gl_FragColor = c; }'
 });
 composer.addPass(grade);
 composer.addPass(new OutputPass());
@@ -1576,6 +1615,60 @@ const photo = { on: false, ok: false, key: null, state: '', els: [], top: 0, fx:
   host.appendChild(w); photo.wrap = w;
   for (let i = 0; i < 420; i++) photo.drops.push([Math.random(), Math.random(), 0.6 + Math.random() * 0.8, Math.random()]);
 })();
+// 사진을 그대로 띄우지 않고 셰이더로 한 번 거른다: 느린 카메라(밀기 · 흐르기 · 가까운 곳이 더 움직임) → 번짐 → 공기(먼 곳 헤이즈 · 빛줄기 · 아지랑이) → 필름 룩.
+// 「공기는 나중에 칠한다」(같은 저장소 9장)를 깊이 대신 화면 높이로 어림했다.
+const film = { ok: false, tex: {}, a: null, b: null, mix: 1, cinema: false, move: 0.5 };
+const filmCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), filmScene = new THREE.Scene();
+const filmMat = new THREE.ShaderMaterial({
+  depthTest: false, depthWrite: false,
+  uniforms: { A: { value: null }, B: { value: null }, mixv: { value: 1 }, t: { value: 0 }, asp: { value: 16 / 9 }, move: { value: 0.5 },
+    L1: { value: new THREE.Vector4() }, L2: { value: new THREE.Vector4() }, sh: { value: new THREE.Vector3(1, 1, 1) }, hi: { value: new THREE.Vector3(1, 1, 1) },
+    hz: { value: 0 }, hc: { value: new THREE.Vector3(1, 1, 1) }, sf: { value: 0 }, sm: { value: 0 }, gl: { value: 0 } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+  fragmentShader: 'uniform sampler2D A; uniform sampler2D B; uniform float mixv, t, asp, move, hz, sf, sm, gl; uniform vec4 L1; uniform vec4 L2; uniform vec3 sh, hi, hc; varying vec2 vUv;' + FILM_GLSL + `
+vec3 pic(vec2 uv){ return mix(texture2D(A, uv).rgb, texture2D(B, uv).rgb, mixv); }
+void main(){
+  vec2 uv = vUv; float r = asp / (16. / 9.);
+  if (r > 1.) uv.y = (uv.y - .5) / r + .5; else uv.x = (uv.x - .5) * r + .5;
+  float far = smoothstep(.02, .58, uv.y);                       // 아래 = 가까움, 위 = 멂
+  float z = 1.05 + .035 * move * sin(t * .045);
+  vec2 pan = vec2(sin(t * .037), cos(t * .029) * .5) * .011 * move;
+  uv = (uv - .5) / z + .5 + pan * (1.6 - far);
+  uv.x += sm * .0016 * sin(uv.y * 230. + t * 5.5) * smoothstep(.02, .1, uv.y) * (1. - smoothstep(.16, .3, uv.y));
+  vec3 c = pic(uv);
+  vec3 g = vec3(0.);
+  for (int i = 0; i < 8; i++) { float a = float(i) * .7854; vec2 o = vec2(cos(a), sin(a) * asp);
+    g += max(pic(uv + o * .006) - .72, 0.) + .6 * max(pic(uv + o * .018) - .72, 0.); }
+  c += g * gl * .17;
+  float n = fbm(vec2(uv.x * 3. + t * .012, uv.y * 5. - t * .004));
+  c = mix(c, hc, clamp(hz * (.25 + .75 * far) * (.6 + .8 * n), 0., .85));
+  vec2 sp = vec2(.08, 1.12), dv = vUv - sp; float ang = atan(dv.y, dv.x);
+  float ray = pow(fbm(vec2(ang * 9., t * .02)), 2.2) * smoothstep(1.5, .1, length(dv)) * (.35 + .65 * far);
+  c += vec3(1., .93, .8) * ray * sf * .5;
+  gl_FragColor = vec4(clamp(film(c, vUv, L1, L2, sh, hi, t), 0., 1.), 1.);
+}`
+});
+filmScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), filmMat));
+const filmLoader = new THREE.TextureLoader();
+function filmTex(url, done) {
+  if (film.tex[url]) { if (film.tex[url].image) done(film.tex[url]); return; }
+  film.tex[url] = filmLoader.load(url, (tx) => { tx.colorSpace = THREE.NoColorSpace; tx.minFilter = THREE.LinearFilter; tx.generateMipmaps = false; tx.wrapS = tx.wrapT = THREE.MirroredRepeatWrapping; done(tx); });
+}
+function filmShow(url) {
+  film.want = url;
+  filmTex(url, (tx) => { if (film.want !== url) return; const u = filmMat.uniforms;
+    if (!film.ok) { u.A.value = u.B.value = tx; film.mix = 1; film.ok = true; photo.wrap.classList.add('gl'); }
+    else { u.A.value = film.mix > 0.5 ? u.B.value : u.A.value; u.B.value = tx; film.mix = 0; } });
+}
+function filmFrame(st, dt, now) {
+  lookStep(st, Math.min(1, dt * 1.6));
+  const u = filmMat.uniforms, L = lookNow;
+  film.mix = Math.min(1, film.mix + dt / 1.4); u.mixv.value = film.mix * film.mix * (3 - 2 * film.mix);
+  u.t.value = reduce ? 0 : now / 1000; u.asp.value = host.clientWidth / Math.max(1, host.clientHeight);
+  film.move += ((film.cinema ? 1.6 : 0.6) * (reduce ? 0 : 1) - film.move) * 0.05; u.move.value = film.move;
+  u.L1.value.set(L.e, L.c, L.s, L.v); u.L2.value.set(L.b, reduce ? 0 : L.g, 0, .45); u.sh.value.fromArray(L.sh); u.hi.value.fromArray(L.hi);
+  u.hz.value = L.hz; u.hc.value.fromArray(L.hc); u.sf.value = L.sf; u.sm.value = reduce ? 0 : L.sm; u.gl.value = L.gl;
+}
 function photoPreset(key) {
   photo.key = key; photo.ok = false; photo.state = '';
   const probe = new Image();
@@ -1586,12 +1679,14 @@ function photoPreset(key) {
 function photoMode(v) {
   photo.on = !!v && photo.ok; photo.wrap.hidden = !photo.on;
   if (hud.view) { hud.view.hidden = !photo.ok; hud.view.textContent = photo.on ? '3D 모형으로' : '실사 장면으로'; hud.view.setAttribute('aria-pressed', photo.on); }
-  if (hud.cine) hud.cine.hidden = photo.on;
+  if (hud.cine) { const on = photo.on ? film.cinema : cine; hud.cine.setAttribute('aria-pressed', on); hud.cine.textContent = photo.on ? (on ? '영화 화면 끄기' : '영화 화면') : (on ? '연출 끄기' : '카메라 연출'); }
+  host.classList.toggle('bars', photo.on && film.cinema);
   if (photo.on) photo.state = '';
 }
 function photoFrame(d, rainy, haze, snowing, dt) {
-  const st = nightOn ? (rainy && !snowing ? 'nightrain' : 'night') : snowing ? 'snow' : rainy ? 'rain' : haze ? 'dust' : d.tmax >= 33 ? 'heat' : 'clear';
+  const st = wxState(d, rainy, haze, snowing);
   if (st !== photo.state) {
+    filmShow(sceneUrl(photo.key, st));
     photo.state = st; photo.top = 1 - photo.top;
     const im = photo.els[photo.top]; im.src = sceneUrl(photo.key, st);
     photo.els[photo.top].classList.add('on'); photo.els[1 - photo.top].classList.remove('on');
@@ -1819,7 +1914,7 @@ hud.play.onclick = () => { playing = !playing; if (day >= 364) day = 0; syncPlay
 hud.seek.oninput = () => { day = +hud.seek.value; };
 if (hud.view) hud.view.onclick = () => { photo.want = !photo.on; photoMode(photo.want); };
 if (hud.night) hud.night.onclick = () => { nightOn = !nightOn; hud.night.setAttribute('aria-pressed', nightOn); hud.night.textContent = nightOn ? '낮으로' : '밤으로'; };
-if (hud.cine) hud.cine.onclick = () => { cine = !cine; hud.cine.setAttribute('aria-pressed', cine); hud.cine.textContent = cine ? '연출 끄기' : '카메라 연출'; controls.enabled = !cine; if (!cine) { camera.position.set(9, 9, 17); controls.target.set(0, 1.2, 0); } };
+if (hud.cine) hud.cine.onclick = () => { if (photo.on) { film.cinema = !film.cinema; photoMode(true); return; } cine = !cine; hud.cine.setAttribute('aria-pressed', cine); hud.cine.textContent = cine ? '연출 끄기' : '카메라 연출'; controls.enabled = !cine; if (!cine) { camera.position.set(9, 9, 17); controls.target.set(0, 1.2, 0); } };
 function stripSeek(e) { const r = hud.strip.getBoundingClientRect(); day = Math.max(0, Math.min(364, (e.clientX - r.left) / r.width * 364)); }
 hud.strip.addEventListener('pointerdown', (e) => { stripSeek(e); hud.strip.setPointerCapture(e.pointerId); });
 hud.strip.addEventListener('pointermove', (e) => { if (e.buttons) stripSeek(e); });
@@ -1881,8 +1976,8 @@ function frame(now) {
     target.lerp(NIGHT_SKY, night * 0.92);
     scene.background.lerp(target, 0.08); scene.fog.color.copy(scene.background);
     const haze = d.pm >= 36 ? Math.min(1, (d.pm - 30) / 50) : 0, rainy = d.rain >= 1 ? Math.min(1, 0.25 + d.rain / 50) : 0;
-    scene.fog.near += ((haze ? 6 : rainy ? 20 : 30) - scene.fog.near) * 0.06;
-    scene.fog.far += ((haze ? 26 - haze * 8 : rainy ? 64 : 80) - scene.fog.far) * 0.06;
+    scene.fog.near += ((haze ? 14 : rainy ? 20 : 30) - scene.fog.near) * 0.06;
+    scene.fog.far += ((haze ? 72 - haze * 26 : rainy ? 64 : 80) - scene.fog.far) * 0.06;
     sun.intensity += (((rainy ? 0.5 : haze ? 1.0 : d.tmax >= 33 ? 3.2 : 2.2) * (1 - night * 0.93)) - sun.intensity) * 0.06;
     hemi.intensity = 1.1 * (1 - night * 0.8);
     if (envMats.length > 400) envMats.splice(0, envMats.length - 400);
@@ -1899,7 +1994,9 @@ function frame(now) {
     stores.forEach((st) => { if (st.win) st.win.intensity = night * 5; });
     bloom.strength = 0.08 + night * 0.6;
     look(i, rainy, haze);
-    if (photo.on) photoFrame(d, rainy, haze, snowing, dt);
+    const wst = wxState(d, rainy, haze, snowing);
+    if (photo.on) { photoFrame(d, rainy, haze, snowing, dt); filmFrame(wst, dt, now); }
+    else { lookStep(wst, Math.min(1, dt * 1.6)); const L = lookNow, gu = grade.uniforms; gu.L1.value.set(1 + (L.e - 1) * .5, 1 + (L.c - 1) * .6, L.s, L.v); gu.L2.value.set(L.b, reduce ? 0 : L.g * .45, 0, .18); gu.sh.value.fromArray(L.sh); gu.hi.value.fromArray(L.hi); gu.t.value = now / 1000; }
     sun.color.lerp(new THREE.Color(d.tmax >= 33 ? '#ffd29a' : '#fff4e0'), 0.06);
     // 비 · 눈 · 먼지
     rain.material.opacity += (((rainy && !snowing) ? 0.75 - night * 0.3 : 0) - rain.material.opacity) * 0.1;
@@ -1964,7 +2061,7 @@ function frame(now) {
     controls.target.set(0, 1.1 + 0.8 * Math.sin(cineT * Math.PI), 1);
     camera.lookAt(controls.target);
   }
-  if (!photo.on) composer.render();
+  if (photo.on && film.ok) renderer.render(filmScene, filmCam); else if (!photo.on) composer.render();
   requestAnimationFrame(frame);
 }
 

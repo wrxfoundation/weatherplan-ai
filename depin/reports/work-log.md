@@ -3077,3 +3077,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - 서우 「ㅇㅋ」 → 날씨 리허설 v0.6: 「앞으로 2주」 탭 + 카톡 한 줄 복사. 날씨는 예시(평년)이고 실제 예보 연결 · 자동 발송은 아직 없음.
 - 스탠다드에그 보고본을 DSRV 보고 형식으로 다시 정리(이건준 과장 동행 · 「점주 컨택」) → `content/standardegg-memo-1217.md` 보고본 v2.
 - 스탠다드에그 보고본 v3: 서우 추가(직영 → 본사에 얘기 · 죽전 인근 상인 소개 먼저 · 링크 2) 반영.
+- 서우 「cinematic-city-blender 로 날씨 리허설 더 멋있게」 → v0.7: 그 저장소(Blender 전용 · MIT)의 필름 보정 · 「공기는 나중에」 · 카메라 기법을 셰이더로 옮김. 코드는 안 가져옴. 3D 미세먼지 날 안개 버그도 고침. 카메라 움직임의 매끄러움 · 실제 기기는 못 봄.

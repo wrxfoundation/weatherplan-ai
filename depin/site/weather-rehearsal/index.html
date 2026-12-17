@@ -128,9 +128,13 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .v3wrap{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
 #v3d{height:min(560px,62vh);min-height:380px;background:#bfe0f5;touch-action:none}
 #v3d>canvas{display:block;width:100%!important;height:100%!important}
-#v3d{position:relative}
+#v3d{position:relative;isolation:isolate}
 .v3photo{position:absolute;inset:0;overflow:hidden;background:#11151c}
 .v3photo[hidden]{display:none}
+.v3photo.gl{background:none}.v3photo.gl img{display:none}
+#v3d::before,#v3d::after{content:'';position:absolute;left:0;right:0;height:0;background:#000;z-index:3;transition:height .6s ease;pointer-events:none}
+#v3d::before{top:0}#v3d::after{bottom:0}
+#v3d.bars::before,#v3d.bars::after{height:11%}
 .v3photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease;animation:v3kb 40s ease-in-out infinite alternate}
 .v3photo img.on{opacity:1}
 .v3photo canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -518,7 +522,7 @@ thead th,tr:first-child th{border-bottom-width:var(--edge-w);border-bottom-color
   </div>
 </section>
 
-<p class="foot">날씨 리허설 v0.6 · 아이디어는 공개된 해커톤 사례(운영안 × 위기 시나리오 공방)에서 얻었고, 코드 · 이름 · 화면은 새로 만들었습니다.</p>
+<p class="foot">날씨 리허설 v0.7 · 아이디어는 공개된 해커톤 사례(운영안 × 위기 시나리오 공방)에서 얻었고, 코드 · 이름 · 화면은 새로 만들었습니다.</p>
 </div>
 <div id="tip" role="tooltip"></div>
 <button id="top" aria-label="맨 위로"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></button>
