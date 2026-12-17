@@ -220,6 +220,9 @@ function brief(i) {
   if (d.tmin <= -12) todo.push(['출입문 열림 줄이기 · 난방 설정 확인', '한파 기준에 드는 날입니다.', 'std-cold']);
   if (d.pm >= 36) todo.push(['환기는 짧게 · 실내 측정값 보고 열기', '바깥 초미세먼지가 나쁨 이상입니다.', 'pm']);
   if (ta.badH > 0.5) todo.push(['붐비는 시간 환기 알림 확인', '실내 이산화탄소가 기준을 넘는 시간이 있습니다.', 'co2']);
+  const nx = days[i + 1];
+  if (nx && d.rain < 1 && nx.rain >= 5) todo.push(['내일 비 ' + Math.round(nx.rain) + 'mm — 오늘 픽업 쿠폰 · 광고 예약', '예보 전날 광고를 거는 해외 사례가 있습니다(Weather Plan AI).', 'weather-ad']);
+  else if (nx && d.tmax < 33 && nx.tmax >= 33) todo.push(['내일 폭염 — 오늘 아이스 메뉴 광고 예약', '더위 전날 알리는 방식입니다(Weather Plan AI).', 'weather-ad']);
   if (!todo.length) todo.push(['평범한 날 — 평소대로', '날씨 기준에 걸리는 값이 없습니다.', 'clim']);
   const diff = Math.round(tb.cust - ta.cust);
   hud.brief.innerHTML =
