@@ -5,158 +5,342 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>날씨 리허설</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <style>
 :root{
-  --bg:#f3f5f6; --panel:#ffffff; --ink:#18242c; --ink2:#4a5a64; --muted:#7c8a93; --line:#dde3e7;
+  --bg:#f2f4f6; --panel:#ffffff; --panel2:#f7f9fa; --ink:#17232b; --ink2:#46555f; --muted:#7a8891; --line:#dfe4e8;
   --accent:#2a64a3; --accent-soft:#e6eef7;
-  --ok:#3d8a66; --warn:#d39a2c; --bad:#c2473b; --ok-soft:#e4f1ea; --warn-soft:#faf0dc; --bad-soft:#f7e3e0;
+  --ok:#3d8a66; --warn:#cf9426; --bad:#c2473b; --ok-soft:#e3f1e9; --warn-soft:#faefd9; --bad-soft:#f7e2df;
+  --ev-std:#2a64a3; --ev-stat:#2f7a57; --ev-res:#1f7f86; --ev-news:#a8731a; --ev-asm:#8a5a9e;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#11171b; --panel:#192127; --ink:#e7edf0; --ink2:#b3c0c7; --muted:#83929a; --line:#2a353c;
-    --accent:#6fa6e0; --accent-soft:#1f2f40;
-    --ok:#5fb38a; --warn:#e2b24e; --bad:#e0685b; --ok-soft:#1c2f26; --warn-soft:#33291a; --bad-soft:#3a2220;
+    --bg:#10161a; --panel:#182027; --panel2:#1d262d; --ink:#e6ecef; --ink2:#b2bec5; --muted:#82919a; --line:#29343b;
+    --accent:#72a8e1; --accent-soft:#1f2f40;
+    --ok:#5fb38a; --warn:#e2b24e; --bad:#e0685b; --ok-soft:#1b2e25; --warn-soft:#33291a; --bad-soft:#3a2220;
+    --ev-std:#72a8e1; --ev-stat:#5fb38a; --ev-res:#5cc0c7; --ev-news:#e2b24e; --ev-asm:#c49ad6;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#11171b; --panel:#192127; --ink:#e7edf0; --ink2:#b3c0c7; --muted:#83929a; --line:#2a353c;
-  --accent:#6fa6e0; --accent-soft:#1f2f40;
-  --ok:#5fb38a; --warn:#e2b24e; --bad:#e0685b; --ok-soft:#1c2f26; --warn-soft:#33291a; --bad-soft:#3a2220;
+  --bg:#10161a; --panel:#182027; --panel2:#1d262d; --ink:#e6ecef; --ink2:#b2bec5; --muted:#82919a; --line:#29343b;
+  --accent:#72a8e1; --accent-soft:#1f2f40;
+  --ok:#5fb38a; --warn:#e2b24e; --bad:#e0685b; --ok-soft:#1b2e25; --warn-soft:#33291a; --bad-soft:#3a2220;
+  --ev-std:#72a8e1; --ev-stat:#5fb38a; --ev-res:#5cc0c7; --ev-news:#e2b24e; --ev-asm:#c49ad6;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:15px;line-height:1.55}
-.wrap{max-width:1120px;margin:0 auto;padding:28px 16px 60px}
-header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
-h1{font-size:28px;letter-spacing:-.02em;margin:0;font-weight:750}
-.sub{color:var(--ink2);margin:4px 0 0;max-width:60ch}
-.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--bad);background:var(--bad-soft);padding:3px 8px;border-radius:4px}
-.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-select,button{font:inherit;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 12px}
-button.run{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:650;cursor:pointer}
-button.run:disabled{opacity:.6;cursor:wait}
-button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1140px;margin:0 auto;padding:22px 16px 60px}
+code{font-size:.9em}
+.head{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-bottom:12px}
+h1{font-size:26px;letter-spacing:-.02em;margin:0;font-weight:750}
+.head p{margin:0;color:var(--ink2);font-size:14px;flex:1 1 380px}
+.tag{font-size:11.5px;font-weight:650;letter-spacing:.03em;color:var(--bad);background:var(--bad-soft);padding:3px 8px;border-radius:4px;white-space:nowrap}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);margin:0 -16px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.bar-in{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:3px}
+.field>span{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+select,button,input{font:inherit;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 11px}
+input[type=number]{width:120px;font-variant-numeric:tabular-nums}
+button{cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:650}
+button.primary:disabled{opacity:.6;cursor:wait}
+button.ghost{background:transparent}
+button[aria-expanded="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.runinfo{font-size:12.5px;color:var(--muted);margin-left:auto;align-self:center}
+.mine{display:none;margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.mine.open{display:block}
+.mine .row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}
+.mine p{margin:8px 0 0;font-size:12.5px;color:var(--ink2)}
+.tabs{display:flex;gap:4px;margin:14px 0 14px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:9px 14px;color:var(--ink2);font-weight:600;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+[role=tabpanel][hidden]{display:none}
 .grid{display:grid;gap:14px}
-.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
-.kpi .lab{font-size:12.5px;color:var(--muted);letter-spacing:.02em}
-.kpi .val{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.panel+.panel,.grid+.panel,.panel+.grid,.grid+.grid{margin-top:14px}
+.grid>.panel{margin-top:0}
+h2{font-size:16.5px;margin:0 0 4px;font-weight:700;text-wrap:balance;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lead{color:var(--ink2);font-size:13.5px;margin:0 0 12px;max-width:74ch}
+.ev{font-size:11px;font-weight:650;padding:0 7px;border-radius:999px;border:1px solid currentColor;background:none;color:var(--muted);cursor:pointer;line-height:1.7}
+.ev:hover{color:var(--accent)}
+.verdict{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.verdict .big{font-size:21px;font-weight:700;letter-spacing:-.01em;line-height:1.4;text-wrap:balance;margin:0}
+.verdict ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.verdict li{color:var(--ink2);font-size:14px;padding-left:18px;position:relative}
+.verdict li::before{content:"";position:absolute;left:3px;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--accent)}
+.verdict .warnline{margin-top:12px;font-size:12.5px;color:var(--muted)}
+.kpi .lab{font-size:12px;color:var(--muted);font-weight:600;display:flex;justify-content:space-between;gap:6px;align-items:center}
+.kpi .val{font-size:27px;font-weight:720;font-variant-numeric:tabular-nums;letter-spacing:-.01em;margin-top:2px}
 .kpi .note{font-size:12.5px;color:var(--ink2)}
-h2{font-size:17px;margin:0 0 4px;font-weight:700;text-wrap:balance}
-.lead{color:var(--ink2);font-size:13.5px;margin:0 0 12px;max-width:72ch}
-section{margin-top:14px}
-.two{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
-.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink2);margin:8px 0 0}
-.sw{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-.mapbox{position:relative;overflow-x:auto}
-canvas{display:block;max-width:100%;image-rendering:pixelated;border-radius:4px}
-.axis{display:flex;justify-content:space-between;max-width:760px;font-size:12px;color:var(--muted);margin-top:4px}
-#tip{position:fixed;pointer-events:none;z-index:9;background:var(--ink);color:var(--bg);font-size:12.5px;padding:8px 10px;border-radius:6px;max-width:320px;display:none;line-height:1.45}
+.meter{height:6px;background:var(--line);border-radius:3px;margin:8px 0 4px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ok);border-radius:3px}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
-th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:600;color:var(--muted);font-size:12.5px}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tblwrap{overflow-x:auto}
 .diff{color:var(--accent);font-weight:650}
-.pill{display:inline-block;font-size:11.5px;font-weight:650;padding:1px 7px;border-radius:999px}
+.neg{color:var(--bad)}
+.pill{display:inline-block;font-size:11px;font-weight:650;padding:1px 7px;border-radius:999px;white-space:nowrap}
 .p-in{background:var(--accent-soft);color:var(--accent)}
 .p-up{background:var(--ok-soft);color:var(--ok)}
 .p-x{background:var(--warn-soft);color:var(--warn)}
-.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
-.bar>i{display:block;height:100%;background:var(--accent);border-radius:4px}
-.cliff{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 12px;align-items:center;font-size:13.5px}
-.track{position:relative;height:22px;background:var(--ok-soft);border-radius:4px}
+.bar8{height:7px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:5px}
+.bar8>i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.todo{display:grid;gap:10px}
+.todo .it{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}
+.todo .no{width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:12.5px;display:grid;place-items:center}
+.todo .t{font-weight:650}
+.todo .s{font-size:12.5px;color:var(--ink2)}
+.todo .r{text-align:right;font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--ink2)}
+.todo .r b{display:block;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--ink2);margin:8px 0 0}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.mapbox{overflow-x:auto}
+#map{display:block;max-width:100%;image-rendering:pixelated;border-radius:4px;cursor:crosshair}
+.axis{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:4px;max-width:706px}
+#tip{position:fixed;pointer-events:none;z-index:20;background:var(--ink);color:var(--bg);font-size:12.5px;padding:8px 10px;border-radius:7px;max-width:330px;display:none;line-height:1.45}
+.cliff{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px 12px;align-items:center;font-size:13.5px}
+.track{position:relative;height:20px;background:var(--ok-soft);border-radius:4px}
 .track .fail{position:absolute;top:0;bottom:0;right:0;background:var(--bad-soft);border-radius:0 4px 4px 0}
-.track .mk{position:absolute;top:-2px;bottom:-2px;width:3px;border-radius:2px}
+.track .mk{position:absolute;top:-3px;bottom:-3px;width:4px;border-radius:2px}
 .track .mk.b{background:var(--muted)} .track .mk.r{background:var(--accent)}
-.cl-note{font-size:12.5px;color:var(--ink2)}
+.cl-note{font-size:12px;color:var(--ink2);margin-top:2px}
 .rounds{display:flex;gap:8px;flex-wrap:wrap}
-.rounds div{flex:1 1 120px;border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:13px}
-.rounds b{font-variant-numeric:tabular-nums;font-size:17px}
-.foot{font-size:12.5px;color:var(--muted);margin-top:18px;line-height:1.6}
-.foot li{margin-bottom:3px}
-.status{font-size:13px;color:var(--ink2)}
-@media (max-width:820px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}h1{font-size:23px}}
-@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+.rounds div{flex:1 1 140px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:12.5px;color:var(--ink2)}
+.rounds b{font-variant-numeric:tabular-nums;font-size:18px;color:var(--ink)}
+.v3wrap{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+#v3d{height:min(560px,62vh);min-height:380px;background:#bfe0f5;touch-action:none}
+#v3d canvas{display:block;width:100%!important;height:100%!important}
+.v3top{position:absolute;left:12px;right:12px;top:12px;display:flex;justify-content:space-between;gap:10px;pointer-events:none}
+.v3card{background:rgba(255,255,255,.9);color:#17232b;border-radius:9px;padding:8px 12px;font-size:12px;backdrop-filter:blur(6px);min-width:150px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.v3card b{display:block;font-size:11px;color:#5c6a73;font-weight:650;letter-spacing:.03em}
+.v3card .cash{font-size:21px;font-weight:720;font-variant-numeric:tabular-nums}
+.v3card .cash[data-s="ok"]{color:#2f7a57}.v3card .cash[data-s="warn"]{color:#a8731a}.v3card .cash[data-s="bad"]{color:#b23a2f}
+.v3mid{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);text-align:center;background:rgba(23,35,43,.8);color:#fff;border-radius:9px;padding:6px 14px;font-size:12px;max-width:calc(100% - 24px)}
+#v3-date{font-size:17px;font-weight:720;font-variant-numeric:tabular-nums}
+#v3-msg{position:absolute;left:12px;bottom:12px;font-size:12px;color:#17232b;background:rgba(255,255,255,.85);border-radius:6px;padding:2px 8px}
+#v3-msg:empty{display:none}
+.v3ctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end;margin:0 0 10px}
+.v3ctl .field{min-width:0;max-width:100%}
+#v3-pick{max-width:100%;min-width:0}
+.stripbox{position:relative;margin-top:10px}
+#v3-strip{width:100%;height:70px;display:block;background:var(--panel2);border-radius:7px;cursor:pointer;touch-action:none}
+.stripbox::after{content:"";position:absolute;top:-3px;bottom:-3px;left:var(--x,0%);width:2px;background:var(--ink);pointer-events:none}
+#v3-seek{width:100%;margin:6px 0 0;accent-color:var(--accent);padding:0;border:0}
+.ahead{margin:0 0 10px;padding:8px 12px;border-radius:8px;background:var(--warn-soft);color:var(--ink);font-size:13px}
+.ahead b{color:var(--warn);margin-right:6px}.ahead span{color:var(--muted);font-size:12px}
+.brief{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.bf-idx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.bf-i{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--panel2)}
+.bf-i .l{font-size:11.5px;color:var(--muted);font-weight:600;display:flex;gap:6px;align-items:center}
+.bf-i b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.bf-i[data-s="ok"] b{color:var(--ok)}.bf-i[data-s="warn"] b{color:var(--warn)}.bf-i[data-s="bad"] b{color:var(--bad)}
+.bf-i .n,.bf-t .n{font-size:12px;color:var(--ink2)}
+.bf-todo{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;gap:8px;align-content:start}
+.bf-h{font-weight:700;font-size:13.5px}.bf-h span{font-weight:500;font-size:12px;color:var(--muted);margin-left:4px}
+.bf-t{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:13.5px}
+.bf-t i{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:11.5px;font-weight:700;display:grid;place-items:center}
+.bf-cmp{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:6px;font-variant-numeric:tabular-nums}
+@media (max-width:860px){.brief{grid-template-columns:1fr}}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.how div{font-size:12.5px;color:var(--ink2);background:var(--panel2);border-radius:8px;padding:8px 10px}
+.how b{display:block;color:var(--ink);font-size:12.5px}
+.evrow.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,40%{background:var(--accent-soft)}100%{background:transparent}}
+.basis{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;white-space:nowrap;border:1px solid currentColor}
+.b-std{color:var(--ev-std)}.b-stat{color:var(--ev-stat)}.b-res{color:var(--ev-res)}.b-news{color:var(--ev-news)}.b-asm{color:var(--ev-asm)}
+.evsum{display:flex;flex-wrap:wrap;gap:8px 14px;margin-bottom:12px}
+.evsum span{font-size:12.5px;color:var(--ink2)}
+.steps{margin:0;padding-left:20px;color:var(--ink2);font-size:13.5px}
+.steps li{margin-bottom:5px}
+.foot{font-size:12px;color:var(--muted);margin-top:18px}
+a{color:var(--accent)}
+@media (max-width:860px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:1fr}.how{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:22px}.runinfo{margin-left:0;width:100%}}
+@media (max-width:520px){.v3card{min-width:0;padding:6px 9px}.v3card .cash{font-size:16px}.v3card .sub{display:none}.verdict .big{font-size:18px}.kpi .val{font-size:22px}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
-  <div>
-    <span class="tag">내부 검토용 · 가정값 · 매출 · 수익 약속 아님</span>
-    <h1>날씨 리허설</h1>
-    <p class="sub">매장 운영안 100개를 날씨 한 해 시나리오 100개에 부딪혀 봅니다. 위기 설계자는 버티기 쉬운 해를 더 거친 해로 바꾸고, 운영 설계자는 무너진 운영안을 잘 버틴 운영안의 변형으로 바꿉니다.</p>
-  </div>
-  <div class="controls">
-    <label for="preset" class="status">업종</label>
-    <select id="preset"></select>
-    <button class="run" id="run">리허설 돌리기</button>
-  </div>
-</header>
-
-<div class="grid kpis" id="kpis">
-  <div class="panel kpi"><div class="lab">돌린 한 해</div><div class="val" id="k-runs">–</div><div class="note" id="k-ms">운영안 × 시나리오 × 라운드</div></div>
-  <div class="panel kpi"><div class="lab">기본안 흑자 비율</div><div class="val" id="k-base">–</div><div class="note">마지막 라운드 시나리오 기준</div></div>
-  <div class="panel kpi"><div class="lab">추천안 흑자 비율</div><div class="val" id="k-best">–</div><div class="note" id="k-bestn">–</div></div>
-  <div class="panel kpi"><div class="lab">전체 운영안 평균</div><div class="val" id="k-all">–</div><div class="note" id="k-alln">라운드 1 → 3</div></div>
+<div class="head">
+  <h1>날씨 리허설</h1>
+  <p>매장 운영 방식 100가지를 날씨 한 해 100가지에 미리 부딪혀 봅니다. 어떤 해에 버티고, 어떤 날씨에 흔들리고, 무엇을 바꾸면 덜 흔들리는지 봅니다.</p>
+  <span class="tag">내부 검토용 · 가정값 포함 · 매출 약속 아님</span>
 </div>
 
-<section class="panel">
-  <h2>운영안 × 날씨 한 해</h2>
-  <p class="lead">한 줄이 운영안 하나, 한 칸이 날씨 한 해입니다. 위쪽일수록 잘 버틴 운영안, 오른쪽일수록 거친 해입니다. 칸에 마우스를 올리면 그 해의 결과가 나옵니다.</p>
-  <div class="mapbox"><canvas id="map" width="100" height="100" aria-label="운영안별 시나리오 결과 지도"></canvas></div>
-  <div class="axis"><span>← 순한 해</span><span>거친 해 →</span></div>
-  <div class="legend">
-    <span><i class="sw" style="background:var(--ok)"></i>흑자로 버팀</span>
-    <span><i class="sw" style="background:var(--warn)"></i>적자</span>
-    <span><i class="sw" style="background:var(--bad)"></i>현금 바닥(무너짐)</span>
-    <span><i class="sw" style="background:var(--accent)"></i>왼쪽 표시 = 기본안 줄</span>
+<div class="bar">
+  <div class="bar-in">
+    <label class="field"><span>업종</span><select id="preset"></select></label>
+    <label class="field"><span>평년 여유</span>
+      <select id="margin">
+        <option value="0.05">빠듯함 — 고정비 0.05달</option>
+        <option value="0.1" selected>보통 — 고정비 0.1달</option>
+        <option value="0.25">넉넉함 — 고정비 0.25달</option>
+      </select></label>
+    <button class="ghost" id="mineBtn" aria-expanded="false" aria-controls="mine">내 매장 숫자</button>
+    <button class="primary" id="run">다시 돌리기</button>
+    <span class="runinfo" id="runinfo">–</span>
+  </div>
+  <div class="mine" id="mine">
+    <div class="row">
+      <label class="field"><span>하루 손님(명)</span><input type="number" id="m-base" min="1" placeholder="자동"></label>
+      <label class="field"><span>객단가(원)</span><input type="number" id="m-ticket" min="0" step="100"></label>
+      <label class="field"><span>월 임대료(원)</span><input type="number" id="m-rent" min="0" step="10000"></label>
+      <label class="field"><span>월 인건비(원)</span><input type="number" id="m-labor" min="0" step="10000"></label>
+      <label class="field"><span>시작 현금(원)</span><input type="number" id="m-cash" min="0" step="100000"></label>
+      <button class="ghost" id="mineReset">기본값으로</button>
+    </div>
+    <p>비워 두면 업종 기본값을 씁니다. 하루 손님을 넣으면 「평년 여유」 보정 없이 그 숫자로 돌립니다. 넣은 숫자는 이 화면 안에서만 쓰고 어디에도 보내지 않습니다.</p>
+  </div>
+</div>
+
+<div class="tabs" role="tablist" aria-label="보기">
+  <button role="tab" id="t-sum" aria-controls="p-sum" aria-selected="true">요약</button>
+  <button role="tab" id="t-3d" aria-controls="p-3d" aria-selected="false" tabindex="-1">3D 리허설</button>
+  <button role="tab" id="t-cmp" aria-controls="p-cmp" aria-selected="false" tabindex="-1">운영안 비교</button>
+  <button role="tab" id="t-ev" aria-controls="p-ev" aria-selected="false" tabindex="-1">근거와 가정</button>
+</div>
+
+<section role="tabpanel" id="p-sum" aria-labelledby="t-sum">
+  <div class="verdict">
+    <p class="big" id="v-big">–</p>
+    <ul id="v-list"></ul>
+    <div class="warnline">근거 자료와 가정을 섞어 만든 모형 결과입니다. 값마다 근거 수준은 「근거와 가정」 탭에서 볼 수 있습니다.</div>
+  </div>
+  <div class="grid g4" style="margin-top:14px">
+    <div class="panel kpi"><div class="lab">기본안 흑자 해 <button class="ev" data-ev="calib">근거</button></div><div class="val" id="k-base">–</div><div class="meter"><i id="k-basem"></i></div><div class="note">날씨 한 해 100개 중</div></div>
+    <div class="panel kpi"><div class="lab">추천안 흑자 해</div><div class="val" id="k-best">–</div><div class="meter"><i id="k-bestm"></i></div><div class="note" id="k-bestn">–</div></div>
+    <div class="panel kpi"><div class="lab">기본안 이익 중앙값 <button class="ev" data-ev="pos">근거</button></div><div class="val" id="k-prof">–</div><div class="note" id="k-profn">–</div></div>
+    <div class="panel kpi"><div class="lab">가장 큰 적자 원인 <button class="ev" id="k-causeev" data-ev="rain">근거</button></div><div class="val" id="k-cause">–</div><div class="note" id="k-causen">–</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="panel">
+      <h2>먼저 해 볼 것 <button class="ev" data-ev="lever">근거</button></h2>
+      <p class="lead">기본안에서 한 가지만 바꿨을 때 흑자 해와 이익이 함께 느는 것만, 효과 큰 순서로 골랐습니다.</p>
+      <div class="todo" id="todo"></div>
+    </div>
+    <div class="panel">
+      <h2>이어 갈 상품</h2>
+      <p class="lead">적자가 난 해의 손실을 원인별로 나눴습니다. 원인마다 붙일 상품과 단계입니다.</p>
+      <div class="tblwrap"><table id="causes"></table></div>
+    </div>
   </div>
 </section>
 
-<section class="grid two">
+<section role="tabpanel" id="p-3d" aria-labelledby="t-3d" hidden>
   <div class="panel">
-    <h2>추천안과 기본안</h2>
-    <p class="lead">가장 많은 해를 흑자로 버틴 운영안입니다. 같은 비율이면 현금 바닥이 더 높은 쪽을 앞에 둡니다.</p>
-    <table id="cmp"></table>
-  </div>
-  <div class="panel">
-    <h2>한 가지만 바꿔 보기</h2>
-    <p class="lead">기본안에서 하나만 바꾸고 같은 시나리오 100개를 다시 돌립니다. 상품 효과를 부풀리지 않으려고 숫자는 작게 잡았습니다.</p>
-    <table id="single"></table>
+    <h2>같은 날씨, 두 매장</h2>
+    <p class="lead">왼쪽은 기본안, 오른쪽은 추천안 매장입니다. 고른 해의 날씨가 하루씩 지나갑니다. 화면을 끌면 돌아가고, 휠이나 두 손가락으로 당겨 볼 수 있습니다.</p>
+    <div class="v3ctl">
+      <label class="field"><span>보여 줄 해</span><select id="v3-pick"></select></label>
+      <button id="v3-play" class="primary" aria-pressed="true">멈춤</button>
+      <label class="field"><span>속도</span><select id="v3-speed"><option value="3">천천히</option><option value="6" selected>보통</option><option value="14">빠르게</option></select></label>
+    </div>
+    <div class="ahead" id="v3-ahead" hidden></div>
+    <div class="v3wrap">
+      <div id="v3d"></div>
+      <div class="v3top">
+        <div class="v3card" id="v3-a"><b>기본안 매장</b><div class="cash">–</div><div class="sub"></div></div>
+        <div class="v3card" id="v3-b" style="text-align:right"><b>추천안 매장</b><div class="cash">–</div><div class="sub"></div></div>
+      </div>
+      <div class="v3mid"><div id="v3-date">–</div><div id="v3-wx"></div></div>
+      <div id="v3-msg">3D 화면을 준비하는 중…</div>
+    </div>
+    <div class="stripbox"><canvas id="v3-strip" aria-label="한 해 현금 흐름 — 누르거나 끌어 날짜를 옮깁니다"></canvas></div>
+    <input type="range" id="v3-seek" min="0" max="364" value="0" aria-label="날짜 옮기기">
+    <div class="legend">
+      <span><i class="sw" style="background:var(--muted)"></i>기본안 현금</span>
+      <span><i class="sw" style="background:var(--accent)"></i>추천안 현금</span>
+      <span><i class="sw" style="background:rgba(80,120,170,.5)"></i>비 · 눈</span>
+      <span><i class="sw" style="background:rgba(214,120,40,.5)"></i>폭염</span>
+      <span><i class="sw" style="background:rgba(160,130,80,.5)"></i>미세먼지 나쁨</span>
+      <span>점선 = 시작 현금 · 띠를 누르거나 끌면 그날로 갑니다</span>
+    </div>
+    <div class="brief" id="v3-brief" aria-live="polite"></div>
+    <div class="how">
+      <div><b>기둥</b>매장 현금. 초록 = 시작보다 많음, 노랑 = 적음, 빨강 = 바닥</div>
+      <div><b>창가 불빛</b>측정기가 보는 실내 공기. 초록 · 노랑 · 빨강</div>
+      <div><b>앞길 사람</b>그날 손님 수(6명 ≈ 평소 하루)</div>
+      <div><b>매장 크기</b>「좌석 · 체류 공간」 작게 · 보통 · 넓게</div>
+    </div>
+    <p class="foot" style="margin-top:10px">매장 · 사람 모형은 Higgsfield 로 만든 이미지를 3D 모형으로 바꾼 것입니다(실제 매장 아님). 비 · 눈 · 안개 · 빛은 그날 날씨 값으로 그립니다.</p>
   </div>
 </section>
 
-<section class="grid two">
+<section role="tabpanel" id="p-cmp" aria-labelledby="t-cmp" hidden>
   <div class="panel">
-    <h2>버팀 한계선</h2>
-    <p class="lead">위기 하나만 키워 가며 다섯 해 가운데 셋이 적자로 돌아서는 지점입니다. 회색 = 기본안, 파랑 = 추천안. 끝까지 버티면 표시가 오른쪽 끝에 붙습니다.</p>
-    <div class="cliff" id="cliff"></div>
+    <h2>운영안 × 날씨 한 해</h2>
+    <p class="lead">한 줄이 운영안 하나, 한 칸이 날씨 한 해입니다. 위쪽일수록 잘 버틴 운영안, 오른쪽일수록 거친 해입니다. 칸에 올리면 내용이 나옵니다.</p>
+    <div class="mapbox"><canvas id="map" width="100" height="100" aria-label="운영안별 시나리오 결과 지도"></canvas></div>
+    <div class="axis"><span>← 순한 해</span><span>거친 해 →</span></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--ok)"></i>흑자</span>
+      <span><i class="sw" style="background:var(--warn)"></i>적자</span>
+      <span><i class="sw" style="background:var(--bad)"></i>현금 바닥</span>
+      <span><i class="sw" style="background:var(--accent)"></i>왼쪽 표시 = 기본안 줄</span>
+    </div>
   </div>
-  <div class="panel">
-    <h2>적자 원인 → 이어 갈 상품</h2>
-    <p class="lead">적자 · 무너짐 칸의 손실을 원인별로 나눴습니다. 원인마다 이어 붙일 상품과 단계(입구 · 업셀 · 크로스셀)입니다.</p>
-    <table id="causes"></table>
+  <div class="grid g2">
+    <div class="panel">
+      <h2>추천안과 기본안</h2>
+      <p class="lead">흑자 해가 가장 많은 운영안입니다. 같으면 가장 나쁜 때의 현금이 높은 쪽을 앞에 둡니다.</p>
+      <div class="tblwrap"><table id="cmp"></table></div>
+    </div>
+    <div class="panel">
+      <h2>한 가지만 바꿔 보기 <button class="ev" data-ev="lever">근거</button></h2>
+      <p class="lead">기본안에서 하나만 바꾸고 같은 해 100개를 다시 돌립니다.</p>
+      <div class="tblwrap"><table id="single"></table></div>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="panel">
+      <h2>버팀 한계선</h2>
+      <p class="lead">위기 하나만 키워 가며, 다섯 해 중 셋이 적자로 돌아서는 지점입니다. 회색 = 기본안, 파랑 = 추천안.</p>
+      <div class="cliff" id="cliff"></div>
+    </div>
+    <div class="panel">
+      <h2>공방 라운드</h2>
+      <p class="lead">라운드마다 「위기 설계자」가 쉬운 해 30%를 더 거친 해로 바꾸고(평년형 20%는 기준으로 남김), 「운영 설계자」가 하위 25% 운영안을 잘 버틴 운영안의 변형으로 바꿉니다.</p>
+      <div class="rounds" id="rounds"></div>
+    </div>
   </div>
 </section>
 
-<section class="panel">
-  <h2>공방 라운드</h2>
-  <p class="lead">라운드마다 위기 설계자가 시나리오 30%를 바꾸고(평년형 20%는 기준으로 남김), 운영 설계자가 하위 25% 운영안을 바꿉니다.</p>
-  <div class="rounds" id="rounds"></div>
+<section role="tabpanel" id="p-ev" aria-labelledby="t-ev" hidden>
+  <div class="panel">
+    <h2>근거와 가정</h2>
+    <p class="lead">값마다 근거의 종류를 붙였습니다. 「보도」는 카드사 · 회사 발표를 언론이 옮긴 것이고, 「가정」은 공개 근거를 찾지 못해 일부러 작게 잡은 값입니다. 2026-12-17 검색 기준이며, 보도 · 요약을 거친 수치는 원문 대조 전입니다.</p>
+    <div class="evsum" id="evsum"></div>
+    <div class="tblwrap"><table id="evtbl"></table></div>
+  </div>
+  <div class="grid g2">
+    <div class="panel">
+      <h2>돌아가는 방식</h2>
+      <ol class="steps">
+        <li>날씨 한 해 = 서울 평년값에 맞춘 합성 자료 + 위기(폭염 연속 · 장마 · 한파 · 미세먼지 연속 · 태풍) 주입.</li>
+        <li>운영안 = 좌석 공간 · 픽업 · 영업시간 · 환기 방식 · 날씨 맞춤 준비 · 냉난방 여섯 가지 조합.</li>
+        <li>하루 단위 현금 흐름: 손님 × 객단가 − 원가 · 배달 수수료 · 에너지 · 고정비.</li>
+        <li>결과: 한 해 이익 0원 이상 = 흑자, 미만 = 적자, 현금이 한 번이라도 0원 미만 = 현금 바닥.</li>
+        <li>공방 3라운드로 시나리오는 더 거칠게, 운영안은 더 튼튼하게 바뀝니다.</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h2>쓰는 법과 선</h2>
+      <ol class="steps">
+        <li>매장과 대화를 시작하는 자료입니다. 「비 오는 금 · 토에 얼마나 흔들리나」 같은 질문을 같이 보는 용도입니다.</li>
+        <li>매장에 매출 · 이익 · 회수 기간을 약속하는 자료로 쓰지 않습니다.</li>
+        <li>보상 · 데이터 몫은 계산에 넣지 않았습니다.</li>
+        <li>실제 매장 숫자와 케이웨더 실측 · 예보를 넣기 전까지는 개념 모형입니다.</li>
+      </ol>
+    </div>
+  </div>
 </section>
 
-<section class="panel">
-  <h2>가정과 자료</h2>
-  <table id="assume"></table>
-  <ul class="foot">
-    <li>날씨는 서울 평년값(월평균 기온 · 비 온 날 · 미세먼지 나쁨 일수)에 가까운 합성 자료입니다. 실제 관측 · 예보가 아닙니다.</li>
-    <li>기준선은 저장소 <code>lib/weatherStandards.js</code> 와 같습니다 — 폭염 33°C · 한파 −12°C · 초미세먼지 나쁨 36㎍/㎥ · 호우 30mm.</li>
-    <li>하루 손님 수는 기본안이 평년에 한 해 고정비 0.2달쯤 남도록 맞춥니다(「겨우 남는 매장」 출발점). 실제 매장 숫자를 넣으면 결과가 달라집니다.</li>
-    <li>측정기 비용은 월 3만 원(정가 ÷ 36 가정)으로 넣었습니다. 보상 · 데이터 몫은 계산에 넣지 않았습니다.</li>
-    <li>내부 검토 · 대화 준비용입니다. 매장에 매출 · 이익 · 회수 기간을 약속하는 자료로 쓰지 않습니다.</li>
-  </ul>
-</section>
-<p class="foot">날씨 리허설 v0.1 · 아이디어는 공개된 해커톤 사례(운영안 × 위기 시나리오 공방)에서 얻었고, 코드 · 이름 · 화면은 새로 만들었습니다.</p>
+<p class="foot">날씨 리허설 v0.2 · 아이디어는 공개된 해커톤 사례(운영안 × 위기 시나리오 공방)에서 얻었고, 코드 · 이름 · 화면은 새로 만들었습니다.</p>
 </div>
 <div id="tip" role="tooltip"></div>
 
@@ -166,81 +350,62 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   var R = window.Rehearsal;
   var $ = function(id){ return document.getElementById(id); };
   var css = function(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); };
-  var won = function(v){ var m = Math.round(v/10000); return (m>0?'+':'') + m.toLocaleString('ko-KR') + '만'; };
+  var man = function(v, sign){ var m = Math.round(v/10000); return (sign && m>0?'+':'') + m.toLocaleString('ko-KR') + '만 원'; };
   var pct = function(v){ return Math.round(v*100) + '%'; };
   var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var store = { get: function(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set: function(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
 
   Object.keys(R.PRESETS).forEach(function(k){
     var o = document.createElement('option'); o.value = k; o.textContent = R.PRESETS[k].label; $('preset').appendChild(o);
   });
   var res = null;
 
-  function planText(p){
-    return R.LEVERS.map(function(l){ return l.label + ' ' + l.opts[p[l.key]]; }).join(' · ');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role=tab]'));
+  function showTab(id, focus){
+    tabs.forEach(function(t){
+      var on = t.id === id; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      $(t.getAttribute('aria-controls')).hidden = !on;
+      if (on && focus) t.focus();
+    });
+    store.set('wr-tab', id);
+    if (id === 't-cmp' && res) draw();
+    window.dispatchEvent(new Event('resize'));
   }
+  tabs.forEach(function(t, i){
+    t.onclick = function(){ showTab(t.id); };
+    t.onkeydown = function(e){
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); showTab(tabs[(i + d + tabs.length) % tabs.length].id, true); }
+    };
+  });
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('.ev'); if (!b) return;
+    showTab('t-ev');
+    var row = document.querySelector('[data-evrow="' + b.dataset.ev + '"]');
+    if (row) { row.scrollIntoView({ block: 'center' }); row.classList.remove('flash'); void row.offsetWidth; row.classList.add('flash'); }
+  });
+
+  $('mineBtn').onclick = function(){ var open = !$('mine').classList.contains('open'); $('mine').classList.toggle('open', open); this.setAttribute('aria-expanded', open); };
+  var MINE = { 'm-base': 'base', 'm-ticket': 'ticket', 'm-rent': 'rent', 'm-labor': 'labor', 'm-cash': 'startCash' };
+  function fillPlaceholders(){
+    var P = R.PRESETS[$('preset').value];
+    Object.keys(MINE).forEach(function(id){ if (id !== 'm-base') $(id).placeholder = P[MINE[id]].toLocaleString('ko-KR'); });
+  }
+  $('mineReset').onclick = function(){ Object.keys(MINE).forEach(function(id){ $(id).value = ''; }); run(); };
+  Object.keys(MINE).forEach(function(id){ $(id).addEventListener('change', run); });
+
   function median(a){ var s = a.slice().sort(function(x,y){return x-y;}); return s[Math.floor(s.length/2)]; }
   function rowStats(row){
-    var ok = row.filter(function(x){return x.status===0;}).length / row.length;
-    return { ok: ok, profit: median(row.map(function(x){return x.profit;})), worst: Math.min.apply(null, row.map(function(x){return x.profit;})) };
+    return { ok: row.filter(function(x){return x.status===0;}).length / row.length,
+      profit: median(row.map(function(x){return x.profit;})),
+      worst: Math.min.apply(null, row.map(function(x){return x.profit;})) };
   }
+  function planText(p){ return R.LEVERS.map(function(l){ return l.label + ' ' + l.opts[p[l.key]]; }).join(' · '); }
+  var CAUSE_NAME = { rain: '비 · 장마', heat: '폭염 · 한파', pm: '미세먼지', air: '실내 공기' };
+  var CAUSE_EV = { rain: 'rain', heat: 'heat', pm: 'pm', air: 'co2' };
 
-  function draw(){
-    var P = res.preset, N = res.planOrder.length, M = res.scenOrder.length;
-    var c = $('map'), cell = 7, ch = 4, pad = 6;
-    c.width = M*cell + pad; c.height = N*ch;
-    c.style.width = Math.min(760, c.width) + 'px';
-    var g = c.getContext('2d');
-    var col = [css('--ok'), css('--warn'), css('--bad')];
-    g.fillStyle = css('--panel'); g.fillRect(0,0,c.width,c.height);
-    res.planOrder.forEach(function(pi, y){
-      if (pi === 0) { g.fillStyle = css('--accent'); g.fillRect(0, y*ch, pad-2, ch); }
-      res.scenOrder.forEach(function(sj, x){
-        g.fillStyle = col[res.grid[pi][sj].status];
-        g.fillRect(pad + x*cell, y*ch, cell-1, ch-1);
-      });
-    });
-    c.onmousemove = function(e){
-      var r = c.getBoundingClientRect(), sx = c.width / r.width, sy = c.height / r.height;
-      var x = Math.floor(((e.clientX - r.left)*sx - pad)/cell), y = Math.floor((e.clientY - r.top)*sy/ch);
-      if (x<0||y<0||x>=M||y>=N){ $('tip').style.display='none'; return; }
-      var pi = res.planOrder[y], sj = res.scenOrder[x], o = res.grid[pi][sj], sc = res.scenarios[sj];
-      var st = ['흑자로 버팀','적자','현금 바닥'][o.status];
-      $('tip').innerHTML = '<b>' + (pi===0?'기본안':'운영안 ' + (y+1) + '위') + '</b> · ' + st + ' · 한 해 ' + won(o.profit) + '원<br>' +
-        esc(sc.label) + '<br><span style="opacity:.75">' + esc(planText(res.plans[pi])) + '</span>';
-      var t = $('tip'); t.style.display='block';
-      t.style.left = Math.min(window.innerWidth - 330, e.clientX + 14) + 'px'; t.style.top = (e.clientY + 14) + 'px';
-    };
-    c.onmouseleave = function(){ $('tip').style.display='none'; };
-  }
-
-  function render(){
-    var P = res.preset;
-    var b = rowStats(res.grid[0]), best = rowStats(res.grid[res.bestIdx]);
-    $('k-runs').textContent = res.runs.toLocaleString('ko-KR');
-    $('k-ms').textContent = '운영안 × 시나리오 × 라운드 · ' + (res.ms/1000).toFixed(1) + '초';
-    $('k-base').textContent = pct(b.ok);
-    $('k-best').textContent = pct(best.ok);
-    $('k-bestn').textContent = '이익 중앙값 ' + won(best.profit) + '원 (기본안 ' + won(b.profit) + '원)';
-    $('k-all').textContent = pct(res.rounds[res.rounds.length-1].survival);
-    $('k-alln').textContent = '라운드 ' + res.rounds.map(function(r){return pct(r.survival);}).join(' → ');
-    draw();
-
-    // 추천안 vs 기본안
-    var bp = res.plans[0], rp = res.best, h = '<tr><th>항목</th><th>기본안</th><th>추천안</th></tr>';
-    R.LEVERS.forEach(function(l){
-      if (l.key==='hours' && !P.hoursLever) return;
-      var d = bp[l.key] !== rp[l.key];
-      h += '<tr><td>' + l.label + '</td><td>' + l.opts[bp[l.key]] + '</td><td' + (d?' class="diff"':'') + '>' + l.opts[rp[l.key]] + '</td></tr>';
-    });
-    h += '<tr><td>흑자 비율</td><td class="n">' + pct(b.ok) + '</td><td class="n diff">' + pct(best.ok) + '</td></tr>';
-    h += '<tr><td>한 해 이익 중앙값</td><td class="n">' + won(b.profit) + '원</td><td class="n diff">' + won(best.profit) + '원</td></tr>';
-    h += '<tr><td>가장 나쁜 해</td><td class="n">' + won(b.worst) + '원</td><td class="n diff">' + won(best.worst) + '원</td></tr>';
-    $('cmp').innerHTML = h;
-
-    // 한 가지만 바꿔 보기
-    var base = res.grid[0];
-    var s = '<tr><th>바꾼 것</th><th class="n">흑자 비율</th><th class="n">이익 중앙값 차이</th></tr>';
-    s += '<tr><td>기본안 그대로</td><td class="n">' + pct(b.ok) + '</td><td class="n">–</td></tr>';
+  function singles(P){
+    var bp = res.plans[0], base = res.grid[0], out = [];
     R.LEVERS.forEach(function(l){
       if (l.key==='hours' && !P.hoursLever) return;
       l.opts.forEach(function(o, v){
@@ -248,68 +413,157 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
         var q = Object.assign({}, bp); q[l.key] = v;
         var row = res.scenarios.map(function(sc){ return R.runYear(P, q, sc); });
         var st = rowStats(row);
-        var diffs = row.map(function(x,i){ return x.profit - base[i].profit; });
-        var md = median(diffs);
-        var prod = l.key==='vent' || l.key==='prep';
-        s += '<tr><td>' + l.label + ' → ' + o + (prod?' <span class="pill p-in">우리 상품</span>':'') + '</td><td class="n">' + pct(st.ok) + '</td><td class="n' + (md>0?' diff':'') + '">' + won(md) + '원</td></tr>';
+        st.md = median(row.map(function(x,i){ return x.profit - base[i].profit; }));
+        st.lever = l; st.opt = o; st.prod = l.key==='vent' || l.key==='prep';
+        out.push(st);
       });
     });
-    $('single').innerHTML = s;
+    return out;
+  }
 
-    // 버팀 한계선
-    var kinds = [['heat','폭염 연속','일'],['monsoon','장마 비 확률','배'],['pm','미세먼지 연속','일'],['cold','한파 연속','일']];
-    var ch = '';
-    kinds.forEach(function(k){
-      var a = R.cliff(P, res.plans[0], k[0]), z = R.cliff(P, res.best, k[0]);
-      var pos = function(cl){ return Math.min(100, cl.index / cl.of * 100); };
-      var fmt = function(cl){ return cl.at===null ? '끝까지 버팀' : (cl.at + k[2] + '에서 적자'); };
-      ch += '<div>' + k[1] + '</div><div><div class="track">' +
-        (a.at!==null ? '<span class="fail" style="left:' + pos(a) + '%"></span>' : '') +
-        '<span class="mk b" style="left:calc(' + pos(a) + '% - 2px)"></span><span class="mk r" style="left:calc(' + pos(z) + '% - 2px)"></span></div>' +
-        '<div class="cl-note">기본안 ' + fmt(a) + ' · 추천안 ' + fmt(z) + '</div></div>';
+  function draw(){
+    var N = res.planOrder.length, M = res.scenOrder.length;
+    var c = $('map'), cell = 7, ch = 4, pad = 6;
+    c.width = M*cell + pad; c.height = N*ch;
+    var g = c.getContext('2d');
+    var col = [css('--ok'), css('--warn'), css('--bad')];
+    g.fillStyle = css('--panel'); g.fillRect(0,0,c.width,c.height);
+    res.planOrder.forEach(function(pi, y){
+      if (pi === 0) { g.fillStyle = css('--accent'); g.fillRect(0, y*ch, pad-2, ch); }
+      res.scenOrder.forEach(function(sj, x){ g.fillStyle = col[res.grid[pi][sj].status]; g.fillRect(pad + x*cell, y*ch, cell-1, ch-1); });
     });
-    $('cliff').innerHTML = ch;
+    c.onmousemove = function(e){
+      var r = c.getBoundingClientRect(), sx = c.width / r.width, sy = c.height / r.height;
+      var x = Math.floor(((e.clientX - r.left)*sx - pad)/cell), y = Math.floor((e.clientY - r.top)*sy/ch);
+      if (x<0||y<0||x>=M||y>=N){ $('tip').style.display='none'; return; }
+      var pi = res.planOrder[y], sj = res.scenOrder[x], o = res.grid[pi][sj], sc = res.scenarios[sj];
+      $('tip').innerHTML = '<b>' + (pi===0?'기본안':'운영안 ' + (y+1) + '위') + '</b> · ' + ['흑자','적자','현금 바닥'][o.status] + ' · 한 해 ' + man(o.profit, true) + '<br>' +
+        esc(sc.label) + '<br><span style="opacity:.75">' + esc(planText(res.plans[pi])) + '</span>';
+      var t = $('tip'); t.style.display='block';
+      t.style.left = Math.min(window.innerWidth - 340, e.clientX + 14) + 'px'; t.style.top = (e.clientY + 14) + 'px';
+    };
+    c.onmouseleave = function(){ $('tip').style.display='none'; };
+  }
 
-    // 원인 → 상품
+  function render(){
+    var P = res.preset;
+    var b = rowStats(res.grid[0]), best = rowStats(res.grid[res.bestIdx]);
+    var sg = singles(P);
+    var good = sg.filter(function(s){ return s.ok > b.ok && s.md > 0; })
+      .sort(function(x,y){ return (y.ok - x.ok) || (y.md - x.md); }).slice(0, 3);
     var cs = res.causes, tot = cs.air + cs.rain + cs.heat + cs.pm || 1;
+    var cr = ['rain','heat','pm','air'].map(function(k){ return [k, cs[k]/tot]; }).sort(function(a,b){return b[1]-a[1];});
+    var top = cr[0];
+
+    $('runinfo').textContent = res.runs.toLocaleString('ko-KR') + '개 해를 ' + (res.ms/1000).toFixed(1) + '초에 돌림 · 하루 손님 ' + P.base + '명' + (P._mine ? '(입력값)' : '(보정값)');
+
+    $('v-big').textContent = P.label + ' 기본안은 날씨 한 해 100개 중 ' + Math.round(b.ok*100) + '개에서 흑자입니다.';
+    var li = [];
+    if (cs.cells) li.push('적자가 난 해의 손실은 ' + CAUSE_NAME[top[0]] + ' 몫이 가장 큽니다(' + pct(top[1]) + '). 이어 갈 상품: ' + R.PRODUCTS[top[0]].product + '.');
+    else li.push('이 조건에서는 적자가 난 해가 없습니다. 「평년 여유」를 빠듯함으로 바꿔 보세요.');
+    if (good[0]) li.push('한 가지만 바꾼다면 「' + good[0].lever.label + ' → ' + good[0].opt + '」: 흑자 해 ' + Math.round(b.ok*100) + ' → ' + Math.round(good[0].ok*100) + '개, 이익 중앙값 ' + man(good[0].md, true) + '.');
+    li.push('여섯 가지를 함께 고른 추천안은 흑자 해 ' + Math.round(best.ok*100) + '개, 이익 중앙값 ' + man(best.profit, true) + '(기본안 ' + man(b.profit, true) + ').');
+    $('v-list').innerHTML = li.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('');
+
+    $('k-base').textContent = Math.round(b.ok*100) + '개'; $('k-basem').style.width = pct(b.ok);
+    $('k-best').textContent = Math.round(best.ok*100) + '개'; $('k-bestm').style.width = pct(best.ok);
+    $('k-bestn').textContent = '이익 중앙값 ' + man(best.profit, true);
+    $('k-prof').textContent = man(b.profit, true); $('k-profn').textContent = '가장 나쁜 해 ' + man(b.worst, true);
+    $('k-cause').textContent = cs.cells ? CAUSE_NAME[top[0]] : '없음';
+    $('k-causen').textContent = cs.cells ? '적자 해 손실의 ' + pct(top[1]) : '적자 해 없음';
+    $('k-causeev').dataset.ev = CAUSE_EV[top[0]] || 'rain';
+
+    $('todo').innerHTML = good.length ? good.map(function(s, i){
+      return '<div class="it"><div class="no">' + (i+1) + '</div><div><div class="t">' + esc(s.lever.label) + ' → ' + esc(s.opt) +
+        (s.prod ? ' <span class="pill p-in">우리 상품</span>' : '') + '</div><div class="s">기본안에서 이것만 바꿨을 때</div></div>' +
+        '<div class="r"><b class="diff">흑자 ' + Math.round(s.ok*100) + '개</b>이익 ' + man(s.md, true) + '</div></div>';
+    }).join('') : '<p class="lead">한 가지만 바꿔서 흑자 해와 이익이 함께 느는 항목이 없습니다. 「운영안 비교」 탭에서 조합을 보세요.</p>';
+
     var stepCls = { '입구':'p-in', '업셀':'p-up', '크로스셀':'p-x' };
-    var rows = ['rain','heat','pm','air'].map(function(k){ return [k, cs[k]/tot]; }).sort(function(a,b){return b[1]-a[1];});
     var t = '<tr><th>원인</th><th class="n">비중</th><th>이어 갈 상품</th></tr>';
-    rows.forEach(function(r){
+    cr.forEach(function(r){
       var p = R.PRODUCTS[r[0]];
-      t += '<tr><td>' + p.cause + '<div class="bar" style="margin-top:5px"><i style="width:' + Math.round(r[1]*100) + '%"></i></div></td><td class="n">' + pct(r[1]) +
+      t += '<tr><td>' + p.cause + ' <button class="ev" data-ev="' + CAUSE_EV[r[0]] + '">근거</button><div class="bar8"><i style="width:' + Math.round(r[1]*100) + '%"></i></div></td><td class="n">' + (cs.cells ? pct(r[1]) : '–') +
         '</td><td>' + p.product + ' <span class="pill ' + stepCls[p.step] + '">' + p.step + '</span></td></tr>';
     });
     var cp = R.PRODUCTS.chain;
     t += '<tr><td>' + cp.cause + '</td><td class="n">–</td><td>' + cp.product + ' <span class="pill p-x">' + cp.step + '</span></td></tr>';
-    if (!cs.cells) t += '<tr><td colspan="3">적자 칸이 없어 원인을 나누지 못했습니다.</td></tr>';
     $('causes').innerHTML = t;
 
-    // 라운드
-    $('rounds').innerHTML = res.rounds.map(function(r){
-      return '<div>라운드 ' + r.round + '<br><b>' + pct(r.survival) + '</b> 전체 평균<br>기본안 ' + pct(r.baseline) + ' · 최고 ' + pct(r.best) + '</div>';
+    if (!$('p-cmp').hidden) draw();
+    var bp = res.plans[0], rp = res.best, h = '<tr><th>항목</th><th>기본안</th><th>추천안</th></tr>';
+    R.LEVERS.forEach(function(l){
+      if (l.key==='hours' && !P.hoursLever) return;
+      var d = bp[l.key] !== rp[l.key];
+      h += '<tr><td>' + l.label + '</td><td>' + l.opts[bp[l.key]] + '</td><td' + (d?' class="diff"':'') + '>' + l.opts[rp[l.key]] + '</td></tr>';
+    });
+    h += '<tr><td>흑자 해</td><td class="n">' + Math.round(b.ok*100) + '개</td><td class="n diff">' + Math.round(best.ok*100) + '개</td></tr>';
+    h += '<tr><td>이익 중앙값</td><td class="n">' + man(b.profit, true) + '</td><td class="n diff">' + man(best.profit, true) + '</td></tr>';
+    h += '<tr><td>가장 나쁜 해</td><td class="n">' + man(b.worst, true) + '</td><td class="n diff">' + man(best.worst, true) + '</td></tr>';
+    $('cmp').innerHTML = h;
+
+    var s = '<tr><th>바꾼 것</th><th class="n">흑자 해</th><th class="n">이익 중앙값 차이</th></tr>';
+    s += '<tr><td>기본안 그대로</td><td class="n">' + Math.round(b.ok*100) + '개</td><td class="n">–</td></tr>';
+    sg.forEach(function(x){
+      s += '<tr><td>' + x.lever.label + ' → ' + x.opt + (x.prod?' <span class="pill p-in">우리 상품</span>':'') + '</td><td class="n">' + Math.round(x.ok*100) + '개</td><td class="n ' + (x.md>0?'diff':x.md<0?'neg':'') + '">' + man(x.md, true) + '</td></tr>';
+    });
+    $('single').innerHTML = s;
+
+    var kinds = [['heat','폭염 연속','일'],['monsoon','장마 비 확률','배'],['pm','미세먼지 연속','일'],['cold','한파 연속','일']];
+    $('cliff').innerHTML = kinds.map(function(k){
+      var a = R.cliff(P, res.plans[0], k[0]), z = R.cliff(P, res.best, k[0]);
+      var pos = function(cl){ return Math.min(100, cl.index / cl.of * 100); };
+      var fmt = function(cl){ return cl.at===null ? '시험 범위 끝까지 흑자' : (k[0]==='monsoon' ? '비 확률 ' + cl.at + '배' : cl.at + '일') + '에서 적자'; };
+      return '<div>' + k[1] + '</div><div><div class="track">' + (a.at!==null ? '<span class="fail" style="left:' + pos(a) + '%"></span>' : '') +
+        '<span class="mk b" style="left:calc(' + pos(a) + '% - 2px)"></span><span class="mk r" style="left:calc(' + pos(z) + '% - 2px)"></span></div>' +
+        '<div class="cl-note">기본안 ' + fmt(a) + ' · 추천안 ' + fmt(z) + '</div></div>';
     }).join('');
 
-    // 가정
-    var mf = P.rent + P.labor + P.other + P.energy;
-    var a = [['업종', P.label], ['하루 손님(보정값)', P.base + '명'], ['객단가', P.ticket.toLocaleString('ko-KR') + '원'], ['원가율', pct(P.cogs)],
-      ['월 고정비(임대 · 인건 · 기타 · 에너지)', Math.round(mf/10000).toLocaleString('ko-KR') + '만 원'], ['시작 현금', Math.round(P.startCash/10000).toLocaleString('ko-KR') + '만 원'],
-      ['적자 / 무너짐 기준', '한 해 이익 0원 미만 / 현금이 한 번이라도 0원 미만']];
-    $('assume').innerHTML = a.map(function(r){ return '<tr><td>' + r[0] + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('');
+    $('rounds').innerHTML = res.rounds.map(function(r){
+      return '<div>라운드 ' + r.round + '<br><b>' + pct(r.survival) + '</b> 전체 운영안 평균 흑자<br>기본안 ' + pct(r.baseline) + ' · 최고 ' + pct(r.best) + '</div>';
+    }).join('');
   }
 
+  var BASIS = { '공식 기준':'b-std', '공개 통계':'b-stat', '연구':'b-res', '보도':'b-news', '가정':'b-asm' };
+  (function(){
+    var counts = {};
+    R.EVIDENCE.forEach(function(e){ counts[e.basis] = (counts[e.basis]||0) + 1; });
+    $('evsum').innerHTML = Object.keys(BASIS).map(function(k){ return '<span><span class="basis ' + BASIS[k] + '">' + k + '</span> ' + (counts[k]||0) + '건</span>'; }).join('');
+    var h = '<tr><th>항목</th><th>값</th><th>근거</th><th>출처 · 메모</th></tr>';
+    R.EVIDENCE.forEach(function(e){
+      h += '<tr class="evrow" data-evrow="' + e.id + '"><td><b>' + esc(e.topic) + '</b></td><td>' + esc(e.value) + '</td><td><span class="basis ' + BASIS[e.basis] + '">' + e.basis + '</span></td><td>' +
+        esc(e.source) + (e.url ? ' · <a href="' + esc(e.url) + '" target="_blank" rel="noopener">원문 보기</a>' : '') + (e.note ? '<div class="cl-note">' + esc(e.note) + '</div>' : '') + '</td></tr>';
+    });
+    $('evtbl').innerHTML = h;
+  })();
+
+  function overrides(){
+    var o = { margin: +$('margin').value };
+    Object.keys(MINE).forEach(function(id){ var v = $(id).value; if (v !== '' && +v >= 0) o[MINE[id]] = +v; });
+    return o;
+  }
+  var timer = null;
   function run(){
+    clearTimeout(timer);
     var btn = $('run'); btn.disabled = true; btn.textContent = '돌리는 중…';
-    setTimeout(function(){
-      res = R.rehearse($('preset').value, {});
+    timer = setTimeout(function(){
+      var o = overrides();
+      res = R.rehearse($('preset').value, { overrides: o });
+      res.preset._mine = o.base != null;
       render();
-      btn.disabled = false; btn.textContent = '리허설 돌리기';
+      btn.disabled = false; btn.textContent = '다시 돌리기';
+      window.WR_RESULT = res; window.dispatchEvent(new Event('wr:result'));
     }, 30);
   }
   $('run').onclick = run;
-  $('preset').onchange = run;
+  $('preset').onchange = function(){ fillPlaceholders(); store.set('wr-preset', this.value); run(); };
+  $('margin').onchange = run;
+  var sp = store.get('wr-preset'); if (sp && R.PRESETS[sp]) $('preset').value = sp;
+  fillPlaceholders();
+  var st = store.get('wr-tab'); if (st && $(st)) showTab(st);
   run();
 })();
 </script>
+<script type="module" src="view3d.js"></script>
 </body>
 </html>

@@ -26,27 +26,70 @@
   };
   var MDAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
-  // ---------- 업종 프리셋 (가정값) ----------
+  // ---------- 업종 프리셋 ----------
+  // 근거는 EVIDENCE(아래)의 id 로 단다. 근거가 없는 값은 basis: '가정' 으로 남긴다.
   var PRESETS = {
     cafe: {
       label: '동네 카페', base: 84, ticket: 5800, cogs: 0.33,
-      rent: 3000000, labor: 5200000, other: 1200000, energy: 650000, startCash: 6000000,
-      weekend: 1.2, rainSens: 1.0, heatSens: 0.8, coldSens: 1.0, pmSens: 0.8,
+      rent: 1580000, labor: 5200000, other: 1000000, energy: 450000, startCash: 6000000,
+      weekend: 1.2, rainSens: 1.0, heatSens: 0.3, coldSens: 1.0, pmSens: 0.8,
       dineShare: 0.6, deliveryBase: 0.1, icedUplift: 0.03, dwell: 1.0, hoursLever: true
     },
     unmanned: {
       label: '무인 매장(24시)', base: 37, ticket: 9000, cogs: 0.62,
-      rent: 2200000, labor: 600000, other: 600000, energy: 450000, startCash: 2500000,
-      weekend: 1.15, rainSens: 0.7, heatSens: 0.6, coldSens: 0.7, pmSens: 0.5,
-      dineShare: 0.0, deliveryBase: 0.05, icedUplift: 0.0, dwell: 0.3, hoursLever: false
+      rent: 1580000, labor: 600000, other: 600000, energy: 450000, startCash: 2500000,
+      weekend: 1.15, rainSens: 0.7, heatSens: 0.0, coldSens: 0.7, pmSens: 0.5,
+      dineShare: 0.0, deliveryBase: 0.05, icedUplift: 0.03, dwell: 0.3, hoursLever: false
     },
     meal: {
       label: '샐러드 · 식사', base: 82, ticket: 11000, cogs: 0.40,
-      rent: 3800000, labor: 9000000, other: 1500000, energy: 900000, startCash: 10000000,
-      weekend: 0.9, rainSens: 1.1, heatSens: 0.9, coldSens: 0.9, pmSens: 0.7,
+      rent: 1580000, labor: 7500000, other: 1300000, energy: 700000, startCash: 8000000,
+      weekend: 0.9, rainSens: 1.1, heatSens: 0.7, coldSens: 0.9, pmSens: 0.8,
       dineShare: 0.55, deliveryBase: 0.25, icedUplift: 0.01, dwell: 0.8, hoursLever: true
     }
   };
+
+  // ---------- 근거 목록 ----------
+  // basis: 공식 기준 · 공개 통계 · 연구 · 보도(카드사 · 회사 발표) · 가정
+  // 2026-12-17 검색으로 찾은 자료다. 보도 · 요약을 거친 것은 원문 대조 전 — 밖에 인용하지 않는다.
+  var EVIDENCE = [
+    { id: 'std-heat', topic: '폭염 기준', value: '일 최고 33°C(주의보) · 35°C(경보)', basis: '공식 기준',
+      source: '기상청 폭염특보 기준(체감온도 33 · 35°C, 2일 이상) · 저장소 lib/weatherStandards.js', note: '모형은 체감온도 대신 최고기온으로 근사' },
+    { id: 'std-cold', topic: '한파 기준', value: '아침 최저 −12°C 이하', basis: '공식 기준', source: '기상청 한파주의보 기준 · lib/weatherStandards.js' },
+    { id: 'std-pm', topic: '초미세먼지 나쁨', value: '36㎍/㎥ 이상', basis: '공식 기준', source: '환경부 대기질 예보 등급(나쁨 36~75) · lib/weatherStandards.js' },
+    { id: 'clim', topic: '서울 날씨 한 해', value: '월평균 기온 −2.0 ~ 26.1°C · 7월 비 온 날 16일', basis: '공개 통계',
+      source: '기상청 서울 평년값(1991~2020)에 맞춘 근사 합성 자료', note: '실측 · 예보가 아니다. 케이웨더 실측으로 바꿀 자리' },
+    { id: 'rain', topic: '비 오는 날 손님', value: '비 오는 날 외식 −6% 안팎 · 금 · 토 더 큼 · 그친 뒤 회복', basis: '연구',
+      source: '한국은행 고빈도 카드 자료 분석(보도 요약 — 대면 소비 오프라인 쇼핑 −7% · 외식 −6%)', url: 'https://v.daum.net/v/20250524073920712',
+      note: '모형: 비 1mm 이상이면 걸어오는 손님 −(5% + 비 1mm당 0.2%p), 최대 −30%, 금 · 토는 1.3배, 그친 다음 날 +2%' },
+    { id: 'rain-deliv', topic: '비 오는 날 배달', value: '비 오면 배달앱 매출 증가', basis: '보도', source: 'KB국민카드 2019~2021 서울 카드 매출 분석(머니투데이방송 2022-06-28)',
+      url: 'https://news.mtn.co.kr/news-detail/2022062813154849183', note: '모형: 궂은 날 배달 1.2배' },
+    { id: 'rain-cafe', topic: '비와 커피 · 디저트', value: '어린이날 맑은 해 +17% · 비 온 해 +5%', basis: '보도',
+      source: 'KB국민카드 5월 소비 분석(2025)', url: 'https://sateconomy.co.kr/news/view/1065573915907529' },
+    { id: 'pm', topic: '미세먼지 날 손님', value: '실외형 업종 −11~16% · 실내 업종은 오히려 증가 · 매우나쁨에서 카페 · 음식점 감소', basis: '보도',
+      source: 'KB국민카드(한강 편의점) · BC카드 빅데이터센터(실내 업종) · 서강대 석사논문(2019, 종로 · 강남)',
+      url: 'https://www.dailian.co.kr/news/view/1118394/', note: '모형: 카페 −5% 안팎(실외 −11~16%와 실내 증가 사이의 중간 가정)' },
+    { id: 'heat', topic: '폭염과 카페', value: '아이스 음료 +30% · 커피 업계 전체 결제는 +1% 이내', basis: '보도',
+      source: '이디야 폭염 2주 매장 자료(비즈워치 2023-08-09) · 모바일인덱스 커피 8개사 초여름 카드 결제(2026)',
+      url: 'https://news.bizwatch.co.kr/article/consumer/2023/08/09/0032', note: '폭염이 카페 손님을 크게 줄인다는 근거는 찾지 못했다 → 카페 폭염 감도는 낮게(0.3), 무인 매장은 0' },
+    { id: 'co2', topic: '실내 이산화탄소', value: '945 · 1,400ppm 에서 인지 점수 저하', basis: '연구',
+      source: 'Allen 외, Environmental Health Perspectives 2016(하버드 COGfx)', url: 'https://pubmed.ncbi.nlm.nih.gov/26502459/',
+      note: '사람의 인지 연구다. 손님 재방문이 준다는 직접 근거는 아니다 → 모형의 「실내 공기 → 재방문」 효과는 가정, 하한 −4%로 묶음' },
+    { id: 'rent', topic: '월 임대료', value: '서울 평균 158만 원(전국 112만 원)', basis: '공개 통계',
+      source: '중소벤처기업부 · 소상공인시장진흥공단 2025 상가건물임대차 실태조사(SBS Biz 보도)', url: 'https://biz.sbs.co.kr/amp/article/20000310846',
+      note: '7개 업종 평균 — 업종별 값이 아니다' },
+    { id: 'energy', topic: '전기 · 가스 · 수도', value: '월평균 27만 원', basis: '공개 통계', source: '같은 실태조사',
+      note: '카페 · 식당은 기계 · 주방이 있어 45만 · 70만 원으로 가정' },
+    { id: 'labor', topic: '인건비', value: '카페 520만 · 식사 750만 · 무인 60만 원/월', basis: '가정',
+      source: '2026 최저임금 시간당 10,320원 × 월 209시간 ≈ 216만 원/인 기준 — 카페 2.4인분 · 식사 3.5인분' },
+    { id: 'pos', topic: '손님 · 객단가 · 원가율', value: '카페 5,800원 · 원가 33%, 식사 11,000원 · 40%, 무인 9,000원 · 62%', basis: '가정',
+      source: '업계 통상치 가정 — 실제 매장 숫자로 바꿔야 한다', note: '하루 손님 수는 보정(아래)으로 정한다' },
+    { id: 'calib', topic: '보정', value: '기본안이 평년 해에 남기는 이익 = 한 해 고정비의 0.05 · 0.1 · 0.25달(빠듯함 · 보통 · 넉넉함, 기본 보통)', basis: '가정',
+      source: '하루 손님 수를 이 값에 맞춰 정한다. 「내 매장 숫자」에 하루 손님을 넣으면 보정하지 않는다. 날씨 영향이 근거 수준(외식 −6% 안팎)이라, 여유가 넉넉한 매장은 날씨만으로 적자가 잘 나지 않는다' },
+    { id: 'device', topic: '측정기 비용', value: '월 3만 원', basis: '가정', source: '정가 ÷ 36개월 가정 · 보상 · 데이터 몫은 넣지 않음' },
+    { id: 'lever', topic: '운영 레버 효과', value: '예보 연동 준비 · 환기 방식 · 냉난방 절감 · 픽업', basis: '가정',
+      source: '공개 근거를 찾지 못한 값 — 일부러 작게 잡았다(예: 예보 연동 = 버리는 재고 −1~2%p · 폭염 날 아이스 +3%)' }
+  ];
 
   // ---------- 운영 레버 (운영안 = 레버 조합) ----------
   var LEVERS = [
@@ -186,7 +229,7 @@
 
       // 비
       if (x.rain >= 1) {
-        var rl = Math.min(0.45, 0.08 + 0.004 * x.rain) * P.rainSens * (plan.pickup ? 0.6 : 1);
+        var rl = Math.min(0.30, 0.05 + 0.002 * x.rain) * P.rainSens * (plan.pickup ? 0.6 : 1) * ((x.wd === 4 || x.wd === 5) ? 1.3 : 1);
         walk -= rl; loss.rain += rl;
         if (!plan.prep) wasteF += 0.02;
       }
@@ -206,6 +249,8 @@
         loss.pm += pl + 0.05 * ingress;
         loyalty -= 0.0008 * ingress * P.dwell;
       }
+      // 비 그친 다음 날 되돌아옴
+      if (x.rain < 1 && i > 0 && sc.days[i - 1].rain >= 1) walk += 0.02;
       // 좋은 날
       if (x.rain < 1 && x.tmax >= 15 && x.tmax <= 27 && x.pm < STD.pmBad) walk += 0.06;
       walk = Math.max(0.35, walk);
@@ -230,7 +275,7 @@
       var badH = Math.max(0, (occ - 0.55) * 10) * [1, 0.3, 0.2][plan.vent];
       airBadHours += badH;
       if (badH > 3) { loyalty -= 0.0008 * P.dwell; loss.air += 0.01 * P.dwell; } else loyalty = Math.min(1, loyalty + 0.0004);
-      loyalty = Math.max(0.96, loyalty);
+      loyalty = Math.max(0.96, loyalty); // 하한 −4% (EVIDENCE co2: 가정)
 
       // 냉난방비
       var hvacLoad = 1 + 0.035 * Math.max(0, x.tmax - 24) + 0.03 * Math.max(0, 10 - tMean);
@@ -242,6 +287,7 @@
       cash += rev - cogs - fee - energy - fixedDay;
       sales += rev;
       if (cash < minCash) minCash = cash;
+      if (opts.trace) opts.trace.push({ cash: cash, cust: cust, rev: rev, badH: badH, energy: energy });
     }
     var start = opts.startCash != null ? opts.startCash : P.startCash;
     var profit = cash - start;
@@ -295,11 +341,11 @@
     return q;
   }
 
-  // ---------- 보정: 기본안이 평년에 「고정비 0.2달」쯤 남기도록 하루 손님 수를 맞춘다 ----------
+  // ---------- 보정: 기본안이 평년에 「고정비 0.1달」쯤 남기도록 하루 손님 수를 맞춘다 ----------
   // 업종 숫자를 하나씩 맞추지 않고, 「겨우 남는 매장」을 출발점으로 삼기 위한 장치.
   function calibrate(P, opts) {
     var monthlyFixed = P.rent + P.labor + P.other + P.energy;
-    var target = monthlyFixed * (P.margin != null ? P.margin : 0.2);
+    var target = monthlyFixed * (P.margin != null ? P.margin : 0.1);
     var normals = [];
     for (var i = 0; i < 12; i++) normals.push(makeScenario(-10 - i, 9001 + i * 17, {}));
     var lo = 5, hi = 600;
@@ -416,7 +462,7 @@
     return { at: null, index: steps.length, of: steps.length };
   }
 
-  var api = { STD: STD, CLIMATE: CLIMATE, PRESETS: PRESETS, LEVERS: LEVERS, BASELINE: BASELINE, PRODUCTS: PRODUCTS,
+  var api = { EVIDENCE: EVIDENCE, STD: STD, CLIMATE: CLIMATE, PRESETS: PRESETS, LEVERS: LEVERS, BASELINE: BASELINE, PRODUCTS: PRODUCTS,
     makeScenario: makeScenario, runYear: runYear, rehearse: rehearse, cliff: cliff, calibrate: calibrate, describePlan: describePlan };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Rehearsal = api;
 })(this);
