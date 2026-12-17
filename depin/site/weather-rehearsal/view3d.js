@@ -9,6 +9,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 
 const ASSET = (window.WR_ASSETS || {});
 const url = (k) => ASSET[k] || ('assets/' + k + '.glb');
@@ -21,7 +22,7 @@ const hud = {
   a: document.getElementById('v3-a'), b: document.getElementById('v3-b'),
   play: document.getElementById('v3-play'), seek: document.getElementById('v3-seek'),
   speed: document.getElementById('v3-speed'), pick: document.getElementById('v3-pick'),
-  night: document.getElementById('v3-night'), cine: document.getElementById('v3-cine'),
+  night: document.getElementById('v3-night'), cine: document.getElementById('v3-cine'), view: document.getElementById('v3-view'),
   strip: document.getElementById('v3-strip'), msg: document.getElementById('v3-msg'),
   brief: document.getElementById('v3-brief'), ahead: document.getElementById('v3-ahead')
 };
@@ -43,7 +44,30 @@ scene.fog = new THREE.Fog(sky.clone(), 30, 80);
 
 // 실사 쪽 — 주변 반사(PBR) · 밝은 불빛 번짐(bloom)
 const pmrem = new THREE.PMREMGenerator(renderer);
-const ENV = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; // 모형에만 쓴다(바닥은 뿌옇게 뜨지 않게)
+// 하늘 돔 — 지평선 색(날씨)에서 천정 색으로 번지는 하늘. 주변 반사도 이 하늘에서 뽑는다.
+function makeDome(hor, zen, r) {
+  return new THREE.Mesh(new THREE.SphereGeometry(r, 32, 16), new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, fog: false,
+    uniforms: { hor: { value: new THREE.Color(hor) }, zen: { value: new THREE.Color(zen) } },
+    vertexShader: 'varying vec3 p; void main(){ p = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: 'uniform vec3 hor; uniform vec3 zen; varying vec3 p; void main(){ float h = clamp(normalize(p).y, 0.0, 1.0); gl_FragColor = vec4(mix(hor, zen, pow(h, 0.55)), 1.0); }'
+  }));
+}
+function makeEnv(hor, zen, floor, sunCol, sunPow, warm) {
+  const es = new THREE.Scene();
+  es.add(makeDome(hor, zen, 50));
+  const fl = new THREE.Mesh(new THREE.CircleGeometry(50, 24), new THREE.MeshBasicMaterial({ color: floor })); fl.rotation.x = -Math.PI / 2; fl.position.y = -1; es.add(fl);
+  const sd = new THREE.Mesh(new THREE.SphereGeometry(4, 16, 12), new THREE.MeshBasicMaterial({ color: new THREE.Color(sunCol).multiplyScalar(sunPow) })); sd.position.set(18, 30, 20); es.add(sd);
+  for (let i = 0; i < warm; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(2, 1.2, 0.2), new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffb45e').multiplyScalar(6) })); const a = i / warm * Math.PI * 2; b.position.set(Math.cos(a) * 14, 2 + (i % 3), Math.sin(a) * 14); b.lookAt(0, 2, 0); es.add(b); }
+  const t = pmrem.fromScene(es, 0.02).texture;
+  es.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+  return t;
+}
+let ENV_DAY, ENV_NIGHT;
+try { ENV_DAY = makeEnv('#dfeaf2', '#5d95d6', '#9a9d98', '#fff2d8', 14, 0); ENV_NIGHT = makeEnv('#1a2433', '#05080f', '#15181c', '#9fb4d8', 1.2, 7); }
+catch (e) { ENV_DAY = ENV_NIGHT = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; }
+const ENV = ENV_DAY; // 모형에만 쓴다(바닥은 뿌옇게 뜨지 않게)
+let envNow = ENV_DAY;
 const envMats = [];
 renderer.toneMappingExposure = 1.0;
 const camera = new THREE.PerspectiveCamera(32, 2, 0.1, 200);
@@ -53,11 +77,31 @@ controls.target.set(0, 1.2, 0);
 controls.enableDamping = true;
 controls.maxPolarAngle = Math.PI * 0.47;
 controls.minDistance = 8; controls.maxDistance = 40;
-const composer = new EffectComposer(renderer);
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: SMALL ? 0 : 4 }));
 composer.addPass(new RenderPass(scene, camera));
 const bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), 0.0, 0.5, 0.9);
 composer.addPass(bloom);
+// 색 보정 — 가장자리 어둡게 · 대비 · 채도 조금
+const grade = new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, vig: { value: 0.32 }, sat: { value: 1.08 }, con: { value: 1.05 } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+  fragmentShader: 'uniform sampler2D tDiffuse; uniform float vig; uniform float sat; uniform float con; varying vec2 vUv; void main(){ vec4 c = texture2D(tDiffuse, vUv); float l = dot(c.rgb, vec3(0.2126, 0.7152, 0.0722)); c.rgb = mix(vec3(l), c.rgb, sat); c.rgb = (c.rgb - 0.18) * con + 0.18; vec2 q = vUv - 0.5; c.rgb *= 1.0 - vig * smoothstep(0.25, 0.85, dot(q, q) * 2.0); gl_FragColor = c; }'
+});
+composer.addPass(grade);
 composer.addPass(new OutputPass());
+// 구석 그늘(GTAO) · 카메라 연출 때 심도 — PC 에서만, 받지 못하면 없이 간다
+let bokeh = null;
+if (!SMALL) {
+  import('three/addons/postprocessing/GTAOPass.js').then((m) => {
+    const ao = new m.GTAOPass(scene, camera, host.clientWidth || 800, host.clientHeight || 450);
+    if (ao.updateGtaoMaterial) ao.updateGtaoMaterial({ radius: 0.6, distanceExponent: 1.4, thickness: 1.2, scale: 1.1, samples: 12 });
+    ao.blendIntensity = 0.9; composer.insertPass(ao, 1);
+  }).catch(() => {});
+  import('three/addons/postprocessing/BokehPass.js').then((m) => {
+    bokeh = new m.BokehPass(scene, camera, { focus: 20, aperture: 0.0005, maxblur: 0.007 });
+    bokeh.enabled = false; composer.insertPass(bokeh, composer.passes.indexOf(bloom));
+  }).catch(() => {});
+}
 
 const hemi = new THREE.HemisphereLight('#ffffff', '#8a9097', 1.1);
 scene.add(hemi);
@@ -65,7 +109,8 @@ const sun = new THREE.DirectionalLight('#fff4e0', 2.2);
 sun.position.set(8, 14, 9);
 sun.castShadow = true;
 sun.shadow.mapSize.set(SMALL ? 1024 : 2048, SMALL ? 1024 : 2048);
-Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 10, bottom: -10 });
+Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 12, bottom: -12 });
+sun.shadow.radius = 4; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
 scene.add(sun);
 
 // 바닥: 길 · 보도
@@ -94,6 +139,140 @@ const lamps = [];
   const l = new THREE.PointLight('#ffc77a', 0, 9, 1.6); l.position.set(x, 3.1, 4.25); scene.add(l);
   lamps.push({ bulb, l });
 });
+
+// ---------- 재질 · 주변 환경 ----------
+function canvasTex(size, draw, rx, ry) {
+  const c = document.createElement('canvas'); c.width = c.height = size; draw(c.getContext('2d'), size);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry);
+  t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t;
+}
+function noise(g, n, a0, a1, lo, hi) { for (let i = 0; i < a0; i++) { const v = lo + Math.random() * (hi - lo) | 0; g.fillStyle = 'rgba(' + v + ',' + v + ',' + v + ',' + a1 + ')'; const r = Math.random() * 2.2 + 0.4; g.fillRect(Math.random() * n, Math.random() * n, r, r); } }
+// 아스팔트: 자글자글한 알갱이 + 얼룩
+const asphalt = (g, n) => { g.fillStyle = '#e6e6e6'; g.fillRect(0, 0, n, n); noise(g, n, 9000, 0.5, 150, 255); for (let i = 0; i < 14; i++) { const x = Math.random() * n, y = Math.random() * n, r = 30 + Math.random() * 70, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(120,120,120,.22)'); gr.addColorStop(1, 'rgba(120,120,120,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); } };
+road.material.map = canvasTex(512, asphalt, 20, 1.25); road.material.map.colorSpace = THREE.SRGBColorSpace;
+road.material.bumpMap = canvasTex(512, asphalt, 20, 1.25); road.material.bumpScale = 1.6;
+road.material.roughnessMap = road.material.bumpMap; road.material.roughness = 1; road.material.needsUpdate = true;
+// 보도: 블록 줄눈
+const pavers = (g, n) => { g.fillStyle = '#f2f2f2'; g.fillRect(0, 0, n, n); const k = n / 4; for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { const v = 222 + Math.random() * 30 | 0; g.fillStyle = 'rgb(' + v + ',' + v + ',' + (v - 3) + ')'; g.fillRect(x * k + 2, y * k + 2, k - 4, k - 4); } noise(g, n, 3000, 0.25, 170, 255); g.strokeStyle = 'rgba(95,95,95,.9)'; g.lineWidth = 3; for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * k, 0); g.lineTo(i * k, n); g.moveTo(0, i * k); g.lineTo(n, i * k); g.stroke(); } };
+ground.material.map = canvasTex(512, pavers, 70, 70); ground.material.map.colorSpace = THREE.SRGBColorSpace;
+ground.material.bumpMap = canvasTex(512, pavers, 70, 70); ground.material.bumpScale = 2; ground.material.roughness = 0.92; ground.material.needsUpdate = true;
+// 겹친 바닥 면의 그리는 순서를 못박는다(보도 → 길 → 젖은 막)
+ground.renderOrder = 0; road.renderOrder = 1; wet.renderOrder = 2;
+[[road, -2], [wet, -3]].forEach(([o, f]) => { o.material.polygonOffset = true; o.material.polygonOffsetFactor = f; o.material.polygonOffsetUnits = f; });
+// 연석 · 횡단보도
+const curbMat = new THREE.MeshStandardMaterial({ color: '#b9bcb8', roughness: 0.85 });
+[3.6, 8.8].forEach((z) => { const c = new THREE.Mesh(new THREE.BoxGeometry(80, 0.14, 0.22), curbMat); c.position.set(0, 0.07, z); c.castShadow = true; c.receiveShadow = true; scene.add(c); });
+for (let k = 0; k < 7; k++) { const z = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 3.6), new THREE.MeshStandardMaterial({ color: '#e4e2d6', roughness: 0.8, polygonOffset: true, polygonOffsetFactor: -2 })); z.rotation.x = -Math.PI / 2; z.position.set(-1.8 + k * 0.6, 0.013, 6.2); z.receiveShadow = true; scene.add(z); }
+// 뒤쪽 거리 건물(창문은 밤에 켜짐)
+const bgMats = [];
+function building(x, z, w, h, dpt, tint) {
+  const cols = Math.max(2, Math.round(w / 1.1)), rows = Math.max(2, Math.round(h / 1.3));
+  const lights = []; for (let k = 0; k < rows * cols; k++) lights.push(Math.random() < 0.42 ? ['#ffd9a0', '#ffe9c4', '#cfe2ff'][Math.random() * 3 | 0] : null);
+  const face = (lit) => canvasTex(512, (g, n) => {
+    g.fillStyle = lit ? '#000' : tint; g.fillRect(0, 0, n, n);
+    const cw = n / cols, rh = n / rows;
+    if (!lit) { noise(g, n, 5000, 0.18, 90, 255); g.fillStyle = 'rgba(0,0,0,.10)'; for (let r = 0; r <= rows; r++) g.fillRect(0, r * rh - 3, n, 6); }
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const x = c * cw + cw * 0.18, y = r * rh + rh * 0.2, w2 = cw * 0.64, h2 = rh * 0.56, on = lights[r * cols + c];
+      if (lit) { if (on && r < rows - 1) { g.fillStyle = on; g.fillRect(x, y, w2, h2); } continue; }
+      g.fillStyle = 'rgba(40,44,50,.9)'; g.fillRect(x - 3, y - 3, w2 + 6, h2 + 6);
+      const gr = g.createLinearGradient(x, y, x + w2, y + h2); gr.addColorStop(0, '#9db6cc'); gr.addColorStop(0.5, '#5f7890'); gr.addColorStop(1, '#3d5268'); g.fillStyle = gr; g.fillRect(x, y, w2, h2);
+      g.fillStyle = 'rgba(40,44,50,.9)'; g.fillRect(x + w2 / 2 - 1.5, y, 3, h2);
+      g.fillStyle = 'rgba(255,255,255,.16)'; g.fillRect(x - 5, y + h2 + 3, w2 + 10, 4);
+    }
+  }, 1, 1);
+  const map = face(false); map.colorSpace = THREE.SRGBColorSpace; const em = face(true); em.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.MeshStandardMaterial({ map, emissiveMap: em, emissive: '#ffffff', emissiveIntensity: 0, roughness: 0.55, metalness: 0.15, envMap: ENV_DAY, envMapIntensity: 0.6 }); envMats.push(m);
+  const roof = new THREE.MeshStandardMaterial({ color: tint, roughness: 0.9 });
+  const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, dpt), [roof, roof, roof, roof, m, roof]);
+  b.position.set(x, h / 2, z); b.receiveShadow = true; scene.add(b); bgMats.push(m);
+}
+(() => {
+  const tints = ['#b9b2a6', '#a7adb3', '#c4bcae', '#9fa6a3', '#b2a79d', '#aab3bd'];
+  let x = -30, k = 0;
+  while (x < 30) { const w = 3.2 + ((k * 37) % 5) * 0.7, h = 5 + ((k * 53) % 7) * 1.3; building(x + w / 2, -8.5 - ((k * 17) % 3) * 0.6, w, h, 4, tints[k % tints.length]); x += w + 0.25; k++; }
+  x = -34; while (x < 34) { const w = 5 + ((k * 29) % 4), h = 12 + ((k * 41) % 6) * 2.2; building(x + w / 2, -15, w, h, 5, tints[(k + 3) % tints.length]); x += w + 0.6; k++; }
+})();
+// 가로수 — 계절 따라 잎 색이 바뀐다
+const leafMat = new THREE.MeshStandardMaterial({ color: '#5f8f4a', roughness: 0.95 });
+const trees = [];
+[-15.5, -8.6, 8.6, 15.5, -22, 22].forEach((x, n) => {
+  const t = new THREE.Group();
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.14, 1.9, 8), new THREE.MeshStandardMaterial({ color: '#5b4636', roughness: 1 })); trunk.position.y = 0.95; trunk.castShadow = true; t.add(trunk);
+  const crown = new THREE.Group(); crown.position.y = 2.5;
+  [[0, 0, 0, 0.9], [0.6, -0.15, 0.2, 0.62], [-0.55, -0.1, -0.25, 0.66], [0.1, 0.55, -0.1, 0.62], [-0.15, -0.2, 0.55, 0.58], [0.3, 0.25, 0.45, 0.5], [-0.35, 0.3, 0.2, 0.52], [0.2, -0.3, -0.5, 0.5]].forEach(([a, b, c, r]) => { const f = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 2), leafMat); f.position.set(a, b, c); f.rotation.set(n, a * 3, c * 2); f.castShadow = true; crown.add(f); });
+  t.add(crown);
+  const bed = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.08, 0.9), new THREE.MeshStandardMaterial({ color: '#4d4338', roughness: 1 })); bed.position.y = 0.04; t.add(bed);
+  t.position.set(x, 0, n < 4 ? 2.7 : -3.6); t.scale.setScalar(0.95 + (n % 3) * 0.12); scene.add(t); trees.push(crown);
+});
+// 하늘 · 별 · 가로등 빛기둥
+const dome = makeDome('#bfe0f5', '#5d95d6', 120); dome.renderOrder = -10; scene.add(dome);
+const stars = (() => { const n = 500, p = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, e = 0.12 + Math.random() * 1.3; p.set([Math.cos(a) * Math.cos(e) * 110, Math.sin(e) * 110, Math.sin(a) * Math.cos(e) * 110], i * 3); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); const s = new THREE.Points(g, new THREE.PointsMaterial({ color: '#ffffff', size: 1.6, sizeAttenuation: false, transparent: true, opacity: 0, depthWrite: false, fog: false })); scene.add(s); return s; })();
+const coneMat = new THREE.MeshBasicMaterial({ color: '#ffcf8a', transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false });
+[-10.5, -3.6, 3.6, 10.5].forEach((x) => { const c = new THREE.Mesh(new THREE.ConeGeometry(1.7, 3.1, 24, 1, true), coneMat); c.position.set(x, 1.6, 4.25); scene.add(c); });
+const ZEN_DAY = new THREE.Color('#3f7fd0'), ZEN_NIGHT = new THREE.Color('#04070d'), LEAF = ['#8a8f86', '#8a8f86', '#9fb07a', '#f0b9c8', '#6fa552', '#5f8f4a', '#4f8443', '#4f8443', '#6c9048', '#d08a3a', '#b0652e', '#8a8f86'].map((c) => new THREE.Color(c));
+function look(i, rainy, haze) {
+  const clear = (1 - Math.min(1, rainy * 1.4)) * (1 - haze) * (1 - night);
+  dome.material.uniforms.hor.value.copy(scene.background);
+  dome.material.uniforms.zen.value.copy(scene.background).lerp(ZEN_DAY, 0.6 * clear).lerp(ZEN_NIGHT, night * 0.85);
+  stars.material.opacity = night * (1 - Math.min(1, rainy * 2)) * (1 - haze) * 0.9;
+  bgMats.forEach((m) => { m.emissiveIntensity = night * 1.5; });
+  coneMat.opacity = night * (0.022 + rainy * 0.025 + haze * 0.04);
+  const want = night > 0.5 ? ENV_NIGHT : ENV_DAY;
+  if (want !== envNow) { envNow = want; envMats.forEach((m) => { m.envMap = want; m.needsUpdate = true; }); }
+  let mo = 11; for (let k = 0; k < 12; k++) if (i >= MONTH_START[k]) mo = k;
+  leafMat.color.lerp(LEAF[mo], 0.05);
+  const bare = (mo === 11 || mo <= 1) ? 0.55 : 1; trees.forEach((c) => { c.scale.x = c.scale.y = c.scale.z += (bare - c.scale.x) * 0.05; });
+  if (bokeh) { bokeh.enabled = cine && !reduce; if (bokeh.enabled) bokeh.uniforms.focus.value = camera.position.distanceTo(controls.target); }
+}
+
+// ---------- 실사 장면(Higgsfield 로 만든 거리 사진 · 날씨별 7장) ----------
+// 같은 거리를 날씨만 바꿔 만든 사진을 겹쳐 두고, 그날 날씨에 맞는 장으로 넘긴다. 못 받으면 3D 모형으로 본다.
+const SCENE = (window.WR_SCENES || {});
+const sceneUrl = (k, st) => SCENE[k + '-' + st] || ('assets/scene/' + k + '-' + st + '.jpg');
+const photo = { on: false, ok: false, key: null, state: '', els: [], top: 0, fx: null, drops: [] };
+(() => {
+  const w = document.createElement('div'); w.className = 'v3photo'; w.hidden = true;
+  for (let k = 0; k < 2; k++) { const im = document.createElement('img'); im.alt = ''; im.decoding = 'async'; w.appendChild(im); photo.els.push(im); }
+  photo.fx = document.createElement('canvas'); w.appendChild(photo.fx);
+  host.appendChild(w); photo.wrap = w;
+  for (let i = 0; i < 420; i++) photo.drops.push([Math.random(), Math.random(), 0.6 + Math.random() * 0.8, Math.random()]);
+})();
+function photoPreset(key) {
+  photo.key = key; photo.ok = false; photo.state = '';
+  const probe = new Image();
+  probe.onload = () => { photo.ok = true; ['rain', 'snow', 'heat', 'dust', 'night', 'nightrain'].forEach((st) => { new Image().src = sceneUrl(key, st); }); photoMode(photo.want !== false); };
+  probe.onerror = () => { photo.ok = false; photoMode(false); };
+  probe.src = sceneUrl(key, 'clear');
+}
+function photoMode(v) {
+  photo.on = !!v && photo.ok; photo.wrap.hidden = !photo.on;
+  if (hud.view) { hud.view.hidden = !photo.ok; hud.view.textContent = photo.on ? '3D 모형으로' : '실사 장면으로'; hud.view.setAttribute('aria-pressed', photo.on); }
+  if (hud.cine) hud.cine.hidden = photo.on;
+  if (photo.on) photo.state = '';
+}
+function photoFrame(d, rainy, haze, snowing, dt) {
+  const st = nightOn ? (rainy && !snowing ? 'nightrain' : 'night') : snowing ? 'snow' : rainy ? 'rain' : haze ? 'dust' : d.tmax >= 33 ? 'heat' : 'clear';
+  if (st !== photo.state) {
+    photo.state = st; photo.top = 1 - photo.top;
+    const im = photo.els[photo.top]; im.src = sceneUrl(photo.key, st);
+    photo.els[photo.top].classList.add('on'); photo.els[1 - photo.top].classList.remove('on');
+  }
+  // 비 · 눈은 사진 위에 얇게 흘린다
+  const c = photo.fx, w = c.clientWidth, h = c.clientHeight;
+  if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+  const g = c.getContext('2d'); g.clearRect(0, 0, w, h);
+  const wetP = snowing ? 0 : rainy, n = Math.round((snowing ? 260 : wetP * 420) * (reduce ? 0 : 1));
+  if (!n) return;
+  g.strokeStyle = 'rgba(225,235,245,.38)'; g.fillStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 1;
+  g.beginPath();
+  for (let i = 0; i < n; i++) {
+    const p = photo.drops[i];
+    if (snowing) { p[1] = (p[1] + dt * 0.09 * p[2]) % 1; p[0] = (p[0] + Math.sin(p[3] * 9 + p[1] * 8) * dt * 0.02 + 1) % 1; g.moveTo(p[0] * w + 2 * p[2], p[1] * h); g.arc(p[0] * w, p[1] * h, 1.2 + p[2], 0, 6.3); }
+    else { p[1] = (p[1] + dt * 1.5 * p[2]) % 1; const x = p[0] * w, y = p[1] * h; g.moveTo(x, y); g.lineTo(x - 3, y + 16 * p[2]); }
+  }
+  if (snowing) g.fill(); else g.stroke();
+}
 
 // ---------- 날씨 입자 ----------
 function particles(n, size, color) {
@@ -137,7 +316,7 @@ function fit(obj, width) {
   obj.scale.setScalar(s);
   const b2 = new THREE.Box3().setFromObject(obj), c = b2.getCenter(new THREE.Vector3());
   obj.position.x -= c.x; obj.position.z -= c.z; obj.position.y -= b2.min.y;
-  obj.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; if (o.material && 'envMapIntensity' in o.material) { o.material = o.material.clone(); o.material.envMap = ENV; o.material.envMapIntensity = 0.55; envMats.push(o.material); } } });
+  obj.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; if (o.material && 'envMapIntensity' in o.material) { o.material = o.material.clone(); o.material.envMap = ENV; o.material.envMapIntensity = 0.9; ['map', 'normalMap', 'roughnessMap', 'metalnessMap'].forEach((k) => { if (o.material[k]) o.material[k].anisotropy = renderer.capabilities.getMaxAnisotropy(); }); envMats.push(o.material); } } });
   const g = new THREE.Group(); g.add(obj); return g;
 }
 function placeholder() {
@@ -290,6 +469,7 @@ function brief(i) {
 function onResult() {
   const res = window.WR_RESULT;
   loadModels(res.presetKey);
+  if (photo.key !== res.presetKey) photoPreset(res.presetKey);
   const ch = scenarioChoices(res);
   hud.pick.innerHTML = '';
   ch.forEach((c) => { const o = document.createElement('option'); o.value = c.j; o.textContent = c.label + ' — ' + res.scenarios[c.j].label.split(' (')[0]; hud.pick.appendChild(o); });
@@ -299,6 +479,7 @@ window.addEventListener('wr:result', onResult);
 hud.pick.onchange = () => setScenario(+hud.pick.value);
 hud.play.onclick = () => { playing = !playing; if (day >= 364) day = 0; syncPlay(); };
 hud.seek.oninput = () => { day = +hud.seek.value; };
+if (hud.view) hud.view.onclick = () => { photo.want = !photo.on; photoMode(photo.want); };
 if (hud.night) hud.night.onclick = () => { nightOn = !nightOn; hud.night.setAttribute('aria-pressed', nightOn); hud.night.textContent = nightOn ? '낮으로' : '밤으로'; };
 if (hud.cine) hud.cine.onclick = () => { cine = !cine; hud.cine.setAttribute('aria-pressed', cine); hud.cine.textContent = cine ? '연출 끄기' : '카메라 연출'; controls.enabled = !cine; if (!cine) { camera.position.set(9, 9, 17); controls.target.set(0, 1.2, 0); } };
 function stripSeek(e) { const r = hud.strip.getBoundingClientRect(); day = Math.max(0, Math.min(364, (e.clientX - r.left) / r.width * 364)); }
@@ -367,7 +548,7 @@ function frame(now) {
     sun.intensity += (((rainy ? 0.5 : haze ? 1.0 : d.tmax >= 33 ? 3.2 : 2.2) * (1 - night * 0.93)) - sun.intensity) * 0.06;
     hemi.intensity = 1.1 * (1 - night * 0.8);
     if (envMats.length > 400) envMats.splice(0, envMats.length - 400);
-    envMats.forEach((m) => { m.envMapIntensity = 0.55 * (1 - night * 0.75) * (rainy ? 0.7 : 1); });
+    envMats.forEach((m) => { m.envMapIntensity = 0.9 * (1 - night * 0.75) * (rainy ? 0.7 : 1); });
     const snowing = d.rain >= 1 && d.tmax < 3;
     // 젖은 바닥 반사 — 비 오는 날이나 그친 다음 날
     const wetness = Math.max(rainy, (data.sc.days[i - 1] || d).rain >= 5 ? 0.35 : 0);
@@ -379,6 +560,8 @@ function frame(now) {
     ground.material.color.set('#c9ccc6').lerp(GROUND_NIGHT, night * 0.85); road.material.color.set(rainy ? '#4a4f54' : '#5d6266').lerp(ROAD_NIGHT, night * 0.8);
     stores.forEach((st) => { if (st.win) st.win.intensity = night * 5; });
     bloom.strength = 0.08 + night * 0.6;
+    look(i, rainy, haze);
+    if (photo.on) photoFrame(d, rainy, haze, snowing, dt);
     sun.color.lerp(new THREE.Color(d.tmax >= 33 ? '#ffd29a' : '#fff4e0'), 0.06);
     // 비 · 눈 · 먼지
     rain.material.opacity += (((rainy && !snowing) ? 0.75 - night * 0.3 : 0) - rain.material.opacity) * 0.1;
@@ -443,7 +626,7 @@ function frame(now) {
     controls.target.set(0, 1.1 + 0.8 * Math.sin(cineT * Math.PI), 1);
     camera.lookAt(controls.target);
   }
-  composer.render();
+  if (!photo.on) composer.render();
   requestAnimationFrame(frame);
 }
 
