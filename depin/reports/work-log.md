@@ -3073,3 +3073,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - 서우 「힉스필드로 실사 느낌 나게 · 지금 건 디테일이 떨어짐」 → 실사 장면 모드(v0.5): 업종 3 × 날씨 7 = 21장을 Higgsfield 로 만들어 `site/weather-rehearsal/assets/scene/` 에. 날씨 따라 장면이 바뀌고 「3D 모형으로」 단추로 전환. AI 로 만든 그림임을 화면에 적음.
 - 점검: 날씨별 전환 · 전환 단추 · 세 업종 · 1280/390 넘침 0 · 오류 0. 실제 기기 · 실제 게시 화면 속도는 못 봄.
 - 서우 「스캠퍼 기법으로 비즈니스 · 서비스 모델 고도화」 → `content/scamper-store-model-1217.md`(매장 대상 흐름 기준 14안 · 추천 셋). 대상 모델은 내가 잡은 가정 — 서우 확인 필요.
+- 서우 판단: 스캠퍼 추천 1번(상인회 묶음 한 달 대여)은 「대여 100% 예상이 커서」 우선 보류. 메모에 반영.
