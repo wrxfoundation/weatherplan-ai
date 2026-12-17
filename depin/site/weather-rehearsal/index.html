@@ -167,6 +167,20 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bf-t i{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:var(--fs-xs);font-weight:var(--fw-b);display:grid;place-items:center}
 .bf-cmp{font-size:var(--fs-sm);color:var(--muted);border-top:1px solid var(--line);padding-top:6px;font-variant-numeric:tabular-nums}
 @media (max-width:860px){.brief{grid-template-columns:1fr}}
+.fw-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.fw-d{text-align:left;background:var(--panel2);border-radius:12px;padding:9px 10px;display:flex;flex-direction:column;gap:3px;min-height:132px;cursor:pointer;font:inherit;color:var(--ink)}
+.fw-d[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:-2px;background:var(--panel)}
+.fw-d .dt{font-size:var(--fs-xs);color:var(--muted);font-weight:var(--fw-sb)}.fw-d .dt.we{color:var(--accent)}
+.fw-d .wx{font-size:var(--fs-sm);color:var(--ink2)}
+.fw-d .pc{font-size:var(--fs-lg);font-weight:var(--fw-b);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.fw-d .pc.l0{color:var(--ok-t)}.fw-d .pc.l1{color:var(--warn-t)}.fw-d .pc.l2{color:var(--bad-t)}
+.fw-d .td{font-size:var(--fs-xs);color:var(--ink2);margin-top:auto}
+.fw-sum{font-size:var(--fs-sm);color:var(--ink2);align-self:center}
+.fw-msg{margin-top:12px;background:var(--panel2);border-radius:12px;padding:12px 14px}
+.fw-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:var(--fs-md)}
+.fw-h button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+#fw-text{margin:0;white-space:pre-wrap;word-break:keep-all;font:inherit;font-size:var(--fs-base);line-height:1.6;color:var(--ink)}
+@media (max-width:860px){.fw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fw-d{min-height:0}}
 .how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
 .how div{font-size:var(--fs-sm);color:var(--ink2);background:var(--panel2);border-radius:8px;padding:8px 10px}
 .how b{display:block;color:var(--ink);font-size:var(--fs-sm)}
@@ -345,6 +359,7 @@ thead th,tr:first-child th{border-bottom-width:var(--edge-w);border-bottom-color
 
 <div class="tabs" role="tablist" aria-label="보기">
   <button role="tab" id="t-sum" aria-controls="p-sum" aria-selected="true"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13V7M8 13V3M13 13V9"/></svg>요약</button>
+  <button role="tab" id="t-2w" aria-controls="p-2w" aria-selected="false" tabindex="-1"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11v9.5h-11ZM2.5 6.8h11M5.5 2.2v3M10.5 2.2v3M5 9.5h2M9 9.5h2"/></svg>앞으로 2주</button>
   <button role="tab" id="t-3d" aria-controls="p-3d" aria-selected="false" tabindex="-1"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13.5 5v6L8 14.2 2.5 11V5ZM2.5 5 8 8.2 13.5 5M8 8.2v6"/></svg>3D 리허설</button>
   <button role="tab" id="t-cmp" aria-controls="p-cmp" aria-selected="false" tabindex="-1"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5ZM9 2.5h4.5v4.5H9ZM2.5 9h4.5v4.5H2.5ZM9 9h4.5v4.5H9Z"/></svg>운영안 비교</button>
   <button role="tab" id="t-ev" aria-controls="p-ev" aria-selected="false" tabindex="-1"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h6l2.5 2.5v8.5H4ZM10 2.5V5h2.5M6 8h4.5M6 10.5h4.5"/></svg>근거와 가정</button>
@@ -373,6 +388,21 @@ thead th,tr:first-child th{border-bottom-width:var(--edge-w);border-bottom-color
       <p class="lead">적자가 난 해의 손실을 원인별로 나눴습니다. 원인마다 붙일 상품과 단계입니다.</p>
       <div class="tblwrap"><table id="causes"></table></div>
     </div>
+  </div>
+</section>
+
+<section role="tabpanel" id="p-2w" aria-labelledby="t-2w" hidden>
+  <div class="panel">
+    <h2>앞으로 2주, 내일 할 일</h2>
+    <p class="lead">날씨 예보를 우리 매장 숫자에 넣어 날마다 손님이 얼마나 달라질지 어림하고, 전날 할 일을 한 줄로 뽑습니다. 날을 누르면 그날 보낼 문장이 아래에 나옵니다.</p>
+    <div class="ahead" id="fw-src"></div>
+    <div class="v3ctl"><button id="fw-new" class="ghost">다른 예시 날씨</button><span class="fw-sum" id="fw-sum"></span></div>
+    <div class="fw-grid" id="fw-grid"></div>
+    <div class="fw-msg">
+      <div class="fw-h"><b>카톡으로 보낼 한 줄</b><span><button id="fw-day" class="ghost" aria-pressed="true">고른 날</button> <button id="fw-week" class="ghost" aria-pressed="false">2주 요약</button> <button id="fw-copy" class="primary">복사</button></span></div>
+      <pre id="fw-text" aria-live="polite"></pre>
+    </div>
+    <p class="foot" style="margin-top:10px">손님 수는 「근거와 가정」 탭의 가정값으로 계산한 어림입니다. 매출을 약속하는 숫자가 아닙니다. 카톡 자동 발송은 아직 없고, 문장을 복사해 직접 보냅니다.</p>
   </div>
 </section>
 
@@ -488,7 +518,7 @@ thead th,tr:first-child th{border-bottom-width:var(--edge-w);border-bottom-color
   </div>
 </section>
 
-<p class="foot">날씨 리허설 v0.5 · 아이디어는 공개된 해커톤 사례(운영안 × 위기 시나리오 공방)에서 얻었고, 코드 · 이름 · 화면은 새로 만들었습니다.</p>
+<p class="foot">날씨 리허설 v0.6 · 아이디어는 공개된 해커톤 사례(운영안 × 위기 시나리오 공방)에서 얻었고, 코드 · 이름 · 화면은 새로 만들었습니다.</p>
 </div>
 <div id="tip" role="tooltip"></div>
 <button id="top" aria-label="맨 위로"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></button>
@@ -710,6 +740,50 @@ thead th,tr:first-child th{border-bottom-width:var(--edge-w);border-bottom-color
       window.WR_RESULT = res; window.dispatchEvent(new Event('wr:result'));
     }, 30);
   }
+  // ---- 앞으로 2주
+  var fw = { seed: 0, days: null, rows: null, pick: 1, mode: 'day' };
+  var WD = ['월','화','수','목','금','토','일'];
+  function fwDate(x){ return (x.date.getMonth()+1) + '/' + x.date.getDate() + '(' + WD[x.wd] + ')'; }
+  function fwWx(x){ return (x.rain >= 1 ? (x.tmax < 3 ? '눈 ' : '비 ') + Math.round(x.rain) + 'mm · ' : '') + Math.round(x.tmax) + '° / ' + Math.round(x.tmin) + '°' + (x.pm >= R.STD.pmBad ? ' · 먼지 나쁨' : ''); }
+  function fwPct(r){ var p = Math.round(r.delta * 100); return (['✓ ','! ','✕ '][r.level]) + (p > 0 ? '+' : p < 0 ? '−' : '±') + Math.abs(p) + '%'; }
+  function fwLine(r){
+    var p = Math.round(r.delta * 100), x = r.day;
+    return '[매장 날씨 · ' + fwDate(x) + '] ' + fwWx(x) + '\n손님은 평소보다 ' + (p === 0 ? '비슷할 듯' : '약 ' + Math.abs(p) + '% ' + (p < 0 ? '적을 듯' : '많을 듯')) + ' (어림 ' + Math.round(r.cust) + '명)\n할 일: ' + r.todo.join(' · ');
+  }
+  function fwWeekText(){
+    var c = {}, worst = fw.rows[0];
+    fw.rows.forEach(function(r){ r.tag.forEach(function(t){ c[t] = (c[t] || 0) + 1; }); if (r.delta < worst.delta) worst = r; });
+    var parts = Object.keys(c).map(function(k){ return k + ' ' + c[k] + '일'; });
+    return '[매장 날씨 · 앞으로 2주] ' + (parts.length ? parts.join(' · ') : '특별한 날씨 없음') + '\n가장 조심할 날: ' + fwDate(worst.day) + ' ' + fwWx(worst.day) + ' — 손님 약 ' + Math.abs(Math.round(worst.delta*100)) + '% 적을 듯(어림)\n그날 할 일: ' + worst.todo.join(' · ');
+  }
+  function fwRender(){
+    if (!res) return;
+    var real = Array.isArray(window.WR_FORECAST) && window.WR_FORECAST.length;
+    fw.days = real ? window.WR_FORECAST.slice(0, 14).map(function(f){ var d = new Date(f.date); return { date: d, m: d.getMonth(), tmax: +f.tmax, tmin: +f.tmin, rain: +f.rain || 0, pm: +f.pm || 0, wd: (d.getDay()+6)%7 }; }) : R.sampleForecast(new Date(), fw.seed || undefined);
+    fw.rows = R.fortnight(res.preset, fw.days);
+    $('fw-src').innerHTML = real ? '<b>예보</b>연결된 예보 값으로 계산했습니다.' : '<b>예시 날씨</b>실제 예보가 아닙니다. 서울 평년에서 뽑은 2주입니다. <span>케이웨더 예보를 연결하면 실제 값으로 바뀝니다.</span>';
+    $('fw-new').hidden = !!real;
+    if (fw.pick >= fw.rows.length) fw.pick = 0;
+    var n = fw.rows.filter(function(r){ return r.level > 0; }).length;
+    $('fw-sum').textContent = '손님이 줄 것 같은 날 ' + n + '일 / ' + fw.rows.length + '일';
+    $('fw-grid').innerHTML = fw.rows.map(function(r, i){
+      return '<button class="fw-d" data-i="' + i + '" aria-pressed="' + (i === fw.pick) + '"><span class="dt' + (r.day.wd >= 5 ? ' we' : '') + '">' + (i === 0 ? '오늘 · ' : i === 1 ? '내일 · ' : '') + fwDate(r.day) + '</span><span class="wx">' + fwWx(r.day) + '</span><span class="pc l' + r.level + '">' + fwPct(r) + '</span><span class="td">' + r.todo[0] + (r.todo.length > 1 ? ' 외 ' + (r.todo.length - 1) : '') + '</span></button>';
+    }).join('');
+    $('fw-day').setAttribute('aria-pressed', fw.mode === 'day'); $('fw-week').setAttribute('aria-pressed', fw.mode === 'week');
+    $('fw-text').textContent = fw.mode === 'week' ? fwWeekText() : fwLine(fw.rows[fw.pick]);
+  }
+  $('fw-grid').onclick = function(e){ var b = e.target.closest('.fw-d'); if (!b) return; fw.pick = +b.dataset.i; fw.mode = 'day'; fwRender(); };
+  $('fw-new').onclick = function(){ fw.seed = (fw.seed || 20261217) + 7919; fwRender(); };
+  $('fw-day').onclick = function(){ fw.mode = 'day'; fwRender(); };
+  $('fw-week').onclick = function(){ fw.mode = 'week'; fwRender(); };
+  $('fw-copy').onclick = function(){
+    var t = $('fw-text').textContent, b = $('fw-copy');
+    function ok(){ b.textContent = '복사됨'; setTimeout(function(){ b.textContent = '복사'; }, 1500); }
+    function fb(){ var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); ok(); } catch(e){ b.textContent = '길게 눌러 복사'; } a.remove(); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, fb); else fb();
+  };
+  window.addEventListener('wr:result', fwRender);
+
   var FS = [1, 1.1, 1.2, 1.3], root = document.documentElement;
   function setFs(i){ root.style.setProperty('--fs', FS[i]); store.set('wr-fs', i); window.dispatchEvent(new Event('resize')); }
   $('tool-fs').onclick = function(){ setFs(((+store.get('wr-fs') || 0) + 1) % FS.length); };

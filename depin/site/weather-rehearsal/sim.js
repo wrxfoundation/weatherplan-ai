@@ -306,6 +306,55 @@
       airBadHours: airBadHours, loss: loss };
   }
 
+  // ---------- 앞으로 2주 (v0.6) ----------
+  // 예보 14일 → 날마다 손님 어림 · 할 일. 계수는 runYear 의 기본안 줄과 같은 값을 쓴다(바꾸면 둘 다).
+  // 실제 예보는 window.WR_FORECAST = [{date:'2026-12-18', tmax, tmin, rain, pm}, …] 로 넣는다. 없으면 평년에서 뽑은 예시.
+  function sampleForecast(start, seed) {
+    var d0 = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+    var doy = Math.round((d0 - new Date(d0.getFullYear(), 0, 1)) / 864e5);
+    var sc = makeScenario(-99, seed || (d0.getFullYear() * 1000 + doy), {});
+    var out = [];
+    for (var i = 0; i < 14; i++) {
+      var dt = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + i);
+      var x = sc.days[(doy + i) % 365];
+      out.push({ date: dt, m: dt.getMonth(), tmax: x.tmax, tmin: x.tmin, rain: x.rain, pm: x.pm, wd: (dt.getDay() + 6) % 7 });
+    }
+    return out;
+  }
+  function fortnight(P, days) {
+    return days.map(function (x, i) {
+      var walk = 1, why = [], todo = [], tag = [];
+      var snow = x.rain >= 1 && x.tmax < 3;
+      if (x.rain >= 1) {
+        var rl = Math.min(0.30, 0.05 + 0.002 * x.rain) * P.rainSens * ((x.wd === 4 || x.wd === 5) ? 1.3 : 1);
+        walk -= rl; tag.push(snow ? '눈' : '비'); why.push((snow ? '눈 ' : '비 ') + Math.round(x.rain) + 'mm');
+        todo.push('전날 저녁 준비량 줄이기');
+        todo.push(P.deliveryBase > 0 ? '배달 · 픽업 쿠폰 전날 보내기' : '단골에게 전날 안내 보내기');
+        if (snow) todo.push('문 앞 눈 치우기 · 미끄럼 매트'); else if (x.rain >= STD.heavyRain) todo.push('입구 매트 · 우산꽂이');
+      }
+      if (x.tmax >= STD.heat) {
+        walk -= (x.tmax >= STD.heatWarn ? 0.16 : 0.11) * P.heatSens; tag.push('폭염'); why.push('최고 ' + Math.round(x.tmax) + '°');
+        todo.push('찬 메뉴 · 얼음 넉넉히'); todo.push('문 열기 30분 전 냉방');
+      }
+      if (x.tmin <= STD.cold) {
+        walk -= 0.15 * P.coldSens; tag.push('한파'); why.push('최저 ' + Math.round(x.tmin) + '°');
+        todo.push('따뜻한 메뉴 앞에 두기'); todo.push('출입문 틈 · 난방 미리');
+      }
+      if (x.pm >= STD.pmBad) {
+        walk -= 0.06 * P.pmSens; tag.push('미세먼지'); why.push('초미세먼지 ' + Math.round(x.pm));
+        todo.push('창 열지 말고 측정기 수치 보고 짧게 환기');
+      }
+      if (x.rain < 1 && i > 0 && days[i - 1].rain >= 1) walk += 0.02;
+      var good = x.rain < 1 && x.tmax >= 15 && x.tmax <= 27 && x.pm < STD.pmBad;
+      if (good) { walk += 0.06; tag.push('좋은 날'); todo.push('재료 넉넉히 · 입간판 내놓기'); }
+      walk = Math.max(0.35, walk);
+      var wf = (x.wd === 5 || x.wd === 6) ? P.weekend : 1;
+      if (!todo.length) todo.push('평소대로');
+      return { day: x, walk: walk, delta: walk - 1, cust: P.base * wf * walk, usual: P.base * wf,
+        level: walk <= 0.85 ? 2 : walk <= 0.95 ? 1 : 0, tag: tag, why: why, todo: todo };
+    });
+  }
+
   // ---------- 운영안 ----------
   function planKey(p) { return [p.space, p.pickup, p.hours, p.vent, p.prep, p.hvac].join(''); }
   function allPlans(P) {
@@ -472,7 +521,7 @@
     return { at: null, index: steps.length, of: steps.length };
   }
 
-  var api = { REGIONS: REGIONS, EVIDENCE: EVIDENCE, STD: STD, CLIMATE: CLIMATE, PRESETS: PRESETS, LEVERS: LEVERS, BASELINE: BASELINE, PRODUCTS: PRODUCTS,
+  var api = { sampleForecast: sampleForecast, fortnight: fortnight, REGIONS: REGIONS, EVIDENCE: EVIDENCE, STD: STD, CLIMATE: CLIMATE, PRESETS: PRESETS, LEVERS: LEVERS, BASELINE: BASELINE, PRODUCTS: PRODUCTS,
     makeScenario: makeScenario, runYear: runYear, rehearse: rehearse, cliff: cliff, calibrate: calibrate, describePlan: describePlan };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Rehearsal = api;
 })(this);
