@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>재투자 복리 계산기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root{--bg:#F3F3F8;--panel:#FFFFFF;--panel2:#F6F6FB;--ink:#16142B;--ink2:#55526F;--muted:#686584;--line:#E7E6F0;--accent:#4D4DCE;--accent-fg:#fff;--warn-soft:#FAEBCF;--warn-t:#8A5A00;--s2:#9A98B5;--edge:color-mix(in srgb,var(--panel) 90%,#000)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C0A22;--panel:#151237;--panel2:#1B1843;--ink:#EEEDFB;--ink2:#BDBAD8;--muted:#9794B8;--line:#2A2658;--accent:#A39BFF;--accent-fg:#0C0A22;--warn-soft:#3F3214;--warn-t:#F2C46B;--s2:#6F6C93;--edge:color-mix(in srgb,var(--panel) 90%,#fff)}}
+:root[data-theme="dark"]{--bg:#0C0A22;--panel:#151237;--panel2:#1B1843;--ink:#EEEDFB;--ink2:#BDBAD8;--muted:#9794B8;--line:#2A2658;--accent:#A39BFF;--accent-fg:#0C0A22;--warn-soft:#3F3214;--warn-t:#F2C46B;--s2:#6F6C93;--edge:color-mix(in srgb,var(--panel) 90%,#fff)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Pretendard Variable",Pretendard,-apple-system,"Noto Sans KR",sans-serif;word-break:keep-all}
+main>*{min-width:0}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 48px;display:grid;gap:14px}
+header{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline}
+h1{font-size:22px;font-weight:700;margin:0;letter-spacing:-.02em}
+h2{font-size:15px;font-weight:700;margin:0 0 10px}
+.tag{font-size:11.5px;font-weight:650;background:var(--warn-soft);color:var(--warn-t);padding:3px 9px;border-radius:999px}
+.panel{background:var(--panel);border:.7px solid var(--edge);border-radius:16px;padding:16px 18px}
+.lead{color:var(--ink2);font-size:13.5px;margin:0;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px}
+label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--muted);font-weight:650}
+input,select,button{font:inherit;color:var(--ink);background:var(--panel);border:.7px solid var(--edge);border-radius:8px;padding:9px 10px;min-height:44px;font-size:16px}
+input{font-variant-numeric:tabular-nums;width:100%}
+button{cursor:pointer;font-size:14px;font-weight:650}
+button[aria-pressed=true]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{background:var(--panel2);border-radius:12px;padding:12px 14px}
+.kpi .l{font-size:11.5px;color:var(--muted);font-weight:650}
+.kpi .v{font-size:24px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpi .n{font-size:12.5px;color:var(--ink2)}
+.kpi.main .v{color:var(--accent)}
+.say{font-size:17px;margin:0 0 12px;max-width:60ch}.say b{font-weight:700}
+.chart{position:relative}canvas{display:block;width:100%;height:280px}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--ink2);margin-bottom:6px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+#tip{position:absolute;pointer-events:none;background:var(--panel);border:.7px solid var(--edge);border-radius:8px;padding:6px 9px;font-size:12.5px;box-shadow:0 4px 14px rgba(0,0,0,.12);display:none;white-space:nowrap}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:7px 10px;border-bottom:.7px solid var(--edge);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{font-size:11.5px;color:var(--muted);font-weight:650}
+.foot{font-size:12.5px;color:var(--muted);margin:0}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.who>div{background:var(--panel2);border-radius:12px;padding:10px 12px;display:grid;gap:6px}
+.chk{flex-direction:row;align-items:center;gap:8px;font-size:13.5px;color:var(--ink)}
+.chk input{width:20px;min-height:20px;height:20px;padding:0}
+@media (max-width:760px){.grid,.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.who{grid-template-columns:1fr}.kpi .v{font-size:20px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>재투자 복리 계산기</h1><span class="tag">내부 검토용 · 예상치 · 수익 약속 아님</span></header>
+<p class="lead">매일 나오는 수익을 모아 두었다가 한 대 값이 차면 다시 사는 경우를 하루 단위로 계산합니다. 다시 산 것은 다음 날부터 수익을 냅니다.</p>
+
+<section class="panel">
+  <h2>처음 가진 것</h2>
+  <div class="grid">
+    <label>처음 대수<input id="n0" inputmode="numeric" value="196"></label>
+    <label>한 대 하루 수익(원)<input id="y0" inputmode="numeric" value="2900"></label>
+    <label>기간<select id="yrs"><option value="0.5">6개월</option><option value="1">1년</option><option value="2">2년</option><option value="3" selected>3년</option><option value="5">5년</option></select></label>
+    <label>하루 수익이 해마다 줄어드는 비율(%)<input id="decay" inputmode="decimal" value="0"></label>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>수익 나누기와 재투자</h2>
+  <div class="who">
+    <div><label>투자자 몫(%)<input id="s1" inputmode="decimal" value="50"></label><label class="chk"><input type="checkbox" id="r1">이 몫을 재투자</label></div>
+    <div><label>남 본부장 몫(%)<input id="s2" inputmode="decimal" value="40"></label><label class="chk"><input type="checkbox" id="r2" checked>이 몫을 재투자</label></div>
+    <div><label>내 몫(%)<input id="s3" inputmode="decimal" value="10"></label><label class="chk"><input type="checkbox" id="r3">이 몫을 재투자</label></div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>다시 사는 것</h2>
+  <div class="row"><button id="p-dev" aria-pressed="true">같은 기기 (51만 원)</button><button id="p-pass" aria-pressed="false">이용권 (380달러)</button></div>
+  <div class="grid">
+    <label id="l-usd" hidden>달러 값<input id="usd" inputmode="decimal" value="380"></label>
+    <label id="l-fx" hidden>환율(원)<input id="fx" inputmode="numeric" value="1340"></label>
+    <label>한 개 값(원)<input id="p1" inputmode="numeric" value="510000"></label>
+    <label>한 개 하루 수익(원)<input id="y1" inputmode="numeric" value="2900"></label>
+    <label>살 수 있는 남은 수량<input id="cap" inputmode="numeric" value="2742"></label>
+  </div>
+</section>
+
+<section class="panel">
+  <p class="say" id="say"></p>
+  <div class="kpis">
+    <div class="kpi main"><div class="l">재투자로 늘어난 수량</div><div class="v" id="k-add">–</div><div class="n" id="k-addn"></div></div>
+    <div class="kpi"><div class="l">기간 끝 하루 수익</div><div class="v" id="k-day">–</div><div class="n" id="k-dayn"></div></div>
+    <div class="kpi"><div class="l">누적 수익 (재투자함)</div><div class="v" id="k-tot">–</div><div class="n" id="k-totn"></div></div>
+    <div class="kpi"><div class="l">누적 수익 (재투자 안 함)</div><div class="v" id="k-flat">–</div><div class="n" id="k-flatn"></div></div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>누적 수익</h2>
+  <div class="legend"><span><i style="background:var(--accent)"></i>재투자함</span><span><i style="background:var(--s2)"></i>재투자 안 함</span></div>
+  <div class="chart"><canvas id="cv" aria-label="누적 수익 그래프"></canvas><div id="tip"></div></div>
+</section>
+
+<section class="panel">
+  <h2>누가 얼마</h2>
+  <div class="tw"><table id="tb-who"></table></div>
+  <h2 style="margin-top:16px">해마다</h2>
+  <div class="tw"><table id="tb-yr"></table></div>
+</section>
+
+<p class="foot">계산 방식: 처음 대수의 하루 수익을 몫대로 나눕니다. 재투자하는 몫은 모아 두었다가 한 개 값이 차면 삽니다. 그렇게 산 것의 수익은 산 사람 것이고, 그 사람이 재투자 중이면 다시 모읍니다. 세금 · 수수료 · 환율 변동 · 판매 조건 변경은 넣지 않았습니다. 하루 수익은 입력한 값이 그대로 이어진다고 가정한 숫자이며 실제와 다를 수 있습니다.</p>
+</main>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  function num(id){ var v = parseFloat(String($(id).value).replace(/,/g,'')); return isFinite(v) && v >= 0 ? v : 0; }
+  function won(v){ var a = Math.abs(v), s = v < 0 ? '−' : ''; if (a >= 1e8) return s + (a/1e8).toFixed(a >= 1e10 ? 0 : 2).replace(/\.?0+$/,'') + '억 원'; if (a >= 1e4) return s + Math.round(a/1e4).toLocaleString('ko-KR') + '만 원'; return s + Math.round(a).toLocaleString('ko-KR') + '원'; }
+  function full(v){ return Math.round(v).toLocaleString('ko-KR') + '원'; }
+
+  // 하루 단위 계산. 돌려주는 값은 화면이 그대로 쓴다.
+  function simulate(o){
+    var days = Math.round(o.years * 365.33), who = o.who.map(function(w){ return { share: w.share, re: w.re, units: 0, pot: 0, out: 0, earned: 0 }; });
+    var sum = who.reduce(function(a,w){ return a + w.share; }, 0) || 1, bought = 0, tot = 0, flat = 0, series = [], yearly = [];
+    for (var d = 1; d <= days; d++) {
+      var f = Math.pow(1 - o.decay, (d - 1) / 365), base = o.n0 * o.y0 * f;
+      flat += base;
+      who.forEach(function(w){
+        var inc = base * w.share / sum + w.units * o.y1 * f;
+        w.earned += inc; tot += inc;
+        if (w.re && o.p1 > 0) w.pot += inc; else w.out += inc;
+      });
+      who.forEach(function(w){
+        if (!w.re || o.p1 <= 0) return;
+        var k = Math.min(Math.floor(w.pot / o.p1), Math.max(0, o.cap - bought));
+        if (k > 0) { w.units += k; w.pot -= k * o.p1; bought += k; }
+        if (bought >= o.cap) { w.out += w.pot; w.pot = 0; }   // 더 살 것이 없으면 받아 간다
+      });
+      if (d % 7 === 0 || d === days) series.push({ d: d, tot: tot, flat: flat, bought: bought });
+      if (d === days && yearly.length && d - yearly[yearly.length-1].d < 10) yearly.pop();
+      if (d % 365 === 0 || d === days) yearly.push({ d: d, tot: tot, flat: flat, bought: bought, day: o.n0 * o.y0 * f + bought * o.y1 * f });
+    }
+    return { days: days, who: who, bought: bought, tot: tot, flat: flat, series: series, yearly: yearly, dayEnd: yearly[yearly.length-1].day, dayStart: o.n0 * o.y0, capHit: bought >= o.cap && o.cap > 0 };
+  }
+  window.simulate = simulate;
+
+  var NAMES = ['투자자', '남 본부장', '나'], last = null;
+  function read(){
+    return { n0: num('n0'), y0: num('y0'), years: +$('yrs').value, decay: Math.min(0.99, num('decay')/100), p1: num('p1'), y1: num('y1'), cap: num('cap') || 0,
+      who: [1,2,3].map(function(i){ return { share: num('s'+i), re: $('r'+i).checked }; }) };
+  }
+  function render(){
+    var o = read(), r = simulate(o); last = r;
+    var reNames = o.who.map(function(w,i){ return w.re ? NAMES[i] : null; }).filter(Boolean);
+    $('k-add').textContent = '+' + r.bought.toLocaleString('ko-KR') + '개';
+    $('k-addn').textContent = r.capHit ? '남은 수량을 다 삼' : (reNames.length ? reNames.join(' · ') + ' 몫으로' : '재투자하는 몫 없음');
+    $('k-day').textContent = won(r.dayEnd); $('k-dayn').textContent = '처음 ' + won(r.dayStart);
+    $('k-tot').textContent = won(r.tot); $('k-totn').textContent = full(r.tot);
+    $('k-flat').textContent = won(r.flat); $('k-flatn').textContent = '차이 ' + (r.tot >= r.flat ? '+' : '') + won(r.tot - r.flat);
+    var y = $('yrs').selectedOptions[0].textContent;
+    $('say').innerHTML = !reNames.length ? '재투자하는 몫이 없습니다. ' + y + ' 누적 수익은 <b>' + won(r.flat) + '</b>입니다.'
+      : o.y1 <= 0 ? reNames.join(' · ') + ' 몫으로 ' + y + ' 동안 <b>' + r.bought.toLocaleString('ko-KR') + '개</b>를 삽니다. 다시 사는 것의 하루 수익을 넣으면 복리가 계산됩니다.'
+      : reNames.join(' · ') + ' 몫을 재투자하면 ' + y + ' 동안 <b>' + r.bought.toLocaleString('ko-KR') + '개</b>를 더 삽니다' + (r.capHit ? '(남은 수량 전부)' : '') + '. 누적 수익은 <b>' + won(r.tot) + '</b>이고, 재투자 안 할 때보다 <b>' + won(r.tot - r.flat) + '</b> 많습니다.';
+    $('tb-who').innerHTML = '<tr><th>누구</th><th>몫</th><th>번 돈</th><th>받아 간 돈</th><th>다시 산 수량</th><th>산 데 쓴 돈</th><th>아직 모으는 돈</th></tr>' + r.who.map(function(w,i){
+      return '<tr><td>' + NAMES[i] + (w.re ? ' (재투자)' : '') + '</td><td>' + w.share + '%</td><td>' + full(w.earned) + '</td><td>' + full(w.out) + '</td><td>' + w.units.toLocaleString('ko-KR') + '개</td><td>' + full(w.units * o.p1) + '</td><td>' + full(w.pot) + '</td></tr>'; }).join('');
+    $('tb-yr').innerHTML = '<tr><th>시점</th><th>다시 산 수량(누적)</th><th>하루 수익</th><th>누적 (재투자함)</th><th>누적 (안 함)</th></tr>' + r.yearly.map(function(q){
+      return '<tr><td>' + (Math.abs(q.d/365.33 - Math.round(q.d/365.33)) < 0.01 || q.d % 365 === 0 ? Math.round(q.d/365.33) + '년' : Math.round(q.d/30.44) + '개월') + '</td><td>' + q.bought.toLocaleString('ko-KR') + '개</td><td>' + full(q.day) + '</td><td>' + full(q.tot) + '</td><td>' + full(q.flat) + '</td></tr>'; }).join('');
+    draw();
+  }
+  function css(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+  var geo = null;
+  function draw(hi){
+    var c = $('cv'), r = last; if (!r) return;
+    var dpr = window.devicePixelRatio || 1, W = c.clientWidth, H = c.clientHeight; c.width = W*dpr; c.height = H*dpr;
+    var g = c.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
+    var L = 56, R = 12, T = 10, B = 26, max = Math.max(r.tot, r.flat, 1), s = r.series;
+    var X = function(d){ return L + (W-L-R) * d / r.days; }, Y = function(v){ return T + (H-T-B) * (1 - v/max); };
+    geo = { X: X, Y: Y, L: L, R: R, W: W, s: s, days: r.days };
+    g.font = '11.5px Pretendard Variable, sans-serif'; g.fillStyle = css('--muted'); g.strokeStyle = css('--line'); g.lineWidth = 1;
+    for (var i = 0; i <= 4; i++) { var v = max*i/4, y = Y(v); g.beginPath(); g.moveTo(L,y); g.lineTo(W-R,y); g.stroke(); g.textAlign = 'right'; g.fillText(i ? won(v).replace(' 원','') : '0', L-6, y+4); }
+    var step = r.days > 800 ? 365 : r.days > 300 ? 182 : 61; g.textAlign = 'center';
+    for (var d = step; d <= r.days; d += step) g.fillText(d % 365 === 0 ? (d/365) + '년' : Math.round(d/30.44) + '개월', X(d), H-8);
+    [['flat','--s2'],['tot','--accent']].forEach(function(p){
+      g.beginPath(); g.moveTo(X(0), Y(0)); s.forEach(function(q){ g.lineTo(X(q.d), Y(q[p[0]])); });
+      g.strokeStyle = css(p[1]); g.lineWidth = 2; g.lineJoin = 'round'; g.stroke();
+    });
+    if (hi) { g.strokeStyle = css('--muted'); g.lineWidth = 1; g.beginPath(); g.moveTo(X(hi.d),T); g.lineTo(X(hi.d),H-B); g.stroke();
+      [['flat','--s2'],['tot','--accent']].forEach(function(p){ g.beginPath(); g.arc(X(hi.d), Y(hi[p[0]]), 4, 0, 6.3); g.fillStyle = css(p[1]); g.fill(); g.strokeStyle = css('--panel'); g.lineWidth = 2; g.stroke(); }); }
+  }
+  function hover(e){
+    if (!geo) return; var b = $('cv').getBoundingClientRect(), x = (e.touches ? e.touches[0].clientX : e.clientX) - b.left;
+    var d = Math.max(0, Math.min(geo.days, (x - geo.L) / (geo.W - geo.L - geo.R) * geo.days)), q = geo.s.reduce(function(a,c){ return Math.abs(c.d - d) < Math.abs(a.d - d) ? c : a; });
+    draw(q); var t = $('tip'); t.style.display = 'block';
+    t.innerHTML = '<b>' + (q.d >= 365 ? (q.d/365).toFixed(1) + '년' : q.d + '일') + '</b> · 다시 산 것 ' + q.bought.toLocaleString('ko-KR') + '개<br>재투자함 ' + won(q.tot) + '<br>안 함 ' + won(q.flat);
+    var tx = geo.X(q.d) + 10; if (tx + t.offsetWidth > geo.W) tx = geo.X(q.d) - t.offsetWidth - 10; t.style.left = Math.max(0, tx) + 'px'; t.style.top = '8px';
+  }
+  $('cv').addEventListener('mousemove', hover); $('cv').addEventListener('touchstart', hover, { passive: true }); $('cv').addEventListener('touchmove', hover, { passive: true });
+  $('cv').addEventListener('mouseleave', function(){ $('tip').style.display = 'none'; draw(); });
+
+  function preset(pass){
+    $('p-dev').setAttribute('aria-pressed', !pass); $('p-pass').setAttribute('aria-pressed', !!pass);
+    $('l-usd').hidden = $('l-fx').hidden = !pass;
+    if (pass) { $('p1').value = Math.round(num('usd') * num('fx')); $('y1').value = ''; $('y1').placeholder = '모르면 비워 둠'; }
+    else { $('p1').value = 510000; $('y1').value = $('y0').value; }
+    render();
+  }
+  $('p-dev').onclick = function(){ preset(false); }; $('p-pass').onclick = function(){ preset(true); };
+  ['usd','fx'].forEach(function(id){ $(id).addEventListener('input', function(){ $('p1').value = Math.round(num('usd') * num('fx')); render(); }); });
+  Array.prototype.forEach.call(document.querySelectorAll('input,select'), function(el){ if (el.id !== 'usd' && el.id !== 'fx') el.addEventListener('input', render); });
+  window.addEventListener('resize', function(){ draw(); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(){ draw(); });
+  render();
+})();
+</script>
+</body>
+</html>
