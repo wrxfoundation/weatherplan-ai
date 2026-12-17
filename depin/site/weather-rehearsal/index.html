@@ -299,6 +299,7 @@ thead th,tr:first-child th{border-bottom-color:var(--line2)}
 <div class="bar">
   <div class="bar-in">
     <label class="field"><span>업종</span><select id="preset"></select></label>
+    <label class="field"><span>지역(임대료)</span><select id="region"></select></label>
     <label class="field"><span>평년 여유</span>
       <select id="margin">
         <option value="0.05">빠듯함 — 고정비 0.05달</option>
@@ -514,9 +515,11 @@ thead th,tr:first-child th{border-bottom-color:var(--line2)}
 
   $('mineBtn').onclick = function(){ var open = !$('mine').classList.contains('open'); $('mine').classList.toggle('open', open); this.setAttribute('aria-expanded', open); };
   var MINE = { 'm-base': 'base', 'm-ticket': 'ticket', 'm-rent': 'rent', 'm-labor': 'labor', 'm-cash': 'startCash' };
+  R.REGIONS.forEach(function(g){ var o = document.createElement('option'); o.value = g.key; o.textContent = g.name + ' ' + g.rent + '만'; $('region').appendChild(o); });
+  function regionRent(){ var g = R.REGIONS.filter(function(x){ return x.key === $('region').value; })[0] || R.REGIONS[0]; return g.rent * 10000; }
   function fillPlaceholders(){
     var P = R.PRESETS[$('preset').value];
-    Object.keys(MINE).forEach(function(id){ if (id !== 'm-base') $(id).placeholder = P[MINE[id]].toLocaleString('ko-KR'); });
+    Object.keys(MINE).forEach(function(id){ if (id !== 'm-base') $(id).placeholder = (id === 'm-rent' ? regionRent() : P[MINE[id]]).toLocaleString('ko-KR'); });
   }
   $('mineReset').onclick = function(){ Object.keys(MINE).forEach(function(id){ $(id).value = ''; }); run(); };
   Object.keys(MINE).forEach(function(id){ $(id).addEventListener('change', run); });
@@ -669,7 +672,7 @@ thead th,tr:first-child th{border-bottom-color:var(--line2)}
   })();
 
   function overrides(){
-    var o = { margin: +$('margin').value };
+    var o = { margin: +$('margin').value, rent: regionRent() };
     Object.keys(MINE).forEach(function(id){ var v = $(id).value; if (v !== '' && +v >= 0) o[MINE[id]] = +v; });
     return o;
   }
@@ -698,6 +701,8 @@ thead th,tr:first-child th{border-bottom-color:var(--line2)}
   $('run').onclick = run;
   $('preset').onchange = function(){ fillPlaceholders(); store.set('wr-preset', this.value); run(); };
   $('margin').onchange = run;
+  $('region').onchange = function(){ fillPlaceholders(); store.set('wr-region', this.value); run(); };
+  var sg0 = store.get('wr-region'); if (sg0) $('region').value = sg0; if (!$('region').value) $('region').value = 'seoul';
   var sp = store.get('wr-preset'); if (sp && R.PRESETS[sp]) $('preset').value = sp;
   fillPlaceholders();
   var st = store.get('wr-tab'); if (st && $(st)) showTab(st);

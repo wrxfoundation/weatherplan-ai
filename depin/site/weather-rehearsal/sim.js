@@ -13,6 +13,13 @@
   'use strict';
 
   // ---------- 판정 기준 (lib/weatherStandards.js 와 같은 값) ----------
+  // 지역별 월 임대료(만 원) — 2025 상가건물임대차 실태조사 보도에 나온 시도만. 없는 시도는 넣지 않는다.
+  var REGIONS = [
+    { key: 'seoul', name: '서울', rent: 158 }, { key: 'incheon', name: '인천', rent: 129 }, { key: 'daegu', name: '대구', rent: 127 },
+    { key: 'gyeonggi', name: '경기', rent: 126 }, { key: 'jeju', name: '제주', rent: 119 }, { key: 'kr', name: '전국 평균', rent: 112 },
+    { key: 'gyeongbuk', name: '경북', rent: 85 }, { key: 'chungnam', name: '충남', rent: 72 }, { key: 'jeonbuk', name: '전북', rent: 57 },
+    { key: 'jeonnam', name: '전남', rent: 49 }
+  ];
   var STD = { heat: 33, heatWarn: 35, cold: -12, pmBad: 36, heavyRain: 30 };
 
   // ---------- 서울 평년 근사 (가정 — KWeather 실측으로 교체 예정) ----------
@@ -75,9 +82,9 @@
     { id: 'co2', topic: '실내 이산화탄소', value: '945 · 1,400ppm 에서 인지 점수 저하', basis: '연구',
       source: 'Allen 외, Environmental Health Perspectives 2016(하버드 COGfx)', url: 'https://pubmed.ncbi.nlm.nih.gov/26502459/',
       note: '사람의 인지 연구다. 손님 재방문이 준다는 직접 근거는 아니다 → 모형의 「실내 공기 → 재방문」 효과는 가정, 하한 −4%로 묶음' },
-    { id: 'rent', topic: '월 임대료', value: '서울 평균 158만 원(전국 112만 원)', basis: '공개 통계',
+    { id: 'rent', topic: '월 임대료', value: '서울 158 · 인천 129 · 대구 127 · 경기 126 · 제주 119 · 전국 112 · 경북 85 · 충남 72 · 전북 57 · 전남 49만 원', basis: '공개 통계',
       source: '중소벤처기업부 · 소상공인시장진흥공단 2025 상가건물임대차 실태조사(SBS Biz 보도)', url: 'https://biz.sbs.co.kr/amp/article/20000310846',
-      note: '7개 업종 평균 — 업종별 값이 아니다' },
+      note: '7개 업종 평균 — 업종별 · 동네별 값이 아니다. 보도에 나온 시도만 넣었다(부산 · 광주 · 대전 등은 값을 못 찾아 없음). 지역을 바꾸면 임대료만 바뀌고 날씨는 서울 평년 그대로다' },
     { id: 'energy', topic: '전기 · 가스 · 수도', value: '월평균 27만 원', basis: '공개 통계', source: '같은 실태조사',
       note: '카페 · 식당은 기계 · 주방이 있어 45만 · 70만 원으로 가정' },
     { id: 'labor', topic: '인건비', value: '카페 520만 · 식사 750만 · 무인 60만 원/월', basis: '가정',
@@ -465,7 +472,7 @@
     return { at: null, index: steps.length, of: steps.length };
   }
 
-  var api = { EVIDENCE: EVIDENCE, STD: STD, CLIMATE: CLIMATE, PRESETS: PRESETS, LEVERS: LEVERS, BASELINE: BASELINE, PRODUCTS: PRODUCTS,
+  var api = { REGIONS: REGIONS, EVIDENCE: EVIDENCE, STD: STD, CLIMATE: CLIMATE, PRESETS: PRESETS, LEVERS: LEVERS, BASELINE: BASELINE, PRODUCTS: PRODUCTS,
     makeScenario: makeScenario, runYear: runYear, rehearse: rehearse, cliff: cliff, calibrate: calibrate, describePlan: describePlan };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Rehearsal = api;
 })(this);
