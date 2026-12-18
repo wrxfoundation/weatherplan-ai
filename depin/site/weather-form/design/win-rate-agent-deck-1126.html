@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>날씨 예측시장 승률 에이전트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 방향: 깊은 네이비 위 금색(결론·돈)과 시안(데이터) 두 색만. 모티프 = 0~100¢ 가격 눈금 = 확률 */
+:root{
+  --bg:#0E1727; --surface:#152238; --surface2:#1B2B45; --line:#2B3C58;
+  --ink:#EEF2F7; --muted:#9DABC0; --faint:#6B7B93;
+  --gold:#E4B95E; --cyan:#5FC6D6; --red:#E2796B; --green:#6CC79B;
+  --display:"Montserrat","Noto Sans KR",system-ui,sans-serif;
+  --body:"Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:var(--body);overflow:hidden;word-break:keep-all}
+.deck{height:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:start;position:relative;overflow:hidden;
+  background:radial-gradient(120% 90% at 85% 0%,#18294A 0%,var(--bg) 55%)}
+.stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--s,1));padding:84px 104px}
+/* 공통 타이포 */
+.kicker{font:600 20px/1 var(--display);letter-spacing:.14em;color:var(--cyan);text-transform:uppercase}
+h1{font:900 82px/1.12 var(--body);letter-spacing:-.02em;text-wrap:balance}
+h2{font:900 54px/1.2 var(--body);letter-spacing:-.02em;margin-top:18px;text-wrap:balance;max-width:1300px}
+.lead{font:500 26px/1.6 var(--body);color:var(--muted);margin-top:18px;max-width:1150px}
+.num{font-family:var(--display);font-variant-numeric:tabular-nums}
+.gold{color:var(--gold)} .cyan{color:var(--cyan)} .red{color:var(--red)} .green{color:var(--green)} .muted{color:var(--muted)}
+.foot{position:absolute;left:104px;right:104px;bottom:44px;font:400 16px/1.5 var(--body);color:var(--faint)}
+.tag{display:inline-block;font:700 15px/1 var(--body);padding:8px 12px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+/* 진입 모션 */
+.fx{opacity:0;transform:translateY(18px)}
+.slide.on .fx{animation:rise .8s cubic-bezier(.16,1,.3,1) forwards;animation-delay:var(--d,0s)}
+@keyframes rise{to{opacity:1;transform:none}}
+.draw{stroke-dasharray:1;stroke-dashoffset:1}
+.slide.on .draw{animation:draw 1.6s cubic-bezier(.65,0,.35,1) forwards;animation-delay:var(--d,.3s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.grow{transform:scaleY(0);transform-origin:bottom;transform-box:fill-box}
+.slide.on .grow{animation:grow 1s cubic-bezier(.16,1,.3,1) forwards;animation-delay:var(--d,.3s)}
+.grow.neg{transform-origin:top}
+@keyframes grow{to{transform:scaleY(1)}}
+.growx{transform:scaleX(0);transform-origin:left}
+.slide.on .growx{animation:growx 1s cubic-bezier(.16,1,.3,1) forwards;animation-delay:var(--d,.3s)}
+@keyframes growx{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){
+  .fx,.draw,.grow,.growx{opacity:1!important;transform:none!important;stroke-dashoffset:0!important;animation:none!important}
+}
+/* 내비게이션 */
+.nav{position:fixed;right:20px;bottom:16px;display:flex;gap:8px;align-items:center;z-index:5}
+.nav button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(21,34,56,.85);color:var(--ink);font:600 20px var(--display);cursor:pointer}
+.nav button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.count{font:600 15px var(--display);color:var(--muted);min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.bar{position:fixed;left:0;top:0;height:3px;background:var(--gold);transition:width .4s;z-index:5}
+
+/* S1 표지 */
+#cover canvas{position:absolute;inset:0;width:100%;height:100%}
+.tape{position:absolute;left:104px;right:104px;bottom:140px;height:70px}
+.tape .ticks{position:absolute;inset:0;border-top:1px solid var(--line)}
+.tape span{position:absolute;top:10px;font:600 16px var(--display);color:var(--faint);transform:translateX(-50%)}
+.tape i{position:absolute;top:-1px;width:1px;height:12px;background:var(--line)}
+.marker{position:absolute;top:-34px;left:0;transform:translateX(-50%);font:700 18px var(--display);color:var(--gold);white-space:nowrap}
+.marker::after{content:"";position:absolute;left:50%;top:26px;width:2px;height:22px;background:var(--gold)}
+/* 카드 그리드 */
+.grid{display:grid;gap:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:30px 32px}
+.card h3{font:700 26px/1.35 var(--body)}
+.card p{font:400 20px/1.6 var(--body);color:var(--muted);margin-top:10px}
+.big{font:800 72px/1 var(--display);letter-spacing:-.02em}
+.mid{font:800 46px/1 var(--display)}
+.lbl{font:500 18px/1.45 var(--body);color:var(--muted);margin-top:12px}
+/* 표 */
+table{width:100%;border-collapse:collapse;font-size:22px}
+th{font:600 17px var(--body);color:var(--faint);text-align:left;padding:0 18px 14px;border-bottom:1px solid var(--line)}
+td{padding:18px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.r,th.r{text-align:right}
+tr.me td{background:rgba(228,185,94,.09)}
+/* 파이프라인 */
+.pipe{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:56px}
+.pipe .card{min-height:250px;position:relative}
+.step{font:800 22px var(--display);color:var(--cyan)}
+.wire{position:absolute;left:0;right:0;top:-26px;height:2px;background:var(--line)}
+.pulse{position:absolute;top:-31px;width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 6px rgba(95,198,214,.18);left:0}
+.slide.on .pulse{animation:run 3.2s linear infinite}
+@keyframes run{from{left:0}to{left:calc(100% - 12px)}}
+.formula{margin-top:44px;display:flex;align-items:center;gap:22px;font:700 30px var(--body)}
+.formula .t{padding:16px 22px;border-radius:10px;background:var(--surface2);border:1px solid var(--line)}
+.formula .op{color:var(--faint);font:600 34px var(--display)}
+.formula .res{background:rgba(228,185,94,.14);border-color:var(--gold);color:var(--gold)}
+/* 매트릭스 */
+.cell{font:800 34px var(--display);text-align:right}
+.pill{display:inline-block;font:700 14px var(--body);padding:5px 9px;border-radius:5px;margin-left:10px;vertical-align:middle}
+.pill.warn{background:rgba(226,121,107,.16);color:var(--red)}
+.pill.rec{background:rgba(228,185,94,.16);color:var(--gold)}
+/* 로드맵 */
+.road{position:relative;margin-top:120px;height:360px}
+.road .rail{position:absolute;left:0;right:0;top:150px;height:2px;background:var(--line)}
+.ph{position:absolute;top:0;width:300px}
+.ph .card{padding:24px 26px;min-height:132px}
+.ph .card h3{font-size:24px}.ph .card p{font-size:18px;margin-top:8px}
+.gate{position:absolute;top:139px;width:24px;height:24px;transform:translateX(-50%) rotate(45deg);background:var(--gold)}
+.gtxt{position:absolute;top:186px;transform:translateX(-50%);text-align:center;width:330px}
+.gtxt b{font:700 22px var(--body);color:var(--gold);display:block}
+.gtxt span{font:400 17px/1.5 var(--body);color:var(--muted)}
+ul.clean{list-style:none}
+.risk li{display:grid;grid-template-columns:200px 1fr 1fr;gap:28px;padding:20px 0;border-bottom:1px solid var(--line);font-size:20px;line-height:1.55}
+.risk li b{font:700 22px var(--body)}
+.risk .h{font:600 16px var(--body);color:var(--faint);padding-top:0}
+.src a{color:var(--cyan);text-decoration:none;border-bottom:1px solid rgba(95,198,214,.35)}
+.src li{font-size:19px;line-height:1.5;padding:9px 0;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<main class="deck" id="deck" tabindex="0" aria-label="슬라이드 덱">
+
+<!-- 1. 표지 -->
+<section class="slide" id="cover">
+  <canvas id="iso" aria-hidden="true"></canvas>
+  <div class="stage">
+    <div class="kicker fx">2026.11.26</div>
+    <h1 class="fx" style="--d:.15s;margin-top:34px">날씨 예측시장<br><span class="gold">승률 에이전트</span></h1>
+    <p class="lead fx" style="--d:.3s">정산 관측소 기준 확률을 계산해 시장가보다 싼 계약만 사는 자동매매 에이전트. 이 자료는 수익이 나는 구조인지 숫자로 확인합니다.</p>
+    <div class="tape fx" style="--d:.5s" id="tape">
+      <div class="ticks"></div>
+      <div class="marker" id="mk">시장가 42¢ · 모델 51%</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. 시장 -->
+<section class="slide">
+  <div class="stage">
+    <div class="kicker fx">01 · 시장</div>
+    <h2 class="fx" style="--d:.1s">날씨 계약은 매일 열리고 매일 정산된다. 가격은 곧 확률이다</h2>
+    <div class="grid fx" style="--d:.25s;grid-template-columns:repeat(3,1fr);margin-top:60px">
+      <div class="card"><div class="big num gold">$<span data-count="61">61</span>M</div><div class="lbl">Polymarket 날씨 카테고리 30일 거래량<br>(2026.10.25~11.23, 전체의 1.1%, 전월 대비 −24%)</div></div>
+      <div class="card"><div class="big num cyan">$<span data-count="1">1</span>B</div><div class="lbl">Kalshi 기후 시장 2026년 말 누적 전망<br>(작년 약 $240M, 2차 보도 기준)</div></div>
+      <div class="card"><div class="big num"><span data-count="4759">4,759</span>명</div><div class="lbl">벤치마크 weatherbot.bot 월 활성 트레이더<br>(30일 거래량 $15.5M, 자체 공개·검증 안 됨)</div></div>
+    </div>
+    <div class="card fx" style="--d:.45s;margin-top:28px;display:flex;gap:40px;align-items:center">
+      <div class="mid num cyan" style="flex:none">°F</div>
+      <p style="margin:0;font-size:22px;color:var(--ink)">핵심 상품은 도시별 일 최고기온 구간 계약입니다. 정산은 지정 관측소 한 곳의 기록으로 하고, Kalshi는 2026년 8월부터 The Weather Company 데이터로 정산합니다. <span class="muted">예보 앱이 아니라 정산 관측소를 맞히는 게임입니다.</span></p>
+    </div>
+    <div class="foot">출처: DeFi Rate, GamingToday, weatherbot.bot, NextPredict · 마지막 장 참조</div>
+  </div>
+</section>
+
+<!-- 3. 승률 문턱 -->
+<section class="slide">
+  <div class="stage">
+    <div class="kicker fx">02 · 승률의 문턱</div>
+    <h2 class="fx" style="--d:.1s">50¢ 계약은 <span class="gold">51.25%</span> 이상 맞혀야 본전이다</h2>
+    <p class="lead fx" style="--d:.2s">Polymarket 날씨 시장 테이커 수수료 = 수량 × 0.05 × 가격 × (1 − 가격). 필요 승률은 가격에 수수료를 더한 값입니다.</p>
+    <div class="fx" style="--d:.3s;margin-top:30px;display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center">
+      <svg id="feeChart" viewBox="0 0 760 400" role="img" aria-label="가격별 계약당 수수료, 50센트에서 최대 1.25센트"></svg>
+      <table>
+        <thead><tr><th>계약 가격</th><th class="r">수수료/계약</th><th class="r">본전 승률</th></tr></thead>
+        <tbody id="beTable"></tbody>
+      </table>
+    </div>
+    <div class="foot">수수료 공식: Polymarket Fee Structure V2 (2026.03.30 시행), 날씨 카테고리 계수 0.05. 메이커 주문은 수수료 0.</div>
+  </div>
+</section>
+
+<!-- 4. 에이전트 -->
+<section class="slide">
+  <div class="stage">
+    <div class="kicker fx">03 · 에이전트가 승률을 올리는 방법</div>
+    <h2 class="fx" style="--d:.1s">네 개의 필터를 통과한 계약만 산다</h2>
+    <div class="pipe fx" style="--d:.25s">
+      <div class="wire"></div><div class="pulse"></div>
+      <div class="card"><div class="step">01</div><h3 style="margin-top:14px">정산 관측소 맞춤 예보</h3><p>도시 예보가 아니라 정산 관측소 좌표로 확률을 낸다. 관측소별 과거 오차로 편향을 보정한다.</p></div>
+      <div class="card"><div class="step">02</div><h3 style="margin-top:14px">관측 잠금</h3><p>5분 관측이 이미 임계값을 넘었으면 그 구간은 확정분으로 처리한다. 마감 직전 가장 큰 엣지가 여기서 나온다.</p></div>
+      <div class="card"><div class="step">03</div><h3 style="margin-top:14px">판정 소스 재현</h3><p>판정 소스가 숫자를 찍는 방식(정수 반올림, 관측표 기준, 확정 시점)을 그대로 재현한다. 여러 예보는 입력일 뿐, 맞힐 대상은 그 숫자 하나다.</p></div>
+      <div class="card"><div class="step">04</div><h3 style="margin-top:14px">수수료 필터</h3><p>순엣지가 수수료를 넘을 때만 산다. 크기는 Quarter-Kelly로 정하고 한도를 넘지 않는다.</p></div>
+    </div>
+    <div class="formula fx" style="--d:.45s">
+      <span class="t">모델 확률</span><span class="op">−</span><span class="t">시장가</span><span class="op">−</span><span class="t">수수료</span><span class="op">=</span><span class="t res">순엣지 &gt; 기준값이면 진입</span>
+    </div>
+  </div>
+</section>
+
+<!-- 5. 데이터 우위 -->
+<section class="slide">
+  <div class="stage">
+    <div class="kicker fx">04 · 우리가 가진 것</div>
+    <h2 class="fx" style="--d:.1s">맞힐 대상은 날씨가 아니라 판정 소스가 찍을 숫자 하나다</h2>
+    <div class="grid fx" style="--d:.25s;grid-template-columns:1fr 1fr;margin-top:52px">
+      <div class="card">
+        <span class="tag" style="color:var(--cyan);border-color:var(--cyan)">Weather Market · 데이터</span>
+        <h3 style="margin-top:18px">정산 관측소 기록과 METAR 감시</h3>
+        <p>METAR 1분 감시(지연·침묵 관측소·정정 공개), 5분 관측, 관측소 일별 최고·최저와 확정·정정 이력, 16일 시간별 예보. 구독 도시당 30일 $25.</p>
+      </div>
+      <div class="card">
+        <span class="tag" style="color:var(--gold);border-color:var(--gold)">Weather Fi · 검증장</span>
+        <h3 style="margin-top:18px">실제 돈 없이 전략을 돌려 보는 곳</h3>
+        <p>열린 예측시장 13,728개, 에이전트 API·MCP 공개. 가상 sUSDT로 모의 주문을 쌓아 승률과 확률 정확도를 실거래 전에 검증한다.</p>
+      </div>
+    </div>
+    <table class="fx" style="--d:.45s;margin-top:36px">
+      <thead><tr><th>비교</th><th>일반 오픈소스 봇</th><th>이 에이전트</th></tr></thead>
+      <tbody>
+        <tr><td class="muted">예보 입력</td><td>GFS·ECMWF 공개 앙상블</td><td>공개 앙상블 + KWeather, 판정 소스 기준으로 오차 보정</td></tr>
+        <tr><td class="muted">관측 잠금</td><td>일부 도시(홍콩 등)</td><td>오라클이 다루는 전 도시의 5분 관측</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 6. 경쟁 가격 -->
+<section class="slide">
+  <div class="stage">
+    <div class="kicker fx">05 · 경쟁 가격</div>
+    <h2 class="fx" style="--d:.1s">시장 가격대는 월 $10~$59. 무료 오픈소스도 있다</h2>
+    <table class="fx" style="--d:.25s;margin-top:48px">
+      <thead><tr><th>제품</th><th>형태</th><th class="r">가격</th></tr></thead>
+      <tbody>
+        <tr><td>weatherbot.bot</td><td class="muted">웹 자동매매, 비수탁</td><td class="r num">거래당 $0.015 · 승리당 $0.03</td></tr>
+        <tr><td>PolyWeatherBot</td><td class="muted">소스 제공, 페이퍼 모드</td><td class="r num">월 $10</td></tr>
+        <tr><td>HuskyWeatherBot Pro</td><td class="muted">텔레그램 신호·스캐너</td><td class="r num">월 $15 (연 $120)</td></tr>
+        <tr><td>WinWeatherBot</td><td class="muted">윈도우 데스크톱 봇</td><td class="r num">월 $59 (연간 결제 시 월 $39)</td></tr>
+        <tr><td>GitHub 오픈소스 봇</td><td class="muted">직접 설치</td><td class="r num">무료, 운영비 월 약 $3</td></tr>
+        <tr class="me"><td><b class="gold">이 에이전트 (제안)</b></td><td>신호 무료 · 자동실행 유료</td><td class="r num gold"><b>월 $29.95</b></td></tr>
+      </tbody>
+    </table>
+    <p class="lead fx" style="--d:.4s;font-size:21px">$29.95는 weatherbot.bot이 커뮤니티 투표에 올린 월 멤버십 금액입니다. 113표 중 24%가 월정액을 골랐습니다.</p>
+  </div>
+</section>
+
+<!-- 7. 사용자 경제성 -->
+<section class="slide">
+  <div class="stage">
+    <div class="kicker fx">06 · 사용자 경제성</div>
+    <h2 class="fx" style="--d:.1s">순엣지 3%p부터 사용자에게 돈이 남는다. 5%p면 월 <span class="gold">$238</span></h2>
+    <div class="fx" style="--d:.25s;display:grid;grid-template-columns:1.3fr 1fr;gap:56px;margin-top:40px;align-items:center">
+      <svg id="userChart" viewBox="0 0 760 440" role="img" aria-label="순엣지별 사용자 월 손익"></svg>
+      <div>
+        <div class="card"><div class="lbl" style="margin:0">가정</div><p style="color:var(--ink)">사용자 1명 월 거래액 <b class="num">$3,257</b><br><span class="muted">벤치마크 30일 거래량 ÷ 활성 트레이더</span></p><p style="color:var(--ink)">50¢ 계약, 테이커 수수료 1.25¢</p></div>
+        <p class="lead" style="font-size:20px">엣지 0이면 수수료만큼 월 $79를 잃습니다. 에이전트의 가치는 이 선을 위로 넘기는 데 있습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. 과금 모델 -->
+<section class="slide">
+  <div class="stage">
+    <div class="kicker fx">07 · 과금 모델별 본전</div>
+    <h2 class="fx" style="--d:.1s">벤치마크식 건당 과금은 활성 121명이 필요하다. 구독은 유료 10명이면 된다</h2>
+    <div class="grid fx" style="--d:.25s;grid-template-columns:repeat(3,1fr);margin-top:56px">
+      <div class="card"><span class="tag">건당 $0.015</span><div class="big num" style="margin-top:22px"><span data-count="121">121</span><span style="font-size:34px">명</span></div><div class="lbl">본전 활성 사용자 · 1인 월 $2.44<br>사용자 이익의 1%만 가져온다</div></div>
+      <div class="card" style="border-color:var(--gold)"><span class="tag" style="color:var(--gold);border-color:var(--gold)">구독 $29.95 · 권장</span><div class="big num gold" style="margin-top:22px"><span data-count="10">10</span><span style="font-size:34px">명</span></div><div class="lbl">본전 유료 사용자 (전환율 20%면 활성 50명)<br>사용자 이익의 13%</div></div>
+      <div class="card"><span class="tag">성과보수 10%</span><div class="big num" style="margin-top:22px"><span data-count="13">13</span><span style="font-size:34px">명</span></div><div class="lbl">본전 활성 사용자 · 1인 월 $23.83<br><span class="red">사용자가 잃는 달은 매출 0</span></div></div>
+    </div>
+    <div class="foot">운영비 월 $295 = Weather Market 구독 10개 도시 $250 + 인프라 $45(가정). 1인 지표는 순엣지 5%p, 월 거래액 $3,257 기준.</div>
+  </div>
+</section>
+
+<!-- 9. 시나리오 -->
+<section class="slide">
+  <div class="stage">
+    <div class="kicker fx">08 · 시나리오별 월 순이익</div>
+    <h2 class="fx" style="--d:.1s">구독형은 세 시나리오 모두 흑자. 건당 과금은 공격 시나리오에서도 적자</h2>
+    <table class="fx" style="--d:.25s;margin-top:44px">
+      <thead><tr><th>시나리오</th><th>활성 사용자 · 도시</th><th class="r">운영비</th><th class="r">건당 과금</th><th class="r">구독 (전환 20%)</th><th class="r">성과보수 10%</th></tr></thead>
+      <tbody id="scTable"></tbody>
+    </table>
+    <p class="lead fx" style="--d:.45s;font-size:20px">성과보수는 숫자가 가장 크지만 남의 돈 수익에 연동한 과금이라 투자자문·일임 규제 소지가 있어 기본안에서 뺐습니다. 공격 시나리오 700명은 Polymarket 날씨 거래량의 3.7% 규모입니다.</p>
+    <div class="foot">운영비 = 도시 수 × $25 + $45. 단위 USD/월. 계산: 순엣지 5%p, 1인 월 163건($20/건 가정).</div>
+  </div>
+</section>
+
+<!-- 10. 리스크 -->
+<section class="slide">
+  <div class="stage">
+    <div class="kicker fx">09 · 리스크</div>
+    <h2 class="fx" style="--d:.1s">수익성보다 먼저 풀어야 할 것은 규제와 약관이다</h2>
+    <ul class="clean risk fx" style="--d:.25s;margin-top:36px">
+      <li class="h"><span>항목</span><span>내용</span><span>대응</span></li>
+      <li><b class="red">관할</b><span>싱가포르 법인으로 진행. 단 싱가포르도 Polymarket을 불법 도박 사이트로 차단했고, 한국 국적자는 해외 행위에도 한국 형법이 적용된다(형법 제3조)</span><span>싱가포르·한국 변호사 의견 모두 확보 전 실거래 연결 금지. 두 나라 거주자 대상 판매 금지</span></li>
+      <li><b>데이터 약관</b><span>Weather Market 약관 §8은 무허가 사행 활동에 데이터 공급·내장을 금지</span><span>실거래 연결 전 운영사 서면 확인</span></li>
+      <li><b>모델</b><span>승률은 보장되지 않고, 시장이 학습하면 엣지는 줄어든다</span><span>Brier 점수로 매주 검증, 기준 미달 시 진입 중단</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 10b. 두 갈래 -->
+<section class="slide">
+  <div class="stage">
+    <div class="kicker fx">10 · 두 갈래 사전 준비</div>
+    <h2 class="fx" style="--d:.1s">판정 소스는 하나다. 그래서 그 숫자를 맞히는 사업과 그 숫자가 되는 사업을 나눠 준비한다</h2>
+    <table class="fx" style="--d:.25s;margin-top:40px;font-size:20px">
+      <thead><tr><th style="width:200px"></th><th class="cyan" style="font-size:20px">A. 개인 · 승률 에이전트</th><th class="gold" style="font-size:20px">B. 회사 · 판정 오라클 납품</th></tr></thead>
+      <tbody>
+        <tr><td class="muted">다중 소스 역할</td><td>예보 입력. 맞힐 대상은 판정 소스의 숫자</td><td>판정값 자체. 관측소 고장·조작·사후 수정에 강함</td></tr>
+        <tr><td class="muted">상품</td><td>신호 무료, 자동실행 월 $29.95</td><td>API 구독 + 정산 라이선스 부속계약</td></tr>
+        <tr><td class="muted">지금 해 둘 것</td><td>엔진, 판정 소스 재현, Weather Fi 모의 성적, 실거래 어댑터(꺼 둠)</td><td>부속계약 초안(재배포·SLA·확정 시각·책임·방법론 공개), 위험 사례 자료, 지역 지수 선물 설계</td></tr>
+        <tr><td class="muted">켜는 조건</td><td>싱가포르·한국 변호사 의견 + 데이터 약관 서면 확인</td><td>거래소 수요 + 판정 소스용 라이선스 조항 확정</td></tr>
+        <tr><td class="muted">켜면</td><td>해외 인가 시장에 구독형 출시</td><td>구독 + 부속계약으로 거래소에 제안</td></tr>
+      </tbody>
+    </table>
+    <div class="card fx" style="--d:.45s;margin-top:28px;border-color:var(--red)"><p style="margin:0;color:var(--ink);font-size:22px"><b class="red">분리 원칙</b> · B가 판정 소스로 들어간 시장에서는 A가 거래하지 않는다.</p></div>
+  </div>
+</section>
+
+<!-- 11. 로드맵 -->
+<section class="slide">
+  <div class="stage">
+    <div class="kicker fx">11 · 10주 검증 계획</div>
+    <h2 class="fx" style="--d:.1s">돈을 쓰기 전에 승률을 증명하고, 실거래 전에 법을 확인한다</h2>
+    <div class="road fx" style="--d:.25s">
+      <div class="rail growx" style="--d:.4s"></div>
+      <div class="ph" style="left:0"><div class="card"><h3>1~2주 · 엔진 v0</h3><p>확률 엔진, 관측 잠금, 과거 정산 백테스트</p></div></div>
+      <div class="ph" style="left:330px"><div class="card"><h3>3~4주 · 모의 실전</h3><p>Weather Fi 가상 주문 정산 300건 누적</p></div></div>
+      <div class="ph" style="left:740px"><div class="card"><h3>5~7주 · 법률·약관</h3><p>변호사 의견, 데이터 약관 서면 확인, 회사 신고</p></div></div>
+      <div class="ph" style="left:1092px"><div class="card"><h3>8~10주 · 해외 베타</h3><p>신호 무료 공개, 자동실행 구독 판매 시작</p></div></div>
+      <div class="gate" style="left:670px"></div>
+      <div class="gtxt" style="left:670px"><b>관문 1 · 승률</b><span>모델 Brier 점수가 시장가보다 낮을 것</span></div>
+      <div class="gate" style="left:1060px"></div>
+      <div class="gtxt" style="left:1060px"><b>관문 2 · 적법성</b><span>법률 의견과 약관 확인 모두 통과</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12. 결론 -->
+<section class="slide">
+  <div class="stage">
+    <div class="kicker fx">결론</div>
+    <h2 class="fx" style="--d:.1s;font-size:62px">구독형이면 유료 <span class="gold">10명</span>에서 본전,<br>기준 시나리오 월 <span class="gold">+$893</span></h2>
+    <div class="grid fx" style="--d:.3s;grid-template-columns:repeat(3,1fr);margin-top:90px">
+      <div class="card"><div class="step">결정 1</div><h3 style="margin-top:12px">구독형 채택</h3><p>신호 무료, 자동실행 월 $29.95. 건당 과금은 쓰지 않는다.</p></div>
+      <div class="card"><div class="step">결정 2</div><h3 style="margin-top:12px">10주 검증 착수</h3><p>월 약 $300으로 엔진과 모의 성적을 쌓는다.</p></div>
+      <div class="card"><div class="step">결정 3</div><h3 style="margin-top:12px">법률 의견 의뢰</h3><p>관문 2를 넘기 전에는 실거래에 연결하지 않는다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13. 출처 -->
+<section class="slide">
+  <div class="stage">
+    <div class="kicker">출처 · 2026.11.26 확인</div>
+    <ul class="clean src" style="margin-top:36px">
+      <li><a href="https://weatherbot.bot/#home">weatherbot.bot</a> · 기능, 과금, 자체 공개 수치</li>
+      <li><a href="https://weathermarket.io/docs">Weather Market Oracle API</a>, <a href="https://weathermarket.io/terms">약관</a> · 데이터 종류, 요금, §7·§8</li>
+      <li><a href="https://weatherfi.io/agents">Weather Fi 에이전트 API</a>, <a href="https://weatherfi.io/terms">약관</a> · 시뮬레이션, 한국 도박법 고지</li>
+      <li><a href="https://defirate.com/prediction-markets/volume/polymarket/">DeFi Rate</a> · Polymarket 카테고리별 거래량</li>
+      <li><a href="https://www.gamingtoday.com/news/climate-prediction-markets-surge-as-kalshi-and-polymarket-expand-weather-betting/">GamingToday</a> · Kalshi 기후 시장 규모(2차 보도)</li>
+      <li><a href="https://nextpredict.io/prediction-markets/weather/kalshi-weather-markets/">NextPredict</a> · Kalshi 정산 데이터 변경</li>
+      <li><a href="https://polymarketexplained.com/learn/polymarket-fees/">Polymarket Explained</a> · 날씨 카테고리 수수료</li>
+      <li><a href="https://www.polytraderbot.com/polyweatherbot.html">PolyWeatherBot</a>, <a href="https://www.polycatalog.io/project/win-weather-bot">WinWeatherBot</a>, <a href="https://polymart.app/huskyweatherbot">HuskyWeatherBot</a>, <a href="https://github.com/nikitailin-cs/polymarket-weather-bot">GitHub 오픈소스 봇</a> · 경쟁 가격</li>
+      <li><a href="https://zdnet.co.kr/view/?no=20260818173958">ZDNet Korea</a>, <a href="https://weekly.khan.co.kr/article/202607280600011">주간경향</a> · 국내 접속차단과 수사</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+<nav class="nav" aria-label="슬라이드 이동">
+  <button id="prev" aria-label="이전 슬라이드">‹</button>
+  <span class="count" id="count">1 / 13</span>
+  <button id="next" aria-label="다음 슬라이드">›</button>
+  <button id="fs" aria-label="전체 화면">⤢</button>
+</nav>
+<script>
+const deck=document.getElementById('deck'),slides=[...deck.querySelectorAll('.slide')];
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;parent&&parent.appendChild(e);return e;}
+
+/* 스케일 */
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);document.documentElement.style.setProperty('--s',s);}
+addEventListener('resize',fit);fit();
+
+/* 이동 */
+let cur=0;
+function go(i){i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:'smooth'});}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}};
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1);}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1);}});
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const i=slides.indexOf(en.target);cur=i;document.getElementById('count').textContent=(i+1)+' / '+slides.length;document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';if(!en.target.classList.contains('on')){en.target.classList.add('on');countUp(en.target);}}})},{root:deck,threshold:.6});
+slides.forEach(s=>io.observe(s));
+
+/* 숫자 카운트업 */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function countUp(root){root.querySelectorAll('[data-count]').forEach(n=>{const t=+n.dataset.count,sign=n.dataset.sign==='1';const fmt=v=>(sign&&v>0?'+':'')+(v<0?'−':'')+Math.abs(Math.round(v)).toLocaleString('en-US');if(reduce){n.textContent=fmt(t);return;}const t0=performance.now()+300,dur=1300;(function f(now){const p=Math.min(1,Math.max(0,(now-t0)/dur)),e=1-Math.pow(1-p,4);n.textContent=fmt(t*e);if(p<1)requestAnimationFrame(f);})(t0);});}
+
+/* 표지: 등온선 + 가격 눈금 */
+(function(){
+  const tape=document.querySelector('#tape .ticks');
+  for(let c=0;c<=100;c+=10){const i=document.createElement('i');i.style.left=c+'%';tape.appendChild(i);const s=document.createElement('span');s.style.left=c+'%';s.textContent=c+'¢';tape.appendChild(s);}
+  const mk=document.getElementById('mk');let t0=performance.now();
+  (function m(now){const p=reduce?42:42+Math.sin((now-t0)/1400)*6;mk.style.left=p+'%';mk.firstChild&&(mk.textContent='시장가 '+Math.round(p)+'¢ · 모델 51%');if(!reduce)requestAnimationFrame(m);})(t0);
+  const cv=document.getElementById('iso'),cx=cv.getContext('2d');
+  function size(){cv.width=cv.clientWidth*devicePixelRatio;cv.height=cv.clientHeight*devicePixelRatio;}
+  addEventListener('resize',size);size();
+  function frame(now){const w=cv.width,h=cv.height,t=reduce?0:now/9000;cx.clearRect(0,0,w,h);
+    for(let k=0;k<14;k++){cx.beginPath();const base=h*(.08+k*.07);
+      for(let x=0;x<=w;x+=w/120){const y=base+Math.sin(x/w*5.2+t+k*.6)*h*.035+Math.sin(x/w*11+t*1.7-k)*h*.012;x?cx.lineTo(x,y):cx.moveTo(x,y);}
+      cx.strokeStyle=k===6?'rgba(228,185,94,.38)':'rgba(95,198,214,'+(.05+.05*(k%3))+')';cx.lineWidth=(k===6?2:1)*devicePixelRatio;cx.stroke();}
+    if(!reduce)requestAnimationFrame(frame);}
+  requestAnimationFrame(frame);
+})();
+
+/* 3. 수수료 곡선 */
+(function(){
+  const svg=document.getElementById('feeChart'),L=70,R=730,T=30,B=340,fee=p=>0.05*p*(1-p)*100;
+  const X=p=>L+p*(R-L),Y=c=>B-c/1.4*(B-T);
+  for(const c of [0,0.5,1]){el('line',{x1:L,x2:R,y1:Y(c),y2:Y(c),stroke:'#2B3C58'},svg);el('text',{x:L-12,y:Y(c)+6,'text-anchor':'end',fill:'#9DABC0','font-size':18,'font-family':'Montserrat'},svg,c+'¢');}
+  for(const p of [0,.25,.5,.75,1])el('text',{x:X(p),y:B+34,'text-anchor':'middle',fill:'#9DABC0','font-size':18,'font-family':'Montserrat'},svg,Math.round(p*100)+'¢');
+  el('text',{x:(L+R)/2,y:B+60,'text-anchor':'middle',fill:'#6B7B93','font-size':16},svg,'계약 가격');
+  let d='';for(let i=0;i<=100;i++){const p=i/100;d+=(i?'L':'M')+X(p).toFixed(1)+' '+Y(fee(p)).toFixed(1);}
+  el('path',{d:d+`L${R} ${B}L${L} ${B}Z`,fill:'rgba(95,198,214,.10)',class:'fx',style:'--d:1s'},svg);
+  el('path',{d,fill:'none',stroke:'#5FC6D6','stroke-width':3,pathLength:1,class:'draw'},svg);
+  const g=el('g',{class:'fx',style:'--d:1.4s'},svg);
+  el('circle',{cx:X(.5),cy:Y(1.25),r:8,fill:'#E4B95E',stroke:'#0E1727','stroke-width':3},g);
+  el('text',{x:X(.5),y:Y(1.25)-20,'text-anchor':'middle',fill:'#EEF2F7','font-size':20,'font-weight':700},g,'최대 1.25¢');
+  const tb=document.getElementById('beTable');
+  [.2,.35,.5,.65,.8,.9].forEach(p=>{const f=fee(p),tr=document.createElement('tr');if(p===.5)tr.className='me';
+    tr.innerHTML=`<td class="num">${Math.round(p*100)}¢</td><td class="r num">${f.toFixed(2)}¢</td><td class="r num${p===.5?' gold':''}"><b>${(p*100+f).toFixed(2)}%</b></td>`;tb.appendChild(tr);});
+})();
+
+/* 7. 사용자 월 손익 */
+(function(){
+  const vol=15.5e6/4759,p=.5,cost=p+0.05*p*(1-p);
+  const data=[0,3,5,8].map(e=>({e,v:vol*((p+e/100)/cost-1)}));
+  const svg=document.getElementById('userChart'),L=80,R=740,T=40,B=380,min=-100,max=450;
+  const Y=v=>T+(max-v)/(max-min)*(B-T),bw=96,step=(R-L)/data.length;
+  for(const v of [0,200,400]){el('line',{x1:L,x2:R,y1:Y(v),y2:Y(v),stroke:v===0?'#6B7B93':'#2B3C58','stroke-width':v===0?1.5:1},svg);el('text',{x:L-14,y:Y(v)+6,'text-anchor':'end',fill:'#9DABC0','font-size':18,'font-family':'Montserrat'},svg,'$'+v);}
+  data.forEach((d,i)=>{const cx=L+step*i+step/2,y0=Y(0),y1=Y(d.v),neg=d.v<0;
+    el('rect',{x:cx-bw/2,y:Math.min(y0,y1),width:bw,height:Math.abs(y1-y0),rx:4,fill:neg?'#E2796B':(d.e===5?'#E4B95E':'#5FC6D6'),class:'grow'+(neg?' neg':''),style:`--d:${.4+i*.15}s`},svg);
+    el('text',{x:cx,y:neg?y1+30:y1-14,'text-anchor':'middle',fill:'#EEF2F7','font-size':24,'font-weight':800,'font-family':'Montserrat',class:'fx',style:`--d:${1+i*.15}s`},svg,(neg?'−$':'+$')+Math.abs(Math.round(d.v)));
+    el('text',{x:cx,y:B+38,'text-anchor':'middle',fill:'#9DABC0','font-size':19},svg,'순엣지 '+d.e+'%p');});
+  el('text',{x:L,y:18,fill:'#6B7B93','font-size':16},svg,'사용자 1명 월 손익 (USD)');
+})();
+
+/* 9. 시나리오 표 */
+(function(){
+  const vol=15.5e6/4759,trades=vol/20,p=.5,cost=p+0.05*p*(1-p),profit=vol*((p+.05)/cost-1);
+  const arpu={t:trades*.015,s:.2*29.95,f:profit*.1};
+  const rows=[['보수',50,10],['기준',240,20],['공격',700,67]],tb=document.getElementById('scTable');
+  rows.forEach(([n,u,c])=>{const oc=c*25+45,tr=document.createElement('tr');if(n==='기준')tr.className='me';
+    const cell=(v,extra='')=>{const r=Math.round(v),cls=r<0?'red':(r>0?'green':'muted');return `<td class="cell ${cls}"><span data-count="${r}" data-sign="1">${(r>0?'+':'')+r}</span>${extra}</td>`;};
+    tr.innerHTML=`<td><b style="font-size:24px">${n}</b></td><td class="muted num">${u}명 · ${c}개 도시</td><td class="r num muted">$${oc.toLocaleString()}</td>`+cell(u*arpu.t-oc)+cell(u*arpu.s-oc,n==='기준'?'<span class="pill rec">권장</span>':'')+cell(u*arpu.f-oc,n==='공격'?'<span class="pill warn">규제 소지</span>':'');
+    tb.appendChild(tr);});
+})();
+</script>
+</body>
+</html>
