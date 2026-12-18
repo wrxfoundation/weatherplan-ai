@@ -3084,3 +3084,7 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 ### 12/18 — 투자 검토 상대 질문 6건 회신 초안
 
 - 상대가 백서의 「수량 · 가치 · 환금성 비보장」을 짚고 현금 여부 · 60개월 근거 · 거래소 · 구매/대여 6배 · 폭락 시 · 계약 상대를 물음 → 정본 기준 회신 초안. 60개월 · 대여 조건 · 계약 상대는 정본에 없어 서우 확인 칸으로 남김(`content/prospect-qna-reply-1218.md`).
+
+### 12/18 — 복리 계산기 기본값 2,700원
+
+- 서우 지시(「기기는 하루 보상 2,700원 수준」)로 `site/compound-calc` 기본 하루 수익을 2,900 → 2,700원으로 바꿈. README 반영.
