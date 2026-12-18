@@ -3092,3 +3092,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 ### 12/18 — KG 이니렌탈 미팅 질의 재점검
 
 - 서우 「이니시스 렌탈사 질의내용 재체크, 해외 VISA 결제도」 → 12/16 통화로 들은 것과 남은 질의 10묶음 + 해외 VISA 결제 6문항 정리(`research_notes/장기할부 결제 파트너 후보/pg.md` 끝 절). 미팅 시각(15시/16시)은 여전히 미확인.
+- 12/18 서우 수정본 반영: 질의에 「API 연동 형태」 · 「현장 카드 단말기 지원」 두 묶음 추가(같은 노트).
