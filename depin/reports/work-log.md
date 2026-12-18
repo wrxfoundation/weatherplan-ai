@@ -3088,3 +3088,7 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 ### 12/18 — 복리 계산기 기본값 2,700원
 
 - 서우 지시(「기기는 하루 보상 2,700원 수준」)로 `site/compound-calc` 기본 하루 수익을 2,900 → 2,700원으로 바꿈. README 반영.
+
+### 12/18 — KG 이니렌탈 미팅 질의 재점검
+
+- 서우 「이니시스 렌탈사 질의내용 재체크, 해외 VISA 결제도」 → 12/16 통화로 들은 것과 남은 질의 10묶음 + 해외 VISA 결제 6문항 정리(`research_notes/장기할부 결제 파트너 후보/pg.md` 끝 절). 미팅 시각(15시/16시)은 여전히 미확인.
