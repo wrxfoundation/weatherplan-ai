@@ -3097,3 +3097,7 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 ### 12/18 — KG 이니렌탈 미팅 정리
 
 - 녹음 전사 2건 → 카톡 보고본 + 발언 점검 6건(`content/kg-inirental-meeting-1218.md`). KG 우려 = 보상 가치 하락 시 연체 → 계약 조건 요구, 공급가 15% 안팎 할인 요구. 다음 주 KG 회신. 담당자 이름은 저장소에 적지 않음.
+
+### 12/20 — 2차 예비 구매자 보상 질문 4건 회신 초안
+
+- 상대가 1단계 7 WLBN 적용 · 단계 상승 시 기존 기기 감소 여부 · 현재 단계와 전환 조건 · 제네시스 +20% 유지와 2차 자격을 물음 → 정본 기준 KO/EN 초안. 현재 단계 · 사전 공지 · 제네시스 가산 유지는 정본에 없어 서우 확인 칸으로(`content/round2-reward-qna-1220.md`).
