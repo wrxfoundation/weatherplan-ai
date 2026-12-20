@@ -3101,3 +3101,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 ### 12/20 — 2차 예비 구매자 보상 질문 4건 회신 초안
 
 - 상대가 1단계 7 WLBN 적용 · 단계 상승 시 기존 기기 감소 여부 · 현재 단계와 전환 조건 · 제네시스 +20% 유지와 2차 자격을 물음 → 정본 기준 KO/EN 초안. 현재 단계 · 사전 공지 · 제네시스 가산 유지는 정본에 없어 서우 확인 칸으로(`content/round2-reward-qna-1220.md`).
+- 12/20 백서 · 토크노믹스 원문 대조 반영: 2차도 1단계 포함 확인 · 제네시스 +20% 는 원문에 없음 · 거래소 게이트 G2 DEX 개방으로 바뀜(정본 §1 옛 판) · 「We promise 7 tokens」 문구 충돌.
