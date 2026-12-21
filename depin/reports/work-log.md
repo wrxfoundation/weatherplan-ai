@@ -3112,3 +3112,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - 12/21 KG 회신용 견적서(정가 기준 · 부가세 포함 1,083,000원) · ARC-600DA 카탈로그 6쪽 PDF 작성(PDF 는 저장소 밖 · 기록 `research_notes/장기할부 결제 파트너 후보/pg.md`).
 - 12/21 KG 렌탈 미리 고려할 사항 카톡 보고본 · 연체 시 기기 재매입 구조(남은 개월 수 기준) 정리(`research_notes/장기할부 결제 파트너 후보/pg.md`).
 - 12/21 재투자 복리 계산기 Vercel 배포 묶음(index.html + vercel.json, noindex · zip 은 저장소 밖).
+- 12/21 기기 수익 계산기 새로 만듦(`site/device-calc/` — smart79-cal 원본이 다른 Vercel 계정 · 배포 꺼짐이라 화면 구성만 보고 재작성 · 정가 1,083,000원 · 하루 2,700원 · Vercel zip 은 저장소 밖).
