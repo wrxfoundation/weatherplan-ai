@@ -1,6 +1,7 @@
 # 빌드 결과 · 로컬 경로 — 저장소에 넣지 않는다
 /build/
 /app/build/
+/hctest/build/
 /.gradle/
 /local.properties
 /.idea/

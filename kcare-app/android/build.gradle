@@ -20,10 +20,13 @@ buildscript {
 
     repositories {
         google()
+        mavenCentral()
         jcenter()
     }
     dependencies {
         classpath 'com.android.tools.build:gradle:8.9.1'
+        // :hctest(헬스 커넥트 연동 시험 앱 — 2026-12-21)만 코틀린을 쓴다. 운영 앱 :app 은 그대로 자바다
+        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.1.21'
 
         // NOTE: Do not place your application dependencies here; they belong
         // in the individual module build.gradle files
@@ -33,6 +36,7 @@ buildscript {
 allprojects {
     repositories {
         google()
+        mavenCentral()
         jcenter()
     }
 }
