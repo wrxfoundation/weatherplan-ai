@@ -3107,3 +3107,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 ### 12/21 — 주간 생태계 스캔(루틴)
 
 - `intel/ecosystem-log.md` 12/21 절(★ fixCleanup3_5_0 활성 예상 보도 · ★ 국내 디지털자산법 정무위 파행) · 디센트 트리거 미도달 유지 · 새 글 패턴 · 로스터 후보 0.
+- 12/21 Melissa Montanez(ICE · NYSE 섭외) 판정 — 이미 1촌 · Lynn 기본값 인사만 · 출연 요청 0(`intel/business-directions.md` 끝 절).

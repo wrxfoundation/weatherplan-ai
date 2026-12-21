@@ -5369,3 +5369,9 @@ KDDI M&A · KDDI 오픈이노베이션 펀드(CVC) 출신, 지금 SBI Investment
 ## BwB 임팩트 투자 MD(런던 · 3촌 · 1촌 요청 대기) — 수락 뒤 인사 DM (2026-12-08, 서우 프로필 캡처 3장)
 공개 직함: BwB 임팩트 투자 MD(기후 · 회복력 인프라 · 블렌디드 파이낸스) · BNP Paribas 지속가능금융 글로벌 헤드 출신. 각도 = 검증 가능한 현장 날씨 기록이 회복력 금융에 빠진 조각. 영국 = 제휴 메일 「EEA · 영국 보류」 → 인사 · 질문까지, 제안 · 미팅 요청 0. 토큰 · 가격 · 리플 0.
 
+
+## Melissa Montanez (ICE · NYSE Lead Booking Producer, 뉴욕) — 판정 (2026-12-21, 서우 프로필 캡처 3장 · 이미 1촌)
+
+- **자리**(캡처 기준): ICE Lead Booking Producer(2024-11~, 뉴욕 대면 — NYSE 방송 출연자 섭외) · CoinDesk Senior Producer, Booking / Producer · Booker(2020-11~2024-11) · Cheddar Booking Producer(2017-07~2020-06) · Syracuse 정치학. 공통 1촌 Pete Asch(NYSE 프로그래밍 · 제작 책임).
+- **판정 — Lynn 기본값 인사만, 출연 요청 0.** ① ICE 는 거래소 — 거래소 소속에는 인사만 · 선택 줄 0(playbook 금지선). ② 회사당 동시 대화 2 — ICE 는 Lynn · Christy 가 이미 열려 있다(Courtenay 대기). 이번 인사는 「대화를 연다」가 아니라 1촌 인사 한 번으로 둔다. ③ 섭외 담당에게 먼저 「출연시켜 달라」는 첫 메시지는 홍보 요청으로 읽힌다 — 그가 반응하면 그때 「무엇이 이야깃거리인지」를 묻는다.
+- CoinDesk 섭외 4년 — 크립토 방송 섭외 인맥이 있으나 대외 활용은 그가 먼저 말을 걸 때만.
