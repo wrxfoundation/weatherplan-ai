@@ -3109,3 +3109,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - `intel/ecosystem-log.md` 12/21 절(★ fixCleanup3_5_0 활성 예상 보도 · ★ 국내 디지털자산법 정무위 파행) · 디센트 트리거 미도달 유지 · 새 글 패턴 · 로스터 후보 0.
 - 12/21 Melissa Montanez(ICE · NYSE 섭외) 판정 — 이미 1촌 · Lynn 기본값 인사만 · 출연 요청 0(`intel/business-directions.md` 끝 절).
 - 12/21 KG 자료 요청(사업자등록증 · 재무 3개년 · 견적 · 카탈로그) 회신 초안 · 표준재무제표 3개년 숫자 대조(노트 `research_notes/장기할부 결제 파트너 후보/pg.md`).
+- 12/21 KG 회신용 견적서(정가 기준 · 부가세 포함 1,083,000원) · ARC-600DA 카탈로그 6쪽 PDF 작성(PDF 는 저장소 밖 · 기록 `research_notes/장기할부 결제 파트너 후보/pg.md`).
