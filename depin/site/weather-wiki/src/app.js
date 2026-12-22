@@ -29,6 +29,8 @@ var sh=$('#share');sh&&sh.addEventListener('click',function(){var u=location.hre
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:D.title,url:u}).catch(function(){});return}
   (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){toast('주소를 복사했습니다')},function(){toast('주소를 복사하지 못했습니다. 주소창에서 복사해 주세요')})});
 
+var ct=$('[data-cite]');ct&&ct.addEventListener('click',function(){(navigator.clipboard?navigator.clipboard.writeText($('.cite .ct').textContent):Promise.reject()).then(function(){toast('인용 문구를 복사했습니다')},function(){toast('복사하지 못했습니다. 문구를 직접 골라 복사해 주세요')})});
+
 /* search: title > names > initials > tags > hook > body */
 var CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
 function cho(s){return s.replace(/[가-힣]/g,function(c){return CHO[Math.floor((c.charCodeAt(0)-0xac00)/588)]}).replace(/\s/g,'')}

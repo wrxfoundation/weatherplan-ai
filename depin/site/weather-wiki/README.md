@@ -11,10 +11,11 @@
 | 무엇 | 어디 |
 |---|---|
 | 문서 정본(문서 하나에 파일 하나) | `src/docs/<slug>.mjs` · 쓰는 법은 `WRITING.md` |
-| 첫 화면 기록표 · 처음 읽을 이야기 · 바로가기 | `src/home.mjs` (숫자는 문서와 같아야 한다) |
+| 첫 화면 기록표 · 처음 읽을 이야기 · 바로가기 | `src/home.mjs` (숫자가 문서와 다르면 빌드가 멈춘다) |
 | 갈래 · 지역 이름 | `src/meta.mjs` |
 | 문서 문법(각주 · 연결 · 표 · 막대 · 연표) | `src/markup.mjs` |
 | 화면 | `build.mjs` · `src/style.css` · `src/app.js` |
+| AI가 읽어 가는 판(문서별 `.md` · `llms.txt` · `data/*.json` · 인용 문구) | `src/open.mjs` · 까닭과 다음 순서는 `CITATION.md` |
 | 지도 | `src/geo.mjs`(펼치는 방법) · `src/land.mjs`(육지 윤곽, `tools/make-land.mjs` 가 만듦 · Natural Earth, 공유 저작물) |
 | 그림 · 영상 | `src/img/<이름>-1600.webp · -800.webp · -og.jpg` · `src/video/world*.mp4` |
 

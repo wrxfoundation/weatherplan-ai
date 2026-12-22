@@ -5,6 +5,7 @@ import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} fro
 import {load,lint,autoList} from './check.mjs';import {render,esc} from './src/markup.mjs';
 import {CATS,CATNOTE,REGIONS,CHECKED} from './src/meta.mjs';import {WORLD,KOREA,STARTERS,TRY} from './src/home.mjs';
 import {project,projectKr,inKr,W as MW,H as MH,KW,KH} from './src/geo.mjs';import {LAND,LAND_KR} from './src/land.mjs';
+import {toMd,llms,overview,cite} from './src/open.mjs';
 const HERE=path.dirname(fileURLToPath(import.meta.url)),S=path.join(HERE,'src'),HTML=process.argv.includes('--html'),DRAFT=process.argv.includes('--draft'),OUT=path.join(HERE,HTML?'preview':'www');
 export const CONFIG={site:'https://weatherwiki.vercel.app',contact:''}; // contact: 정정 요청 받을 주소. 비우면 화면에 나오지 않는다
 const {site,contact}=CONFIG,L=s=>HTML?s+'.html':s,HOME=HTML?'index.html':'./';
@@ -15,6 +16,9 @@ const imgOk=d=>['-1600.webp','-800.webp','-og.jpg'].every(f=>fs.existsSync(path.
 for(const d of[...docs.values()]){const{e}=lint(d,docs,!DRAFT);if(!imgOk(d))e.push('그림 없음 '+d.img);if(!e.length)continue;if(DRAFT){docs.delete(d.slug);console.warn('뺌',d.slug,e.join(' / '))}else fail(d.slug+': '+e.join(' / '))}
 const ko=new Intl.Collator('ko'),ALL=[...docs.values()].sort((a,b)=>ko.compare(a.title,b.title)),has=s=>docs.has(s);
 for(const[k,list]of Object.entries({WORLD,KOREA}))for(const r of list)if(!has(r.slug)&&!DRAFT)fail(`${k} 기록표의 문서 없음 ${r.slug}`);
+// 기록표의 값은 그 문서의 큰 숫자와 같아야 한다(문서만 고치고 표를 잊는 일을 막는다)
+const num=s=>(String(s).replace(/,/g,'').match(/\d+(\.\d+)?/)||[''])[0];
+for(const r of[...WORLD,...KOREA]){const d=docs.get(r.slug);if(d&&!r.alt&&num(r.v)!==num(d.key[0]))fail(`기록표 ${r.what} ${r.v} ≠ 문서 ${r.slug} ${d.key.join('')}`)}
 // ── 본문과 연결
 const auto=autoList(docs),R={};for(const d of ALL){R[d.slug]=render(d,{docs,href:L,auto});if(R[d.slug].errs.length&&!DRAFT)fail(d.slug+': '+R[d.slug].errs.join(' / '))}
 const back=Object.fromEntries(ALL.map(d=>[d.slug,ALL.filter(x=>x!==d&&(R[x.slug].links.has(d.slug)||x.tail[1]===d.slug))]));
@@ -32,7 +36,7 @@ const pic=(d,sizes,eager)=>`<img src="img/${d.img}-1600.webp" srcset="img/${d.im
 const n=x=>x.toLocaleString('ko-KR'),docsUrl=q=>L('docs')+'?'+q;
 const kind=d=>`${CATS[d.cat]} · ${REGIONS[d.region]}`;
 const card=(d,i)=>`<article class="it" data-s="${d.slug}"><span class="pic">${pic(d,'(max-width:640px) 100vw, 380px')}</span><div class="k">${kind(d)}</div><h3><a href="${L(d.slug)}">${esc(d.title)}</a></h3><p>${esc(d.hook)}</p><button class="sv" type="button" data-save="${d.slug}" aria-pressed="false" aria-label="${esc(d.title)} 저장">${I.bm}</button></article>`;
-function page({title,desc,url,og,body,here,ld,home,cls=''}){
+function page({title,desc,url,og,body,here,ld,home,md,cls=''}){
 return `<!doctype html>
 <html lang="ko">
 <head>
@@ -41,7 +45,7 @@ return `<!doctype html>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${site}/${url}">
-<meta property="og:type" content="${home?'website':'article'}"><meta property="og:site_name" content="날씨위키"><meta property="og:locale" content="ko_KR">
+${md&&!HTML?`<link rel="alternate" type="text/markdown" href="${site}/${url}.md">\n`:''}<meta property="og:type" content="${home?'website':'article'}"><meta property="og:site_name" content="날씨위키"><meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${site}/${url}"><meta property="og:image" content="${site}/img/${og}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f5f7f8" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#111a23" media="(prefers-color-scheme:dark)">
@@ -52,7 +56,7 @@ ${ld?`<script type="application/ld+json">${json(ld)}</script>\n`:''}</head>
 <body class="${cls}" data-here="${here||''}">
 <a class="skip" href="#main">본문으로 가기</a>
 <header class="top"><div class="wrap"><a class="logo" href="${HOME}">날씨위키</a>
-<nav aria-label="주 메뉴"><a class="w" href="${HOME}#map">지도</a><a href="${HOME}#records">기록</a><a href="${L('calendar')}"${here==='calendar'?' aria-current="page"':''}>달력</a><a href="${L('docs')}"${here==='docs'?' aria-current="page"':''}>문서</a></nav>
+<nav aria-label="주 메뉴"><a class="w" href="${HOME}#map">지도</a><a href="${L('records')}"${here==='records'?' aria-current="page"':''}>기록</a><a href="${L('calendar')}"${here==='calendar'?' aria-current="page"':''}>달력</a><a href="${L('docs')}"${here==='docs'?' aria-current="page"':''}>문서</a></nav>
 <a class="ib" href="${L('docs')}" data-find aria-label="문서 찾기">${I.q}</a><button class="ib" id="theme" type="button" aria-label="밝은 화면과 어두운 화면 바꾸기">${I.sun}${I.moon}</button></div></header>
 <main id="main">${body}</main>
 <footer><div class="wrap"><p>글은 AI의 도움으로 초안을 쓰고 출처와 대조했습니다. 그림과 영상은 생성형 AI로 만든 상상도이며 실제 현장 사진이 아닙니다.</p><p><a href="${L('about')}">만드는 방법</a>${contact?` · <a href="mailto:${esc(contact)}">정정 요청</a>`:''}</p></div></footer>
@@ -81,7 +85,7 @@ const mapKr=`<div class="mk" id="krmap"><div class="mp" style="aspect-ratio:${KW
 const pages={},T0=docs.get('dongji-patjuk')||ALL[0],rec=l=>l.filter(r=>has(r.slug)).map(r=>`<tr><th scope="row">${esc(r.what)}</th><td class="v">${esc(r.v)}</td><td class="wh"><a href="${L(r.slug)}">${esc(r.where)}</a></td><td class="pv">${esc(r.note)}</td></tr>`).join('');
 const rtab=(cap,l)=>`<table class="rt"><caption>${cap}</caption><thead><tr><th scope="col">무엇</th><th scope="col">값</th><th scope="col">어디서, 언제</th><th scope="col">덧붙임</th></tr></thead><tbody>${rec(l)}</tbody></table>`;
 pages.index=page({home:1,here:'home',url:'',title:'날씨위키',og:'world-og.jpg',desc:'가장 뜨거웠던 하루부터 이름을 잃은 태풍까지. 출처를 밝힌 세계 날씨 백과사전입니다.',
- ld:{'@context':'https://schema.org','@type':'WebSite',name:'날씨위키',url:site+'/',inLanguage:'ko'},
+ ld:{'@context':'https://schema.org','@type':'WebSite','@id':site+'/#site',name:'날씨위키',description:'출처를 밝힌 세계 날씨 백과사전',url:site+'/',inLanguage:'ko'},
  body:`
 <section class="hero"><img src="img/world.webp" alt="왼쪽 극지의 오로라와 얼음에서 비 내리는 북쪽 바다, 사막, 번개 치는 삼각주를 지나 오른쪽 태풍의 바다까지 한 폭에 이어진 그림" width="1760" height="762" fetchpriority="high"><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-l="video/world.mp4" data-s="video/world-s.mp4"></video>
 <div class="wrap"><h1><span>그날 하늘에서는</span> <span>무슨 일이 있었을까요</span></h1><p>가장 뜨거웠던 하루부터 이름을 잃은 태풍까지. 이야기로 읽고 출처로 확인하는 세계 날씨 백과사전입니다.</p>
@@ -95,6 +99,13 @@ pages.index=page({home:1,here:'home',url:'',title:'날씨위키',og:'world-og.jp
 <p class="fine">각 문서의 출처를 따랐고, ${CHECKED.replace(/-/g,'.')}에 확인했습니다. 어느 기관이 어떤 기준으로 인정했는지에 따라 순위가 달라질 수 있습니다. 자세한 사정은 문서에 적었습니다.</p></div></section>
 <section class="blk"><div class="wrap"><div class="head"><h2>처음 오셨다면 이 이야기부터</h2><p><a class="more1" href="${L('docs')}">문서 ${ALL.length}개 모두 보기</a></p></div><div class="grid">${STARTERS.filter(has).map(s=>card(docs.get(s))).join('\n')}</div></div></section>
 <section class="blk idx"><div class="wrap"><div class="head"><h2>갈래로 찾기</h2></div><div class="cl">${Object.entries(CATS).map(([k,v])=>{const l=ALL.filter(d=>d.cat===k);return l.length?`<div><h3><a href="${docsUrl('c='+k)}">${v}</a> <small>${l.length}</small></h3><p class="cn">${esc(CATNOTE[k])}</p><ul>${l.map(d=>`<li><a href="${L(d.slug)}">${esc(d.title)}</a></li>`).join('')}</ul></div>`:''}).join('')}</div></div></section>`});
+// ── 기록
+const recs=[['세계',WORLD],['한국',KOREA]].flatMap(([scope,l])=>l.filter(r=>has(r.slug)).map(r=>({scope,...r,d:docs.get(r.slug)})));
+pages.records=page({here:'records',url:'records',title:'세계와 한국의 날씨 기록 | 날씨위키',og:'world-og.jpg',desc:'가장 높은 기온과 낮은 기온, 가장 많은 비, 가장 긴 번개까지. 세계와 한국의 날씨 기록을 값, 장소, 날짜, 출처와 함께 정리했습니다.',
+ ld:{'@context':'https://schema.org','@type':'Dataset',name:'세계와 한국의 날씨 기록',description:'기온, 비, 기압, 번개, 토네이도의 최고와 최저 기록. 값마다 장소, 날짜, 출처를 적었다.',url:site+'/records',inLanguage:'ko',dateModified:CHECKED,isAccessibleForFree:true,isPartOf:{'@id':site+'/#site'},creator:{'@type':'Organization',name:'날씨위키',url:site+'/'},variableMeasured:recs.map(r=>`${r.scope} ${r.what}`),distribution:{'@type':'DataDownload',encodingFormat:'application/json',contentUrl:site+'/data/records.json'}},
+ body:`<section class="blk rec rp"><div class="wrap"><h1>세계와 한국의 날씨 기록</h1><p class="lead">값마다 장소와 날짜를 적고, 자세한 사정과 출처는 문서로 이었습니다.</p>${rtab('세계',WORLD)}${rtab('한국',KOREA)}
+<p class="fine">각 문서의 출처를 따랐고, ${CHECKED.replace(/-/g,'.')}에 확인했습니다. 어느 기관이 어떤 기준으로 인정했는지에 따라 순위가 달라질 수 있습니다.</p>
+<div class="rw"><h2>한 줄로 읽기</h2>${recs.map(r=>`<h3>${r.scope}에서 ${esc(r.what)}: ${esc(r.v)}</h3><p>${esc(overview(r.d))} <a href="${L(r.slug)}">${esc(r.d.title)} 문서</a></p>`).join('')}</div></div></section>`});
 // ── 모든 문서
 const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',PLAINC={ㄲ:'ㄱ',ㄸ:'ㄷ',ㅃ:'ㅂ',ㅆ:'ㅅ',ㅉ:'ㅈ'},ini=t=>{const c=t.charCodeAt(0);if(c>=0xac00&&c<=0xd7a3){const k=CHO[Math.floor((c-0xac00)/588)];return PLAINC[k]||k}return /[0-9]/.test(t[0])?'0-9':'A-Z'};
 const groups={};for(const d of ALL)(groups[ini(d.title)]??=[]).push(d);
@@ -117,12 +128,14 @@ pages.calendar=page({here:'calendar',url:'calendar',title:'날씨 달력 | 날�
 const tocOf=t=>{let o='',open=0;for(const[lv,no,h]of t){if(lv===1){if(open)o+=open===2?'</ol></li>':'</li>';o+=`<li><a href="#s${no}"><i>${no}.</i>${esc(h)}</a>`;open=1}else{if(open===1){o+='<ol>';open=2}o+=`<li><a href="#s${no}"><i>${no}.</i>${esc(h)}</a></li>`}}return`<ol>${o}${open===2?'</ol></li>':open?'</li>':''}</ol>`};
 for(const d of ALL){const r=R[d.slug],nx=docs.get(d.tail[1])||ALL.find(x=>x!==d),bk=back[d.slug],toc=[...r.toc,[1,'각주','각주']];
  const fx=`<aside class="fx" aria-label="한눈에 보기"><p class="big">${esc(d.key[0])}${d.key[1]?`<small>${esc(d.key[1])}</small>`:''}</p><p class="bigl">${esc(d.keyLabel||d.title)}</p><dl>${d.facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></aside>`;
- pages[d.slug]=page({here:d.slug,cls:'dp',url:d.slug,title:d.title+' | 날씨위키',desc:d.lead,og:d.img+'-og.jpg',
- ld:{'@context':'https://schema.org','@type':'Article',headline:d.title,alternativeHeadline:d.hook,description:d.lead,image:`${site}/img/${d.img}-og.jpg`,datePublished:d.checked,dateModified:d.checked,inLanguage:'ko',articleSection:CATS[d.cat],keywords:d.tags.join(', '),mainEntityOfPage:`${site}/${d.slug}`,publisher:{'@type':'Organization',name:'날씨위키'},citation:d.src.map(s=>s[1])},
+ pages[d.slug]=page({here:d.slug,cls:'dp',url:d.slug,title:d.title+' | 날씨위키',desc:overview(d),md:1,og:d.img+'-og.jpg',
+ ld:{'@context':'https://schema.org','@graph':[{'@type':'Article','@id':`${site}/${d.slug}#article`,headline:d.title,alternativeHeadline:d.hook,abstract:overview(d),description:overview(d),image:`${site}/img/${d.img}-og.jpg`,datePublished:d.checked,dateModified:d.checked,inLanguage:'ko',isAccessibleForFree:true,articleSection:CATS[d.cat],keywords:d.tags.join(', '),about:{'@type':'Thing',name:d.title,alternateName:d.names},...(d.geo?{contentLocation:{'@type':'Place',name:d.place||REGIONS[d.region],geo:{'@type':'GeoCoordinates',latitude:d.geo[0],longitude:d.geo[1]}}}:{}),mainEntityOfPage:`${site}/${d.slug}`,isPartOf:{'@id':site+'/#site'},publisher:{'@type':'Organization',name:'날씨위키',url:site+'/'},citation:d.src.map(([name,url])=>({'@type':'CreativeWork',name,url}))},
+ {'@type':'BreadcrumbList',itemListElement:[['날씨위키',site+'/'],[CATS[d.cat],`${site}/docs?c=${d.cat}`],[d.title,`${site}/${d.slug}`]].map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))}]},
  body:`<article><header class="wrap ah"><div class="pic">${pic(d,'(max-width:820px) 100vw, 620px',1)}<small>상상도</small></div><div class="hd"><p class="crumb"><a href="${docsUrl('c='+d.cat)}">${CATS[d.cat]}</a> · <a href="${docsUrl('r='+d.region)}">${REGIONS[d.region]}</a>${d.place?` · ${esc(d.place)}`:''}</p><h1>${esc(d.title)}</h1><p class="hook">${esc(d.hook)}</p><p class="lead">${esc(d.lead)}</p><div class="acts"><button class="btn line" type="button" data-save="${d.slug}" aria-pressed="false">${I.bm}<span class="t">저장</span></button><button class="btn line" id="share" type="button">${I.link}주소 복사</button></div></div></header>
-<div class="wrap ab"><details class="toc" id="toc" open><summary>목차</summary><nav aria-label="목차">${tocOf(r.toc)}<ol class="tn2"><li><a href="#notes"><i></i>각주</a></li><li><a href="#links"><i></i>이어진 문서</a></li></ol></nav><button type="button" class="all">모두 접기</button></details>${fx}
+<div class="wrap ab"><details class="toc" id="toc" open><summary>목차</summary><nav aria-label="목차">${tocOf(r.toc)}<ol class="tn2"><li><a href="#notes"><i></i>각주</a></li><li><a href="#cite"><i></i>인용</a></li><li><a href="#links"><i></i>이어진 문서</a></li></ol></nav><button type="button" class="all">모두 접기</button></details>${fx}
 <div class="tx">${r.html}
 <section class="notes" id="notes"><h2>각주</h2><ol>${r.notes}</ol><p>확인한 날 ${d.checked}</p></section>
+<section class="cite" id="cite"><h2>이 문서를 인용하려면</h2><p class="ct">${esc(cite(d,site))}</p><p><button class="btn line" type="button" data-cite>인용 문구 복사</button>${HTML?'':`<a href="${d.slug}.md">글만 받기(.md)</a>`}</p></section>
 <section class="links" id="links"><h2>이어진 문서</h2>${r.links.size?`<h3>이 문서에서 가는 곳</h3><p>${[...r.links].filter(has).map(s=>`<a class="wl" href="${L(s)}" data-d="${s}">${esc(docs.get(s).title)}</a>`).join('')}</p>`:''}${bk.length?`<h3>이 문서를 가리키는 곳</h3><p>${bk.map(x=>`<a class="wl" href="${L(x.slug)}" data-d="${x.slug}">${esc(x.title)}</a>`).join('')}</p>`:''}</section>
 <p class="tags"><b>분류</b>${[`<a href="${docsUrl('c='+d.cat)}">${CATS[d.cat]}</a>`,`<a href="${docsUrl('r='+d.region)}">${REGIONS[d.region]}</a>`,...d.tags.map(t=>`<a href="${docsUrl('t='+encodeURIComponent(t))}">${esc(t)}</a>`)].join('')}</p></div></div></article>
 <section class="next"><div class="wrap"><a href="${L(nx.slug)}"><span class="pic">${pic(nx,'(max-width:820px) 100vw, 480px')}</span><span><span class="tq">${esc(d.tail[0])}</span><span class="tn">다음 이야기: ${esc(nx.title)}</span></span></a></div></section>
@@ -135,6 +148,7 @@ pages.about=page({url:'about',here:'about',title:'만드는 방법 | 날씨위�
 <h2>그림과 영상</h2><p>모두 생성형 AI로 만든 상상도입니다. 실제 재난 현장이나 특정 장소를 찍은 사진이 아닙니다. 지도의 해안선은 퍼블릭 도메인 자료인 Natural Earth를 썼습니다.</p>
 <h2>기록이 바뀌면</h2><p>날씨 기록은 새로 쓰이고, 옛 기록이 취소되기도 합니다. 여기 적힌 값은 확인한 날 기준입니다. 지금의 예보나 특보는 다루지 않으니 필요할 때는 기상청 자료를 확인해 주세요.</p>
 <h2>저장한 문서</h2><p>책갈피로 저장한 목록은 쓰고 있는 브라우저에만 남습니다. 회원 가입이나 방문 기록 수집은 없습니다.</p>${contact?`<h2>틀린 곳을 찾으셨다면</h2><p><a href="mailto:${esc(contact)}">${esc(contact)}</a></p>`:''}
+<h2>인용과 자료 받기</h2><p>문서 이름과 주소, 확인한 날을 적어 인용해 주세요. 문서마다 아래쪽에 인용 문구가 있습니다.${HTML?'':' 문서 주소 끝에 .md를 붙이면 글만 받을 수 있고, 값은 <a href="data/records.json">기록</a>, <a href="data/docs.json">문서</a>, <a href="data/days.json">날짜</a> 파일로 받을 수 있습니다.'}</p>
 <h2>글꼴</h2><p>Hahmlet과 Pretendard를 SIL 오픈 폰트 라이선스에 따라 썼습니다.</p></div></div>`});
 // ── 쓰기
 fs.rmSync(OUT,{recursive:true,force:true});fs.mkdirSync(path.join(OUT,'fonts'),{recursive:true});
@@ -157,8 +171,15 @@ for(const f of['pretendard','hahmlet'])for(const b of fs.readFileSync(path.join(
 fs.writeFileSync(path.join(OUT,'fonts.css'),css);
 for(const f of['pretendard','hahmlet'])fs.copyFileSync(path.join(S,'fonts',f,'LICENSE.txt'),path.join(OUT,'fonts',`LICENSE-${f}.txt`));
 if(!HTML){
- fs.writeFileSync(path.join(OUT,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['','docs','calendar',...ALL.map(d=>d.slug),'about'].map(u=>`<url><loc>${site}/${u}</loc><lastmod>${docs.get(u)?.checked||CHECKED}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+ fs.writeFileSync(path.join(OUT,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['','records','docs','calendar',...ALL.map(d=>d.slug),'about'].map(u=>`<url><loc>${site}/${u}</loc><lastmod>${docs.get(u)?.checked||CHECKED}</lastmod></url>`).join('\n')}\n</urlset>\n`);
  fs.writeFileSync(path.join(OUT,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
+ // AI와 프로그램이 가져가는 판
+ const O={docs,site,cats:CATS,regions:REGIONS},md=ALL.map(d=>[d.slug,toMd(d,O)]);for(const[k,t]of md)fs.writeFileSync(path.join(OUT,k+'.md'),t);
+ fs.writeFileSync(path.join(OUT,'llms.txt'),llms({all:ALL,cats:CATS,site,n:ALL.length}));fs.writeFileSync(path.join(OUT,'llms-full.txt'),md.map(x=>x[1]).join('\n---\n\n'));
+ const src=d=>d.src.map(([name,url])=>({name,url})),put=(f,items)=>fs.writeFileSync(path.join(OUT,'data',f),JSON.stringify({name:'날씨위키',url:site,checked:CHECKED,cite:'문서 이름과 주소, 확인한 날을 함께 적어 주세요',items},null,1)+'\n');fs.mkdirSync(path.join(OUT,'data'));
+ put('records.json',recs.map(r=>({scope:r.scope,what:r.what,value:r.v,where:r.where,note:r.note,title:r.d.title,url:`${site}/${r.slug}`,sources:src(r.d)})));
+ put('docs.json',ALL.map(d=>({title:d.title,names:d.names,url:`${site}/${d.slug}`,markdown:`${site}/${d.slug}.md`,category:CATS[d.cat],region:REGIONS[d.region],place:d.place||'',geo:d.geo||null,summary:overview(d),facts:Object.fromEntries(d.facts),tags:d.tags,checked:d.checked,sources:src(d)})));
+ put('days.json',days.map(x=>({month:x.m,day:x.d,year:x.y||null,event:x.t,url:`${site}/${x.s}`})));
  fs.copyFileSync(path.join(S,'vercel.json'),path.join(OUT,'vercel.json'));
 }
 console.log(path.basename(OUT),`문서 ${ALL.length}개`,`${Object.keys(pages).length}쪽`,'연결',ALL.reduce((a,d)=>a+R[d.slug].links.size,0),'글꼴 조각',nf);

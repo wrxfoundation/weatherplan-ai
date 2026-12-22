@@ -1,0 +1,3062 @@
+{
+ "name": "날씨위키",
+ "url": "https://weatherwiki.vercel.app",
+ "checked": "2026-12-22",
+ "cite": "문서 이름과 주소, 확인한 날을 함께 적어 주세요",
+ "items": [
+  {
+   "title": "1994년 폭염",
+   "names": [
+    "1994년 폭염",
+    "1994년 여름"
+   ],
+   "url": "https://weatherwiki.vercel.app/summer-1994",
+   "markdown": "https://weatherwiki.vercel.app/summer-1994.md",
+   "category": "재해",
+   "region": "한국",
+   "place": "전국",
+   "geo": [
+    37.57,
+    126.97
+   ],
+   "summary": "1994년 폭염은 1994년 7월과 8월 한반도를 덮친 더위다. 7월 24일 서울이 38.4도까지 올랐고, 그해 서울의 열대야는 36일이었다.",
+   "facts": {
+    "언제": "1994년 여름",
+    "서울 최고기온": "38.4도 · 7월 24일",
+    "서울 열대야": "36일",
+    "전국 폭염일수": "여름 석 달 28.5일(역대 2위)",
+    "전국 열대야일수": "16.6일(6월 1일~8월 16일)",
+    "초과 사망": "3,000명 넘음(연구 추정, 7~8월)"
+   },
+   "tags": [
+    "폭염",
+    "열대야",
+    "서울",
+    "1990년대"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "한국일보: 2018년과 1994년 폭염 비교(2018-08-17)",
+     "url": "https://www.hankookilbo.com/news/article/201808171798074577"
+    },
+    {
+     "name": "뉴시스: 서울 39.6도, 111년 만의 기록(2018-08-01)",
+     "url": "https://mobile.newsis.com/view/NISX20180801_0000380121"
+    },
+    {
+     "name": "오마이뉴스: 1994년 서울 열대야 36일(2024-08)",
+     "url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003055293"
+    },
+    {
+     "name": "기상청 보도자료: 2026년 여름철 기후 분석(2026-09-03)",
+     "url": "https://www.kma.go.kr/kma/flexer/html/press/2026/09/03/ATC202609031517582_d773a312-c6eb-45b3-8904-4e32dcbe8ce8.hwp.files/Sections1.html"
+    },
+    {
+     "name": "Climate Research 38권 2호: 한국의 폭염과 사망, 1994년(영문 초록)",
+     "url": "https://int-res.com/abstracts/cr/v38/n2/p105-116"
+    },
+    {
+     "name": "YTN: 서울 열대야 118년 만에 최다(2025-09-04)",
+     "url": "https://www.ytn.co.kr/_ln/0108_202509041245512120"
+    }
+   ]
+  },
+  {
+   "title": "829km 번개",
+   "names": [
+    "메가플래시",
+    "829km 번개"
+   ],
+   "url": "https://weatherwiki.vercel.app/megaflash",
+   "markdown": "https://weatherwiki.vercel.app/megaflash.md",
+   "category": "기록",
+   "region": "북아메리카",
+   "place": "미국 텍사스주 동부에서 미주리주 캔자스시티 부근까지",
+   "geo": [
+    35.4,
+    -94.4
+   ],
+   "summary": "829km 번개는 2017년 10월 22일 미국 중부의 거대한 뇌우 속에서 생긴 번개로, 세계기상기구(WMO)가 인정하는 세계에서 가장 긴 번개다. 텍사스주 동부에서 캔자스시티 부근까지 이어졌고, 프랑스 파리에서 이탈리아 베네치아까지와 맞먹는 거리다.",
+   "facts": {
+    "언제": "2017년 10월 22일",
+    "어디": "미국 텍사스주 동부에서 캔자스시티 부근까지",
+    "길이": "829km(오차 8km)",
+    "이어진 시간": "약 7.4초",
+    "땅으로 내리친 가지": "116번 이상",
+    "본 눈": "정지궤도 위성 GOES-16의 번개 감지기",
+    "인정": "세계기상기구, 2025년 7월 31일 발표",
+    "가장 오래 이어진 번개": "17.102초 · 2020년 6월 18일 우루과이와 아르헨티나"
+   },
+   "tags": [
+    "번개",
+    "위성",
+    "미국",
+    "뇌우"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "세계기상기구: WMO certifies megaflash lightning record in USA(2025-07-31)",
+     "url": "https://wmo.int/news/media-centre/wmo-certifies-megaflash-lightning-record-usa"
+    },
+    {
+     "name": "Eos(미국지구물리학회): There’s a New Record for the Longest Lightning Flash(2025)",
+     "url": "https://eos.org/research-and-developments/theres-a-new-record-for-the-longest-lightning-flash"
+    },
+    {
+     "name": "Physics Today: Megaflashes, the world’s longest lightning discharges(2026)",
+     "url": "https://physicstoday.aip.org/quick-study/megaflashes-the-worlds-longest-lightning-discharges"
+    },
+    {
+     "name": "조지아공대 연구소(GTRI): New Megaflash Lightning Record(2025)",
+     "url": "https://gtri.gatech.edu/newsroom/new-megaflash-lightning-record-set-could-provide-severe-storm-insights"
+    },
+    {
+     "name": "세계기상기구: WMO certifies Megaflash lightning extremes(2020-06-26)",
+     "url": "https://wmo.int/news/media-centre/wmo-certifies-megaflash-lightning-extremes"
+    },
+    {
+     "name": "세계기상기구: WMO certifies two megaflash lightning records(2022)",
+     "url": "https://wmo.int/news/media-centre/wmo-certifies-two-megaflash-lightning-records"
+    },
+    {
+     "name": "미국 기상청 푸에블로 사무소: Bolts from the Blue",
+     "url": "https://www.weather.gov/pub/lightningBoltBlue"
+    }
+   ]
+  },
+  {
+   "title": "가미카제(신풍)",
+   "names": [
+    "가미카제",
+    "원나라의 일본 원정",
+    "여몽연합군의 일본 원정"
+   ],
+   "url": "https://weatherwiki.vercel.app/kamikaze",
+   "markdown": "https://weatherwiki.vercel.app/kamikaze.md",
+   "category": "역사",
+   "region": "아시아",
+   "place": "일본 규슈 하카타만과 이마리만",
+   "geo": [
+    33.42,
+    129.77
+   ],
+   "summary": "가미카제는 「신의 바람」이라는 뜻의 일본말이다. 13세기 원나라와 고려의 연합군이 두 차례 일본을 치러 갔을 때, 바람이 일본을 지켜 주었다는 믿음에서 널리 퍼졌다.",
+   "facts": {
+    "뜻": "신의 바람(神風). 우리 한자음으로 신풍",
+    "1차 원정": "1274년 11월, 배 900여 척",
+    "2차 원정": "1281년 여름, 약 14만 명",
+    "고려의 몫": "1차 군사 8천 명, 2차 1만 5천 명",
+    "1274년 폭풍": "논쟁 중. 날씨 기록으로는 태풍이 어렵다",
+    "1281년 폭풍": "큰 태풍으로 본다(8월 23일 무렵)",
+    "남은 증거": "이마리만 바닥의 원나라 배, 아마쿠사 연못의 퇴적층"
+   },
+   "tags": [
+    "태풍",
+    "고려",
+    "일본",
+    "13세기",
+    "수중고고학"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "Nippon.com: 몽골의 침입과 가미카제",
+     "url": "https://www.nippon.com/en/japan-topics/g01214/"
+    },
+    {
+     "name": "일본기상학회 「덴키」 2009년 11월호: 문영의 역에 폭풍은 불었는가 (미즈코시 미쓰하루)",
+     "url": "https://www.metsoc.jp/tenki/pdf/2009/2009_11_0071.pdf"
+    },
+    {
+     "name": "한국민족문화대백과사전: 여원연합군",
+     "url": "https://encykorea.aks.ac.kr/Article/E0066625"
+    },
+    {
+     "name": "Nippon.com: 이마리만의 원나라 배 발굴",
+     "url": "https://www.nippon.com/en/articles/-/13795"
+    },
+    {
+     "name": "Geology 2015: 가미카제 태풍의 퇴적 증거 (Woodruff 외)",
+     "url": "https://websites.umass.edu/woodruff/files/2018/01/23.pdf"
+    },
+    {
+     "name": "Nippon.com: 가미카제 신화는 어떻게 만들어졌나",
+     "url": "https://www.nippon.com/en/japan-topics/c13705/"
+    },
+    {
+     "name": "National Geographic: 쿠빌라이의 함대와 가미카제",
+     "url": "https://www.nationalgeographic.com/science/article/141104-kamikaze-kublai-khan-winds-typhoon-japan-invasion"
+    },
+    {
+     "name": "Archaeology 2003: 다카시마 앞바다의 발굴",
+     "url": "https://archive.archaeology.org/0301/etc/kamikaze.html"
+    }
+   ]
+  },
+  {
+   "title": "구름 10종",
+   "names": [
+    "구름 10종",
+    "열 가지 구름",
+    "국제구름도감"
+   ],
+   "url": "https://weatherwiki.vercel.app/ten-clouds",
+   "markdown": "https://weatherwiki.vercel.app/ten-clouds.md",
+   "category": "현상",
+   "region": "세계 전체",
+   "place": "세계",
+   "geo": null,
+   "summary": "구름 10종은 세계기상기구의 『국제구름도감』이 정한 열 가지 기본 구름이다. 구름은 끊임없이 모양이 바뀌지만, 높이와 생김새를 기준으로 하면 열 갈래 가운데 하나에 넣을 수 있다.",
+   "facts": {
+    "정한 곳": "세계기상기구 『국제구름도감』",
+    "위층 5~13km": "권운 · 권적운 · 권층운",
+    "가운데층 2~7km": "고적운 · 고층운 · 난층운",
+    "아래층 0~2km": "층적운 · 층운 · 적운 · 적란운",
+    "이름의 뿌리": "1802년 루크 하워드가 발표한 분류",
+    "도감 첫 판": "1896년"
+   },
+   "tags": [
+    "구름",
+    "분류",
+    "국제구름도감",
+    "하늘 보기"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "세계기상기구 국제구름도감: 구름의 정의(영문)",
+     "url": "https://cloudatlas.wmo.int/en/clouds-definitions.html"
+    },
+    {
+     "name": "세계기상기구 국제구름도감: 도감의 역사(영문)",
+     "url": "https://cloudatlas.wmo.int/en/history-of-the-ICA.html"
+    },
+    {
+     "name": "Linda Hall Library: 루크 하워드(영문)",
+     "url": "https://www.lindahall.org/about/news/scientist-of-the-day/luke-howard"
+    },
+    {
+     "name": "Science Museum: 구름을 연구한 루크 하워드(영문)",
+     "url": "https://blog.sciencemuseum.org.uk/luke-howard-studying-the-clouds"
+    },
+    {
+     "name": "세계기상기구 국제구름도감: 라틴어 이름의 뿌리(영문)",
+     "url": "https://cloudatlas.wmo.int/en/appendix-1-etymology-of-latin-names-of-clouds.html"
+    }
+   ]
+  },
+  {
+   "title": "군산 한 시간 152.2mm(2025)",
+   "names": [
+    "군산 152.2mm",
+    "한 시간 152.2mm",
+    "순천 145mm"
+   ],
+   "url": "https://weatherwiki.vercel.app/hourly-rain-record",
+   "markdown": "https://weatherwiki.vercel.app/hourly-rain-record.md",
+   "category": "기록",
+   "region": "한국",
+   "place": "전북 군산 내흥동",
+   "geo": [
+    36.01,
+    126.76
+   ],
+   "summary": "군산 한 시간 152.2mm는 2025년 9월 7일 새벽 1시까지 한 시간 동안 전북 군산 내흥동에 내린 비로, 우리나라에서 관측된 한 시간 강수량 가운데 가장 많다. 그전까지 오래도록 1위로 통한 값은 1998년 7월 31일 전남 순천 주암의 145mm였다.",
+   "facts": {
+    "언제": "2025년 9월 7일 0시~1시",
+    "어디": "전북 군산 내흥동",
+    "값": "한 시간 강수량 152.2mm",
+    "오래 남아 있던 기록": "145mm · 1998년 7월 31일 밤 순천 주암",
+    "그 앞의 기록": "118.6mm · 1942년 8월 5일 서울",
+    "견주어 보면": "군산에 한 해 내리는 비(1,246mm)의 약 12%"
+   },
+   "tags": [
+    "집중호우",
+    "강수량",
+    "전북",
+    "2020년대"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "서울신문: 시간당 145mm, 기상관측 이래 최대(1998-08-03)",
+     "url": "https://www.seoul.co.kr/news/1998/08/03/19980803003002"
+    },
+    {
+     "name": "트윅(세계일보): 군산 시간당 152.2mm(2025-09-07)",
+     "url": "https://twig24.com/news/2025/09/07/20250907500048"
+    },
+    {
+     "name": "파이낸셜뉴스: 거제 기록적 폭우(2026-08-17)",
+     "url": "https://v.daum.net/v/20260817145042196"
+    },
+    {
+     "name": "세계일보: 1년 치 비 10%가 1시간에(2024-07-10)",
+     "url": "https://www.segye.com/newsView/20240710504954"
+    },
+    {
+     "name": "기상청 보도자료: 2026년 여름철 기후 분석(2026-09-03)",
+     "url": "https://www.kma.go.kr/kma/flexer/html/press/2026/09/03/ATC202609031517582_d773a312-c6eb-45b3-8904-4e32dcbe8ce8.hwp.files/Sections1.html"
+    },
+    {
+     "name": "경향신문: 2025년 날씨 결산(2026-01-06)",
+     "url": "https://www.khan.co.kr/article/202601062050005/"
+    },
+    {
+     "name": "서울신문: 모두 잠든 밤 덮친 극한 폭우(2024-07-11)",
+     "url": "https://m.seoul.co.kr/news/2024/07/11/20240711001006"
+    }
+   ]
+  },
+  {
+   "title": "그라운드호그 데이",
+   "names": [
+    "그라운드호그",
+    "그라운드호그 데이",
+    "펑크서토니"
+   ],
+   "url": "https://weatherwiki.vercel.app/groundhog-day",
+   "markdown": "https://weatherwiki.vercel.app/groundhog-day.md",
+   "category": "문화",
+   "region": "북아메리카",
+   "place": "미국 펜실베이니아주 펑크서토니",
+   "geo": [
+    40.94,
+    -78.97
+   ],
+   "summary": "그라운드호그 데이(Groundhog Day)는 해마다 2월 2일 북아메리카에서 봄이 언제 올지 점치는 날이다. 그라운드호그가 굴에서 나와 제 그림자를 보면 겨울이 여섯 주 더 이어지고, 보지 못하면 봄이 일찍 온다고 한다.",
+   "facts": {
+    "언제": "해마다 2월 2일",
+    "어디": "미국 펜실베이니아주 펑크서토니의 고블러스 노브 언덕",
+    "주인공": "그라운드호그 펑크서토니 필(Punxsutawney Phil)",
+    "규칙": "그림자를 보면 겨울 6주 더, 못 보면 이른 봄",
+    "시작": "1886년 신문에 등장, 1887년 첫 공식 나들이",
+    "뿌리": "유럽의 성촉절(2월 2일)과 독일의 오소리 점",
+    "2026년": "그림자를 봄. 겨울이 길다는 예보"
+   },
+   "tags": [
+    "봄",
+    "민속",
+    "펑크서토니",
+    "예보 적중률",
+    "경칩"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "미국 국립환경정보센터, 펑크서토니 필의 6주 예보",
+     "url": "https://www.ncei.noaa.gov/news/what-will-punxsutawney-phils-six-week-weather-prediction-be"
+    },
+    {
+     "name": "펑크서토니 그라운드호그 클럽, 역사",
+     "url": "https://www.groundhog.org/about/history"
+    },
+    {
+     "name": "미국 의회도서관, 그라운드호그 데이의 오랜 뿌리(2022)",
+     "url": "https://blogs.loc.gov/folklife/2022/02/groundhog-day-ancient-origins-of-a-modern-celebration/"
+    },
+    {
+     "name": "히스토리닷컴, 펑크서토니의 식탁에 오른 그라운드호그",
+     "url": "https://history.com/news/groundhog-was-once-on-punxsutawneys-menu"
+    },
+    {
+     "name": "미국 국립환경정보센터, 2026년 2월 기후",
+     "url": "https://www.ncei.noaa.gov/news/national-climate-202602"
+    },
+    {
+     "name": "미국 국립환경정보센터, 2026년 3월 기후",
+     "url": "https://www.ncei.noaa.gov/news/national-climate-202603"
+    },
+    {
+     "name": "미국 해양대기청, 그라운드호그 성적 매기기(2026)",
+     "url": "https://www.noaa.gov/heritage/stories/grading-groundhogs"
+    },
+    {
+     "name": "한국민족문화대백과사전, 경칩",
+     "url": "https://encykorea.aks.ac.kr/Article/E0002973"
+    }
+   ]
+  },
+  {
+   "title": "기압계",
+   "names": [
+    "기압계",
+    "토리첼리",
+    "헥토파스칼"
+   ],
+   "url": "https://weatherwiki.vercel.app/barometer",
+   "markdown": "https://weatherwiki.vercel.app/barometer.md",
+   "category": "관측과 예보",
+   "region": "유럽",
+   "place": "프랑스 퓌드돔산",
+   "geo": [
+    45.77,
+    2.96
+   ],
+   "summary": "기압계는 공기가 누르는 힘, 곧 기압을 재는 기구다. 수은을 채운 유리관을 그릇에 거꾸로 세우면 수은이 약 76cm 높이에서 멈추는데, 이탈리아의 에반젤리스타 토리첼리(Evangelista Torricelli)가 1644년 편지에 이 현상과 까닭을 적었다.",
+   "facts": {
+    "무엇": "공기가 누르는 힘(기압)을 재는 기구",
+    "첫 기록": "1644년 6월 11일 토리첼리의 편지",
+    "수은 기둥의 높이": "약 76cm",
+    "산꼭대기 실험": "1648년 9월 19일 프랑스 퓌드돔산",
+    "단위": "1hPa(헥토파스칼) = 1mb(밀리바) = 100Pa",
+    "기준 기압": "바다 높이에서 1013.25hPa",
+    "가장 낮은 기록": "870hPa, 1979년 태풍 팁"
+   },
+   "tags": [
+    "기압",
+    "토리첼리",
+    "파스칼",
+    "헥토파스칼",
+    "거머리"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "미국 국립의학도서관, 토리첼리와 공기의 바다(논문)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3768090"
+    },
+    {
+     "name": "케임브리지 휘플 박물관, 기압계",
+     "url": "https://www.whipplemuseum.cam.ac.uk/explore-whipple-collections/meteorology/barometers"
+    },
+    {
+     "name": "미국 해양대기청, 기압",
+     "url": "https://www.noaa.gov/jetstream/atmosphere/air-pressure"
+    },
+    {
+     "name": "EBSCO, 토리첼리가 기압을 재다",
+     "url": "https://ebsco.com/research-starters/earth-and-atmospheric-sciences/torricelli-measures-atmospheric-pressure"
+    },
+    {
+     "name": "린다 홀 도서관, 플로랭 페리에",
+     "url": "https://www.lindahall.org/about/news/scientist-of-the-day/florin-perier"
+    },
+    {
+     "name": "영국 기상청 기록보관소, 로열 차터호 폭풍",
+     "url": "https://www.metoffice.gov.uk/research/library-and-archive/archive-hidden-treasures/royal-charter"
+    },
+    {
+     "name": "휘트비 박물관, 폭풍 예언기",
+     "url": "https://whitbymuseum.org.uk/?p=6676"
+    },
+    {
+     "name": "아이리시 타임스, 거머리와 폭풍 예언기",
+     "url": "https://www.irishtimes.com/news/leech-lore-for-tempest-prognosticator-1.146264"
+    },
+    {
+     "name": "영국 기상청, 고기압과 저기압",
+     "url": "https://www.metoffice.gov.uk/weather/learn-about/weather/how-weather-works/high-and-low-pressure"
+    },
+    {
+     "name": "세계기상기구, 세계 기상 기록표(2023)",
+     "url": "https://wmo.int/sites/default/files/2023-11/Table_Records_6Nov2023.pdf"
+    }
+   ]
+  },
+  {
+   "title": "나비효과",
+   "names": [
+    "나비효과",
+    "나비 효과",
+    "에드워드 로렌즈",
+    "카오스 이론"
+   ],
+   "url": "https://weatherwiki.vercel.app/butterfly-effect",
+   "markdown": "https://weatherwiki.vercel.app/butterfly-effect.md",
+   "category": "관측과 예보",
+   "region": "북아메리카",
+   "place": "미국 매사추세츠공과대학교(MIT)",
+   "geo": [
+    42.36,
+    -71.09
+   ],
+   "summary": "나비효과는 처음의 아주 작은 차이가 시간이 지나며 걷잡을 수 없이 커지는 성질을 가리키는 말이다. 미국의 기상학자 에드워드 로렌즈(Edward Lorenz)가 컴퓨터로 날씨를 흉내 내다가 발견했고, 카오스 이론이라 부르는 분야의 출발점이 됐다.",
+   "facts": {
+    "무엇": "처음의 아주 작은 차이가 나중에 큰 차이로 자라는 성질",
+    "알아낸 사람": "에드워드 로렌즈(1917~2008), MIT 기상학자",
+    "언제": "1961년 겨울(1960년이라는 자료도 있음)",
+    "논문": "1963년 「결정론적인 비주기 흐름」",
+    "나비가 나온 날": "1972년 12월 29일 강연 제목",
+    "제목을 지은 사람": "학회 진행을 맡은 필립 메릴리스",
+    "예보의 한계": "하루하루의 날씨는 약 2주"
+   },
+   "tags": [
+    "카오스",
+    "일기예보",
+    "과학사",
+    "컴퓨터"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "MIT Technology Review: When the Butterfly Effect Took Flight(2011)",
+     "url": "https://www.technologyreview.com/2011/02/22/196987/when-the-butterfly-effect-took-flight/"
+    },
+    {
+     "name": "대기과학저널(Zhang 등, 2019): What Is the Predictability Limit of Midlatitude Weather?",
+     "url": "https://texmex.mit.edu/ftp/pub/emanuel/PAPERS/Zhang_etal_2019.pdf"
+    },
+    {
+     "name": "미국물리학저널(Hilborn, 2004): Sea gulls, butterflies, and grasshoppers",
+     "url": "https://math.vu.nl/~eliens/serious/local/complex/butterfly.pdf"
+    },
+    {
+     "name": "Motter · Campbell(2013): Chaos at Fifty",
+     "url": "https://arxiv.org/pdf/1306.5777v1.pdf"
+    },
+    {
+     "name": "에드워드 로렌즈의 1972년 12월 29일 강연 원고",
+     "url": "https://static.gymportalen.dk/sites/lru.dk/files/lru/132_kap6_lorenz_artikel_the_butterfly_effect.pdf"
+    },
+    {
+     "name": "유럽중기예보센터: 30 years of ensemble forecasting",
+     "url": "https://www.ecmwf.int/node/28202"
+    },
+    {
+     "name": "유럽중기예보센터: Introduction to chaos, predictability and ensemble forecasts",
+     "url": "https://www.ecmwf.int/en/introduction-chaos-predictability-and-ensemble-forecasts-0"
+    }
+   ]
+  },
+  {
+   "title": "나폴레옹의 러시아 원정과 날씨",
+   "names": [
+    "나폴레옹의 러시아 원정",
+    "미나르의 지도",
+    "베레지나강"
+   ],
+   "url": "https://weatherwiki.vercel.app/napoleon-1812",
+   "markdown": "https://weatherwiki.vercel.app/napoleon-1812.md",
+   "category": "역사",
+   "region": "유럽",
+   "place": "리투아니아 네만강에서 러시아 모스크바까지",
+   "geo": [
+    54.32,
+    28.35
+   ],
+   "summary": "나폴레옹의 러시아 원정은 1812년 6월에 시작해 그해 12월에 끝난 전쟁이다. 프랑스와 동맹국의 군사 50만~60만 명이 러시아로 들어갔고, 살아서 돌아온 사람은 많이 잡아도 몇만 명이었다.",
+   "facts": {
+    "언제": "1812년 6월 24일 무렵~12월",
+    "국경을 넘은 군대": "전체 약 50만~60만 명, 본대 약 26만 5천 명",
+    "모스크바 입성": "9월 14일, 약 10만 명",
+    "철수 시작": "10월 19일, 약 9만 5천 명",
+    "여름의 적": "더위, 먼지, 더러운 물, 폭우, 전염병",
+    "가장 낮은 기온": "영하 38도쯤(미나르의 그림에 적힌 12월 6일 값)",
+    "돌아온 사람": "1만~4만 명 등 자료마다 다름"
+   },
+   "tags": [
+    "전쟁",
+    "러시아",
+    "한파",
+    "전염병",
+    "19세기"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "미국 몬태나주립대: 발진티푸스와 1812년 러시아 원정",
+     "url": "https://www.montana.edu/historybug/napoleon/typhus-russia.html"
+    },
+    {
+     "name": "Scientific American 2025: 나폴레옹군 철수 뒤의 새로운 병",
+     "url": "https://www.scientificamerican.com/article/ancient-dna-reveals-new-diseases-behind-napoleons-1812-russian-retreat/"
+    },
+    {
+     "name": "파스퇴르연구소 2025: 1812년 철수 때의 두 병원균",
+     "url": "https://www.pasteur.fr/en/press-area/press-documents/study-suggests-two-unsuspected-pathogens-struck-napoleon-s-army-during-retreat-russia-1812"
+    },
+    {
+     "name": "Esri Press: Mapping Time, 미나르의 지도 (견본 장)",
+     "url": "https://www.esri.com/content/dam/esrisites/en-us/esri-press/book-pages/sample-page/mapping-time-illustrated-minards-map-napoleons-russian-campaign-1812.pdf"
+    },
+    {
+     "name": "워싱턴대 제프리 히어: 미나르 그림의 자료값",
+     "url": "https://homes.cs.washington.edu/~jheer/files/zoo/ex/maps/napoleon.html"
+    },
+    {
+     "name": "린다홀 도서관: Charles Joseph Minard",
+     "url": "https://www.lindahall.org/about/news/scientist-of-the-day/charles-joseph-minard/"
+    },
+    {
+     "name": "HistoryNet: 1812, Bitter End",
+     "url": "https://www.historynet.com/1812-bitter-end.htm"
+    },
+    {
+     "name": "History.com: Napoleon’s Disastrous Invasion of Russia",
+     "url": "https://www.history.com/articles/napoleons-disastrous-invasion-of-russia"
+    },
+    {
+     "name": "Physics Today: The leprosy of tin",
+     "url": "https://physicstoday.aip.org/opinion/leprosy-of-tin"
+    },
+    {
+     "name": "IPC: Tin Pest, A Review",
+     "url": "https://www.ipc.org/system/files/technical_resource/E29%26S05-6.pdf"
+    },
+    {
+     "name": "masswerk: Observing Minard Observing Napoléon",
+     "url": "https://www.masswerk.at/nowgobang/2018/observing-minard"
+    }
+   ]
+  },
+  {
+   "title": "노르망디 상륙작전의 일기예보",
+   "names": [
+    "노르망디 상륙작전",
+    "제임스 스태그",
+    "모린 스위니",
+    "블랙소드 관측소"
+   ],
+   "url": "https://weatherwiki.vercel.app/d-day-forecast",
+   "markdown": "https://weatherwiki.vercel.app/d-day-forecast.md",
+   "category": "관측과 예보",
+   "region": "유럽",
+   "place": "아일랜드 블랙소드와 프랑스 노르망디",
+   "geo": [
+    54.1,
+    -10.06
+   ],
+   "summary": "노르망디 상륙작전의 일기예보는 제2차 세계대전 때 연합군이 프랑스 해안에 오를 날을 정하려고 만든 예보다. 상륙은 1944년 6월 5일로 잡혀 있었지만 폭풍 때문에 하루 미뤄져 6일에 이뤄졌다. 약 16만 명이 80km 길이의 해안에 올랐고, 배 5천 척과 항공기 1만 3천 대가 넘게 움직였다.",
+   "facts": {
+    "예정일": "1944년 6월 5일",
+    "실제 상륙": "1944년 6월 6일",
+    "수석 기상관": "제임스 스태그(영국 기상청)",
+    "예보 팀": "영국 기상청, 미국 육군항공대, 영국 해군의 세 팀",
+    "결정적 관측": "6월 3일 새벽 아일랜드 블랙소드의 기압 하강",
+    "규모": "병력 약 16만 명, 배 5천 척 이상",
+    "다음 기회": "6월 19일 무렵. 그날 큰 폭풍이 왔다"
+   },
+   "tags": [
+    "일기예보",
+    "제2차 세계대전",
+    "영국",
+    "아일랜드",
+    "1940년대"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "영국 기상청 기록관: How our weather advice influenced D-Day",
+     "url": "https://www.metoffice.gov.uk/research/library-and-archive/archive-hidden-treasures/d-day"
+    },
+    {
+     "name": "영국 기상청: D-Day weather forecast",
+     "url": "https://www.metoffice.gov.uk/about-us/who-we-are/our-history/met-office-d-day-weather-forecast"
+    },
+    {
+     "name": "영국 기상청 블로그: 세 예보 팀과 스태그의 역할",
+     "url": "https://www.metoffice.gov.uk/blog/2026/how-accurate-was-the-movie-pressure"
+    },
+    {
+     "name": "영국 국립기록원: James Stagg",
+     "url": "https://www.nationalarchives.gov.uk/explore-the-collection/stories/james-stagg-the-weatherman-who-turned-the-tide-of-d-day/"
+    },
+    {
+     "name": "영국 왕립기상학회: 21-year-old post office worker who helped D-Day landings",
+     "url": "https://www.rmets.org/news/21-year-old-post-office-worker-who-helped-d-day-landings"
+    },
+    {
+     "name": "The Telegraph(Yahoo): 모린 스위니 부고",
+     "url": "https://ca.news.yahoo.com/maureen-sweeney-irish-postmistress-reported-173835837.html"
+    },
+    {
+     "name": "The Weather Channel: How a D-Day weather forecast changed history",
+     "url": "https://weather.com/news/news/2019-06-05-d-day-weather-forecast-changed-history"
+    },
+    {
+     "name": "유럽중기예보센터(ECMWF): 1944년 6월 폭풍의 재분석",
+     "url": "https://www.ecmwf.int/node/25390"
+    }
+   ]
+  },
+  {
+   "title": "눈 결정",
+   "names": [
+    "눈 결정",
+    "눈송이의 모양"
+   ],
+   "url": "https://weatherwiki.vercel.app/snow-crystals",
+   "markdown": "https://weatherwiki.vercel.app/snow-crystals.md",
+   "category": "현상",
+   "region": "세계 전체",
+   "place": "세계",
+   "geo": null,
+   "summary": "눈 결정은 공기 속 수증기가 구름에서 바로 얼음으로 바뀌며 자란 것이다. 기본은 육각형이고, 자라는 곳의 온도와 습도에 따라 판, 기둥, 바늘, 별 모양으로 갈라진다.",
+   "facts": {
+    "별 · 넓은 판": "영하 15도 부근",
+    "바늘 · 기둥": "영하 6도 부근",
+    "얇은 판": "영하 2도 부근",
+    "가지가 복잡할수록": "습도가 높은 구름",
+    "여섯 갈래인 까닭": "얼음 속 물 분자의 육각형 배열",
+    "알아낸 사람": "나카야 우키치로(일본), 1930년대"
+   },
+   "tags": [
+    "눈",
+    "얼음",
+    "결정",
+    "실험"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "SnowCrystals.com: 눈송이의 과학(영문)",
+     "url": "https://www.snowcrystals.com/science/science.html"
+    },
+    {
+     "name": "SnowCrystals.com: 온도와 모양의 관계(영문)",
+     "url": "https://www.snowcrystals.com/morphology/morphology.html"
+    },
+    {
+     "name": "SnowCrystals.com: 눈 연구의 역사(영문)",
+     "url": "https://www.snowcrystals.com/history/history.html"
+    },
+    {
+     "name": "홋카이도대학: 저온과학의 어제와 오늘(영문)",
+     "url": "https://www.global.hokudai.ac.jp/blog/low-temperature-science-the-past-present-and-future/"
+    }
+   ]
+  },
+  {
+   "title": "눈 오는 지도(윤동주)",
+   "names": [
+    "눈 오는 지도"
+   ],
+   "url": "https://weatherwiki.vercel.app/yun-dongju-snow-map",
+   "markdown": "https://weatherwiki.vercel.app/yun-dongju-snow-map.md",
+   "category": "문화",
+   "region": "한국",
+   "place": "서울 연희전문학교",
+   "geo": [
+    37.565,
+    126.938
+   ],
+   "summary": "「눈 오는 지도」는 윤동주가 1941년 3월 12일 날짜로 남긴 산문시다. 순이라는 이가 떠나는 아침, 함박눈이 창밖의 땅과 발자국을 덮는 장면으로 시작해 눈이 녹은 자리에 꽃이 피리라는 말로 끝난다.",
+   "facts": {
+    "시": "눈 오는 지도",
+    "지은이": "윤동주(1917~1945)",
+    "적힌 날짜": "1941년 3월 12일",
+    "실린 시집": "『하늘과 바람과 별과 시』",
+    "시집 첫 발간": "1948년 1월 30일, 정음사"
+   },
+   "tags": [
+    "눈",
+    "시",
+    "일제강점기",
+    "윤동주"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "국립국어원 새국어소식: 「눈 오는 지도」(김옥순, 2003-09)",
+     "url": "https://www.korean.go.kr/nkview/nknews/200309/62_8.html"
+    },
+    {
+     "name": "한국민족문화대백과사전: 윤동주",
+     "url": "https://encykorea.aks.ac.kr/Article/E0042294"
+    },
+    {
+     "name": "경향신문: 윤동주 유고 시집이 나오기까지(2006-02-13)",
+     "url": "https://www.khan.co.kr/article/200602131741141"
+    },
+    {
+     "name": "경인일보: 『하늘과 바람과 별과 시』 초판본(2025-07-23)",
+     "url": "https://v.daum.net/v/20250723185057580"
+    },
+    {
+     "name": "한국민족문화대백과사전: 고려인 강제이주",
+     "url": "https://encykorea.aks.ac.kr/Article/E0072274"
+    },
+    {
+     "name": "다음 뉴스: 「별 헤는 밤」의 마지막 넉 줄",
+     "url": "https://v.daum.net/v/3Xh4StgReQ"
+    },
+    {
+     "name": "내 손안에 서울: 연세대 윤동주기념관",
+     "url": "https://mediahub.seoul.go.kr/archives/2010442"
+    }
+   ]
+  },
+  {
+   "title": "데스밸리 56.7도",
+   "names": [
+    "데스밸리",
+    "그린란드 랜치",
+    "퍼니스 크리크"
+   ],
+   "url": "https://weatherwiki.vercel.app/death-valley-1913",
+   "markdown": "https://weatherwiki.vercel.app/death-valley-1913.md",
+   "category": "기록",
+   "region": "북아메리카",
+   "place": "미국 캘리포니아주 데스밸리",
+   "geo": [
+    36.45,
+    -116.85
+   ],
+   "summary": "데스밸리 56.7도는 1913년 7월 10일 미국 캘리포니아주 데스밸리의 농장 그린란드 랜치에서 적힌 기온으로, 세계기상기구(WMO)가 인정하는 세계 최고기온이다. 화씨로는 134도였다. 이 농장이 있던 곳은 지금 퍼니스 크리크라고 부르며, 해수면보다 54m쯤 낮다.",
+   "facts": {
+    "언제": "1913년 7월 10일",
+    "어디": "그린란드 랜치(지금의 퍼니스 크리크), 해수면보다 54m 낮은 곳",
+    "공식 값": "56.7도(화씨 134도)",
+    "잰 사람": "농장 관리인 오스카 덴턴",
+    "다시 계산한 값": "약 48.9도(화씨 120±2도) · 2025년 논문",
+    "요즘 최고 관측": "54.4도 · 2020년 8월 16일, 2021년 7월 9일(확인 심사 중)",
+    "현재 지위": "세계 최고기온 공식 기록(2026년 12월 기준)"
+   },
+   "tags": [
+    "최고기온",
+    "폭염",
+    "미국",
+    "기록 논란"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "세계기상기구 기록 보관소: Highest Temperature 56.7°C",
+     "url": "https://wmo.int/asu-map?map=Temp_001"
+    },
+    {
+     "name": "미국 해양대기청 NCEI: On This Day, Earth’s Hottest Temperature",
+     "url": "https://www.ncei.noaa.gov/news/earths-hottest-temperature"
+    },
+    {
+     "name": "앨라배마대 헌츠빌: UAH researchers question world record(2025-10-30)",
+     "url": "https://www.uah.edu/news/items/uah-earth-system-science-center-researchers-question-world-record-hottest-temperature-ever-observed"
+    },
+    {
+     "name": "Live Science: Death Valley record may be due to a human error(2025-12-03)",
+     "url": "https://www.livescience.com/planet-earth/weather/death-valleys-worlds-hottest-temperature-record-may-be-due-to-a-human-error"
+    },
+    {
+     "name": "미국 국립공원청: Death Valley, Weather",
+     "url": "https://www.nps.gov/deva/learn/nature/weather-and-climate.htm"
+    },
+    {
+     "name": "세계기상기구: WMO is monitoring potential new temperature records(2023-07-17)",
+     "url": "https://wmo.int/media/news/wmo-monitoring-potential-new-temperature-records"
+    },
+    {
+     "name": "Yale Climate Connections: Death Valley breaks the all-time world heat record(2021-07)",
+     "url": "https://yaleclimateconnections.org/2021/07/death-valley-california-breaks-the-all-time-world-heat-record-for-the-second-year-in-a-row/"
+    },
+    {
+     "name": "Outside: Overturning the Record for the World’s Hottest Temperature(2012)",
+     "url": "https://www.outsideonline.com/outdoor-adventure/environment/overturning-record-worlds-hottest-temperature/"
+    }
+   ]
+  },
+  {
+   "title": "동지와 팥죽",
+   "names": [
+    "동지 팥죽",
+    "동지팥죽",
+    "애동지"
+   ],
+   "url": "https://weatherwiki.vercel.app/dongji-patjuk",
+   "markdown": "https://weatherwiki.vercel.app/dongji-patjuk.md",
+   "category": "문화",
+   "region": "한국",
+   "place": "전국",
+   "geo": null,
+   "summary": "동지는 24절기 가운데 스물두 번째로, 한 해에서 낮이 가장 짧고 밤이 가장 긴 날이다. 이날 붉은 팥으로 쑨 죽을 먹고 집 안 곳곳에 놓아 나쁜 기운을 막는 풍속이 전해 온다.",
+   "facts": {
+    "언제": "양력 12월 21일이나 22일",
+    "다른 이름": "작은설 · 아세(亞歲)",
+    "절기 순서": "24절기 가운데 22번째",
+    "천문학의 뜻": "해가 황경 270도에 오는 때",
+    "2026년 동지": "12월 22일 · 음력 11월 14일(중동지)",
+    "애동지에 먹는 것": "팥죽 대신 팥시루떡"
+   },
+   "tags": [
+    "절기",
+    "겨울",
+    "음식",
+    "세시풍속"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "세계일보: 애동지에는 팥죽 대신 팥떡(2025-12-22)",
+     "url": "https://www.segye.com/newsView/20251222501799"
+    },
+    {
+     "name": "아주경제: 동지와 작은설(원주용, 2017-12-20)",
+     "url": "https://www.ajunews.com/view/20171219100413051"
+    },
+    {
+     "name": "내 손안에 서울: 작은 설 동지 즐기기(2025-12-23)",
+     "url": "https://mediahub.seoul.go.kr/archives/2016596"
+    },
+    {
+     "name": "한국민족문화대백과사전: 동지",
+     "url": "https://encykorea.aks.ac.kr/Article/E0016784"
+    },
+    {
+     "name": "한국민족문화대백과사전: 팥죽",
+     "url": "https://encykorea.aks.ac.kr/Article/E0059790"
+    }
+   ]
+  },
+  {
+   "title": "런던 스모그 1952",
+   "names": [
+    "런던 스모그",
+    "그레이트 스모그"
+   ],
+   "url": "https://weatherwiki.vercel.app/great-smog-1952",
+   "markdown": "https://weatherwiki.vercel.app/great-smog-1952.md",
+   "category": "재해",
+   "region": "유럽",
+   "place": "영국 런던",
+   "geo": [
+    51.51,
+    -0.13
+   ],
+   "summary": "런던 스모그는 1952년 12월 5일부터 9일까지 닷새 동안 영국 런던을 덮은 짙은 대기오염이다. 추위에 집집마다 땐 석탄 연기가 고기압 아래 갇혀 안개와 뒤섞였다. 영어로는 그레이트 스모그(Great Smog)라고 부른다.",
+   "facts": {
+    "언제": "1952년 12월 5일 금요일부터 9일 화요일까지",
+    "어디": "영국 런던. 특히 동쪽의 이스트엔드",
+    "원인": "석탄 연기와 고기압이 만든 기온 역전",
+    "가시거리": "곳에 따라 1m도 안 됨",
+    "연기 농도": "최고 1㎥당 4,460㎍(12월 7일과 8일)",
+    "사망자": "당시 추정 약 4,000명, 뒤에 나온 추정은 최대 약 12,000명",
+    "남긴 것": "1956년 청정대기법"
+   },
+   "tags": [
+    "대기오염",
+    "스모그",
+    "영국",
+    "1950년대"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "Met Office: The Great Smog of 1952",
+     "url": "https://www.metoffice.gov.uk/weather/learn-about/weather/case-studies/great-smog"
+    },
+    {
+     "name": "Greater London Authority: 70th anniversary of the Great London Smog (2022)",
+     "url": "https://www.london.gov.uk/sites/default/files/2022-12/70th%20anniversary%20of%20the%20Great%20London%20Smog.pdf"
+    },
+    {
+     "name": "Historic England: The Great Smog of London, 1952",
+     "url": "https://heritagecalling.com/2022/12/01/the-great-smog-of-london-1952"
+    },
+    {
+     "name": "HISTORY: The Killer Fog That Blanketed London",
+     "url": "https://www.history.com/articles/the-killer-fog-that-blanketed-london-60-years-ago"
+    },
+    {
+     "name": "Bell & Davis (2001): Reassessment of the Lethal London Fog of 1952",
+     "url": "https://bell-lab.yale.edu/publications/reassessment-lethal-london-fog-1952-novel-indicators-acute-and-chronic-consequences"
+    },
+    {
+     "name": "Bell, Davis & Fletcher (2004): The role of influenza and pollution",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1241789"
+    },
+    {
+     "name": "영국 하원 의사록 1953년 5월 8일: Air Pollution",
+     "url": "https://api.parliament.uk/historic-hansard/commons/1953/may/08/air-pollution"
+    },
+    {
+     "name": "영국 하원 의사록 1953년 7월 21일: Air Pollution (Committee of Inquiry)",
+     "url": "https://api.parliament.uk/historic-hansard/commons/1953/jul/21/air-pollution-committee-of-inquiry"
+    },
+    {
+     "name": "영국 하원 의사록 1953년 12월 2일: Air Pollution (Government Proposals)",
+     "url": "https://api.parliament.uk/historic-hansard/commons/1953/dec/02/air-pollution-government-proposals"
+    },
+    {
+     "name": "National Geographic: The Great Smog of London",
+     "url": "https://www.nationalgeographic.com/history/article/great-smog-of-london-1952-coal-air-pollution-environmental-disaster"
+    },
+    {
+     "name": "Guinness World Records: Our Story",
+     "url": "https://www.guinnessworldrecords.com/about-us/our-story"
+    }
+   ]
+  },
+  {
+   "title": "로버트 피츠로이",
+   "names": [
+    "피츠로이",
+    "로열 차터호"
+   ],
+   "url": "https://weatherwiki.vercel.app/fitzroy",
+   "markdown": "https://weatherwiki.vercel.app/fitzroy.md",
+   "category": "인물",
+   "region": "유럽",
+   "place": "영국 런던",
+   "geo": [
+    51.51,
+    -0.13
+   ],
+   "summary": "로버트 피츠로이(Robert FitzRoy)는 영국의 해군 장교이자 기상학자다. 찰스 다윈을 태우고 세계를 돈 비글호의 함장이었고, 1854년 문을 연 영국 기상청을 처음부터 이끌었다.",
+   "facts": {
+    "누구": "로버트 피츠로이(Robert FitzRoy). 영국 해군 장교, 기상학자",
+    "배": "비글호 함장. 1831~1836년 찰스 다윈과 항해",
+    "맡은 일": "1854년 생긴 영국 기상청의 첫 책임자",
+    "계기": "1859년 10월 로열 차터호 폭풍",
+    "첫 폭풍 경보": "1861년 2월",
+    "첫 신문 예보": "1861년 8월 1일 자 타임스",
+    "남은 이름": "2002년부터 영국 해상 예보 구역 피츠로이(FitzRoy)"
+   },
+   "tags": [
+    "일기예보",
+    "비글호",
+    "폭풍 경보",
+    "영국 기상청",
+    "해상 예보"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "영국 기상청 기록보관소, 로버트 피츠로이",
+     "url": "https://www.metoffice.gov.uk/research/library-and-archive/archive-hidden-treasures/robert-fitzroy"
+    },
+    {
+     "name": "영국 기상청 기록보관소, 로열 차터호 폭풍",
+     "url": "https://www.metoffice.gov.uk/research/library-and-archive/archive-hidden-treasures/royal-charter"
+    },
+    {
+     "name": "기네스 세계 기록, 첫 정기 일기예보",
+     "url": "https://www.guinnessworldrecords.com/world-records/775369-first-regular-weather-forecast"
+    },
+    {
+     "name": "BBC, 일기예보를 발명한 사람(2015)",
+     "url": "https://www.bbc.com/news/magazine-32483678"
+    },
+    {
+     "name": "영국 기상청, 해상 예보의 기원",
+     "url": "https://www.metoffice.gov.uk/about-us/who-we-are/our-history/tragedy-and-warnings-the-origins-of-the-shipping-forecast"
+    },
+    {
+     "name": "아이리시 타임스, 피츠로이 해역의 새 이름(2002)",
+     "url": "https://www.irishtimes.com/news/new-gales-expected-in-sea-area-fitzroy-1.341431"
+    },
+    {
+     "name": "옥스퍼드 과학사박물관, 폭풍 유리",
+     "url": "https://www.mhs.ox.ac.uk/from-stormglass-to-weatherglass/index.html"
+    },
+    {
+     "name": "영국 기상청 자료집 6, 보퍼트 풍력 계급(2023)",
+     "url": "https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/research/library-and-archive/library/publications/factsheets/factsheet_6-the-beaufort-scale_2023.pdf"
+    }
+   ]
+  },
+  {
+   "title": "마우신람과 체라푼지",
+   "names": [
+    "마우신람",
+    "체라푼지"
+   ],
+   "url": "https://weatherwiki.vercel.app/mawsynram",
+   "markdown": "https://weatherwiki.vercel.app/mawsynram.md",
+   "category": "기록",
+   "region": "아시아",
+   "place": "인도 메갈라야주 마우신람 · 체라푼지",
+   "geo": [
+    25.3,
+    91.58
+   ],
+   "summary": "마우신람과 체라푼지는 인도 북동부 메갈라야주의 카시 언덕에 있는 이웃 고장으로, 둘 다 세계에서 비가 가장 많이 오는 곳으로 꼽힌다. 한 해 평균 강수량은 마우신람이 약 11.87m, 체라푼지가 약 11.36m다.",
+   "facts": {
+    "어디": "인도 메갈라야주 카시 언덕, 방글라데시와 맞닿은 고원 끝",
+    "마우신람 평균": "한 해 약 11.87m(1941~1979년)",
+    "체라푼지 평균": "한 해 약 11.36m(1971~2020년)",
+    "열두 달 기록": "26.47m · 1860년 8월~1861년 7월 체라푼지",
+    "이틀 기록": "2,493mm · 1995년 6월 15~16일 체라푼지",
+    "물이 모자라는 때": "11월부터 이듬해 3월까지"
+   },
+   "tags": [
+    "강수량",
+    "인도",
+    "몬순",
+    "물 부족"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "The Tribune(인도): Cherrapunji receives 972 mm rainfall in a day(2022-06-17)",
+     "url": "https://www.tribuneindia.com/news/nation/another-record-for-cherrapunji-receives-972-mm-rainfall-in-a-day-404694"
+    },
+    {
+     "name": "Down To Earth: Cherrapunjee, now a wet desert",
+     "url": "https://www.downtoearth.org.in/coverage/mining/cherrapunjee-now-a-wet-desert-6379"
+    },
+    {
+     "name": "세계기상기구 기록 보관소: 아시아 한 해 평균 강수량(마우신람)",
+     "url": "https://wmo.int/asu-map?map=Rain_041"
+    },
+    {
+     "name": "세계기상기구 기록 보관소: Greatest 12-Month Rainfall(체라푼지)",
+     "url": "https://wmo.int/asu-map?map=Rain_043"
+    },
+    {
+     "name": "Al Jazeera: ‘World’s wettest place’ suffers water shortage(2016)",
+     "url": "https://www.aljazeera.com/indepth/features/2016/01/india-worlds-wettest-place-suffers-water-shortage-160103073018896.html"
+    },
+    {
+     "name": "India Water Portal: Why the wettest hills of India are running dry(2026)",
+     "url": "https://www.indiawaterportal.org/climate-change/why-the-wettest-hills-of-india-are-running-dry-the-changing-water-story-of-meghalaya"
+    },
+    {
+     "name": "조지프 후커, Himalayan Journals 2권(1854년 출간, 구텐베르크 프로젝트)",
+     "url": "https://www.gutenberg.org/cache/epub/6477/pg6477.txt"
+    },
+    {
+     "name": "세계기상기구 기록 보관소: Greatest 48-Hour Rainfall(체라푼지)",
+     "url": "https://wmo.int/asu-map?map=Rain_042"
+    },
+    {
+     "name": "AFP · TheJournal.ie: Life in the wettest place on Earth(2013)",
+     "url": "https://thejournal.ie/life-village-india-wettest-place-on-earth-1014727-Aug2013"
+    },
+    {
+     "name": "미국 국립공원청: Death Valley, Weather",
+     "url": "https://www.nps.gov/deva/learn/nature/weather-and-climate.htm"
+    },
+    {
+     "name": "Scroll.in: 인도 북동부 119년 강수량 연구 소개(2021)",
+     "url": "https://scroll.in/article/986731/scroll_in"
+    },
+    {
+     "name": "Ludwig 등(2019) Living bridges using aerial roots of Ficus elastica, Scientific Reports",
+     "url": "https://www.nature.com/articles/s41598-019-48652-w"
+    },
+    {
+     "name": "기네스 세계기록: Driest place(킬라과)",
+     "url": "https://www.guinnessworldrecords.com/world-records/66573-driest-place"
+    }
+   ]
+  },
+  {
+   "title": "보스토크 기지 영하 89.2도",
+   "names": [
+    "보스토크 기지",
+    "보스토크"
+   ],
+   "url": "https://weatherwiki.vercel.app/vostok-1983",
+   "markdown": "https://weatherwiki.vercel.app/vostok-1983.md",
+   "category": "기록",
+   "region": "극지방",
+   "place": "남극 보스토크 기지",
+   "geo": [
+    -78.46,
+    106.84
+   ],
+   "summary": "보스토크 기지 영하 89.2도는 1983년 7월 21일 남극 보스토크 기지에서 관측된 기온으로, 세계기상기구(WMO)가 인정하는 세계 최저기온이다. 보스토크는 1957년 12월 16일 소련이 세운 내륙 기지로, 지금은 러시아가 운영한다.",
+   "facts": {
+    "언제": "1983년 7월 21일 오전 5시 45분(모스크바 시각)",
+    "어디": "남극 대륙 안쪽 보스토크 기지, 해발 약 3,420~3,488m",
+    "값": "최저기온 영하 89.2도",
+    "바로 전 기록": "영하 88.3도 · 1960년 같은 기지",
+    "잰 사람": "제28차 소련 남극 탐험대 월동대",
+    "인정": "세계기상기구(2011년 심사)",
+    "위성이 본 눈 표면": "약 영하 98도(공식 기온 기록은 아님)"
+   },
+   "tags": [
+    "최저기온",
+    "남극",
+    "한파",
+    "1980년대"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "세계기상기구 기록 보관소: Lowest Temperature -89.2°C",
+     "url": "https://wmo.int/asu-map?map=Temp_020"
+    },
+    {
+     "name": "러시아 극지연구소(AARI): New wintering Vostok station",
+     "url": "https://www.aari.ru/science-and-projects/new-wintering-vostok-station"
+    },
+    {
+     "name": "러시아 극지연구소(AARI): Vostok station",
+     "url": "https://www.aari.ru/expeditions/russian-antarctic-expedition/vostok-eng"
+    },
+    {
+     "name": "Российские полярные исследования 2013년 3호: 지구 최저기온 관측 30주년(러시아어)",
+     "url": "https://data.aari.ru/publicat/rpr/sources/13/RPI-13-2013-03-52-52.pdf"
+    },
+    {
+     "name": "CIRES(콜로라도대): New study explains Antarctica’s coldest temperatures(2018)",
+     "url": "https://cires.colorado.edu/news/new-study-explains-antarcticas-coldest-temperatures"
+    },
+    {
+     "name": "National Geographic: How cold can it get on Earth’s surface(2018)",
+     "url": "https://www.nationalgeographic.com/science/article/coldest-place-earth-measured-temperature-antarctica-science"
+    },
+    {
+     "name": "The Conversation: Building a telescope in the coldest place on Earth(2013)",
+     "url": "https://theconversation.com/building-a-telescope-in-the-coldest-place-on-earth-21482"
+    },
+    {
+     "name": "Turner 등(2009) 보스토크 최저기온 분석 논문 초록(미국 환경보호청 HERO)",
+     "url": "https://hero.epa.gov/hero/index.cfm/reference/details/reference_id/2608197"
+    },
+    {
+     "name": "미국 국립빙설자료센터(NSIDC): Landsat 8 helps unveil the coldest place on Earth(2013)",
+     "url": "https://nsidc.org/news-analyses/news-stories/landsat-8-helps-unveil-coldest-place-earth"
+    }
+   ]
+  },
+  {
+   "title": "보퍼트 풍력 계급",
+   "names": [
+    "보퍼트 풍력 계급",
+    "풍력 계급",
+    "보퍼트 계급"
+   ],
+   "url": "https://weatherwiki.vercel.app/beaufort-scale",
+   "markdown": "https://weatherwiki.vercel.app/beaufort-scale.md",
+   "category": "관측과 예보",
+   "region": "세계 전체",
+   "place": "영국 군함 울위치호",
+   "geo": null,
+   "summary": "보퍼트 풍력 계급(Beaufort scale)은 바람의 세기를 0부터 12까지 13단계로 나눈 척도다. 영국 해군 장교 프랜시스 보퍼트(Francis Beaufort)가 1805년 군함 울위치호에서 고안했고, 1838년 영국 해군이 모든 배에 쓰게 했다.",
+   "facts": {
+    "만든 이": "프랜시스 보퍼트(Francis Beaufort, 1774~1857). 아일랜드 태생 영국 해군 장교",
+    "언제": "1805년에 고안. 일지에 처음 나온 날은 1806년 1월 13일",
+    "처음 기준": "바람에 따라 배가 펼 수 있는 돛의 양",
+    "공식 채택": "1838년 12월 영국 해군",
+    "지금 기준": "높이 10m에서 잰 10분 평균 풍속",
+    "단계": "0(고요)부터 12(싹쓸바람)까지 13단계"
+   },
+   "tags": [
+    "바람",
+    "풍속",
+    "항해",
+    "순우리말",
+    "관측"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "영국 기상청 자료집 6, 보퍼트 풍력 계급(2023)",
+     "url": "https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/research/library-and-archive/library/publications/factsheets/factsheet_6-the-beaufort-scale_2023.pdf"
+    },
+    {
+     "name": "영국 기상청 기록보관소, 보퍼트 풍력 계급",
+     "url": "https://www.metoffice.gov.uk/research/library-and-archive/archive-hidden-treasures/beaufort-scale"
+    },
+    {
+     "name": "아일랜드 국립해양박물관, 프랜시스 보퍼트",
+     "url": "https://www.mariner.ie/?p=170"
+    },
+    {
+     "name": "영국 왕립기상학회, 보퍼트 풍력 계급",
+     "url": "https://rmets.org/metmatters/beaufort-wind-scale"
+    },
+    {
+     "name": "서울신문, 바람의 세기 순우리말 12종(1996-07-19)",
+     "url": "https://www.seoul.co.kr/news/1996/07/19/19960719023004"
+    },
+    {
+     "name": "미국 해양대기청, 보퍼트 풍력 계급",
+     "url": "https://noaa.gov/node/10167"
+    },
+    {
+     "name": "문화일보, 바람 세기의 12등급(2004-04-02)",
+     "url": "https://www.munhwa.com/article/10454210"
+    },
+    {
+     "name": "기상청 날씨누리, 태풍의 정의",
+     "url": "https://www.weather.go.kr/w/typhoon/basic/info1.do"
+    },
+    {
+     "name": "홍콩천문대, 보퍼트 풍력 계급",
+     "url": "https://www.hko.gov.hk/en/education/weather/meteorology-basics/00112-beaufort-wind-scale.html"
+    }
+   ]
+  },
+  {
+   "title": "볼라 사이클론 1970",
+   "names": [
+    "볼라 사이클론"
+   ],
+   "url": "https://weatherwiki.vercel.app/bhola-1970",
+   "markdown": "https://weatherwiki.vercel.app/bhola-1970.md",
+   "category": "재해",
+   "region": "아시아",
+   "place": "동파키스탄(지금의 방글라데시) 볼라섬 일대",
+   "geo": [
+    22.69,
+    90.65
+   ],
+   "summary": "볼라 사이클론은 1970년 11월 12일 밤부터 13일 사이 동파키스탄, 지금의 방글라데시를 덮친 열대저기압이다. 사망자는 약 30만~50만 명으로 추정되며 대부분 폭풍해일 때문에 숨졌다. 세계기상기구(WMO)의 극값 기록에 역사상 가장 많은 인명을 앗아간 열대저기압으로 올라 있다.",
+   "facts": {
+    "언제": "1970년 11월 12일 밤부터 13일",
+    "어디": "동파키스탄 해안과 섬(지금의 방글라데시)",
+    "바람": "시속 200km 이상",
+    "폭풍해일": "자료에 따라 6m에서 최대 10m",
+    "사망자": "약 30만~50만 명(연구에 따라 20만 명부터)",
+    "공식 기록": "역사상 가장 많은 인명을 앗아간 열대저기압(세계기상기구)",
+    "남긴 것": "1972년 사이클론 대비 프로그램"
+   },
+   "tags": [
+    "사이클론",
+    "폭풍해일",
+    "방글라데시",
+    "재난경보",
+    "1970년대"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "WMO: World's deadliest tropical cyclone was 50 years ago",
+     "url": "https://wmo.int/media/news/worlds-deadliest-tropical-cyclone-was-50-years-ago"
+    },
+    {
+     "name": "Prothom Alo: UN acknowledges 1970 cyclone as deadliest disaster",
+     "url": "https://en.prothomalo.com/amp/story/environment/UN-acknowledges-1970-cyclone-deadliest-disaster"
+    },
+    {
+     "name": "Biswas & Daly: 'Cyclone Not Above Politics', Modern Asian Studies",
+     "url": "https://www.cambridge.org/core/journals/modern-asian-studies/article/cyclone-not-above-politics-east-pakistan-disaster-politics-and-the-1970-bhola-cyclone/08E3F02666C89C041F57933C0C1B447E"
+    },
+    {
+     "name": "University of Rhode Island, Hurricanes: Science and Society: 1970 Great Bhola Cyclone",
+     "url": "https://hurricanescience.org/history/storms/1970s/greatbhola/"
+    },
+    {
+     "name": "Paul (2008): Cyclone Sidr quick response report, Natural Hazards Center",
+     "url": "https://hazards.colorado.edu/uploads/quick_report/paul_2008.pdf"
+    },
+    {
+     "name": "Scroll.in: In 1970, a cyclone in the Bay of Bengal",
+     "url": "https://scroll.in/article/1011059/in-1970-a-cyclone-in-the-bay-of-bengal-claimed-5-lakh-lives-and-changed-the-course-of-a-nation"
+    },
+    {
+     "name": "Bangladesh Red Crescent Society: Cyclone Preparedness Programme",
+     "url": "https://bdrcs.org/cyclone-preparedness-programm-cpp/"
+    }
+   ]
+  },
+  {
+   "title": "블랙 선데이 1935",
+   "names": [
+    "블랙 선데이",
+    "더스트 볼"
+   ],
+   "url": "https://weatherwiki.vercel.app/black-sunday-1935",
+   "markdown": "https://weatherwiki.vercel.app/black-sunday-1935.md",
+   "category": "재해",
+   "region": "북아메리카",
+   "place": "미국 오클라호마·텍사스 팬핸들",
+   "geo": [
+    36.73,
+    -102.51
+   ],
+   "summary": "블랙 선데이(Black Sunday)는 1935년 4월 14일 일요일 미국 대평원 남부를 덮친 먼지폭풍이다. 높이 약 2,400m의 먼지 벽이 지나가며 기온이 약 22℃ 떨어졌고, 한낮 같던 하늘이 밤보다 어두워졌다.",
+   "facts": {
+    "언제": "1935년 4월 14일 일요일 오후부터 저녁",
+    "어디": "미국 대평원 남부. 캔자스, 오클라호마, 텍사스 일대",
+    "바람": "최대 시속 약 97km(60마일)",
+    "기온": "먼지 벽이 지나며 약 22℃ 떨어짐",
+    "캄캄했던 시간": "짧은 곳은 12분, 길어도 한 시간이 안 됨",
+    "생긴 말": "더스트 볼(Dust Bowl)",
+    "남긴 것": "1935년 4월 27일 토양보전법"
+   },
+   "tags": [
+    "더스트 볼",
+    "가뭄",
+    "먼지폭풍",
+    "미국",
+    "1930년대"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "NWS Norman: The Black Sunday Dust Storm of April 14, 1935",
+     "url": "https://www.weather.gov/oun/events-19350414"
+    },
+    {
+     "name": "Oklahoma Mesonet: Black Sunday Remembered",
+     "url": "https://www.mesonet.org/news/black-sunday-remembered"
+    },
+    {
+     "name": "PBS American Experience: The Drought",
+     "url": "https://www.pbs.org/wgbh/americanexperience/features/dustbowl-drought/"
+    },
+    {
+     "name": "WETA Boundary Stones: Hugh Bennett and the Perfect Storm",
+     "url": "https://boundarystones.weta.org/node/75"
+    },
+    {
+     "name": "Oklahoma Historical Society: Dust Bowl",
+     "url": "https://www.okhistory.org/publications/enc/entry?entry=DU011"
+    },
+    {
+     "name": "PBS American Experience: Hugh Hammond Bennett",
+     "url": "https://www.pbs.org/wgbh/americanexperience/features/surviving-the-dust-bowl-biography-hugh-hammond-bennett/"
+    },
+    {
+     "name": "5280 Magazine: The Man Who Saved the Nation (2020)",
+     "url": "https://5280.com/2020/09/the-man-who-saved-the-nation-from-one-of-the-worst-environmental-disasters-in-history/"
+    },
+    {
+     "name": "HISTORY: Dust storm sweeps from Great Plains across Eastern states",
+     "url": "https://www.history.com/this-day-in-history/may-11/dust-storm-sweeps-from-great-plains-across-eastern-states"
+    },
+    {
+     "name": "National Drought Mitigation Center: The Dust Bowl",
+     "url": "https://drought.unl.edu/dustbowl/"
+    }
+   ]
+  },
+  {
+   "title": "비 오는 날의 전",
+   "names": [
+    "비 오는 날의 전"
+   ],
+   "url": "https://weatherwiki.vercel.app/rain-and-jeon",
+   "markdown": "https://weatherwiki.vercel.app/rain-and-jeon.md",
+   "category": "문화",
+   "region": "한국",
+   "place": "전국",
+   "geo": null,
+   "summary": "비 오는 날의 전은 비가 오면 부침개와 막걸리를 찾는 우리나라의 식습관이다. 빗소리가 전 부치는 소리와 닮았다는 풀이와, 농사일을 쉬는 날 나눠 먹던 데서 왔다는 풀이가 널리 알려져 있다.",
+   "facts": {
+    "소리 비교": "숭실대 소리공학연구소 배명진 교수",
+    "견준 소리": "창에 들이치는 봄비 · 기름에 반죽 넣는 소리",
+    "다른 풀이": "비가 와서 농사일을 쉬는 날의 음식",
+    "언제부터": "확인하기 어려움",
+    "요즘 숫자": "2022년 8월 큰비 때 편의점 밀가루류 매출 120.7% 증가(한 주 전 대비)"
+   },
+   "tags": [
+    "비",
+    "음식",
+    "장마",
+    "소리"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "경향신문 과학칼럼: 먹고 싶은 소리(배명진, 2009-03-26)",
+     "url": "https://www.khan.co.kr/article/200903261814495"
+    },
+    {
+     "name": "세계일보: 비 오는 날, 왜 막걸리에 파전일까(2026-08-31)",
+     "url": "https://www.segye.com/newsView/20260831515185"
+    },
+    {
+     "name": "이코노미스트: 큰비가 바꾼 편의점 매출(2022-08-16)",
+     "url": "https://economist.co.kr/2022/08/16/industry/normal/20220816105649939.html"
+    },
+    {
+     "name": "데일리안: 장마와 막걸리 판매(2020-08-06)",
+     "url": "https://m.dailian.co.kr/news/view/910435"
+    },
+    {
+     "name": "매일신문: 2026년 장마철 술 판매(2026-07-10)",
+     "url": "https://www.imaeil.com/page/view/2026071021302789711"
+    },
+    {
+     "name": "한국민족문화대백과사전: 파전",
+     "url": "https://encykorea.aks.ac.kr/Article/E0059592"
+    },
+    {
+     "name": "한국민족문화대백과사전: 빈대떡",
+     "url": "https://encykorea.aks.ac.kr/Article/E0025277"
+    },
+    {
+     "name": "서울신문: 비 오는 날 막걸리에 부침개가 당기는 까닭(2016-07-07)",
+     "url": "https://m.seoul.co.kr/news/2016/07/07/20160707800016"
+    }
+   ]
+  },
+  {
+   "title": "아타카마 사막",
+   "names": [
+    "아타카마 사막",
+    "아타카마",
+    "데시에르토 플로리도"
+   ],
+   "url": "https://weatherwiki.vercel.app/atacama",
+   "markdown": "https://weatherwiki.vercel.app/atacama.md",
+   "category": "기록",
+   "region": "중남미",
+   "place": "칠레 북부 아타카마 사막",
+   "geo": [
+    -24.1,
+    -70.02
+   ],
+   "summary": "아타카마 사막은 칠레 북부에서 태평양과 안데스산맥 사이에 길게 놓인 사막이다. 지구에서 가장 메마르고 가장 오래된 사막으로 꼽히며, 넓이는 약 10만 5천㎢다. 이 땅은 약 1억 5천만 년 동안 건조했고, 가장 안쪽은 1,500만 년 전부터 극도로 메말라 있었던 것으로 추정한다.",
+   "facts": {
+    "어디": "칠레 북부, 태평양과 안데스산맥 사이",
+    "넓이": "약 10만 5천㎢(남한보다 조금 넓다)",
+    "가장 긴 마른 기간": "172개월 · 1903년 10월~1918년 1월 아리카",
+    "가장 적은 비": "한 해 평균 0.5mm · 1964~2001년 킬라과",
+    "메마른 지 얼마나": "약 1억 5천만 년, 심한 메마름은 약 1,500만 년",
+    "큰비": "2015년 3월 25~26일, 26명 이상 숨지고 120명가량 실종",
+    "꽃 피는 사막": "최근에는 2026년 봄(남반구)"
+   },
+   "tags": [
+    "사막",
+    "가뭄",
+    "칠레",
+    "안개",
+    "화성"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "Azua-Bustos 등(2018) Unprecedented rains decimate surface microbial communities, Scientific Reports",
+     "url": "https://www.nature.com/articles/s41598-018-35051-w"
+    },
+    {
+     "name": "세계기상기구: Records of Weather and Climate Extremes(2025-07-31 기준 표)",
+     "url": "https://public.wmo.int/sites/default/files/2025-07/Table_Records_25Jul2025.pdf"
+    },
+    {
+     "name": "기네스 세계기록: Driest place(킬라과)",
+     "url": "https://www.guinnessworldrecords.com/world-records/66573-driest-place"
+    },
+    {
+     "name": "History.com: The Driest Place on Earth, Atacama Desert",
+     "url": "https://www.history.com/articles/driest-place-earth-atacama-desert"
+    },
+    {
+     "name": "Scientific American: Fog for a Thirsty Planet(2001-03-19)",
+     "url": "https://www.scientificamerican.com/article/fog-for-a-thirsty-planet/"
+    },
+    {
+     "name": "NASA Earth Observatory: Flooding in the Chilean Desert(2015)",
+     "url": "https://science.nasa.gov/earth/earth-observatory/flooding-in-the-chilean-desert-85685/"
+    },
+    {
+     "name": "National Geographic: 2015년 아타카마 꽃밭(2015-11-03)",
+     "url": "https://www.nationalgeographic.com/science/article/151103-atacama-desert-flower-bloom-el-nino"
+    },
+    {
+     "name": "NASA Earth Observatory: El Niño Rains Paint the Atacama(2026-11-19)",
+     "url": "https://science.nasa.gov/earth/earth-observatory/el-nino-rains-paint-the-atacama/"
+    },
+    {
+     "name": "NASA 기술보고서: Dry Acid Deposition on Mars and in the Atacama Desert(2005)",
+     "url": "https://ntrs.nasa.gov/archive/nasa/casi.ntrs.nasa.gov/20050173968.pdf"
+    },
+    {
+     "name": "NASA Ames: Atacama Rover Astrobiology Drilling Studies(ARADS)",
+     "url": "https://www.nasa.gov/universe/atacama-rover-astrobiology-drilling-studies-arads"
+    }
+   ]
+  },
+  {
+   "title": "양산 42.5도(2026)",
+   "names": [
+    "양산 42.5도",
+    "양산 41.6도",
+    "양산 폭염"
+   ],
+   "url": "https://weatherwiki.vercel.app/yangsan-hottest-day",
+   "markdown": "https://weatherwiki.vercel.app/yangsan-hottest-day.md",
+   "category": "기록",
+   "region": "한국",
+   "place": "경남 양산",
+   "geo": [
+    35.31,
+    129.02
+   ],
+   "summary": "양산 42.5도는 2026년 8월 2일 오후 1시 26분 경남 양산에서 관측된 기온으로, 우리나라 공식 최고기온이다. 1904년 근대 기상관측을 시작한 뒤 42도를 넘은 것은 처음이었다.",
+   "facts": {
+    "언제": "2026년 8월 2일 오후 1시 26분",
+    "어디": "경남 양산(공식 관측 지점)",
+    "값": "최고기온 42.5도",
+    "40도를 넘은 날": "7월 29일부터 8월 2일까지 닷새 연속",
+    "바로 전 기록": "41.6도 · 2026년 8월 1일 양산",
+    "지난해까지의 기록": "41.0도 · 2018년 8월 1일 홍천"
+   },
+   "tags": [
+    "최고기온",
+    "폭염",
+    "경남",
+    "2020년대"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "뉴시스: 양산 41.6도 최고 경신(2026-08-01)",
+     "url": "https://www.newsis.com/view/NISX20260801_0003732623"
+    },
+    {
+     "name": "경향신문: 하루 만에 바뀐 최고기온(2026-08-01)",
+     "url": "https://www.khan.co.kr/article/202608011447001"
+    },
+    {
+     "name": "뉴시스: 서울 39.6도, 홍천 41도(2018-08-01)",
+     "url": "https://mobile.newsis.com/view/NISX20180801_0000380121"
+    },
+    {
+     "name": "대기 31권 2호: 홍천 고온 사례와 푄 바람(2021)",
+     "url": "https://koreascience.or.kr/article/JAKO202119559737490.page"
+    },
+    {
+     "name": "뉴시스: 양산 42.5도, 관측 이래 첫 42도(2026-08-02)",
+     "url": "https://www.newsis.com/view/NISX20260802_0003733120"
+    },
+    {
+     "name": "매일경제: 양산은 왜 뜨거웠나(2026-08-02)",
+     "url": "https://v.daum.net/v/20260802143601404"
+    },
+    {
+     "name": "기상청 보도자료: 2026년 여름철 기후 분석(2026-09-03)",
+     "url": "https://www.kma.go.kr/kma/flexer/html/press/2026/09/03/ATC202609031517582_d773a312-c6eb-45b3-8904-4e32dcbe8ce8.hwp.files/Sections1.html"
+    },
+    {
+     "name": "파이낸셜뉴스: 산에 둘러싸인 양산의 더위(2026-08-02)",
+     "url": "https://www.fnnews.com/news/202608021444298926"
+    }
+   ]
+  },
+  {
+   "title": "양평 영하 32.6도(1981)",
+   "names": [
+    "양평 영하 32.6도",
+    "영하 32.6도"
+   ],
+   "url": "https://weatherwiki.vercel.app/yangpyeong-coldest-day",
+   "markdown": "https://weatherwiki.vercel.app/yangpyeong-coldest-day.md",
+   "category": "기록",
+   "region": "한국",
+   "place": "경기 양평",
+   "geo": [
+    37.49,
+    127.49
+   ],
+   "summary": "양평 영하 32.6도는 1981년 1월 경기 양평에서 관측된 기온으로, 남한의 공식 관측 기록 가운데 가장 낮은 값이다. 날짜는 1월 5일로 전해진다.",
+   "facts": {
+    "언제": "1981년 1월 5일",
+    "어디": "경기 양평",
+    "값": "최저기온 영하 32.6도",
+    "같은 곳의 다른 해": "1984 · 1985 · 1986년에도 그해 전국에서 가장 추웠던 곳",
+    "관측소 이사": "1991년 12월, 수백 미터 옆으로",
+    "이사 뒤": "2001년 1월 16일 강추위 때 영하 21.8도"
+   },
+   "tags": [
+    "최저기온",
+    "한파",
+    "경기",
+    "1980년대"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "경향신문: 양평은 더 이상 혹한 도시가 아니다(2001-01-16)",
+     "url": "https://www.khan.co.kr/article/200101161907031"
+    },
+    {
+     "name": "Wikipedia(영문): Yangpyeong County, 기후 표",
+     "url": "https://en.wikipedia.org/wiki/Yangpyeong_County"
+    },
+    {
+     "name": "경향신문: 서울의 역대 추위와 1986년 양평(2023-01-28)",
+     "url": "https://www.khan.co.kr/article/202301280921001"
+    }
+   ]
+  },
+  {
+   "title": "엘니뇨",
+   "names": [
+    "엘니뇨",
+    "남방진동",
+    "워커 순환"
+   ],
+   "url": "https://weatherwiki.vercel.app/el-nino",
+   "markdown": "https://weatherwiki.vercel.app/el-nino.md",
+   "category": "현상",
+   "region": "세계 전체",
+   "place": "열대 태평양과 페루 파이타 앞바다",
+   "geo": [
+    -5.09,
+    -81.11
+   ],
+   "summary": "엘니뇨는 열대 태평양의 가운데와 동쪽 바닷물이 여러 달에 걸쳐 평년보다 따뜻해지는 현상이다. 3~7년에 한 번꼴로 나타나며, 바다만의 일이 아니라 그 위를 부는 바람과 비구름의 자리까지 함께 바뀐다. 그래서 페루의 홍수와 인도네시아의 가뭄, 인도의 흉년이 한 줄로 이어지기도 한다.",
+   "facts": {
+    "무엇": "열대 태평양 가운데와 동쪽 바닷물이 여러 달 동안 평년보다 따뜻해지는 일",
+    "이름의 뜻": "스페인어로 남자아이, 곧 아기 예수",
+    "돌아오는 간격": "3~7년(불규칙)",
+    "감시 구역": "날짜변경선 동쪽 서경 120~170도의 적도 바다(니뇨 3.4)",
+    "짝": "바닷물이 평년보다 차가워지는 라니냐",
+    "센 해": "1982~83년, 1997~98년, 2015~16년, 2023~24년",
+    "지금": "2026년 5월부터 이어지는 중 · 2026년 12월 기준"
+   },
+   "tags": [
+    "바다",
+    "태평양",
+    "이상기후",
+    "계절예보",
+    "페루"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "미국 항공우주국 지구관측소: El Niño",
+     "url": "https://earthobservatory.nasa.gov/features/ElNino/page3.php"
+    },
+    {
+     "name": "Nature Scitable: El Niño’s Grip on Climate",
+     "url": "https://www.nature.com/scitable/knowledge/library/el-nino-s-grip-on-climate-25816069"
+    },
+    {
+     "name": "페루 지구물리연구소(다카하시 켄): 엘니뇨와 그 다양성에 대한 지식과 예측의 진전",
+     "url": "https://repositorio.igp.gob.pe/bitstreams/bb965ce0-86ee-4479-9c31-b9d23234f5e0/download"
+    },
+    {
+     "name": "미국 해양대기청 기후예측센터: ENSO Diagnostic Discussion(2026-12-10)",
+     "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml"
+    },
+    {
+     "name": "기상청: 3개월 전망 해설서(2026-11-23)",
+     "url": "https://www.weather.go.kr/w/repositary/xml/fct/mon/fct_mon3_108_cmt_20261123.pdf"
+    },
+    {
+     "name": "Statistical Science(Katz, 2002): Sir Gilbert Walker and a Connection between El Niño and Statistics",
+     "url": "https://sites.ualberta.ca/~dwiens/stat479/walker.pdf"
+    },
+    {
+     "name": "한국지역지리학회지(1999): 한국의 겨울 기후 및 해수 온도에 미치는 엘니뇨와 라니냐의 영향",
+     "url": "https://koreascience.kr/article/JAKO199920149332719.page?lang=ko"
+    },
+    {
+     "name": "경향신문: 기상청, 역대 가장 강한 엘니뇨 전망(2026-11-06)",
+     "url": "https://khan.co.kr/article/202611061028011"
+    },
+    {
+     "name": "엘 페루아노(페루): El Niño terrible y la historia",
+     "url": "https://elperuano.pe/noticia/53315-el-nino-terrible-y-la-historia"
+    }
+   ]
+  },
+  {
+   "title": "엘아지지아 58도",
+   "names": [
+    "엘아지지아",
+    "엘 아지지아",
+    "리비아 58도"
+   ],
+   "url": "https://weatherwiki.vercel.app/el-azizia-1922",
+   "markdown": "https://weatherwiki.vercel.app/el-azizia-1922.md",
+   "category": "기록",
+   "region": "아프리카",
+   "place": "리비아 엘아지지아",
+   "geo": [
+    32.53,
+    13.02
+   ],
+   "summary": "엘아지지아 58도는 1922년 9월 13일 리비아 엘아지지아의 이탈리아군 기지에서 적힌 기온이다. 화씨로 136.4도이며, 90년 동안 세계 최고기온으로 통했다.",
+   "facts": {
+    "언제": "1922년 9월 13일",
+    "어디": "리비아 엘아지지아의 이탈리아군 기지, 트리폴리 남서쪽",
+    "적힌 값": "58도(화씨 136.4도)",
+    "취소": "2012년 9월 13일 세계기상기구 발표",
+    "추정한 오차": "약 7도 높게 읽음",
+    "쓴 온도계": "벨라니식스 온도계",
+    "심사한 사람": "9개 나라 전문가 13명"
+   },
+   "tags": [
+    "최고기온",
+    "리비아",
+    "기록 논란",
+    "1920년대"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "세계기상기구 기록 보관소: Highest Temperature(엘아지지아 심사 결과 포함)",
+     "url": "https://wmo.int/asu-map?map=Temp_001"
+    },
+    {
+     "name": "애리조나주립대: World’s hottest temperature cools a bit(2012-09-13)",
+     "url": "https://news.asu.edu/20120913_weather_record"
+    },
+    {
+     "name": "Grist: After 99 years and one revolution(2012, 버트의 글 인용)",
+     "url": "https://grist.org/climate-energy/after-99-years-and-one-revolution-death-valley-is-the-hottest-place-on-earth"
+    },
+    {
+     "name": "Gizmodo: The Scientist Who Almost Died While Debunking “The Hottest Day on Earth”(2012)",
+     "url": "https://gizmodo.com/the-scientist-who-almost-died-while-debunking-the-hott-5943141"
+    },
+    {
+     "name": "HeraldNet: Libya loses record for hottest recorded weather(2012)",
+     "url": "https://www.heraldnet.com/news/libya-loses-record-for-hottest-recorded-weather"
+    },
+    {
+     "name": "Outside: Overturning the Record for the World’s Hottest Temperature(2012)",
+     "url": "https://www.outsideonline.com/outdoor-adventure/environment/overturning-record-worlds-hottest-temperature/"
+    },
+    {
+     "name": "네덜란드 기상청(KNMI): Wereldwarmterecord na 90 jaar gesneuveld(2012)",
+     "url": "https://www.knmi.nl/over-het-knmi/nieuws/wereldwarmterecord-na-90-jaar-gesneuveld"
+    }
+   ]
+  },
+  {
+   "title": "여름이 없던 해",
+   "names": [
+    "여름이 없던 해",
+    "여름 없는 해",
+    "탐보라 화산",
+    "탐보라산"
+   ],
+   "url": "https://weatherwiki.vercel.app/year-without-summer",
+   "markdown": "https://weatherwiki.vercel.app/year-without-summer.md",
+   "category": "역사",
+   "region": "세계 전체",
+   "place": "인도네시아 탐보라산, 그리고 북반구 곳곳",
+   "geo": [
+    -8.25,
+    118
+   ],
+   "summary": "여름이 없던 해는 1816년을 가리키는 말이다. 그해 미국 동북부에는 6월에 눈이 내렸고, 유럽에는 차고 음산한 비가 이어졌다. 서유럽과 중부 유럽 곳곳에서 농사가 망가지고 굶주림이 번졌다.",
+   "facts": {
+    "언제": "1816년 여름",
+    "어디": "북아메리카 동부, 서유럽과 중부 유럽",
+    "가장 큰 원인": "1815년 4월 탐보라 화산 분화",
+    "있었던 일": "6월 눈, 한여름 서리, 끊이지 않는 비, 흉년",
+    "탐보라 사망자": "추정 7만 1천~12만 1천 명",
+    "다른 이름": "가난의 해, 1800하고도 얼어 죽은 해",
+    "같은 때 조선": "1816~1817년 작황은 보통. 큰 기근은 그 앞에 있었다"
+   },
+   "tags": [
+    "화산",
+    "1810년대",
+    "흉년",
+    "프랑켄슈타인",
+    "조선"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "미국 국립공원청: 1816, The Year Without Summer",
+     "url": "https://www.nps.gov/articles/000/1816-the-year-without-summer.htm"
+    },
+    {
+     "name": "페어뱅크스 박물관: 1816년 6월 버몬트의 눈",
+     "url": "https://fairbanksmuseum.org/june-7-2026/"
+    },
+    {
+     "name": "독일역사박물관: The year without a summer",
+     "url": "https://www.dhm.de/journal/en/post/the-year-without-a-summer-how-europe-descended-into-climate-chaos"
+    },
+    {
+     "name": "Scientific American: 1816, The Year without Summer (책 발췌)",
+     "url": "https://www.scientificamerican.com/article/1816-the-year-without-summer-excerpt/"
+    },
+    {
+     "name": "UCAR 과학교육센터: Mount Tambora and the Year Without a Summer",
+     "url": "https://scied.ucar.edu/learning-zone/how-climate-works/mount-tambora-and-year-without-summer"
+    },
+    {
+     "name": "메리 셸리: 『프랑켄슈타인』 1831년판 머리말",
+     "url": "https://standardebooks.org/ebooks/mary-shelley/frankenstein/text/introduction"
+    },
+    {
+     "name": "Live Science: Frankenstein’s Moon",
+     "url": "https://www.livescience.com/16294-frankenstein-moon-mary-shelley-mystery.html"
+    },
+    {
+     "name": "EurekAlert(영국물리학회 출판부): 탐보라 분화와 1816년 여름의 원인 분석",
+     "url": "https://www.eurekalert.org/news-releases/660980"
+    },
+    {
+     "name": "Climate of the Past 21권: 1809~1815년 조선의 가뭄과 기근 (김성우, 2025)",
+     "url": "https://cp.copernicus.org/articles/21/1521/2025/"
+    },
+    {
+     "name": "National Geographic: 탐보라 분화 200년",
+     "url": "https://www.nationalgeographic.com/science/article/150410-tambora-volcano-eruption-climate-change-famine-earth-science"
+    },
+    {
+     "name": "ingenieur.de: 화산 분화와 자전거의 발명",
+     "url": "https://www.ingenieur.de/vulkanausbruch-in-indonesien-sorgte-fuer-erfindung-des-fahrrades-d9aef1a2-02d3-4ec8-8944-79a7a362b535/"
+    },
+    {
+     "name": "WCAX: 1816년 6월의 눈보라",
+     "url": "https://www.wcax.com/2026/06/08/this-day-history-our-region-was-hit-with-monstrous-summer-snowstorm/"
+    }
+   ]
+  },
+  {
+   "title": "오로라",
+   "names": [
+    "오로라",
+    "캐링턴 사건"
+   ],
+   "url": "https://weatherwiki.vercel.app/aurora",
+   "markdown": "https://weatherwiki.vercel.app/aurora.md",
+   "category": "현상",
+   "region": "극지방",
+   "place": "남극과 북극 둘레의 하늘",
+   "geo": null,
+   "summary": "오로라는 태양에서 날아온 전기를 띤 입자들이 지구 자기장에 이끌려 들어와 높은 하늘의 공기와 부딪힐 때 나는 빛이다. 이름은 라틴어로 '새벽'이라는 뜻이다. 북극에서 멀리 사는 유럽 사람들에게는 북쪽 지평선에 번지는 희미한 붉은빛, 그러니까 동틀 녘 같은 빛으로 보였기 때문이다.",
+   "facts": {
+    "무엇": "태양에서 온 입자가 높은 하늘의 공기와 부딪혀 내는 빛",
+    "높이": "대개 100~200km, 붉은빛은 200km 위",
+    "잘 보이는 곳": "남극과 북극을 고리처럼 두른 지역",
+    "이름의 뜻": "라틴어로 새벽",
+    "가장 컸던 사건": "1859년 9월 1~2일 캐링턴 사건",
+    "고려 기록": "232건으로 헤아린 연구가 있음",
+    "최근 우리나라": "2024년 5월 12일 새벽 강원 화천에서 촬영"
+   },
+   "tags": [
+    "하늘",
+    "태양",
+    "우주날씨",
+    "고려",
+    "고천문"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "미국 항공우주국: Auroras",
+     "url": "https://science.nasa.gov/sun/auroras"
+    },
+    {
+     "name": "미국 해양대기청 NESDIS: What Was the Carrington Event?",
+     "url": "https://www.nesdis.noaa.gov/about/k-12-education/space-weather/what-was-the-carrington-event"
+    },
+    {
+     "name": "이데일리: 우리나라에서도 오로라 관측(2024-05-13)",
+     "url": "https://v.daum.net/v/20240513143330827"
+    },
+    {
+     "name": "한국천문연구원: 고천문기록 검색(1101년)",
+     "url": "https://astro.kasi.re.kr/kor/almanac/pageView/6472?cPage=2396"
+    },
+    {
+     "name": "러더퍼드 애플턴 연구소(Yau 등, 1995): 동아시아 오로라 기록 목록, 기원전 193~1770년",
+     "url": "https://www.ngdc.noaa.gov/stp/space-weather/aurora-airglow/RAL-TR-95-073.pdf"
+    },
+    {
+     "name": "천문학논총(양홍진 · 박창범 · 박명구, 1998): 고려시대 흑점과 오로라 기록에 보이는 태양 활동 주기",
+     "url": "https://koreascience.kr/article/JAKO199802637707212.page?lang=en"
+    },
+    {
+     "name": "HISTORY: A Perfect Solar Superstorm, The 1859 Carrington Event",
+     "url": "https://www.history.com/articles/a-perfect-solar-superstorm-the-1859-carrington-event"
+    },
+    {
+     "name": "YTN: 우리나라에 오로라가?(2024-05-13)",
+     "url": "https://www.ytn.co.kr/_ln/0108_202405131925448073"
+    }
+   ]
+  },
+  {
+   "title": "윌슨 벤틀리",
+   "names": [
+    "윌슨 벤틀리",
+    "벤틀리"
+   ],
+   "url": "https://weatherwiki.vercel.app/wilson-bentley",
+   "markdown": "https://weatherwiki.vercel.app/wilson-bentley.md",
+   "category": "인물",
+   "region": "북아메리카",
+   "place": "미국 버몬트주 제리코",
+   "geo": [
+    44.5,
+    -72.99
+   ],
+   "summary": "윌슨 벤틀리(Wilson Bentley)는 미국 버몬트주 제리코의 농부다. 1885년 1월 15일 현미경을 단 사진기로 눈 결정을 찍었으며, 기네스 세계 기록은 이것을 눈 결정 하나를 담은 첫 사진으로 꼽는다. 1931년 세상을 떠날 때까지 5,000장이 넘는 눈 결정 사진을 남겼다.",
+   "facts": {
+    "누구": "윌슨 앨윈 벤틀리(Wilson Alwyn Bentley, 1865~1931). 농부",
+    "별명": "눈송이 벤틀리, 눈송이 사나이",
+    "어디": "미국 버몬트주 제리코",
+    "첫 사진": "1885년 1월 15일",
+    "도구": "현미경을 단 주름상자 사진기 한 대",
+    "책": "1931년 11월 『눈 결정(Snow Crystals)』"
+   },
+   "tags": [
+    "눈 결정",
+    "사진",
+    "버몬트",
+    "빗방울",
+    "현미경"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "기네스 세계 기록, 눈 결정을 찍은 첫 사진",
+     "url": "https://www.guinnessworldrecords.com/world-records/606626-first-photograph-of-a-snowflake"
+    },
+    {
+     "name": "퍼블릭 도메인 리뷰, 버몬트의 눈송이 사나이(2011)",
+     "url": "https://publicdomainreview.org/2011/02/14/the-snowflake-man-of-vermont/"
+    },
+    {
+     "name": "WBUR, 눈송이 사나이의 사진(2022)",
+     "url": "https://www.wbur.org/news/2022/02/25/snowflake-man-photographs-wilson-bentley"
+    },
+    {
+     "name": "파퓰러 사이언스 먼슬리, 눈 결정 연구(1898년 5월, 원문)",
+     "url": "https://en.wikisource.org/wiki/Popular_Science_Monthly/Volume_53/May_1898/A_Study_of_Snow_Crystals"
+    },
+    {
+     "name": "레겐스부르크대학교 도서관, 윌슨 벤틀리",
+     "url": "https://www.uni-regensburg.de/bibliothek/ub/veranstaltungen/virtuelle-ausstellungen/schnee/kristalliner-schnee/wilson-bentley"
+    },
+    {
+     "name": "린다 홀 도서관, 윌슨 벤틀리",
+     "url": "https://www.lindahall.org/about/news/scientist-of-the-day/wilson-alwyn-bentley/"
+    }
+   ]
+  },
+  {
+   "title": "을축년 대홍수(1925)",
+   "names": [
+    "을축년 대홍수",
+    "을축년 홍수"
+   ],
+   "url": "https://weatherwiki.vercel.app/great-flood-1925",
+   "markdown": "https://weatherwiki.vercel.app/great-flood-1925.md",
+   "category": "역사",
+   "region": "한국",
+   "place": "한강 유역",
+   "geo": [
+    37.53,
+    127
+   ],
+   "summary": "을축년 대홍수는 1925년 7월부터 9월 사이 네 차례 이어진 큰 홍수다. 그해가 을축년이라 이렇게 부른다. 특히 7월의 두 차례 홍수가 한강 일대를 휩쓸었다.",
+   "facts": {
+    "언제": "1925년 7월~9월, 가장 높았던 날은 7월 18일",
+    "한강 물 높이": "인도교 11.76m(38.82척)",
+    "서울": "4만 명이 집을 잃음",
+    "전국 사망자": "647명",
+    "집 피해": "유실 6,363호 · 붕괴 1만 7,045호 · 침수 4만 6,813호",
+    "피해액": "약 1억 300만 원, 총독부 한 해 예산의 58%"
+   },
+   "tags": [
+    "홍수",
+    "한강",
+    "서울",
+    "일제강점기"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "동아일보: 백년사진, 한강 인도교 수위(2026-07-25)",
+     "url": "https://v.daum.net/v/20260725130155749"
+    },
+    {
+     "name": "경기신문: 경기여지승람 39, 을축년 대홍수(2022-01-12)",
+     "url": "https://www.kgnews.co.kr/mobile/article.html?no=684777"
+    },
+    {
+     "name": "학술 논문: 을축년 대홍수와 괴산댐 월류의 재난관리 비교(2019)",
+     "url": "https://koreascience.kr/article/JAKO201909469054454.pdf"
+    },
+    {
+     "name": "한국민족문화대백과사전: 서울 풍납동 토성",
+     "url": "https://encykorea.aks.ac.kr/Article/E0005300"
+    },
+    {
+     "name": "매일신문: 9월 태풍 피해가 가장 심각(2006-09-17)",
+     "url": "https://www.imaeil.com/page/view/2006091719381612884"
+    }
+   ]
+  },
+  {
+   "title": "제트기류",
+   "names": [
+    "제트기류",
+    "오이시 와사부로",
+    "풍선폭탄"
+   ],
+   "url": "https://weatherwiki.vercel.app/jet-stream",
+   "markdown": "https://weatherwiki.vercel.app/jet-stream.md",
+   "category": "현상",
+   "region": "아시아",
+   "place": "일본 다테노 고층기상대(지금의 쓰쿠바)",
+   "geo": [
+    36.06,
+    140.13
+   ],
+   "summary": "제트기류는 땅에서 8~11km 높이의 하늘을 서쪽에서 동쪽으로 흐르는 좁고 센 바람이다. 강처럼 곧게 흐르기도 하고 뱀처럼 구불거리기도 하면서, 그 아래 고기압과 저기압의 길을 이끈다. 여객기가 다니는 높이와 비슷해 비행시간과 연료에도 바로 영향을 준다.",
+   "facts": {
+    "무엇": "중위도 하늘 8~11km 높이를 서쪽에서 동쪽으로 흐르는 좁고 센 바람",
+    "까닭": "적도 쪽과 극 쪽의 온도 차이",
+    "센 계절": "겨울",
+    "일찍 잰 사람": "오이시 와사부로 · 일본 다테노 고층기상대",
+    "영어 이름": "jet stream · 시카고대의 로스비가 붙인 것으로 전함",
+    "여객기에 분 바람": "최고 시속 418km · 2020년 2월 북대서양"
+   },
+   "tags": [
+    "바람",
+    "항공",
+    "일본",
+    "제2차 세계대전",
+    "발견"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "영국 기상청: What is the jet stream?",
+     "url": "https://www.metoffice.gov.uk/weather/learn-about/weather/types-of-weather/wind/what-is-the-jet-stream"
+    },
+    {
+     "name": "미국기상학회지(Lewis, 2003): Ooishi’s Observation Viewed in the Context of Jet Stream Discovery",
+     "url": "https://www.aos.wisc.edu/~aos610/HW2_Lewis_BAMS_Ooishi.pdf"
+    },
+    {
+     "name": "HISTORY: Japan’s Killer WWII Balloons",
+     "url": "https://www.history.com/articles/japans-killer-wwii-balloons"
+    },
+    {
+     "name": "기네스 세계기록: Fastest subsonic transatlantic commercial flight",
+     "url": "https://guinnessworldrecords.com/world-records/601621-fastest-subsonic-transatlantic-commercial-flight"
+    },
+    {
+     "name": "Pan Am Historical Foundation: Riding the Jetstream",
+     "url": "https://www.panam.org/golden-age/riding-the-jetstream"
+    },
+    {
+     "name": "The Conversation(케빈 해밀턴): How a volcano and flaming red sunsets led an amateur scientist to discover jet streams",
+     "url": "https://theconversation.com/how-a-volcano-and-flaming-red-sunsets-led-an-amateur-scientist-in-hawaii-to-discover-jet-streams-164299"
+    }
+   ]
+  },
+  {
+   "title": "측우기",
+   "names": [
+    "측우기"
+   ],
+   "url": "https://weatherwiki.vercel.app/cheugugi",
+   "markdown": "https://weatherwiki.vercel.app/cheugugi.md",
+   "category": "역사",
+   "region": "한국",
+   "place": "서울 경복궁",
+   "geo": [
+    37.58,
+    126.98
+   ],
+   "summary": "측우기(測雨器)는 조선에서 비가 온 양을 재던 원통 모양의 쇠그릇이다. 1441년 세자(훗날의 문종)가 그릇에 빗물을 받아 재는 시험을 했고, 1442년에 크기와 재는 방법을 정해 온 나라에 내려보냈다.",
+   "facts": {
+    "시험": "1441년 음력 4월 29일, 『세종실록』",
+    "제도 확정": "1442년 음력 5월 8일(양력 6월 15일)",
+    "생각해 낸 사람": "세자 이향, 훗날의 문종",
+    "크기": "깊이 1자 5치(약 31cm) · 지름 7치(약 15cm)",
+    "재는 단위": "푼(약 2mm)",
+    "남아 있는 것": "공주 충청감영 측우기(1837년 제작 · 국보)"
+   },
+   "tags": [
+    "관측 기구",
+    "강수량",
+    "조선",
+    "문화유산"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "한국민족문화대백과사전: 측우기",
+     "url": "https://encykorea.aks.ac.kr/Article/E0058337"
+    },
+    {
+     "name": "한국민족문화대백과사전: 공주 충청감영 측우기",
+     "url": "https://encykorea.aks.ac.kr/Article/E0007902"
+    },
+    {
+     "name": "경향신문 이기환의 Hi-story: 측우기는 세자 문종의 작품(2023-03)",
+     "url": "https://v.daum.net/v/93UqfqsbJn"
+    },
+    {
+     "name": "내 손안에 서울: 국립기상박물관",
+     "url": "https://mediahub.seoul.go.kr/archives/2005364"
+    },
+    {
+     "name": "학술 논문: 서울 측우기 강수량 자료 연구(2012)",
+     "url": "https://koreascience.kr/article/JAKO201220360167597.pdf"
+    }
+   ]
+  },
+  {
+   "title": "카타툼보 번개",
+   "names": [
+    "카타툼보 번개",
+    "카타툼보",
+    "마라카이보"
+   ],
+   "url": "https://weatherwiki.vercel.app/catatumbo",
+   "markdown": "https://weatherwiki.vercel.app/catatumbo.md",
+   "category": "현상",
+   "region": "중남미",
+   "place": "베네수엘라 마라카이보 호수",
+   "geo": [
+    9.75,
+    -71.65
+   ],
+   "summary": "카타툼보 번개는 베네수엘라 북서쪽 마라카이보 호수에서, 특히 카타툼보강이 흘러드는 남서쪽 물가에서 밤마다 치는 번개를 말한다. 2016년 미국기상학회지에 실린 연구는 위성 자료 16년치를 분석해 이곳을 지구에서 번개가 가장 촘촘하게 치는 곳으로 꼽았다.",
+   "facts": {
+    "어디": "마라카이보 호수 남서쪽, 카타툼보강 어귀 둘레",
+    "얼마나": "한 해 1제곱킬로미터마다 232.52번 · 위성 16년 자료",
+    "며칠": "한 해 평균 297일",
+    "언제": "주로 한밤중에서 새벽",
+    "잦은 철": "8~11월, 1~2월에는 드묾",
+    "2위": "콩고민주공화국 카바레 부근 205.31번",
+    "별명": "마라카이보의 등대"
+   },
+   "tags": [
+    "번개",
+    "베네수엘라",
+    "호수",
+    "위성관측"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "미국기상학회지(Albrecht 등, 2016): Where Are the Lightning Hotspots on Earth?",
+     "url": "https://repository.library.noaa.gov/view/noaa/52453/noaa_52453_DS1.pdf"
+    },
+    {
+     "name": "Pesquisa FAPESP: The lightning capital",
+     "url": "https://revistapesquisa.fapesp.br/en/the-lightning-capital/"
+    },
+    {
+     "name": "Mental Floss: Facts about the Catatumbo Lightning",
+     "url": "https://www.mentalfloss.com/science/weather/catatumbo-lightning-storm-facts"
+    },
+    {
+     "name": "Ciencia(Falcón 등, 2000): 카타툼보강 번개의 대기전기 모형",
+     "url": "https://produccioncientifica.luz.edu.ve/index.php/ciencia/article/download/9042/9032"
+    },
+    {
+     "name": "에릭 키로가: 카타툼보 번개와 드레이크 이야기의 검증",
+     "url": "https://www.divulgameteo.es/archivos/articulos/meteoroteca/Catatumbo-Drake-Maracaibo-29.pdf"
+    },
+    {
+     "name": "미국 국립공원청: Sir Francis Drake",
+     "url": "https://www.nps.gov/people/sirfrancisdrake.htm"
+    },
+    {
+     "name": "인터프레스서비스: 가뭄으로 사라진 번개(2010-03-15)",
+     "url": "https://www.ipsnews.net/?p=124126"
+    },
+    {
+     "name": "뉴질랜드 헤럴드: Why is this the most lightning-struck place on Earth?",
+     "url": "https://nzherald.co.nz/travel/why-is-this-the-most-lightning-struck-place-on-earth/ZSHB7HMSVYWXKRWU7TLAWSKMXU"
+    },
+    {
+     "name": "컬럼비아대 국제기후사회연구소: World’s First Seasonal Lightning Forecast",
+     "url": "https://iri.columbia.edu/news/worlds-first-seasonal-lightning-forecast/"
+    }
+   ]
+  },
+  {
+   "title": "카트리나 2005",
+   "names": [
+    "카트리나",
+    "허리케인 카트리나"
+   ],
+   "url": "https://weatherwiki.vercel.app/katrina-2005",
+   "markdown": "https://weatherwiki.vercel.app/katrina-2005.md",
+   "category": "재해",
+   "region": "북아메리카",
+   "place": "미국 루이지애나주 뉴올리언스와 멕시코만 해안",
+   "geo": [
+    29.95,
+    -90.07
+   ],
+   "summary": "카트리나(Katrina)는 2005년 8월 미국 멕시코만 해안을 덮친 허리케인이다. 8월 29일 아침 루이지애나주에 3등급 세력으로 상륙했다. 미시시피주 해안에는 약 8.5m의 폭풍해일이 닥쳤고, 뉴올리언스는 제방과 방벽이 무너져 도시의 약 80%가 물에 잠겼다.",
+   "facts": {
+    "언제": "2005년 8월 29일 루이지애나주 상륙",
+    "어디": "미국 멕시코만 해안. 루이지애나주와 미시시피주",
+    "가장 강했을 때": "최대풍속 시속 약 278km, 902hPa(8월 28일)",
+    "상륙 때": "최대풍속 시속 약 204km, 920hPa(3등급)",
+    "폭풍해일": "최고 약 8.5m(미시시피주 패스크리스천)",
+    "사망자": "1,392명(2023년 고친 집계). 전에는 1,800명 이상",
+    "물이 빠지기까지": "43일"
+   },
+   "tags": [
+    "허리케인",
+    "제방",
+    "예보",
+    "미국",
+    "2000년대"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "NHC Tropical Cyclone Report: Hurricane Katrina (2023년 1월 수정)",
+     "url": "https://www.nhc.noaa.gov/data/tcr/AL122005_Katrina.pdf"
+    },
+    {
+     "name": "NWS Service Assessment: Hurricane Katrina (2006)",
+     "url": "https://www.weather.gov/media/publications/assessments/Katrina.pdf"
+    },
+    {
+     "name": "NBC News: Robert Ricks 인터뷰",
+     "url": "https://www.nbcnews.com/id/wbna9358447"
+    },
+    {
+     "name": "ASCE External Review Panel: What Went Wrong and Why (2007)",
+     "url": "https://biotech.law.lsu.edu/katrina/reports/ERPreport.pdf"
+    },
+    {
+     "name": "미국 하원 특별위원회 보고서: Evacuation (2006)",
+     "url": "https://biotech.law.lsu.edu/katrina/govdocs/109-377/evac.pdf"
+    },
+    {
+     "name": "Brunkard 외 (2008): Hurricane Katrina Deaths, Louisiana, 2005",
+     "url": "https://www.cambridge.org/core/journals/disaster-medicine-and-public-health-preparedness/article/hurricane-katrina-deaths-louisiana-2005/8A4BA6D478C4EB4C3308D7DD48DEB9AB"
+    },
+    {
+     "name": "NHC: Tropical Cyclone Naming History and Retired Names",
+     "url": "https://www.nhc.noaa.gov/aboutnames_history.shtml"
+    }
+   ]
+  },
+  {
+   "title": "크라카타우 1883",
+   "names": [
+    "크라카타우",
+    "크라카토아"
+   ],
+   "url": "https://weatherwiki.vercel.app/krakatoa-1883",
+   "markdown": "https://weatherwiki.vercel.app/krakatoa-1883.md",
+   "category": "재해",
+   "region": "아시아",
+   "place": "인도네시아 순다 해협",
+   "geo": [
+    -6.1,
+    105.42
+   ],
+   "summary": "크라카타우 1883년 분화는 인도네시아 자바와 수마트라 사이의 화산섬 크라카타우(Krakatau)가 일으킨 대폭발이다. 8월 26일에 시작해 27일 오전에 절정에 이르렀고, 섬 북쪽 3분의 2가 바다 밑으로 꺼졌다. 약 3만 6천 명이 숨졌다.",
+   "facts": {
+    "언제": "1883년 8월 26~27일. 가장 큰 폭발은 27일 오전 10시 2분",
+    "어디": "자바와 수마트라 사이 순다 해협",
+    "사망자": "약 3만 6천 명. 대부분 지진해일 때문",
+    "지진해일": "가장 높은 곳 약 41m",
+    "소리": "지구 표면의 13분의 1에서 들림",
+    "기압 파동": "세계 50여 관측소가 기록, 많게는 일곱 번",
+    "기후": "이듬해 세계 기온이 최대 0.5도쯤 내려감"
+   },
+   "tags": [
+    "화산",
+    "지진해일",
+    "인도네시아",
+    "노을",
+    "19세기"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "미국 해양대기청(NCEI): Historic Krakatau Eruption of 1883",
+     "url": "https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883"
+    },
+    {
+     "name": "영국 왕립학회: The Eruption of Krakatoa, and Subsequent Phenomena (1888)",
+     "url": "https://archive.org/stream/eruptionofkrakat00roya/eruptionofkrakat00roya_djvu.txt"
+    },
+    {
+     "name": "Acoustics Today 2010: Krakatoa and the Royal Society (Gabrielson)",
+     "url": "https://www.montana.edu/rmaher/eele217_sp12/krakatoa_sound_2010.pdf"
+    },
+    {
+     "name": "The Conversation: 화산과 노을로 제트기류를 찾은 하와이의 아마추어 과학자 (Hamilton)",
+     "url": "https://theconversation.com/how-a-volcano-and-flaming-red-sunsets-led-an-amateur-scientist-in-hawaii-to-discover-jet-streams-164299"
+    },
+    {
+     "name": "Science 2022 초록(OSTI): 훙가 분화의 대기 파동 (Matoza 외)",
+     "url": "https://www.osti.gov/biblio/1884764"
+    },
+    {
+     "name": "미국 국립과학재단: 통가 화산의 소리가 1만 km 밖에서 들리다",
+     "url": "https://www.nsf.gov/news/tonga-volcano-eruptions-echoes-heard-6200-miles-away"
+    },
+    {
+     "name": "오슬로대: 자개구름과 뭉크의 「절규」",
+     "url": "https://www.mn.uio.no/geo/english/research/news-and-events/news/from-the-archive/2017/mother-of-pearl-cloud-munch-scream.html"
+    },
+    {
+     "name": "미국기상학회보 2018: 「절규」의 하늘 (Prata 외)",
+     "url": "https://courses.seas.harvard.edu/climate/eli/Courses/global-change-debates/Sources/0-Intro-and-background-readings/more/Prata_BAMS2018-sky-in-Munch-THE-SCREAM.pdf"
+    },
+    {
+     "name": "NASA: 달이 파랗게 보이는 까닭",
+     "url": "https://science.nasa.gov/solar-system/moon/super-blue-moons-your-questions-answered/"
+    }
+   ]
+  },
+  {
+   "title": "태풍 루사와 강릉 870.5mm(2002)",
+   "names": [
+    "태풍 루사",
+    "루사"
+   ],
+   "url": "https://weatherwiki.vercel.app/rusa-gangneung-870mm",
+   "markdown": "https://weatherwiki.vercel.app/rusa-gangneung-870mm.md",
+   "category": "기록",
+   "region": "한국",
+   "place": "강원 강릉",
+   "geo": [
+    37.75,
+    128.89
+   ],
+   "summary": "태풍 루사(RUSA)는 2002년 8월 23일 괌 동북동쪽 바다에서 생겨 8월 31일 전남 고흥반도에 상륙한 그해 제15호 태풍이다. 상륙한 날 강릉에 내린 870.5mm는 우리나라 하루 강수량 1위 기록이다.",
+   "facts": {
+    "언제": "2002년 8월 31일",
+    "어디": "강원 강릉",
+    "하루 강수량": "870.5mm",
+    "태풍 전체 강수량": "강릉 898.0mm",
+    "상륙": "8월 31일 오후 3시 30분쯤, 전남 고흥반도",
+    "인명 피해": "사망 · 실종 246명(사망 209명, 실종 37명)",
+    "재산 피해": "5조 1,479억 원"
+   },
+   "tags": [
+    "태풍",
+    "집중호우",
+    "강원",
+    "2000년대"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "기상청 보도자료: 태풍별 강수 특성(2010-08-12)",
+     "url": "https://www.kma.go.kr/kma/flexer/html/press2/2010/08/12/ATC201008121839562_1409d524-9bdb-4cab-a7bc-c5ea6089b4bd.hwp.files/Sections1.html"
+    },
+    {
+     "name": "서울신문: 역대 태풍 사망자, 이재민, 재산피해(2022-09-05)",
+     "url": "https://www.seoul.co.kr/news/life/2022/09/05/20220905500037"
+    },
+    {
+     "name": "매일신문: 기록적인 역대급 태풍(2016-07-15)",
+     "url": "https://www.imaeil.com/page/view/2016071522531139290"
+    },
+    {
+     "name": "기상청: 태풍백서(2025)",
+     "url": "https://www.kma.go.kr/download_01/typhoon/typwhitebook_2025.pdf"
+    },
+    {
+     "name": "기상청 보도자료: 2026년 여름철 기후 분석(2026-09-03)",
+     "url": "https://www.kma.go.kr/kma/flexer/html/press/2026/09/03/ATC202609031517582_d773a312-c6eb-45b3-8904-4e32dcbe8ce8.hwp.files/Sections1.html"
+    },
+    {
+     "name": "서울신문: 물에 잠긴 강릉(2002-09-02)",
+     "url": "https://m.seoul.co.kr/news/2002/09/02/20020902003002"
+    },
+    {
+     "name": "학술발표 논문: 지형을 고려한 강릉지역 태풍 루사 연구(김문현 외, 2006)",
+     "url": "https://koreascience.or.kr/article/CFKO200610912727563.pdf"
+    },
+    {
+     "name": "서울신문: 루사는 왜 기세를 잃지 않았나(2002-09-02)",
+     "url": "https://www.seoul.co.kr/news/2002/09/02/20020902003001"
+    },
+    {
+     "name": "연합뉴스: 제주를 지나간 태풍의 기록(2025-07-26)",
+     "url": "https://v.daum.net/v/20250726090311661"
+    }
+   ]
+  },
+  {
+   "title": "태풍 매미(2003)",
+   "names": [
+    "태풍 매미"
+   ],
+   "url": "https://weatherwiki.vercel.app/typhoon-maemi-2003",
+   "markdown": "https://weatherwiki.vercel.app/typhoon-maemi-2003.md",
+   "category": "재해",
+   "region": "한국",
+   "place": "제주 고산 · 경남 남해안",
+   "geo": [
+    33.29,
+    126.16
+   ],
+   "summary": "태풍 매미(MAEMI)는 2003년 9월 12일 제주를 스치고 경남 사천 부근에 상륙한 그해 제14호 태풍이다. 제주와 고산에서 최대순간풍속 초속 60.0m가 관측됐는데, 1904년 기상관측을 시작한 뒤 가장 센 바람이었다.",
+   "facts": {
+    "언제": "2003년 9월 12일~13일",
+    "바람": "최대순간풍속 초속 60m · 제주와 고산",
+    "상륙": "9월 12일 저녁 8시쯤, 경남 사천 부근",
+    "인명 피해": "사망 119명 · 실종 12명",
+    "이재민": "6만 1,844명",
+    "재산 피해": "4조 2,225억 원",
+    "가장 많은 하루 비": "경남 남해 410.0mm"
+   },
+   "tags": [
+    "태풍",
+    "강풍",
+    "해일",
+    "2000년대"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "연합뉴스: 제주를 지나간 태풍의 기록(2025-07-26)",
+     "url": "https://v.daum.net/v/20250726090311661"
+    },
+    {
+     "name": "서울신문: 역대 태풍 사망자, 이재민, 재산피해(2022-09-05)",
+     "url": "https://www.seoul.co.kr/news/life/2022/09/05/20220905500037"
+    },
+    {
+     "name": "매일신문: 기록적인 역대급 태풍(2016-07-15)",
+     "url": "https://www.imaeil.com/page/view/2016071522531139290"
+    },
+    {
+     "name": "기상청: 태풍백서(2025)",
+     "url": "https://www.kma.go.kr/download_01/typhoon/typwhitebook_2025.pdf"
+    },
+    {
+     "name": "경향신문: 부산항 크레인 잇단 파손(2003-09-13)",
+     "url": "https://www.khan.co.kr/article/200309132224031"
+    },
+    {
+     "name": "서울신문: 태풍에 할퀸 마산(2003-09-15)",
+     "url": "https://m.seoul.co.kr/news/2003/09/15/20030915004001"
+    },
+    {
+     "name": "한국정밀공학회 학술대회: 태풍과 컨테이너 크레인 파손(2006)",
+     "url": "https://koreascience.or.kr/article/CFKO200617054768283.pdf"
+    },
+    {
+     "name": "한국해양과학기술원: 태풍 매미에 의한 부산항 크레인 붕괴(영문 초록)",
+     "url": "https://sciwatch.kiost.ac.kr/handle/2020.kiost/31852"
+    }
+   ]
+  },
+  {
+   "title": "태풍 사라(1959)",
+   "names": [
+    "태풍 사라",
+    "사라호"
+   ],
+   "url": "https://weatherwiki.vercel.app/typhoon-sarah-1959",
+   "markdown": "https://weatherwiki.vercel.app/typhoon-sarah-1959.md",
+   "category": "재해",
+   "region": "한국",
+   "place": "한반도 남부",
+   "geo": [
+    35.18,
+    129.08
+   ],
+   "summary": "태풍 사라(SARAH)는 1959년 9월 17일 추석날 한반도 남부를 지나간 제14호 태풍이다. 849명이 숨지거나 실종됐고 37만 명이 넘는 이재민이 생겼다. 1951년 이후 우리나라에 영향을 준 태풍 가운데 인명 피해가 가장 크다.",
+   "facts": {
+    "언제": "1959년 9월 15일~18일, 17일 한반도 남부",
+    "인명 피해": "사망 · 실종 849명, 부상 2,533명",
+    "이재민": "37만 3,459명",
+    "가장 센 바람": "제주 최대순간풍속 초속 46.9m",
+    "가장 낮은 기압": "부산 951.5hPa",
+    "지나간 길": "사이판 부근 → 오키나와 → 한반도 남부 → 동해"
+   },
+   "tags": [
+    "태풍",
+    "추석",
+    "경상도",
+    "1950년대"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "민주화운동기념사업회 오픈아카이브: 1959년 사라호 태풍 피해",
+     "url": "https://archives.kdemo.or.kr/photo-archives/view/00755625"
+    },
+    {
+     "name": "매일신문: 기록적인 역대급 태풍(2016-07-15)",
+     "url": "https://www.imaeil.com/page/view/2016071522531139290"
+    },
+    {
+     "name": "서울신문: 힌남노와 역대 태풍 비교(2022-09-05)",
+     "url": "https://www.seoul.co.kr/news/life/2022/09/05/20220905500037"
+    },
+    {
+     "name": "국가기록원 기록으로 만나는 대한민국: 홍수와 태풍",
+     "url": "https://theme.archives.go.kr/next/koreaOfRecord/flood.do"
+    },
+    {
+     "name": "기상청: 태풍백서(2025)",
+     "url": "https://www.kma.go.kr/download_01/typhoon/typwhitebook_2025.pdf"
+    },
+    {
+     "name": "매일신문: 9월 태풍 피해가 가장 심각(2006-09-17)",
+     "url": "https://www.imaeil.com/page/view/2006091719381612884"
+    }
+   ]
+  },
+  {
+   "title": "태풍 팁 1979",
+   "names": [
+    "태풍 팁"
+   ],
+   "url": "https://weatherwiki.vercel.app/typhoon-tip-1979",
+   "markdown": "https://weatherwiki.vercel.app/typhoon-tip-1979.md",
+   "category": "기록",
+   "region": "아시아",
+   "place": "북서태평양과 일본",
+   "geo": [
+    16.7,
+    137.8
+   ],
+   "summary": "태풍 팁(Tip)은 1979년 10월 북서태평양에서 발달한 태풍이다. 10월 12일 미군 정찰기가 중심에서 870hPa을 쟀다. 세계기상기구(WMO)의 극값 기록에 바다 표면에서 잰 가장 낮은 기압으로 올라 있다.",
+   "facts": {
+    "언제": "1979년 10월 5일부터 19일까지(미군 태풍경보센터 경보 기준)",
+    "최저기압": "870hPa(10월 12일)",
+    "최대풍속": "초속 85m, 시속 약 306km(1분 평균)",
+    "크기": "지름 약 2,220km. 당시까지 관측된 가장 큰 열대저기압",
+    "상륙": "10월 19일 아침, 일본 와카야마현 시라하마 부근",
+    "일본 피해": "사망 110명, 행방불명 5명, 부상 543명",
+    "일본에서의 이름": "1979년 태풍 제20호"
+   },
+   "tags": [
+    "태풍",
+    "최저기압",
+    "일본",
+    "항공 관측",
+    "1970년대"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "JTWC: 1979 Annual Typhoon Report",
+     "url": "https://www.metoc.navy.mil/jtwc/products/atcr/1979atcr.pdf"
+    },
+    {
+     "name": "Weather Underground: Possible New World Record Lowest Barometric Pressure",
+     "url": "https://www.wunderground.com/cat6/possible-new-world-record-lowest-barometric-pressure-860-mb"
+    },
+    {
+     "name": "일본 기상청: 台風第20号 昭和54年10月10日～10月20日",
+     "url": "https://www.data.jma.go.jp/stats/data/bosai/report/1979/19791010/19791010.html"
+    },
+    {
+     "name": "Stars and Stripes: Camp Fuji fire (1979년 10월 21일 기사)",
+     "url": "https://stripes.com/history/2024-10-25/camp-fuji-fire-archives-1979-15593136.html"
+    },
+    {
+     "name": "Stars and Stripes: Camp Fuji remembers Marines killed in 1979 blaze (2018)",
+     "url": "https://www.stripes.com/theaters/asia_pacific/camp-fuji-remembers-marines-killed-in-1979-blaze-ignited-by-largest-typhoon-on-record-1.552496"
+    },
+    {
+     "name": "NHC Tropical Cyclone Report: Hurricane Patricia",
+     "url": "https://www.nhc.noaa.gov/data/tcr/EP202015_Patricia.pdf"
+    },
+    {
+     "name": "University of Rhode Island, Hurricanes: Science and Society: Typhoon Tip",
+     "url": "https://hurricanescience.org/history/storms/1970s/tip"
+    }
+   ]
+  },
+  {
+   "title": "태풍 힌남노(2022)",
+   "names": [
+    "태풍 힌남노",
+    "힌남노"
+   ],
+   "url": "https://weatherwiki.vercel.app/typhoon-hinnamnor-2022",
+   "markdown": "https://weatherwiki.vercel.app/typhoon-hinnamnor-2022.md",
+   "category": "재해",
+   "region": "한국",
+   "place": "경북 포항",
+   "geo": [
+    35.98,
+    129.4
+   ],
+   "summary": "태풍 힌남노(HINNAMNOR)는 2022년 9월 6일 새벽 경남 거제에 상륙해 부산과 경북을 지나 두 시간 남짓 만에 동해로 빠져나간 그해 제11호 태풍이다. 상륙할 때 중심기압은 약 955hPa로 사라와 매미에 견줄 만했다.",
+   "facts": {
+    "언제": "2022년 9월 6일",
+    "상륙": "새벽 4시 50분 거제 동쪽",
+    "어디": "피해는 경북 포항에 집중",
+    "포항에 내린 비": "9월 6일 하루 342.4mm",
+    "인명 피해": "전국 11명(사망 · 실종), 이 가운데 한 아파트 지하주차장에서 주민 7명 사망",
+    "제철소": "침수 135일 만에 복구",
+    "그 뒤의 이름": "옹망"
+   },
+   "tags": [
+    "태풍",
+    "하천 범람",
+    "경북",
+    "2020년대"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "세계일보: 힌남노 때 7명 숨진 포항 냉천 일대(2026-06-15)",
+     "url": "https://www.segye.com/newsView/20260615517936"
+    },
+    {
+     "name": "경향신문: 포항 피해 현장(2022-09-06)",
+     "url": "https://www.khan.co.kr/article/202209062058025"
+    },
+    {
+     "name": "CEO스코어데일리: 포항제철소 복구(2023-03-26)",
+     "url": "https://www.ceoscoredaily.com/page/view/2023032615233929479"
+    },
+    {
+     "name": "기상청: 태풍백서(2025)",
+     "url": "https://www.kma.go.kr/download_01/typhoon/typwhitebook_2025.pdf"
+    },
+    {
+     "name": "매일신문: 냉천 범람을 둘러싼 주장들(2022-09-15)",
+     "url": "https://www.imaeil.com/page/view/2022091511010507917"
+    },
+    {
+     "name": "학술발표 논문: 포항 신광천과 냉천 중류의 하도 변화(2023)",
+     "url": "https://koreascience.kr/article/CFKO202323654223658.pdf"
+    },
+    {
+     "name": "세계일보: 폭우 감당 못한 펌프장(2022-09-07)",
+     "url": "https://www.segye.com/newsView/20220907528469"
+    },
+    {
+     "name": "기상청 보도자료: 태풍 이름 변경(2024-05-14)",
+     "url": "https://www.kma.go.kr/kma/flexer/html/press/2024/05/14/ATC202405140728311_2b271972-7c3b-4543-bef4-b826910f419c.hwp.files/Sections1.html"
+    },
+    {
+     "name": "매일신문: 국정감사의 냉천 책임 공방(2022-10-04)",
+     "url": "https://www.imaeil.com/page/view/2022100418120181692"
+    }
+   ]
+  },
+  {
+   "title": "태풍의 이름",
+   "names": [
+    "태풍의 이름",
+    "태풍 이름",
+    "태풍위원회"
+   ],
+   "url": "https://weatherwiki.vercel.app/typhoon-names",
+   "markdown": "https://weatherwiki.vercel.app/typhoon-names.md",
+   "category": "현상",
+   "region": "아시아",
+   "place": "북서태평양",
+   "geo": null,
+   "summary": "태풍의 이름은 아시아와 태평양의 14개 회원국이 모인 태풍위원회가 정한다. 회원국이 열 개씩 낸 140개를 28개씩 다섯 조로 나누어 차례대로 쓴다. 한 해에 태풍이 스물다섯 개쯤 생기므로 4~5년이면 한 바퀴를 돈다.",
+   "facts": {
+    "이름을 정하는 곳": "태풍위원회(14개 회원국)",
+    "지금 방식": "2000년부터 · 10개씩 140개",
+    "한글 이름": "20개(남한 10개 · 북한 10개)",
+    "한 바퀴 도는 데": "4~5년",
+    "지워지는 까닭": "큰 피해를 남겼거나 뜻이 알맞지 않을 때",
+    "태풍이라 부르는 바람": "중심 최대풍속 초속 17m 이상"
+   },
+   "tags": [
+    "태풍",
+    "이름",
+    "태풍위원회",
+    "한글"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "기상청 보도자료: 태풍 이름 변경(2024-05-14)",
+     "url": "https://www.kma.go.kr/kma/flexer/html/press/2024/05/14/ATC202405140728311_2b271972-7c3b-4543-bef4-b826910f419c.hwp.files/Sections1.html"
+    },
+    {
+     "name": "기상청 날씨누리: 태풍의 정의",
+     "url": "https://www.weather.go.kr/w/typhoon/basic/info1.do"
+    },
+    {
+     "name": "기상청: 태풍백서(2025)",
+     "url": "https://www.kma.go.kr/download_01/typhoon/typwhitebook_2025.pdf"
+    },
+    {
+     "name": "세계기상기구: 열대저기압의 이름(영문)",
+     "url": "https://wmo.int/content/tropical-cyclone-naming"
+    },
+    {
+     "name": "홍콩천문대: 2026년의 새 태풍 이름(영문, 2026-06-08)",
+     "url": "https://www.hko.gov.hk/en/Press-Releases/110611/New-names-for-tropical-cyclones-in-2026"
+    },
+    {
+     "name": "홍콩천문대: 2026년 태풍 이름 목록(영문)",
+     "url": "https://www.hko.gov.hk/en/informtc/sound/tcname2026e.html"
+    },
+    {
+     "name": "기상청 보도자료: 제58차 태풍위원회 총회(2026-03-10)",
+     "url": "https://www.kma.go.kr/kma/flexer/html/press/2026/03/10/ATC202603101343371_4a0b6d03-aa26-4164-9ca6-54ef5ff7951a.hwp.files/Sections1.html"
+    },
+    {
+     "name": "매일신문: 기록적인 역대급 태풍(2016-07-15)",
+     "url": "https://www.imaeil.com/page/view/2016071522531139290"
+    }
+   ]
+  },
+  {
+   "title": "템스강 서리 장터",
+   "names": [
+    "템스강 서리 장터",
+    "서리 장터",
+    "프로스트 페어"
+   ],
+   "url": "https://weatherwiki.vercel.app/thames-frost-fair",
+   "markdown": "https://weatherwiki.vercel.app/thames-frost-fair.md",
+   "category": "역사",
+   "region": "유럽",
+   "place": "영국 런던 템스강",
+   "geo": [
+    51.508,
+    -0.098
+   ],
+   "summary": "서리 장터(frost fair)는 런던의 템스강이 꽁꽁 얼었을 때 얼음 위에 열린 장이다. 이 말이 처음 보이는 것은 1608년이고, 강이 얼었다는 기록 자체는 훨씬 앞까지 올라간다. 1607년부터 1814년까지 큰 장이 일곱 번 섰다.",
+   "facts": {
+    "어디": "런던 템스강, 런던교와 블랙프라이어스교 사이",
+    "이름이 처음 쓰인 때": "1608년",
+    "마지막 장터": "1814년 2월 1~5일",
+    "얼게 한 것": "심한 추위와 물길을 막은 옛 런던교",
+    "사라진 까닭": "옛 런던교 철거와 강둑 공사로 물살이 빨라짐",
+    "코끼리": "얼음 위를 걸었다는 말이 있으나 확인되지 않음"
+   },
+   "tags": [
+    "겨울",
+    "런던",
+    "소빙하기",
+    "19세기"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "윌리엄 앤드루스: Famous Frosts and Frost Fairs in Great Britain (1887)",
+     "url": "https://www.gutenberg.org/files/55375/55375-h/55375-h.htm"
+    },
+    {
+     "name": "Climate Lab Book: Frost fairs and the Little Ice Age",
+     "url": "https://www.climate-lab-book.ac.uk/2017/frost-fairs-and-the-little-ice-age/"
+    },
+    {
+     "name": "Astronomy & Geophysics 2017: Frost fairs, sunspots and the Little Ice Age (Lockwood 외)",
+     "url": "https://centaur.reading.ac.uk/69443/1/AandG_MMandLIA_redacted.pdf"
+    },
+    {
+     "name": "EurekAlert(영국왕립천문학회): 서리 장터와 소빙하기",
+     "url": "https://www.eurekalert.org/news-releases/655238"
+    },
+    {
+     "name": "그리니치 왕립박물관: The Fair on the Thames, 1814년 2월 4일",
+     "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-149855"
+    },
+    {
+     "name": "Historic UK: The Thames Frost Fairs",
+     "url": "https://www.historic-uk.com/HistoryUK/HistoryofEngland/The-Thames-Frost-Fairs/"
+    },
+    {
+     "name": "Regency History: The Frost Fair of 1814",
+     "url": "https://www.regencyhistory.net/2020/05/the-frost-fair-of-1814.html"
+    }
+   ]
+  },
+  {
+   "title": "트라이스테이트 토네이도 1925",
+   "names": [
+    "트라이스테이트 토네이도"
+   ],
+   "url": "https://weatherwiki.vercel.app/tri-state-tornado-1925",
+   "markdown": "https://weatherwiki.vercel.app/tri-state-tornado-1925.md",
+   "category": "재해",
+   "region": "북아메리카",
+   "place": "미국 미주리·일리노이·인디애나주",
+   "geo": [
+    37.76,
+    -89.34
+   ],
+   "summary": "트라이스테이트 토네이도(Tri-State Tornado)는 1925년 3월 18일 미국 중부의 세 개 주를 가로지른 토네이도다. 약 3시간 반 동안 미주리주에서 일리노이주를 지나 인디애나주까지 달리며 695명의 목숨을 앗아갔다. 공식 경로는 약 352km다. 이름은 '세 개 주의 토네이도'라는 뜻이다.",
+   "facts": {
+    "언제": "1925년 3월 18일 오후 1시쯤부터 4시 30분쯤까지",
+    "어디": "미국 미주리주, 일리노이주, 인디애나주",
+    "공식 경로": "약 352km(219마일)",
+    "평균 속도": "시속 약 100km, 가장 빠를 때 117km",
+    "평균 폭": "약 1.2km",
+    "사망자": "695명. 미국에서 가장 많은 인명을 앗아간 토네이도",
+    "강도": "F5로 추정(뒤에 매긴 등급)"
+   },
+   "tags": [
+    "토네이도",
+    "예보",
+    "미국",
+    "1920년대"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "NWS Paducah: 1925 Tri-State Tornado",
+     "url": "https://www.weather.gov/pah/1925Tornado"
+    },
+    {
+     "name": "NWS Heritage: The Tri-State Tornado of 1925",
+     "url": "https://vlab.noaa.gov/web/nws-heritage/-/the-tri-state-tornado-of-1925"
+    },
+    {
+     "name": "American Heritage: The Great Tri-State Tornado",
+     "url": "https://americanheritage.com/great-tri-state-tornado"
+    },
+    {
+     "name": "NOAA Storm Prediction Center: The Online Tornado FAQ",
+     "url": "https://www.spc.noaa.gov/faq/tornado/"
+    },
+    {
+     "name": "NOAA Storm Prediction Center: Early Severe Weather Forecast Efforts",
+     "url": "https://www.spc.noaa.gov/history/early.html"
+    },
+    {
+     "name": "Corfidi (1999): The Birth and Early Years of the Storm Prediction Center",
+     "url": "https://training.weather.gov/wdtd/courses/woc/severe/severe-weather-op/SPC-forecast-prod/story_content/external_files/birthspc.pdf"
+    },
+    {
+     "name": "NOAA NSSL: Scientists re-visit the Tri-State Tornado (2013)",
+     "url": "https://inside.nssl.noaa.gov/nsslnews/2013/05/scientists-re-visit-the-tri-state-tornado/"
+    },
+    {
+     "name": "UN News: WMO 날씨 재해 사망 기록 (2017)",
+     "url": "https://news.un.org/en/story/2017/05/557622"
+    }
+   ]
+  },
+  {
+   "title": "푄",
+   "names": [
+    "푄",
+    "치누크",
+    "높새바람",
+    "글라루스 대화재"
+   ],
+   "url": "https://weatherwiki.vercel.app/foehn",
+   "markdown": "https://weatherwiki.vercel.app/foehn.md",
+   "category": "현상",
+   "region": "세계 전체",
+   "place": "스위스 글라루스를 비롯한 알프스 골짜기",
+   "geo": [
+    47.04,
+    9.07
+   ],
+   "summary": "푄은 산맥을 넘은 바람이 반대편 비탈을 타고 내려오면서 따뜻하고 메마르게 바뀌는 현상, 또는 그 바람을 말한다. 본디 알프스에서 부르던 이름(Föhn)이 세계 공통의 말이 됐다. 북아메리카 로키산맥의 치누크, 남아메리카 안데스산맥의 손다도 같은 종류다.",
+   "facts": {
+    "무엇": "산을 넘어 내려오며 따뜻하고 메마르게 바뀐 바람",
+    "부르는 이름": "알프스 푄 · 로키산맥 치누크 · 안데스 손다",
+    "세기": "스위스 알트도르프에서 한 해 최고 시속 100~140km",
+    "습도": "보통 30~40%, 심하면 10~20%",
+    "2분 만에": "영하 20도에서 영상 7도로 · 1943년 1월 22일 미국 스피어피시",
+    "하루 만에": "영하 48도에서 영상 9도로 · 1972년 1월 미국 몬태나",
+    "우리나라": "높새바람이 불 때 영서 지방에서 일부 나타남"
+   },
+   "tags": [
+    "바람",
+    "산",
+    "알프스",
+    "높새바람",
+    "폭염"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "영국 기상청: Foehn effect",
+     "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/wind/foehn-effect"
+    },
+    {
+     "name": "한국민족문화대백과사전: 높새바람",
+     "url": "https://encykorea.aks.ac.kr/Article/E0013207"
+    },
+    {
+     "name": "미국 기상청 래피드시티: The Black Hills Remarkable Temperature Change of January 22, 1943",
+     "url": "https://www.weather.gov/unr/1943-01-22"
+    },
+    {
+     "name": "스위스 기상청: Foehn",
+     "url": "https://www.meteoswiss.admin.ch/weather/weather-and-climate-from-a-to-z/foehn.html"
+    },
+    {
+     "name": "스위스 역사 사전: Glarus",
+     "url": "https://hls-dhs-dss.ch/articles/000766/2020-11-19/"
+    },
+    {
+     "name": "스위스 국립박물관: From Glarus to America",
+     "url": "https://blog.nationalmuseum.ch/en/2022/02/from-glarus-to-america/"
+    },
+    {
+     "name": "대기(김석환 · 이재규 · 김유진, 2021): 2018년 8월 1일 홍천에서의 기록적인 고온 사례에 영향을 준 푄 바람",
+     "url": "https://koreascience.or.kr/article/JAKO202119559737490.page?lang=ko"
+    },
+    {
+     "name": "미국신경학회 발표(ScienceDaily, 2000): 치누크와 편두통",
+     "url": "https://www.sciencedaily.com/releases/2000/01/000125052856.htm"
+    },
+    {
+     "name": "캘거리대(2025): Chinook winds and migraine attack onset in children and adolescents",
+     "url": "https://cumming.ucalgary.ca/sites/default/files/teams/82/communications/Chinook%20winds%20and%20migraine%20attack%20onset%20in%20children%20and%20adolescents-%20A%20prospective%20longitudinal%20clinical%20cohort%20study.pdf"
+    },
+    {
+     "name": "독일 공영방송 ZDF: 머리 말리개 푄의 역사",
+     "url": "https://www.zdfheute.de/panorama/foehn-haare-retro-100.html"
+    },
+    {
+     "name": "아이리시 타임스: Suffering the effects of a warm, dry wind",
+     "url": "https://www.irishtimes.com/news/suffering-the-effects-of-a-warm-dry-wind-1.241059"
+    }
+   ]
+  },
+  {
+   "title": "후지타 데쓰야",
+   "names": [
+    "후지타 데쓰야",
+    "후지타 등급",
+    "다운버스트",
+    "마이크로버스트"
+   ],
+   "url": "https://weatherwiki.vercel.app/fujita",
+   "markdown": "https://weatherwiki.vercel.app/fujita.md",
+   "category": "인물",
+   "region": "북아메리카",
+   "place": "미국 시카고",
+   "geo": [
+    41.79,
+    -87.6
+   ],
+   "summary": "후지타 데쓰야(藤田哲也)는 일본에서 태어나 미국 시카고대학교에서 일한 기상학자다. 미국 이름은 시어도어 후지타(Theodore Fujita)다. 토네이도가 남긴 피해를 보고 세기를 매기는 후지타 등급(F 등급)을 1971년에 내놓았다.",
+   "facts": {
+    "누구": "후지타 데쓰야(藤田哲也, 1920~1998). 일본 태생 미국 기상학자",
+    "별명": "미스터 토네이도, 토네이도 박사",
+    "일한 곳": "시카고대학교(1953년부터)",
+    "만든 것": "1971년 토네이도 강도 등급(F 등급)",
+    "찾아낸 것": "다운버스트와 마이크로버스트",
+    "처음 토네이도를 본 날": "1982년 6월 12일, 미국 덴버 근처",
+    "뒤를 이은 것": "2007년부터 개량 후지타 등급(EF 등급)"
+   },
+   "tags": [
+    "토네이도",
+    "다운버스트",
+    "항공 안전",
+    "후지타 등급",
+    "시카고대"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "시카고대학교 뉴스, 후지타가 바꾼 토네이도 지식",
+     "url": "https://news.uchicago.edu/story/how-one-scientist-reshaped-what-we-know-about-tornadoes"
+    },
+    {
+     "name": "시카고대학교 매거진, 후지타 데쓰야",
+     "url": "https://mag.uchicago.edu/science-medicine/singing-pine-trees-are-stormy-winds"
+    },
+    {
+     "name": "과학인명사전(Encyclopedia.com), 후지타",
+     "url": "https://encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/fujita-tetsuya-theodore"
+    },
+    {
+     "name": "시카고대학교, 후지타 등급 해설",
+     "url": "https://news.uchicago.edu/explainer/fujita-scale-explained"
+    },
+    {
+     "name": "미국 연방항공청, 이스턴항공 66편 사고의 교훈",
+     "url": "https://www.faa.gov/lessons_learned/transport_airplane/accidents/N8845E"
+    },
+    {
+     "name": "미국 항공우주국, 마이크로버스트와 바람 급변",
+     "url": "https://www.nasa.gov/topics/aeronautics/features/microburst-windshear.html"
+    },
+    {
+     "name": "미국 폭풍예측센터, F 등급에서 EF 등급으로",
+     "url": "https://www.spc.noaa.gov/efscale/"
+    },
+    {
+     "name": "미국 폭풍예측센터, F 등급 풍속에 대한 주의",
+     "url": "https://www.spc.noaa.gov/faq/tornado/f-scale.html"
+    },
+    {
+     "name": "미국 폭풍예측센터, EF 등급 풍속표",
+     "url": "https://www.spc.noaa.gov/efscale/ef-scale.html"
+    }
+   ]
+  }
+ ]
+}
