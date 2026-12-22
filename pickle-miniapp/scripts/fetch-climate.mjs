@@ -1,9 +1,11 @@
 // 월별 평년값(2015–2024) 생성: NASA POWER 일자료 → src/climate.json. 거의 바뀌지 않으므로 여행지를 추가할 때만 돌린다.
-import { writeFileSync } from "node:fs";
+// 이미 있는 곳은 건너뛴다. 전부 다시 받으려면 --all
+import { readFileSync, writeFileSync } from "node:fs";
 import { DESTINATIONS } from "../src/destinations.mjs";
 const RAIN_DAY_MM = 3; // 재분석 자료는 약한 비를 과하게 만들어 내므로 1mm 대신 3mm
-const out = {};
-const queue = [...DESTINATIONS];
+const file = new URL("../src/climate.json", import.meta.url);
+const out = process.argv.includes("--all") ? {} : JSON.parse(readFileSync(file, "utf8"));
+const queue = DESTINATIONS.filter((d) => !out[d.id]);
 async function one(d) {
   const u = `https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX,T2M_MIN,PRECTOTCORR&community=AG&longitude=${d.lon}&latitude=${d.lat}&start=20150101&end=20241231&format=JSON`;
   const r = await fetch(u, { signal: AbortSignal.timeout(40000) });
@@ -23,5 +25,5 @@ await Promise.all(Array.from({ length: 4 }, async () => {
   }
 }));
 const lines = DESTINATIONS.map((d) => `  "${d.id}": ${JSON.stringify(out[d.id])}`);
-writeFileSync(new URL("../src/climate.json", import.meta.url), `{\n${lines.join(",\n")}\n}\n`);
+writeFileSync(file, `{\n${lines.join(",\n")}\n}\n`);
 console.log(lines.length, "곳");

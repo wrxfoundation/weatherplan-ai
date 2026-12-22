@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { aggregate, addDays, bestMonths, climateAt, dayScore, findFilter, findPlaces, isDomestic, packing, tripDays, tripScore } from "../src/core.mjs";
+import { aggregate, addDays, bestMonths, climateAt, dayScore, findFilter, findPlaces, betterSeen, isDomestic, packing, seenNow, tripNews, tripPhase, tripDays, tripScore } from "../src/core.mjs";
 import { DESTINATIONS } from "../src/destinations.mjs";
 import { buildPart, PARTS, PART_SIZE } from "../src/digest.mjs";
 
@@ -98,21 +98,47 @@ const ids = (q) => findPlaces(CITIES, q).map((x) => x.p.id);
 test("도시 찾기: 사람들이 실제로 치는 말", () => {
   const first = { 오사카: "KIX", osaka: "KIX", 푸켓: "HKT", 호치민: "SGN", 싱가폴: "SIN", 타이페이: "TPE", 하와이: "HNL", 홋카이도: "CTS", 북경: "PEK", LA: "LAX", 라스베가스: "LAS", 벤쿠버: "YVR",
     오사까: "KIX", 후쿠오까: "FUK", 방콬: "BKK", ㅇㅅㅋ: "KIX", ㄷㄴ: "DAD", "다낭 날씨": "DAD", "오사카 여행": "KIX", LA여행: "LAX", "12월 도쿄": "NRT", "Bangkok weather": "BKK", HND: "NRT", 우붓: "DPS", "발리 우붓": "DPS",
-    다낭리조트: "DAD", 괌태교여행: "GUM", 포루투갈: "LIS", 바로셀로나: "BCN", 쿠알라룸프르: "KUL" };
+    보홀: "TAG", 빈: "VIE", 오스트리아: "VIE", 까오슝: "KHH", 장자제: "DYG", 라오스: "VTE", 독일: "FRA", 플로렌스: "FLR", 다낭리조트: "DAD", 괌태교여행: "GUM", 포루투갈: "LIS", 바로셀로나: "BCN", 쿠알라룸프르: "KUL" };
   for (const q in first) assert.equal(ids(q)[0], first[q], q);
   for (let i = 1; i <= 3; i++) for (const d of CITIES) assert.ok(ids(d.name.slice(0, i)).includes(d.id), d.name.slice(0, i));
   assert.equal(ids("옷")[0], "KIX"); // '오사'를 치는 중간
-  assert.deepEqual(ids("일본").sort(), ["CTS", "FUK", "KIX", "NGO", "NRT", "OKA"]);
+  assert.deepEqual(ids("일본").sort(), DESTINATIONS.filter((d) => d.country === "일본").map((d) => d.id).sort());
   assert.deepEqual(ids("일본여행").sort(), ids("일본").sort());
   assert.ok(ids("미국").includes("JFK") && ids("터키").includes("IST"));
 });
 test("도시 찾기: 대신 보여 주는 곳은 밝히고, 없는 곳은 없다고 한다", () => {
   assert.deepEqual(findPlaces(CITIES, "교토").map((x) => [x.p.id, x.near]), [["KIX", "교토"]]);
-  for (const q of ["바르샤바", "카이로", "비엔나", "마드리드", "가오슝", "시애틀", "퍼스", "제주", "서울", "asdf", "ㅋㅋㅋ", "", " "]) assert.deepEqual(ids(q), [], q);
+  for (const q of ["바르샤바", "카이로", "퍼스", "하코다테", "캄보디아", "이집트", "네팔", "스톡홀름", "제주", "서울", "asdf", "ㅋㅋㅋ", "", " "]) assert.deepEqual(ids(q), [], q);
   assert.ok(isDomestic("제주도 여행") && !isDomestic("제네바"));
   assert.equal(findFilter("유럽 여행").region, "eu");
   assert.equal(findFilter("따뜻한 곳").mood, "warm");
   assert.equal(findFilter("눈").mood, "snow");
   assert.equal(findFilter("비 안오는 곳").mood, "any");
   assert.equal(findFilter("카이로"), null);
+});
+
+test("내 여행: 남은 날과 여행 중", () => {
+  const t = { start: "2026-12-30", nights: 3 };
+  assert.deepEqual(tripPhase(t, "2026-12-22"), { left: 8 });
+  assert.deepEqual(tripPhase(t, "2026-12-30"), { left: 0, day: 1, last: false });
+  assert.deepEqual(tripPhase(t, "2027-01-02"), { left: 0, day: 4, last: true });
+  assert.equal(tripPhase(t, "2027-01-03"), null);
+});
+test("내 여행: 달라진 날씨 문장", () => {
+  const f = (max, c) => ({ max, c }), clim = { clim: true, max: 20, p: 30 };
+  const old = seenNow([f(20, 0), f(20, 1), f(20, 3)], "2026-12-22", 100);
+  const say = (days, t = 200) => tripNews(old, seenNow(days, "2026-12-24", t));
+  assert.equal(say([f(20, 3), f(20, 3), f(20, 3)]), "12월 22일에 봤을 때보다 비 오는 날이 2일 늘었어요.");
+  assert.equal(say([f(16, 0), f(16, 0), f(17, 0)]), "12월 22일에 봤을 때보다 비 오는 날이 1일 줄고 낮 기온이 4° 내려갔어요.");
+  assert.equal(say([f(20, 4), f(20, 0), f(20, 3)]), "12월 22일에 봤을 때보다 비나 눈 오는 날이 1일 늘었어요.");
+  assert.equal(say([f(23, 0), f(23, 0), f(23, 3)]), "12월 22일에 봤을 때보다 낮 기온이 3° 올랐어요.");
+  assert.equal(say([f(20, 0), f(21, 0), f(20, 3)]), "12월 22일에 봤을 때와 비슷해요.");
+  assert.equal(say([f(9, 3), f(9, 3), f(9, 3)], 50), ""); // 더 오래된 예보로는 바뀌었다고 하지 않는다
+  assert.equal(say([clim, clim, clim]), "");
+  const none = seenNow([clim, clim, clim], "2026-12-01", 100), all = seenNow([f(1, 0), f(1, 0), f(1, 0)], "2026-12-20", 200), some = seenNow([f(1, 0), clim, clim], "2026-12-18", 150);
+  assert.equal(tripNews(none, all), "이제 실제 예보로 보여 드려요.");
+  assert.match(tripNews(none, some), /실제 예보가 1일 치/);
+  assert.equal(betterSeen(none, some), some);
+  assert.equal(betterSeen(all, some), all);
+  assert.equal(tripNews(null, all), "");
 });

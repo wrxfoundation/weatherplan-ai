@@ -150,6 +150,33 @@ export function packing(days) {
   return out;
 }
 
+/* ---- 내 여행 ---- */
+const daysBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
+// 떠나기 전이면 left(남은 날), 여행 중이면 day(며칠째). 끝난 여행은 null
+export function tripPhase(t, today) {
+  const left = daysBetween(today, t.start), day = 1 - left;
+  return left > 0 ? { left } : day <= t.nights + 1 ? { left: 0, day, last: day === t.nights + 1 } : null;
+}
+// 나중에 견줄 수 있게 지금 본 날씨를 줄여 둔다. 평년값뿐인 날은 null. t는 예보 시각(초)
+export const seenNow = (days, on, t) => ({ on, t: t || 0, x: days.map((d) => (d.clim ? null : [Math.round(d.max), d.c])) });
+// 예보가 나온 날이 늘었으면 기준을 새로 잡는다
+export const betterSeen = (old, now) => (!old || (now.t >= old.t && now.x.filter(Boolean).length > old.x.filter(Boolean).length) ? now : old);
+// 지난번에 본 날씨와 달라진 점 한 문장. 지금 예보가 그때보다 오래된 것이면 아무 말도 하지 않는다
+export function tripNews(old, now) {
+  if (!old || now.t < old.t || old.x.length !== now.x.length) return "";
+  const had = old.x.filter(Boolean).length, have = now.x.filter(Boolean).length;
+  if (!had && have) return have === now.x.length ? "이제 실제 예보로 보여 드려요." : "실제 예보가 " + have + "일 치 나왔어요. 나머지는 평년 날씨예요.";
+  const both = now.x.map((n, i) => [old.x[i], n]).filter(([a, b]) => a && b);
+  if (!both.length || now.t === old.t) return "";
+  const wet = both.reduce((a, [o, n]) => a + (n[1] >= 3) - (o[1] >= 3), 0);
+  const temp = Math.round(both.reduce((a, [o, n]) => a + n[0] - o[0], 0) / both.length);
+  const what = both.some(([o, n]) => o[1] === 4 || n[1] === 4) ? "비나 눈 오는 날이 " : "비 오는 날이 ";
+  const when = +old.on.slice(5, 7) + "월 " + +old.on.slice(8) + "일에 봤을 때";
+  const a = wet && what + Math.abs(wet) + "일 " + (wet > 0 ? "늘" : "줄"), b = Math.abs(temp) >= 2 && "낮 기온이 " + Math.abs(temp) + "° " + (temp > 0 ? "올랐어요" : "내려갔어요");
+  if (!a && !b) return when + "와 비슷해요.";
+  return when + "보다 " + (a && b ? a + "고 " + b : a ? a + "었어요" : b) + ".";
+}
+
 /* ---- 도시 찾기 ---- */
 const CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ", JUNG = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ";
 const JONG = ["", ..."ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ"];

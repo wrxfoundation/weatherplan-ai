@@ -1,6 +1,6 @@
 # 어디맑음 — 피클 미니앱
 
-여행 날짜를 넣으면 그 기간에 날씨 좋은 해외 여행지 55곳을 순위로 보여 준다.
+여행 날짜를 넣으면 그 기간에 날씨 좋은 해외 여행지 80곳을 순위로 보여 준다.
 데이터는 자사 서비스 [WorldWeather Live](https://worldweatherlive.io/?lang=ko)(웰비안랩스·케이웨더) 공개 API다.
 
 - 웹: `https://weatherplan-ai.vercel.app/pickle/index.html`
@@ -8,7 +8,7 @@
 
 ## 데이터가 오는 순서
 
-1. **실시간 예보**: `app.py` → `/api/travel-weather?part=0..6`(Vercel, 엣지 캐시 30분) → WorldWeather Live
+1. **실시간 예보**: `app.py` → `/api/travel-weather?part=0..10`(Vercel, 엣지 캐시 30분) → WorldWeather Live
 2. **앱에 담긴 예보**: 빌드할 때 넣은 15일 예보. 백엔드나 인터넷이 막힌 곳에서 4일 동안만 쓴다.
 3. **월별 평년값**: 예보가 없는 날짜(15일 이후)와 '언제 가면 좋은지'에 쓴다. NASA POWER 2015–2024.
 
@@ -42,11 +42,20 @@ python -m pytest pickle-miniapp/test              # flask, pytest 필요
 | | 설치판 (`index.html` + `app.py`) | 스토어판 (`index.html`만) |
 |---|---|---|
 | 예보 | 실시간 | 담긴 예보(4일까지) → 이후 평년값 |
-| 전 세계 도시 찾기 | 됨 | 안 됨 (55곳만) |
+| 전 세계 도시 찾기 | 됨 | 안 됨 (80곳만) |
 | 도시 화면 버튼 | 일정 부탁하기 | 실제 예보 물어보기, 일정 부탁하기 |
 
 스토어판 예보를 살리려면 제출 직전에 `build.mjs --refresh`를 돌린다.
 등록 정보는 `store.json`에 있고 `test/store.test.mjs`가 아래 규격을 검사한다.
+
+## 내 여행
+
+`localStorage`에 `eodi_trips`(최대 10개, 끝난 여행은 다음 저장 때 지워짐)와 `eodi_set`(고른 조건)을 둔다. 피클에서는 같은 미니앱을 쓰는 사람끼리 저장 공간을 나눠 쓰므로 함께 쓰는 앱이면 여행도 같이 보인다.
+달라진 날씨는 저장할 때 본 예보와 견준다. 새 예보를 받을 수 있는 설치판과 웹에서만 나오고, 스토어판에서는 D-day만 나온다.
+
+## 도시 늘리기
+
+`src/destinations.mjs` 맨 끝에 한 줄을 붙이고 `node scripts/fetch-climate.mjs`, `node scripts/build.mjs --refresh`를 돌린다. 묶음 수가 바뀌면 `app.py`의 `PARTS`도 고친다(테스트가 알려 준다).
 
 ## 도시 찾기
 

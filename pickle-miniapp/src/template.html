@@ -94,6 +94,11 @@ h3{font-size:18px;font-weight:650;line-height:1.4;letter-spacing:-.028em;text-wr
 .found small{display:block;color:var(--muted);font-size:14px;font-weight:400}
 .found button:last-child{border:0}
 .controls .ask{margin-top:12px}
+.side{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-content:start}
+#trips .found button:last-child{padding-bottom:0}
+.btn.keep{max-width:520px;margin-top:14px}
+.btn.glass{color:var(--pearl)}
+.hero .sub:empty{display:none}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:4px 20px}
 .chips::-webkit-scrollbar{display:none}
 .chips button{white-space:nowrap;min-height:44px;padding:0 16px;border-radius:99px;font-size:14px;font-weight:550;background:var(--surface);box-shadow:inset 0 0 0 1px var(--border)}
@@ -152,7 +157,7 @@ footer a{color:inherit;text-underline-offset:3px}
   .panel{padding:20px 18px 18px}
   .cols{grid-template-columns:348px minmax(0,1fr);gap:24px;padding-top:28px;align-items:start}
   .cols.city{grid-template-columns:minmax(0,1fr) 348px}
-  .controls{position:sticky;top:20px}
+  .side{position:sticky;top:20px;align-self:start}
   .list{padding:0}
   .chips{margin:0;padding:0 0 4px;flex-wrap:wrap;gap:6px}.chips button{padding:0 13px}
   .card{padding:24px}.rows{padding:0 24px}
@@ -186,6 +191,7 @@ footer a{color:inherit;text-underline-offset:3px}
 
 <main class="wrap">
   <div class="cols" id="home">
+    <div class="side">
     <section class="card controls" aria-label="여행 조건">
       <input class="search" id="q" type="search" placeholder="도시나 나라 찾기" aria-label="도시나 나라 찾기" autocomplete="off" enterkeyhint="search">
       <div class="found" id="found" aria-live="polite"></div>
@@ -195,6 +201,8 @@ footer a{color:inherit;text-underline-offset:3px}
       </div>
       <div class="seg" id="moods" role="group" aria-label="원하는 날씨"><i></i></div>
     </section>
+    <section class="card" id="trips" aria-label="저장한 여행" hidden></section>
+    </div>
     <div>
       <div class="chips" id="regions" role="group" aria-label="지역"></div>
       <section class="list">
@@ -228,7 +236,7 @@ footer a{color:inherit;text-underline-offset:3px}
 const DEST = /*DEST*/;
 const CLIMATE = /*CLIMATE*/;
 const SNAPSHOT = /*SNAPSHOT*/;
-const PARTS = /*PARTS*/;
+const PARTS = /*PARTS*/, PART_SIZE = /*PARTSIZE*/;
 const APP_URL = "https://weatherplan-ai.vercel.app/pickle/index.html";
 
 const $ = (id) => document.getElementById(id);
@@ -265,31 +273,55 @@ const init = window.initialData && typeof window.initialData === "object" ? wind
 const inPickle = !/(^|\.)(vercel\.app|kweather\.co\.kr)$|^localhost$/.test(location.hostname);
 const hasBackend = inPickle && !!(init && init.backend);
 const SNAPSHOT_DAYS = 4; // 앱에 담긴 예보가 이보다 오래되면 버리고 평년값을 쓴다
-const S = { data: {}, start: "", nights: 3, mood: "any", region: "all", all: false, open: null };
+const S = { data: {}, start: "", nights: 3, mood: "any", region: "all", all: false, open: null, trip: null };
+const cur = () => S.trip || S; // 저장한 여행을 연 동안에는 그 여행의 날짜로 본다
+
+/* ---- 기기에 남기는 것: 고른 조건과 내 여행 ---- */
+const MAX_TRIPS = 10;
+const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+const isDate = (d) => /^\d{4}-\d\d-\d\d$/.test(d || "") && !isNaN(Date.parse(d));
+const place = (id) => DEST.find((p) => p.id === id && p.region !== "ref");
+const goodTrip = (t) => t && place(t.id) && isDate(t.start) && t.nights >= 1 && t.nights <= 9 && tripPhase(t, today());
+const goodSeen = (v, t) => (v && isDate(v.on) && Array.isArray(v.x) && v.x.length === t.nights + 1 ? v : null);
+let trips = [];
+const loadTrips = () => {
+  const list = read("eodi_trips");
+  trips = (Array.isArray(list) ? list : []).filter(goodTrip).map((t) => ({ id: t.id, start: t.start, nights: t.nights, seen: goodSeen(t.seen, t) }))
+    .sort((a, b) => (a.start < b.start ? -1 : 1));
+};
+const firstSeen = {}; // 앱을 연 동안에는 처음 견준 기준을 그대로 써서 문구가 바뀌지 않게 한다
+const tripKey = (t) => t.id + t.start + t.nights;
+const setUp = () => write("eodi_set", { mood: S.mood, region: S.region, nights: S.nights, start: S.picked ? S.start : "" });
 
 function take(d) { // 도시마다 더 새로운 예보만 받아들인다
   for (const id in d || {}) if (d[id] && d[id].x && (!S.data[id] || d[id].t >= S.data[id].t)) S.data[id] = d[id];
 }
 
-/* ---- 첫 상태: 공유 링크 → 없으면 다가오는 금요일 3박 ---- */
+/* ---- 첫 상태: 공유 링크 → 지난번에 고른 조건 → 다가오는 금요일 3박 ---- */
 (function () {
   let q = new URLSearchParams();
   try { q = new URLSearchParams(location.search); } catch (e) {}
   const t = today();
   let d = addDays(t, 2);
   while (wd(d) !== "금") d = addDays(d, 1);
-  const want = q.get("d");
-  S.start = /^\d{4}-\d\d-\d\d$/.test(want || "") && !isNaN(Date.parse(want)) && want >= t ? want : d;
+  const old = read("eodi_set") || {}, want = q.get("d");
+  S.start = d;
+  if (isDate(old.start) && old.start >= t) { S.start = old.start; S.picked = true; }
+  if (old.nights >= 1 && old.nights <= 9) S.nights = Math.floor(old.nights);
+  if (Object.hasOwn(MOODS, old.mood || "")) S.mood = old.mood;
+  if (REGIONS.some((r) => r[0] === old.region)) S.region = old.region;
+  if (isDate(want) && want >= t) S.start = want;
   const n = parseInt(q.get("n"), 10);
   if (n >= 1 && n <= 9) S.nights = n;
   if (Object.hasOwn(MOODS, q.get("m") || "")) S.mood = q.get("m");
-  const c = DEST.find((p) => p.id === q.get("c") && p.region !== "ref");
-  if (c) S.open = c;
+  S.open = place(q.get("c")) || null;
+  loadTrips();
   for (const id in SNAPSHOT) if (Date.now() / 1000 - SNAPSHOT[id].t < SNAPSHOT_DAYS * 86400) S.data[id] = SNAPSHOT[id];
   if (init) take(init.d);
 })();
 
-const trip = (p) => tripDays(S.data[p.id] || p.entry, CLIMATE[p.id], S.start, S.nights);
+const trip = (p) => tripDays(S.data[p.id] || p.entry, CLIMATE[p.id], cur().start, cur().nights).filter((d) => d.date >= today());
 const grade = (s) => (s >= 80 ? ["g3", "아주 좋아요"] : s >= 62 ? ["g2", "좋아요"] : s >= 42 ? ["g1", "무난해요"] : ["g0", "아쉬워요"]);
 const climCond = (d) => (d.max <= 2 && d.p >= 30 ? 4 : d.p >= 45 ? 3 : d.p >= 22 ? 1 : 0);
 const cond = (d) => (d.clim ? climCond(d) : d.c);
@@ -302,12 +334,13 @@ function wetText(total, snow, wet) { // '중 3일은 눈, 1일은 비가 와요'
   return "중 " + (snow && wet ? snow + "일은 눈, " + wet + "일은 비가" : snow ? snow + "일은 눈이" : wet + "일은 비가") + " 와요";
 }
 function rain(days) { // [짧게, 문장]
-  const f = days.filter((d) => !d.clim), c = days.filter((d) => d.clim), long = S.nights + "박 " + (S.nights + 1) + "일";
+  const f = days.filter((d) => !d.clim), c = days.filter((d) => d.clim), c0 = cur(), long = days.length > c0.nights ? c0.nights + "박 " + (c0.nights + 1) + "일" : "남은 " + days.length + "일";
   if (f.length < days.length / 2) {
     const p = Math.round(c.reduce((a, d) => a + d.p, 0) / c.length), w = days.every((d) => d.max <= 2) ? "눈" : "비";
     return ["평년 " + w + " " + p + "%", "최근 10년, 이맘때 " + w + " 온 날은 " + p + "%예요."];
   }
   const r = f.filter((d) => d.c === 3).length, s = f.filter((d) => d.c === 4).length;
+  if (days.length === 1) return [r ? "비" : s ? "눈" : "비 없음", "오늘은 " + (r ? "비가 와요." : s ? "눈이 와요." : "비 소식이 없어요.")];
   if (!r && !s) return [S.mood === "snow" ? "눈 없음" : "비 없음", c.length ? "예보가 나온 날까지는 비 소식이 없어요." : long + " 내내 비 소식이 없어요."];
   return [[s && "눈 " + s + "일", r && "비 " + r + "일"].filter(Boolean).join(", "), long + " " + wetText(days.length, s, r) + "."];
 }
@@ -322,7 +355,7 @@ function scene(days, entry) {
   const count = [0, 0, 0, 0, 0];
   if (days.length) for (const d of days) count[cond(d)]++; else count[entry && entry.x.length ? entry.x[0][3] : 2]++;
   count[0] += count[1]; count[1] = 0;
-  const next = ARTS[count.indexOf(Math.max(...count))];
+  const next = ARTS[count.lastIndexOf(Math.max(...count))];
   if (next === art) return;
   const front = layer === "artA" ? "artB" : "artA";
   $(front).className = "art " + next + " on"; $(layer).classList.remove("on");
@@ -330,7 +363,7 @@ function scene(days, entry) {
 }
 
 function versus(days) {
-  const sd = tripDays(S.data.ICN, CLIMATE.ICN, S.start, S.nights), avg = (a) => a.reduce((x, d) => x + d.max, 0) / (a.length || 1);
+  const sd = tripDays(S.data.ICN, CLIMATE.ICN, days[0].date, days.length - 1), avg = (a) => a.reduce((x, d) => x + d.max, 0) / (a.length || 1);
   const diff = Math.round(avg(days) - avg(sd));
   return Math.abs(diff) < 2 ? "낮 기온이 서울과 비슷해요" : "낮에는 서울보다 " + Math.abs(diff) + "° " + (diff > 0 ? "높아요" : "낮아요");
 }
@@ -349,18 +382,73 @@ function heroHome(best) {
       el("button", { type: "button", className: "btn pearl", on: () => go(p) }, p.name + " 날씨 자세히 보기")));
 }
 
+/* ---- 내 여행 ---- */
+const withTrip = (t, f) => { const keep = S.trip; S.trip = t; try { return f(); } finally { S.trip = keep; } };
+const tripDaysAll = (t) => tripDays(S.data[t.id], CLIMATE[t.id], t.start, t.nights);
+const dday = (t) => { const f = tripPhase(t, today()); return f.left ? "D-" + f.left : f.day === 1 ? "D-day" : f.day + "일째"; };
+const span = (t) => md(t.start) + " " + wd(t.start) + " – " + md(addDays(t.start, t.nights)) + " " + wd(addDays(t.start, t.nights));
+const ro = (w) => { const k = w.charCodeAt(w.length - 1) - 0xac00, j = k >= 0 && k < 11172 ? k % 28 : 0; return w + (j && j !== 8 ? "으로" : "로"); };
+function news(t) { // 저장했을 때(또는 예보가 처음 나왔을 때)와 견준다
+  const now = seenNow(tripDaysAll(t), today(), (S.data[t.id] || {}).t), k = tripKey(t);
+  if (!(k in firstSeen)) firstSeen[k] = t.seen;
+  const next = betterSeen(t.seen, now);
+  if (next !== t.seen) { t.seen = next; write("eodi_trips", trips); }
+  return tripNews(firstSeen[k], now);
+}
+function heroTrip(t) {
+  const p = place(t.id), f = tripPhase(t, today());
+  withTrip(t, () => {
+    const days = trip(p), what = news(t);
+    scene(days);
+    $("hero").replaceChildren(...[
+      el("div", { className: "line" }, "내 여행 " + dday(t), el("small", null, stamp())),
+      el("h1", null, f.left > 1 ? p.name + " 여행까지 " + f.left + "일 남았어요" : f.left ? "내일 " + ro(p.name) + " 떠나요" : f.day === 1 ? "오늘 " + ro(p.name) + " 떠나요" : p.name + " 여행 " + (f.last ? "마지막 날이에요" : f.day + "일째예요")),
+      el("p", { className: "sub" }, (f.left ? dateKo(t.start) + "부터 " : "") + rain(days)[1]),
+      what && el("p", { className: "sub", style: { "margin-top": "2px" } }, what),
+      bigTemp(days),
+      el("div", { className: "act" }, el("div", { className: "glass panel" }, strip(days)),
+        el("button", { type: "button", className: "btn pearl", on: () => go(p, t) }, p.name + " 날씨 자세히 보기"))].filter(Boolean));
+  });
+}
+function renderTrips(others) {
+  $("trips").hidden = !others.length;
+  $("trips").replaceChildren(el("h3", null, "다음 여행"), el("div", { className: "found" }, others.map((t) => withTrip(t, () => {
+    const p = place(t.id), days = trip(p);
+    return el("button", { type: "button", on: () => go(p, t) }, p.name + " " + dday(t), el("small", null, span(t) + " · " + deg(Math.max(...days.map((d) => d.max))) + " · " + rain(days)[0]));
+  }))));
+}
+function saveBox(p) { // 도시 상세 상단의 저장 단추
+  if (!place(p.id)) return null;
+  const at = cur(), old = trips.find((t) => t.id === p.id), same = old && old.start === at.start && old.nights === at.nights;
+  const put = (list) => {
+    if (!write("eodi_trips", list)) { S.note = "저장하지 못했어요. 기기 저장 공간을 확인해 주세요."; return renderCity(); }
+    loadTrips(); renderCity();
+  };
+  if (same) return el("button", { type: "button", className: "btn glass keep", on: () => { S.note = "내 여행에서 뺐어요."; delete firstSeen[tripKey(old)]; put(trips.filter((t) => t !== old)); } }, "내 여행에서 빼기");
+  return el("button", { type: "button", className: "btn pearl keep", on: () => {
+    if (!old && trips.length >= MAX_TRIPS) { S.note = "내 여행은 " + MAX_TRIPS + "개까지 저장할 수 있어요."; return renderCity(); }
+    const t = { id: p.id, start: at.start, nights: at.nights };
+    t.seen = seenNow(tripDaysAll(t), today(), (S.data[p.id] || {}).t);
+    S.note = "내 여행으로 저장했어요. 다음에 열면 가까운 여행부터 보여요.";
+    put([...trips.filter((x) => x !== old), t]);
+  } }, old ? "내 여행을 이 날짜로 바꾸기" : "내 여행으로 저장하기");
+}
+
 function heroCity(p, entry, days) {
   scene(days, entry);
   const clock = typeof p.tz === "string" ? localClock(p.tz)(Date.now() / 1000) : null;
+  const mine = trips.find((t) => t.id === p.id && t.start === cur().start && t.nights === cur().nights);
   const live = entry && Date.now() / 1000 - entry.t < 3 * 3600;
   $("hero").replaceChildren(...[
     el("div", { className: "line" }, el("button", { type: "button", className: "back glass", on: back }, icon("left"), "목록"),
       el("small", null, [live && "지금 " + deg(entry.n), clock && "현지 " + wd(clock.date) + "요일 " + clock.time].filter(Boolean).join(" · "))),
     el("h1", { tabIndex: -1 }, p.name),
     el("p", { className: "sub" }, p.country + (p.hours ? " · 비행 " + flight(p) : "")),
-    el("p", { className: "sub", style: { "margin-top": "2px" } }, days.length ? dateKo(S.start) + "부터 " + rain(days)[1] : "이 날짜는 아직 예보가 없어요. 출발 15일 전부터 볼 수 있어요."),
+    el("p", { className: "sub", style: { "margin-top": "2px" } }, days.length ? (cur().start >= today() ? dateKo(cur().start) + "부터 " : "") + rain(days)[1] : "이 날짜는 아직 예보가 없어요. 출발 15일 전부터 볼 수 있어요."),
+    el("p", { className: "sub", role: "status", style: { "margin-top": "2px" } }, S.note || (mine && news(mine)) || ""),
     days.length && bigTemp(days),
     days.length && el("div", { className: "glass panel", style: { "max-width": "520px" } }, strip(days)),
+    days.length && saveBox(p),
   ].filter(Boolean));
 }
 
@@ -377,17 +465,21 @@ function stamp() {
 }
 
 function renderHome(enter) {
+  if (S.start < today()) S.start = today(); // 켜 둔 채로 날이 바뀐 경우
+  trips = trips.filter(goodTrip);
   $("date").value = S.start; $("date").min = today(); $("date").max = addDays(today(), 330);
   $("dateText").textContent = md(S.start) + " " + wd(S.start);
   $("nightsText").textContent = S.nights + "박 " + (S.nights + 1) + "일";
   $("less").disabled = S.nights <= 1; $("plus").disabled = S.nights >= 9;
   for (const [box, key] of [["moods", "mood"], ["regions", "region"]])
     for (const b of $(box).querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.v === S[key]));
+  if (enter) setUp();
   $("moods").style.setProperty("--at", Object.keys(MOODS).indexOf(S.mood));
 
-  const list = ranked(), rest = list.slice(1);
-  heroHome(list[0]);
-  $("listTitle").textContent = rest.length && rest[0].s < 62 ? "나머지는 조건에 덜 맞아요" : "다음으로 좋은 곳이에요";
+  const list = ranked(), rest = trips.length ? list : list.slice(1), top = list[0];
+  trips.length ? heroTrip(trips[0]) : heroHome(top);
+  renderTrips(trips.slice(1));
+  $("listTitle").textContent = trips.length ? dateKo(S.start) + "엔 " + josa(top.p.name, "이", "가") + (top.s >= 62 ? " 가장 좋아요" : " 그나마 나아요") : rest.length && rest[0].s < 62 ? "나머지는 조건에 덜 맞아요" : "다음으로 좋은 곳이에요";
   $("status").textContent = statusText(list);
   $("rows").className = "card rows" + (enter ? " enter" : "");
   if (enter) { $("rows").style.animation = "none"; void $("rows").offsetWidth; $("rows").style.animation = ""; }
@@ -422,11 +514,11 @@ function fortnight(entry) {
   const xs = entry.x.slice(from);
   if (!xs.length) return null;
   const lo = Math.min(...xs.map((x) => x[0])), hi = Math.max(...xs.map((x) => x[1]));
-  const end = addDays(S.start, S.nights), last = addDays(entry.s, entry.x.length - 1), out = [];
+  const end = addDays(cur().start, cur().nights), last = addDays(entry.s, entry.x.length - 1), out = [];
   xs.forEach((x, i) => {
-    const date = addDays(entry.s, from + i), on = date >= S.start && date <= end;
+    const date = addDays(entry.s, from + i), on = date >= cur().start && date <= end;
     if (i === 8) out.push(el("p", { className: "far" }, "여기부터는 바뀔 수 있어요. 흐름만 참고하세요."));
-    out.push(el("div", { className: "day" + (on ? " trip" : "") + (date === S.start || (on && (!i || i === 8)) ? " first" : "") + (date === end || (on && (date === last || i === 7)) ? " last" : "") },
+    out.push(el("div", { className: "day" + (on ? " trip" : "") + (date === cur().start || (on && (!i || i === 8)) ? " first" : "") + (date === end || (on && (date === last || i === 7)) ? " last" : "") },
       el("span", null, md(date) + " " + wd(date)), icon(x[3]),
       el("span", { className: "wet" }, x[2] >= .5 && el("b", null, (x[2] < 10 ? x[2].toFixed(1) : Math.round(x[2])) + "mm"), x[5] >= 30 && "모델 " + x[5] + "%"),
       el("span", { className: "n lo" }, deg(x[0])), range(lo, hi, x[0], x[1]), num(deg(x[1]))));
@@ -440,7 +532,7 @@ function fortnight(entry) {
 function year(p) {
   const cl = CLIMATE[p.id];
   if (!cl) return null;
-  const best = bestMonths(cl, S.mood), label = MOODS[S.mood].label, m0 = +S.start.slice(5, 7);
+  const best = bestMonths(cl, S.mood), label = MOODS[S.mood].label, m0 = +cur().start.slice(5, 7);
   const lo = Math.min(...cl.map((m) => m[0])), hi = Math.max(...cl.map((m) => m[1]));
   return el("section", { className: "card" }, el("h3", null, best.length ? best.join(", ") + "월이 가장 좋아요" : label + "에 맞는 달이 없어요"),
     el("p", { className: "note" }, "‘" + label + "’ 기준이에요. 오른쪽 %는 비나 눈이 3mm 넘게 온 날의 비율이에요."),
@@ -468,13 +560,13 @@ function renderCity() {
 // 고정 prompt: 문구에는 날짜를 못 넣으므로, 누르는 순간 고른 내용을 저장해 두고 피클이 읽게 한다.
 function remember(p, days) {
   try {
-    localStorage.setItem("eodi_trip", JSON.stringify({ city: p.name, start: S.start, nights: S.nights,
+    localStorage.setItem("eodi_trip", JSON.stringify({ city: p.name, start: cur().start, nights: cur().nights,
       days: days.map((d) => ({ date: d.date, weather: d.clim ? "평년값" : COND_KO[d.c], high: Math.round(d.max), low: Math.round(d.min) })) }));
   } catch (e) {}
 }
 function share(p, days) {
-  const u = APP_URL + "?" + new URLSearchParams({ c: p.id, d: S.start, n: S.nights, m: S.mood });
-  navigator.share({ title: p.name + " 여행 날씨", text: p.name + " " + md(S.start) + "부터 " + S.nights + "박 · " + rain(days)[0], url: u }).catch(() => {});
+  const u = APP_URL + "?" + new URLSearchParams({ c: p.id, d: cur().start, n: cur().nights, m: S.mood });
+  navigator.share({ title: p.name + " 여행 날씨", text: p.name + " " + md(cur().start) + "부터 " + cur().nights + "박 · " + rain(days)[0], url: u }).catch(() => {});
 }
 
 function show() {
@@ -483,12 +575,12 @@ function show() {
   c ? renderCity() : renderHome();
 }
 let homeY = 0;
-function go(p) {
-  homeY = window.scrollY; S.open = p;
+function go(p, t) {
+  homeY = window.scrollY; S.open = p; S.trip = t || null; S.note = ""; $("q").value = ""; $("found").replaceChildren();
   try { history.pushState({ city: 1 }, ""); } catch (e) {}
   show(); window.scrollTo(0, 0); $("hero").querySelector("h1").focus({ preventScroll: true });
 }
-function back() { S.open = null; show(); window.scrollTo(0, homeY); }
+function back() { S.open = null; S.trip = null; S.note = ""; show(); window.scrollTo(0, homeY); }
 window.addEventListener("popstate", () => { if (S.open) back(); });
 
 /* ---- 도시 찾기: 앱에 있는 도시는 바로, 그 밖은 백엔드가 있을 때만 ---- */
@@ -497,7 +589,7 @@ $("q").addEventListener("input", () => {
   clearTimeout(timer);
   const q = $("q").value.trim(), my = ++turn;
   if (!q) return $("found").replaceChildren();
-  const places = findPlaces(DEST.filter((p) => p.region !== "ref"), q), hit = places.slice(0, 8), f = hit.length ? null : findFilter(q);
+  const places = findPlaces(DEST.filter((p) => p.region !== "ref"), q), hit = places.slice(0, 12), f = hit.length ? null : findFilter(q);
   const item = (name, sub, on) => el("button", { type: "button", on }, name, el("small", null, sub));
   const base = hit.map(({ p, near }) => {
     const days = trip(p), sky = days.length ? " · " + deg(Math.max(...days.map((d) => d.max))) + " · " + rain(days)[0] : "";
@@ -545,7 +637,9 @@ async function getJson(url) {
 async function refresh() {
   const base = inPickle ? "api/digest" : "/api/travel-weather";
   let got = 0, bad = 0;
-  for (let i = 0; i < PARTS && bad < 2; i++) {
+  const first = [...(S.open ? [S.open.id] : []), ...trips.map((t) => t.id)].map((id) => Math.floor(DEST.findIndex((p) => p.id === id) / PART_SIZE)).filter((i) => i >= 0);
+  for (const i of new Set([...first, ...Array(PARTS).keys()])) { // 내 여행이 든 묶음부터
+    if (bad >= 2) break;
     try { take((await getJson(base + "?part=" + i)).d); got++; } catch (e) { bad++; }
   }
   if (got) S.open ? renderCity() : renderHome();
@@ -553,10 +647,10 @@ async function refresh() {
 
 for (const k in MOODS) $("moods").append(el("button", { type: "button", "data-v": k, on: () => { S.mood = k; S.all = false; renderHome(true); } }, MOODS[k].label));
 for (const [k, label] of REGIONS) $("regions").append(el("button", { type: "button", "data-v": k, on: () => { S.region = k; S.all = false; renderHome(true); } }, label));
-$("date").addEventListener("change", (e) => { if (e.target.value && e.target.value >= today()) S.start = e.target.value; renderHome(true); });
+$("date").addEventListener("change", (e) => { if (e.target.value && e.target.value >= today()) { S.start = e.target.value; S.picked = true; } renderHome(true); });
 $("date").addEventListener("click", (e) => { try { e.target.showPicker(); } catch (x) {} });
-$("less").onclick = () => { S.nights = Math.max(1, S.nights - 1); renderHome(); };
-$("plus").onclick = () => { S.nights = Math.min(9, S.nights + 1); renderHome(); };
+$("less").onclick = () => { S.nights = Math.max(1, S.nights - 1); setUp(); renderHome(); };
+$("plus").onclick = () => { S.nights = Math.min(9, S.nights + 1); setUp(); renderHome(); };
 $("more").onclick = () => { S.all = true; renderHome(); };
 if (!inPickle) {
   $("install").hidden = false;

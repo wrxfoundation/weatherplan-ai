@@ -18,7 +18,7 @@ from flask import Flask, Response, request
 
 DIGEST_URL = os.environ.get("DIGEST_URL", "https://weatherplan-ai.vercel.app/api/travel-weather")
 WWL = "https://worldweatherlive.io"
-PARTS = 7                 # 빌드 테스트가 src/digest.mjs의 PARTS와 같은지 확인한다
+PARTS = 11                # 빌드 테스트가 src/digest.mjs의 PARTS와 같은지 확인한다
 TIMEOUT = 8
 FRESH = 30 * 60           # 원본 예보는 이보다 자주 바뀌지 않는다
 KEEP = 24 * 3600          # 새로 못 받으면 이만큼까지는 지난 값을 쓴다
@@ -96,7 +96,7 @@ def load():
 @app.get("/api/digest")
 def digest():
     part = request.args.get("part", "")
-    if not re.fullmatch(r"\d", part) or int(part) >= PARTS:
+    if not re.fullmatch(r"\d|[1-9]\d", part) or int(part) >= PARTS:
         return reply({"error": "없는 묶음이에요."}, 400)
     data = cached(f"part_{part}", f"{DIGEST_URL}?part={part}")
     return reply(data) if data else reply({"error": "예보를 받지 못했어요."}, 502)

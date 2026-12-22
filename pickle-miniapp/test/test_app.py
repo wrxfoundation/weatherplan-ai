@@ -43,7 +43,7 @@ def test_digest_is_cached_and_survives_outage(mod, monkeypatch):
     assert c.get("/api/digest?part=2").status_code == 502
 
 
-@pytest.mark.parametrize("url", ["/api/digest", "/api/digest?part=9", "/api/digest?part=../x", "/api/place?lat=a&lon=1",
+@pytest.mark.parametrize("url", ["/api/digest", "/api/digest?part=11", "/api/digest?part=02", "/api/digest?part=../x", "/api/place?lat=a&lon=1",
                                  "/api/place?lat=91&lon=1", "/api/place?lat=nan&lon=1", "/api/place"])
 def test_bad_input(mod, monkeypatch, url):
     monkeypatch.setattr(mod, "fetch_json", down)

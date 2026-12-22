@@ -3,7 +3,7 @@
 //   node scripts/build.mjs --refresh  예보를 새로 받아 snapshot.json도 갱신 (약 1분)
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { DESTINATIONS } from "../src/destinations.mjs";
-import { buildPart, PARTS } from "../src/digest.mjs";
+import { buildPart, PARTS, PART_SIZE } from "../src/digest.mjs";
 
 const at = (p) => new URL(p, import.meta.url);
 const LIMIT = 600 * 1024; // 피클 공식 한도는 20MB. 폰에서 바로 열리도록 훨씬 작게 잡는다
@@ -30,7 +30,7 @@ const art = `@font-face{font-family:"Montserrat Num";src:url(data:font/woff2;bas
 const parts = {
   ART: art,
   CORE: core, DEST: JSON.stringify(DESTINATIONS), CLIMATE: JSON.stringify(JSON.parse(read("../src/climate.json"))),
-  SNAPSHOT: read("../src/snapshot.json").trim(), PARTS: String(PARTS), PROMPTS: prompts,
+  SNAPSHOT: read("../src/snapshot.json").trim(), PARTS: String(PARTS), PARTSIZE: String(PART_SIZE), PROMPTS: prompts,
 };
 const html = read("../src/template.html").replace(/\/\*([A-Z]+)\*\//g, (_, k) => {
   if (!(k in parts)) throw new Error("모르는 자리: " + k);

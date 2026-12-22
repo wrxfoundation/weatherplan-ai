@@ -19,7 +19,7 @@ export default async function handler(req, res) {
   }
   // 캐시 키를 묶음 수만큼으로 묶어 두기 위해 다른 값은 거절한다
   const raw = String(req.query.part ?? "0");
-  if (!/^\d$/.test(raw) || Number(raw) >= PARTS || Object.keys(req.query).some((k) => k !== "part")) {
+  if (!/^(\d|[1-9]\d)$/.test(raw) || Number(raw) >= PARTS || Object.keys(req.query).some((k) => k !== "part")) {
     return res.status(400).json({ error: `part는 0~${PARTS - 1}` });
   }
   const out = await buildPart(Number(raw));

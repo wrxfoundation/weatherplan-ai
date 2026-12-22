@@ -57,6 +57,32 @@ const ROWS = [
   ["IST", "이스탄불", "튀르키예", "eu", 41.0082, 28.9784, "Europe/Istanbul", 11.5, 0],
   ["DXB", "두바이", "아랍에미리트", "eu", 25.2048, 55.2708, "Asia/Dubai", 10, 0],
   ["KEF", "레이캬비크", "아이슬란드", "eu", 64.1466, -21.9426, "Atlantic/Reykjavik", 18, 1],
+  // 아래는 나중에 더한 곳. 이미 설치된 앱의 묶음 번호가 어긋나지 않게 새 도시는 늘 맨 끝에 붙인다.
+  ["TAK", "다카마쓰", "일본", "jp", 34.3428, 134.0466, "Asia/Tokyo", 1.5, 0],
+  ["MYJ", "마쓰야마", "일본", "jp", 33.8392, 132.7657, "Asia/Tokyo", 1.5, 0],
+  ["KOJ", "가고시마", "일본", "jp", 31.5966, 130.5571, "Asia/Tokyo", 1.5, 0],
+  ["FSZ", "시즈오카", "일본", "jp", 34.9756, 138.3828, "Asia/Tokyo", 2, 0],
+  ["ISG", "이시가키", "일본", "jp", 24.3448, 124.1572, "Asia/Tokyo", 2.5, 0],
+  ["SHI", "미야코지마", "일본", "jp", 24.8055, 125.2811, "Asia/Tokyo", 2.5, 0],
+  ["KHH", "가오슝", "대만", "cn", 22.6273, 120.3014, "Asia/Taipei", 3, 0],
+  ["DYG", "장가계", "중국", "cn", 29.1171, 110.4792, "Asia/Shanghai", 3.5, 0],
+  ["XIY", "시안", "중국", "cn", 34.3416, 108.9398, "Asia/Shanghai", 3.5, 0],
+  ["CTU", "청두", "중국", "cn", 30.5728, 104.0668, "Asia/Shanghai", 4, 0],
+  ["VTE", "비엔티안", "라오스", "sea", 17.9757, 102.6331, "Asia/Vientiane", 5.5, 0],
+  ["LPQ", "루앙프라방", "라오스", "sea", 19.8856, 102.1347, "Asia/Vientiane", 9, 1],
+  ["TAG", "보홀", "필리핀", "sea", 9.6475, 123.8556, "Asia/Manila", 4.5, 0],
+  ["ROR", "팔라우", "팔라우", "pac", 7.3419, 134.4791, "Pacific/Palau", 10, 1],
+  ["ZQN", "퀸스타운", "뉴질랜드", "pac", -45.0312, 168.6626, "Pacific/Auckland", 15, 1],
+  ["SEA", "시애틀", "미국", "am", 47.6062, -122.3321, "America/Los_Angeles", 10.5, 0],
+  ["YYZ", "토론토", "캐나다", "am", 43.6532, -79.3832, "America/Toronto", 13, 0],
+  ["BOS", "보스턴", "미국", "am", 42.3601, -71.0589, "America/New_York", 13.5, 0],
+  ["VIE", "비엔나", "오스트리아", "eu", 48.2082, 16.3738, "Europe/Vienna", 13, 0],
+  ["FRA", "프랑크푸르트", "독일", "eu", 50.1109, 8.6821, "Europe/Berlin", 14, 0],
+  ["AMS", "암스테르담", "네덜란드", "eu", 52.3676, 4.9041, "Europe/Amsterdam", 14, 0],
+  ["MAD", "마드리드", "스페인", "eu", 40.4168, -3.7038, "Europe/Madrid", 14.5, 0],
+  ["FLR", "피렌체", "이탈리아", "eu", 43.7696, 11.2558, "Europe/Rome", 17, 1],
+  ["ATH", "아테네", "그리스", "eu", 37.9838, 23.7275, "Europe/Athens", 16, 1],
+  ["DBV", "두브로브니크", "크로아티아", "eu", 42.6507, 18.0944, "Europe/Zagreb", 17, 1],
 ];
 
 // 찾기용 다른 이름. aka는 같은 곳을 부르는 말, near는 100km 안팎이라 그 도시 예보로 대신 보여 주는 곳.
@@ -67,16 +93,22 @@ const AKA = {
   PVG: ["shanghai 상해", "쑤저우 항저우"], TAO: ["qingdao 청도", ""], PEK: ["beijing 북경", "만리장성"], SYX: ["sanya hainan 해남도 산야", ""], UBN: ["ulaanbaatar 몽고 울란바타르", "테를지"],
   DAD: ["danang", "호이안"], CXR: ["nhatrang 나짱 냐짱 깜라인", ""], PQC: ["phuquoc 푸꾸억 푸쿠옥", ""], HAN: ["hanoi", "하롱베이 닌빈"], SGN: ["hochiminh saigon 호치민 사이공", ""], DLI: ["dalat 달랏", ""],
   BKK: ["bangkok", "파타야 아유타야 pattaya"], CNX: ["chiangmai", "치앙라이"], HKT: ["phuket 푸켓 푸껫", "피피섬 카오락 끄라비"],
-  CEB: ["cebu 막탄", "보홀 bohol"], KLO: ["boracay 칼리보", ""], MNL: ["manila", "클락 따가이따이"], BKI: ["kotakinabalu", ""], KUL: ["kualalumpur", "말라카"], SIN: ["singapore 싱가폴", "조호르바루 바탐"],
+  CEB: ["cebu 막탄", ""], KLO: ["boracay 칼리보", ""], MNL: ["manila", "클락 따가이따이"], BKI: ["kotakinabalu", ""], KUL: ["kualalumpur", "말라카"], SIN: ["singapore 싱가폴", "조호르바루 바탐"],
   DPS: ["bali 덴파사르", "우붓 꾸따 스미냑 길리"], MLE: ["maldives", ""], GUM: ["guam", ""], SPN: ["saipan", ""], HNL: ["hawaii honolulu 하와이 와이키키 오아후", ""],
   SYD: ["sydney", "블루마운틴"], BNE: ["brisbane", "골드코스트"], MEL: ["melbourne 멜번", ""], AKL: ["auckland", ""],
   LAX: ["losangeles la 엘에이 로스엔젤레스 로스앤젤리스", "애너하임 산타모니카"], SFO: ["sanfrancisco sf", "나파밸리"], LAS: ["lasvegas 라스베가스", ""], JFK: ["newyork nyc ny 맨해튼", ""],
   YVR: ["vancouver", "휘슬러"], CUN: ["cancun", ""], CDG: ["paris", "베르사유 디즈니랜드파리"], LHR: ["london", ""], FCO: ["rome 바티칸", ""], BCN: ["barcelona", ""], PRG: ["prague", ""], BUD: ["budapest", ""],
   ZRH: ["zurich 쮜리히", "루체른"], LIS: ["lisbon", "신트라"], IST: ["istanbul", ""], DXB: ["dubai", "아부다비"], KEF: ["reykjavik", ""],
+  TAK: ["takamatsu 다카마츠", "나오시마 쇼도시마"], MYJ: ["matsuyama 마츠야마", "도고온천"], KOJ: ["kagoshima", "이부스키"], FSZ: ["shizuoka", "이즈"], ISG: ["ishigaki", "이리오모테 다케토미"], SHI: ["miyakojima 미야코섬 시모지시마", ""],
+  KHH: ["kaohsiung 까오슝", "컨딩 타이난"], DYG: ["zhangjiajie 장자제 장지아지에", ""], XIY: ["xian 서안 시안시", "병마용"], CTU: ["chengdu 성도 쓰촨", ""],
+  VTE: ["vientiane", ""], LPQ: ["luangprabang", ""], TAG: ["bohol 팡라오", ""], ROR: ["palau 코로르", ""], ZQN: ["queenstown 퀸즈타운", ""],
+  SEA: ["seattle", ""], YYZ: ["toronto", "나이아가라"], BOS: ["boston", ""],
+  VIE: ["vienna wien 빈", "브라티슬라바"], FRA: ["frankfurt", "하이델베르크"], AMS: ["amsterdam", "잔세스칸스"], MAD: ["madrid", "톨레도 세고비아"], FLR: ["florence firenze 플로렌스", "피사 시에나 토스카나"], ATH: ["athens athina", ""], DBV: ["dubrovnik", ""],
 };
 const COUNTRY = { 일본: "japan", 대만: "taiwan", 중국: "china", 몽골: "mongolia", 베트남: "vietnam 월남", 태국: "thailand 타이", 필리핀: "philippines", 말레이시아: "malaysia", 인도네시아: "indonesia",
   미국: "usa us 아메리카", 호주: "australia 오스트레일리아", 뉴질랜드: "newzealand", 캐나다: "canada", 멕시코: "mexico", 프랑스: "france", 영국: "uk england 잉글랜드", 이탈리아: "italy 이태리",
-  스페인: "spain", 체코: "czech", 헝가리: "hungary", 스위스: "switzerland swiss", 포르투갈: "portugal", 튀르키예: "turkey turkiye 터키", 아랍에미리트: "uae 에미리트", 아이슬란드: "iceland" };
+  스페인: "spain", 체코: "czech", 헝가리: "hungary", 스위스: "switzerland swiss", 포르투갈: "portugal", 튀르키예: "turkey turkiye 터키", 아랍에미리트: "uae 에미리트", 아이슬란드: "iceland",
+  라오스: "laos", 팔라우: "palau", 오스트리아: "austria", 독일: "germany 도이칠란트", 네덜란드: "netherlands holland 홀란드", 그리스: "greece", 크로아티아: "croatia" };
 const words = (s) => (s ? s.split(" ") : []);
 
 export const DESTINATIONS = ROWS.map(([id, name, country, region, lat, lon, tz, hours, via]) => ({
