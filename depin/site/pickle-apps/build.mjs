@@ -27,12 +27,9 @@ const put=(a,h)=>{
   h=h.replace(/<title>[^<]*<\/title>/,`<title>${a.name}</title>`);   // 이름 정본은 apps.mjs
   h=h.replace(/<html([^>]*)>/,(m,x)=>x.includes('data-wide')?m:`<html${x} data-wide>`);
   fs.writeFileSync(path.join(O,a.id+'.html'),h);console.log(a.id.padEnd(10),String(Math.round(Buffer.byteLength(h)/1024)).padStart(5)+'KB',a.name)};
-for(const a of APPS.filter(want)){
-  put(a,rd(path.join(S,a.id+'.html')).replace('/*base.css*/',()=>rd(path.join(S,'base.css'))).replace(/\/\*js:([\w.-]+)\*\//g,(_,n)=>rd(path.join(S,n))).replace(/\{\{img:([\w@.-]+):(\d+)(?::(\d+))?\}\}/g,(_,k,w,q)=>img(k,w,q)).replace(/\{\{snd:([\w-]+)\}\}/g,(_,k)=>'data:audio/mpeg;base64,'+fs.readFileSync(path.join(AU,k+'.mp3')).toString('base64')).replace(/\{\{json:([\w-]+)\}\}/g,(_,k)=>rd(path.join(AU,k+'.json'))));
+// 게임 셋은 화면만 여기 것이고, 규칙 계산과 지도 자료는 처음 만든 곳(../<게임>/src)의 것을 그대로 끼운다: /*raw:폴더/파일*/
+const raw=f=>rd(path.join(R,'..',f)).trim();
+for(const a of [...APPS,...GAMES].filter(want)){
+  put(a,rd(path.join(S,a.id+'.html')).replace('/*base.css*/',()=>rd(path.join(S,'base.css'))).replace(/\/\*js:([\w.-]+)\*\//g,(_,n)=>rd(path.join(S,n))).replace(/\/\*raw:([\w./-]+)\*\//g,(_,f)=>raw(f)).replace(/\{\{img:([\w@.-]+):(\d+)(?::(\d+))?\}\}/g,(_,k,w,q)=>img(k,w,q)).replace(/\{\{snd:([\w-]+)\}\}/g,(_,k)=>'data:audio/mpeg;base64,'+fs.readFileSync(path.join(AU,k+'.mp3')).toString('base64')).replace(/\{\{json:([\w-]+)\}\}/g,(_,k)=>rd(path.join(AU,k+'.json'))));
   if(a.id==='asmr')for(const f of fs.readdirSync(AU))if(/^(snd|add)-.*mp3$/.test(f))fs.copyFileSync(path.join(AU,f),path.join(O,f))}
-// 먼저 만든 게임: 바깥 글꼴을 빼고, 바깥 스크립트를 쓰는 것은 안에 넣는다
-for(const a of GAMES.filter(want)){
-  let h=rd(path.join(R,'..',a.from,'index.html')).replace(/<link[^>]+(?:fonts\.googleapis|fonts\.gstatic)[^>]*>\s*/g,'').replace(/<title>[^<]*<\/title>/,`<title>${a.name}</title>`).replace(/wellbian 날씨 미니게임 · 프로토타입 — /g,'').replace(/코인/g,'동전').replace('실제 돈·토큰과','실제 돈과');
-  if(a.three){const t=rd(path.join(S,'three.module.min.js'));h=h.replace(/https:\/\/cdn\.jsdelivr\.net\/npm\/three@0\.160\.0\/build\/three\.module\.min\.js/,()=>'data:text/javascript;base64,'+Buffer.from(t).toString('base64'))}
-  put(a,h)}
 if(bad)process.exitCode=1;

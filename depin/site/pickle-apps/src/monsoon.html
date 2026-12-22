@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>장마 디펜스</title>
+<style>
+:root{--bg:#dff1ee;--ink:#14322f;--mu:#44625e;--sf:#fff;--ln:#b5d3cd;--ac:#1a63ab;--on:#fff;--bad:#b9352a;--ok:#17744f;color-scheme:light}
+/*base.css*/
+.app{display:flex;flex-direction:column;gap:14px;min-height:100vh;min-height:100dvh}
+.cov{margin:-22px -20px 0;height:60vh;height:60svh;overflow:hidden;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}.cov img{width:100%;height:100%;object-fit:cover;object-position:38% 70%;max-width:none}
+.home{display:flex;flex-direction:column;gap:14px;flex:1}.home h1{font-size:34px;line-height:1.22;margin-top:-14px;position:relative}.home .btn{margin-top:auto}@media(min-width:600px){.cov{margin-top:0}}
+.play{display:flex;flex-direction:column;gap:14px}
+.hd{display:flex;align-items:center;gap:14px;min-height:40px}.hd h2{flex:1;font-size:20px}.hd .n{display:flex;align-items:center;gap:4px;font-weight:750;font-size:18px;font-variant-numeric:tabular-nums}
+.pc{display:inline-block;background-size:300% 300%;background-repeat:no-repeat}.hd .pc{width:32px;height:32px}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:-6px}.days i{height:7px;border-radius:4px;background:#fff}.days i.now{background:var(--ac)}.days i.ok{background:#4aa77f}.days i.lo{background:#d9705f}
+.map{position:relative;width:100%;aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:#a9cf8f;touch-action:manipulation;user-select:none;-webkit-user-select:none;box-shadow:0 0 0 1px rgba(60,45,30,.35)}
+.map canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;font-size:14px;font-weight:650;font-variant-numeric:tabular-nums}.hud>div{background:rgba(255,255,255,.92);border-radius:16px;padding:5px 12px}
+.riv{display:flex;align-items:center;gap:8px}.riv b{width:74px;height:10px;border-radius:5px;background:#cfe0de;position:relative;overflow:hidden}.riv b i{position:absolute;inset:0 auto 0 0;border-radius:5px;background:#2f8fc4}.riv b u{position:absolute;top:0;bottom:0;width:2px;background:var(--bad)}
+.say{position:absolute;left:50%;bottom:12px;transform:translate(-50%,8px);width:max-content;max-width:calc(100% - 24px);background:#14322f;color:#fff;border-radius:14px;padding:9px 16px;font-size:15px;text-align:center;opacity:0;transition:.2s;pointer-events:none}.say.on{opacity:1;transform:translate(-50%,0)}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.tool{display:grid;justify-items:center;gap:2px;padding:8px 2px 9px;border-radius:18px;background:var(--sf);font-weight:700;font-size:15px;line-height:1.35}.tool .pc{width:48px;height:48px}.tool small{font-size:14px;font-weight:600;color:var(--mu)}.tool[aria-pressed=true]{background:var(--ink);color:#fff}.tool[aria-pressed=true] small{color:#c4dcd8}.tool:disabled{opacity:.45}
+.tip{font-size:15px;min-height:48px;color:var(--mu)}
+.ins{display:flex;gap:14px;align-items:flex-start;background:var(--sf);border-radius:18px;padding:14px 16px}.ins p{font-size:15px;line-height:1.5}.ins p span{color:var(--mu)}.sw{flex:none;width:56px;height:34px;border-radius:17px;background:#b9cbc7;position:relative;margin-top:2px}.sw::after{content:"";position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .15s}.sw[aria-checked=true]{background:var(--ok)}.sw[aria-checked=true]::after{transform:translateX(22px)}.sw:disabled{opacity:.5}
+.fc{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin-top:10px}.fc dt{color:var(--mu)}.fc dd{margin:0;font-weight:650;font-variant-numeric:tabular-nums}
+.sc{display:flex;margin-top:14px;border-radius:7px;overflow:hidden}.sc i{flex:1;height:14px}.sl{display:flex;margin-top:4px;font-size:14px;color:var(--mu);font-variant-numeric:tabular-nums}.sl span{flex:1}
+.rep{display:grid;gap:10px}.rep strong{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.2}.rep ul,details ul{list-style:none;padding:0;display:grid;gap:8px;font-size:15px}.rep li,details li{padding-left:16px;position:relative}.rep li::before,details li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--ac)}.stars{font-size:46px;letter-spacing:4px;line-height:1;color:#a9c4bf}.stars b{color:#d99a00}
+.g{color:var(--ok)}.b{color:var(--bad)}details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}details summary::before{content:"";width:9px;height:9px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(-45deg);margin:0 12px 0 3px;transition:transform .15s}details[open] summary::before{transform:rotate(45deg)}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="home" id="home"><div class="cov"><img src="{{img:g-monsoon:1000:58}}" alt="장마 구름이 들어오는 강가 마을, 모래주머니와 빨간 펌프와 노란 우산"></div><h1>닷새 장마에서<br>마을을 지켜 주세요</h1><p class="mu">강가에 집 스무 채가 있어요. 펌프로 물을 퍼내고 제방으로 강을 막아 보세요.</p><p class="num" id="hb" hidden></p><button class="btn" id="st" type="button">첫째 날 맞으러 가기</button></div>
+  <div class="play" id="play" hidden>
+    <div class="hd"><h2 id="dn"></h2><span class="n"><span class="pc" data-p="8"></span><span id="coins" aria-label="동전"></span></span><span class="n"><span class="pc" data-p="0"></span><span id="houses" aria-label="남은 집"></span></span></div>
+    <div class="days" id="days" role="img"></div>
+    <div class="map" id="map"><canvas id="cv" role="img" aria-label="강가 마을 지도. 칸을 누르면 고른 시설을 지어요."></canvas><div class="hud"><div id="clock"></div><div class="riv"><span>강</span><b><i id="rbar"></i><u id="rline"></u></b><span id="rtxt"></span></div></div><div class="say" id="say" role="status" aria-live="polite"></div></div>
+    <section class="rep" id="rep" aria-live="polite" hidden></section>
+    <div id="kit" class="st" style="gap:12px">
+      <div class="tools" id="tools">
+        <button class="tool" type="button" data-t="pump" aria-pressed="false"><span class="pc" data-p="3"></span>펌프<small>동전 40</small></button>
+        <button class="tool" type="button" data-t="levee" aria-pressed="false"><span class="pc" data-p="5"></span>제방<small>동전 12</small></button>
+        <button class="tool" type="button" data-t="gauge" aria-pressed="false"><span class="pc" data-p="4"></span>우량계<small>동전 15</small></button>
+        <button class="tool" type="button" data-t="remove" aria-pressed="false"><span class="pc" data-p="7"></span>철거<small>반값 받기</small></button>
+      </div>
+      <p class="tip" id="tip"></p>
+    </div>
+    <button class="btn" id="go" type="button"></button>
+    <button class="btn s" id="share" type="button" hidden>결과 보내기</button>
+    <div class="ins" id="insb"><button class="sw" id="insw" type="button" role="switch" aria-checked="false" aria-labelledby="inst"></button><p id="inst"><b>비 보험</b> 동전 20을 내면 60을 받을 수 있어요.<br><span>오늘 비가 예보보다 10% 넘게 더 오면 받아요. 내 우량계로 재기 때문에 우량계가 하나는 있어야 해요.</span></p></div>
+    <section id="fcast"><h2 id="fn"></h2><p id="fo" class="mu"></p><dl class="fc" id="fc"></dl><div class="sc" id="sc"></div><div class="sl" id="sl"></div></section>
+    <details><summary>물이 움직이는 규칙</summary><ul><li>빗물은 높은 곳에서 낮은 곳으로 흘러 강으로 빠져요. 둘레가 높은 오목한 칸에는 물이 고여요.</li><li>집이 있는 칸에 물이 30cm 넘게 차면 그 집은 잠겨요.</li><li>펌프는 둘레 아홉 칸의 물을 가장 가까운 강으로 보내요. 그만큼 강이 불어나 아래쪽이 넘칠 수 있어요.</li><li>강물이 둑을 넘으면 옆 칸으로 넘쳐요. 제방을 쌓은 칸은 막히지만, 이어서 쌓아야 돌아 들어오지 않아요.</li><li>북쪽 언덕에 내린 비는 조금 늦게 강으로 들어와요.</li><li>밤이 되면 고인 물이 절반쯤 빠져요. 남은 집 한 채가 하루에 동전 다섯 개를 벌어요.</li></ul></details>
+    <p class="sm mu">게임 속 동전과 보험은 점수일 뿐이고 실제 돈과 관계없어요. 물의 흐름은 단순하게 만든 모형이에요.</p>
+  </div>
+  <img id="pc" src="{{img:g-pieces:620:60}}" alt="" hidden><img id="bd" src="{{img:g-board:900:58}}" alt="" hidden><img id="cl" src="{{img:cloud1:420:58}}" alt="" hidden>
+</main>
+<script>
+/*js:base.js*/
+/*raw:monsoon-defense/src/sim.js*/
+/*js:monsoon.js*/
+</script>
+</body>
+</html>
