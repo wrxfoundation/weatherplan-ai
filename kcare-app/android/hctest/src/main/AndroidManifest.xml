@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 헬스 커넥트 연동 시험 앱. 인터넷 권한이 없다 — 읽은 값은 폰 밖으로 나가지 않는다 (공유는 사람이 직접 누를 때만). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 계획서 2장의 네 가지만 읽는다 (운동 경로 · 위치는 요청하지 않는다) -->
+    <uses-permission android:name="android.permission.health.READ_STEPS" />
+    <uses-permission android:name="android.permission.health.READ_SLEEP" />
+    <uses-permission android:name="android.permission.health.READ_HEART_RATE" />
+    <uses-permission android:name="android.permission.health.READ_OXYGEN_SATURATION" />
+    <!-- 앱이 안 떠 있을 때도 읽기 — 'Mi Fitness 를 열지 않아도 넘어오는가'를 재려면 필요하다 -->
+    <uses-permission android:name="android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND" />
+
+    <!-- 안드로이드 13 이하: 헬스 커넥트 앱이 깔려 있는지 보려면 필요하다 -->
+    <queries>
+        <package android:name="com.google.android.apps.healthdata" />
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:icon="@android:drawable/sym_def_app_icon"
+        android:label="K-CARE 연동 시험"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 헬스 커넥트가 '이 앱이 데이터를 어떻게 쓰나'를 누를 때 여는 화면 (안드로이드 13 이하) -->
+        <activity
+            android:name=".RationaleActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
+            </intent-filter>
+        </activity>
+
+        <!-- 같은 화면 — 안드로이드 14 이상 -->
+        <activity-alias
+            android:name="ViewPermissionUsageActivity"
+            android:exported="true"
+            android:permission="android.permission.START_VIEW_PERMISSION_USAGE"
+            android:targetActivity=".RationaleActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
+                <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
+            </intent-filter>
+        </activity-alias>
+    </application>
+</manifest>
