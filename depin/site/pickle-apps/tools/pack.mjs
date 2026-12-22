@@ -1,9 +1,9 @@
-// 앱마다 폴더 하나로 묶고 피클 규격을 확인한다: node tools/pack.mjs <묶음 폴더> <미리보기 화면 폴더>
+// 앱마다 폴더 하나로 묶고 피클 규격을 확인한다: node tools/pack.mjs <묶음 폴더> <미리보기 화면 폴더> [앱 ... (낼 순서대로)]
 // 폴더 안: index.html · (날씨 조회를 쓰는 앱만) app.py · (날씨 ASMR 만) mp3 · 미리보기.jpg · 등록글.txt
 import fs from 'fs';import path from 'path';import {LIST,LIMIT,verify,say} from '../store.mjs';
-const R=path.join(import.meta.dirname,'..'),[O,SH]=process.argv.slice(2),OK=/\.(css|gif|jpg|js|m4a|mp3|png|svg|ttf|webp|woff)$/;
-const e=verify();
-for(const a of LIST){
+const R=path.join(import.meta.dirname,'..'),[O,SH,...only]=process.argv.slice(2),OK=/\.(css|gif|jpg|js|m4a|mp3|png|svg|ttf|webp|woff)$/;
+const e=verify(),L=only.length?only.map((id,i)=>({...LIST.find(a=>a.id===id),n:i+1})):LIST;
+for(const a of L){
   const d=path.join(O,String(a.n).padStart(2,'0')+' '+a.name.replace('?','')),app=path.join(d,'앱 파일');fs.mkdirSync(app,{recursive:true});
   fs.copyFileSync(path.join(R,'dist',a.id+'.html'),path.join(app,'index.html'));
   if(a.w)fs.copyFileSync(path.join(R,'app.py'),path.join(app,'app.py'));
@@ -14,4 +14,4 @@ for(const a of LIST){
   if(side.length>LIMIT.files||sum>LIMIT.sum||side.some(f=>size(f)>LIMIT.file||!OK.test(f)))e.push(a.id+' 부속 파일 규격');
   const no=h.match(/AudioContext|getUserMedia|(?<![\w.])(?:alert|confirm|prompt)\(|(?:src|href)=["']https?:/);if(no)e.push(a.id+' 못 쓰는 기능 '+no[0]);
 }
-console.log(e.length?'✕ '+e.join('\n✕ '):LIST.length+'개 묶음, 규격 통과');process.exitCode=e.length?1:0;
+console.log(e.length?'✕ '+e.join('\n✕ '):L.length+'개 묶음, 규격 통과');process.exitCode=e.length?1:0;
