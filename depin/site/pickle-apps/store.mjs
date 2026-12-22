@@ -42,7 +42,7 @@ export function verify(){const e=[];if(LIST.length!==all.length)e.push('목록 �
  a.p.forEach(p=>{no(len(p[0])>LIMIT.kicker,'작은 글 '+p[0]);no(len(p[1])>LIMIT.title,'제목 '+p[1]);no(len(p[2])>LIMIT.body,'설명 '+len(p[2]))});
  no(Object.keys(a.d||{}).length>LIMIT.keys||Buffer.byteLength(D)>LIMIT.data,'예시 데이터 크기');no(BAD.test([a.name,a.line,D,...a.p.flat()].join('\n')),'번호나 메일 꼴이 있음')}return e}
 export const say=a=>`보낸 파일을 피클 미니앱으로 만들고 스토어 등록 초안까지 부탁해.
-index.html 은 완성본이야. 화면과 글은 고치지 말고 그대로 써 줘.${a.id==='asmr'?'\nmp3 파일 18개는 index.html 과 같은 폴더에 이름 그대로 넣어 줘. 소리가 여기서 나와.':''}${a.w?'\n현재 날씨는 같이 보낸 app.py 가 피클의 날씨 조회를 불러 넘겨줘. 조회가 안 되면 화면에서 손으로 고를 수 있어.':''}
+index.html 은 완성본이야. 화면과 글은 고치지 말고 그대로 써 줘.\n같이 보낸 ${a.id==='asmr'?'그림(webp)과 소리(mp3 18개)':/^(touch|breath|rest)$/.test(a.id)?'그림(webp)과 소리(mp3)':'그림(webp)'} 파일은 index.html 과 같은 폴더에 이름 그대로 넣어 줘. HTML 안에 합치지 마. 용량이 커지면 자동 심사가 다 읽지 못해.${a.w?'\n현재 날씨는 같이 보낸 app.py 가 피클의 날씨 조회를 불러 넘겨줘. 조회가 안 되면 화면에서 손으로 고를 수 있어.':''}
 
 이름: ${a.name}
 한 줄 소개: ${a.line}

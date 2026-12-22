@@ -1,12 +1,12 @@
 """피클 미니앱의 날씨 조회 (wear, out, card, lunch, shop 이 같이 쓴다).
-화면은 index.html 하나, 날씨는 api/weather?city=seoul 하나.
+화면은 index.html 과 그 옆의 그림 · 소리 파일, 날씨는 api/weather?city=seoul 하나.
 피클 안에 들어 있는 weather 명령을 부른다. 없거나 실패하면 {"ok": false} 를 돌려주고, 화면은 손으로 고르게 한다."""
 import json
 import os
 import subprocess
 import time
 
-from flask import Flask, jsonify, request, send_from_directory
+from flask import Flask, abort, jsonify, request, send_from_directory
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 app = Flask(__name__)
@@ -36,6 +36,14 @@ def lookup(city):
 @app.get("/")
 def home():
     return send_from_directory(HERE, "index.html")
+
+
+@app.get("/<name>")
+def asset(name):
+    """index.html 옆의 그림과 소리만 내준다."""
+    if not name.endswith((".webp", ".mp3")):
+        abort(404)
+    return send_from_directory(HERE, name)
 
 
 @app.get("/api/weather")

@@ -7,10 +7,12 @@ for(const a of L){
   const d=path.join(O,String(a.n).padStart(2,'0')+' '+a.name.replace('?','')),app=path.join(d,'앱 파일');fs.mkdirSync(app,{recursive:true});
   fs.copyFileSync(path.join(R,'dist',a.id+'.html'),path.join(app,'index.html'));
   if(a.w)fs.copyFileSync(path.join(R,'app.py'),path.join(app,'app.py'));
-  if(a.id==='asmr')for(const f of fs.readdirSync(path.join(R,'dist')))if(f.endsWith('.mp3'))fs.copyFileSync(path.join(R,'dist',f),path.join(app,f));
+  // HTML 이 이름을 부르는 그림과 소리만 담는다. ASMR 의 snd · add 는 이름을 이어 붙여 부르므로 모두
+  const src=fs.readFileSync(path.join(app,'index.html'),'utf8');
+  for(const f of fs.readdirSync(path.join(R,'dist')))if(/\.(webp|mp3)$/.test(f)&&(src.includes(f)||a.id==='asmr'&&/^(snd|add)-/.test(f)))fs.copyFileSync(path.join(R,'dist',f),path.join(app,f));
   fs.copyFileSync(path.join(SH,a.id+'.jpg'),path.join(d,'미리보기.jpg'));fs.writeFileSync(path.join(d,'등록글.txt'),say(a)+'\n');
   const h=fs.readFileSync(path.join(app,'index.html'),'utf8'),side=fs.readdirSync(app).filter(f=>f!=='index.html'&&f!=='app.py'),size=f=>fs.statSync(path.join(app,f)).size,sum=side.reduce((s,f)=>s+size(f),0);
-  if(size('index.html')>LIMIT.html)e.push(a.id+' HTML 이 20MB 를 넘음');
+  if(size('index.html')>100*1024)e.push(a.id+' HTML 이 100KB 를 넘음(자동 심사)');
   if(side.length>LIMIT.files||sum>LIMIT.sum||side.some(f=>size(f)>LIMIT.file||!OK.test(f)))e.push(a.id+' 부속 파일 규격');
   const no=h.match(/AudioContext|getUserMedia|(?<![\w.])(?:alert|confirm|prompt)\(|(?:src|href)=["']https?:/);if(no)e.push(a.id+' 못 쓰는 기능 '+no[0]);
 }

@@ -1,7 +1,7 @@
 // 소리 점검: 아이폰 흉내(AudioContext 없음 · volume 고정)까지 해 본다. node tools/sound-check.cjs
 const {chromium}=require('playwright'),path=require('path'),d=path.join(__dirname,'../dist');
 const IOS=()=>{delete window.AudioContext;delete window.webkitAudioContext;Object.defineProperty(HTMLMediaElement.prototype,'volume',{get:()=>1,set(){}})};
-const SPY=()=>{window.__a=[];const P=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(!__a.includes(this))__a.push(this);return P.call(this)};window.__p=()=>__a.filter(a=>!a.paused&&!a.muted&&!a.ended).map(a=>(a.src.startsWith('data')?'안에 든 소리':a.src.split('/').pop())+'@'+a.currentTime.toFixed(1))};
+const SPY=()=>{window.__a=[];const P=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(!__a.includes(this))__a.push(this);return P.call(this)};window.__p=()=>__a.filter(a=>!a.paused&&!a.muted&&!a.ended).map(a=>(a.src.split('/').pop())+'@'+a.currentTime.toFixed(1))};
 (async()=>{const b=await chromium.launch();let bad=0;const ok=(n,v,x='')=>{if(!v)bad++;console.log(v?'✓':'✕',n,x)};
  await Promise.all([0,1].map(async ios=>{const w=ios?'아이폰 흉내':'보통',x=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});await x.addInitScript(SPY);if(ios)await x.addInitScript(IOS);
   const open=async i=>{const p=await x.newPage();p.on('pageerror',e=>{bad++;console.log('✕',w,i,e.message)});await p.goto('file://'+d+'/'+i+'.html');await p.waitForTimeout(500);return p},P=p=>p.evaluate(()=>__p());
