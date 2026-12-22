@@ -94,7 +94,7 @@ const ruler=`<figure class="tr"><figcaption>땅 위에서 잰 가장 높은 기�
 // ── 해마다: 문서 하나가 점 하나. 1800년 앞은 한 칸으로 모은다
 const DEC=[['1800년 앞',-9999,1799],...Array.from({length:23},(_,i)=>[1800+i*10+'년대',1800+i*10,1809+i*10])],YD=ALL.map(d=>[d,(d.days.find(x=>x[1])||[])[1]]).filter(x=>x[1]).sort((a,b)=>a[1]-b[1]);
 const years=`<section class="blk yrs"><div class="wrap"><div class="head"><h2 class="hi">${ico('clock')}언제 있었던 일일까요</h2><p>점 하나가 문서 하나입니다. 십 년마다 한 줄로 쌓았습니다.</p></div><div class="yw"><div class="yg">${DEC.map(([n,a,b],i)=>`<div class="yc${i===0||(a%50===0)?' t':''}"><div class="yd">${YD.filter(x=>x[1]>=a&&x[1]<=b).map(([d,y])=>`<a class="yp" href="${L(d.slug)}" data-d="${d.slug}" aria-label="${y}년, ${esc(d.title)}"></a>`).join('')}</div><span>${i===0?'그 전':a}</span></div>`).join('')}</div></div></div></section>`;
-const PLAY='<script src="play.js"></script>',OLDV=new Set(['aurora','beaufort-scale','butterfly-effect','krakatoa-1883','oz-tornado']) /* 옛 톤 영상. 새 표지로 다시 만들면 여기서 뺀다 */,mv=d=>!OLDV.has(d.slug)&&fs.existsSync(path.join(S,'video',d.slug+'.mp4'))?` data-v="${d.slug}"`:'';
+const PLAY='<script src="play.js"></script>',OLDV=new Set([]) /* 표지와 톤이 안 맞는 영상의 문서 이름을 적으면 꺼진다 */,mv=d=>!OLDV.has(d.slug)&&fs.existsSync(path.join(S,'video',d.slug+'.mp4'))?` data-v="${d.slug}"`:'';
 // ── 표지 그림 위의 점: [문서, 이름표, 그림 안 자리(가로·세로 비율)]. 자리 잡기는 play.js
 const HOT=[['aurora','오로라',.12,.2],['vostok-1983','가장 추운 곳',.052,.69],['mawsynram','비',.3,.55],['atacama','사막',.5,.8],['black-sunday-1935','모래폭풍',.61,.55],['catatumbo','번개',.735,.6],['typhoon-tip-1979','태풍',.925,.52]];
 const hot=`<div class="hsw">${HOT.filter(([s])=>has(s)).map(([s,t,x,y])=>`<a class="hs" href="${L(s)}" data-x="${x}" data-y="${y}" hidden><i></i>${t}</a>`).join('')}</div>`;
