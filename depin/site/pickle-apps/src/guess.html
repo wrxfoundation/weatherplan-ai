@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>그날 몇 도였을까</title>
+<title>기온 맞히기 게임</title>
 <style>
 :root{--bg:#2358b8;--ink:#fff;--mu:#cfdcff;--sf:rgba(255,255,255,.16);--ln:rgba(255,255,255,.3);--ac:#fff;--on:#1c4793;color-scheme:dark}
 /*base.css*/
@@ -19,7 +19,7 @@ ol{list-style:none;padding:0;text-align:left}ol li{display:flex;justify-content:
 </head>
 <body>
 <main class="app">
-  <div class="home" id="home"><div class="cov"><img src="{{img:guess:1080:58}}" alt="봄꽃과 단풍 사이에 선 백엽상, 안에 온도계 둘"></div><h1>그날 몇 도였는지<br>기억나세요</h1><p class="mu">1975년부터 2025년까지 정말 있었던 하루가 다섯 번 나와요. 그날의 낮 최고기온을 온도계로 맞혀 보세요.</p><p class="num" id="hb"></p><button class="btn" id="go" type="button">첫째 날 보기</button></div>
+  <div class="home" id="home"><div class="cov"><img src="{{img:guess:1080:58}}" alt="봄꽃과 단풍 사이에 선 백엽상, 안에 온도계 둘"></div><h1>그날 몇 도였는지<br>기억나세요</h1><p class="mu">1975년부터 2025년까지 정말 있었던 하루가 다섯 번 나와요. 하루의 첫 판은 모두 같은 날이라 친구와 점수를 견줄 수 있어요.</p><p class="num" id="hb"></p><button class="btn" id="go" type="button">첫째 날 보기</button></div>
   <div class="dots" id="p" aria-hidden="true" hidden></div>
   <div id="game" hidden>
     <div class="q"><h1 id="d"></h1><p id="h"></p></div>
@@ -27,7 +27,7 @@ ol{list-style:none;padding:0;text-align:left}ol li{display:flex;justify-content:
       <div aria-live="polite"><div class="v num"><span id="v"></span><small>℃</small></div><p id="m" class="mu" style="margin-top:10px">온도계를 위아래로 끌어 그날의 낮 최고기온을 맞혀 보세요</p></div></div>
     <button class="btn" id="b" type="button">이 온도예요</button>
   </div>
-  <div class="end" id="e" hidden><p id="et" style="font-size:18px"></p><strong class="num" id="es"></strong><p id="eb" class="mu"></p><ol id="el" class="num"></ol><button class="btn" id="r" type="button">다시 하기</button><button class="btn s" id="s" type="button">결과 보내기</button><p class="sm mu">자료: Open-Meteo, ERA5(코페르니쿠스). 다시 계산한 값이라 관측소 기록과 1~2도 다를 수 있어요.</p></div>
+  <div class="end" id="e" hidden><p id="et" style="font-size:18px"></p><strong class="num" id="es"></strong><p id="eb" class="mu"></p><ol id="el" class="num"></ol><button class="btn" id="r" type="button">다른 다섯 날 하기</button><button class="btn s" id="s" type="button">결과 보내기</button><p class="sm mu">자료: Open-Meteo, ERA5(코페르니쿠스). 다시 계산한 값이라 관측소 기록과 1~2도 다를 수 있어요.</p></div>
 </main>
 <script>
 /*js:base.js*/
@@ -37,14 +37,15 @@ var CK=Object.keys(CL),ORD=['seoul','incheon','daejeon','gwangju','daegu','busan
 for(var k=-10,g='';k<=40;k+=10)g+='<path d="M70 '+y(k)+'h10" stroke="#fff" stroke-width="2"/><text x="26" y="'+(y(k)+5)+'" text-anchor="end" fill="#fff" font-size="13">'+(k<0?'−'+-k:k)+'</text>';$('#tk').innerHTML=g;
 function y(t){return 320-(t+15)/55*300}
 function sg(x){return(x<0?'−':'')+Math.abs(x)}
-function start(){i=0;sc=[];Q=[];while(Q.length<N){var d=pick(DAYS);if(Q.indexOf(d)<0)Q.push(d)}$('#home').hidden=true;$('#p').hidden=false;$('#game').hidden=false;$('#game').style.display='contents';$('#e').hidden=true;ask()}
+/* 하루의 첫 판은 누구나 같은 다섯 날이라 친구와 견줄 수 있다 */
+function start(){var dy=store.get('guess-day','')!==today(),n=+today().replace(/-/g,''),rn=function(){n=(n*1103515245+12345)%2147483648;return Math.floor(n/2147483648*DAYS.length)};end.dy=dy;i=0;sc=[];Q=[];while(Q.length<N){var d=dy?DAYS[rn()]:pick(DAYS);if(Q.indexOf(d)<0)Q.push(d)}$('#home').hidden=true;$('#p').hidden=false;$('#game').hidden=false;$('#game').style.display='contents';$('#e').hidden=true;ask()}
 function ask(){done=false;var q=Q[i],s=q[1],Y=+s.slice(0,4),M=+s.slice(4,6),A=+s.slice(6),c=ORD[q[0]],ix=doy(M,A);q.av=CL[c].x[ix];$('#d').textContent=Y+'년 '+M+'월 '+A+'일 '+CN[c];$('#h').textContent=(q[5]==='1'?'눈이 온 날':+q[4]>=30?'비가 많이 온 날':+q[4]>=1?'비가 온 날':+q[6]>=80?'흐린 날':+q[6]<25?'맑은 날':'구름이 낀 날')+'이에요. 아침에는 '+sg(q[3])+'℃였어요';v=Math.max(-10,Math.min(38,+q[3]+4));set(v);$('#an').innerHTML='';$('#m').textContent=i?'이번에는 몇 도였을까요':'온도계를 위아래로 끌어 그날의 낮 최고기온을 맞혀 보세요';$('#b').textContent='이 온도예요';var p=$('#p');p.textContent='';for(var j=0;j<N;j++)p.appendChild(el('i',j<=i?'on':''))}
 function set(x){v=Math.round(Math.max(-15,Math.min(40,x)));$('#v').textContent=sg(v);var r=$('#mr');r.setAttribute('y',y(v));r.setAttribute('height',350-y(v));T.setAttribute('aria-valuenow',v);T.setAttribute('aria-valuetext',sg(v)+'도')}
 function drag(e){if(done)return;var r=T.querySelector('svg').getBoundingClientRect(),h=Math.min(r.height,r.width/96*400),t=r.top+(r.height-h)/2;set((320-(e.clientY-t)/h*400)/300*55-15)}
 T.onpointerdown=function(e){T.d=1;try{T.setPointerCapture(e.pointerId)}catch(_){}drag(e)};T.onpointermove=function(e){if(T.d)drag(e)};T.onpointerup=T.onpointercancel=function(){T.d=0};T.onkeydown=function(e){var s={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1,PageUp:5,PageDown:-5}[e.key];if(s&&!done){e.preventDefault();set(v+s)}};
 $('#b').onclick=function(){if(done){i++;i<N?ask():end();return}done=true;var q=Q[i],a=+q[2],d=Math.abs(v-a),s=Math.max(0,100-d*d*2-d*4);sc.push(s);buzz(d<2?[20,40,20]:12);$('#an').innerHTML='<path d="M20 '+y(a)+'h56" stroke="#ffe16b" stroke-width="4"/><path d="M84 '+(y(a)-8)+'l-10 8 10 8z" fill="#ffe16b"/>';$('#m').textContent=(d===0?'정확해요! ':d<=2?'아주 가까워요. ':d<=5?'조금 빗나갔어요. ':'꽤 멀었어요. ')+'그날은 '+sg(a)+'℃였어요. 이맘때 평균보다 '+(Math.abs(a-q.av)<2?'비슷한':Math.abs(a-q.av)+'도 '+(a>q.av?'더운':'추운'))+' 날이었네요. '+s+'점';$('#m').textContent=$('#m').textContent.replace('평균보다 비슷한','평균과 비슷한');$('#b').textContent=i<N-1?'다음 날로':'결과 보기'};
-function end(){var t=sc.reduce(function(a,b){return a+b},0),B=store.get('guess',0);$('#game').style.display='none';$('#e').hidden=false;$('#es').textContent=t;$('#et').textContent=t>=430?'기상 캐스터 해도 되겠어요':t>=330?'날씨 감이 좋네요':t>=200?'보통 사람의 감이에요':'날씨는 원래 어려워요';$('#eb').textContent=t>B?(B?'새 최고 기록이에요. 지난 기록은 '+B+'점':'500점 만점이에요'):'내 최고 기록 '+B+'점';if(t>B)store.set('guess',t);var o=$('#el');o.textContent='';Q.forEach(function(q,j){var l=el('li');l.append(el('span','',q[1].slice(0,4)+'.'+(+q[1].slice(4,6))+'.'+(+q[1].slice(6))+' '+CN[ORD[q[0]]]+' '+sg(q[2])+'℃'),el('b','',sc[j]+'점'));o.appendChild(l)});end.t=t}
-$('#r').onclick=start;$('#s').onclick=function(){copy('「그날 몇 도였을까」 500점 만점에 '+end.t+'점! '+sc.map(function(s){return s>=90?'●':s>=50?'◐':'○'}).join('')+' 내 기록 깨 볼래?')};$('#go').onclick=start;var hb=store.get('guess',0);$('#hb').textContent=hb?'내 최고 기록 '+hb+'점':'';
+function end(){if(end.dy)store.set('guess-day',today());var t=sc.reduce(function(a,b){return a+b},0),B=store.get('guess',0);$('#game').style.display='none';$('#e').hidden=false;$('#es').textContent=t;$('#et').textContent=t>=430?'기상 캐스터 해도 되겠어요':t>=330?'날씨 감이 좋네요':t>=200?'보통 사람의 감이에요':'날씨는 원래 어려워요';$('#eb').textContent=t>B?(B?'새 최고 기록이에요. 지난 기록은 '+B+'점':'500점 만점이에요'):'내 최고 기록 '+B+'점';if(t>B)store.set('guess',t);var o=$('#el');o.textContent='';Q.forEach(function(q,j){var l=el('li');l.append(el('span','',q[1].slice(0,4)+'.'+(+q[1].slice(4,6))+'.'+(+q[1].slice(6))+' '+CN[ORD[q[0]]]+' '+sg(q[2])+'℃'),el('b','',sc[j]+'점'));o.appendChild(l)});end.t=t}
+$('#r').onclick=start;$('#s').onclick=function(){share((end.dy?'오늘의 기온 맞히기':'기온 맞히기')+' 500점 만점에 '+end.t+'점! '+sc.map(function(s){return s>=90?'●':s>=50?'◐':'○'}).join('')+' 내 기록 깨 볼래?')};$('#go').onclick=start;var hb=store.get('guess',0);$('#hb').textContent=hb?'내 최고 기록 '+hb+'점':'';
 </script>
 </body>
 </html>

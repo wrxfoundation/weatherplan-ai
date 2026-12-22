@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>날씨 점심</title>
+<title>날씨 점심 메뉴 추천</title>
 <style>
 :root{--bg:#f7f3ea;--ink:#2e2118;--mu:#6f5d4e;--sf:#ebe3d3;--ln:#d8ccb7;--ac:#c23c1e;--on:#fff;--fd:#fff;color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#1f1712;--ink:#f9f1e6;--mu:#c2ae9b;--sf:#33271f;--ln:#4f3f33;--ac:#f0714f;--on:#2a0a02;--fd:#33271f}}
@@ -20,7 +20,7 @@ summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:p
   <div class="pk" id="pk" hidden aria-live="polite"><div class="ds" id="ds" role="img"></div><h1 id="fn"></h1><p id="fw"></p></div>
   <button class="btn" id="go" type="button">점심 정하기</button>
   <button class="btn s" id="sh" type="button" hidden>같이 먹을 사람에게 보내기</button>
-  <section class="st" style="gap:14px"><div class="row"><h2>지금 날씨</h2><div id="ct" style="flex:0 0 108px"></div></div><div id="sk"></div><div class="sl"><div><label for="t">기온</label><output id="to"></output></div><input id="t" type="range" min="-15" max="38"></div></section>
+  <section class="st" style="gap:14px"><div class="row"><h2>지금 날씨</h2><div id="ct" style="flex:0 0 108px"></div></div><p class="mu sm" id="wx"></p><div id="sk"></div><div class="sl"><div><label for="t">기온</label><output id="to"></output></div><input id="t" type="range" min="-15" max="38"></div></section>
   <details><summary>오늘은 이거 빼고</summary><div class="no" id="no"></div></details>
 </main>
 <script>
@@ -30,16 +30,17 @@ summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:p
 FX($('#tb')).scene({kind:'rain',n:26,clip:[[.41,.02],[.86,.02],[.86,.35],[.41,.45]],steam:[[.12,.57,.045],[.27,.6,.04],[.6,.57,.04]]});
 /* 이름, 좋은 기온(낮은 쪽 · 높은 쪽), 맑음 흐림 비 눈 점수, 까닭 */
 var F=[['파전',[2,28],[0,2,6,2],'빗소리가 전 부치는 소리를 닮았다고들 해요'],['칼국수',[-10,20],[0,2,5,4],'김 오르는 국물에 젖은 어깨가 풀려요'],['물냉면',[24,40],[5,2,0,0],'살얼음 띄운 육수 한 모금이면 땀이 식어요'],['콩국수',[25,40],[5,2,1,0],'더위에 지친 날에는 고소하고 찬 국물이에요'],['삼계탕',[27,40],[4,3,2,0],'한여름에는 뜨거운 것으로 더위를 다스린다고 했어요'],['김치찌개',[-10,18],[2,4,4,3],'으슬으슬한 날에는 밥 한 공기가 모자라요'],['설렁탕',[-15,8],[3,3,3,4],'찬 바람 부는 날 뽀얀 국물이 몸을 데워요'],['떡국',[-15,6],[1,2,1,6],'창밖도 그릇도 하얀 날이에요'],['비빔밥',[8,28],[4,4,1,1],'나물 향이 도드라지는 날씨예요'],['김밥',[13,26],[7,2,0,0],'밖에서 먹기 좋은 날이니 들고 나가요'],['라면',[-15,16],[1,3,5,5],'이런 날 라면은 이유가 필요 없어요'],['돈가스',[5,28],[4,4,1,1],'바삭한 소리가 잘 들리는 마른 날이에요'],['짬뽕',[-10,20],[1,2,6,3],'얼큰한 국물이 꿉꿉함을 밀어내요'],['메밀국수',[21,38],[5,3,2,0],'입맛 없는 더운 날에도 후루룩 넘어가요'],['잔치국수',[3,24],[3,5,3,1],'흐린 점심에는 맑고 순한 국물이에요'],['두부전골',[-15,9],[2,3,3,5],'가운데 놓고 둘러앉으면 창에 김이 서려요']];
-var PIC=['{{img:food@4x4x0:460:58}}','{{img:food@4x4x1:460:58}}','{{img:food@4x4x2:460:58}}','{{img:food@4x4x3:460:58}}','{{img:food@4x4x4:460:58}}','{{img:food@4x4x5:460:58}}','{{img:food@4x4x6:460:58}}','{{img:food@4x4x7:460:58}}','{{img:food@4x4x8:460:58}}','{{img:food@4x4x9:460:58}}','{{img:food@4x4x10:460:58}}','{{img:food@4x4x11:460:58}}','{{img:food@4x4x12:460:58}}','{{img:food@4x4x13:460:58}}','{{img:food@4x4x14:460:58}}','{{img:food@4x4x15:460:58}}'],S=store.get('lunch',null)||{k:'cloud',t:[1,4,11,18,23,27,29,30,26,20,12,4][new Date().getMonth()],no:[]},KK=['clear','cloud','rain','snow'],cur=-1,last=[];
+var PIC=['{{img:food@4x4x0:460:58}}','{{img:food@4x4x1:460:58}}','{{img:food@4x4x2:460:58}}','{{img:food@4x4x3:460:58}}','{{img:food@4x4x4:460:58}}','{{img:food@4x4x5:460:58}}','{{img:food@4x4x6:460:58}}','{{img:food@4x4x7:460:58}}','{{img:food@4x4x8:460:58}}','{{img:food@4x4x9:460:58}}','{{img:food@4x4x10:460:58}}','{{img:food@4x4x11:460:58}}','{{img:food@4x4x12:460:58}}','{{img:food@4x4x13:460:58}}','{{img:food@4x4x14:460:58}}','{{img:food@4x4x15:460:58}}'],S=store.get('lunch',null)||{no:[]},KK=['clear','cloud','rain','snow'],cur=-1,last=[];
+if(S.on!==today())S={on:today(),k:'cloud',t:USUAL,no:S.no};
 function sc(i){var f=F[i],d=S.t<f[1][0]?f[1][0]-S.t:S.t>f[1][1]?S.t-f[1][1]:0;return Math.max(0,(f[2][KK.indexOf(S.k)]+3)*Math.max(0,1-d/8))}
 function draw(){var P=F.map(function(_,i){return S.no.indexOf(i)>=0||last.indexOf(i)>=0?0:Math.pow(sc(i),2)}),s=P.reduce(function(a,b){return a+b},0);if(!s){last=[];P=F.map(function(_,i){return S.no.indexOf(i)>=0?0:sc(i)+.1});s=P.reduce(function(a,b){return a+b},0)}var r=Math.random()*s;for(var i=0;i<16;i++){r-=P[i];if(r<0&&P[i])return i}return 10}
 function dish(i){$('#ds').style.backgroundImage='url('+PIC[i]+')'}
 $('#go').onclick=function(){if(S.no.length>15){toast('다 빼면 고를 게 없어요');return}var w=draw(),n=calm?1:11,j=0,b=this;b.disabled=true;$('#hm').hidden=true;$('#pk').hidden=false;$('#sh').hidden=true;$('#fn').textContent='음…'.replace('…',', 오늘은');$('#fw').textContent='';scrollTo({top:0,behavior:calm?'auto':'smooth'});(function spin(){if(++j>=n){cur=w;last.push(w);if(last.length>5)last.shift();dish(w);$('#ds').className='ds';$('#ds').setAttribute('aria-label',F[w][0]);$('#fn').textContent=F[w][0];$('#fw').textContent=F[w][3];b.textContent='다른 걸로';b.disabled=false;$('#sh').hidden=false;buzz([12,30,18]);return}dish(Math.floor(Math.random()*16));$('#ds').classList.toggle('go');setTimeout(spin,60+j*j*2.4)})()};
-$('#sh').onclick=function(){copy('오늘 점심은 '+F[cur][0]+' 어때? '+F[cur][3])};
+$('#sh').onclick=function(){share('오늘 점심은 '+F[cur][0]+' 어때? '+F[cur][3])};
 F.forEach(function(f,i){var b=el('button'),g=el('i');g.style.backgroundImage='url('+PIC[i]+')';b.type='button';b.append(g,D.createTextNode(f[0]));b.setAttribute('aria-pressed',String(S.no.indexOf(i)>=0));b.onclick=function(){var q=S.no.indexOf(i);q<0?S.no.push(i):S.no.splice(q,1);b.setAttribute('aria-pressed',String(q<0));store.set('lunch',S)};$('#no').appendChild(b)});
 function show(){$('#t').value=S.t;$('#to').textContent=(S.t<0?'−':'')+Math.abs(S.t)+'℃';store.set('lunch',S)}
 function ch(){chips($('#sk'),[['clear','맑음'],['cloud','흐림'],['rain','비'],['snow','눈']],S.k,function(v){S.k=v;last=[];show()})}
-$('#t').oninput=function(){S.t=+this.value;last=[];show()};ch();show();cityPick($('#ct'),function(c){now(c,function(w){S.t=Math.max(-15,Math.min(38,w.t));S.k=w.k==='storm'?'rain':w.k==='fog'?'cloud':w.k;ch();show();toast(w.place+' 지금 날씨로 맞췄어요')})});
+$('#t').oninput=function(){S.t=+this.value;last=[];show()};ch();show();cityPick($('#ct'),function(c){now(c,function(w){S.t=Math.max(-15,Math.min(38,w.t));S.k=w.k==='storm'?'rain':w.k==='fog'?'cloud':w.k;ch();show()})});
 </script>
 </body>
 </html>

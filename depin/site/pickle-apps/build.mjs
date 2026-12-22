@@ -24,7 +24,7 @@ let bad=0;
 const put=(a,h)=>{
   const ext=[...h.matchAll(/(?:src|href)=["']https?:[^"']+|url\(["']?https?:[^)]+|@import[^;]+|(?<![\w.])(?:alert|confirm|prompt)\(/g)].map(m=>m[0]);
   if(ext.length){bad++;console.log('✕',a.id,ext.slice(0,4))}
-  if(!h.includes(`<title>${a.name}</title>`)){bad++;console.log('✕',a.id,'이름이 apps.mjs 와 다름')}
+  h=h.replace(/<title>[^<]*<\/title>/,`<title>${a.name}</title>`);   // 이름 정본은 apps.mjs
   h=h.replace(/<html([^>]*)>/,(m,x)=>x.includes('data-wide')?m:`<html${x} data-wide>`);
   fs.writeFileSync(path.join(O,a.id+'.html'),h);console.log(a.id.padEnd(10),String(Math.round(Buffer.byteLength(h)/1024)).padStart(5)+'KB',a.name)};
 for(const a of APPS.filter(want)){

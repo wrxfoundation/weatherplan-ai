@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>지금 나가도 될까</title>
+<title>산책 세차 빨래 날씨</title>
 <style>
 :root{--bg:#e9f5ec;--ink:#12301f;--mu:#48664f;--sf:#fff;--ln:#c3dccb;--ac:#12301f;--on:#e9f5ec;--fd:#fff;--g:#1f8a4c;--y:#b57407;--r:#c03a2b;color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#0e1b14;--ink:#eaf6ee;--mu:#a2bdab;--sf:#1a2b21;--ln:#33493b;--ac:#eaf6ee;--on:#0e1b14;--fd:#1a2b21;--g:#5fd08f;--y:#f0b54a;--r:#ff8b7b}}
@@ -17,7 +17,7 @@
 <body>
 <main class="app st">
   <div class="dr" id="dr"><img src="{{img:out:1080:58}}" alt="열린 문 밖으로 이어지는 들길과 뒤돌아보는 흰 강아지" width="1440" height="1078"><i class="sky" id="sky"></i></div>
-  <div class="row" style="align-items:flex-start"><h1 id="h" aria-live="polite"></h1><div id="ct" style="flex:0 0 108px"></div></div>
+  <div class="row" style="align-items:flex-start"><div><h1 id="h" aria-live="polite"></h1><p class="mu sm" id="wx" style="margin-top:6px"></p></div><div id="ct" style="flex:0 0 108px"></div></div>
   <div class="li" id="li"></div>
   <section class="in"><h2>지금 날씨</h2><div id="sk"></div><div class="sl"><div><label for="t">기온</label><output id="to"></output></div><input id="t" type="range" min="-20" max="40"></div><div class="st" style="gap:8px"><h3>바람</h3><div id="wd"></div></div><div class="st" style="gap:8px"><h3>미세먼지</h3><div id="du"></div></div><div class="st" style="gap:8px"><h3>몇 시간 안에 비 소식</h3><div id="so"></div></div></section>
   <p class="sm mu">고른 날씨로 매긴 어림 점수예요. 특보가 내려졌거나 천둥이 치면 점수와 상관없이 밖에 나가지 마세요.</p>
@@ -28,20 +28,21 @@
 /*js:fx.js*/
 var DOOR=[[.408,.095],[.79,.095],[.79,.8],[.408,.8]],fx=FX($("#dr")),last="";
 function door(){var k=S.k+S.d+S.w;if(k===last)return;last=k;$("#sky").style.background=S.k==="rain"?"rgba(120,140,165,.8)":S.k==="snow"?"rgba(196,210,232,.75)":S.k==="cloud"?"rgba(186,194,204,.75)":S.d?"rgba(214,190,140,"+(S.d===2?.8:.5)+")":"rgba(255,255,255,0)";fx.scene({kind:S.k==="rain"?"rain":S.k==="snow"?(S.w===2?"gale":"snow"):S.d===2?"mist":S.w===2?"petal":"",n:S.k==="rain"?46:S.d===2?5:S.k==="snow"?60:14,v:S.k==="clear"?3:1,area:[.4,.09,.8,.8],clip:DOOR})}
-var S=store.get('out',null)||{k:'clear',t:15,w:0,d:0,s:0};
+var S=store.get('out',null);if(!S||S.on!==today())S={on:today(),k:'clear',t:USUAL,w:0,d:0,s:0};
 /* 활동: 좋은 기온, 비에 약한 정도, 바람에 약한 정도, 먼지에 약한 정도, 비 소식에 약한 정도 */
 var A=[['산책',[8,25],2,1,1,.5,'M22 9a4 4 0 1 0 .1 0M22 18l-2 10 7 5 1 9M20 28l-6 13M14 24l6-6 6 5 6 1'],['러닝',[4,20],2,1,3,.5,'M28 8a4 4 0 1 0 .1 0M26 16l-9 6-6-2M26 16l-3 11 8 5-2 9M23 27l-6 6-8-1M26 16l5 7 6-1'],['빨래 널기',[10,40],4,1,2,3,'M4 10q18 8 36 0M12 13v20h12V14M28 14v14h8V12'],['창문 열기',[5,30],2,2,3,.3,'M8 6h28v32H8zM22 6v32M8 22h28M26 26v3'],['세차',[5,32],3,1,1,4,'M6 28l4-9h24l4 9v8H6zM12 36v3M32 36v3M11 28h4M29 28h4M14 6v5M22 4v7M30 6v5'],['자전거',[8,27],3,3,3,1,'M12 40a8 8 0 1 0-.1-16 8 8 0 0 0 .1 16zM34 40a8 8 0 1 0-.1-16 8 8 0 0 0 .1 16zM12 32l7-14h10l5 14M19 18l5 14h-12M17 14h5M29 18l-1-5h5'],['등산',[5,24],4,2,2,2,'M4 38l13-24 8 14 4-6 11 16zM13 21l4 3 4-3'],['소풍',[15,26],4,2,2,2,'M8 20h28l-3 18H11zM14 20q8-18 16 0M9 27h26M18 20v18M26 20v18'],['캠핑',[12,27],3,3,1,3,'M22 8L5 38h34zM22 22l-8 16M22 22l8 16M22 8l-3-4M22 8l3-4'],['사진 찍기',[-5,30],2,1,2,.5,'M5 14h9l3-5h10l3 5h9v23H5zM22 32a7 7 0 1 0-.1-14 7 7 0 0 0 .1 14z']];
-function score(a){var s=100,w=[],t=S.t,wet=S.k==='rain'?1:S.k==='snow'?.8:0;if(t<a[1][0]){s-=Math.min(60,(a[1][0]-t)*4);w.push([a[1][0]-t,t<0?'길이 얼 만큼 추워요':'조금 추워요'])}if(t>a[1][1]){s-=Math.min(70,(t-a[1][1])*7);w.push([(t-a[1][1])*2,t>=33?'위험할 만큼 더워요':'더워요'])}
+var known=false;
+function score(a){var s=a[0]==='사진 찍기'?82:100,w=[],t=S.t,wet=S.k==='rain'?1:S.k==='snow'?.8:0;if(a[0]==='세차'&&t<3){s-=40;w.push([99,'뿌린 물이 얼어붙어요'])}if(t<a[1][0]){s-=Math.min(60,(a[1][0]-t)*4);w.push([a[1][0]-t,t<0?'길이 얼 만큼 추워요':'조금 추워요'])}if(t>a[1][1]){s-=Math.min(70,(t-a[1][1])*7);w.push([(t-a[1][1])*2,t>=33?'위험할 만큼 더워요':'더워요'])}
  if(wet){s-=a[2]*22*wet;w.push([a[2]*5,S.k==='snow'?'눈이 와요':'비가 와요'])}if(S.w){s-=a[3]*(S.w===2?20:7);if(a[3]>1||S.w===2)w.push([a[3]*S.w*2.4,S.w===2?'바람이 세요':'바람이 좀 있어요'])}if(S.d){s-=a[4]*(S.d===2?20:8);w.push([a[4]*S.d*2.4,S.d===2?'미세먼지가 많이 나빠요':'미세먼지가 나빠요'])}if(S.s&&!wet){s-=a[5]*14;if(a[5]>=1)w.push([a[5]*4,'곧 비가 온대요'])}
  if(a[0]==='사진 찍기'&&S.k==='snow'){s+=35;w=[[9,'눈 풍경을 담을 때예요']]}if(a[0]==='빨래 널기'&&S.k==='clear'&&S.w===1&&!S.d)s+=5;if(S.k==='cloud'&&(a[0]==='빨래 널기'))s-=12;s=Math.max(0,Math.min(100,Math.round(s)));w.sort(function(x,y){return y[0]-x[0]});
  return{a:a,s:s,w:w.length?w.slice(0,2).map(function(x){return x[1]}).join('. '):{산책:'천천히 걷기 좋아요','러닝':'숨이 덜 차는 날씨예요','빨래 널기':'잘 마를 날씨예요','창문 열기':'10분만 열어도 공기가 바뀌어요','세차':'한동안 깨끗할 거예요','자전거':'맞바람 걱정이 없어요','등산':'위로 갈수록 추우니 겉옷은 챙겨요','소풍':'돗자리 펴기 좋아요','캠핑':'밤에는 더 추우니 이불을 넉넉히','사진 찍기':S.k==='cloud'?'흐린 날은 얼굴이 부드럽게 나와요':'해 뜨고 질 무렵이 예뻐요'}[a[0]]}}
-function show(){door();var R=A.map(score).sort(function(x,y){return y.s-x.s}),b=$('#li');b.textContent='';$('#h').textContent=S.t>=35||S.t<=-15?'오늘은 안에 있는 편이 나아요':R[0].s>=70?jo(R[0].a[0],'은','는')+' 지금 딱 좋아요':R[0].s>=45?R[0].a[0]+' 정도는 할 만해요':'오늘은 안에 있는 편이 나아요';
+function show(){door();var R=A.map(score).sort(function(x,y){return y.s-x.s}),b=$('#li');b.textContent='';$('#h').textContent=!known?'이맘때 보통 날씨라면 이래요':S.t>=35||S.t<=-15?'오늘은 안에 있는 편이 나아요':R[0].s>=70?jo(R[0].a[0],'은','는')+' 지금 딱 좋아요':R[0].s>=45?R[0].a[0]+' 정도는 할 만해요':'오늘은 안에 있는 편이 나아요';
  R.forEach(function(r){var c=r.s>=70?['g','좋아요']:r.s>=45?['y','괜찮아요']:['r','미뤄요'],e=el('button'),d=el('div');e.type='button';e.innerHTML='<svg viewBox="0 0 44 44" aria-hidden="true"><path d="'+r.a[6]+'"/></svg>';d.append(el('b','',r.a[0]),el('span','',r.w));e.append(d,el('em',c[0],c[1]));e.onclick=function(){copy('지금 '+r.a[0]+' '+c[1]+'. '+r.w,'친구에게 보낼 글을 복사했어요')};b.appendChild(e)});
  $('#t').value=S.t;$('#to').textContent=(S.t<0?'−':'')+Math.abs(S.t)+'℃';store.set('out',S)}
-function pick2(q,l,k){chips($(q),l,S[k],function(v){S[k]=v;show()})}
+function pick2(q,l,k){chips($(q),l,S[k],function(v){S[k]=v;known=true;show()})}
 function forms(){pick2('#sk',[['clear','맑음'],['cloud','흐림'],['rain','비'],['snow','눈']],'k');pick2('#wd',[[0,'잔잔함'],[1,'조금'],[2,'세요']],'w');pick2('#du',[[0,'괜찮음'],[1,'나쁨'],[2,'매우 나쁨']],'d');pick2('#so',[[0,'없어요'],[1,'있어요']],'s')}
-$('#t').oninput=function(){S.t=+this.value;show()};forms();show();
-cityPick($('#ct'),function(c){now(c,function(w){S.t=w.t;S.k=w.k==='storm'?'rain':w.k==='fog'?'cloud':w.k;forms();show();toast(w.place+' 지금 날씨로 맞췄어요')})});
+$('#t').oninput=function(){S.t=+this.value;known=true;show()};forms();show();
+cityPick($('#ct'),function(c){now(c,function(w){known=true;S.t=w.t;S.k=w.k==='storm'?'rain':w.k==='fog'?'cloud':w.k;forms();show()})});
 </script>
 </body>
 </html>
