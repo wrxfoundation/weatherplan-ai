@@ -1,5 +1,7 @@
 import{ico,secIco}from'./icons.mjs';
 // 문서 본문 문법 → HTML. 문법 설명은 WRITING.md
+import{fig}from'./figs.mjs';
+import{cmp,lab}from'./play.mjs';
 export const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const HANGUL=/[가-힣A-Za-z0-9]/;
 // ctx: {slug, docs(Map slug→doc), href(slug), auto:[[이름,slug]…긴 것부터]}
@@ -42,7 +44,10 @@ export function render(doc,ctx){
     if(l.startsWith('@ ')){const li=[];while(i<lines.length&&lines[i].trim().startsWith('@ ')){const[t,...r]=lines[i].trim().slice(2).split('::');if(!r.length)errs.push('연표 줄에 :: 없음');li.push([t.trim(),r.join('::').trim()]);i++}text.push(li.flat().join(' '));html+=`<ol class="tl">${li.map(([t,x])=>`<li><b>${esc(t)}</b><span>${inline(x)}</span></li>`).join('')}</ol>`;continue}
     if(l.startsWith('#bars ')){const[cap,unit='']=l.slice(6).split('|').map(s=>s.trim()),r=[];i++;while(i<lines.length&&lines[i].trim().startsWith('# ')){const[k,v,note='']=lines[i].trim().slice(2).split('|').map(s=>s.trim());if(!(+v>=0))errs.push('막대 값이 숫자가 아님(음수 불가): '+k);r.push([k,+v,note]);i++}
       const mx=Math.max(...r.map(x=>x[1]));text.push(cap+' '+r.flat().join(' '));
-      html+=`<figure class="bars"><figcaption>${inline(cap)}</figcaption>${r.map(([k,v,n])=>`<div class="br${n?' hot':''}"><span class="bk">${esc(k)}</span><span class="bt"><i style="width:${(v/mx*100).toFixed(1)}%"></i></span><span class="bv">${v.toLocaleString('ko-KR')}${esc(unit)}${n?`<small>${esc(n)}</small>`:''}</span></div>`).join('')}</figure>`;continue}
+      html+=`<figure class="bars"><figcaption>${inline(cap)}</figcaption>${r.map(([k,v,n])=>`<div class="br${n?' hot':''}"><span class="bk">${inline(k)}</span><span class="bt"><i style="width:${(v/mx*100).toFixed(1)}%"></i></span><span class="bv">${v.toLocaleString('ko-KR')}${esc(unit)}${n?`<small>${esc(n)}</small>`:''}</span></div>`).join('')}</figure>`;continue}
+    if(l.startsWith('#cmp ')){const[k,a,b,cap='']=l.slice(5).split('|').map(s=>s.trim()),v=cap&&cmp(k,a,b,inline(cap));i++;if(!v)errs.push('비교 그림이 없거나 이름표·설명이 모자람: '+k);else{text.push(cap);html+=v}continue}
+    if(l.startsWith('#lab ')){const[k,cap='']=l.slice(5).split('|').map(s=>s.trim()),v=cap&&lab(k,inline(cap),doc);i++;if(!v)errs.push('실험 이름이나 설명이 없음: '+k);else{text.push(cap);html+=v}continue}
+    if(l.startsWith('#fig ')){const[k,cap='']=l.slice(5).split('|').map(s=>s.trim()),v=fig(k);i++;if(!v||!cap)errs.push('그림 이름이나 설명이 없음: '+k);else{text.push(cap);html+=`<figure class="fg"><div class="fw0">${v}</div><figcaption>${inline(cap)}</figcaption></figure>`}continue}
     if(l.startsWith('> ')){const q=[];while(i<lines.length&&lines[i].trim().startsWith('> ')){q.push(lines[i].trim().slice(2));i++}text.push(q.join(' '));html+=`<blockquote>${q.map(x=>`<p>${inline(x)}</p>`).join('')}</blockquote>`;continue}
     text.push(l);html+=`<p>${inline(l)}</p>`;i++}
   closeSec();

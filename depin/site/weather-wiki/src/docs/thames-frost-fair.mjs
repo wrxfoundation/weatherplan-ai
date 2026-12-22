@@ -3,12 +3,12 @@ export default {
   hook: '강 위로 인쇄기가 나왔다',
   lead: '1814년 2월, 런던 한복판의 템스강에 길이 났습니다. 다리가 아니라 얼음 위로요. 길 양쪽에는 술집과 책방이 늘어섰고, 인쇄기까지 끌고 나온 사람들이 있었습니다. 길이 난 지 엿새째 되던 새벽, 이 거리는 통째로 떠내려갔어요. 그리고 다시는 서지 않았습니다. 런던이 갑자기 따뜻해진 걸까요?',
   cat: 'history',
+  genre: ['folk', 'mystery'],
   tags: ['겨울', '런던', '소빙하기', '19세기'],
   region: 'eu',
   place: '영국 런던 템스강', geo: [51.508, -0.098],
   names: ['템스강 서리 장터', '서리 장터', '프로스트 페어'],
-  img: 'thames-frost-fair', alt: '얼어붙은 넓은 강 위에 깃발을 단 천막들이 줄지어 서 있고, 뒤로 돌다리와 큰 돔 지붕이 보인다',
-  scene: 'Scene: the frozen River Thames in London, early February 1814, seen from the middle of the ice. Two rows of tents made from sails and oars, with streamers and flags, form a street between heaped blocks of ice; a many-arched old stone bridge and the dome of St Paul’s stand behind. Pale winter sky with coal smoke; figures only as tiny distant silhouettes.',
+  img: 'thames-frost-fair', alt: '얼어붙은 넓은 강 위에 천막들이 늘어서고 사람들이 오가며 뒤로 돌다리와 큰 돔 지붕이 보이는 모습',
   key: ['5', '일'], keyLabel: '마지막 장터가 선 날수(1814년 2월 1~5일)',
   facts: [
     ['어디', '런던 템스강, 런던교와 블랙프라이어스교 사이'],
@@ -53,6 +53,8 @@ export default {
 
 1814년 2월 얼음 위에서 팔린 인쇄물의 글입니다.[^1] 광고였지만 틀린 말은 아니었습니다. 우리가 지금 이 이야기를 하고 있으니까요.
 
+#cmp thames | 얼음 장터 | 여느 날 | 같은 자리의 템스강. 밀면 천막이 걷히고 물길이 돌아온다
+
 === 바람이 남쪽으로 돌았습니다
 2월 3일에는 그네와 책 가판대가 들어섰고, 바지선에서 춤판이 벌어졌습니다.[^1] 얼음은 바위처럼 단단해 보였습니다. 정말 그랬을까요?
 
@@ -71,6 +73,8 @@ export default {
 || 바뀐 것 || 언제 || 강에 생긴 일 ||
 || 옛 런던교 철거 || 1825년 또는 1831년(자료마다 다름)[^3][^5] || 물을 막던 작은 아치들이 사라짐 ||
 || 빅토리아 강둑 완공 || 1870년[^3] || 강폭이 줄고 물살이 더 빨라짐 ||
+
+#fig old-bridge | 촘촘한 아치는 얼음을 붙잡고, 넓은 아치는 얼음을 흘려보낸다[^3]
 
 새 다리가 놓인 뒤에도 추운 겨울은 왔다. 1883년과 1896년에는 얼음덩이가 떠다녔지만 강이 통째로 얼지는 않았다.[^3] 영국 레딩대의 마이크 록우드 연구팀은 장터가 끝난 것이 기후 변화나 태양 활동과는 관계가 없다고 결론지었다.[^4]
 

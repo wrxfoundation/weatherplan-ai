@@ -3,12 +3,12 @@ export default {
   hook: '16만 명이 하루를 기다린 까닭',
   lead: '1944년 6월 3일 새벽 1시, 아일랜드 서쪽 끝의 작은 우체국에서 한 직원이 기압을 쟀습니다. 그날은 스물한 번째 생일이었어요. 기압이 뚝 떨어져 있었습니다. 직원은 늘 하던 대로 숫자를 보고했습니다. 그런데 몇 시간 뒤, 낯선 전화가 걸려 옵니다. 「확인해 주세요. 다시 불러 주세요.」 누가, 왜 이 숫자를 기다리고 있었을까요?',
   cat: 'forecast',
+  genre: ['suspense', 'war'],
   tags: ['일기예보', '제2차 세계대전', '영국', '아일랜드', '1940년대'],
   region: 'eu',
   place: '아일랜드 블랙소드와 프랑스 노르망디', geo: [54.10, -10.06],
   names: ['노르망디 상륙작전', '제임스 스태그', '모린 스위니', '블랙소드 관측소'],
-  img: 'd-day-forecast', alt: '거센 파도가 치는 대서양 바닷가 바위 위에 하얀 등대 건물이 서 있고, 구름 사이로 가느다란 빛이 내려온다',
-  scene: 'Scene: a small granite lighthouse and post office on the Atlantic coast of County Mayo, Ireland, before dawn in June 1944. Dark rain clouds race in from the ocean, white waves break on the rocks, and a single window glows. A narrow band of clearer sky opens on the far horizon; no people.',
+  img: 'd-day-forecast', alt: '거센 파도가 치는 바닷가 절벽 위에 하얀 등대와 작은 백엽상이 선 모습',
   key: ['24', '시간'], keyLabel: '날씨 때문에 미룬 상륙작전',
   facts: [
     ['예정일', '1944년 6월 5일'],
@@ -65,6 +65,8 @@ export default {
 만약 6일도 보냈다면 어떻게 됐을까요? 영국 해군 팀의 예보관 로런스 호그벤(Lawrence Hogben)의 회고로는 다음 날짜는 6월 19일이었습니다. 17일에 예보관 여섯 명은 19일이 거의 완벽한 날이 될 거라고 의견을 모았다고 해요.[^7]
 
 그런데 19일, 큰 폭풍이 덮쳤습니다. 센 북동풍이 나흘 가까이 이어지며 연합군이 오마하 해변에 세운 인공 항구를 부수었습니다.[^8] 상륙한 뒤였는데도 그랬어요.
+
+#fig dday-window | 5일은 폭풍으로 미뤘고 6일의 틈에 떠났다. 다음 기회였던 19일 무렵에는 더 큰 폭풍이 왔다[^2][^8]
 
 스태그는 공식 보고서 끝에 이 이야기를 적어 보냈습니다. 다음 물때까지 미뤘다면 20년 만에 가장 나쁜 해협 날씨를 만났을 거라고요. 아이젠하워는 그 편지에 이렇게 써서 돌려보냈습니다.[^2]
 

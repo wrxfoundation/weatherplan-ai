@@ -3,12 +3,12 @@ export default {
   hook: '세계에서 비가 가장 많이 오는 마을이 겨울마다 물을 산다',
   lead: '인도 체라푼지에는 1860년 8월부터 열두 달 동안 비가 26.47m 내렸습니다. 아파트 아홉 층 높이쯤 되는 물이에요. 지금도 이웃 마을 마우신람과 세계에서 비가 가장 많이 오는 곳을 다툽니다. 그런데 겨울이 되면 이곳 사람들은 물을 사 먹어요. 그 많은 비는 다 어디로 갔을까요?',
   cat: 'record',
+  genre: ['wonder'],
   tags: ['강수량', '인도', '몬순', '물 부족'],
   region: 'asia',
   place: '인도 메갈라야주 마우신람 · 체라푼지', geo: [25.30, 91.58],
   names: ['마우신람', '체라푼지'],
-  img: 'mawsynram', alt: '비구름이 걸린 초록 절벽 사이 골짜기에 나무뿌리로 엮은 다리가 놓이고 그 아래로 물이 흐르는 풍경',
-  scene: 'Scene: a living root bridge grown from thick interwoven rubber fig roots over a rushing stream in a steep green gorge of the Khasi Hills, Meghalaya, India. Behind it, high cliffs with several thin waterfalls vanish into low monsoon clouds, rain falling in soft veils. Lush wet foliage, muted grey-green light, no people, no text.',
+  img: 'mawsynram', alt: '비가 쏟아지고 폭포와 강물이 불어난 골짜기에 나무뿌리로 엮은 다리가 놓인 모습',
   key: ['26.47', 'm'], keyLabel: '체라푼지에 열두 달 동안 내린 비',
   facts: [['어디', '인도 메갈라야주 카시 언덕, 방글라데시와 맞닿은 고원 끝'], ['마우신람 평균', '한 해 약 11.87m(1941~1979년)'], ['체라푼지 평균', '한 해 약 11.36m(1971~2020년)'], ['열두 달 기록', '26.47m · 1860년 8월~1861년 7월 체라푼지'], ['이틀 기록', '2,493mm · 1995년 6월 15~16일 체라푼지'], ['물이 모자라는 때', '11월부터 이듬해 3월까지']],
   days: [['06-16', 1995, '체라푼지 이틀 2,493mm']],
@@ -56,12 +56,16 @@ export default {
 
 사람도 늘었습니다. 1961년에 7,000명이던 인구가 열 배쯤 됐는데, 수도 시설은 많아야 2만 명에 맞춰 지은 것이었어요[^5]. 비는 넘치고 그릇은 작았던 겁니다.
 
+#cmp maw | 장마철 | 겨울 | 같은 다리 아래의 두 계절. 11월이면 폭포가 마르고 샘이 줄어든다[^5]
+
 == 숫자로 보기
 #bars 한 해에 내린 비[^1][^4][^10] | m
 # 체라푼지 1860년 8월~1861년 7월 | 26.47 | 세계 기록
 # 마우신람 평균(1974~2022년) | 11.8
 # 체라푼지 평균(1971~2020년) | 11.36
 # 데스밸리 평균 | 0.05
+
+#fig rain-depth | 비가 마르거나 흘러가지 않고 그대로 고였다면. 강릉의 하루와 견주면 이렇다[^3][^4]
 
 체라푼지의 열두 달 치 비를 [[death-valley-1913|데스밸리]]가 모으려면 500년이 넘게 걸린다. 반대로 [[atacama|아타카마 사막]]에는 한 해 평균이 1mm도 안 되는 마을이 있다[^13].
 

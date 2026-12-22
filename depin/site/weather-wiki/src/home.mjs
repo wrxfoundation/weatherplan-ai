@@ -12,6 +12,6 @@ export const KOREA=[
  {slug:'rusa-gangneung-870mm',i:'rain',what:'하루에 가장 많은 비',v:'870.5mm',where:'강릉, 2002년 8월 31일',note:'태풍 루사'},
  {slug:'hourly-rain-record',i:'rain',what:'한 시간에 가장 많은 비',v:'152.2mm',where:'군산, 2025년 9월 7일',note:'오래 1위로 통한 값은 순천 145mm(1998년)'}];
 // 「처음 오셨다면 이 이야기부터」
-export const STARTERS=['great-smog-1952','typhoon-sarah-1959','year-without-summer','cheugugi','aurora','butterfly-effect'];
+export const STARTERS=['fish-rain','parasite-rain','great-smog-1952','bermuda-triangle','first-snow','year-without-summer','cheugugi','aurora','butterfly-effect'];
 // 찾기 상자 아래 바로가기
-export const TRY=[['kamikaze','신풍'],['aurora','오로라'],['yun-dongju-snow-map','윤동주의 눈'],['krakatoa-1883','크라카타우']];
+export const TRY=[['fish-rain','물고기 비'],['parasite-rain','기생충의 폭우'],['aurora','오로라'],['krakatoa-1883','크라카타우']];

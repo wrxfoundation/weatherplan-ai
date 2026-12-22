@@ -3,12 +3,12 @@ export default {
   hook: '바람에 번호를 붙인 함장',
   lead: '1806년 1월 13일, 영국 군함 울위치호의 함장이 일지에 숫자를 줄줄이 적었습니다. 바람의 세기를 재는 표였어요. 기계로 잰 풍속은 한 줄도 없었어요. 그런데도 이 표는 2백 년 넘게 살아남았습니다. 그는 대체 무엇으로 바람을 쟀을까요?',
   cat: 'forecast',
+  genre: ['discovery', 'people'],
   tags: ['바람', '풍속', '항해', '순우리말', '관측'],
   region: 'world',
   place: '영국 군함 울위치호', geo: null,
   names: ['보퍼트 풍력 계급', '풍력 계급', '보퍼트 계급'],
-  img: 'beaufort-scale', alt: '돛을 여러 단으로 줄인 범선이 흰 물보라가 이는 회색 바다를 기울어진 채 나아간다',
-  scene: 'Scene: an early 19th-century Royal Navy frigate heeling under reduced, close-reefed sails on a grey sea streaked with white foam. Seen from the side at a distance, with the bare upper masts against low racing clouds. A thin band of light sits on the horizon.',
+  img: 'beaufort-scale', alt: '돛을 거의 다 걷은 범선이 흰 물보라를 뒤집어쓰며 거친 바다를 기울어진 채 나아가는 모습',
   key: ['12', '계급'], keyLabel: '나무가 뽑히는 바람을 넘어선 맨 위 칸',
   facts: [
     ['만든 이', '프랜시스 보퍼트(Francis Beaufort, 1774~1857). 아일랜드 태생 영국 해군 장교'],
@@ -77,10 +77,14 @@ export default {
 || 11 || 왕바람 || 28.5~32.6 || 넓은 곳에 피해가 난다. 육지에서는 매우 드물다 ||
 || 12 || 싹쓸바람 || 32.7 이상 || 땅 위의 모습이 바뀔 만큼 큰 피해가 난다 ||
 
+#lab beaufort | 풍속과 땅 위 모습은 위 표에서 가져왔다. 그림 속 움직임은 느낌을 돕는 흉내다
+
 == 원리
 계급은 풍속에 비례하지 않는다. 풍속은 계급을 세제곱해 제곱근을 낸 값에 비례한다.[^1] 그래서 위로 갈수록 한 칸의 폭이 넓어진다. 1계급의 폭은 초속 1.2m인데 11계급의 폭은 4.1m다.
 
 태풍의 문턱도 이 표와 이어진다. 우리나라는 중심 부근 바람이 초속 17m 이상인 열대저기압을 태풍이라고 부르고, 세계기상기구는 33m 이상일 때 태풍으로 나눈다.[^8] 각각 8계급과 12계급이 시작되는 자리다.
+
+#fig beaufort-steps | 위로 갈수록 한 칸이 넓어진다. 8계급과 12계급이 태풍을 가르는 문턱이다[^1][^8]
 
 1944년에는 13부터 17까지가 더해졌다. 돛이나 나무가 아니라 풍속으로만 정한 칸이다.[^1] 홍콩천문대는 이 확장판이 널리 쓰이지는 않는다고 설명한다.[^9]
 

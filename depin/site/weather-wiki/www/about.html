@@ -11,21 +11,21 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f5f7f8" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#111a23" media="(prefers-color-scheme:dark)">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('ww-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>(function(r,t,p){r.classList.add('js');try{t=localStorage.getItem('ww-theme');p=localStorage.getItem('ww-paper')}catch(e){}if(!t&&matchMedia('(update:slow),(monochrome)').matches)p='ink';if(p==='sepia'||p==='ink'){r.dataset.paper=p;t='light'}if(t==='dark'||t==='light')r.dataset.theme=t})(document.documentElement)</script>
 <link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
 </head>
 <body class="" data-here="about">
 <a class="skip" href="#main">본문으로 가기</a>
 <header class="top"><div class="wrap"><a class="logo" href="./">날씨위키</a>
-<nav aria-label="주 메뉴"><a class="w" href="./#map"><svg class="i ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.500-6-6.500-11a6.500 6.500 0 0 1 13 0c0 5-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/></svg>지도</a><a href="records"><svg class="i ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.500"/><path d="M8.800 13.600 7.500 20.500l4.500-2.500 4.500 2.500-1.300-6.900"/></svg>기록</a><a href="calendar"><svg class="i ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.500" width="16" height="14.500" rx="1.500"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/></svg>달력</a><a href="docs"><svg class="i ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h8.500L18 7v13.500H6zM14.500 3.500V7H18M9 11.500h6M9 15.500h6"/></svg>문서</a></nav>
+<nav aria-label="주 메뉴"><a class="w" href="./#map"><svg class="i ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.500-6-6.500-11a6.500 6.500 0 0 1 13 0c0 5-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/></svg>지도</a><a href="records"><svg class="i ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.500"/><path d="M8.800 13.600 7.500 20.500l4.500-2.500 4.500 2.500-1.300-6.900"/></svg>기록</a><a href="calendar"><svg class="i ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.500" width="16" height="14.500" rx="1.500"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/></svg>달력</a><a href="docs"><svg class="i ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h8.500L18 7v13.500H6zM14.500 3.500V7H18M9 11.500h6M9 15.500h6"/></svg>문서</a><a href="my"><svg class="i ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8.500" r="3.500"/><path d="M3.500 20c.5-4 2.900-6 6.500-6 1.300 0 2.400.3 3.300.8M18 12.500v1.500M18 20v1.500M14.500 17H13M23 17h-1.500"/><circle cx="18" cy="17" r="2"/></svg>나</a></nav>
 <a class="ib" href="docs" data-find aria-label="문서 찾기"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></a><button class="ib" id="theme" type="button" aria-label="밝은 화면과 어두운 화면 바꾸기"><svg class="i sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M18.5 5.500l-1.4 1.4M6.9 17.1l-1.4 1.4"/></svg><svg class="i moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z"/></svg></button></div></header>
 <main id="main"><div class="wrap"><div class="doc tx"><h1>만드는 방법</h1>
 <p>날씨위키는 세계의 날씨를 이야기로 풀어 쓴 백과사전입니다. 문서마다 목차와 각주를 달고, 확인한 날을 적습니다.</p>
 <h2>글</h2><p>AI의 도움으로 초안을 쓰고, 숫자와 날짜를 각주의 출처와 대조합니다. 이야기처럼 쓰지만 출처에 없는 숫자나 장면, 대사를 만들어 넣지는 않습니다. 자료마다 값이 다르거나 학계에서 다투는 일이면 그렇다고 본문에 적습니다.</p>
 <h2>읽는 법</h2><p>본문의 작은 숫자를 누르면 그 문장의 출처가 열립니다. 파란 낱말은 다른 문서로 가는 길입니다. 소제목 옆 단추로 긴 문단을 접을 수 있습니다.</p>
-<h2>그림과 영상</h2><p>모두 생성형 AI로 만든 상상도입니다. 실제 재난 현장이나 특정 장소를 찍은 사진이 아닙니다. 지도의 해안선은 퍼블릭 도메인 자료인 Natural Earth를 썼습니다.</p>
+<h2>직접 해 보기</h2><p>몇몇 문서에는 밀어서 견주는 그림과 손으로 해 보는 실험이 있습니다. 실험은 문서에 적은 값과 식으로 브라우저 안에서 셈합니다. 움직임과 소리는 이해를 돕는 흉내입니다.</p><h2>그림과 영상</h2><p>모두 생성형 AI로 만든 상상도입니다. 실제 재난 현장이나 특정 장소를 찍은 사진이 아닙니다. 지도의 해안선은 퍼블릭 도메인 자료인 Natural Earth를 썼습니다.</p>
 <h2>기록이 바뀌면</h2><p>날씨 기록은 새로 쓰이고, 옛 기록이 취소되기도 합니다. 여기 적힌 값은 확인한 날 기준입니다. 지금의 예보나 특보는 다루지 않으니 필요할 때는 기상청 자료를 확인해 주세요.</p>
-<h2>저장한 문서</h2><p>책갈피로 저장한 목록은 쓰고 있는 브라우저에만 남습니다. 회원 가입이나 방문 기록 수집은 없습니다.</p>
+<h2>저장한 문서</h2><p>책갈피로 저장한 목록은 쓰고 있는 브라우저에만 남습니다. 회원 가입이나 방문 기록 수집은 없습니다. 읽던 자리와 책갈피, 나의 날씨에 넣은 생년월일도 마찬가지입니다.</p>
 <h2>인용과 자료 받기</h2><p>문서 이름과 주소, 확인한 날을 적어 인용해 주세요. 문서마다 아래쪽에 인용 문구가 있습니다. 문서 주소 끝에 .md를 붙이면 글만 받을 수 있고, 값은 <a href="data/records.json">기록</a>, <a href="data/docs.json">문서</a>, <a href="data/days.json">날짜</a> 파일로 받을 수 있습니다.</p>
 <h2>글꼴</h2><p>Hahmlet과 Pretendard를 SIL 오픈 폰트 라이선스에 따라 썼습니다.</p></div></div></main>
 <footer><div class="wrap"><p>글은 AI의 도움으로 초안을 쓰고 출처와 대조했습니다. 그림과 영상은 생성형 AI로 만든 상상도이며 실제 현장 사진이 아닙니다.</p><p><a href="about">만드는 방법</a></p></div></footer>

@@ -3,12 +3,12 @@ export default {
   hook: '밤마다 번개가 켜지는 호수',
   lead: '베네수엘라의 마라카이보 호수에는 한 해 300일 가까이 밤마다 번개가 칩니다. 옛 뱃사람들은 이 빛을 등대 삼아 길을 잡았다고 해요. 그런데 2010년 1월, 등대가 꺼졌습니다. 이 번개는 왜 늘 같은 자리에서 치고, 왜 멈췄을까요?',
   cat: 'phenomenon',
+  genre: ['wonder', 'mystery'],
   tags: ['번개', '베네수엘라', '호수', '위성관측'],
   region: 'sa',
   place: '베네수엘라 마라카이보 호수', geo: [9.75, -71.65],
   names: ['카타툼보 번개', '카타툼보', '마라카이보'],
-  img: 'catatumbo', alt: '어두운 호수 위 높은 구름에서 번개 여러 줄기가 한꺼번에 뻗고 물가에 기둥 위의 집들이 서 있는 밤',
-  scene: 'Scene: night on a wide tropical lake in Venezuela, stilt houses standing in still black water in the foreground. A towering thundercloud on the far shore is lit from inside by many simultaneous lightning bolts, purple and white light mirrored on the lake, stars overhead, dark mountain silhouettes behind. Wide low view, no people, no text.',
+  img: 'catatumbo', alt: '어두운 호수 위 높은 구름에서 번개 여러 줄기가 한꺼번에 뻗고 물가에 기둥 위의 집들이 선 밤',
   key: ['232.52', '번'], keyLabel: '1제곱킬로미터에서 한 해 동안 치는 번개',
   facts: [['어디', '마라카이보 호수 남서쪽, 카타툼보강 어귀 둘레'], ['얼마나', '한 해 1제곱킬로미터마다 232.52번 · 위성 16년 자료'], ['며칠', '한 해 평균 297일'], ['언제', '주로 한밤중에서 새벽'], ['잦은 철', '8~11월, 1~2월에는 드묾'], ['2위', '콩고민주공화국 카바레 부근 205.31번'], ['별명', '마라카이보의 등대']],
   days: [],
@@ -60,6 +60,10 @@ export default {
 낮에는 땅이 물보다 빨리 데워진다. 바람은 호수에서 바깥 산 쪽으로 분다. 호수 위의 공기는 갈라져 흩어지니 구름이 잘 자라지 않는다. 낮에 번개가 거의 없는 까닭이다[^1].
 
 밤이 되면 거꾸로다. 산비탈이 먼저 식어 찬 공기가 사방에서 호수로 미끄러져 내려온다. 서로 다른 쪽에서 온 바람이 따뜻한 물 위에서 만나면 갈 곳이 위쪽뿐이다. 카리브해에서 밤바람이 실어 온 축축한 공기까지 보태져 [[ten-clouds|적란운]]이 치솟는다[^1][^9]. 구름 속에서 얼음 알갱이들이 수없이 부딪히며 전기를 쌓고, 그것이 번개로 터진다[^2]. 산은 옮겨 가지 않고 호수는 식지 않는다. 그래서 번개도 같은 자리로 돌아온다.
+
+#fig lake-night | 낮에는 바람이 호수를 떠나고, 밤에는 사방에서 호수로 모인다[^1]
+
+#lab thunder | 소리가 1초에 약 340m를 간다고 보고 셈했다. 천둥소리는 컴퓨터가 흉내 낸 소리이고, 그림은 상상도다
 
 == 숫자로 보기
 #bars 번개가 가장 촘촘한 곳[^1] | 번(1제곱킬로미터, 한 해)

@@ -3,12 +3,12 @@ export default {
   hook: '1816년, 6월에 폭설이 내렸다',
   lead: '1816년 6월, 미국 버몬트주에 눈이 쏟아졌습니다. 바람에 쌓인 곳은 깊이가 50cm 안팎이었어요. 7월에도 서리가 내렸고, 8월에도 서리가 내렸습니다. 유럽에서는 비가 그치지 않았습니다. 그해 여름은 대체 어디로 간 걸까요?',
   cat: 'history',
+  genre: ['horror', 'mystery'],
   tags: ['화산', '1810년대', '흉년', '프랑켄슈타인', '조선'],
   region: 'world',
   place: '인도네시아 탐보라산, 그리고 북반구 곳곳', geo: [-8.25, 118.0],
   names: ['여름이 없던 해', '여름 없는 해', '탐보라 화산', '탐보라산'],
-  img: 'year-without-summer', alt: '6월의 푸른 나무와 옥수수밭 위로 눈이 쌓였고, 나무 울타리 너머 농가 굴뚝에서 연기가 오른다',
-  scene: 'Scene: a New England farm in June 1816, seen from a low rise. Fresh snow has drifted against a split-rail fence and half buries rows of young green corn, while the trees behind are in full summer leaf. The sky is a heavy, dim grey with a faint reddish sun; no people.',
+  img: 'year-without-summer', alt: '비바람 치는 호숫가 언덕의 저택 너머로 산 위에 번개가 떨어지는 모습',
   key: ['50', 'cm'], keyLabel: '1816년 6월 버몬트에서 바람에 쌓인 눈의 깊이(18~20인치)',
   facts: [
     ['언제', '1816년 여름'],
@@ -79,6 +79,8 @@ export default {
 화산이 모든 것을 정했을까. 영국 에든버러대 연구진은 2019년에 이 물음을 나누어 따져 보았다. 그해 유럽의 기압 배치만으로도 **비**는 꽤 설명됐다. 하지만 **추위**는 4분의 1쯤밖에 설명되지 않았다.[^8]
 
 화산을 셈에 넣자 추위가 맞아떨어졌다. 연구진은 분화가 그만큼 추운 여름이 올 가능성을 최대 100배까지 높였다고 보았다. 비 많은 여름의 가능성은 1.5~3배로 늘었다고 했다.[^8] 추위는 주로 화산이, 비는 바람길과 화산이 함께 만든 셈이다.
+
+#fig ash-sun | 화산이 올린 이산화황이 황산염 입자가 되어 햇빛을 가린다[^8]
 
 == 여담
 * 자전거가 이 여름 덕분에 태어났다는 이야기가 널리 퍼져 있다. 귀리값이 올라 말을 먹이기 어려워지자 독일의 카를 폰 드라이스가 말 없이 달리는 탈것을 생각했다는 것이다. 미국 대기과학 교육 기관도 「영향을 준 요인 가운데 하나였을 수 있다」고만 적는다.[^5] 드라이스는 1812년 흉작 뒤에 이미 탈것을 만들기 시작했다는 설명도 있다.[^11]

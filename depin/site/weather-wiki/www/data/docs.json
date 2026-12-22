@@ -13,6 +13,9 @@
    "url": "https://weatherwiki.vercel.app/summer-1994",
    "markdown": "https://weatherwiki.vercel.app/summer-1994.md",
    "category": "재해",
+   "genre": [
+    "추리"
+   ],
    "region": "한국",
    "place": "전국",
    "geo": [
@@ -71,6 +74,10 @@
    "url": "https://weatherwiki.vercel.app/megaflash",
    "markdown": "https://weatherwiki.vercel.app/megaflash.md",
    "category": "기록",
+   "genre": [
+    "신비",
+    "발견"
+   ],
    "region": "북아메리카",
    "place": "미국 텍사스주 동부에서 미주리주 캔자스시티 부근까지",
    "geo": [
@@ -136,6 +143,10 @@
    "url": "https://weatherwiki.vercel.app/kamikaze",
    "markdown": "https://weatherwiki.vercel.app/kamikaze.md",
    "category": "역사",
+   "genre": [
+    "전쟁",
+    "추리"
+   ],
    "region": "아시아",
    "place": "일본 규슈 하카타만과 이마리만",
    "geo": [
@@ -205,6 +216,9 @@
    "url": "https://weatherwiki.vercel.app/ten-clouds",
    "markdown": "https://weatherwiki.vercel.app/ten-clouds.md",
    "category": "현상",
+   "genre": [
+    "발견"
+   ],
    "region": "세계 전체",
    "place": "세계",
    "geo": null,
@@ -248,6 +262,95 @@
    ]
   },
   {
+   "title": "구상번개",
+   "names": [
+    "구상번개",
+    "구상 번개",
+    "구형 번개"
+   ],
+   "url": "https://weatherwiki.vercel.app/ball-lightning",
+   "markdown": "https://weatherwiki.vercel.app/ball-lightning.md",
+   "category": "현상",
+   "genre": [
+    "추리",
+    "공포"
+   ],
+   "region": "세계 전체",
+   "place": "영국 데번주 와이드컴",
+   "geo": [
+    50.577,
+    -3.812
+   ],
+   "summary": "구상번개는 뇌우가 칠 때 나타났다고 전해지는 공 모양의 빛덩이다. 카타툼보의 하늘을 밝히는 보통 번개는 번쩍하고 사라지지만, 이것은 몇 초 동안 빛나며 땅 가까이를 옆으로 떠간다고 한다. 목격담 속 크기는 지름 1cm에서 1m 사이가 많고, 1초에서 10초쯤 머문다.",
+   "facts": {
+    "무엇": "뇌우 무렵 나타난다는 떠다니는 빛덩이",
+    "크기": "목격담은 대개 지름 1~100cm",
+    "머무는 시간": "목격담은 대개 1~10초",
+    "색": "하양 · 노랑 · 주황 · 빨강 · 보라 · 초록",
+    "유명한 기록": "1638년 영국 와이드컴 교회",
+    "첫 분광 기록": "2012년 7월 23일 중국 칭하이 고원, 2014년 논문",
+    "까닭": "밝혀지지 않음"
+   },
+   "tags": [
+    "번개",
+    "목격담",
+    "영국",
+    "중국",
+    "플라스마"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "피지컬 리뷰 레터스(Cen 등, 2014): Observation of the Optical and Spectral Characteristics of Ball Lightning",
+     "url": "https://fisherp.mit.edu/wp-content/uploads/2020/04/PhysRevLett.112.035001.pdf"
+    },
+    {
+     "name": "지구우주과학사 학술지(Keul, 2021): A brief history of ball lightning observations",
+     "url": "https://hgss.copernicus.org/articles/12/43/2021/hgss-12-43-2021.pdf"
+    },
+    {
+     "name": "와이드컴 마을 자료: 1638년 소책자 원문(다이먼드, 1876년 책 수록)",
+     "url": "https://widecombe-in-the-moor.com/?p=722"
+    },
+    {
+     "name": "크롬웰 협회(Peter Gaunt): Widecombe-in-the-Moor, Devon",
+     "url": "https://olivercromwell.org/wildecombe.htm"
+    },
+    {
+     "name": "아이리시 타임스: The devil’s zero tolerance in Devon",
+     "url": "https://www.irishtimes.com/news/the-devil-s-zero-tolerance-in-devon-1.1111373"
+    },
+    {
+     "name": "오늘의 과학사: 리히만의 번개 실험(1754년 펜실베이니아 가제트 원문)",
+     "url": "https://todayinsci.com/R/Richmann_Georg/RichmannGeorgExp.htm"
+    },
+    {
+     "name": "로모노소프 「전기력에서 생기는 대기 현상」 영역과 해설",
+     "url": "https://arxiv.org/pdf/1709.08847"
+    },
+    {
+     "name": "피직스 월드: Burning soil fuels ball lightning",
+     "url": "https://physicsworld.com/a/burning-soil-fuels-ball-lightning/"
+    },
+    {
+     "name": "인스브루크대: Mysterious ball lightning: Illusion or reality?",
+     "url": "https://www.uibk.ac.at/archive/public-relations/presse/archiv/2010/051701/index.html.en"
+    },
+    {
+     "name": "피직스 투데이(2007): Ball lightning in the lab",
+     "url": "https://physicstoday.aip.org/news/ball-lightning-in-the-lab"
+    },
+    {
+     "name": "더럼대: Earliest report of ball lightning in England discovered",
+     "url": "https://dur.ac.uk/research/current/research-news/earliest-report-of-ball-lightning-in-england-discovered/"
+    },
+    {
+     "name": "사이언티픽 아메리칸: What causes the strange glow known as St. Elmo’s Fire?",
+     "url": "https://www.scientificamerican.com/article/quotwhat-causes-the-stran/"
+    }
+   ]
+  },
+  {
    "title": "군산 한 시간 152.2mm(2025)",
    "names": [
     "군산 152.2mm",
@@ -257,6 +360,9 @@
    "url": "https://weatherwiki.vercel.app/hourly-rain-record",
    "markdown": "https://weatherwiki.vercel.app/hourly-rain-record.md",
    "category": "기록",
+   "genre": [
+    "긴박"
+   ],
    "region": "한국",
    "place": "전북 군산 내흥동",
    "geo": [
@@ -320,6 +426,9 @@
    "url": "https://weatherwiki.vercel.app/groundhog-day",
    "markdown": "https://weatherwiki.vercel.app/groundhog-day.md",
    "category": "문화",
+   "genre": [
+    "풍속"
+   ],
    "region": "북아메리카",
    "place": "미국 펜실베이니아주 펑크서토니",
    "geo": [
@@ -380,6 +489,106 @@
    ]
   },
   {
+   "title": "기생충의 폭우",
+   "names": [
+    "기생충의 폭우",
+    "「기생충」"
+   ],
+   "url": "https://weatherwiki.vercel.app/parasite-rain",
+   "markdown": "https://weatherwiki.vercel.app/parasite-rain.md",
+   "category": "작품 속 날씨",
+   "genre": [
+    "비극",
+    "긴박"
+   ],
+   "region": "한국",
+   "place": "서울 동작구 신대방동, 2022년 폭우를 잰 곳",
+   "geo": [
+    37.493,
+    126.917
+   ],
+   "summary": "기생충의 폭우는 봉준호 감독의 영화 「기생충」(2019)에서 이야기를 둘로 가르는 하룻밤 비다. 언덕 위 저택에서 즐기던 비가 아래로 흘러 주인공 가족의 반지하 집을 물에 잠기게 한다. 감독은 이 대목을 두고 물이 부자 동네에서 가난한 동네로 흘러 고이는 모습이 서글펐다고 말했다.",
+   "facts": {
+    "작품": "「기생충」, 봉준호 감독, 2019년",
+    "비가 하는 일": "언덕 위 집에서 반지하로 가족을 끌어내린다",
+    "침수 장면을 찍은 곳": "고양 아쿠아스튜디오의 큰 수조에 지은 동네",
+    "지은 집": "20여 동, 40가구 가까이",
+    "받은 상": "칸 황금종려상 · 아카데미 작품상을 비롯한 4개 부문",
+    "현실의 비": "2022년 8월 8일, 하루 381.5mm(동작구, 비공식)",
+    "반지하에 사는 집": "전국 약 32만 7천 가구, 96%가 수도권(2020년)"
+   },
+   "tags": [
+    "호우",
+    "침수",
+    "영화",
+    "반지하",
+    "서울"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "CBS노컷뉴스: 봉준호 감독 인터뷰(2019)",
+     "url": "https://nocutnews.co.kr/news/5165307"
+    },
+    {
+     "name": "씨네21: 「기생충」 제작기, 이하준 미술감독(2019)",
+     "url": "https://cine21.com/news/view?mag_id=93177"
+    },
+    {
+     "name": "씨네21: 「기생충」 제작기, 홍경표 촬영감독(2019)",
+     "url": "https://cine21.com/news/view?mag_id=93175"
+    },
+    {
+     "name": "더팩트: 「기생충」 아카데미 4관왕과 수상 기록(2020-02-10)",
+     "url": "https://news.tf.co.kr/read/ogmeta/1780319.htm"
+    },
+    {
+     "name": "기상청 보도자료: 2022년 여름철 기후 분석(2022-09-06)",
+     "url": "https://www.kma.go.kr/kma/flexer/html/press/2022/09/06/ATC202209061322033_0e3874bc-b7e3-4e53-ab60-bcba6a61f403.hwp.files/Sections1.html"
+    },
+    {
+     "name": "뉴시스: 기습호우로 반지하 피해 속출(2022-08-11)",
+     "url": "https://www.newsis.com/view/NISX20220811_0001975448"
+    },
+    {
+     "name": "팝매터스: Parasite, Geometry of Suffering",
+     "url": "https://popmatters.com/parasite-geometry-of-suffering-2649009306.html"
+    },
+    {
+     "name": "뉴시스: 서울 하루 강수량 381.5mm 비공식 기록(2022-08-09)",
+     "url": "https://mobile.newsis.com/view/NISX20220809_0001973183"
+    },
+    {
+     "name": "뉴스핌: 중대본 집중호우 인명 피해 집계(2022-08-14)",
+     "url": "https://newspim.com/news/view/20220814000044"
+    },
+    {
+     "name": "내 손안에 서울: 강남역 · 광화문 · 도림천 대심도 빗물배수시설(2022)",
+     "url": "https://mediahub.seoul.go.kr/archives/2005568"
+    },
+    {
+     "name": "다음 뉴스: 집중호우 때 아파트 · 반지하 피해 유형(2026-07-22)",
+     "url": "https://v.daum.net/v/20260722140131338"
+    },
+    {
+     "name": "다음 뉴스: 70년대 방공호, 80년대 양성화, 반지하의 역사(2022)",
+     "url": "https://v.daum.net/v/q3dtozRySi"
+    },
+    {
+     "name": "뉴시스: 전국 반지하 가구 살펴보니(2022-08-14)",
+     "url": "https://www.newsis.com/view/NISX20220812_0001977556"
+    },
+    {
+     "name": "내 손안에 서울: 수해 복구와 반지하 안전대책(2022-08)",
+     "url": "https://mediahub.seoul.go.kr/archives/2005326"
+    },
+    {
+     "name": "CJ뉴스룸: 「기생충」 촬영팀 이야기(2019)",
+     "url": "https://cjnews.cj.net/?p=5148"
+    }
+   ]
+  },
+  {
    "title": "기압계",
    "names": [
     "기압계",
@@ -389,6 +598,10 @@
    "url": "https://weatherwiki.vercel.app/barometer",
    "markdown": "https://weatherwiki.vercel.app/barometer.md",
    "category": "관측과 예보",
+   "genre": [
+    "발견",
+    "모험"
+   ],
    "region": "유럽",
    "place": "프랑스 퓌드돔산",
    "geo": [
@@ -467,6 +680,10 @@
    "url": "https://weatherwiki.vercel.app/butterfly-effect",
    "markdown": "https://weatherwiki.vercel.app/butterfly-effect.md",
    "category": "관측과 예보",
+   "genre": [
+    "발견",
+    "추리"
+   ],
    "region": "북아메리카",
    "place": "미국 매사추세츠공과대학교(MIT)",
    "geo": [
@@ -531,6 +748,10 @@
    "url": "https://weatherwiki.vercel.app/napoleon-1812",
    "markdown": "https://weatherwiki.vercel.app/napoleon-1812.md",
    "category": "역사",
+   "genre": [
+    "전쟁",
+    "추리"
+   ],
    "region": "유럽",
    "place": "리투아니아 네만강에서 러시아 모스크바까지",
    "geo": [
@@ -613,6 +834,10 @@
    "url": "https://weatherwiki.vercel.app/d-day-forecast",
    "markdown": "https://weatherwiki.vercel.app/d-day-forecast.md",
    "category": "관측과 예보",
+   "genre": [
+    "긴박",
+    "전쟁"
+   ],
    "region": "유럽",
    "place": "아일랜드 블랙소드와 프랑스 노르망디",
    "geo": [
@@ -681,6 +906,10 @@
    "url": "https://weatherwiki.vercel.app/snow-crystals",
    "markdown": "https://weatherwiki.vercel.app/snow-crystals.md",
    "category": "현상",
+   "genre": [
+    "신비",
+    "발견"
+   ],
    "region": "세계 전체",
    "place": "세계",
    "geo": null,
@@ -727,6 +956,9 @@
    "url": "https://weatherwiki.vercel.app/yun-dongju-snow-map",
    "markdown": "https://weatherwiki.vercel.app/yun-dongju-snow-map.md",
    "category": "문화",
+   "genre": [
+    "인생"
+   ],
    "region": "한국",
    "place": "서울 연희전문학교",
    "geo": [
@@ -789,6 +1021,9 @@
    "url": "https://weatherwiki.vercel.app/death-valley-1913",
    "markdown": "https://weatherwiki.vercel.app/death-valley-1913.md",
    "category": "기록",
+   "genre": [
+    "추리"
+   ],
    "region": "북아메리카",
    "place": "미국 캘리포니아주 데스밸리",
    "geo": [
@@ -848,6 +1083,100 @@
    ]
   },
   {
+   "title": "동물비",
+   "names": [
+    "동물비",
+    "물고기비",
+    "라자마누",
+    "텍사캐나"
+   ],
+   "url": "https://weatherwiki.vercel.app/fish-rain",
+   "markdown": "https://weatherwiki.vercel.app/fish-rain.md",
+   "category": "현상",
+   "genre": [
+    "신비",
+    "추리"
+   ],
+   "region": "세계 전체",
+   "place": "호주 노던테리토리 라자마누",
+   "geo": [
+    -18.33,
+    130.64
+   ],
+   "summary": "동물비는 비바람이 칠 때 하늘에서 물고기나 개구리 같은 작은 동물이 떨어지는 일을 말한다. 가장 흔한 것이 물고기 비다. 미국의 물고기 학자 거저(E. W. Gudger)는 1946년에 믿을 만한 물고기 비 기록 78건을 헤아렸다.",
+   "facts": {
+    "무엇": "비바람과 함께 물고기 같은 작은 동물이 하늘에서 떨어지는 일",
+    "라자마누": "1974 · 2004 · 2010 · 2023년에 보고",
+    "가장 꼼꼼한 기록": "2021년 12월 29일 미국 텍사캐나 · 약 23제곱킬로미터",
+    "과학자가 겪은 일": "1947년 10월 23일 미국 마크스빌",
+    "널리 알려진 설명": "용오름이 빨아올려 떨어뜨린다는 가설",
+    "다른 설명": "물 위를 헤엄쳐 옴 · 새가 게워 냄 · 땅속 물에서 나옴",
+    "지금 상태": "사례마다 까닭이 다를 수 있고, 다 밝혀지지 않음"
+   },
+   "tags": [
+    "비",
+    "물고기",
+    "용오름",
+    "호주",
+    "온두라스"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "기네스 세계기록: It’s Raining Fish! Anomalous precipitation and falling fish in Louisiana",
+     "url": "https://www.guinnessworldrecords.com/news/2026/10/its-raining-fish-anomalous-preciptation-and-falling-fish-in-louisiana"
+    },
+    {
+     "name": "오스트레일리안 지오그래픽: Can fish fall from the sky?",
+     "url": "https://www.australiangeographic.com.au/?p=87685"
+    },
+    {
+     "name": "댈러스 모닝 뉴스(2022-06-22): Researchers may have figured out why fish rained down in Texarkana",
+     "url": "https://dallasnews.com/news/2022/06/22/scientists-figured-out-why-fish-fell-from-the-sky-in-texarkana-and-its-pretty-gross"
+    },
+    {
+     "name": "호주 ABC 뉴스(2023-02-21, 호주박물관장협의회 전재): Fish rained from the sky, outback community says",
+     "url": "https://camd.org.au/fish-rain-from-the-sky-at-lajamanu-nt/"
+    },
+    {
+     "name": "Practical Fishkeeping(2010): It’s raining fish, twice in one week",
+     "url": "https://www.practicalfishkeeping.co.uk/fishkeeping-news/its-raining-fish-twice-in-one-week/"
+    },
+    {
+     "name": "머리달링 유역 물고기 자료: Spangled perch",
+     "url": "https://www.mdb.fish/fish-fact-sheets/spangled-perch"
+    },
+    {
+     "name": "미국 어류야생동물국(1961): Rains of Fishes, Fishery Leaflet 513",
+     "url": "https://spo.nmfs.noaa.gov/sites/default/files/legacy-pdfs/leaflet513.pdf"
+    },
+    {
+     "name": "텍사스대 생물다양성센터(2022): The Ichthyology Collection Now Holds Rare Fish Rain Specimens",
+     "url": "https://biodiversity.utexas.edu/news/features/its-raining-fish-ichthyology-collection-now-holds-rare-fish-rain-specimens"
+    },
+    {
+     "name": "BBC 와일드라이프(Discover Wildlife): 텍사캐나의 물고기 비",
+     "url": "https://www.discoverwildlife.com/animal-facts/fish/fish-rain"
+    },
+    {
+     "name": "Remezcla: What’s Behind Honduras’ Lluvia de Peces?",
+     "url": "https://remezcla.com/culture/lluvia-de-peces-honduras/"
+    },
+    {
+     "name": "Live Science: Lluvia de Peces, When Fish Rain from the Sky",
+     "url": "https://www.livescience.com/37820-lluvia-de-peces-fish-rain.html"
+    },
+    {
+     "name": "미국 해양대기청: What is a waterspout?",
+     "url": "https://oceanservice.noaa.gov/facts/waterspout.html"
+    },
+    {
+     "name": "유타주 야생동물국: Aerial fish stocking",
+     "url": "https://wildlife.utah.gov/fishing/aerialstocking"
+    }
+   ]
+  },
+  {
    "title": "동지와 팥죽",
    "names": [
     "동지 팥죽",
@@ -857,6 +1186,10 @@
    "url": "https://weatherwiki.vercel.app/dongji-patjuk",
    "markdown": "https://weatherwiki.vercel.app/dongji-patjuk.md",
    "category": "문화",
+   "genre": [
+    "풍속",
+    "공포"
+   ],
    "region": "한국",
    "place": "전국",
    "geo": null,
@@ -900,6 +1233,193 @@
    ]
   },
   {
+   "title": "드라마 속 첫눈",
+   "names": [
+    "드라마 속 첫눈",
+    "서울의 첫눈"
+   ],
+   "url": "https://weatherwiki.vercel.app/first-snow",
+   "markdown": "https://weatherwiki.vercel.app/first-snow.md",
+   "category": "작품 속 날씨",
+   "genre": [
+    "풍속",
+    "신비"
+   ],
+   "region": "한국",
+   "place": "서울 종로구 송월동 서울기상관측소",
+   "geo": [
+    37.571,
+    126.966
+   ],
+   "summary": "드라마 속 첫눈은 한국 드라마에서 만남과 고백의 신호로 쓰이는 날씨다. 「겨울연가」(2002)의 두 고등학생은 첫눈 오는 날 눈사람을 만들고, 「별에서 온 그대」(2013~2014)에서는 조선의 소녀가 첫눈을 핑계로 마음을 털어놓는다.",
+   "facts": {
+    "첫눈을 정하는 곳": "서울은 종로구 송월동 서울기상관측소",
+    "정하는 방법": "관측자가 내리는 눈을 눈으로 직접 본다",
+    "평균 날짜": "11월 20일(서울)",
+    "가장 이른 해": "1981년 10월 23일(서울, 1973년 이후)",
+    "가장 늦은 해": "1984년 12월 16일(서울)",
+    "2026년 첫눈": "11월 8일(서울), 싸락눈",
+    "옛 풍속": "첫눈을 싸서 몰래 보내는 고려의 장난"
+   },
+   "tags": [
+    "첫눈",
+    "드라마",
+    "풍속",
+    "관측",
+    "서울"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "자유아시아방송: 「겨울연가」와 첫눈 오는 날(2024)",
+     "url": "https://www.rfa.org/korean/weekly_program/bb38d654/b4dcb77cb9c8-c54cace0-bd10c57c-c7acbc0cb2e4/drama-01292024150904.html"
+    },
+    {
+     "name": "위키트리: 조선 시대 첫눈과 「별에서 온 그대」(2024)",
+     "url": "https://www.wikitree.co.kr/articles/1003911"
+    },
+    {
+     "name": "조선왕조실록: 상왕이 노상왕에게 첫눈을 봉하여 올리다(세종 즉위년 10월 27일)",
+     "url": "https://sillok.history.go.kr/id/kda_10010027_010"
+    },
+    {
+     "name": "서울신문: 서울 첫눈은 언제 내릴까(2021-11-09)",
+     "url": "https://seoul.co.kr/news/society/2021/11/09/20211109500047"
+    },
+    {
+     "name": "조선왕조실록: 임금이 첫눈 축하를 받지 않다(세종 즉위년 10월 27일)",
+     "url": "https://sillok.history.go.kr/id/kda_10010027_005"
+    },
+    {
+     "name": "엑스포츠뉴스: 「도깨비」 6회(2016-12)",
+     "url": "https://www.xportsnews.com/article/801595"
+    },
+    {
+     "name": "아시아투데이: 치맥을 입력하면 눈 내리는 대화창(2014)",
+     "url": "https://www.asiatoday.co.kr/kn/view.php?key=938889"
+    },
+    {
+     "name": "내 손안에 서울: 중국의 치맥 열풍(2014)",
+     "url": "https://mediahub.seoul.go.kr/archives/188737"
+    },
+    {
+     "name": "스페셜타임스: 서울 첫눈 8일 관측(2026-11)",
+     "url": "https://www.specialtimes.co.kr/news/articleView.html?idxno=483181"
+    },
+    {
+     "name": "연합뉴스(서플): 서울 첫눈, 평년보다 12일 빨라(2026-11-08)",
+     "url": "https://supple.kr/news/cmw79kycc8g3wal9pyzr90bk7"
+    },
+    {
+     "name": "기상청 보도자료: 2024년 가을철 기후 분석(2024-12-05)",
+     "url": "https://www.kma.go.kr/kma/flexer/html/press/2024/12/05/ATC202412051650552_bbc51c27-4fcb-4561-993c-3659fdbf692b.hwp.files/Sections1.html"
+    },
+    {
+     "name": "아시아경제: 28.6cm of Snow Fell in Seoul Over Two Days(2024-11-28)",
+     "url": "https://cm.asiae.co.kr/en/article/2024112815193406823"
+    },
+    {
+     "name": "뉴시스: 서울 117년 만의 11월 적설과 원인(2024-11-27)",
+     "url": "https://www.newsis.com/view/NISX20241127_0002975143"
+    },
+    {
+     "name": "한국민족문화대백과사전: 봉선화 물들이기",
+     "url": "https://encykorea.aks.ac.kr/Article/E0023931"
+    },
+    {
+     "name": "코메디닷컴: 손톱과 발톱이 자라는 속도",
+     "url": "https://kormedi.com/1663546/"
+    }
+   ]
+  },
+  {
+   "title": "라쇼몽의 비",
+   "names": [
+    "라쇼몽"
+   ],
+   "url": "https://weatherwiki.vercel.app/rashomon-rain",
+   "markdown": "https://weatherwiki.vercel.app/rashomon-rain.md",
+   "category": "작품 속 날씨",
+   "genre": [
+    "추리",
+    "발견"
+   ],
+   "region": "아시아",
+   "place": "일본 교토 우즈마사, 옛 다이에이 촬영소",
+   "geo": [
+    35.014,
+    135.707
+   ],
+   "summary": "라쇼몽의 비는 구로사와 아키라(黒澤明)가 감독한 영화 「라쇼몽」에서 세 사람을 무너진 성문 아래에 붙잡아 두는 큰비다. 나무꾼과 승려와 지나가던 사내는 비가 그치기를 기다리며, 숲에서 사무라이가 죽은 사건을 두고 서로 어긋나는 증언을 되짚는다. 비가 오지 않았다면 이야기가 시작될 자리도 없었던 셈이다.",
+   "facts": {
+    "작품": "「라쇼몽」(羅生門), 1950년 8월 26일 개봉",
+    "감독 · 촬영": "구로사와 아키라 · 미야가와 가즈오",
+    "바탕이 된 소설": "아쿠타가와 류노스케 「라쇼몽」(1915) · 「덤불 속」(1922)",
+    "비를 내린 도구": "소방차와 촬영소의 소방 호스, 그리고 먹물",
+    "찍은 때": "한여름, 흐린 날만 골라서",
+    "받은 상": "1951년 베네치아 영화제 금사자상 · 1952년 미국 아카데미 명예상",
+    "문의 본디 이름": "라조몬(羅城門), 헤이안쿄의 정문"
+   },
+   "tags": [
+    "비",
+    "영화",
+    "소설",
+    "일본",
+    "1950년대"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "스티븐 프린스: The Rashomon Effect(크라이테리언 해설, 윌래밋대 게재)",
+     "url": "https://people.willamette.edu/~rloftus/jfilm/J340%20Prince%20Criterion%20Essay.html"
+    },
+    {
+     "name": "일본 국립영화아카이브: 공개 70주년 기념 영화 「라쇼몽」전",
+     "url": "https://www.nfaj.go.jp/exhibition/rashomon2020/"
+    },
+    {
+     "name": "사라이: 영화 「라쇼몽」전 소개(2020)",
+     "url": "https://serai.jp/event/1006081"
+    },
+    {
+     "name": "구로사와 아키라 자서전 발췌: Rashomon(e-flux Notes, 2026-03-02)",
+     "url": "https://www.e-flux.com/notes/6783461/rashomon"
+    },
+    {
+     "name": "아오조라문고: 아쿠타가와 류노스케 「덤불 속」",
+     "url": "https://www.aozora.gr.jp/cards/000879/files/179_15255.html"
+    },
+    {
+     "name": "아오조라문고: 아쿠타가와 류노스케 「라쇼몽」",
+     "url": "https://www.aozora.gr.jp/cards/000879/files/127_15260.html"
+    },
+    {
+     "name": "컬럼비아대(Garg · Nayar, 2007): Vision and Rain",
+     "url": "https://www1.cs.columbia.edu/CAVE/publications/pdfs/Garg_IJCV07.pdf"
+    },
+    {
+     "name": "오바야시구미 계간지: 헤이안쿄 라조몬의 상상 복원",
+     "url": "https://www.obayashi.co.jp/kikan_obayashi/detail/kikan_02_idea.html"
+    },
+    {
+     "name": "일본 기상청: 교토 평년값(1991~2020)",
+     "url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=61&block_no=47759"
+    },
+    {
+     "name": "일본 기상청: 교토 관측 사상 1~10위",
+     "url": "https://www.data.jma.go.jp/stats/etrn/view/rank_s.php?prec_no=61&block_no=47759"
+    },
+    {
+     "name": "일본 기상청: 비의 세기와 내리는 모습",
+     "url": "https://www.jma.go.jp/jma/kishou/know/yougo_hp/amehyo.html"
+    },
+    {
+     "name": "파이르웹: 「라쇼몽」 디지털 복원(2008-11-29)",
+     "url": "https://www.phileweb.com/interview/article/200811/29/7.html"
+    }
+   ]
+  },
+  {
    "title": "런던 스모그 1952",
    "names": [
     "런던 스모그",
@@ -908,6 +1428,10 @@
    "url": "https://weatherwiki.vercel.app/great-smog-1952",
    "markdown": "https://weatherwiki.vercel.app/great-smog-1952.md",
    "category": "재해",
+   "genre": [
+    "공포",
+    "비극"
+   ],
    "region": "유럽",
    "place": "영국 런던",
    "geo": [
@@ -987,6 +1511,10 @@
    "url": "https://weatherwiki.vercel.app/fitzroy",
    "markdown": "https://weatherwiki.vercel.app/fitzroy.md",
    "category": "인물",
+   "genre": [
+    "인생",
+    "비극"
+   ],
    "region": "유럽",
    "place": "영국 런던",
    "geo": [
@@ -1047,6 +1575,101 @@
    ]
   },
   {
+   "title": "마션의 모래 폭풍",
+   "names": [
+    "마션",
+    "앤디 위어",
+    "화성의 먼지폭풍",
+    "오퍼튜니티"
+   ],
+   "url": "https://weatherwiki.vercel.app/martian-storm",
+   "markdown": "https://weatherwiki.vercel.app/martian-storm.md",
+   "category": "작품 속 날씨",
+   "genre": [
+    "모험",
+    "발견"
+   ],
+   "region": "세계 전체",
+   "place": "화성",
+   "geo": null,
+   "summary": "마션의 모래 폭풍은 앤디 위어(Andy Weir)의 소설 「마션」과 2015년 리들리 스콧(Ridley Scott)이 만든 영화의 첫머리에 나오는 화성의 폭풍이다. 탐사대가 급히 화성을 떠나는 사이 식물학자 마크 와트니가 파편에 맞고, 동료들은 그가 숨졌다고 여긴다. 이야기 전체가 이 바람에서 시작한다.",
+   "facts": {
+    "소설": "「마션」 · 앤디 위어 · 2009년부터 누리집에 연재, 2014년 종이책",
+    "영화": "2015년 · 리들리 스콧 감독",
+    "작품 속 폭풍": "시속 약 170km 바람에 우주선이 넘어질 위기",
+    "화성에서 그 바람은": "지구의 산들바람쯤",
+    "실제 화성의 강풍": "NASA 자료로 시속 약 100km까지",
+    "행성을 덮는 폭풍": "화성 3년(지구 5년 반)에 한 번꼴",
+    "2018년의 폭풍": "탐사차 오퍼튜니티의 마지막 교신 6월 10일"
+   },
+   "tags": [
+    "화성",
+    "먼지폭풍",
+    "소설",
+    "영화",
+    "NASA"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "파퓰러 사이언스(2015): Why the Deadly Sandstorm in The Martian Is Impossible",
+     "url": "https://www.popsci.com/why-martians-deadly-sandstorm-was-impossible/"
+    },
+    {
+     "name": "NASA: The Fact and Fiction of Martian Dust Storms",
+     "url": "https://www.nasa.gov/solar-system/the-fact-and-fiction-of-martian-dust-storms/"
+    },
+    {
+     "name": "미국 공영라디오 NPR(KUNC, 2015): 앤디 위어 인터뷰",
+     "url": "https://www.kunc.org/2015-09-27/sandstorms-explosions-potatoes-oh-my-martian-takes-its-science-seriously"
+    },
+    {
+     "name": "NASA 제트추진연구소(2019): Opportunity Rover Mission on Mars Comes to End",
+     "url": "https://www.jpl.nasa.gov/news/nasas-opportunity-rover-mission-on-mars-comes-to-end/"
+    },
+    {
+     "name": "내셔널 지오그래픽: 닐 디그래스 타이슨과 앤디 위어 대담",
+     "url": "https://www.nationalgeographic.com/magazine/article/star-talk-andy-weir-space-geek"
+    },
+    {
+     "name": "fxguide(2015): Life on Mars, the VFX of The Martian",
+     "url": "https://www.fxguide.com/fxfeatured/life-on-mars-the-vfx-of-the-martian/"
+    },
+    {
+     "name": "NASA 제트추진연구소(2018): Opportunity Hunkers Down During Dust Storm",
+     "url": "https://www.jpl.nasa.gov/news/opportunity-hunkers-down-during-dust-storm/"
+    },
+    {
+     "name": "NASA 제트추진연구소 교육: Mars Rover Mission Comes to an End, But Science, Legacy Live On",
+     "url": "https://www.jpl.nasa.gov/edu/resources/teachable-moment/mars-rover-mission-comes-to-an-end-but-science-legacy-live-on/"
+    },
+    {
+     "name": "PBS 뉴스아워(2015): What The Martian can teach us about the weather on Mars",
+     "url": "https://www.pbs.org/newshour/science/the-martian-matt-damon-mars-weather"
+    },
+    {
+     "name": "NASA 제트추진연구소(2018): Martian Dust Storm Grows Global",
+     "url": "https://www.jpl.nasa.gov/news/martian-dust-storm-grows-global-curiosity-captures-photos-of-thickening-haze/"
+    },
+    {
+     "name": "슬래시필름(2026): 앤디 위어 인터뷰",
+     "url": "https://www.slashfilm.com/2303876/the-martian-author-andy-weir-one-change-story/"
+    },
+    {
+     "name": "NASA 제트추진연구소(2025): Rover Detects Electric Sparks in Mars Dust Devils, Storms",
+     "url": "https://www.jpl.nasa.gov/news/nasa-rover-detects-electric-sparks-in-mars-dust-devils-storms/"
+    },
+    {
+     "name": "NASA: 10 Things: Massive Dust Storm on Mars",
+     "url": "https://science.nasa.gov/solar-system/planets/mars/10-things-massive-dust-storm-on-mars/"
+    },
+    {
+     "name": "할리우드 리포터(2015): How a 99-Cent Novel Spawned The Martian",
+     "url": "https://www.hollywoodreporter.com/news/how-a-99-cent-novel-842582"
+    }
+   ]
+  },
+  {
    "title": "마우신람과 체라푼지",
    "names": [
     "마우신람",
@@ -1055,6 +1678,9 @@
    "url": "https://weatherwiki.vercel.app/mawsynram",
    "markdown": "https://weatherwiki.vercel.app/mawsynram.md",
    "category": "기록",
+   "genre": [
+    "신비"
+   ],
    "region": "아시아",
    "place": "인도 메갈라야주 마우신람 · 체라푼지",
    "geo": [
@@ -1133,6 +1759,193 @@
    ]
   },
   {
+   "title": "무진의 안개(무진기행)",
+   "names": [
+    "무진기행",
+    "무진의 안개",
+    "김승옥"
+   ],
+   "url": "https://weatherwiki.vercel.app/mujin-fog",
+   "markdown": "https://weatherwiki.vercel.app/mujin-fog.md",
+   "category": "작품 속 날씨",
+   "genre": [
+    "추리",
+    "인생"
+   ],
+   "region": "한국",
+   "place": "전남 순천만 대대포구",
+   "geo": [
+    34.885,
+    127.509
+   ],
+   "summary": "「무진기행」은 김승옥이 1964년 10월 『사상계』에 발표한 단편소설이다. 서울에서 출세를 앞둔 윤희중이 고향 무진에 내려갔다가 사흘 만에 떠나는 이야기다.",
+   "facts": {
+    "작품": "단편소설 「무진기행」",
+    "지은이": "김승옥(1941~)",
+    "발표": "『사상계』 1964년 10월",
+    "무진(霧津)": "안개 나루라는 뜻의 지어낸 땅 이름",
+    "흔히 꼽는 배경": "전남 순천만 대대포",
+    "이야기를 꺾은 날씨": "밤새 도시를 에워싸는 안개",
+    "영화": "「안개」(김수용 감독, 1967)"
+   },
+   "tags": [
+    "소설",
+    "안개",
+    "김승옥",
+    "순천",
+    "1960년대"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "한국민족문화대백과사전: 무진기행",
+     "url": "https://encykorea.aks.ac.kr/Article/E0071832"
+    },
+    {
+     "name": "주간경향: 김승옥의 「무진기행」과 공지영의 「도가니」(2010-03-10)",
+     "url": "https://weekly.khan.co.kr/article/201003101517381"
+    },
+    {
+     "name": "한국교육신문: 순천문학관을 찾아서",
+     "url": "https://www.hangyo.com/mobile/article.html?no=104423"
+    },
+    {
+     "name": "주간경향: 「무진기행」, 전근대에서 근대로의 이행(2018-11)",
+     "url": "https://weekly.khan.co.kr/article/201811121430221"
+    },
+    {
+     "name": "이승호 · 허인혜: 대형 댐 건설이 주변 지역의 안개 특성에 미친 영향(환경영향평가, 2003)",
+     "url": "https://www.koreascience.kr/article/JAKO200329741630531.pdf"
+    },
+    {
+     "name": "한국경제: 『무진기행』과 『서울, 1964년 겨울』(2025-01)",
+     "url": "https://www.hankyung.com/article/202501315980i"
+    },
+    {
+     "name": "사이언스타임즈: 땅으로 다가온 구름, 안개(2010-11-15)",
+     "url": "https://www.sciencetimes.co.kr/?p=89361"
+    },
+    {
+     "name": "영국 기상청: 안개란 무엇인가",
+     "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/fog"
+    },
+    {
+     "name": "서울신문: 순천만 갈대숲의 교훈(2004-11-29)",
+     "url": "https://m.seoul.co.kr/news/2004/11/29/20041129023001"
+    },
+    {
+     "name": "머니S: 한국관광공사 추천, 순천 문학 향기(2019-10)",
+     "url": "https://www.sidae.com/article/2019101413458059203"
+    },
+    {
+     "name": "한국민족문화대백과사전: 안개",
+     "url": "https://encykorea.aks.ac.kr/Article/E0034488"
+    },
+    {
+     "name": "기상청 보도자료: 해무정보 통합서비스(2021-08-19)",
+     "url": "https://www.kma.go.kr/kma/flexer/html/press/2021/08/19/ATC202108191359531_ac3276ed-8200-4e6a-8c6b-00cc0923bda1.hwp.files/Sections1.html"
+    },
+    {
+     "name": "씨네21: 무진기행, 스크린으로 가다(2001-02-08)",
+     "url": "https://cine21.com/news/view/?mag_id=331"
+    },
+    {
+     "name": "주간경향: 「안개」를 부른 가수 정훈희(2022-07-15)",
+     "url": "https://weekly.khan.co.kr/article/202207151430411"
+    },
+    {
+     "name": "스포츠경향: 박찬욱 감독이 말한 「안개」(2024-06-13)",
+     "url": "https://sports.khan.co.kr/article/202406130930003"
+    }
+   ]
+  },
+  {
+   "title": "버뮤다 삼각지대",
+   "names": [
+    "버뮤다 삼각지대",
+    "마의 삼각지대",
+    "19편대",
+    "플라이트 19"
+   ],
+   "url": "https://weatherwiki.vercel.app/bermuda-triangle",
+   "markdown": "https://weatherwiki.vercel.app/bermuda-triangle.md",
+   "category": "역사",
+   "genre": [
+    "공포",
+    "추리"
+   ],
+   "region": "북아메리카",
+   "place": "플로리다 · 버뮤다 · 푸에르토리코 사이의 북대서양",
+   "geo": [
+    25,
+    -71
+   ],
+   "summary": "버뮤다 삼각지대는 미국 플로리다와 버뮤다, 푸에르토리코를 이은 북대서양의 바다를 이르는 말이다. 배와 비행기가 까닭 없이 사라진다는 이야기로 이름났다. 공식 지명은 아니다. 미국 지명위원회는 이 이름을 인정하지 않으며, 경계를 그린 공식 지도도 없다.",
+   "facts": {
+    "어디": "대개 마이애미, 버뮤다, 푸에르토리코를 이은 바다",
+    "넓이": "약 130만 제곱킬로미터로 흔히 말함. 정해진 경계는 없음",
+    "이름이 나온 때": "1964년 2월 잡지 「아거시」",
+    "널리 퍼진 때": "1974년 찰스 벌리츠의 책",
+    "가장 유명한 사건": "1945년 12월 5일 19편대 실종 · 27명 사망",
+    "미국 해양대기청": "다른 바다보다 실종이 잦다는 증거가 없음",
+    "미국 해안경비대": "특별히 위험한 구역으로 인정하지 않음"
+   },
+   "tags": [
+    "바다",
+    "실종",
+    "폭풍",
+    "미국",
+    "도시전설"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "미국 해양대기청: What is the Bermuda Triangle?",
+     "url": "https://oceanservice.noaa.gov/facts/bermudatri.html"
+    },
+    {
+     "name": "서던메소디스트대 물리학과: The Sandra Story",
+     "url": "https://www.physics.smu.edu/pseudo/BermudaTriangle/sandra.html"
+    },
+    {
+     "name": "미국 국립문서기록관리청(2017): The Official Record and the Loss of Flight 19",
+     "url": "https://prologue.blogs.archives.gov/2017/10/16/uncertain-as-to-in-what-position-lay-the-peninsula-of-florida-the-official-record-and-the-loss-of-flight-19/"
+    },
+    {
+     "name": "미드웨이함 박물관(2020): The Mysterious Disappearance of Navy Flight 19",
+     "url": "https://www.midway.org/blog/mysterious-disappearance-of-navy-flight-19"
+    },
+    {
+     "name": "내셔널지오그래픽: The mystery behind the Bermuda Triangle",
+     "url": "https://www.nationalgeographic.com/history/article/bermuda-triangle-mystery-disappearance"
+    },
+    {
+     "name": "마이애미 헤럴드(AP, 1950-09-17): Sea’s Puzzles Still Baffle Men In Pushbutton Age",
+     "url": "https://www.physics.smu.edu/pseudo/BermudaTriangle/evwjones.html"
+    },
+    {
+     "name": "Live Science: Bermuda Triangle, Facts, Theories and Mystery",
+     "url": "https://www.livescience.com/23435-bermuda-triangle.html"
+    },
+    {
+     "name": "크리스천 사이언스 모니터(2016): What a Science Channel story on Bermuda Triangle got wrong",
+     "url": "https://csmonitor.com/Science/2016/1026/What-a-Science-Channel-story-on-Bermuda-Triangle-got-wrong"
+    },
+    {
+     "name": "Live Science(2014): Could Gas Explosions Explain Bermuda Triangle Mystery?",
+     "url": "https://www.livescience.com/48290-siberian-holes-bermuda-triangle-mystery.html"
+    },
+    {
+     "name": "Live Science(2016): No, Honeycomb Clouds Don’t Explain Bermuda Triangle Mystery",
+     "url": "https://www.livescience.com/56622-bermuda-triangle-air-bombs-not-likely.html"
+    },
+    {
+     "name": "히스토리닷컴: Bermuda Triangle",
+     "url": "https://www.history.com/articles/bermuda-triangle"
+    }
+   ]
+  },
+  {
    "title": "보스토크 기지 영하 89.2도",
    "names": [
     "보스토크 기지",
@@ -1141,6 +1954,9 @@
    "url": "https://weatherwiki.vercel.app/vostok-1983",
    "markdown": "https://weatherwiki.vercel.app/vostok-1983.md",
    "category": "기록",
+   "genre": [
+    "모험"
+   ],
    "region": "극지방",
    "place": "남극 보스토크 기지",
    "geo": [
@@ -1213,6 +2029,10 @@
    "url": "https://weatherwiki.vercel.app/beaufort-scale",
    "markdown": "https://weatherwiki.vercel.app/beaufort-scale.md",
    "category": "관측과 예보",
+   "genre": [
+    "발견",
+    "인생"
+   ],
    "region": "세계 전체",
    "place": "영국 군함 울위치호",
    "geo": null,
@@ -1280,6 +2100,9 @@
    "url": "https://weatherwiki.vercel.app/bhola-1970",
    "markdown": "https://weatherwiki.vercel.app/bhola-1970.md",
    "category": "재해",
+   "genre": [
+    "비극"
+   ],
    "region": "아시아",
    "place": "동파키스탄(지금의 방글라데시) 볼라섬 일대",
    "geo": [
@@ -1336,6 +2159,100 @@
    ]
   },
   {
+   "title": "브로켄의 요괴",
+   "names": [
+    "브로켄의 요괴",
+    "브로켄 요괴",
+    "브로켄 현상",
+    "브로켄 스펙터"
+   ],
+   "url": "https://weatherwiki.vercel.app/brocken-spectre",
+   "markdown": "https://weatherwiki.vercel.app/brocken-spectre.md",
+   "category": "현상",
+   "genre": [
+    "공포",
+    "신비"
+   ],
+   "region": "유럽",
+   "place": "독일 하르츠산맥 브로켄산",
+   "geo": [
+    51.799,
+    10.617
+   ],
+   "summary": "브로켄의 요괴는 안개나 구름에 비친 자기 그림자가 거대한 사람처럼 보이는 현상이다. 해를 등지고 산마루에 서서 앞이나 아래의 안개를 볼 때 나타난다. 세계기상기구(WMO)는 구름이나 안개가 가까이 있어 그림자가 아주 크고 일그러져 보일 때 이 이름을 쓴다. 머리 둘레에 무지갯빛 고리가 함께 보이기도 하는데, 이 고리는 글로리라는 다른 현상이다.",
+   "facts": {
+    "무엇": "안개나 구름에 비친 보는 사람 자신의 그림자",
+    "무지갯빛 고리": "글로리(광륜). 요괴와 늘 함께 나타나지는 않음",
+    "보이는 때": "해가 낮게 등 뒤에 있고 앞이나 아래에 안개가 있을 때",
+    "이름난 곳": "독일 브로켄산, 해발 1,141m",
+    "브로켄의 안개": "한 해 평균 300일 넘게",
+    "첫 기록": "브로켄에서는 1780년 질버슐라크(1781년이라는 자료도 있음)",
+    "남긴 것": "윌슨의 안개상자, 1927년 노벨물리학상"
+   },
+   "tags": [
+    "안개",
+    "산",
+    "빛",
+    "독일",
+    "노벨상"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "세계기상기구 국제구름도감: Glory",
+     "url": "https://cloudatlas.wmo.int/en/glory.html"
+    },
+    {
+     "name": "스위스 기상청: Glory and Brocken Spectre",
+     "url": "https://www.meteoswiss.admin.ch/weather/weather-and-climate-from-a-to-z/fog/glory-and-brocken-spectre-optical-phenomena-at-fog-margins.html"
+    },
+    {
+     "name": "어스스카이: What is the Brocken Spectre?",
+     "url": "https://earthsky.org/earth/what-is-the-brocken-spectre/"
+    },
+    {
+     "name": "아이리시 타임스: Where you can cast a shadow on a cloud",
+     "url": "https://www.irishtimes.com/news/where-you-can-cast-a-shadow-on-a-cloud-1.179579"
+    },
+    {
+     "name": "데이비드 브루스터 「자연 마술에 관한 편지」(구텐베르크)",
+     "url": "https://gutenberg.org/cache/epub/51645/pg51645-images.html"
+    },
+    {
+     "name": "에드워드 휨퍼 「알프스 등반기」(구텐베르크)",
+     "url": "https://gutenberg.org/files/41234/41234-h/41234-h.htm"
+    },
+    {
+     "name": "TES(John Hardwick): Cross purpose",
+     "url": "https://www.tes.com/news/cross-purpose"
+    },
+    {
+     "name": "글래스고대(A. L. MacKinnon): C T R Wilson and the discovery of Cosmic Rays",
+     "url": "https://www.astro.gla.ac.uk/users/alec/wilson/cosmic1.pdf"
+    },
+    {
+     "name": "노벨상 위원회: C.T.R. Wilson 약력",
+     "url": "https://www.nobelprize.org/nobel_prizes/physics/laureates/1927/wilson-bio.html"
+    },
+    {
+     "name": "환경 백과(그르노블): Brocken’s amazing spectrum",
+     "url": "https://www.encyclopedie-environnement.org/?p=7079"
+    },
+    {
+     "name": "사이언티픽 아메리칸(Nussenzveig): The Science of the Glory",
+     "url": "https://www.scientificamerican.com/article/the-science-of-the-glory"
+    },
+    {
+     "name": "독일 기상청: Der Brocken - Eine meteorologische Ausnahmeerscheinung (Teil 2)",
+     "url": "https://www.wetterdienst.de/Deutschlandwetter/Thema_des_Tages/2857/der-brocken-eine-meteorologische-ausnahmeerscheinung-teil-2"
+    },
+    {
+     "name": "하르츠 관광청: The Brocken Spectre",
+     "url": "https://www.harzinfo.de/en/pure-nature/mount-brocken/the-brocken-spectre"
+    }
+   ]
+  },
+  {
    "title": "블랙 선데이 1935",
    "names": [
     "블랙 선데이",
@@ -1344,6 +2261,10 @@
    "url": "https://weatherwiki.vercel.app/black-sunday-1935",
    "markdown": "https://weatherwiki.vercel.app/black-sunday-1935.md",
    "category": "재해",
+   "genre": [
+    "공포",
+    "비극"
+   ],
    "region": "북아메리카",
    "place": "미국 오클라호마·텍사스 팬핸들",
    "geo": [
@@ -1415,6 +2336,10 @@
    "url": "https://weatherwiki.vercel.app/rain-and-jeon",
    "markdown": "https://weatherwiki.vercel.app/rain-and-jeon.md",
    "category": "문화",
+   "genre": [
+    "풍속",
+    "발견"
+   ],
    "region": "한국",
    "place": "전국",
    "geo": null,
@@ -1469,6 +2394,356 @@
    ]
   },
   {
+   "title": "사랑은 비를 타고의 비",
+   "names": [
+    "사랑은 비를 타고",
+    "진 켈리",
+    "스탠리 도넌"
+   ],
+   "url": "https://weatherwiki.vercel.app/singin-in-the-rain",
+   "markdown": "https://weatherwiki.vercel.app/singin-in-the-rain.md",
+   "category": "작품 속 날씨",
+   "genre": [
+    "풍속",
+    "추리"
+   ],
+   "region": "북아메리카",
+   "place": "미국 캘리포니아주 컬버시티, 옛 MGM 스튜디오",
+   "geo": [
+    34.02,
+    -118.4
+   ],
+   "summary": "사랑은 비를 타고의 비는 1952년 미국 뮤지컬 영화에서 진 켈리(Gene Kelly)가 우산을 접고 춤추는 장면에 내리는 비다. 스탠리 도넌(Stanley Donen)과 켈리가 함께 감독했다. 영화는 무성 영화가 소리 나는 영화로 바뀌던 1920년대 말 할리우드를 그린다.",
+   "facts": {
+    "작품": "「사랑은 비를 타고」 · 1952년 · MGM",
+    "감독": "스탠리 도넌 · 진 켈리(주연 겸)",
+    "뉴욕 첫 상영": "1952년 3월 27일",
+    "찍은 곳": "스튜디오 바깥의 거리 세트, 검은 천막 아래",
+    "찍은 때": "여름 대낮",
+    "비를 만든 법": "구멍 뚫린 긴 관에 물을 채우고 밸브로 세기를 맞춤",
+    "비를 보이게 한 법": "빗줄기 뒤에서 비추는 조명",
+    "떠도는 소문": "물에 우유를 섞었다 · 감독이 부인함"
+   },
+   "tags": [
+    "비",
+    "영화",
+    "인공비",
+    "조명",
+    "미국"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "미국감독조합(DGA) 계간지, 2009년 가을: Stanley Donen, Still Singing",
+     "url": "https://www.dga.org/craft/dgaq/issues/0903-fall-2009/shot-to-remember-singing-in-the-rain"
+    },
+    {
+     "name": "EBSCO 리서치 스타터: Singin’ in the Rain (film)",
+     "url": "https://ebsco.com/research-starters/music/singin-rain-film"
+    },
+    {
+     "name": "미국 기상청 로스앤젤레스: 도심 월별 평년값(1991~2020)",
+     "url": "https://www.weather.gov/media/lox/statements/pns_20210505_newnormals.pdf"
+    },
+    {
+     "name": "CBS 뉴스: The 1952 premiere of Singin’ in the Rain",
+     "url": "https://www.cbsnews.com/news/almanac-the-1952-premiere-of-singin-in-the-rain/"
+    },
+    {
+     "name": "Transformative Works and Cultures(마셜, 2017): Milk and Mythology in Singin’ in the Rain",
+     "url": "https://journal.transformativeworks.org/index.php/twc/article/view/1159"
+    },
+    {
+     "name": "폭스 웨더(2022): How Singin’ in the Rain captured such a glorious feeling",
+     "url": "https://www.foxweather.com/lifestyle/singin-in-the-rain-history-movie-film-song-anniversary-loc"
+    },
+    {
+     "name": "컬럼비아대(가그 · 나야르, 2004): Photometric Model of a Rain Drop",
+     "url": "https://www.cs.columbia.edu/CAVE/publications/pdfs/Garg_TR04.pdf"
+    },
+    {
+     "name": "더랩: 퍼트리샤 워드 켈리 인터뷰",
+     "url": "https://thewrap.com/singin-in-the-rain-myth-debunked-patricia-ward-kelly-interview"
+    },
+    {
+     "name": "크리스천 사이언스 모니터(2000): Storming Hollywood",
+     "url": "https://csmonitor.com/2000/0801/p18s1.html"
+    },
+    {
+     "name": "미국 지질조사국: Are Raindrops Shaped Like Teardrops?",
+     "url": "https://www.usgs.gov/special-topic/water-science-school/science/are-raindrops-shaped-teardrops"
+    },
+    {
+     "name": "NASA 전지구 강수관측: How fast do raindrops fall?",
+     "url": "https://gpm.nasa.gov/resources/faq/how-fast-do-raindrops-fall"
+    },
+    {
+     "name": "레드샤크 뉴스: Shooting with physical effects, part two: water",
+     "url": "https://www.redsharknews.com/post-vfx/item/4417-shooting-with-physical-effects-part-two-water"
+    }
+   ]
+  },
+  {
+   "title": "성 엘모의 불",
+   "names": [
+    "성 엘모의 불",
+    "세인트 엘모의 불",
+    "성 엘모의 불꽃"
+   ],
+   "url": "https://weatherwiki.vercel.app/st-elmos-fire",
+   "markdown": "https://weatherwiki.vercel.app/st-elmos-fire.md",
+   "category": "현상",
+   "genre": [
+    "신비",
+    "모험"
+   ],
+   "region": "세계 전체",
+   "place": "남아메리카 라플라타강 어귀(다윈이 본 곳)",
+   "geo": [
+    -35.1,
+    -56.4
+   ],
+   "summary": "성 엘모의 불은 뇌우 무렵 배의 돛대나 탑, 비행기 날개처럼 뾰족한 곳에 붙어 빛나는 약한 방전이다. 이름에 불이 들어 있지만 타는 것이 아니다. 세계기상기구(WMO)는 땅 위로 솟은 물체나 나는 비행기에서 나오는, 어느 정도 이어지는 전기 방전으로 정의한다. 보랏빛이나 초록빛 깃털 모양으로 보이고 밤에 잘 보인다.",
+   "facts": {
+    "무엇": "뾰족한 물체 끝에서 이어지는 약한 전기 방전",
+    "색": "푸른빛 · 보랏빛, 때로 초록빛",
+    "어디서": "돛대 · 피뢰침 · 풍향계 · 탑 · 비행기 날개 끝",
+    "언제": "뇌우 때. 센 바람에 눈이 많이 날릴 때나 화산재 속에서도",
+    "이름": "뱃사람의 수호성인 성 엘모(에라스무스)",
+    "번개와 다른 점": "한곳에 붙어 조용히 이어진다",
+    "기록": "피가페타 1519년 · 다윈 1832년 · 영국항공 9편 1982년"
+   },
+   "tags": [
+    "전기",
+    "뇌우",
+    "바다",
+    "항공",
+    "플라스마"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "세계기상기구 국제구름도감: Saint Elmo’s fire",
+     "url": "https://cloudatlas.wmo.int/en/saint-elmos-fire.html"
+    },
+    {
+     "name": "라이브 사이언스: What Is St. Elmo’s Fire?",
+     "url": "https://www.livescience.com/st-elmos-fire.html"
+    },
+    {
+     "name": "사이언티픽 아메리칸: What causes the strange glow known as St. Elmo’s Fire?",
+     "url": "https://www.scientificamerican.com/article/quotwhat-causes-the-stran/"
+    },
+    {
+     "name": "피가페타 「최초의 세계 일주」 영역과 주석(필리핀 제도 33권, 구텐베르크)",
+     "url": "https://gutenberg.org/cache/epub/42884/pg42884-images.html"
+    },
+    {
+     "name": "버지니아 백과사전: 스트레이치의 난파 기록(1625년 간행)",
+     "url": "https://encyclopediavirginia.org/primary-documents/fury-added-to-fury-an-excerpt-from-a-true-reportory-of-the-wracke-and-redemption-of-sir-thomas-gates-knight-by-william-strachey-1625/"
+    },
+    {
+     "name": "다윈 서신 프로젝트: 헨슬로에게, 1832년 7~8월",
+     "url": "https://www.darwinproject.ac.uk/letter/DCP-LETT-178.xml"
+    },
+    {
+     "name": "기네스 세계기록: Longest glide by a jumbo jet caused by volcanic ash",
+     "url": "https://www.guinnessworldrecords.com/world-records/106678-longest-glide-by-a-jumbo-jet-caused-by-volcanic-ash"
+    },
+    {
+     "name": "스미스소니언 항공우주박물관: Volcano Hazards",
+     "url": "https://airandspace.si.edu/air-and-space-quarterly/issue-13/volcano-hazards"
+    },
+    {
+     "name": "영국 민간항공청: Why ash and aviation don’t mix",
+     "url": "https://caa.co.uk/safety-initiatives-and-resources/safety-projects/volcanic-ash/why-ash-and-aviation-dont-mix"
+    },
+    {
+     "name": "매사추세츠공대: How airplanes counteract St. Elmo’s fire during thunderstorms",
+     "url": "https://news.mit.edu/2020/airplanes-counteract-st-elmos-fire-thunderstorms-0811"
+    }
+   ]
+  },
+  {
+   "title": "소나기(황순원)",
+   "names": [
+    "황순원의 「소나기」",
+    "소나기마을",
+    "황순원"
+   ],
+   "url": "https://weatherwiki.vercel.app/sonagi",
+   "markdown": "https://weatherwiki.vercel.app/sonagi.md",
+   "category": "작품 속 날씨",
+   "genre": [
+    "인생",
+    "비극"
+   ],
+   "region": "한국",
+   "place": "경기도 양평 서종면 황순원문학촌 소나기마을",
+   "geo": [
+    37.565,
+    127.375
+   ],
+   "summary": "「소나기」는 소설가 황순원이 쓴 단편소설이다. 1953년 5월 『신문학』에 발표됐고 1956년 단편집 『학』에 다시 실렸다. 시골 소년과 윤 초시네 증손녀의 짧은 만남을 그렸다.",
+   "facts": {
+    "작품": "단편소설 「소나기」",
+    "지은이": "황순원(1915~2000)",
+    "처음 실린 곳": "『신문학』 1953년 5월",
+    "다른 제목": "「소녀」(『협동』 1953년 11월)",
+    "계절": "갈꽃 피는 가을",
+    "이야기를 꺾은 날씨": "들판에서 만난 소나기와 불어난 개울",
+    "기념 공간": "양평 소나기마을(2009년 개관)"
+   },
+   "tags": [
+    "소설",
+    "소나기",
+    "황순원",
+    "양평",
+    "1950년대"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "한국민족문화대백과사전: 소나기",
+     "url": "https://encykorea.aks.ac.kr/Article/E0029955"
+    },
+    {
+     "name": "뉴시스: 황순원 대표작 「소나기」의 원제는 「소녀」?(2013-09-13)",
+     "url": "https://mobile.newsis.com/view/NISX20130913_0012358323"
+    },
+    {
+     "name": "경기일보: 황순원문학촌 소나기마을(2021-06-17)",
+     "url": "https://www.kyeonggi.com/article/202106171168613"
+    },
+    {
+     "name": "국립국어원 새국어소식: 「소나기」의 어원(2003-07)",
+     "url": "https://www.korean.go.kr/nkview/nknews/200307/60_1.html"
+    },
+    {
+     "name": "매일신문: 기상청 소나기 해설(2023-06-13)",
+     "url": "https://www.imaeil.com/page/view/2023061318043786157"
+    },
+    {
+     "name": "경향신문: 전국 곳곳에 소나기(2018-08-08)",
+     "url": "https://www.khan.co.kr/article/201808081756001"
+    },
+    {
+     "name": "미국 기상청: 뇌우의 한살이",
+     "url": "https://www.weather.gov/spotterguide/life"
+    },
+    {
+     "name": "미국 지질조사국: 좁은 비와 넓은 비",
+     "url": "https://www.usgs.gov/media/images/rainstorms-can-be-localized-or-widespread"
+    },
+    {
+     "name": "The Weather Channel(야후 뉴스): 우리 동네만 젖은 까닭",
+     "url": "https://www.yahoo.com/news/pulse-thunderstorm-season-why-got-150000029.html"
+    },
+    {
+     "name": "기상청 보도자료: 동네예보에 「소나기」 추가(2019-06-03)",
+     "url": "https://www.kma.go.kr/kma/flexer/html/press/2019/06/03/ATC201906030855391_4cff7c4e-f154-4210-999c-a5d3c027006f.hwp.files/Sections1.html"
+    },
+    {
+     "name": "서울신문: 양평 황순원문학촌 소나기마을(2020-08-10)",
+     "url": "https://www.seoul.co.kr/news/2020/08/10/20200810022006"
+    },
+    {
+     "name": "한국민족문화대백과사전: 황순원",
+     "url": "https://encykorea.aks.ac.kr/Article/E0071297"
+    }
+   ]
+  },
+  {
+   "title": "소설 『설국』의 눈",
+   "names": [
+    "소설 『설국』",
+    "『설국』",
+    "시미즈 터널",
+    "『북월설보』"
+   ],
+   "url": "https://weatherwiki.vercel.app/snow-country",
+   "markdown": "https://weatherwiki.vercel.app/snow-country.md",
+   "category": "작품 속 날씨",
+   "genre": [
+    "인생",
+    "신비"
+   ],
+   "region": "아시아",
+   "place": "일본 니가타현 유자와",
+   "geo": [
+    36.94,
+    138.81
+   ],
+   "summary": "『설국』은 가와바타 야스나리(川端康成)가 1935년부터 잡지에 나누어 싣고 1948년에 결정판을 낸 소설이다. 물려받은 재산으로 사는 시마무라와 눈 고장의 게이샤 고마코가 만나는 이야기로, 무대는 니가타현의 유자와(湯沢) 온천이다.",
+   "facts": {
+    "작품": "『설국』(雪国), 가와바타 야스나리",
+    "쓴 기간": "1935년 첫 발표, 1948년 결정판",
+    "무대": "니가타현 유자와 온천",
+    "그 터널": "시미즈 터널, 9,702m, 1931년 개통",
+    "유자와의 1월": "내리는 눈 377cm, 햇볕 45.8시간(평년)",
+    "산 너머 마에바시의 1월": "내리는 눈 8cm, 햇볕 213.1시간(평년)",
+    "작가": "1968년 노벨 문학상, 일본인으로 처음"
+   },
+   "tags": [
+    "눈",
+    "소설",
+    "일본",
+    "가와바타 야스나리",
+    "폭설"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "니가타현 관광협회: 국경의 터널 개통 90주년, 『설국』의 무대를 돌다",
+     "url": "https://niigata-kankou.or.jp/blog/detail_625.html"
+    },
+    {
+     "name": "일본 정부 Highlighting Japan: 가와바타 야스나리 「설국」의 경치(2024)",
+     "url": "https://www.gov-online.go.jp/eng/publicity/book/hlj/html/202401/202401_06_jp.html"
+    },
+    {
+     "name": "고단샤 블루백스: 시미즈 터널 관통(1929-12-29)",
+     "url": "https://gendai.media/articles/-/58993"
+    },
+    {
+     "name": "일본 기상청: 유자와 평년값",
+     "url": "https://www.data.jma.go.jp/stats/etrn/view/nml_amd_ym.php?prec_no=54&block_no=0544"
+    },
+    {
+     "name": "일본 기상청: 마에바시 평년값",
+     "url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=42&block_no=47624"
+    },
+    {
+     "name": "사라이: 가와바타와 유자와의 여관 다카한",
+     "url": "https://serai.jp/?p=239033"
+    },
+    {
+     "name": "니가타현: 스즈키 보쿠시 기념관",
+     "url": "https://www.pref.niigata.lg.jp/site/minamiuonuma-miryoku/1298404865782.html"
+    },
+    {
+     "name": "쓰쿠바대학 부속도서관: 『북월설보』 서지",
+     "url": "https://dc.tulips.tsukuba.ac.jp/s/pub_en/document/rb_10082012681"
+    },
+    {
+     "name": "일본 기상청: 겨울에 동해 쪽에 눈이 많이 오는 까닭",
+     "url": "https://www.jma.go.jp/jma/kids/kids/faq/a1_26.html"
+    },
+    {
+     "name": "일본 기상청: 미나카미 평년값",
+     "url": "https://www.data.jma.go.jp/stats/etrn/view/nml_amd_ym.php?prec_no=42&block_no=1019"
+    },
+    {
+     "name": "일본 기상청: 관측 사상 순위(최심적설)",
+     "url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php"
+    },
+    {
+     "name": "노벨상 누리집: 가와바타 야스나리",
+     "url": "https://nobelprize.org/prizes/literature/1968/kawabata/biographical"
+    }
+   ]
+  },
+  {
    "title": "아타카마 사막",
    "names": [
     "아타카마 사막",
@@ -1478,6 +2753,9 @@
    "url": "https://weatherwiki.vercel.app/atacama",
    "markdown": "https://weatherwiki.vercel.app/atacama.md",
    "category": "기록",
+   "genre": [
+    "신비"
+   ],
    "region": "중남미",
    "place": "칠레 북부 아타카마 사막",
    "geo": [
@@ -1555,6 +2833,9 @@
    "url": "https://weatherwiki.vercel.app/yangsan-hottest-day",
    "markdown": "https://weatherwiki.vercel.app/yangsan-hottest-day.md",
    "category": "기록",
+   "genre": [
+    "긴박"
+   ],
    "region": "한국",
    "place": "경남 양산",
    "geo": [
@@ -1621,6 +2902,9 @@
    "url": "https://weatherwiki.vercel.app/yangpyeong-coldest-day",
    "markdown": "https://weatherwiki.vercel.app/yangpyeong-coldest-day.md",
    "category": "기록",
+   "genre": [
+    "추리"
+   ],
    "region": "한국",
    "place": "경기 양평",
    "geo": [
@@ -1668,6 +2952,10 @@
    "url": "https://weatherwiki.vercel.app/el-nino",
    "markdown": "https://weatherwiki.vercel.app/el-nino.md",
    "category": "현상",
+   "genre": [
+    "발견",
+    "신비"
+   ],
    "region": "세계 전체",
    "place": "열대 태평양과 페루 파이타 앞바다",
    "geo": [
@@ -1741,6 +3029,9 @@
    "url": "https://weatherwiki.vercel.app/el-azizia-1922",
    "markdown": "https://weatherwiki.vercel.app/el-azizia-1922.md",
    "category": "기록",
+   "genre": [
+    "추리"
+   ],
    "region": "아프리카",
    "place": "리비아 엘아지지아",
    "geo": [
@@ -1806,6 +3097,10 @@
    "url": "https://weatherwiki.vercel.app/year-without-summer",
    "markdown": "https://weatherwiki.vercel.app/year-without-summer.md",
    "category": "역사",
+   "genre": [
+    "공포",
+    "추리"
+   ],
    "region": "세계 전체",
    "place": "인도네시아 탐보라산, 그리고 북반구 곳곳",
    "geo": [
@@ -1890,6 +3185,10 @@
    "url": "https://weatherwiki.vercel.app/aurora",
    "markdown": "https://weatherwiki.vercel.app/aurora.md",
    "category": "현상",
+   "genre": [
+    "신비",
+    "추리"
+   ],
    "region": "극지방",
    "place": "남극과 북극 둘레의 하늘",
    "geo": null,
@@ -1947,6 +3246,155 @@
    ]
   },
   {
+   "title": "오즈의 마법사의 회오리바람",
+   "names": [
+    "오즈의 마법사",
+    "어빙 토네이도"
+   ],
+   "url": "https://weatherwiki.vercel.app/oz-tornado",
+   "markdown": "https://weatherwiki.vercel.app/oz-tornado.md",
+   "category": "작품 속 날씨",
+   "genre": [
+    "모험",
+    "발견"
+   ],
+   "region": "북아메리카",
+   "place": "미국 캔자스주 어빙(지금은 없어진 마을)",
+   "geo": [
+    39.64,
+    -96.6
+   ],
+   "summary": "오즈의 마법사의 회오리바람은 L. 프랭크 바움(L. Frank Baum)이 1900년에 낸 소설과, 이를 옮긴 1939년 영화에서 주인공 도러시를 캔자스에서 오즈로 데려가는 토네이도다. 주인공이 길을 떠나는 까닭도, 첫 마녀가 쓰러지는 까닭도 이 바람 하나에 달려 있다.",
+   "facts": {
+    "소설": "「오즈의 위대한 마법사」 · 1900년 · L. 프랭크 바움",
+    "영화": "1939년 · MGM",
+    "영화 속 회오리": "길이 10.7m 모슬린 자루에 피아노 줄을 넣은 것",
+    "날아간 집": "높이 약 90cm짜리 모형",
+    "실제 사건": "1879년 5월 30일 캔자스주 어빙, 하루에 두 번",
+    "그날 들린 집": "높이 약 6m, 거리 약 38m · 다섯 식구 모두 살았음",
+    "이름을 물려받은 것": "토네이도 관측 장비 토토(TOTO)"
+   },
+   "tags": [
+    "토네이도",
+    "소설",
+    "영화",
+    "미국",
+    "특수효과"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "프로젝트 구텐베르크: The Wonderful Wizard of Oz(바움, 1900)",
+     "url": "https://www.gutenberg.org/cache/epub/55/pg55.txt"
+    },
+    {
+     "name": "미국 육군 통신대(핀리, 1881): Report of the Tornadoes of May 29 and 30, 1879",
+     "url": "https://archive.org/details/reportoftornadoe00finl"
+    },
+    {
+     "name": "미국촬영감독협회(ASC): Behind the Curtain: The Wizard of Oz",
+     "url": "https://theasc.com/articles/behind-the-curtain-wizard-of-oz"
+    },
+    {
+     "name": "피직스 투데이: Q&A: Howard Bluestein, tornado chaser",
+     "url": "https://physicstoday.aip.org/news/q-a-howard-bluestein-tornado-chaser"
+    },
+    {
+     "name": "아메리칸 헤리티지(1978): The Winds of Ruin",
+     "url": "https://www.americanheritage.com/winds-ruin"
+    },
+    {
+     "name": "네브래스카대 대평원 백과사전: Gale, Dorothy",
+     "url": "https://plainshumanities.unl.edu/encyclopedia/doc/egp.ii.027.html"
+    },
+    {
+     "name": "미국 폭풍예측센터: TOTO",
+     "url": "https://spc.noaa.gov/faq/tornado/toto.htm"
+    },
+    {
+     "name": "미국 폭풍예측센터: The Online Tornado FAQ",
+     "url": "https://www.spc.noaa.gov/faq/tornado/"
+    },
+    {
+     "name": "미국 기상청(몽고메리 기술사): Why Anchoring Is So Important to Home Safety",
+     "url": "https://www.weather.gov/wrn/ambassador-perspective"
+    },
+    {
+     "name": "미국 국립인문재단: Oz: America’s Fairy Tale",
+     "url": "https://www.neh.gov/article/oz-americas-fairy-tale"
+    },
+    {
+     "name": "설라이나 포스트(미국 기상청 제공): Tornadoes strike Delphos, Irving in 1879",
+     "url": "https://salinapost.com/posts/a639aae2-f671-4cdb-bbfe-5f131c3d24a0"
+    },
+    {
+     "name": "위스콘신 공영라디오: The Wizard of Oz Debuted This Week in 1939",
+     "url": "https://wpr.org/film/wizard-oz-debuted-week-1939-not-hollywood-oconomowoc"
+    }
+   ]
+  },
+  {
+   "title": "움직이는 돌",
+   "names": [
+    "움직이는 돌",
+    "항해하는 돌",
+    "레이스트랙 플라야"
+   ],
+   "url": "https://weatherwiki.vercel.app/sailing-stones",
+   "markdown": "https://weatherwiki.vercel.app/sailing-stones.md",
+   "category": "현상",
+   "genre": [
+    "추리",
+    "발견"
+   ],
+   "region": "북아메리카",
+   "place": "미국 캘리포니아주 데스밸리 레이스트랙 플라야",
+   "geo": [
+    36.68,
+    -117.56
+   ],
+   "summary": "움직이는 돌은 미국 데스밸리 국립공원의 레이스트랙 플라야(Racetrack Playa)에서 저절로 자리를 옮기며 긴 자국을 남기는 돌이다. 플라야는 비가 올 때만 잠깐 물이 고이는 마른 호수 바닥을 말한다. 영어로는 돛단배처럼 간다고 「세일링 스톤」이라고도 한다.",
+   "facts": {
+    "어디": "데스밸리 국립공원의 마른 호수 바닥, 해발 약 1,300m",
+    "크기": "길이 약 4.5km, 너비 약 2km",
+    "돌": "자갈만 한 것부터 약 320kg짜리까지 수백 개",
+    "처음 본 날": "2013년 12월 21일 · 리처드 노리스와 짐 노리스",
+    "밝혀진 까닭": "얕은 물에 뜬 얇은 얼음판이 바람에 밀리며 돌을 밀어냄",
+    "그때 바람": "초속 4~5m의 산들바람",
+    "움직인 거리": "한 겨울에 가장 멀리 간 돌이 224m"
+   },
+   "tags": [
+    "얼음",
+    "바람",
+    "사막",
+    "미국",
+    "현장관측"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "플로스 원(Norris 등, 2014): Sliding Rocks on Racetrack Playa, First Observation of Rocks in Motion",
+     "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0105948"
+    },
+    {
+     "name": "미국 국립공원청(2014): Mysterious sailing stones of Death Valley seen in action for the first time",
+     "url": "https://www.nps.gov/deva/learn/news/racetrack.htm"
+    },
+    {
+     "name": "피직스 월드(Brian Jackson, 2015): The restless rocks of Racetrack Playa",
+     "url": "https://physicsworld.com/a/the-restless-rocks-of-racetrack-playa/"
+    },
+    {
+     "name": "지표역학 토론지(Lorenz 등, 2014): Trail formation by ice-shoved sailing stones",
+     "url": "https://esurf.copernicus.org/preprints/2/1005/2014/esurfd-2-1005-2014.pdf"
+    },
+    {
+     "name": "미국 국립공원청: Restoration Work at Death Valley Racetrack",
+     "url": "https://www.nps.gov/deva/learn/news/restoration-work-at-death-valley-racetrack.htm"
+    }
+   ]
+  },
+  {
    "title": "윌슨 벤틀리",
    "names": [
     "윌슨 벤틀리",
@@ -1955,6 +3403,10 @@
    "url": "https://weatherwiki.vercel.app/wilson-bentley",
    "markdown": "https://weatherwiki.vercel.app/wilson-bentley.md",
    "category": "인물",
+   "genre": [
+    "인생",
+    "신비"
+   ],
    "region": "북아메리카",
    "place": "미국 버몬트주 제리코",
    "geo": [
@@ -2014,6 +3466,10 @@
    "url": "https://weatherwiki.vercel.app/great-flood-1925",
    "markdown": "https://weatherwiki.vercel.app/great-flood-1925.md",
    "category": "역사",
+   "genre": [
+    "비극",
+    "추리"
+   ],
    "region": "한국",
    "place": "한강 유역",
    "geo": [
@@ -2069,6 +3525,10 @@
    "url": "https://weatherwiki.vercel.app/jet-stream",
    "markdown": "https://weatherwiki.vercel.app/jet-stream.md",
    "category": "현상",
+   "genre": [
+    "발견",
+    "전쟁"
+   ],
    "region": "아시아",
    "place": "일본 다테노 고층기상대(지금의 쓰쿠바)",
    "geo": [
@@ -2127,6 +3587,10 @@
    "url": "https://weatherwiki.vercel.app/cheugugi",
    "markdown": "https://weatherwiki.vercel.app/cheugugi.md",
    "category": "역사",
+   "genre": [
+    "추리",
+    "인생"
+   ],
    "region": "한국",
    "place": "서울 경복궁",
    "geo": [
@@ -2182,6 +3646,10 @@
    "url": "https://weatherwiki.vercel.app/catatumbo",
    "markdown": "https://weatherwiki.vercel.app/catatumbo.md",
    "category": "현상",
+   "genre": [
+    "신비",
+    "추리"
+   ],
    "region": "중남미",
    "place": "베네수엘라 마라카이보 호수",
    "geo": [
@@ -2253,6 +3721,10 @@
    "url": "https://weatherwiki.vercel.app/katrina-2005",
    "markdown": "https://weatherwiki.vercel.app/katrina-2005.md",
    "category": "재해",
+   "genre": [
+    "비극",
+    "긴박"
+   ],
    "region": "북아메리카",
    "place": "미국 루이지애나주 뉴올리언스와 멕시코만 해안",
    "geo": [
@@ -2309,6 +3781,88 @@
    ]
   },
   {
+   "title": "케랄라의 붉은 비",
+   "names": [
+    "케랄라의 붉은 비",
+    "케랄라 붉은 비",
+    "창가나세리",
+    "트렌테폴리아"
+   ],
+   "url": "https://weatherwiki.vercel.app/kerala-red-rain",
+   "markdown": "https://weatherwiki.vercel.app/kerala-red-rain.md",
+   "category": "현상",
+   "genre": [
+    "추리",
+    "공포"
+   ],
+   "region": "아시아",
+   "place": "인도 케랄라주 창가나세리",
+   "geo": [
+    9.47,
+    76.55
+   ],
+   "summary": "케랄라의 붉은 비는 2001년 7월 25일부터 약 두 달 동안 인도 남서쪽 케랄라주 곳곳에 내린 붉은 비를 말한다. 코타얌 지역의 창가나세리(Changanassery)에서 시작해, 보도된 것만 124건이다. 드물게 노란 비도 있었다.",
+   "facts": {
+    "언제": "2001년 7월 25일부터 약 두 달",
+    "어디": "인도 케랄라주. 코타얌과 그 둘레에 몰림",
+    "몇 번": "신문 보도 등으로 모은 색깔 비 124건",
+    "얼마나 오래": "한 번에 몇 분에서 20분 남짓",
+    "알갱이": "지름 0.004~0.01mm, 빗물 1ml에 약 900만 개",
+    "정부 조사의 결론": "이끼 같은 지의류에 사는 조류 트렌테폴리아의 포자",
+    "남은 물음": "그 많은 포자가 어떻게 구름까지 올라갔는가"
+   },
+   "tags": [
+    "비",
+    "인도",
+    "조류",
+    "외계 생명 논쟁",
+    "2000년대"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "루이스 · 쿠마르(2006): The Red Rain Phenomenon of Kerala and its Possible Extraterrestrial Origin",
+     "url": "https://ar5iv.arxiv.org/html/astro-ph/0601022"
+    },
+    {
+     "name": "산토시 쿠마르: The Red Rain Phenomena(지구과학연구소 보고서 요약과 인용)",
+     "url": "https://sites.google.com/site/asanthoshkumar70/the-red-rain-phenomen"
+    },
+    {
+     "name": "SoraNews24(2013): Red rain creeps out South Asia, intrigues scientists",
+     "url": "https://soranews24.com/2013/12/12/red-rain-creeps-out-south-asia-intrigues-scientists/amp/"
+    },
+    {
+     "name": "강가파 · 호그(2013, Microbiology): DNA unmasked in the red rain cells of Kerala",
+     "url": "https://europepmc.org/article/MED/23175506"
+    },
+    {
+     "name": "애스트로노미(2006): Germs from space?",
+     "url": "https://www.astronomy.com/science/germs-from-space/"
+    },
+    {
+     "name": "디스커버: India’s Red Rain, Still Cloudy With a Chance of Alien?",
+     "url": "https://www.discovermagazine.com/indias-red-rain-still-cloudy-with-a-chance-of-alien-28736"
+    },
+    {
+     "name": "사티아나라야나 등(2004): Colored Rain on the West Coastal Region of India, Was it Due to a Dust Storm?",
+     "url": "https://doi.org/10.1080/02786820490247588"
+    },
+    {
+     "name": "유럽행성과학회의(2013): Biosignatures of Kerala Red Rain Cells",
+     "url": "https://meetingorganizer.copernicus.org/EPSC2013/EPSC2013-1-1.pdf"
+    },
+    {
+     "name": "바스트 등(2015): European Species of Subaerial Green Alga Trentepohlia annulata Caused Blood Rain in Kerala, India",
+     "url": "https://kr.cup.edu.in/bitstreams/7ca54e35-9543-41d5-b593-f2f124d26181/download"
+    },
+    {
+     "name": "스페인과학기술재단(2015): A blood rain infiltrates villages of Spain",
+     "url": "https://www.eurekalert.org/news-releases/882233"
+    }
+   ]
+  },
+  {
    "title": "크라카타우 1883",
    "names": [
     "크라카타우",
@@ -2317,6 +3871,10 @@
    "url": "https://weatherwiki.vercel.app/krakatoa-1883",
    "markdown": "https://weatherwiki.vercel.app/krakatoa-1883.md",
    "category": "재해",
+   "genre": [
+    "공포",
+    "신비"
+   ],
    "region": "아시아",
    "place": "인도네시아 순다 해협",
    "geo": [
@@ -2389,6 +3947,10 @@
    "url": "https://weatherwiki.vercel.app/rusa-gangneung-870mm",
    "markdown": "https://weatherwiki.vercel.app/rusa-gangneung-870mm.md",
    "category": "기록",
+   "genre": [
+    "긴박",
+    "비극"
+   ],
    "region": "한국",
    "place": "강원 강릉",
    "geo": [
@@ -2459,6 +4021,10 @@
    "url": "https://weatherwiki.vercel.app/typhoon-maemi-2003",
    "markdown": "https://weatherwiki.vercel.app/typhoon-maemi-2003.md",
    "category": "재해",
+   "genre": [
+    "긴박",
+    "비극"
+   ],
    "region": "한국",
    "place": "제주 고산 · 경남 남해안",
    "geo": [
@@ -2526,6 +4092,10 @@
    "url": "https://weatherwiki.vercel.app/typhoon-sarah-1959",
    "markdown": "https://weatherwiki.vercel.app/typhoon-sarah-1959.md",
    "category": "재해",
+   "genre": [
+    "비극",
+    "긴박"
+   ],
    "region": "한국",
    "place": "한반도 남부",
    "geo": [
@@ -2583,6 +4153,10 @@
    "url": "https://weatherwiki.vercel.app/typhoon-tip-1979",
    "markdown": "https://weatherwiki.vercel.app/typhoon-tip-1979.md",
    "category": "기록",
+   "genre": [
+    "모험",
+    "긴박"
+   ],
    "region": "아시아",
    "place": "북서태평양과 일본",
    "geo": [
@@ -2647,6 +4221,9 @@
    "url": "https://weatherwiki.vercel.app/typhoon-hinnamnor-2022",
    "markdown": "https://weatherwiki.vercel.app/typhoon-hinnamnor-2022.md",
    "category": "재해",
+   "genre": [
+    "비극"
+   ],
    "region": "한국",
    "place": "경북 포항",
    "geo": [
@@ -2719,6 +4296,9 @@
    "url": "https://weatherwiki.vercel.app/typhoon-names",
    "markdown": "https://weatherwiki.vercel.app/typhoon-names.md",
    "category": "현상",
+   "genre": [
+    "풍속"
+   ],
    "region": "아시아",
    "place": "북서태평양",
    "geo": null,
@@ -2783,6 +4363,10 @@
    "url": "https://weatherwiki.vercel.app/thames-frost-fair",
    "markdown": "https://weatherwiki.vercel.app/thames-frost-fair.md",
    "category": "역사",
+   "genre": [
+    "풍속",
+    "추리"
+   ],
    "region": "유럽",
    "place": "영국 런던 템스강",
    "geo": [
@@ -2837,6 +4421,204 @@
    ]
   },
   {
+   "title": "템페스트와 1609년 허리케인",
+   "names": [
+    "템페스트",
+    "시 벤처",
+    "1609년 허리케인"
+   ],
+   "url": "https://weatherwiki.vercel.app/tempest-1609",
+   "markdown": "https://weatherwiki.vercel.app/tempest-1609.md",
+   "category": "작품 속 날씨",
+   "genre": [
+    "모험",
+    "긴박"
+   ],
+   "region": "북아메리카",
+   "place": "버뮤다 앞바다",
+   "geo": [
+    32.37,
+    -64.62
+   ],
+   "summary": "『템페스트』는 셰익스피어가 1610년 늦가을에서 1611년 가을 사이에 쓴 것으로 보는 희곡이다. 제목은 폭풍우라는 뜻이다. 마법사가 일으킨 폭풍이 원수들의 배를 섬으로 끌고 오면서 막이 오른다.",
+   "facts": {
+    "작품": "희곡 『템페스트』(The Tempest)",
+    "지은이": "윌리엄 셰익스피어",
+    "기록에 남은 첫 상연": "1611년 11월 1일 런던 화이트홀 궁전",
+    "실제 배": "시 벤처호(Sea Venture), 300톤",
+    "폭풍을 만난 날": "1609년 7월 24일(당시 영국 달력)",
+    "섬에 닿은 날": "1609년 7월 28일",
+    "섬을 떠난 날": "1610년 5월 10일",
+    "이야기를 꺾은 날씨": "대서양 허리케인과 돛대 위의 불빛"
+   },
+   "tags": [
+    "희곡",
+    "허리케인",
+    "셰익스피어",
+    "버뮤다",
+    "난파"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "인터넷 셰익스피어 에디션스(빅토리아대학교): 『템페스트』의 기원",
+     "url": "https://internetshakespeare.uvic.ca/doc/Tmp_GenIntro/section/1.%20Origins/index.html"
+    },
+    {
+     "name": "버지니아 백과사전: 윌리엄 스트레이치",
+     "url": "https://encyclopediavirginia.org/entries/strachey-william-1572-1621/"
+    },
+    {
+     "name": "버지니아 백과사전: 시 벤처호",
+     "url": "https://encyclopediavirginia.org/entries/sea-venture/"
+    },
+    {
+     "name": "윌리엄 스트레이치의 기록: 폭풍(1625년 간행)",
+     "url": "https://encyclopediavirginia.org/primary-documents/fury-added-to-fury-an-excerpt-from-a-true-reportory-of-the-wracke-and-redemption-of-sir-thomas-gates-knight-by-william-strachey-1625/"
+    },
+    {
+     "name": "윌리엄 스트레이치의 기록: 딜리버런스호와 페이션스호",
+     "url": "https://encyclopediavirginia.org/primary-documents/thedeliverance-and-the-patience-an-excerpt-from-a-true-reportory-of-the-wracke-and-redemption-of-sir-thomas-gates-knight-by-william-strachey-1625/"
+    },
+    {
+     "name": "스트리트매터 · 코시츠키: 스트레이치 영향설에 대한 반론(Brief Chronicles, 2009)",
+     "url": "https://shakespeareoxfordfellowship.org/wp-content/uploads/Strit.KOs_.Tempest.JustSo.pdf"
+    },
+    {
+     "name": "American Heritage: The Tempest",
+     "url": "https://www.americanheritage.com/tempest?page=2"
+    },
+    {
+     "name": "윌리엄 스트레이치의 기록: 위험하고 두려운 섬",
+     "url": "https://encyclopediavirginia.org/primary-documents/the-dangerous-and-dreaded-iland-an-excerpt-from-a-true-reportory-of-the-wracke-and-redemption-of-sir-thomas-gates-knight-by-william-strachey-1625/"
+    },
+    {
+     "name": "윌리엄 스트레이치의 기록: 버뮤다에서의 삶과 죽음",
+     "url": "https://encyclopediavirginia.org/primary-documents/life-and-death-on-bermuda-an-excerpt-from-a-true-reportory-of-the-wracke-and-redemption-of-sir-thomas-gates-knight-by-william-strachey-1625/"
+    },
+    {
+     "name": "폴저 셰익스피어 도서관: 『템페스트』 1막 2장",
+     "url": "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/1/2/"
+    },
+    {
+     "name": "The Royal Gazette: 시 벤처호를 덮친 허리케인",
+     "url": "https://royalgazette.com/?p=66107"
+    },
+    {
+     "name": "로드아일랜드대학교: 1609년 시 벤처 허리케인",
+     "url": "https://hurricanescience.org/history/storms/pre1900s/1609/"
+    },
+    {
+     "name": "미국 해양대기청(NOAA): 시 벤처호의 허리케인 405주년",
+     "url": "https://www.aoml.noaa.gov/hurricane_blog/405th-anniversary-of-the-sea-ventures-hurricane-encounter"
+    },
+    {
+     "name": "미국 기상예보센터: 버지니아 허리케인의 역사",
+     "url": "https://www.wpc.ncep.noaa.gov/research/roth/va17hur.htm"
+    }
+   ]
+  },
+  {
+   "title": "투모로우의 얼어붙는 뉴욕",
+   "names": [
+    "영화 투모로우",
+    "대서양 자오면 순환",
+    "대서양 해류 순환",
+    "영거 드라이아스",
+    "AMOC"
+   ],
+   "url": "https://weatherwiki.vercel.app/day-after-tomorrow",
+   "markdown": "https://weatherwiki.vercel.app/day-after-tomorrow.md",
+   "category": "작품 속 날씨",
+   "genre": [
+    "긴박",
+    "발견"
+   ],
+   "region": "북아메리카",
+   "place": "미국 뉴욕 맨해튼 공공도서관",
+   "geo": [
+    40.753,
+    -73.982
+   ],
+   "summary": "투모로우의 얼어붙는 뉴욕은 2004년 롤란트 에머리히(Roland Emmerich) 감독의 영화에서 해일에 잠긴 뉴욕이 거대한 폭풍 속에 순식간에 얼어붙는 장면이다. 지구가 더워져 대서양의 해류가 무너지고, 그 탓에 북반구가 빙하기에 빠진다는 것이 영화의 줄거리다.",
+   "facts": {
+    "작품": "「투모로우」(원제 The Day After Tomorrow) · 2004년",
+    "감독": "롤란트 에머리히",
+    "미국 개봉": "2004년 5월 28일",
+    "영화 속 원인": "대서양 해류가 멈춰 북반구에 빙하기가 닥침",
+    "영화 속 걸린 시간": "몇 주",
+    "과학이 보는 시간": "가장 빨라도 수십 년",
+    "IPCC의 판단": "2100년까지 약해질 가능성은 매우 높음, 그 전에 갑자기 멈추지는 않으리라 봄(중간 신뢰도)",
+    "영화 속 찬 바람": "영하 101도 · 지구 최저 기록은 영하 89.2도"
+   },
+   "tags": [
+    "영화",
+    "기후변화",
+    "해류",
+    "빙하기",
+    "뉴욕"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "IPCC 제6차 평가보고서 제1실무그룹: 정책결정자를 위한 요약본(C.3.4)",
+     "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SPM.pdf"
+    },
+    {
+     "name": "미국 해양대기청 국립환경정보센터: The Younger Dryas",
+     "url": "https://www.ncei.noaa.gov/sites/default/files/2021-11/3%20The%20Younger%20Dryas%20-FINAL%20NOV%20%281%29.pdf"
+    },
+    {
+     "name": "우즈홀 해양연구소: What’s After the Day After Tomorrow?",
+     "url": "https://www.whoi.edu/know-your-ocean/ocean-topics/climate-weather/abrupt-climate-change/whats-after-the-day-after-tomorrow/"
+    },
+    {
+     "name": "포츠담 기후영향연구소(람슈토르프): The Day After Tomorrow, some comments on the movie",
+     "url": "https://www.pik-potsdam.de/~stefan/tdat_review.html"
+    },
+    {
+     "name": "USA 투데이(2004): Much of Day After’s science is fiction(펜실베이니아대 강의 자료 수록)",
+     "url": "https://www.sas.upenn.edu/~haroldfs/popcult/handouts/moviesci/moviesci.html"
+    },
+    {
+     "name": "포스트 매거진(2004): The Day After Tomorrow’s Photoreal Effects",
+     "url": "https://www.postmagazine.com/Publications/Post-Magazine/2004/June-1-2004/THE-DAY-AFTER-TOMORROWS-PHOTOREAL-EFFECTS.aspx"
+    },
+    {
+     "name": "SYFY 와이어(2024): 제작진 인터뷰",
+     "url": "https://www.syfy.com/syfy-wire/day-after-tomorrow-roland-emmerich-making-of-crew-interview"
+    },
+    {
+     "name": "그리스트(2004): Upcoming Climate-Change Disaster Movie Provokes Silliness",
+     "url": "https://grist.org/article/film/"
+    },
+    {
+     "name": "카본 브리프: AMOC 해설",
+     "url": "https://interactive.carbonbrief.org/amoc-explainer/"
+    },
+    {
+     "name": "영국 국립해양센터(2025): Tracking the AMOC, 20 Years of Data",
+     "url": "https://noc.ac.uk/news/tracking-amoc-20-years-data-highlight-need-ongoing-observation"
+    },
+    {
+     "name": "라이브 사이언스(2026): 사이언스 어드밴시스 AMOC 연구 소개",
+     "url": "https://www.livescience.com/planet-earth/climate-change/nations-need-to-prepare-now-key-atlantic-ocean-current-is-much-closer-to-collapse-than-scientists-thought"
+    },
+    {
+     "name": "미국 기상청 뉴욕: Central Park All-Time Extremes",
+     "url": "https://www.weather.gov/media/okx/Climate/CentralPark/extremes.pdf"
+    },
+    {
+     "name": "슬래시필름(2023): How the VFX Team Transformed New York Into a Frozen Wasteland",
+     "url": "https://slashfilm.com/1170318/how-the-day-after-tomorrows-vfx-team-transformed-new-york-into-a-frozen-wasteland"
+    },
+    {
+     "name": "워싱턴대(2004): Climate disaster film wildly incorrect, but fun",
+     "url": "https://www.washington.edu/news/2004/06/03/climate-disaster-film-the-day-after-tomorrow-wildly-incorrect-but-fun"
+    }
+   ]
+  },
+  {
    "title": "트라이스테이트 토네이도 1925",
    "names": [
     "트라이스테이트 토네이도"
@@ -2844,6 +4626,9 @@
    "url": "https://weatherwiki.vercel.app/tri-state-tornado-1925",
    "markdown": "https://weatherwiki.vercel.app/tri-state-tornado-1925.md",
    "category": "재해",
+   "genre": [
+    "비극"
+   ],
    "region": "북아메리카",
    "place": "미국 미주리·일리노이·인디애나주",
    "geo": [
@@ -2903,6 +4688,165 @@
    ]
   },
   {
+   "title": "파타 모르가나",
+   "names": [
+    "파타 모르가나",
+    "파타모르가나",
+    "크로커랜드"
+   ],
+   "url": "https://weatherwiki.vercel.app/fata-morgana",
+   "markdown": "https://weatherwiki.vercel.app/fata-morgana.md",
+   "category": "현상",
+   "genre": [
+    "신비",
+    "추리"
+   ],
+   "region": "유럽",
+   "place": "이탈리아 메시나 해협",
+   "geo": [
+    38.2,
+    15.62
+   ],
+   "summary": "파타 모르가나는 먼 곳의 물체가 위아래로 길게 늘어나고 뒤집힌 채 여러 겹으로 쌓여 보이는 신기루다. 모양이 몇 분 사이에도 바뀐다. 세계기상기구(WMO)는 이를 매우 복잡한 위 신기루로 풀이하고, 주로 극지방에서 보이며 이탈리아 메시나 해협에서도 이름났다고 적는다.",
+   "facts": {
+    "무엇": "위로 뜨고 늘어나고 뒤집힌 상이 겹겹이 쌓여 빠르게 바뀌는 신기루",
+    "까닭": "찬 공기 위에 따뜻한 공기가 얹혀 빛이 아래로 휨",
+    "이름": "아서왕 이야기의 요정 모건 르 페이의 이탈리아 이름",
+    "이름난 곳": "이탈리아 메시나 해협, 그리고 극지방",
+    "첫 자세한 기록": "1643년 8월 15일, 안젤루치 신부",
+    "없는 땅": "크로커랜드 · 1906년 피어리, 1914년 맥밀런",
+    "최근 사례": "2021년 영국 콘월의 떠 있는 배"
+   },
+   "tags": [
+    "신기루",
+    "바다",
+    "북극",
+    "이탈리아",
+    "유령선"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "세계기상기구 국제구름도감: Mirage",
+     "url": "https://cloudatlas.wmo.int/en/mirage.html"
+    },
+    {
+     "name": "샌디에이고주립대(Andrew T. Young): Fata Morgana",
+     "url": "https://aty.sdsu.edu/mirages/FM/FM.html"
+    },
+    {
+     "name": "브리태니커 백과사전 1860년판: Fata Morgana",
+     "url": "https://jimclifford.ca/early_encyclopedia_britannica/articles/1860/eb_8th_1860_007742.html"
+    },
+    {
+     "name": "폴라 레코드(2022): In search of the origin of an Antarctic ghost ship",
+     "url": "https://www.cambridge.org/core/product/2D88EE4809DBEB54676E3904A48C3A78/core-reader"
+    },
+    {
+     "name": "컨트리 라이프: What really happened to the Flying Dutchman?",
+     "url": "https://countrylife.co.uk/nature/curious-questions-what-really-happened-to-the-flying-dutchman-265531"
+    },
+    {
+     "name": "로버트 피어리 「북극점 가까이」(1907, 구텐베르크)",
+     "url": "https://gutenberg.org/cache/epub/68906/pg68906-images.html"
+    },
+    {
+     "name": "내셔널 지오그래픽: The Mysterious Discovery of a Continent That Wasn’t There",
+     "url": "https://www.nationalgeographic.com/adventure/article/crocker-land-peary-arctic-continent"
+    },
+    {
+     "name": "멘탈 플로스: The Legendary Arctic Island That Didn’t Actually Exist",
+     "url": "https://www.mentalfloss.com/geography/legendary-arctic-island-didnt-exist"
+    },
+    {
+     "name": "누나치아크 뉴스(Kenn Harper): Crocker Land, an Arctic mirage",
+     "url": "https://nunatsiaq.com/?p=46153"
+    },
+    {
+     "name": "야후 뉴스 영국판: Walker stunned to see ship hovering high above sea off Cornwall",
+     "url": "https://uk.news.yahoo.com/walker-stunned-see-ship-hovering-130602140.html"
+    },
+    {
+     "name": "아크틱(1998): 바런츠 3차 항해의 천문 관측",
+     "url": "https://journalhosting.ucalgary.ca/index.php/arctic/article/view/64111"
+    }
+   ]
+  },
+  {
+   "title": "폭풍의 언덕과 바람",
+   "names": [
+    "폭풍의 언덕",
+    "에밀리 브론테",
+    "톱 위던스",
+    "크로 힐"
+   ],
+   "url": "https://weatherwiki.vercel.app/wuthering-heights",
+   "markdown": "https://weatherwiki.vercel.app/wuthering-heights.md",
+   "category": "작품 속 날씨",
+   "genre": [
+    "비극",
+    "신비"
+   ],
+   "region": "유럽",
+   "place": "영국 웨스트요크셔 하워스 황야",
+   "geo": [
+    53.817,
+    -2.029
+   ],
+   "summary": "『폭풍의 언덕』은 에밀리 브론테(Emily Brontë)가 1847년에 낸 소설이다. 원래 제목은 『워더링 하이츠(Wuthering Heights)』로, 언덕 위에 선 외딴집의 이름이다. 소설은 첫 장에서 「워더링」이 그 고장 사투리이며, 거친 날씨에 그 집이 맞는 바람의 소란을 가리킨다고 풀어 준다.",
+   "facts": {
+    "작품": "장편소설 『폭풍의 언덕』(Wuthering Heights)",
+    "지은이": "에밀리 브론테(1818~1848)",
+    "나온 해": "1847년",
+    "wuthering의 뜻": "바람이 낮게 울부짖듯 부는",
+    "이야기를 꺾은 날씨": "눈보라 하룻밤, 한밤의 뇌우",
+    "실제 사건": "1824년 9월 2일 크로 힐 이탄 습지 붕괴",
+    "높은 페나인의 한 해": "비 1,500mm 넘게, 센바람 부는 날 15일쯤"
+   },
+   "tags": [
+    "소설",
+    "바람",
+    "영국",
+    "브론테",
+    "이탄지"
+   ],
+   "checked": "2026-12-22",
+   "sources": [
+    {
+     "name": "에밀리 브론테: 『Wuthering Heights』 원문(구텐베르크 프로젝트)",
+     "url": "https://www.gutenberg.org/ebooks/768"
+    },
+    {
+     "name": "J. 호스폴 터너: 『Haworth, Past and Present』(1879), 당시 신문과 설교 수록",
+     "url": "https://dn790006.ca.archive.org/0/items/haworthpastprese00turniala/haworthpastprese00turniala_hocr.html"
+    },
+    {
+     "name": "브래드퍼드 역사협회: 존 니컬슨의 「요크셔의 습지 터짐」",
+     "url": "https://bradfordhistorical.org.uk/nicholson.html"
+    },
+    {
+     "name": "Visit Haworth: 톱 위던스",
+     "url": "https://haworthguide.co.uk/top-withens"
+    },
+    {
+     "name": "The Irish Times: 습지 산사태의 과학",
+     "url": "https://www.irishtimes.com/news/science/the-science-of-bogslides-we-must-learn-how-to-judge-the-risks-1.4468422"
+    },
+    {
+     "name": "내추럴 잉글랜드: 이탄의 역사 기록(NEER011)",
+     "url": "https://publications.naturalengland.org.uk/file/6172364449513472"
+    },
+    {
+     "name": "영국 기상청: 잉글랜드 북동부의 기후",
+     "url": "https://www.metoffice.gov.uk/api/assets/file/north-east-england_-climate-met-officepdf?prefix=assets"
+    },
+    {
+     "name": "메리엄웹스터 사전: wuther",
+     "url": "https://www.merriam-webster.com/dictionary/wuther"
+    }
+   ]
+  },
+  {
    "title": "푄",
    "names": [
     "푄",
@@ -2913,6 +4857,9 @@
    "url": "https://weatherwiki.vercel.app/foehn",
    "markdown": "https://weatherwiki.vercel.app/foehn.md",
    "category": "현상",
+   "genre": [
+    "신비"
+   ],
    "region": "세계 전체",
    "place": "스위스 글라루스를 비롯한 알프스 골짜기",
    "geo": [
@@ -2995,6 +4942,10 @@
    "url": "https://weatherwiki.vercel.app/fujita",
    "markdown": "https://weatherwiki.vercel.app/fujita.md",
    "category": "인물",
+   "genre": [
+    "인생",
+    "추리"
+   ],
    "region": "북아메리카",
    "place": "미국 시카고",
    "geo": [

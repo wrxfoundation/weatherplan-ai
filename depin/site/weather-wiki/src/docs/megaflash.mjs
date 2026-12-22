@@ -3,12 +3,12 @@ export default {
   hook: '텍사스에서 캔자스시티까지 이어진 번개 하나',
   lead: '2017년 10월 22일, 미국 하늘에서 번개 하나가 829km를 달렸습니다. 서울에서 부산까지 직선거리의 두 배 반쯤이에요. 그런데 그날도, 그다음 해에도 아무도 이 번개를 몰랐습니다. 세계에서 가장 긴 번개는 어떻게 7년 동안 숨어 있었을까요?',
   cat: 'record',
+  genre: ['wonder', 'discovery'],
   tags: ['번개', '위성', '미국', '뇌우'],
   region: 'na',
   place: '미국 텍사스주 동부에서 미주리주 캔자스시티 부근까지', geo: [35.40, -94.40],
   names: ['메가플래시', '829km 번개'],
-  img: 'megaflash', alt: '밤의 넓은 평원 위로 낮은 구름 속을 가로지르는 번개가 지평선 끝에서 끝까지 뻗은 모습',
-  scene: 'Scene: a vast night-time view over the American Great Plains, seen from high above, October 2017. One immense branching lightning flash crawls sideways through a broad layered sheet of storm cloud, lighting it violet-white from horizon to horizon, with a few thin strokes dropping to dark farmland below. Scattered town lights, deep indigo sky, no people, no text.',
+  img: 'megaflash', alt: '밤의 넓은 평원 위로 번개 한 줄기가 지평선 끝에서 끝까지 가로로 뻗은 모습',
   key: ['829', 'km'], keyLabel: '세계에서 가장 긴 번개',
   facts: [['언제', '2017년 10월 22일'], ['어디', '미국 텍사스주 동부에서 캔자스시티 부근까지'], ['길이', '829km(오차 8km)'], ['이어진 시간', '약 7.4초'], ['땅으로 내리친 가지', '116번 이상'], ['본 눈', '정지궤도 위성 GOES-16의 번개 감지기'], ['인정', '세계기상기구, 2025년 7월 31일 발표'], ['가장 오래 이어진 번개', '17.102초 · 2020년 6월 18일 우루과이와 아르헨티나']],
   days: [['10-22', 2017, '829km 번개'], ['06-18', 2020, '17.1초 번개']],
@@ -51,6 +51,8 @@ export default {
 
 == 원리
 번개는 구름 속에서 얼음 알갱이들이 부딪치며 전기가 나뉘면서 생긴다. 솟구치는 뇌우 하나의 전기 구역은 보통 몇 km라 번개도 그만큼 짧다[^3].
+
+#fig flash-scale | 보통 번개와 829km 번개를 같은 비율로 놓으면[^1][^2]
 
 그런데 뇌우 여럿이 긴 줄로 뭉쳐 움직일 때가 있다. 줄 뒤에는 약한 비를 뿌리는 낮고 넓은 구름이 따라온다. 앞쪽 뇌우 꼭대기의 전기를 띤 얼음 알갱이들이 이 뒤쪽 구름으로 흘러내려 쌓이면, 여러 주를 덮는 커다란 축전지 같은 것이 된다. 여기서 방전이 시작되면 번개가 이 넓은 층을 타고 멀리까지 번진다[^3].
 

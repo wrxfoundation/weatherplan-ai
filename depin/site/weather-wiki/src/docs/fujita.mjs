@@ -3,12 +3,12 @@ export default {
   hook: '토네이도 박사가 정작 못 본 것',
   lead: '평생 토네이도가 지나간 자리 300곳 이상을 하늘에서 살핀 학자가 있습니다. 사람들은 그를 토네이도 박사라고 불렀어요. 그런데 그는 예순이 넘도록 토네이도를 한 번도 직접 보지 못했습니다. 보지도 못한 바람의 세기를 그는 어떻게 알아냈을까요?',
   cat: 'people',
+  genre: ['people', 'mystery'],
   tags: ['토네이도', '다운버스트', '항공 안전', '후지타 등급', '시카고대'],
   region: 'na',
   place: '미국 시카고', geo: [41.79, -87.6],
   names: ['후지타 데쓰야', '후지타 등급', '다운버스트', '마이크로버스트'],
-  img: 'fujita', alt: '작은 프로펠러 비행기가 넓은 옥수수밭 위를 날고, 밭에는 회오리가 지나간 둥근 자국이 길게 이어져 있다',
-  scene: 'Scene: a small single-engine survey plane from the 1970s flying low over vast Midwestern cornfields. Below it, a long curving track of flattened crops with looping swirl marks runs toward the horizon. Late afternoon light, with a departing thunderstorm cloud in the far distance.',
+  img: 'fujita', alt: '하늘에서 내려다본 옥수수밭이 한가운데에서 바깥으로 별 모양을 그리며 쓰러져 있고 그 위로 작은 비행기 그림자가 지나는 모습',
   key: ['300', '곳 이상'], keyLabel: '비행기에서 살핀 토네이도 피해 자국(1965~1991년)',
   facts: [
     ['누구', '후지타 데쓰야(藤田哲也, 1920~1998). 일본 태생 미국 기상학자'],
@@ -62,6 +62,8 @@ export default {
 
 == 원리
 마이크로버스트가 위험한 까닭은 바람의 방향이 순식간에 뒤집히기 때문이다. 비행기가 그 안에 들어서면 먼저 맞바람을 받아 떠오른다. 조종사가 힘을 줄이는 사이 가운데의 내리꽂는 바람을 지나고, 곧이어 뒷바람을 받는다. 날개를 받치던 바람이 한꺼번에 사라지는데 땅은 바로 아래에 있다.[^5]
+
+#fig microburst | 맞바람에 떠오른 비행기가 곧 뒷바람을 만나 힘을 잃는다[^5]
 
 지금은 공항 레이더와 비행기의 감지 장치가 이 바람을 미리 알린다. 미국 항공우주국은 이런 기술 덕분에 미국에서 바람 급변으로 여객기가 추락하는 사고가 사실상 사라졌다고 설명한다.[^6]
 

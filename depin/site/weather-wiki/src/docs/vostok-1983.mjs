@@ -3,12 +3,12 @@ export default {
   hook: '숨 한 번에 동상을 입는 곳에서 온도를 잰 사람들',
   lead: '1983년 7월 21일 새벽, 남극 보스토크 기지의 온도계가 영하 89.2도까지 내려갔습니다. 사람이 온도계로 잰 가장 낮은 기온이에요. 한 해 전 겨울, 이 기지는 불이 나서 발전기를 모두 잃었습니다. 겨우 되살린 기지에 찾아온 다음 겨울, 기온은 왜 거기까지 떨어졌을까요?',
   cat: 'record',
+  genre: ['adventure'],
   tags: ['최저기온', '남극', '한파', '1980년대'],
   region: 'polar',
   place: '남극 보스토크 기지', geo: [-78.46, 106.84],
   names: ['보스토크 기지', '보스토크'],
-  img: 'vostok-1983', alt: '끝없이 평평한 눈벌판에 반쯤 묻힌 기지 건물과 높은 안테나가 별빛 아래 서 있는 극야',
-  scene: 'Scene: a tiny Soviet research station half buried in snow on the vast flat ice plateau of East Antarctica, polar night, 1983. Low huts, a tall mast and one small lit window, a white louvered instrument shelter in the foreground. Utterly clear black sky crowded with stars, faint blue light on the snow, still air. Wide view, no people, no text.',
+  img: 'vostok-1983', alt: '끝없는 눈벌판에 둥근 지붕의 기지가 반쯤 묻혀 있고 달 둘레에 달무리가 뜬 극야',
   key: ['−89.2', '도'], keyLabel: '사람이 온도계로 잰 가장 낮은 기온',
   facts: [['언제', '1983년 7월 21일 오전 5시 45분(모스크바 시각)'], ['어디', '남극 대륙 안쪽 보스토크 기지, 해발 약 3,420~3,488m'], ['값', '최저기온 영하 89.2도'], ['바로 전 기록', '영하 88.3도 · 1960년 같은 기지'], ['잰 사람', '제28차 소련 남극 탐험대 월동대'], ['인정', '세계기상기구(2011년 심사)'], ['위성이 본 눈 표면', '약 영하 98도(공식 기온 기록은 아님)']],
   days: [['07-21', 1983, '보스토크 영하 89.2도']],
@@ -71,6 +71,7 @@ export default {
 * 기지 아래에는 얼음에 갇힌 호수가 있다. 2012년 2월 3,769.3m를 뚫은 끝에 물에 닿았다[^3].
 * 첫 건물들은 눈 밑에 묻혔다. 새 월동 건물은 높이 3m짜리 기둥 36개 위에 세우고 벽의 단열재 두께를 80cm로 하도록 설계했다[^2].
 * 기지 이름은 1819~1821년 러시아 남극 탐험에 나선 범선 보스토크호에서 왔다[^3].
+* 영화에는 여기보다 더 찬 바람이 나온다. [[day-after-tomorrow|투모로우의 얼어붙는 뉴욕]]이다.
 `,
   tail: ['보스토크가 그 외딴 자리에 놓인 데에는 까닭이 있습니다. 지구를 커다란 자석으로 보면 남쪽 끝이 그 근처거든요. 그 자석이 하늘에 그리는 그림은 어떤 모습일까요?', 'aurora'],
   src: [

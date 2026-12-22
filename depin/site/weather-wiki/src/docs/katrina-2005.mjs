@@ -3,12 +3,12 @@ export default {
   hook: '예보는 맞았고, 둑은 무너졌다',
   lead: '2005년 8월 28일 일요일 아침, 미국 뉴올리언스 근처의 예보관이 경보문을 쓰고 있었습니다. "지역 대부분은 몇 주 동안 사람이 살 수 없게 될 것이다." 너무 심한 말은 아닌지 한 문장씩 다시 읽으며 뺄 것을 찾았는데, 뺄 문장이 없었다고 해요. 이렇게 정확히 알고 있었는데 왜 도시는 잠겼을까요?',
   cat: 'disaster',
+  genre: ['tragedy', 'suspense'],
   tags: ['허리케인', '제방', '예보', '미국', '2000년대'],
   region: 'na',
   place: '미국 루이지애나주 뉴올리언스와 멕시코만 해안', geo: [29.95, -90.07],
   names: ['카트리나', '허리케인 카트리나'],
-  img: 'katrina-2005', alt: '물에 잠긴 주택가에 지붕들만 줄지어 떠 있고 멀리 긴 콘크리트 방벽이 보인다',
-  scene: 'Scene: a New Orleans residential neighborhood in early September 2005, seen from above roof height. Still brown floodwater reaches the eaves of empty wooden houses, with utility poles and live oaks standing in it. A concrete floodwall runs along the horizon under a pale, clearing sky.',
+  img: 'katrina-2005', alt: '물에 잠긴 주택가에 지붕과 나무 꼭대기, 전봇대만 남은 모습',
   key: ['80', '%'], keyLabel: '뉴올리언스에서 물에 잠긴 땅',
   facts: [
     ['언제', '2005년 8월 29일 루이지애나주 상륙'],
@@ -62,6 +62,8 @@ export default {
 * 높이를 재는 기준점을 잘못 써서 어떤 구조물은 계획보다 30~60cm 낮았다.
 * 예산이 나올 때마다 조각조각 지어서 끝나지 않은 구간이 있었다.
 * 물을 퍼내야 할 펌프장도 대부분 멈췄다.[^4]
+
+#fig floodwall | 물에 밀린 벽 뒤로 틈이 생기고, 그 틈에 물이 차면서 벽이 더 밀린다[^4]
 
 같은 보고서가 소개한 모의계산에서는 제방과 펌프가 제대로 버텼다면 사망자의 3분의 2 가까이는 목숨을 잃지 않았을 것으로 나왔다.[^4]
 

@@ -3,12 +3,12 @@ export default {
   hook: '아무도 읽지 않은 바람의 보고서',
   lead: '1924년 12월, 일본의 한 기상학자가 하늘 10km 높이에서 초속 72m의 바람을 찾아냈습니다. 그는 세계가 읽을 수 있도록 국제어로 보고서를 써서 온 나라에 보냈어요. 그런데 아무도 눈여겨보지 않았고, 20년 뒤 폭격기들이 그 바람에 부딪힙니다. 보고서에는 무슨 문제가 있었을까요?',
   cat: 'phenomenon',
+  genre: ['discovery', 'war'],
   tags: ['바람', '항공', '일본', '제2차 세계대전', '발견'],
   region: 'asia',
   place: '일본 다테노 고층기상대(지금의 쓰쿠바)', geo: [36.06, 140.13],
   names: ['제트기류', '오이시 와사부로', '풍선폭탄'],
-  img: 'jet-stream', alt: '들판의 목조 관측소 위로 작은 고무풍선이 겨울 하늘 높이 올라가 동쪽으로 밀려가는 모습',
-  scene: 'Scene: a small wooden weather observatory on a flat winter plain in Japan, 1924, with a brass theodolite on a tripod in the foreground. A single pale rubber balloon climbs into a vast clear morning sky, drifting toward long streaked cirrus clouds stretched by high wind. Wide low-angle view, no people, no text.',
+  img: 'jet-stream', alt: '짙푸른 하늘에서 하얀 관측 풍선이 눈 덮인 후지산 위를 지나고 새털구름이 바람결을 따라 길게 뻗은 모습',
   key: ['72', 'm/s'], keyLabel: '1924년 12월 2일 다테노 상공에서 잰 바람',
   facts: [['무엇', '중위도 하늘 8~11km 높이를 서쪽에서 동쪽으로 흐르는 좁고 센 바람'], ['까닭', '적도 쪽과 극 쪽의 온도 차이'], ['센 계절', '겨울'], ['일찍 잰 사람', '오이시 와사부로 · 일본 다테노 고층기상대'], ['영어 이름', 'jet stream · 시카고대의 로스비가 붙인 것으로 전함'], ['여객기에 분 바람', '최고 시속 418km · 2020년 2월 북대서양']],
   days: [['12-02', 1924, '초속 72m를 본 풍선'], ['05-05', 1945, '오리건 풍선폭탄'], ['02-09', 2020, '대서양 4시간 56분']],
@@ -56,6 +56,8 @@ export default {
 
 == 왜 그렇게 셀까
 적도 쪽 공기는 따뜻해서 부풀고, 극 쪽 공기는 차가워서 움츠러든다. 그래서 높이 올라갈수록 같은 높이에서 따뜻한 쪽의 기압이 더 높아진다. 공기는 기압이 높은 쪽에서 낮은 쪽, 그러니까 극 쪽으로 가려 하지만 지구가 돌기 때문에 방향이 휘어 동쪽으로 흐르게 된다. 온도 차이가 클수록 바람도 세다. 겨울에 제트기류가 더 센 까닭이다[^1].
+
+#fig jet | 따뜻한 쪽과 차가운 쪽이 만나는 자리의 높은 하늘에 바람길이 생긴다[^1]
 
 || 언제 || 누가 · 무엇이 || 바람 ||
 || 1924년 12월 || 오이시의 풍선, 다테노 상공 || 초속 72m[^2] ||

@@ -3,12 +3,12 @@ export default {
   hook: '고려의 밤하늘에 뜬 붉은 기운',
   lead: '1101년 설날 밤, 고려의 관리는 북쪽 하늘에서 붉은 기운이 비단처럼 퍼지는 것을 보고 적었습니다. 그날 송나라와 요나라에서도 같은 하늘을 적었어요. 북극 근처에서나 보인다는 빛이 어떻게 여기까지 내려왔을까요?',
   cat: 'phenomenon',
+  genre: ['wonder', 'mystery'],
   tags: ['하늘', '태양', '우주날씨', '고려', '고천문'],
   region: 'polar',
   place: '남극과 북극 둘레의 하늘', geo: null,
   names: ['오로라', '캐링턴 사건'],
-  img: 'aurora', alt: '기와지붕과 산줄기 위로 붉은 빛의 장막이 북쪽 밤하늘에 낮게 번진 모습',
-  scene: 'Scene: a quiet medieval Korean capital at night in midwinter, dark tiled rooftops and a stone observatory platform under a sky full of stars. A faint deep red aurora spreads like silk cloth low over the northern mountains, with a few pale white streaks inside it. Wide view, snow on the ridges, no people, no text.',
+  img: 'aurora', alt: '눈 덮인 산에 둘러싸인 밤바다 위로 초록과 붉은 오로라가 흔들리고 물가에 붉은 집 한 채가 선 모습',
   key: ['17', '시간'], keyLabel: '1859년 태양의 섬광 뒤 오로라가 파나마까지 번지는 데 걸린 시간',
   facts: [['무엇', '태양에서 온 입자가 높은 하늘의 공기와 부딪혀 내는 빛'], ['높이', '대개 100~200km, 붉은빛은 200km 위'], ['잘 보이는 곳', '남극과 북극을 고리처럼 두른 지역'], ['이름의 뜻', '라틴어로 새벽'], ['가장 컸던 사건', '1859년 9월 1~2일 캐링턴 사건'], ['고려 기록', '232건으로 헤아린 연구가 있음'], ['최근 우리나라', '2024년 5월 12일 새벽 강원 화천에서 촬영']],
   days: [['01-31', 1101, '고려 하늘의 붉은 기운'], ['09-01', 1859, '캐링턴 사건'], ['05-12', 2024, '화천에서 찍힌 오로라']],
@@ -65,6 +65,8 @@ export default {
 || 분홍 · 자줏빛 || 질소 || 100km 아래 ||
 
 극지방에서는 머리 위에 초록 커튼이 걸린다. 멀리 떨어진 우리나라에서 보면 지구가 둥글기 때문에 아래쪽 초록은 지평선 밑에 숨고, 꼭대기의 붉은 부분만 북쪽 산 위로 남는다. 멀리 있는 건물의 옥상 불빛만 보이는 것과 같다.
+
+#fig aurora-horizon | 붉은빛은 200km 위, 초록빛은 그 아래에서 난다[^1]. 멀리 떨어진 곳에서는 높은 쪽만 지평선 위로 올라온다
 
 자리도 불리하다. 오로라는 지도의 위도보다 지구 자석의 극에서 얼마나 가까운지를 따르는데, 북위 38도인 화천도 자석의 위도로는 26도쯤이다[^8]. 그래서 우리나라에서 밝은 오로라는 10년에 한 번 정도 기대할 수 있다고 본다[^5].
 

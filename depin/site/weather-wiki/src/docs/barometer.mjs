@@ -3,12 +3,12 @@ export default {
   hook: '공기의 바다 밑바닥에서 무게를 재다',
   lead: '1648년 9월, 프랑스의 어느 산으로 사람들이 수은이 든 유리관을 들고 올라갔습니다. 산 아래 수도원에는 똑같은 관 하나를 남겨 두고, 수도사가 종일 지켜보게 했어요. 산꼭대기에서 관 속의 수은은 어떻게 됐을까요?',
   cat: 'forecast',
+  genre: ['discovery', 'adventure'],
   tags: ['기압', '토리첼리', '파스칼', '헥토파스칼', '거머리'],
   region: 'eu',
   place: '프랑스 퓌드돔산', geo: [45.77, 2.96],
   names: ['기압계', '토리첼리', '헥토파스칼'],
-  img: 'barometer', alt: '화산 언덕 위 바위에 수은이 든 긴 유리관이 그릇에 거꾸로 서 있고, 아래로 안개 낀 골짜기와 마을이 펼쳐진다',
-  scene: 'Scene: the grassy summit of an old volcanic dome in central France, 1648. A long glass tube of mercury stands upside down in a small bowl on a flat rock, held in a wooden frame. Far below lie a hazy valley and the rooftops of a town, under fast-moving clouds.',
+  img: 'barometer', alt: '도시의 지붕들이 내다보이는 창가에 수은이 담긴 그릇과 거꾸로 세운 긴 유리관이 놓인 모습',
   key: ['1,013', 'hPa'], keyLabel: '바다 높이에서 기준으로 삼는 기압',
   facts: [
     ['무엇', '공기가 누르는 힘(기압)을 재는 기구'],
@@ -64,6 +64,8 @@ export default {
 바다 높이의 기준 기압은 1013.25hPa다.[^3] 1제곱미터에 약 10톤이 얹힌 것과 같은 힘이다. 우리가 눌린다고 느끼지 못하는 까닭은 몸 안에서도 같은 힘으로 밀고 있기 때문이다.
 
 공기는 아래에 몰려 있다. 공기의 절반이 높이 5.6km 아래에 있다.[^3] 그래서 산에 오르면 머리 위의 공기가 줄고 기압이 떨어진다.
+
+#fig barometer | 공기가 그릇의 수은을 누르고, 그 힘이 관 속 기둥을 떠받친다. 머리 위 공기가 줄면 기둥도 낮아진다[^1]
 
 날씨도 기압을 바꾼다. 공기가 데워져 떠오르는 곳은 땅 위의 기압이 낮아진다. 대체로 저기압에서는 날씨가 궂고 고기압에서는 차분하다.[^9] 그래서 기압계는 숫자 하나보다 오르는지 내리는지를 보는 편이 쓸모 있다.
 

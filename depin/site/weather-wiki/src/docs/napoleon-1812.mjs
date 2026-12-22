@@ -3,12 +3,12 @@ export default {
   hook: '눈이 오기 전에 이미 절반이 사라졌다',
   lead: '1812년 11월 3일, 모스크바에서 물러나던 나폴레옹의 군대 위로 첫눈이 내렸습니다. 흔히 여기서부터 러시아의 겨울이 대군을 무너뜨렸다고들 해요. 그런데 숫자를 되짚어 보면 이상합니다. 여름에 국경을 넘은 본대 26만여 명 가운데 이때까지 남은 사람은 10만이 안 됐습니다. 나머지는 눈을 보지도 못했어요. 그들에게 무슨 일이 있었던 걸까요?',
   cat: 'history',
+  genre: ['war', 'mystery'],
   tags: ['전쟁', '러시아', '한파', '전염병', '19세기'],
   region: 'eu',
   place: '리투아니아 네만강에서 러시아 모스크바까지', geo: [54.32, 28.35],
   names: ['나폴레옹의 러시아 원정', '미나르의 지도', '베레지나강'],
-  img: 'napoleon-1812', alt: '눈 덮인 끝없는 벌판에 버려진 수레와 대포가 띄엄띄엄 놓여 있고 길 하나가 회색 지평선으로 이어진다',
-  scene: 'Scene: an empty snow-covered road across the plains west of Smolensk in November 1812. Abandoned supply wagons, a cannon half buried in drifts and broken wheels line the frozen ruts. A low grey sky with blowing snow meets a dark birch forest on the horizon; no people, no bodies.',
+  img: 'napoleon-1812', alt: '눈 덮인 자작나무 숲길에 부서진 수레와 대포가 버려져 있고 까마귀가 앉은 모습',
   key: ['10', '만 명'], keyLabel: '모스크바에 닿은 본대. 국경을 넘을 때는 26만 5천 명이었다',
   facts: [
     ['언제', '1812년 6월 24일 무렵~12월'],
@@ -72,6 +72,8 @@ export default {
 # 12월 8일, 빌나 | 7000 |
 
 첫눈이 내리기 전에 이미 본대의 3분의 2가 줄었다. [*줄어든 까닭에는 병과 굶주림, 싸움, 탈영이 섞여 있고, 길목을 지키려고 남겨 둔 군사도 있다. 기록이 온전하지 않아 책마다 숫자가 다르다.] 그렇다고 추위가 가벼웠던 것은 아니다. 남은 9만여 명이 한 달 보름 남짓에 무너졌기 때문이다.
+
+#fig minard | 띠의 굵기가 본대에 남은 군사 수다. 굵은 띠는 모스크바로 가는 길, 짙은 띠는 돌아오는 길[^1]
 
 == 기온을 그린 그림
 미나르는 88세이던 1869년에 이 원정을 한 장에 그렸다.[^6] 띠의 굵기가 군대의 크기이고, 아래쪽 꺾은선이 돌아오는 길의 기온이다. 눈금은 섭씨가 아니라 당시 프랑스에서 쓰던 열씨(레오뮈르)다. 0도는 섭씨와 같지만 영하 30도가 섭씨 영하 38도쯤에 해당한다.[^4]
