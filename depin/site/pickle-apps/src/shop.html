@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>사장님 날씨 문구</title>
+<style>
+:root{--bg:#efeaf4;--ink:#241c3a;--mu:#615779;--sf:#fff;--ln:#d6cce2;--ac:#5a3da8;--on:#fff;--fd:#fff;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#171326;--ink:#f3eefb;--mu:#b5a9cc;--sf:#282140;--ln:#43395f;--ac:#ffc56b;--on:#2a1802;--fd:#282140}}
+/*base.css*/
+.sp{position:relative;margin:-22px -20px 0;overflow:hidden}.sp>img{display:block;width:100%;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}@media(min-width:600px){.sp{margin-top:0;border-radius:26px 26px 0 0}}
+.bd{margin-top:-52px;position:relative;background:radial-gradient(circle at 24% 18%,rgba(255,255,255,.09),transparent 46%),#23302c;color:#fdf8ea;border:11px solid #8a5a34;border-radius:12px;box-shadow:0 16px 30px rgba(40,24,60,.28),inset 0 0 0 1px rgba(0,0,0,.45),inset 0 4px 14px rgba(0,0,0,.5);padding:26px 20px 22px;min-height:178px;display:grid;align-content:center;gap:10px;text-align:center}.bd b{font-size:25px;line-height:1.35;letter-spacing:-.02em;white-space:pre-line;text-wrap:balance}.bd span{color:#f7d98a;font-size:17px;white-space:pre-line}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+</style>
+</head>
+<body>
+<main class="app st">
+  <div class="sp" id="sp"><img src="{{img:shop:1080:58}}" alt="비 내리는 저녁, 불 켜진 붉은 벽돌 모퉁이 빵집" width="1440" height="1078"></div>
+  <div class="bd" aria-live="polite"><b id="a"></b><span id="b"></span></div>
+  <div class="two"><button class="btn s" id="nx" type="button">다른 문구</button><button class="btn" id="cp" type="button">글 복사</button></div>
+  <h1>오늘 날씨로<br>손님에게 말을 걸어요</h1>
+  <div class="st" style="gap:8px"><h3>날씨</h3><div id="w"></div></div>
+  <div class="st" style="gap:8px"><h3>가게</h3><div id="s"></div></div>
+  <div class="st" style="gap:8px"><h3>쓰는 곳</h3><div id="u"></div></div>
+  <div class="st" style="gap:8px"><label for="nm">가게 이름</label><input id="nm" type="text" maxlength="16" placeholder="적으면 문구에 들어가요"></div>
+  <div class="st" style="gap:8px"><label for="ev">오늘 드리는 것</label><input id="ev" type="text" maxlength="30" placeholder="예: 우산 가져오시면 쿠키 하나"></div>
+  <button class="btn s" id="pi" type="button">칠판 그림으로 만들기</button>
+  <p class="sm mu" id="nt" hidden>할인이나 행사를 알리는 문자는 받기로 한 손님에게만 보내야 해요. 맨 앞에 (광고)와 가게 이름, 끝에 무료로 그만 받는 방법을 적어 주세요. 밤 9시부터 아침 8시까지는 따로 허락받은 분에게만 보낼 수 있어요.</p>
+</main>
+<script>
+/*js:base.js*/
+/*js:weather.js*/
+/*js:fx.js*/
+FX($('#sp')).scene({kind:'rain',n:60,area:[0,0,1,.86],glow:[[.45,.62,.2,'255,180,90',.35],[.89,.4,.09,'255,200,110',.45]]});
+var W=[['rain','비'],['snow','눈'],['hot','더위'],['cold','추위'],['clear','맑음'],['dust','먼지']],Z=[['cafe','카페 · 빵집'],['rice','밥집'],['pub','술집'],['hair','미용실'],['flower','꽃집'],['cloth','옷가게'],['etc','그 밖']],U=[['board','문 앞 칠판'],['sms','단골 문자'],['sns','소식글']];
+var O={rain:['비 오는 날에는\n조금 쉬었다 가세요','우산은 문 옆에\n걱정은 문밖에','빗소리가 좋은 자리\n비워 뒀어요','젖은 신발 괜찮아요\n그냥 들어오세요'],snow:['첫 발자국은\n우리 가게까지','눈길 걷느라 애쓰셨어요\n몸부터 녹이세요','눈 오는 날\n창가 자리 있어요','미끄러우니 천천히\n기다리고 있을게요'],hot:['오늘은 여기까지만 걸어도\n잘한 거예요','문 열면 시원해요\n얼른 들어오세요','땀 식을 때까지\n앉아 계셔도 돼요','해가 뜨거운 날에는\n그늘보다 우리 가게'],cold:['손 시리죠\n안에 난로 켜 뒀어요','바람이 차요\n따뜻한 데로 오세요','코끝이 빨개지기 전에\n들어오세요','오늘 같은 날을 위해\n불을 켜 뒀어요'],clear:['하늘 보셨어요\n오늘은 걷는 날이에요','볕이 좋아서\n문을 활짝 열었어요','이런 날씨\n일 년에 며칠 없어요','오늘 하늘은 공짜\n나머지는 저희가'],dust:['바깥 공기가 탁한 날\n안에서 쉬어 가세요','오늘은 창문 닫고\n공기청정기 켰어요','목이 칼칼한 날\n따뜻한 것 한 잔 어때요','뿌연 하늘은 잠깐\n맑은 시간은 여기서']};
+var I={cafe:{wet:['갓 구운 빵과 따뜻한 라테가 있어요','빗소리에는 진한 커피가 어울려요'],hot:['얼음 가득 채운 콜드브루 있어요','빙수 기계가 쉬지 않아요'],cold:['뱅쇼와 핫초코를 데워 두었어요','오븐 옆자리가 제일 따뜻해요'],ok:['들고 걷기 좋은 커피 있어요','샌드위치 싸 드려요. 밖에서 드세요']},rice:{wet:['오늘은 전과 칼국수예요','얼큰한 국물 끓이고 있어요'],hot:['시원한 냉면과 콩국수 있어요','얼음 동동 물김치부터 드려요'],cold:['뚝배기에 펄펄 끓여 드려요','돌솥밥 짓고 있어요'],ok:['제철 나물로 상을 차렸어요','반찬을 새로 했어요']},pub:{wet:['파전에 막걸리, 말이 필요 없죠','빗소리 안주로 한잔하세요'],hot:['잔까지 얼려 뒀어요','첫 잔이 제일 시원한 날이에요'],cold:['어묵탕 끓고 있어요','따뜻한 정종 데워 드려요'],ok:['바깥 자리 열었어요','노을 보면서 한잔하세요']},hair:{wet:['부스스해진 머리, 차분하게 잡아 드려요','비 오는 날은 기다림이 짧아요'],hot:['목덜미가 시원하게 다듬어 드려요','두피까지 식혀 드려요'],cold:['정전기 나는 머리, 촉촉하게 해 드려요','따뜻한 물로 천천히 감겨 드려요'],ok:['머리하고 바로 나들이 가세요','사진 잘 나올 날이에요']},flower:{wet:['비 오는 날 꽃은 더 오래 싱싱해요','한 송이도 예쁘게 싸 드려요'],hot:['더위에도 잘 버티는 꽃을 골라 뒀어요','물 자주 안 줘도 되는 화분 있어요'],cold:['집 안에 봄을 먼저 들이세요','꽃이 얼지 않게 겹겹이 싸 드려요'],ok:['오늘 하늘색에 어울리는 꽃이 왔어요','퇴근길에 한 다발 어떠세요']},cloth:{wet:['잘 마르는 옷을 앞쪽에 꺼내 뒀어요','레인코트가 들어왔어요'],hot:['바람 잘 통하는 옷만 걸어 뒀어요','얇은 셔츠가 새로 왔어요'],cold:['두툼한 니트가 들어왔어요','목도리 하나로 몇 도는 따뜻해요'],ok:['가볍게 걸칠 겉옷 있어요','입고 바로 나가셔도 돼요']},etc:{wet:['수건 준비해 뒀어요','서두르지 말고 천천히 보세요'],hot:['시원한 물 한 잔 드려요','에어컨 틀어 뒀어요'],cold:['따뜻한 차 한 잔 드려요','손부터 녹이고 보세요'],ok:['구경만 하셔도 좋아요','잠깐 들렀다 가세요']}};
+var S=store.get('shop',null)||{w:'snow',s:'cafe',u:'board',nm:'',ev:''},i=0,j=0,T='';
+function kind(){return S.w==='rain'?'wet':S.w==='hot'?'hot':S.w==='cold'||S.w==='snow'?'cold':'ok'}
+function show(){var a=O[S.w][i%4],b=I[S.s][kind()][j%2],n=S.nm.trim(),e=S.ev.trim();if(S.w==='dust')b=S.s==='cafe'?'목에 좋은 차를 우려 뒀어요':S.s==='rice'||S.s==='pub'?'미나리 넣은 맑은 국물 있어요':S.s==='flower'?'집 안 분위기를 바꿀 화분 있어요':b;$('#a').textContent=a;$('#b').textContent=b+(e?'\n오늘 드려요: '+e:'');var one=a.replace('\n',' ');
+ T=S.u==='board'?a+'\n'+b+(e?'\n오늘: '+e:'')+(n?'\n'+n:''):S.u==='sms'?(e?'(광고) ':'')+(n?'['+n+'] ':'')+one+'. '+b+'.'+(e?' 오늘 오시면 '+e+'.':'')+(e?' 무료 수신거부 080-':''):one+'\n\n'+b+'.'+(e?'\n오늘 오시면 '+e+'.':'')+(n?'\n\n'+n+'에서 기다릴게요.':'\n\n기다릴게요.');$('#nt').hidden=S.u!=='sms';store.set('shop',S)}
+function cp(q,l,k){chips($(q),l,S[k],function(v){S[k]=v;i=j=0;show()})}
+function forms(){cp('#w',W,'w');cp('#s',Z,'s');cp('#u',U,'u')}
+$('#nm').value=S.nm;$('#ev').value=S.ev;$('#nm').oninput=function(){S.nm=this.value;show()};$('#ev').oninput=function(){S.ev=this.value;show()};
+$('#nx').onclick=function(){i++;if(i%4===0)j++;else if(i%2===0)j++;show()};$('#cp').onclick=function(){copy(T)};
+$('#pi').onclick=function(){var c=el('canvas'),x=c.getContext('2d'),y;c.width=1080;c.height=1080;x.fillStyle='#8a5a34';x.fillRect(0,0,1080,1080);x.strokeStyle='rgba(60,32,14,.35)';for(var k=0;k<60;k++){x.beginPath();x.moveTo(0,k*18+Math.random()*9);x.bezierCurveTo(300,k*18+Math.random()*16,760,k*18-Math.random()*12,1080,k*18+Math.random()*9);x.stroke()}x.fillStyle='#23302c';x.fillRect(56,56,968,968);var g=x.createRadialGradient(330,250,20,330,250,640);g.addColorStop(0,'rgba(255,255,255,.12)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(56,56,968,968);x.textAlign='center';x.fillStyle='#fdf8ea';x.font='800 82px '+FF;var L=[];O[S.w][i%4].split('\n').forEach(function(t){L=L.concat(wrap(x,t,860))});y=430-L.length*48;L.forEach(function(t){x.fillText(t,540,y);y+=112});x.fillStyle='#f7d98a';x.font='600 46px '+FF;y+=26;$('#b').textContent.split('\n').forEach(function(t){wrap(x,t,860).forEach(function(l){x.fillText(l,540,y);y+=66})});if(S.nm.trim()){x.fillStyle='#fdf8ea';x.font='700 44px '+FF;x.fillText(S.nm.trim(),540,960)}card(c,'shop-board')};
+forms();show();(function(){var c=store.get('city','seoul');now(c,function(w){S.w=w.k==='rain'||w.k==='storm'?'rain':w.k==='snow'?'snow':w.t>=28?'hot':w.t<=3?'cold':'clear';i=j=0;forms();show();toast(w.place+' 지금 날씨로 맞췄어요')})})();
+</script>
+</body>
+</html>

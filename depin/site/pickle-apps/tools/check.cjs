@@ -1,0 +1,39 @@
+// 모든 앱을 휴대폰 크기로 열어 눌러 본다: node tools/check.cjs [dist] [화면을 남길 폴더]
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),http=require('http');
+const d=path.resolve(process.argv[2]||path.join(__dirname,'../dist')),out=process.argv[3];
+const W={ok:true,t:-2,condition:'Snow',hi:1,lo:-6};
+const c=(p,s,n=0)=>p.locator(s).nth(n).click({timeout:3000});
+const T={
+ asmr:async p=>{await c(p,'#pl');await c(p,'#sc button',2);await p.waitForTimeout(900)},
+ touch:async p=>{for(let i=0;i<4;i++){await c(p,'[role=radio],nav button,.tab button,button >> visible=true',i).catch(()=>{});await p.mouse.click(200,420);await p.mouse.move(120,300);await p.mouse.down();await p.mouse.move(300,520,{steps:8});await p.mouse.up()}},
+ breath:async p=>{await p.getByText('시작하기').click();await p.waitForTimeout(2600)},
+ thunder:async p=>{await c(p,'#b');await p.waitForTimeout(700);await c(p,'#b')},
+ feel:async p=>{await p.getByText('여름').first().click();await p.waitForTimeout(900)},
+ rest:async p=>{await p.getByText('일 시작').click();await p.waitForTimeout(500)},
+ wear:async p=>{await p.locator('input[type=range]').first().fill('30');await p.waitForTimeout(700)},
+ out:async p=>{await p.getByText('비',{exact:true}).first().click().catch(()=>{});await p.waitForTimeout(500)},
+ date:async p=>{await p.getByText('이 날짜 넣기').click()},
+ guess:async p=>{await c(p,'#go');await p.waitForTimeout(300);await p.locator('#game button').last().click()},
+ type:async p=>{await p.getByText('시작하기').click();for(let i=0;i<9;i++){await p.waitForTimeout(260);await p.locator('.op button, button.op').first().click()}await p.waitForTimeout(2600)},
+ diary:async p=>{await p.getByText('맑음').first().click();await p.locator('textarea').fill('볕이 좋았다');await p.getByText('남기기').click()},
+ jeolgi:async p=>{await p.getByText('다음 절기').click()},
+ card:async p=>{await p.locator('#to').fill('민지');await p.locator('#go').click();await p.waitForTimeout(500)},
+ sun:async p=>{await p.locator('select').selectOption('jeju');await p.mouse.wheel(0,820);await p.waitForTimeout(300)},
+ cloud:async p=>{await c(p,'.pin',6);await p.waitForTimeout(1000)},
+ lunch:async p=>{await c(p,'#go');await p.waitForTimeout(2600)},
+ shop:async p=>{await c(p,'#nx');await p.locator('#nm').fill('모퉁이빵집');await p.locator('#ev').fill('우산 가져오시면 쿠키 하나');await p.getByText('단골 문자').click();await c(p,'#pi');await p.waitForTimeout(400)},
+ quiz:async p=>{await p.getByText('오늘 문제 풀기').click();for(let i=0;i<10;i++){await c(p,'.ox button',i%2);if(i===4&&out)await p.screenshot({path:`${out}/quiz-mid.png`});await c(p,'.btn')}},
+ story:async p=>{for(let k=0;k<8;k++){await c(p,'#li button',k);for(let i=0;i<9;i++){const q=p.locator('.qs button:not(.hit):not(.mis)');if(await q.count())await q.first().click();if(k===1&&i===1&&out)await p.screenshot({path:`${out}/story-mid.png`});const n=p.locator('.nv .btn').last(),t=await n.textContent();if(t!=='다음')break;await n.click()}if(k<7)await p.locator('.bar button').click()}},
+ bingo:async p=>{for(let i=0;i<4;i++)await c(p,'#gd button',i);await p.waitForTimeout(600);if(out)await p.screenshot({path:`${out}/bingo-mid.png`});await c(p,'#sh');await p.waitForTimeout(400)},
+ pack:async p=>{await p.getByText('등산').click();await p.getByText('해외').click();await c(p,'#go');await p.waitForTimeout(500);await c(p,'.gp input',0);await p.locator('#nw').fill('안경');await c(p,'#ad')}
+};
+(async()=>{
+ const sv=http.createServer((q,r)=>{if(q.url.startsWith('/api/weather')){r.setHeader('content-type','application/json');return r.end(JSON.stringify(W))}const f=path.join(d,q.url.split('?')[0]);if(!fs.existsSync(f)){r.statusCode=404;return r.end()}r.setHeader('content-type','text/html;charset=utf-8');r.end(fs.readFileSync(f))}).listen(0);
+ const P=sv.address().port,b=await chromium.launch(),ids=fs.readdirSync(d).filter(f=>f.endsWith('.html')).map(f=>f.slice(0,-5));let bad=0;
+ const one=async(id,dark,api)=>{const x=await b.newContext({viewport:{width:360,height:780},colorScheme:dark?'dark':'light',hasTouch:true,isMobile:true,reducedMotion:dark?'reduce':'no-preference'}),p=await x.newPage(),e=[];p.on('pageerror',v=>e.push('! '+v.message));p.on('console',m=>m.type()==='error'&&e.push(m.text().slice(0,120)));p.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith('http://localhost:'+P))e.push('바깥 '+r.url().slice(0,70))});
+  await p.goto(api?`http://localhost:${P}/${id}.html`:'file://'+d+'/'+id+'.html');await p.waitForTimeout(700);
+  const n=id+(dark?'-d':'');const wide=async w=>{const s=await p.evaluate(()=>document.documentElement.scrollWidth);if(s>361)e.push(w+' 가로 '+s)};await wide('처음');if(out)await p.screenshot({path:`${out}/${n}-0.png`});
+  if(T[id])try{await T[id](p)}catch(v){e.push('✕ '+v.message.split('\n')[0])}await p.waitForTimeout(250);await wide('뒤');if(out)await p.screenshot({path:`${out}/${n}-1.png`});
+  if(e.length){bad++;console.log(n,[...new Set(e)].slice(0,5).join(' | '))}await x.close()};
+ const jobs=ids.flatMap(i=>[[i,false,true],[i,true,false]]);await Promise.all([0,1,2,3].map(async()=>{let j;while(j=jobs.shift())await one(...j)}));
+ await b.close();sv.close();console.log(ids.length+'개 확인, 문제 '+bad);process.exitCode=bad?1:0})();

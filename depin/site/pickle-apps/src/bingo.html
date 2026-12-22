@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>계절 빙고</title>
+<style>
+:root{--bg:#f4f6ea;--ink:#25331f;--mu:#5c6b53;--sf:#fff;--ln:#d3dcc2;--ac:#c2452a;--on:#fff;--hit:#f0a81f;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#182015;--ink:#f1f6e8;--mu:#aebda2;--sf:#28331f;--ln:#3f4d34;--ac:#f07f5f;--on:#2a0a02}}
+/*base.css*/
+.gd{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:-50px;position:relative}.gd button{aspect-ratio:1;background:var(--sf);border-radius:13px;padding:5px;font-size:14px;font-weight:650;line-height:1.3;position:relative;box-shadow:0 2px 8px rgba(40,60,20,.13);word-break:keep-all;overflow-wrap:normal}
+.gd svg{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);fill:none;stroke:var(--ac);stroke-width:7;stroke-linecap:round;opacity:.86;pointer-events:none}.gd path{stroke-dasharray:320;stroke-dashoffset:320;transition:stroke-dashoffset .5s}.gd [aria-pressed=true] path{stroke-dashoffset:0}.gd .ln{background:#ffe2a0;color:#4a3000}
+.tl{display:flex;justify-content:space-between;align-items:end;gap:12px}.tl strong{font-size:38px;line-height:1;letter-spacing:-.04em}.tl span{font-size:15px;color:var(--mu);font-weight:600}
+</style>
+</head>
+<body>
+<main class="app st">
+  <div class="art"><img src="{{img:bingo:1080:58}}" alt="봄 여름 가을 겨울을 지나 굽이굽이 이어지는 산책길" width="1440" height="1078"></div>
+  <div class="gd" id="gd"></div>
+  <div class="tl" aria-live="polite"><h1 id="h"></h1><strong class="num" id="n"></strong></div>
+  <div id="se"></div>
+  <div class="row"><button class="btn s" id="nw" type="button">새 판</button><button class="btn" id="sh" type="button">판 보내기</button></div>
+  <p class="mu sm">산책하다 눈에 띄면 눌러요. 가로, 세로, 대각선 네 칸을 이으면 한 줄이에요. 꺾거나 줍지 말고 눈으로만 담아 와요.</p>
+</main>
+<script>
+/*js:base.js*/
+var P={spring:['봄',['벚꽃','민들레','개나리','나비','새순 난 나무','노란 고양이','돗자리 편 사람','제비꽃','꿀벌','얇은 겉옷','딸기','목련','꽃잎 쌓인 길','비눗방울','자전거 탄 사람','참새 떼','철쭉','아지랑이','쑥','뿌연 하늘','까치집','봄비 웅덩이']],summer:['여름',['매미 소리','수박','뭉게구름','소나기','양산 쓴 사람','얼음 띄운 음료','능소화','잠자리','나무 그늘 벤치','부채','무지개','개구리 소리','해바라기','슬리퍼 신은 사람','분수','모기장 친 창문','옥수수','수국','달팽이','천둥소리','거미줄','선풍기 돌아가는 가게']],fall:['가을',['은행잎','단풍나무','솔방울','코스모스','감나무','도토리','높은 구름','트렌치코트','고추잠자리','억새','국화 화분','낙엽 밟는 소리','군고구마','노을','귀뚜라미 소리','밤송이','빨간 열매','낙엽 쓰는 사람','호박','기러기 떼','담쟁이','둥근 달']],winter:['겨울',['고드름','입김','붕어빵','눈사람','동백꽃','빨간 목도리','얼어붙은 웅덩이','귤','빈 나뭇가지','김 서린 창문','군밤','서리','손난로','비둘기 떼','털모자','까치','어묵 국물','눈 위의 발자국','반짝이는 전구','겨울눈 맺힌 가지','패딩 입은 강아지','일찍 지는 해']]};
+var m=new Date().getMonth(),def=m<2||m===11?'winter':m<5?'spring':m<8?'summer':'fall',S=store.get('bingo',null);
+var RP=['M52 14C22 12 9 34 13 56 17 82 44 91 67 84 90 76 93 46 80 27 69 12 46 9 30 20','M46 12C76 7 93 30 89 55 85 81 57 92 34 85 11 77 8 47 21 28 31 14 53 10 69 18'],LN=[];for(var i=0;i<4;i++){LN.push([0,1,2,3].map(function(k){return i*4+k}),[0,1,2,3].map(function(k){return k*4+i}))}LN.push([0,5,10,15],[3,6,9,12]);
+function make(s){var a=P[s][1].slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}S={s:s,c:a.slice(0,16),h:[]};store.set('bingo',S);draw()}
+function lines(){return LN.filter(function(l){return l.every(function(i){return S.h.indexOf(i)>=0})})}
+function draw(){var g=$('#gd');g.textContent='';S.c.forEach(function(t,i){var b=el('button','',t);b.type='button';b.insertAdjacentHTML('beforeend','<svg viewBox="0 0 100 100" aria-hidden="true"><path d="'+RP[i%2]+'"/></svg>');b.onclick=function(){var k=S.h.indexOf(i),was=lines().length;k<0?S.h.push(i):S.h.splice(k,1);store.set('bingo',S);buzz(12);mark();var n=lines().length;if(n>was){buzz([20,50,20,50,40]);toast(S.h.length===16?'다 찾았어요. 계절을 통째로 담았네요':n+'줄 이었어요')}};g.appendChild(b)});mark()}
+function mark(){var L=lines(),on=[].concat.apply([],L);$$('#gd button').forEach(function(b,i){b.setAttribute('aria-pressed',String(S.h.indexOf(i)>=0));b.classList.toggle('ln',on.indexOf(i)>=0)});$('#h').textContent=S.h.length===0?jo(P[S.s][0],'을','를')+' 찾아 나가요':S.h.length+'가지 찾았어요';$('#n').textContent=L.length+'줄'}
+chips($('#se'),Object.keys(P).map(function(k){return[k,P[k][0]]}),S?S.s:def,function(v){make(v)});
+$('#nw').onclick=function(){make(S.s);toast('새 판을 깔았어요')};
+$('#sh').onclick=function(){var c=el('canvas'),x=c.getContext('2d'),C={spring:'#f6d8df',summer:'#cfe6ec',fall:'#f3d9b4',winter:'#dbe4f0'}[S.s],L=[].concat.apply([],lines()),d=new Date();c.width=1080;c.height=1350;x.fillStyle=C;x.fillRect(0,0,1080,1350);x.fillStyle='#25331f';x.font='800 76px '+FF;x.fillText(P[S.s][0]+' 빙고',60,132);x.font='600 38px '+FF;x.fillText((d.getMonth()+1)+'월 '+d.getDate()+'일 · '+S.h.length+'가지 · '+lines().length+'줄',60,196);S.c.forEach(function(t,i){var X=60+(i%4)*242,Y=250+Math.floor(i/4)*242;x.fillStyle=L.indexOf(i)>=0?'#ffe2a0':'#fff';x.beginPath();if(x.roundRect)x.roundRect(X,Y,230,230,30);else x.rect(X,Y,230,230);x.fill();x.fillStyle='#25331f';x.textAlign='center';x.font='700 36px '+FF;var w=wrap(x,t,200);w.forEach(function(l,k){x.fillText(l,X+115,Y+128+(k-(w.length-1)/2)*46)});x.textAlign='left';if(S.h.indexOf(i)>=0){x.save();x.translate(X+8,Y+8);x.scale(2.14,2.14);x.strokeStyle='rgba(194,69,42,.85)';x.lineWidth=6;x.lineCap='round';x.stroke(new Path2D(RP[i%2]));x.restore()}});x.fillStyle='#5c6b53';x.font='500 32px '+FF;x.fillText('산책하며 찾은 계절',60,1300);card(c,'bingo')};
+S&&P[S.s]?draw():make(def);
+</script>
+</body>
+</html>

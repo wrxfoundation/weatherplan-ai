@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>노을 시계</title>
+<style>
+:root{--bg:#1b1838;--ink:#fff6ee;--mu:#d3c3d6;--sf:rgba(255,255,255,.13);--ln:rgba(255,255,255,.18);--ac:#ffb45c;--on:#2a1230;--fd:#2c2850;color-scheme:dark}
+/*base.css*/
+.bg{position:fixed;inset:0;z-index:-1;background:#1b1838 url({{img:sun:900:58}}) center 40%/cover}.bg i{position:absolute;inset:0;transition:background 1s}.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(27,24,56,.34),rgba(27,24,56,0) 34%,rgba(27,24,56,0) 58%,rgba(27,24,56,.86))}
+.app{padding-top:0}.first{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:26px 0 18px}
+.first h1{font-size:20px;font-weight:650;text-shadow:0 1px 10px rgba(27,24,56,.6)}.first strong{display:block;font-size:62px;font-weight:800;line-height:1.04;letter-spacing:-.055em;margin-top:4px;text-shadow:0 2px 20px rgba(27,24,56,.55)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.three div{line-height:1.35;text-shadow:0 1px 10px rgba(27,24,56,.8)}.three span{font-size:14px;color:#ffe4d0}.three b{display:block;font-size:23px;letter-spacing:-.02em}
+.more{margin:0 -20px;padding:14px 20px 40px;background:var(--bg);display:grid;gap:34px}
+.mn{display:grid;grid-template-columns:132px 1fr;gap:20px;align-items:center}.mn svg{width:132px;height:132px;display:block}
+table{width:100%;border-collapse:collapse}td{padding:12px 0;border-bottom:1px solid var(--ln);font-size:16px}td:last-child{text-align:right;font-weight:700}td:nth-child(2){text-align:right;color:var(--mu)}
+.arc{width:100%;height:auto;display:block;overflow:visible}.arc text{font-size:13px;fill:var(--mu)}
+</style>
+</head>
+<body>
+<div class="bg" id="bg"><i id="tn"></i></div>
+<main class="app">
+  <section class="first"><div aria-live="polite"><h1 id="h"></h1><strong class="num" id="v"></strong><p id="p" style="margin-top:10px;max-width:19em;text-shadow:0 1px 10px rgba(27,24,56,.7)"></p></div>
+    <div><div class="three num"><div><span>해 뜨는 때</span><b id="a"></b></div><div><span>해 지는 때</span><b id="b"></b></div><div><span>어둑해지는 때</span><b id="c"></b></div></div><div id="ct"></div></div></section>
+  <div class="more">
+    <section><h2>오늘 하늘의 색</h2><svg class="arc" id="ar" viewBox="0 0 350 150" role="img" aria-label="하루 동안 해의 높이"></svg><p class="sm mu" id="gd" style="margin-top:8px"></p></section>
+    <section><h2 style="margin-bottom:14px">오늘 밤 달</h2><div class="mn"><svg viewBox="0 0 132 132" id="mo" role="img"></svg><div><h2 id="mt"></h2><p class="mu" id="mp" style="margin-top:4px"></p></div></div></section>
+    <section><h2>앞으로 이레</h2><table class="num"><tbody id="tb"></tbody></table></section>
+    <section><h2>노을이 짙게 물드는 날</h2><p style="margin-top:6px">높은 하늘에 옅은 구름이 조금 떠 있고, 서쪽 낮은 하늘은 트여 있을 때 가장 곱게 물들어요. 비가 막 그친 저녁도 좋아요. 해가 진 뒤 10분에서 25분 사이를 기다려 보세요.</p></section>
+    <p class="sm mu">지평선이 트인 곳을 기준으로 셈한 시각이에요. 산이나 건물이 있으면 해가 더 늦게 뜨고 더 일찍 져요.</p>
+  </div>
+</main>
+<script>
+/*js:base.js*/
+/*js:weather.js*/
+/*js:moon.js*/
+/*js:fx.js*/
+var LL={seoul:[37.567,126.978],incheon:[37.456,126.705],suwon:[37.263,127.029],chuncheon:[37.881,127.730],gangneung:[37.752,128.876],daejeon:[36.350,127.385],cheongju:[36.642,127.489],jeonju:[35.824,127.148],gwangju:[35.160,126.853],daegu:[35.871,128.601],ulsan:[35.539,129.311],busan:[35.180,129.076],changwon:[35.228,128.681],jeju:[33.500,126.531]},C='seoul',DAY=864e5,fx=FX($('#bg')),mode='';
+function day0(t){return Math.floor((t+9*36e5)/DAY)*DAY-9*36e5}
+function hm(t){var d=new Date(t+9*36e5);return d.getUTCHours()+':'+pad(d.getUTCMinutes())}
+function dur(ms){var m=Math.max(0,Math.ceil(ms/6e4));return m<60?m+'분':Math.floor(m/60)+'시간'+(m%60?' '+m%60+'분':'')}
+function D1(d){var p=LL[C];return{rise:sunAt(d,p[0],p[1],-.833,true),set:sunAt(d,p[0],p[1],-.833,false),dawn:sunAt(d,p[0],p[1],-6,true),dusk:sunAt(d,p[0],p[1],-6,false),gold:sunAt(d,p[0],p[1],6,false),goldA:sunAt(d,p[0],p[1],6,true)}}
+function tick(){var t=Date.now(),d=day0(t),S=D1(d),m,h,v,p;
+ if(t<S.dawn){m='night';h='해 뜨기까지';v=dur(S.rise-t);p='아직 별이 있는 시간이에요. '+hm(S.dawn)+'쯤 동쪽부터 밝아져요.'}
+ else if(t<S.rise){m='twi';h='해 뜨기까지';v=dur(S.rise-t);p='동쪽 하늘이 물드는 중이에요.'}
+ else if(t<S.gold){m='day';h='해 지기까지';v=dur(S.set-t);p='빛이 노랗게 눕는 때는 '+hm(S.gold)+'부터예요.'}
+ else if(t<S.set){m='gold';h='해 지기까지';v=dur(S.set-t);p='지금 빛이 가장 부드러워요. 사진 찍기 좋은 때예요.'}
+ else if(t<S.dusk){m='twi';h='노을이 남은 시간';v=dur(S.dusk-t);p='해는 졌지만 하늘은 이제부터예요. 서쪽을 보세요.'}
+ else{var N=D1(d+DAY);m='night';h='해 뜨기까지';v=dur(N.rise-t);p='오늘 노을은 '+hm(S.set)+'에 졌어요. 내일은 '+hm(N.set)+'에 져요.'}
+ $('#h').textContent=h;$('#v').textContent=v;$('#p').textContent=p;$('#a').textContent=hm(S.rise);$('#b').textContent=hm(S.set);$('#c').textContent=hm(S.dusk);
+ if(m!==mode){mode=m;$('#tn').style.background={night:'rgba(13,16,52,.66)',twi:'rgba(50,34,96,.3)',day:'linear-gradient(rgba(92,164,214,.5),rgba(180,220,240,.34) 55%,rgba(120,180,210,.2))',gold:'rgba(255,170,70,.1)'}[m];fx.scene({kind:m==='night'?'fly':'glint',n:m==='night'?0:26,area:[.3,.57,.8,.74]});if(m==='night')stars()}}
+function stars(){fx.scene({kind:'glint',n:18,area:[.3,.57,.8,.74]})}
+function rest(){var t=Date.now(),d=day0(t),S=D1(d),p=LL[C],g='',X=function(q){return(q-d)/DAY*350},pt=[],k;for(k=0;k<=96;k++){var q=d+k*DAY/96,s=sunPos(q),H=((q-d)/6e4-(720+540-4*p[1]-s.eq))/4,al=Math.asin(Math.sin(p[0]*RAD)*Math.sin(s.dec*RAD)+Math.cos(p[0]*RAD)*Math.cos(s.dec*RAD)*Math.cos(H*RAD))/RAD;pt.push([X(q),al>0?92-al*.95:92-al*.2])}
+ [[d,S.dawn,'#2b2c66'],[S.dawn,S.rise,'#8a5aa8'],[S.rise,S.goldA,'#ffb45c'],[S.goldA,S.gold,'#8fd0ee'],[S.gold,S.set,'#ffa04e'],[S.set,S.dusk,'#c4568f'],[S.dusk,d+DAY,'#2b2c66']].forEach(function(b){g+='<rect x="'+X(b[0])+'" y="112" width="'+Math.max(0,X(b[1])-X(b[0]))+'" height="14" fill="'+b[2]+'"/>'});
+ g+='<path d="M0 92h350" stroke="rgba(255,255,255,.3)" stroke-dasharray="3 4"/><path d="M'+pt.map(function(a){return a[0].toFixed(1)+' '+a[1].toFixed(1)}).join('L')+'" fill="none" stroke="#ffb45c" stroke-width="2.500"/>';var n=pt[Math.round((t-d)/DAY*96)]||pt[0];g+='<circle cx="'+X(t)+'" cy="'+Math.min(100,n[1])+'" r="8" fill="#ffe08a" stroke="#1b1838" stroke-width="3"/>';[0,6,12,18,24].forEach(function(h,i){g+='<text x="'+h/24*350+'" y="146" text-anchor="'+(i?i===4?'end':'middle':'start')+'">'+h+'시</text>'});$('#ar').innerHTML=g;
+ $('#gd').textContent='노란 빛 '+hm(S.gold)+'부터 '+hm(S.set)+', 분홍과 보라 '+hm(S.set)+'부터 '+hm(S.dusk)+'. 오늘 낮은 '+dur(S.set-S.rise)+'이에요.';
+ var night=d+21*36e5,a=moonAge(night),f=(1-Math.cos(a*2*Math.PI))/2,nm=a<.03||a>.97?'달이 안 보이는 밤':a<.22?'초승달':a<.28?'상현달':a<.47?'차오르는 달':a<.53?'보름달':a<.72?'이우는 달':a<.78?'하현달':'그믐달',R=58,k=Math.cos(a*2*Math.PI),wax=a<.5;
+ $('#mo').innerHTML='<defs><radialGradient id="mg" cx=".42" cy=".38"><stop offset="0" stop-color="#fffdf0"/><stop offset="1" stop-color="#f2d99a"/></radialGradient></defs><circle cx="66" cy="66" r="'+R+'" fill="#38345f"/><path fill="url(#mg)" d="M66 8A58 58 0 0 '+(wax?1:0)+' 66 124A'+Math.abs(k*R).toFixed(1)+' 58 0 0 '+((wax?k>0:k<=0)?0:1)+' 66 8z"/><g fill="#b9a878" opacity=".22"><circle cx="48" cy="50" r="10"/><circle cx="80" cy="78" r="14"/><circle cx="72" cy="42" r="6"/><circle cx="50" cy="88" r="7"/></g>';$('#mo').setAttribute('aria-label',nm);
+ $('#mt').textContent=nm;var full=night;while(true){var x=moonAge(full),y=moonAge(full+DAY);if(x<.5&&y>=.5||full-night>31*DAY)break;full+=DAY}var fd=moonAge(full)>.5-(moonAge(full+DAY)-.5)?full:full+DAY,q=new Date(fd+9*36e5),n=Math.round((fd-night)/DAY);$('#mp').textContent='밝은 쪽이 '+Math.round(f*100)+'%예요. '+(n===0?'오늘이 가장 둥글어요.':'가장 둥근 날은 '+(q.getUTCMonth()+1)+'월 '+q.getUTCDate()+'일이에요.');
+ var tb=$('#tb');tb.textContent='';for(k=0;k<7;k++){var e=d+k*DAY,s2=D1(e),w=new Date(e+9*36e5),r=el('tr');r.append(el('td','',k?(w.getUTCMonth()+1)+'월 '+w.getUTCDate()+'일 '+'일월화수목금토'[w.getUTCDay()]:'오늘'),el('td','','해 뜸 '+hm(s2.rise)),el('td','','해 짐 '+hm(s2.set)));tb.appendChild(r)}}
+var P=el('div');$('#ct').appendChild(P);C=store.get('city','seoul');if(!LL[C])C='seoul';var sl=el('select');sl.setAttribute('aria-label','지역');CITIES.forEach(function(c){var o=el('option','',c[1]);o.value=c[0];sl.appendChild(o)});sl.value=C;sl.onchange=function(){C=sl.value;store.set('city',C);tick();rest()};P.appendChild(sl);tick();rest();setInterval(tick,15000);
+</script>
+</body>
+</html>

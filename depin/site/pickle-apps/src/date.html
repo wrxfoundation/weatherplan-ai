@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>비 안 올 날 고르기</title>
+<style>
+:root{--bg:#fbf4f5;--ink:#33202a;--mu:#735a66;--sf:#fff;--ln:#ead6dc;--ac:#a3305a;--on:#fff;--fd:#fff;--w:#4d87c9;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#21151b;--ink:#fbeef3;--mu:#c3a7b3;--sf:#33232b;--ln:#543c47;--ac:#f07ba4;--on:#2a0815;--fd:#33232b;--w:#7db4f0}}
+/*base.css*/
+h1{font-family:"Hahmlet Variable","Nanum Myeongjo","AppleMyungjo",serif;font-weight:700;font-size:27px;text-align:center}.arch{width:min(100%,400px);margin:0 auto;aspect-ratio:1/1.08;border-radius:999px 999px 24px 24px;overflow:hidden;position:relative;box-shadow:0 0 0 6px var(--bg),0 0 0 7px var(--ln)}.arch img{position:absolute;height:100%;left:50%;transform:translateX(-52%)}
+.d{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;padding:16px 0;border-bottom:1px solid var(--ln)}.d b{font-size:18px}.d strong{font-size:30px;font-weight:800;line-height:1}.d .b{grid-column:1/-1;height:10px;border-radius:5px;background:var(--ln);overflow:hidden}.d .b i{display:block;height:100%;background:var(--w);border-radius:5px}.d button{color:var(--mu);min-height:44px;font-size:14px;justify-self:end}.best b::after{content:"가장 낮아요";font-size:13px;background:var(--ac);color:var(--on);border-radius:10px;padding:3px 9px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+.yr{display:block;width:100%;height:auto}.yr text{font-size:11px;fill:var(--mu)}
+.wk{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.wk button{background:var(--sf);border-radius:16px;padding:14px 10px;text-align:center;line-height:1.4}.wk b{display:block;font-size:16px}
+</style>
+</head>
+<body>
+<main class="app st">
+  <div class="arch" id="arch"><img src="{{img:date:1180:58}}" alt="꽃 핀 정원에 차린 긴 잔칫상, 멀리 산에는 비구름"></div>
+  <div style="text-align:center"><h1>비가 덜 오던 날로<br>잡아 볼까요</h1><p class="mu" style="margin-top:8px">결혼식, 이사, 야외 행사 후보 날짜에<br>지난 30년 동안 비가 온 비율을 견줘요</p></div>
+  <div class="row"><select id="c" aria-label="도시"></select><input id="i" type="date" aria-label="날짜"></div>
+  <button class="btn" id="a" type="button">이 날짜 넣기</button>
+  <section><h2 id="lt">비교할 날짜</h2><div id="l" aria-live="polite"></div></section>
+  <section class="st" style="gap:10px"><h2 id="yt"></h2><svg class="yr" id="y" viewBox="0 0 360 128" role="img"></svg></section>
+  <section class="st" style="gap:10px"><h2>이 도시에서 비가 뜸한 때</h2><div id="mo"></div><div class="wk" id="k"></div></section>
+  <p class="sm mu">예보가 아니라 지난 기록의 비율이에요. 1996년부터 2025년까지 앞뒤 사흘을 함께 셌고, 하루 1mm 넘게 오면 비 온 날로 봤어요. 자료: Open-Meteo, ERA5(코페르니쿠스). 관측소 기록과 조금 다를 수 있어요.</p>
+</main>
+<script>
+/*js:base.js*/
+/*js:fx.js*/
+FX($("#arch")).scene({kind:"petal",n:16});
+/*js:clim.js*/
+var S=store.get('date',null)||{c:'seoul',l:[]},WK='일월화수목금토',sea='all',c=$('#c'),I=$('#i');Object.keys(CN).forEach(function(k){var o=el('option','',CN[k]);o.value=k;c.appendChild(o)});c.value=S.c;
+var n=new Date();n.setMonth(n.getMonth()+4);I.value=n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate());
+function P(s){var a=s.split('-').map(Number);return{y:a[0],m:a[1],d:a[2],i:doy(a[1],a[2]),w:new Date(a[0],a[1]-1,a[2]).getDay()}}
+function nm(p){return p.m+'월 '+p.d+'일 '+WK[p.w]+'요일'}
+function show(){var Q=CL[S.c],b=$('#l');b.textContent='';var mn=Math.min.apply(0,S.l.map(function(s){return Q.r[P(s).i]}));if(!S.l.length)b.appendChild(el('p','mu','후보 날짜를 넣으면 여기서 견줘 드려요'));
+ S.l.slice().sort(function(a,z){return Q.r[P(a).i]-Q.r[P(z).i]}).forEach(function(s,j){var p=P(s),r=Q.r[p.i],d=el('div','d num'+(S.l.length>1&&r===mn&&!j?' best':'')),t=el('div'),x=el('button','','빼기'),bar=el('div','b'),f=el('i');t.append(el('b','',nm(p)));d.append(t,el('strong','',r+'%'));f.style.width=r+'%';bar.appendChild(f);d.append(bar,el('span','sm mu','낮 '+sg(Q.x[p.i])+', 아침 '+sg(Q.n[p.i])+' · 큰비 '+Q.h[p.i]+'%'),x);x.type='button';x.setAttribute('aria-label',nm(p)+' 빼기');x.onclick=function(){S.l=S.l.filter(function(q){return q!==s});sv()};b.appendChild(d)});
+ $('#yt').textContent=CN[S.c]+'의 한 해, 비 온 날 비율';var X=function(i){return 8+i/365*344},Y=function(v){return 104-v*1.35},g='';[20,40,60].forEach(function(v){g+='<path d="M8 '+Y(v)+'h344" stroke="var(--ln)"/><text x="8" y="'+(Y(v)-3)+'">'+v+'%</text>'});var ln=Q.r.map(function(v,i){return X(i).toFixed(1)+' '+Y(v).toFixed(1)}).join('L');g+='<path d="M8 104L'+ln+'L352 104z" fill="var(--w)" opacity=".25"/><path d="M'+ln+'" fill="none" stroke="var(--w)" stroke-width="2"/>';for(var m=0;m<12;m++)g+='<text x="'+(X(doy(m+1,15)))+'" y="121" text-anchor="middle">'+(m+1)+'</text>';S.l.forEach(function(s){var i=P(s).i;g+='<path d="M'+X(i)+' 104V'+Y(Q.r[i])+'" stroke="var(--ac)" stroke-width="2"/><circle cx="'+X(i)+'" cy="'+Y(Q.r[i])+'" r="5" fill="var(--ac)"/>'});$('#y').innerHTML=g;$('#y').setAttribute('aria-label',CN[S.c]+'의 날짜별 비 온 비율 그래프');
+ var R=[],mm={all:[1,12],sp:[3,5],su:[6,8],au:[9,11],wi:[12,2]}[sea];for(var i=0;i<366;i+=1){var d=new Date(Date.UTC(2000,0,1)+i*864e5),mo=d.getUTCMonth()+1;if(sea==='wi'?mo<12&&mo>2:mo<mm[0]||mo>mm[1])continue;R.push([Q.r[i],i,mo,d.getUTCDate()])}R.sort(function(a,z){return a[0]-z[0]});var O=[];R.forEach(function(r){if(O.length<3&&O.every(function(o){return Math.abs(o[1]-r[1])>9}))O.push(r)});var k=$('#k');k.textContent='';O.forEach(function(r){var e=el('button');e.type='button';e.append(el('b','',r[2]+'월 '+r[3]+'일쯤'),el('span','sm mu num',r[0]+'% · 낮 '+sg(Q.x[r[1]])));e.onclick=function(){var y=new Date().getFullYear(),q=new Date(y,r[2]-1,r[3]);if(q<Date.now())y++;add(y+'-'+pad(r[2])+'-'+pad(r[3]))};k.appendChild(e)})}
+function sg(v){return(v<0?'−':'')+Math.abs(v)+'℃'}
+function sv(){store.set('date',S);show()}
+function add(s){if(!/^\d{4}-\d\d-\d\d$/.test(s)){toast('날짜를 골라 주세요');return}if(S.l.indexOf(s)>=0){toast('이미 넣은 날짜예요');return}if(S.l.length>=6){toast('여섯 날까지 견줄 수 있어요');return}S.l.push(s);sv();$('#lt').scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})}
+$('#a').onclick=function(){add(I.value)};c.onchange=function(){S.c=c.value;sv()};chips($('#mo'),[['all','한 해'],['sp','봄'],['su','여름'],['au','가을'],['wi','겨울']],'all',function(v){sea=v;show()});show();
+</script>
+</body>
+</html>

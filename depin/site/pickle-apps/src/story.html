@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>하늘 사건 파일</title>
+<style>
+:root{--bg:#16202b;--ink:#f6efe0;--mu:#b3b9b8;--sf:#223040;--ln:#37475a;--ac:#f3c14b;--on:#241700;--pa:#f4ead4;--pi:#2f2618;color-scheme:dark}
+/*base.css*/
+h1,.pp{font-family:"Hahmlet Variable","Nanum Myeongjo","AppleMyungjo","Noto Serif KR",serif}h1{font-size:33px;line-height:1.26}
+.art{margin-bottom:-6px}.art+div{margin-top:-46px;position:relative;text-shadow:0 2px 14px var(--bg)}
+.li{display:grid;gap:12px}.li button{display:grid;grid-template-columns:96px 1fr;gap:15px;align-items:center;text-align:left;background:var(--pa);color:var(--pi);border-radius:5px;padding:9px 12px 9px 9px;box-shadow:0 6px 16px rgba(0,0,0,.32);transition:transform .15s}.li button:active{transform:scale(.985)}.li button:nth-child(odd){transform:rotate(-.5deg)}.li button:nth-child(even){transform:rotate(.45deg)}
+.li i{aspect-ratio:1;background:center/cover;border-radius:3px}.li b{display:block;font:700 19px/1.35 "Hahmlet Variable","Nanum Myeongjo","AppleMyungjo",serif}.li span{font-size:14px;color:#6a5a40;display:block}.li em{font-style:normal;font-size:13px;font-weight:700;color:#a03b22;display:block;margin-top:3px}
+.rd{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}.rd .pc{position:absolute;inset:0 0 auto;height:62vh;height:62svh;background:center/cover;transition:transform 9s linear;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}.rd .pc.on{transform:scale(1.09)}
+.bar{position:relative;display:flex;gap:5px;padding:calc(12px + env(safe-area-inset-top)) 16px 0;align-items:center;max-width:560px;width:100%;margin:0 auto}.bar i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.4)}.bar i.y{background:#fff}.bar button{width:44px;height:44px;margin:0 -8px 0 4px;border-radius:50%;background:rgba(12,20,30,.62);display:grid;place-items:center}.bar svg{width:20px}
+.pp{position:relative;margin:auto auto 0;width:calc(100% - 24px);max-width:536px;background:var(--pa);color:var(--pi);border-radius:7px;padding:24px 22px 20px;box-shadow:0 -10px 40px rgba(0,0,0,.4);max-height:62vh;overflow:auto;animation:up .45s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(26px);opacity:0}}
+.pp h2{font-size:24px;line-height:1.35;margin-bottom:9px}.pp p{font-size:18px;line-height:1.78}.pp p+p{margin-top:9px}.pp .st1{display:inline-block;border:2px solid #a03b22;color:#a03b22;border-radius:5px;padding:1px 9px;font:800 15px/1.6 "Pretendard Variable",Pretendard,sans-serif;transform:rotate(-3deg);margin-bottom:10px}
+.pp .qs{display:grid;gap:8px;margin-top:14px}.pp .qs button{min-height:50px;text-align:left;border:1.5px solid #b9a67f;border-radius:10px;padding:8px 14px;font-size:17px;font-weight:600}.pp .qs .hit{background:#2c6b4c;border-color:#2c6b4c;color:#fff}.pp .qs .mis{opacity:.45}
+.nv{position:relative;display:flex;gap:10px;padding:12px 12px calc(14px + env(safe-area-inset-bottom));width:100%;max-width:560px;margin:0 auto}.nv .btn.s{flex:0 0 96px}
+</style>
+</head>
+<body>
+<main class="app st">
+  <div class="art"><img src="{{img:story:1080:58}}" alt="세계지도와 등불, 표본 병이 놓인 책상. 창밖에는 회오리바람" width="1440" height="1078"></div>
+  <div><h1>하늘이 저지른<br>여덟 가지 사건</h1><p class="mu" style="margin-top:8px">정말 있었던 일이에요. 한 편에 3분, 범인을 짐작하면서 읽어 보세요.</p></div>
+  <div class="li" id="li"></div>
+  <p class="sm mu">학술 논문과 관측 기관의 기록을 바탕으로 썼어요. 그림은 상상해서 그렸어요.</p>
+</main>
+<script>
+/*js:base.js*/
+/* [열쇠, 제목, 때와 곳, 상태, 그림, 장면들]  장면: [제목, 글...] 또는 {q:물음, a:[보기], r:답 번호, t:풀이} */
+var ST=[
+['fish','물고기가 쏟아진 마을','2023년 호주 라자마누','아직 안 풀림','{{img:fish-rain:820:50}}',[
+ ['비만 오는 줄 알았는데','2023년 2월 19일 밤, 호주 사막 끝의 작은 마을 라자마누로 큰 비구름이 다가왔어요.','비가 내리기 시작하자 다른 것도 떨어졌습니다. 물고기였어요. 살아서 펄떡이는 채로요. 아이들은 웅덩이에서 건져 병에 담았습니다.'],
+ ['네 번째였습니다','이 마을에서는 1974년, 2004년, 2010년에도 같은 일이 보고됐어요. 2010년에 가장 가까운 호수는 160km쯤 떨어져 있었습니다.'],
+ {q:'가장 널리 알려진 설명은 무엇일까요?',a:['바람이 물고기를 빨아올렸다','새 떼가 물고 가다 놓쳤다','비행기에서 떨어졌다'],r:0,t:'물 위에 선 회오리, 용오름이 빨아올려 떨어뜨렸다는 가설이에요. 다만 그 과정을 처음부터 끝까지 본 기록은 아직 찾기 어려워요.'},
+ ['물탱크는 비어 있었다','호주의 물고기 학자 피터 언맥은 목격자를 만나면 이렇게 묻습니다. "물탱크에는 몇 마리 들어 있던가요?"','지붕에 떨어졌다면 탱크에도 있어야 하니까요. 대답은 늘 "한 마리도 없다"였대요. 그는 거의 모든 경우 불어난 물을 타고 헤엄쳐 왔다고 봅니다.'],
+ ['그런데 미국에서는 찍혔습니다','2021년 12월 29일, 미국 텍사캐나에 떨어지는 물고기가 영상으로 남았어요. 용오름의 흔적은 없었고, 물고기는 조금 씹힌 듯했습니다.','조사한 사람들은 폭풍에 놀란 가마우지 떼가 배 속의 물고기를 게워 냈다고 결론지었어요. 게워 내는 장면을 본 사람은 없습니다.'],
+ ['남은 물음표','지붕에 떨어지는 걸 봤다는 라자마누 사람들의 말은 아직 풀리지 않았어요. 마을마다 범인이 다를 수 있습니다.']]],
+['stone','혼자 걷는 돌','2013년 미국 데스밸리','풀림','{{img:sailing-stones:820:50}}',[
+ ['자국만 남은 자리','미국 데스밸리에 아주 평평한 마른 호수가 있어요. 그 위에 돌들이 놓여 있고, 돌마다 길게 끌린 자국이 있습니다.','곧게 가다 꺾기도 하고, 되돌아오기도 해요. 움직이는 걸 본 사람은 아무도 없었습니다.'],
+ {q:'가장 무거운 돌은 300kg이 넘어요. 무엇이 밀었을까요?',a:['아주 센 바람','얇은 얼음과 약한 바람','땅의 울림'],r:1,t:'오래도록 센 바람이나 두꺼운 얼음판이 의심받았어요. 답은 훨씬 여린 것이었습니다.'},
+ ['가장 지루한 실험','리처드와 짐 노리스 사촌은 돌 15개에 위치 추적기를 넣어 두고 기다렸어요. 다른 과학자가 놀렸습니다. "과학 역사상 가장 지루한 실험이 될 겁니다."','다섯 해에서 열 해를 기다릴 각오였대요.'],
+ ['이거다','두 해 만이었어요. 2013년 12월, 비와 눈이 녹아 얕은 못이 생기고 밤새 얇은 얼음이 덮였습니다.','21일 정오가 가까울 무렵, 못 전체에서 얼음 깨지는 소리가 났어요. 리처드가 말했습니다. "이거다!" 돌이 움직이고 있었습니다. 아기가 기어가는 빠르기로요.'],
+ ['세 가지가 겹쳐야 합니다','두께 3~6mm의 얼음판이 깨지고, 초속 4~5m의 가벼운 바람이 그 조각을 밀면, 조각이 돌을 천천히 떠밉니다.','자국은 물이 빠진 뒤에야 드러나요. 그래서 아무도 못 봤던 겁니다.']]],
+['light','꺼지지 않는 번개','베네수엘라 마라카이보 호수','풀림','{{img:catatumbo:820:50}}',[
+ ['아무도 짓지 않은 등대','카리브해의 뱃사람들에게는 이상한 등대가 있었어요. 호수 쪽 하늘이 밤마다 번쩍였거든요.','이름은 마라카이보의 등대. 1제곱킬로미터에 한 해 232번, 번개가 아주 촘촘하게 치는 곳입니다.'],
+ {q:'왜 하필 여기서, 밤마다 칠까요?',a:['땅속 우라늄 때문에','늪의 메탄 때문에','산과 호수와 바람 때문에'],r:2,t:'우라늄도 메탄도 오래 의심받았지만, 지금 연구자들은 땅 모양과 바람을 꼽아요.'},
+ ['밤이면 바람이 모입니다','호수는 세 방향이 산이에요. 밤이 되면 산비탈의 찬 공기가 사방에서 미끄러져 내려와 따뜻한 호수 위에서 부딪힙니다.','갈 곳은 위쪽뿐이죠. 소나기구름이 치솟고 번개가 터집니다. 산도 호수도 그대로이니 번개도 같은 자리로 돌아와요.'],
+ ['해적을 물리친 번개?','1595년 해적 드레이크가 밤에 쳐들어오다 번개 빛에 들켰다는 무용담이 전해져요.','그런데 드레이크는 그곳에 간 적이 없습니다. 시에 나온 빛은 푸에르토리코에서 불타던 군함의 불길이었어요.'],
+ ['등대가 꺼진 겨울','2010년 1월, 번개가 사라졌습니다. 몇 주가 지나도 돌아오지 않았어요. 엘니뇨가 부른 가뭄이 그 땅을 덮고 있었습니다.','등대는 몇 달 뒤 다시 켜졌어요.']]],
+['ball','공처럼 떠다니는 번개','2012년 중국 칭하이','아직 안 풀림','{{img:ball-lightning:820:50}}',[
+ ['교회로 들어온 불덩이','1638년 10월, 영국 와이드컴의 교회에 불덩이가 들이닥쳤다는 기록이 있어요. 그 뒤로도 사람들은 말했습니다. 공 같은 빛이 떠다니다 사라졌다고요.','과학자들은 오래 믿지 않았어요. 찍힌 적이 없었으니까요.'],
+ ['우연히 찍힌 1.64초','2012년 7월 23일 밤, 중국 연구진이 보통 번개를 재려고 카메라를 세워 두었습니다.','번개가 900m 앞 언덕을 때렸어요. 줄기는 사라졌는데 빛덩이 하나가 남아 옆으로 흘러갔습니다. 모두 1.64초였습니다.'],
+ {q:'빛을 나누어 보니 무엇이 들어 있었을까요?',a:['흙에 많은 원소','쇠붙이 가루','아무것도 없었다'],r:0,t:'규소와 철과 칼슘, 흙에 많은 원소였어요. 불덩이가 하늘이 아니라 땅에서 태어났을지 모른다는 뜻이에요.'},
+ ['흙이 탄다는 가설','벼락이 흙을 때리면 아주 작은 규소 알갱이가 튀어나와 천천히 타며 빛난다는 설명입니다.','그런데 창문을 지나갔다거나 비행기 안에 나타났다는 이야기는 흙만으로 풀기 어려워요.'],
+ ['머릿속의 빛?','번개의 자기장이 뇌를 자극해 없는 빛을 보게 할 수 있다는 계산도 있습니다. 목격담 가운데 일부는 그럴지 몰라요.','하지만 카메라에는 뇌가 없죠. 사건은 아직 열려 있습니다.']]],
+['thames','강 위에 선 시장','1814년 영국 런던','풀림','{{img:thames-frost-fair:820:50}}',[
+ ['강이 굳었습니다','1814년 2월 1일, 런던 템스강이 한 덩어리로 얼었어요. 하루에 두 번 바닷물이 드나드는 강이 말입니다.','일감을 잃은 뱃사공들은 얼음판 어귀에서 통행료를 받았습니다.'],
+ {q:'바닷물이 드나드는 강이 어떻게 얼었을까요?',a:['바다가 먼저 얼어서','다리가 얼음을 붙잡아서','강물을 막아 두어서'],r:1,t:'옛 런던교는 아치가 작고 촘촘해서 둑처럼 물을 막았어요. 떠내려온 얼음이 다리에 걸려 쌓였습니다.'},
+ ['얼음 위의 큰길','강 한가운데 길이 나고 시티 로드라는 이름이 붙었어요. 생강빵과 맥주를 팔고 양을 구웠습니다. 굽는 걸 보는 데에도 돈을 받았대요.','무거운 인쇄기까지 나왔습니다. 강 위에서 찍은 종이라는 것이 기념품이었거든요.'],
+ ['마지막 밤','5일 아침 바람이 남쪽으로 돌았어요. 6일 새벽 2시, 밀물이 천막 하나를 떼어 냈습니다. 안에는 아홉 사람이 있었고 불까지 붙었어요.','불붙은 천막은 다음 다리까지 떠내려갔습니다. 아홉 사람은 모두 살았어요.'],
+ ['다시는 서지 않았습니다','그 뒤 옛 다리가 헐렸어요. 새 다리는 아치가 넓어 얼음을 그냥 흘려보냅니다.','코끼리가 건넜다는 유명한 이야기는요? 날짜별로 꼼꼼히 적은 책에는 당나귀 네 마리만 있습니다.']]],
+['dday','전쟁을 하루 미룬 예보','1944년 영국 해협','풀림','{{img:d-day-forecast:820:50}}',[
+ ['생일 새벽의 기압계','1944년 6월 3일 새벽 1시, 아일랜드 바닷가 우체국에서 모린 플래빈이 기압계를 읽었어요. 숫자가 뚝 떨어져 있었습니다.','영국에서 전화가 왔어요. "다시 불러 주세요." 두 시간 뒤에 또 왔습니다. 모린은 까닭을 몰랐어요.'],
+ ['날짜는 사흘뿐','노르망디 상륙에는 달빛과 썰물이 함께 있어야 했어요. 6월에 맞는 날은 5일, 6일, 7일뿐이었습니다.','미국 예보 팀은 5일에 가도 된다고 했고, 영국 팀은 안 된다고 했습니다.'],
+ {q:'예보관 스태그는 5일을 어떻게 했을까요?',a:['맑으니 떠나자','안 된다, 미루자','동전을 던졌다'],r:1,t:'폭풍이 온다고 보고했고, 사령관 아이젠하워는 작전을 미뤘어요. 그의 일기에는 "모든 것이 악몽이다"라고 적혀 있습니다.'},
+ ['짧은 틈','4일 밤 9시, 스태그가 뜻밖의 소식을 꺼냈습니다. 전선이 지나가면 화요일 새벽에 잠깐 틈이 생긴다는 거였어요.','그 화요일이 6월 6일입니다. 화창한 날이 아니라 아슬아슬한 틈이었어요.'],
+ ['2주를 더 기다렸다면','다음 기회는 19일쯤이었습니다. 그날 해협에는 큰 폭풍이 덮쳐 나흘 가까이 이어졌어요.','스태그의 편지에 아이젠하워는 이렇게 써서 돌려보냈습니다. "고맙네. 그때 떠난 것을 전쟁의 신들에게 감사하세."']]],
+['red','피처럼 붉은 비','2001년 인도 케랄라','거의 풀림','{{img:kerala-red-rain:820:50}}',[
+ ['아침 8시, 마당에서','2001년 7월 25일, 인도 케랄라에 붉은 비가 내렸어요. 길에 있던 사람들의 옷에 얼룩이 졌습니다.','어떤 곳에서는 붉은 비가 쏟아지는데 몇 미터 옆에는 보통 비가 내렸대요. 두 달 동안 124건이 보고됐습니다.'],
+ ['그날 새벽의 소리','붉은 비가 내리기 세 시간쯤 전, 하늘에서 큰 소리가 나고 빛이 번쩍였다는 신고가 있었어요.','소리, 빛, 붉은 비. 이어 붙이고 싶어지지 않나요?'],
+ {q:'현미경으로 본 붉은 알갱이는 무엇을 닮았을까요?',a:['돌가루','핏방울','포자'],r:2,t:'동글동글한 포자를 닮아 있었어요. 배양 접시에 넣고 기다리자 그 고장에 흔한 주황빛 조류가 자랐습니다.'},
+ ['우주에서 온 세포?','두 물리학자는 알갱이에서 DNA가 보이지 않는다며 우주에서 온 생명일지 모른다고 물었어요. 뉴스가 세계로 퍼졌습니다.'],
+ ['물감을 벗기자','2012년, 다른 과학자들이 붉은 색소부터 녹여 냈어요. 그러자 DNA가 드러났습니다. 색소가 염색약을 막고 있었던 것으로 보여요.','그 많은 포자가 어떻게 구름까지 올라갔는지는 아직 모릅니다.']]],
+['kra','지구를 몇 바퀴 돈 소리','1883년 인도네시아 크라카타우','풀림','{{img:krakatoa-1883:820:50}}',[
+ ['멀리서 들린 대포 소리','1883년 8월 27일, 인도양 로드리게스섬의 경찰서장이 적었어요. "멀리서 큰 대포가 울리는 듯한 소리가 들려왔다."','다른 섬에서는 조난한 배가 쏘는 대포라고 여겼습니다. 그런데 배는 없었어요.'],
+ {q:'소리가 난 곳은 얼마나 멀었을까요?',a:['약 48km','약 480km','약 4,800km'],r:2,t:'크라카타우 화산에서 약 4,800km 떨어진 섬이었어요. 화산은 그날 오전 10시 2분에 가장 크게 터졌습니다.'},
+ ['바다가 덮쳤습니다','섬이 무너지며 일어난 지진해일은 높은 곳에서 41m에 이르렀어요. 약 3만 6천 명이 숨졌고, 대부분이 그 물결 때문이었습니다.'],
+ ['기압계가 까딱했습니다','세계 곳곳의 기압계에 같은 모양의 흔들림이 찍혔어요. 영국 글래스고에는 닷새 동안 일곱 번이나요.','폭발이 밀어낸 공기의 물결이 지구를 돌고 또 돌았던 겁니다. 사람 귀에는 들리지 않았어요.'],
+ ['불났다는 신고','11월 말, 미국 뉴욕주의 하늘이 어찌나 붉은지 소방차가 출동했습니다. 불은 없었어요. 화산재가 물들인 노을이었습니다.','하와이의 한 목사는 붉은 노을이 퍼진 날짜를 이어, 높은 하늘을 달리는 바람길을 찾아냈어요.']]]
+];
+var R=store.get('story',{}),cur=null,p=0;
+function list(){var L=$('#li');L.textContent='';ST.forEach(function(s,n){var b=el('button'),i=el('i'),d=el('div'),r=R[s[0]];b.type='button';i.style.backgroundImage='url('+s[4]+')';d.append(el('b','',s[1]),el('span','',s[2]));d.append(el('em','',r==null?s[3]:r>=s[5].length?'다 읽었어요':'이어서 읽기'));b.append(i,d);b.onclick=function(){open_(n)};L.appendChild(b)})}
+function open_(n){cur=ST[n];cur.n=n;p=R[cur[0]]||0;if(p>=cur[5].length)p=0;var r=el('div','rd'),pc=el('div','pc'),b=el('div','bar');r.setAttribute('role','dialog');r.setAttribute('aria-label',cur[1]);pc.style.backgroundImage='url('+cur[4]+')';cur[5].forEach(function(){b.appendChild(el('i'))});var x=el('button');x.type='button';x.setAttribute('aria-label','닫기');x.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>';x.onclick=close_;b.appendChild(x);r.append(pc,b,el('div','pp'),el('div','nv'));D.body.appendChild(r);D.documentElement.style.overflow='hidden';setTimeout(function(){pc.classList.add('on')},30);page()}
+function close_(){var r=$('.rd');if(r)r.remove();D.documentElement.style.overflow='';list()}
+function page(){var s=cur[5],c=s[p],old=$('.pp'),w=el('div','pp'),n=$('.nv');old.replaceWith(w);$$('.bar i').forEach(function(i,k){i.className=k<=p?'y':''});if(p===0)w.append(el('span','st1',cur[2]));var nx=el('button','btn',p<s.length-1?'다음':cur.n<ST.length-1?'다음 사건 열기':'목록으로');nx.type='button';
+ if(c.q){w.append(el('h2','',c.q));var q=el('div','qs');c.a.forEach(function(a,i){var b=el('button','',a);b.type='button';b.onclick=function(){if(q.done)return;q.done=1;$$('button',q).forEach(function(z,k){z.classList.add(k===c.r?'hit':'mis')});buzz(i===c.r?[10,30,10]:20);var t=el('p','',(i===c.r?'맞아요. ':'아니었어요. ')+c.t);t.style.marginTop='14px';t.setAttribute('role','status');w.append(t);w.scrollTop=1e4;nx.disabled=false;nx.style.opacity=1};q.appendChild(b)});w.append(q);nx.disabled=true;nx.style.opacity=.4}
+ else{w.append(el('h2','',c[0]));c.slice(1).forEach(function(t){w.append(el('p','',t))})}
+ if(p===s.length-1){var e=el('span','st1',cur[3]);e.style.margin='14px 0 0';w.append(e)}
+ nx.onclick=function(){p++;R[cur[0]]=Math.max(R[cur[0]]||0,p);store.set('story',R);if(p<s.length)page();else{var k=cur.n+1;close_();if(k<ST.length)open_(k)}};n.textContent='';if(p){var bk=el('button','btn s','이전');bk.type='button';bk.onclick=function(){p--;page()};n.append(bk)}n.append(nx)}
+D.addEventListener('keydown',function(e){if(e.key==='Escape')close_()});list();
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>날씨 OX</title>
+<style>
+:root{--bg:#efe9f3;--ink:#2b2540;--mu:#635b7a;--sf:#fff;--ln:#d5cbdf;--ac:#3b7a4a;--on:#fff;--o:#2f6fc4;--x:#cf4a3a;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1729;--ink:#f4effb;--mu:#b6abca;--sf:#2c263f;--ln:#463d5e;--ac:#8bcf93;--on:#0a2110;--o:#86b8f5;--x:#f58d7e}}
+/*base.css*/
+.app{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;gap:20px}
+.cv{margin:-22px -20px 0;height:62vh;height:62svh;overflow:hidden;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent);transition:height .5s}.cv img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:34% 50%;display:block}.cv.sm2{height:25vh;height:25svh}.cv.sm2 img{object-position:50% 78%}@media(min-width:600px){.cv{margin-top:0}}
+h1{font-size:30px}.qq h1{font-size:28px;line-height:1.38}
+.ox{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:auto}.ox button{background:var(--sf);border-radius:28px;aspect-ratio:1/.86;display:grid;place-items:center;transition:.2s}.ox svg{width:52%;fill:none;stroke-width:13;stroke-linecap:round}.ox .dim{opacity:.28}.ox .hit{box-shadow:inset 0 0 0 4px currentColor}
+.dt{display:flex;gap:6px}.dt i{flex:1;height:7px;border-radius:4px;background:var(--ln)}.dt .y{background:var(--ac)}.dt .n{background:var(--x)}.dt .c{background:var(--ink)}
+.an{background:var(--sf);border-radius:20px;padding:16px 18px;display:grid;gap:4px}
+</style>
+</head>
+<body>
+<main class="app" id="m"><div class="cv" id="cv"><img src="{{img:quiz:1080:58}}" alt="햇무리 진 저녁 못가, 연잎 위 개구리와 낮게 나는 제비"></div><div id="b" style="display:contents"></div></main>
+<script>
+/*js:base.js*/
+var Q=[['번개는 같은 곳에 두 번 치지 않는다',0,'높은 건물은 한 해에도 여러 번 맞아요. 뾰족하고 높은 곳은 또 맞기 쉬워요.'],['떨어지는 빗방울은 눈물 모양이다',0,'작은 빗방울은 공 모양이고, 커지면 공기에 눌려 아래가 납작한 찐빵 모양이 돼요.'],['햇무리가 지면 비가 올 때가 많다',1,'무리를 만드는 얇은 구름은 비구름 앞에 자주 깔려요. 그래도 늘 맞지는 않아요.'],['눈이 쌓이면 동네가 조용해진다',1,'갓 내린 눈은 틈이 많아서 소리를 빨아들여요.'],['우리나라에는 회오리바람이 생기지 않는다',0,'용오름이라 불러요. 울릉도 앞바다를 비롯해 여러 번 나타났어요.'],['세계에서 가장 넓은 사막은 남극이다',1,'사막은 뜨거운 곳이 아니라 비와 눈이 아주 적은 곳이에요.'],['사막에는 눈이 오지 않는다',0,'알제리의 사하라 사막 마을 아인세프라에는 여러 번 눈이 쌓였어요.'],['무지개를 보려면 해를 등지고 서야 한다',1,'햇빛이 앞쪽 물방울에 들어갔다가 되돌아 나오며 색이 갈라져요.'],['태풍은 눈 한가운데의 바람이 가장 세다',0,'눈 안은 잠잠해요. 가장 센 바람은 눈을 둘러싼 구름벽에서 불어요.'],['태풍은 적도 바로 위에서 가장 잘 생긴다',0,'적도에서는 바람을 돌게 하는 힘이 거의 없어서, 보통 조금 떨어진 바다에서 생겨요.'],['번개는 거의 다 구름에서 땅으로 친다',0,'구름 안이나 구름끼리 치는 번개가 훨씬 많아요.'],['자동차가 번개에 안전한 것은 고무 타이어 덕분이다',0,'쇠로 된 차 몸통이 전기를 겉으로 흘려보내기 때문이에요.'],['눈 결정은 대개 여섯 갈래다',1,'물 알갱이가 얼 때 육각형으로 짜이기 때문이에요.'],['하늘이 파란 것은 바다가 비쳐서다',0,'햇빛 가운데 파란빛이 공기에 더 많이 흩어지기 때문이에요.'],['겨울이 추운 것은 지구가 해에서 멀어져서다',0,'오히려 1월 초에 해와 가장 가까워요. 지구가 기울어 햇빛이 비스듬히 들어서 추워요.'],['기온이 같아도 습하면 더 덥게 느낀다',1,'땀이 잘 마르지 않아 몸이 식지 못해요.'],['입춘은 해마다 2월 4일이다',0,'해의 자리로 정해서 하루쯤 움직여요. 2021년에는 2월 3일이었어요.'],['한 해 가운데 하지가 가장 덥다',0,'낮은 가장 길지만, 땅과 바다가 데워지는 데 시간이 걸려 한 달 남짓 뒤가 더 더워요.'],['우리나라에는 우박이 겨울에 가장 많이 온다',0,'늦봄과 가을에 잦아요. 땅은 따뜻하고 높은 하늘은 차가운 때예요.'],['비 온 뒤 흙냄새에는 이름이 있다',1,'페트리코라고 해요. 1964년 호주 학자들이 붙인 이름이에요.'],['뭉게구름은 무게가 거의 없다',0,'흔한 뭉게구름 하나에 든 물이 몇백 톤이에요. 알갱이가 아주 작아 떠 있을 뿐이에요.'],['천둥이 들리면 이미 번개가 칠 수 있는 거리다',1,'머리 위가 맑아도 그래요. 소리가 들리면 안으로 들어가세요.'],['제비가 낮게 날면 비가 온다는 말에는 까닭이 있다',1,'습해지면 먹이인 벌레가 낮게 날아 제비도 따라 내려온다고 풀이해요. 꼭 맞는 건 아니에요.'],['비가 오면 미세먼지가 줄어든다',1,'빗방울이 먼지를 붙잡아 내려요. 아주 약한 비로는 덜 씻기기도 해요.']];
+var B=$('#b'),n,sc,L,res,d=new Date(),key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),S=store.get('quiz',{});
+function shuf(seed){var a=Q.map(function(_,i){return i}),s=seed;for(var i=a.length-1;i>0;i--){s=(s*1103515245+12345)&0x7fffffff;var j=s%(i+1),t=a[i];a[i]=a[j];a[j]=t}return a.slice(0,10)}
+function home(){$('#cv').className='cv';B.textContent='';var t=el('div','st');t.style.gap='8px';t.append(el('h1','','맞을까요, 틀릴까요'),el('p','mu','어른들 말씀과 날씨 상식 열 문제예요. 문제는 날마다 바뀌어요.'));if(S.d===key)t.append(el('p','num','오늘은 10개 가운데 '+S.s+'개를 맞혔어요'));var b=el('button','btn',S.d===key?'다른 문제 풀기':'오늘 문제 풀기');b.type='button';b.style.marginTop='auto';b.onclick=function(){start(S.d===key?Date.now()%1e6:d.getFullYear()*372+d.getMonth()*31+d.getDate())};B.append(t,b)}
+function start(seed){L=shuf(seed);n=0;sc=0;res=[];$('#cv').className='cv sm2';ask()}
+function dots(){var p=el('div','dt');p.setAttribute('aria-hidden','true');for(var i=0;i<10;i++)p.appendChild(el('i',i<res.length?(res[i]?'y':'n'):i===n?'c':''));return p}
+function ask(){B.textContent='';var q=Q[L[n]],w=el('div','qq'),h=el('h1','',q[0]),o=el('div','ox');h.tabIndex=-1;w.append(h);[[1,'맞아요','<circle cx="50" cy="50" r="38"/>','--o'],[0,'틀려요','<path d="M16 16l68 68M84 16L16 84"/>','--x']].forEach(function(a){var b=el('button');b.type='button';b.setAttribute('aria-label',a[1]);b.style.color='var('+a[3]+')';b.innerHTML='<svg viewBox="0 0 100 100" stroke="currentColor" aria-hidden="true">'+a[2]+'</svg>';b.v=a[0];b.onclick=function(){ans(a[0],o)};o.appendChild(b)});B.append(dots(),w,o);h.focus({preventScroll:true});scrollTo(0,0)}
+function ans(v,o){if(res.length>n)return;var q=Q[L[n]],ok=v===q[1];res.push(ok);if(ok)sc++;buzz(ok?[12,40,12]:30);$$('button',o).forEach(function(b){b.classList.add(b.v===q[1]?'hit':'dim');b.disabled=true});$('.dt').replaceWith(dots());var a=el('div','an'),b=el('button','btn',n<9?'다음 문제':'결과 보기');a.setAttribute('role','status');a.append(el('h2','',ok?'맞혔어요':'아쉬워요. 답은 '+(q[1]?'O':'X')+'예요'),el('p','',q[2]));b.type='button';b.onclick=function(){n++;n<10?ask():end()};B.append(a,b);b.scrollIntoView({block:'end',behavior:calm?'auto':'smooth'})}
+function end(){if(S.d!==key){S={d:key,s:sc};store.set('quiz',S)}$('#cv').className='cv';B.textContent='';var t=el('div','st'),h=el('h1','num',sc+'개 맞혔어요');t.style.gap='8px';t.append(h,el('p','',sc===10?'하늘이 하는 말을 다 알아듣네요':sc>7?'동네에서 날씨는 당신에게 물어야겠어요':sc>4?'절반은 넘겼어요. 내일은 더 쉬울 거예요':'하늘은 원래 잘 속여요. 내일 다시 해 봐요'));var a=el('button','btn','친구에게 보내기'),c=el('button','btn s','다른 문제 풀기');a.type=c.type='button';a.style.marginTop='auto';a.onclick=function(){copy('「날씨 OX」 10문제 가운데 '+sc+'개 맞혔어. '+res.map(function(r){return r?'○':'×'}).join('')+' 너는?')};c.onclick=function(){start(Date.now()%1e6)};B.append(dots(),t,a,c)}
+home();
+</script>
+</body>
+</html>

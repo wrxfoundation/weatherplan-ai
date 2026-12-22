@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>오늘 뭐 입지</title>
+<style>
+:root{--bg:#f4efe6;--ink:#2a2430;--mu:#665c6b;--sf:#fff;--ln:#d9d0c8;--ac:#d6482c;--on:#fff;--fd:#fff;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1820;--ink:#f6f1f4;--mu:#b6aab8;--sf:#2b2530;--ln:#4a4150;--ac:#f0694c;--on:#1c0a06;--fd:#2b2530}}
+/*base.css*/
+.pc{position:relative;margin:0 -20px;background:#f4efe6}.pc img{display:block;width:100%;transition:opacity .35s}.pc img+img{position:absolute;inset:0;opacity:0}.pc span{position:absolute;right:16px;top:14px}
+.it{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}.it .mu:only-child{grid-column:1/-1}.it p{font-size:15px;line-height:1.45}.it b{display:block;font-size:17px}
+.sl div{display:flex;justify-content:space-between;align-items:baseline}.sl output{font-weight:750;font-size:20px}
+</style>
+</head>
+<body>
+<main class="app st">
+  <div class="row" style="align-items:flex-start"><div><h1 id="h"></h1></div><div id="ct" style="flex:0 0 108px"></div></div>
+  <div class="pc"><img id="s" alt="오늘 옷차림 그림"></div>
+  <div class="it" id="it" aria-live="polite"></div>
+  <div class="sl"><div><label for="hi">낮 최고</label><output id="ho"></output></div><input id="hi" type="range" min="-15" max="40"><div><label for="lo">아침 최저</label><output id="lo2"></output></div><input id="lo" type="range" min="-22" max="32"></div>
+  <div class="st" style="gap:8px"><h3>하늘</h3><div id="sk"></div></div>
+  <div class="st" style="gap:8px"><h3>어제 옷차림은 어땠어요?</h3><div class="chips" id="fb"><button class="chip" data-v="-1" type="button">추웠어요</button><button class="chip" data-v="0" type="button">딱 좋았어요</button><button class="chip" data-v="1" type="button">더웠어요</button></div><p class="sm mu" id="me"></p></div>
+</main>
+<script>
+/*js:base.js*/
+/*js:weather.js*/
+var S=store.get('wear',null)||{hi:[1,4,11,18,23,27,29,30,26,20,12,4][new Date().getMonth()],lo:[-6,-3,2,8,13,18,22,22,17,10,3,-3][new Date().getMonth()],k:'clear'},me=store.get('wear-me',0);
+/* 느끼는 온도 = 낮과 아침을 섞은 값 + 내 성향 */
+var OUTFIT=['{{img:wear@3x3x0:760:62}}','{{img:wear@3x3x1:760:62}}','{{img:wear@3x3x2:760:62}}','{{img:wear@3x3x3:760:62}}','{{img:wear@3x3x4:760:62}}','{{img:wear@3x3x5:760:62}}','{{img:wear@3x3x6:760:62}}','{{img:wear@3x3x7:760:62}}','{{img:wear@3x3x8:760:62}}'];
+var L=[[28,'민소매나 반팔','','','반바지나 얇은 치마'],[23,'반팔 티셔츠','','','얇은 긴바지'],[20,'긴팔 티셔츠','','','면바지나 청바지'],[17,'긴팔 셔츠','','가디건','청바지'],[12,'맨투맨이나 얇은 니트','','점퍼','청바지'],[8,'니트','','트렌치코트','두꺼운 바지'],[4,'두꺼운 니트','발열 내의','울 코트','기모 바지'],[-3,'두꺼운 니트','발열 내의','패딩','기모 바지'],[-99,'두꺼운 니트','발열 내의 위아래','긴 패딩','기모 바지']];
+function sg(v){return(v<0?'−':'')+Math.abs(v)+'℃'}
+var PIC=[0,1,2,3,4,5,6,7,8].map(function(i){return OUTFIT[i]});
+function draw(i){var g=$('#s');if(g.i===i)return;var first=g.i==null;g.i=i;if(first||calm){g.src=PIC[i];return}g.style.opacity=0;setTimeout(function(){g.src=PIC[g.i];g.style.opacity=1},300)}
+function show(){if(S.lo>S.hi)S.lo=S.hi;$('#hi').value=S.hi;$('#lo').value=S.lo;$('#ho').textContent=sg(S.hi);$('#lo2').textContent=sg(S.lo);var f=S.hi*.62+S.lo*.38+(S.hi-S.lo>10?1:0)-(S.k==='rain'||S.k==='snow'?1.5:0)-me,i=0;while(f<L[i][0])i++;var r=L[i],A=[],gap=S.hi-S.lo;
+ if(S.k==='rain'||S.k==='storm')A.push('우산',f>20?'젖어도 되는 신발':'물 안 스미는 신발');if(S.k==='snow')A.push('미끄럽지 않은 신발','장갑');if(S.k==='clear'&&S.hi>=23)A.push('모자','자외선 차단제');if(f<4)A.push('목도리');if(f<-3)A.push('장갑','귀마개');if(gap>=11&&i>0&&i<6)A.push('벗기 쉬운 겉옷');
+ $('#h').textContent=(r[3]?jo(r[3].split('나 ')[0].split('이나 ')[0],'을','를')+' 걸치고 나가요':r[1].split('이나 ').pop().split('나 ').pop()+(i<2?' 하나면 충분해요':' 차림이 좋아요'));var t=$('#it');t.textContent='';[['겉옷',r[3]||'없어도 돼요'],['윗옷',r[1]+(r[2]?', '+r[2]:'')],['아래',r[4]],['챙길 것',A.filter(function(a,j){return A.indexOf(a)===j}).slice(0,3).join(', ')||'따로 없어요']].forEach(function(a){var p=el('p');p.append(el('span','mu',a[0]),el('b','',a[1]));t.appendChild(p)});if(gap>=11)t.appendChild(el('p','mu','아침과 낮이 '+gap+'도 차이 나요. 겹쳐 입으세요.'));draw(i);
+ $('#me').textContent=me>0?'더위를 타는 편으로 '+me+'도 얇게 맞췄어요':me<0?'추위를 타는 편으로 '+(-me)+'도 두껍게 맞췄어요':'답할수록 내 몸에 맞게 바뀌어요';$$('#sk .chip').forEach(function(b,j){b.setAttribute('aria-checked',String(SK[j][0]===S.k))});store.set('wear',S)}
+var SK=[['clear','맑음'],['cloud','흐림'],['rain','비'],['snow','눈']];chips($('#sk'),SK,S.k,function(v){S.k=v;show()});
+$('#hi').oninput=function(){S.hi=+this.value;show()};$('#lo').oninput=function(){S.lo=+this.value;if(S.lo>S.hi)S.hi=S.lo;show()};
+$$('#fb .chip').forEach(function(b){b.onclick=function(){me=Math.max(-5,Math.min(5,me-(-b.dataset.v)));store.set('wear-me',me);show();toast(b.dataset.v==='0'?'좋아요, 그대로 둘게요':'오늘 추천에 넣었어요')}});
+me=+me||0;show();var CT=$('#ct');cityPick(CT,function(c){now(c,function(w){if(w.hi!=null)S.hi=w.hi;if(w.lo!=null)S.lo=w.lo;S.k=w.k==='storm'?'rain':w.k==='fog'?'cloud':w.k;show();toast(w.place+' 날씨로 맞췄어요')})});
+</script>
+</body>
+</html>

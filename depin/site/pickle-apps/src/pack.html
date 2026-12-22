@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>여행 짐싸기</title>
+<style>
+:root{--bg:#fbf4ea;--ink:#33241a;--mu:#755f4f;--sf:#f0e4d3;--ln:#dfcfb9;--ac:#1d6f78;--on:#fff;--fd:#fff;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#1f1814;--ink:#faf1e6;--mu:#c3ae9b;--sf:#342920;--ln:#4f4034;--ac:#6fc7cf;--on:#04262a;--fd:#342920}}
+/*base.css*/
+.pr{position:sticky;top:0;z-index:5;background:var(--bg);margin:0 -20px;padding:12px 20px;display:grid;gap:7px}.pr div{height:9px;border-radius:5px;background:var(--sf);overflow:hidden}.pr i{display:block;height:100%;background:var(--ac);border-radius:5px;transition:width .4s}
+.gp{display:grid}.gp h3{padding:0 0 2px;color:var(--ac)}.gp label{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;min-height:50px;border-bottom:1px solid var(--ln);font-size:17px;font-weight:500;cursor:pointer}.gp input{appearance:none;-webkit-appearance:none;width:26px;height:26px;border:2px solid var(--mu);border-radius:8px;margin:0;display:grid;place-items:center}.gp input:checked{background:var(--ac);border-color:var(--ac)}.gp input:checked::after{content:"";width:7px;height:13px;border:solid var(--on);border-width:0 3px 3px 0;transform:rotate(43deg) translate(-1px,-1px)}.gp input:checked+span{color:var(--mu);text-decoration:line-through}.gp small{font-size:14px;color:var(--mu)}
+.tw{display:grid;grid-template-columns:1fr 1fr;gap:16px}.tw div>div{display:flex;justify-content:space-between;align-items:baseline}.tw output{font-size:20px;font-weight:750}
+</style>
+</head>
+<body>
+<main class="app st">
+  <div class="art"><img src="{{img:pack:1080:58}}" alt="반쯤 채운 여행 가방, 접은 옷과 지도와 노란 우산" width="1440" height="1078"></div>
+  <div><h1>가는 곳 날씨에 맞춰<br>가방을 꾸려요</h1><p class="mu" style="margin-top:6px">빠뜨리기 쉬운 것까지 적어 드려요</p></div>
+  <section class="st" id="fm" style="gap:20px">
+    <div class="st" style="gap:8px"><h3>어떤 날씨인가요</h3><div id="w"></div></div>
+    <div class="tw"><div><div><label for="lo">가장 추울 때</label><output id="loo"></output></div><input id="lo" type="range" min="-20" max="35"></div><div><div><label for="hi">가장 더울 때</label><output id="hio"></output></div><input id="hi" type="range" min="-15" max="42"></div></div>
+    <div class="st" style="gap:8px"><h3>며칠 밤</h3><div id="d"></div></div>
+    <div class="st" style="gap:8px"><h3>무엇을 하나요 <span class="mu sm" style="font-weight:500">여러 개 골라도 돼요</span></h3><div id="a" class="chips"></div></div>
+    <button class="btn" id="go" type="button">챙길 것 보기</button>
+  </section>
+  <section class="st" id="ls" hidden><div class="pr"><h2 id="pt" aria-live="polite"></h2><div><i id="pi"></i></div></div><div class="st" id="gs" style="gap:24px"></div>
+    <div class="st" style="gap:8px"><label for="nw">더 챙길 것</label><div class="row"><input id="nw" type="text" maxlength="20" placeholder="예: 안경"><button class="btn" id="ad" type="button" style="flex:0 0 84px;min-height:50px">넣기</button></div></div>
+    <div class="row"><button class="btn s" id="bk" type="button">다시 고르기</button><button class="btn" id="cp" type="button">목록 복사</button></div></section>
+</main>
+<script>
+/*js:base.js*/
+var W=[['sun','대체로 맑아요',],['rain','비가 와요'],['snow','눈이 와요'],['wet','덥고 습해요'],['dry','아주 건조해요']],A=[['abroad','해외'],['sea','바다 · 물놀이'],['hike','등산'],['camp','캠핑'],['ski','스키'],['work','출장'],['kid','아이와'],['pet','강아지와']],mo=new Date().getMonth();
+var S=store.get('pack',null)||{w:mo===11||mo<2?'snow':mo>5&&mo<8?'rain':'sun',lo:[-6,-4,1,7,12,17,21,22,16,9,2,-4][mo],hi:[2,5,11,18,23,27,29,30,26,20,12,4][mo],d:2,a:[],on:[],ex:[],go:0};
+function build(){var n=S.d+1,c=S.lo,h=S.hi,G=[],o=[],has=function(k){return S.a.indexOf(k)>=0};
+ o.push(['속옷',n+'벌'],['양말',(has('hike')||S.w!=='sun'?n+1:n)+'켤레']);if(h>=27)o.push(['반팔',Math.min(n+1,7)+'벌'],['반바지나 얇은 바지','2벌']);else if(h>=18)o.push(['반팔',Math.ceil(n/2)+'벌'],['긴팔',Math.ceil(n/2)+'벌'],['긴바지','2벌']);else o.push(['긴팔',n+'벌'],['긴바지','2벌']);
+ if(c<20&&c>=12)o.push(['얇은 겉옷','']);if(c<12&&c>=5)o.push(['도톰한 겉옷',''],['가벼운 니트','1벌']);if(c<5)o.push(['패딩이나 두꺼운 코트',''],['니트',Math.max(1,Math.ceil(n/3))+'벌'],['목도리',''],['장갑','']);if(c<-5)o.push(['발열 내의',Math.min(n,3)+'벌'],['털모자',''],['두꺼운 양말','2켤레']);if(h-c>=12)o.push(['겹쳐 입을 조끼나 가디건','']);o.push(['잠옷','']);G.push(['입을 것',o]);
+ o=[];if(S.w==='rain')o.push(['접는 우산',''],['젖어도 되는 신발',''],['젖은 옷 담을 봉투',''],['가방 덮개','']);if(S.w==='snow')o.push(['안 미끄러운 신발',''],['손난로',S.d*2+2+'개'],['접는 우산','']);if(S.w==='wet')o.push(['손수건',''],['휴대용 선풍기',''],['모기 쫓는 약',''],['갈아입을 윗옷','2벌']);if(S.w==='dry')o.push(['입술 보호제',''],['보습 크림',''],['물통',''],['인공눈물','']);if(S.w==='sun'||h>=25)o.push(['자외선 차단제',''],['모자',''],['선글라스','']);if(S.w==='sun')o.push(['접는 우산','혹시 몰라서']);G.push(['날씨에 맞춰',o]);
+ o=[];if(has('abroad'))o.push(['여권','남은 기간 확인'],['비자나 입국 서류',''],['유심이나 로밍',''],['전압 맞는 어댑터',''],['그 나라 돈 조금',''],['여행자 보험','']);if(has('sea'))o.push(['수영복',''],['물놀이 신발',''],['방수 가방',''],['큰 수건','']);if(has('hike'))o.push(['등산화',''],['바람막이',''],['헤드랜턴',''],['비상 간식',''],['지도 미리 받기','']);if(has('camp'))o.push(['랜턴',''],['침낭',c<10?'겨울용':''],['장갑',''],['일산화탄소 경보기','텐트 안 난방 때'],['쓰레기봉투','']);if(has('ski'))o.push(['스키복',''],['고글',''],['방수 장갑',''],['헬멧','빌려도 돼요']);if(has('work'))o.push(['셔츠나 블라우스',Math.min(n,4)+'벌'],['구두',''],['노트북과 충전기',''],['명함','']);if(has('kid'))o.push(['아이 약',''],['여벌 옷','넉넉히'],['물티슈',''],['좋아하는 장난감','하나'],['간식','']);if(has('pet'))o.push(['사료','하루치 더'],['물그릇',''],['배변 봉투',''],['목줄과 이름표',''],[h>=27?'시원한 매트':'담요','']);if(o.length)G.push(['하는 일에 맞춰',o]);
+ G.push(['늘 챙길 것',[['휴대폰 충전기',''],['보조 배터리','비행기는 손에 들고'],['신분증',''],['카드와 현금',''],['칫솔과 치약',''],['세면도구',''],['먹던 약',S.d+2+'일치'],['진통제와 밴드',''],['집 가스와 창문 확인','']]]);if(S.ex.length)G.push(['내가 넣은 것',S.ex.map(function(x){return[x,'']})]);return G}
+function list(){var g=$('#gs'),G=build();g.textContent='';G.forEach(function(q){var d=el('div','gp');d.append(el('h3','',q[0]));q[1].forEach(function(i){var l=el('label'),c=el('input');c.type='checkbox';c.checked=S.on.indexOf(i[0])>=0;c.onchange=function(){var k=S.on.indexOf(i[0]);k<0?S.on.push(i[0]):S.on.splice(k,1);buzz(8);save();bar()};l.append(c,el('span','',i[0]),el('small','',i[1]));d.appendChild(l)});g.appendChild(d)});bar()}
+function bar(){var a=$$('#gs input'),n=a.filter(function(c){return c.checked}).length;$('#pt').textContent=n===a.length?'다 챙겼어요. 잘 다녀와요':n?a.length-n+'가지 남았어요':'모두 '+a.length+'가지예요';$('#pi').style.width=n/a.length*100+'%'}
+function save(){store.set('pack',S)}
+function sync(){$('#lo').value=S.lo;$('#hi').value=S.hi;[['lo'],['hi']].forEach(function(k){k=k[0];$('#'+k+'o').textContent=(S[k]<0?'−':'')+Math.abs(S[k])+'℃'});save()}
+function view(v){S.go=v?1:0;save();$('#fm').hidden=v;$('#ls').hidden=!v;if(v)list()}
+$('#lo').oninput=function(){S.lo=+this.value;if(S.hi<S.lo)S.hi=Math.min(42,S.lo);sync()};$('#hi').oninput=function(){S.hi=+this.value;if(S.lo>S.hi)S.lo=S.hi;sync()};
+chips($('#w'),W,S.w,function(v){S.w=v;save()});chips($('#d'),[[0,'당일'],[1,'1박'],[2,'2박'],[3,'3박'],[5,'5박'],[7,'일주일'],[14,'2주']],S.d,function(v){S.d=v;save()});
+A.forEach(function(x){var b=el('button','chip',x[1]);b.type='button';b.setAttribute('aria-pressed',String(S.a.indexOf(x[0])>=0));b.onclick=function(){var i=S.a.indexOf(x[0]);i<0?S.a.push(x[0]):S.a.splice(i,1);b.setAttribute('aria-pressed',String(i<0));save()};$('#a').appendChild(b)});
+$('#go').onclick=function(){S.on=[];view(true);$('#ls').scrollIntoView({behavior:calm?'auto':'smooth'})};$('#bk').onclick=function(){view(false);scrollTo(0,0)};
+function add(){var i=$('#nw'),v=i.value.trim();if(!v)return;if(S.ex.indexOf(v)<0)S.ex.push(v);i.value='';save();list()}$('#ad').onclick=add;$('#nw').onkeydown=function(e){if(e.key==='Enter'&&!e.isComposing)add()};
+$('#cp').onclick=function(){copy(build().map(function(g){return g[0]+'\n'+g[1].map(function(i){return(S.on.indexOf(i[0])>=0?'✓ ':'□ ')+i[0]+(i[1]?' ('+i[1]+')':'')}).join('\n')}).join('\n\n'))};
+sync();if(S.go)view(true);
+</script>
+</body>
+</html>

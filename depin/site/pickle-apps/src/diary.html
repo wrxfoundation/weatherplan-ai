@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>날씨 일기</title>
+<style>
+:root{--bg:#fff;--ink:#23303b;--mu:#5d6c79;--sf:#f0f3f6;--ln:#dbe2e8;--ac:#23303b;--on:#fff;--fd:#fff;--clear:#ffc53d;--cloud:#a9b7c4;--rain:#3f7fd6;--snow:#9ad6ee;--wind:#58b89a;--hot:#f2643d;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#14191f;--ink:#edf2f6;--mu:#a3b0bc;--sf:#232b33;--ln:#38434d;--ac:#edf2f6;--on:#14191f;--fd:#1c232a}}
+/*base.css*/
+.sk i{border-radius:58% 42% 55% 45%/48% 57% 43% 52%!important;box-shadow:inset -4px -4px 7px rgba(255,255,255,.4),inset 2px 3px 6px rgba(20,30,50,.16)}.sk button:nth-child(2n) i{border-radius:44% 56% 47% 53%/57% 45% 55% 43%!important}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal span{font-size:13px;color:var(--mu);text-align:center}.cal button{aspect-ratio:1;border-radius:10px;background:var(--sf);font-size:14px;font-weight:600;position:relative;color:var(--ink)}.cal button[data-k]{background:var(--c);color:#17212a}.cal button.t{box-shadow:0 0 0 2px var(--ink)}.cal button:disabled{opacity:.4;cursor:default}
+.sk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sk button{min-height:76px;border-radius:16px;background:var(--sf);font-weight:650;font-size:15px;display:grid;place-items:center;align-content:center;gap:6px}.sk i{width:34px;height:32px;border-radius:50%;background:var(--c)}.sk [aria-checked=true]{box-shadow:inset 0 0 0 2.500px var(--ink)}
+.yr{display:grid;gap:4px}.yr div{display:grid;grid-template-columns:30px repeat(31,1fr);gap:2px;align-items:center;font-size:12px;color:var(--mu)}.yr i{aspect-ratio:1;border-radius:2px;background:var(--sf)}.yr i[data-k]{background:var(--c)}
+.hd{display:flex;align-items:center;justify-content:space-between}.hd button{width:48px;height:48px;font-size:22px;border-radius:14px;background:var(--sf)}
+textarea{min-height:84px;resize:vertical}
+</style>
+</head>
+<body>
+<main class="app st">
+  <div class="art"><img src="{{img:diary:1080:58}}" alt="비가 그치고 무지개가 뜬 강가 마을이 보이는 창가, 그림물감과 빈 공책" width="1440" height="1078"></div>
+  <section class="st" style="gap:14px"><h1 id="q"></h1><div class="sk" id="s" role="radiogroup" aria-label="하늘"></div><textarea id="n" maxlength="200" aria-label="한 줄 일기" placeholder="오늘을 한 줄로 적어 보세요"></textarea><button class="btn" id="ok" type="button">남기기</button></section>
+  <section class="st" style="gap:12px"><div class="hd"><button id="pv" type="button" aria-label="앞 달">‹</button><h2 id="mt"></h2><button id="nx" type="button" aria-label="다음 달">›</button></div><div class="cal" id="c"></div><p class="mu sm" id="st"></p></section>
+  <section class="st" style="gap:12px"><h2 id="yt"></h2><div class="yr" id="y" aria-hidden="true"></div></section>
+  <section class="st" id="old" style="gap:4px" hidden><h2>지난해 이맘때</h2><p id="ot"></p></section>
+  <button class="btn s" id="cp" type="button">일기 모두 글로 복사</button>
+  <p class="sm mu">일기는 이 기기에만 저장돼요. 기기를 바꾸기 전에 글로 복사해 두세요.</p>
+</main>
+<script>
+/*js:base.js*/
+var K=[['clear','맑음'],['cloud','흐림'],['rain','비'],['snow','눈'],['wind','바람'],['hot','무더위']],N=new Date(),B=store.get('diary',{}),cur,k0=null,V=new Date(N.getFullYear(),N.getMonth(),1),W='일월화수목금토';
+function key(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function nm(k){return K.filter(function(x){return x[0]===k})[0][1]}
+K.forEach(function(x){var b=el('button'),i=el('i');b.type='button';b.setAttribute('role','radio');i.style.setProperty('--c','var(--'+x[0]+')');b.append(i,D.createTextNode(x[1]));b.onclick=function(){k0=x[0];mark()};b.k=x[0];$('#s').appendChild(b)});
+function mark(){$$('#s button').forEach(function(b){b.setAttribute('aria-checked',String(b.k===k0))})}
+function open(d){cur=key(d);var e=B[cur];k0=e?e[0]:null;$('#n').value=e?e[1]:'';$('#q').textContent=cur===key(N)?'오늘 하늘은 어땠나요':(d.getMonth()+1)+'월 '+d.getDate()+'일 '+W[d.getDay()]+'요일의 하늘';$('#ok').textContent=e?'고쳐서 남기기':'남기기';mark()}
+$('#ok').onclick=function(){if(!k0){toast('하늘을 먼저 골라 주세요');return}B[cur]=[k0,$('#n').value.trim()];if(!store.set('diary',B)){toast('이 화면에서는 저장할 수 없어요');return}buzz(10);toast('남겼어요');$('#ok').textContent='고쳐서 남기기';show()};
+function show(){var c=$('#c'),y=V.getFullYear(),m=V.getMonth();$('#mt').textContent=y+'년 '+(m+1)+'월';c.textContent='';W.split('').forEach(function(w){c.appendChild(el('span','',w))});for(var i=0;i<V.getDay();i++)c.appendChild(el('span'));var n=new Date(y,m+1,0).getDate(),cnt={},tot=0;
+ for(var d=1;d<=n;d++)(function(d){var q=new Date(y,m,d),k=key(q),e=B[k],b=el('button','',d);b.type='button';if(e){b.dataset.k=e[0];b.style.setProperty('--c','var(--'+e[0]+')');cnt[e[0]]=(cnt[e[0]]||0)+1;tot++}if(k===key(N))b.classList.add('t');b.disabled=q>N;b.setAttribute('aria-label',(m+1)+'월 '+d+'일'+(e?' '+nm(e[0]):''));b.onclick=function(){open(q);scrollTo({top:0,behavior:calm?'auto':'smooth'})};c.appendChild(b)})(d);
+ $('#st').textContent=tot?'이달에 '+tot+'일 적었어요. '+Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}).map(function(k){return nm(k)+' '+cnt[k]+'일'}).join(', '):'이달에는 아직 적은 날이 없어요';$('#nx').disabled=y===N.getFullYear()&&m===N.getMonth();$('#nx').style.opacity=$('#nx').disabled?.35:1;
+ $('#yt').textContent=y+'년의 색';var g=$('#y');g.textContent='';for(var a=0;a<12;a++){var r=el('div');r.appendChild(el('span','',(a+1)+'월'));for(d=1;d<=31;d++){var t=new Date(y,a,d),i2=el('i');if(t.getMonth()!==a)i2.style.visibility='hidden';else{var e=B[key(t)];if(e){i2.dataset.k=1;i2.style.setProperty('--c','var(--'+e[0]+')')}}r.appendChild(i2)}g.appendChild(r)}
+ var L=null;for(i=-3;i<=3;i++){var z=new Date(N.getFullYear()-1,N.getMonth(),N.getDate()+i),f=B[key(z)];if(f&&(!L||i===0))L=[z,f]}$('#old').hidden=!L;if(L)$('#ot').textContent=(L[0].getMonth()+1)+'월 '+L[0].getDate()+'일, '+nm(L[1][0])+'. '+L[1][1]}
+$('#pv').onclick=function(){V.setMonth(V.getMonth()-1);show()};$('#nx').onclick=function(){V.setMonth(V.getMonth()+1);show()};
+$('#cp').onclick=function(){var k=Object.keys(B).sort();if(!k.length){toast('아직 적은 일기가 없어요');return}copy('날씨 일기\n'+k.map(function(d){return d+' '+nm(B[d][0])+(B[d][1]?' '+B[d][1]:'')}).join('\n'),k.length+'일치를 복사했어요')};open(N);show();
+</script>
+</body>
+</html>
