@@ -3,7 +3,7 @@
 const e=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 // a: 왼쪽(문서의 표지 그림), b: 오른쪽(같은 장면을 고쳐 그린 그림)
 export const CMP={
- smog:{a:'great-smog-1952',b:'cmp-smog',alt:['누런 스모그에 잠긴 런던 거리와 흐릿한 이층 버스','같은 거리의 맑은 겨울 아침, 붉은 이층 버스와 끝까지 보이는 길']},
+ smog:{a:'great-smog-1952',b:'cmp-smog',alt:['누런 스모그에 잠긴 런던 거리와 붉은 이층 버스','같은 거리의 맑은 겨울 아침, 붉은 이층 버스와 끝까지 보이는 길']},
  sunday:{a:'black-sunday-1935',b:'cmp-sunday',alt:['풍차와 농가 뒤로 밀려오는 갈색 먼지 벽','같은 농가 위의 맑은 봄 하늘']},
  fata:{a:'fata-morgana',b:'cmp-fata',alt:['수평선 위로 높이 솟은 흰 절벽과 떠 있는 기둥','같은 바다의 낮고 평평한 수평선']},
  atacama:{a:'atacama',b:'cmp-atacama',alt:['메마른 붉은 사막 언덕과 안개 그물','같은 언덕에 분홍과 흰 꽃이 깔린 모습']},
