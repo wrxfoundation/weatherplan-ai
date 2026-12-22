@@ -32,7 +32,8 @@ html{transition:background .5s}body{background:none}html.r{--bg:#0f6b5c;--ink:#f
 </main>
 <script>
 /*js:base.js*/
-/*js:sound.js*/
+/*js:track.js*/
+load({bell:'{{snd:bell}}'},1);
 var LV={0:['31도 아래',[110,10],'덥지 않아도 2시간에 한 번은 쉬어요.'],31:['31도',[110,15],'그늘과 물을 가까이 두고 일해요.'],33:['33도',[100,20],'2시간 안에 20분 넘게 쉬는 기준이에요.'],35:['35도',[45,15],'한 시간에 15분은 쉬어요. 낮 2시부터 5시까지는 바깥일을 줄여요.'],38:['38도',[30,30],'꼭 필요한 일만 하고 바깥일은 멈추는 편이 안전해요.']},lv=33,S=store.get('rest',null),iv=0;
 function day(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
 var LG=store.get('rest-log',{});if(LG.d!==day())LG={d:day(),l:[]};
@@ -40,14 +41,14 @@ function lvl(v){lv=v;$('#w').value=LV[v][1][0];$('#r').value=LV[v][1][1];$('#why
 chips($('#lv'),[0,31,33,35,38].map(function(k){return[k,LV[k][0]+(k?'':'')]}),33,lvl);lvl(33);
 function num(e,a,b){var v=Math.round(+e.value);return Math.min(b,Math.max(a,v||a))}
 function hm(t){var d=new Date(t);return d.getHours()+':'+pad(d.getMinutes())}
-function bell(){shot(1.6,function(b,sr){[0,.28,.56].forEach(function(t){tick(b,sr,t,880,.09,.5,0);tick(b,sr,t,1320,.07,.3,0)})},1);buzz([300,150,300,150,300])}
+function bell(){sfx('bell');buzz([300,150,300,150,300])}
 function begin(k){var w=S?S.w:num($('#w'),5,240),r=S?S.r:num($('#r'),5,120);S={k:k,w:w,r:r,s:Date.now(),e:Date.now()+(k==='w'?w:r)*6e4,lv:LV[lv][0],over:0};store.set('rest',S);ui()}
 function close(){if(!S)return;LG.l.push([S.k,S.s,Date.now()]);store.set('rest-log',LG)}
 function ui(){var o=!!S;$('#set').hidden=o;$('#run').hidden=!o;$('#nx').hidden=!o;D.documentElement.classList.toggle('r',o&&S.k==='r');$('#go').textContent=o?'오늘 일 끝내기':'일 시작';$('#go').classList.toggle('s',o);$('#nx').classList.toggle('s',!o);
  if(o){$('#h').textContent=S.k==='w'?'일하는 중이에요':'쉬는 시간이에요';$('#sb').textContent=(S.k==='w'?'쉬는 때 ':'다시 일하는 때 ')+hm(S.e);$('#nx').textContent=S.k==='w'?'지금 쉬기':'다시 일하기';clearInterval(iv);iv=setInterval(tk,500);tk()}else{clearInterval(iv);$('#h').textContent='일하는 시간과 쉬는 시간';$('#sb').textContent='체감온도를 고르면 쉬는 시간을 맞춰 드려요'}
  var l=$('#ll');l.textContent='';LG.l.slice(-8).forEach(function(v){var p=el('p');p.append(el('span','',v[0]==='w'?'일':'휴식'),el('b','',hm(v[1])+' ~ '+hm(v[2])+' · '+Math.max(1,Math.round((v[2]-v[1])/6e4))+'분'));l.appendChild(p)});$('#lg').hidden=!LG.l.length}
 function tk(){if(!S)return;var l=S.e-Date.now(),a=Math.abs(l)/1000,o=l<=0;$('#ck').textContent=(o?'+':'')+Math.floor(a/60)+':'+pad(Math.floor(a%60));$('#br').style.width=Math.min(100,(Date.now()-S.s)/(S.e-S.s)*100)+'%';if(o){$('#h').textContent=S.k==='w'?'이제 쉬세요':'다시 시작할 때예요';if(!S.over||Date.now()-S.over>6e4){S.over=Date.now();bell()}}}
-$('#go').onclick=function(){ac();if(S){close();S=null;store.set('rest',null);ui()}else begin('w')};$('#nx').onclick=function(){ac();var k=S.k==='w'?'r':'w';close();begin(k)};
+$('#go').onclick=function(){if(S){close();S=null;store.set('rest',null);ui()}else begin('w')};$('#nx').onclick=function(){var k=S.k==='w'?'r':'w';close();begin(k)};
 $('#cp').onclick=function(){copy(LG.d+' 작업·휴식 기록\n'+LG.l.map(function(v){return(v[0]==='w'?'작업 ':'휴식 ')+hm(v[1])+' ~ '+hm(v[2])}).join('\n'))};ui();
 </script>
 </body>

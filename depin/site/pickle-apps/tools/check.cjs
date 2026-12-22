@@ -4,7 +4,7 @@ const d=path.resolve(process.argv[2]||path.join(__dirname,'../dist')),out=proces
 const W={ok:true,t:-2,condition:'Snow',hi:1,lo:-6};
 const c=(p,s,n=0)=>p.locator(s).nth(n).click({timeout:3000});
 const T={
- asmr:async p=>{await c(p,'#pl');await c(p,'#sc button',2);await p.waitForTimeout(900)},
+ asmr:async p=>{await c(p,'#pl');await c(p,'#sc button',2);await p.waitForTimeout(900);await c(p,'#mx button:visible',3);await p.waitForTimeout(300)},
  touch:async p=>{for(let i=0;i<4;i++){await c(p,'[role=radio],nav button,.tab button,button >> visible=true',i).catch(()=>{});await p.mouse.click(200,420);await p.mouse.move(120,300);await p.mouse.down();await p.mouse.move(300,520,{steps:8});await p.mouse.up()}},
  breath:async p=>{await p.getByText('시작하기').click();await p.waitForTimeout(2600)},
  thunder:async p=>{await c(p,'#b');await p.waitForTimeout(700);await c(p,'#b')},
@@ -28,7 +28,7 @@ const T={
  pack:async p=>{await p.getByText('등산').click();await p.getByText('해외').click();await c(p,'#go');await p.waitForTimeout(500);await c(p,'.gp input',0);await p.locator('#nw').fill('안경');await c(p,'#ad')}
 };
 (async()=>{
- const sv=http.createServer((q,r)=>{if(q.url.startsWith('/api/weather')){r.setHeader('content-type','application/json');return r.end(JSON.stringify(W))}const f=path.join(d,q.url.split('?')[0]);if(!fs.existsSync(f)){r.statusCode=404;return r.end()}r.setHeader('content-type','text/html;charset=utf-8');r.end(fs.readFileSync(f))}).listen(0);
+ const sv=http.createServer((q,r)=>{if(q.url.startsWith('/api/weather')){r.setHeader('content-type','application/json');return r.end(JSON.stringify(W))}const f=path.join(d,q.url.split('?')[0]);if(!fs.existsSync(f)){r.statusCode=404;return r.end()}const mp=f.endsWith('.mp3');r.setHeader('content-type',mp?'audio/mpeg':'text/html;charset=utf-8');r.end(fs.readFileSync(f))}).listen(0);
  const P=sv.address().port,b=await chromium.launch(),ids=fs.readdirSync(d).filter(f=>f.endsWith('.html')).map(f=>f.slice(0,-5));let bad=0;
  const one=async(id,dark,api)=>{const x=await b.newContext({viewport:{width:360,height:780},colorScheme:dark?'dark':'light',hasTouch:true,isMobile:true,reducedMotion:dark?'reduce':'no-preference'}),p=await x.newPage(),e=[];p.on('pageerror',v=>e.push('! '+v.message));p.on('console',m=>m.type()==='error'&&e.push(m.text().slice(0,120)));p.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith('http://localhost:'+P))e.push('바깥 '+r.url().slice(0,70))});
   await p.goto(api?`http://localhost:${P}/${id}.html`:'file://'+d+'/'+id+'.html');await p.waitForTimeout(700);

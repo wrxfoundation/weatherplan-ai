@@ -1,6 +1,6 @@
 // 폰에서 눌러 보는 미리보기 쪽: node tools/gallery.mjs <나갈 폴더> <화면 webp 폴더>
-import fs from 'fs';import path from 'path';import{LIST,say}from'./pack.mjs';
-const O=process.argv[2],D=LIST.map(a=>({id:a.id,n:a.name,l:a.line,c:a.cat,s:say(a),w:a.w||0}));
+import fs from 'fs';import path from 'path';import{LIST,CATS,say}from'../store.mjs';
+const O=process.argv[2],D=LIST.map(a=>({id:a.id,n:a.name,l:a.line,c:CATS[a.c],s:say(a),w:a.w||0}));
 const cell=a=>`<li><a href="a/${a.id}.html"><img src="s/${a.id}.webp" alt="" width="390" height="844" loading="lazy"><b>${a.n}</b></a><p>${a.l}</p><button type="button" data-i="${a.id}">등록 글 복사</button></li>`;
 fs.writeFileSync(path.join(O,'index.html'),`<title>피클 날씨 앱 25</title>
 <meta name="claude:search" content="피클 미니앱 스토어에 낼 날씨 앱 스물다섯 개를 모아 둔 미리보기 쪽. 그림을 누르면 앱이 바로 열리고, 앱마다 등록 글을 복사할 수 있다. 수채 그림 첫 화면이 줄지어 있는 앱 모음, 갤러리.">

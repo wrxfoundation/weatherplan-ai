@@ -7,15 +7,13 @@
 :root{--bg:#0b1522;--ink:#f3f7fa;--mu:#b7c6d3;--sf:rgba(255,255,255,.13);--ln:rgba(255,255,255,.22);--ac:#ffd58a;--on:#1b1405;color-scheme:dark}
 /*base.css*/
 .bg{position:fixed;inset:0;z-index:-1;background:#0b1522}.bg i{position:absolute;inset:0;background:center/cover;opacity:0;transition:opacity 1.4s}.bg i.on{opacity:1}.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,20,42,0) 42%,rgba(8,20,42,.66) 68%,rgba(8,20,42,.93))}
-.app{padding-top:0}
+.app{padding-top:0;padding-bottom:0}
 .first{height:100vh;height:100svh;min-height:560px;display:flex;flex-direction:column;justify-content:flex-end;gap:16px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
 .ti{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center}.ti h1{font-size:33px;letter-spacing:-.035em;text-shadow:0 1px 18px rgba(8,20,42,.75)}.ti p{color:#e9f0f6;text-shadow:0 1px 12px rgba(8,20,42,.8)}
 .play{grid-column:2;grid-row:1/3;width:78px;height:78px;border-radius:50%;background:var(--ac);color:var(--on);display:grid;place-items:center;box-shadow:0 0 0 7px rgba(255,213,138,.2)}.play svg{width:32px;height:32px;fill:currentColor}
 .sc{display:flex;gap:10px;overflow-x:auto;margin:0 -20px;padding:4px 20px 4px;scrollbar-width:none}.sc::-webkit-scrollbar{display:none}
 .sc button{flex:none;width:78px;text-align:center}.sc i{display:block;width:72px;height:72px;margin:0 auto;border-radius:50%;background:center/cover;box-shadow:0 0 0 1px rgba(255,255,255,.35);transition:.2s}.sc b{display:block;font-size:13px;line-height:1.35;margin-top:9px;font-weight:600;color:#e9f0f6}.sc [aria-pressed=true] i{box-shadow:0 0 0 3px var(--ac)}.sc [aria-pressed=true] b{color:var(--ac)}
-.more{position:relative;margin:0 -20px;padding:26px 20px 10px;background:linear-gradient(rgba(8,20,42,0),rgba(8,20,42,.9) 60px)}
-.mix{display:grid;gap:4px}.mix label{display:grid;grid-template-columns:88px 1fr;align-items:center;gap:10px;font-weight:500}
-summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.more{position:relative;margin:0 -20px;padding:26px 20px calc(36px + env(safe-area-inset-bottom));background:linear-gradient(rgba(8,20,42,0),rgba(8,20,42,.9) 60px)}
 </style>
 </head>
 <body>
@@ -26,34 +24,38 @@ summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:p
   <div class="more st" style="gap:24px">
     <section class="st" style="gap:10px"><h3>지금 밖은 어떤가요</h3><div id="out"></div></section>
     <section class="st" style="gap:10px"><h3 id="tt">얼마나 들을까요</h3><div id="tm"></div></section>
-    <details id="dt"><summary>소리 직접 섞기</summary><div class="mix" id="mx"></div><p class="mu sm" style="margin-top:10px">섞은 소리는 이 기기에 저장돼 다음에 그대로 나와요.</p></details>
-    <p class="mu sm">소리가 안 들리면 휴대폰의 무음 모드를 풀어 주세요. 이 화면을 닫으면 소리도 멈춰요.</p>
+    <section class="st" style="gap:10px"><h3>소리 하나 더 얹기</h3><div id="mx" class="chips"></div></section>
+    <p class="mu sm">얹은 소리는 장면마다 기억해 둬요. 소리 크기는 휴대폰 옆 단추로 맞추고, 이 화면을 닫으면 소리도 멈춰요.</p>
   </div>
 </main>
 <script>
 /*js:base.js*/
-/*js:sound.js*/
+/*js:track.js*/
 /*js:fx.js*/
-var CH={rain:'빗줄기',roof:'지붕 빗방울',thunder:'천둥',wind:'바람',wave:'파도',stream:'시냇물',fire:'모닥불',cricket:'풀벌레',chime:'풍경 소리',snow:'눈길 발소리'};
+var CH={rain:'빗줄기',roof:'지붕 빗방울',thunder:'천둥',wind:'바람',wave:'파도',stream:'시냇물',fire:'모닥불',cricket:'풀벌레',chime:'풍경 소리',snow:'눈길 발소리'},CUE={{json:storm-cue}},TR={};
 var SC=[
- {k:'eave',s:'장맛비',n:'처마 밑 장맛비',d:'빗줄기 사이로 풍경이 한 번씩 울려요',m:{rain:.72,roof:.45,chime:.35},i:'{{img:a-eave:760:52}}',f:{kind:'rain',n:120,clip:[[0,.06],[.55,.19],[.73,.23],[.73,.6],[.5,.72],[0,.82]],steam:[[.585,.865,.03]]}},
- {k:'tent',s:'텐트',n:'텐트 위 빗방울',d:'천을 두드리는 굵은 빗방울과 작은 모닥불',m:{roof:.85,rain:.35,fire:.4},i:'{{img:a-tent:760:52}}',f:{kind:'rain',n:60,clip:[[.6,.24],[.8,.4],[.84,.6],[.2,.62],[.2,.46]],glow:[[.5,.62,.3,'255,140,50',.55],[.64,.235,.22,'255,190,90',.4]]}},
- {k:'storm',s:'천둥',n:'천둥 치는 밤',d:'멀리서 구르는 천둥을 이불 속에서 들어요',m:{rain:.65,thunder:.85,wind:.35},i:'{{img:a-storm:760:52}}',f:{kind:'rain',n:80,clip:[[.09,.28],[.18,.14],[.35,.08],[.62,.08],[.8,.15],[.9,.28],[.9,.6],[.09,.62]],glow:[[.74,.575,.22,'255,190,90',.5]]}},
- {k:'walk',s:'눈길',n:'눈 내린 밤길',d:'아무도 안 밟은 눈을 천천히 걸어요',m:{snow:.7,wind:.3},i:'{{img:a-walk:760:52}}',f:{kind:'snow',n:110,glow:[[.65,.337,.2,'255,205,120',.45]]}},
- {k:'hearth',s:'난로',n:'눈보라와 난로',d:'밖은 눈보라, 안에서는 장작이 타요',m:{wind:.7,fire:.78},i:'{{img:a-hearth:760:52}}',f:{kind:'gale',n:90,clip:[[0,0],[.52,0],[.62,.06],[.6,.45],[0,.52]],glow:[[.59,.6,.42,'255,130,45',.62]],steam:[[.64,.37,.03]]}},
- {k:'sea',s:'파도',n:'맑은 날 바다',d:'들어왔다 나가는 파도에 숨을 맞춰 보세요',m:{wave:.88,wind:.2},i:'{{img:a-sea:760:52}}',f:{kind:'glint',n:70,area:[0,.19,1,.34]}},
- {k:'night',s:'풀벌레',n:'여름밤 풀벌레',d:'해가 진 뒤 냇가에서 우는 풀벌레',m:{cricket:.62,stream:.5},i:'{{img:a-night:760:52}}',f:{kind:'fly',n:34,area:[.05,.38,.85,.72],glow:[[.29,.26,.13,'255,190,90',.4]]}},
- {k:'fog',s:'산사',n:'안개 낀 산사',d:'안개 속에서 풍경과 물소리만 들려요',m:{chime:.7,wind:.4,stream:.35},i:'{{img:a-fog:760:52}}',f:{kind:'mist',n:9,area:[0,.34,1,.66]}}];
+ {k:'eave',s:'장맛비',n:'처마 밑 장맛비',d:'빗줄기 사이로 풍경이 한 번씩 울려요',m:'rain roof chime',i:'{{img:a-eave:760:52}}',f:{kind:'rain',n:120,clip:[[0,.06],[.55,.19],[.73,.23],[.73,.6],[.5,.72],[0,.82]],steam:[[.585,.865,.03]]}},
+ {k:'tent',s:'텐트',n:'텐트 위 빗방울',d:'천을 두드리는 굵은 빗방울과 작은 모닥불',m:'roof rain fire',i:'{{img:a-tent:760:52}}',f:{kind:'rain',n:60,clip:[[.6,.24],[.8,.4],[.84,.6],[.2,.62],[.2,.46]],glow:[[.5,.62,.3,'255,140,50',.55],[.64,.235,.22,'255,190,90',.4]]}},
+ {k:'storm',s:'천둥',n:'천둥 치는 밤',d:'멀리서 구르는 천둥을 이불 속에서 들어요',m:'rain thunder wind',i:'{{img:a-storm:760:52}}',f:{kind:'rain',n:80,clip:[[.09,.28],[.18,.14],[.35,.08],[.62,.08],[.8,.15],[.9,.28],[.9,.6],[.09,.62]],glow:[[.74,.575,.22,'255,190,90',.5]]}},
+ {k:'walk',s:'눈길',n:'눈 내린 밤길',d:'아무도 안 밟은 눈을 천천히 걸어요',m:'snow wind',i:'{{img:a-walk:760:52}}',f:{kind:'snow',n:110,glow:[[.65,.337,.2,'255,205,120',.45]]}},
+ {k:'hearth',s:'난로',n:'눈보라와 난로',d:'밖은 눈보라, 안에서는 장작이 타요',m:'wind fire',i:'{{img:a-hearth:760:52}}',f:{kind:'gale',n:90,clip:[[0,0],[.52,0],[.62,.06],[.6,.45],[0,.52]],glow:[[.59,.6,.42,'255,130,45',.62]],steam:[[.64,.37,.03]]}},
+ {k:'sea',s:'파도',n:'맑은 날 바다',d:'들어왔다 나가는 파도에 숨을 맞춰 보세요',m:'wave wind',i:'{{img:a-sea:760:52}}',f:{kind:'glint',n:70,area:[0,.19,1,.34]}},
+ {k:'night',s:'풀벌레',n:'여름밤 풀벌레',d:'해가 진 뒤 냇가에서 우는 풀벌레',m:'cricket stream',i:'{{img:a-night:760:52}}',f:{kind:'fly',n:34,area:[.05,.38,.85,.72],glow:[[.29,.26,.13,'255,190,90',.4]]}},
+ {k:'fog',s:'산사',n:'안개 낀 산사',d:'안개 속에서 풍경과 물소리만 들려요',m:'chime wind stream',i:'{{img:a-fog:760:52}}',f:{kind:'mist',n:9,area:[0,.34,1,.66]}}];
 var NOW=[['rain','비'],['snow','눈'],['clear','맑음'],['cloud','흐림'],['hot','더움'],['cold','추움'],['no','잠이 안 와요']];
 var FIT={rain:['eave','tent'],snow:['walk','hearth'],clear:['sea','night'],cloud:['fog','eave'],hot:['night','walk'],cold:['hearth','sea'],no:['storm','tent']};
-var cur=null,on=false,mix={},mins=30,end=0,PL='<svg viewBox="0 0 24 24"><path d="M7 4.500v15l13-7.500z"/></svg>',PA='<svg viewBox="0 0 24 24"><path d="M6 4.500h4.500v15H6zM13.500 4.500H18v15h-4.500z"/></svg>';
+var cur=null,on=false,add=[],mins=30,end=0,PL='<svg viewBox="0 0 24 24"><path d="M7 4.500v15l13-7.500z"/></svg>',PA='<svg viewBox="0 0 24 24"><path d="M6 4.500h4.500v15H6zM13.500 4.500H18v15h-4.500z"/></svg>';
 SC.forEach(function(s){var b=el('button'),i=el('i');i.style.backgroundImage='url('+s.i+')';b.type='button';b.append(i,el('b','',s.s));b.setAttribute('aria-label',s.n);b.onclick=function(){choose(s,true)};s.b=b;$('#sc').appendChild(b)});
-Object.keys(CH).forEach(function(k){var l=el('label'),r=el('input');r.type='range';r.min=0;r.max=100;r.oninput=function(){mix[k]=r.value/100;if(on)level(k,mix[k],.2);store.set('asmr-mix-'+cur.k,mix)};l.append(el('span','',CH[k]),r);l.r=r;CH[k]={n:CH[k],r:r};$('#mx').appendChild(l)});
-function choose(s,go){cur=s;var saved=store.get('asmr-mix-'+s.k,null);mix={};Object.keys(CH).forEach(function(k){mix[k]=(saved||s.m)[k]||0;CH[k].r.value=mix[k]*100});SC.forEach(function(x){x.b.setAttribute('aria-pressed',String(x===s))});$('#nm').textContent=s.n;$('#ds').textContent=s.d;show(s);s.b.scrollIntoView({block:'nearest',inline:'nearest',behavior:calm?'auto':'smooth'});store.set('asmr-last',s.k);if(on||go)play()}
-function play(){if(!ac()){toast('이 기기에서는 소리를 만들 수 없어요');return}on=true;Object.keys(CH).forEach(function(k){level(k,mix[k],1.2)});$('#pl').innerHTML=PA;$('#pl').setAttribute('aria-label','소리 멈추기');if(!end)setEnd();tickT()}
-function stop(s){on=false;end=0;hush(s||.7);$('#pl').innerHTML=PL;$('#pl').setAttribute('aria-label','소리 켜기');$('#tt').textContent='얼마나 들을까요'}
+Object.keys(CH).forEach(function(k){var b=el('button','chip',CH[k]);b.type='button';b.k=k;b.onclick=function(){var i=add.indexOf(k);i<0?add.push(k):add.splice(i,1);b.setAttribute('aria-pressed',String(i<0));store.set('asmr-add-'+cur.k,add);if(on)i<0?tr('add-'+k).start():tr('add-'+k).stop();else if(i<0)play()};$('#mx').appendChild(b)});
+function lost(){if(!on)return;stop();toast('소리 파일을 불러오지 못했어요')}
+function tr(k){return TR[k]||(TR[k]=Track(k+'.mp3',lost))}
+function want(){return['snd-'+cur.k].concat(add.map(function(k){return'add-'+k}))}
+function choose(s,go){cur=s;var has=s.m.split(' ');add=store.get('asmr-add-'+s.k,[]).filter(function(k){return CH[k]&&has.indexOf(k)<0});$$('#mx button').forEach(function(b){b.hidden=has.indexOf(b.k)>=0;b.setAttribute('aria-pressed',String(add.indexOf(b.k)>=0))});SC.forEach(function(x){x.b.setAttribute('aria-pressed',String(x===s))});$('#nm').textContent=s.n;$('#ds').textContent=s.d;show(s);s.b.scrollIntoView({block:'nearest',inline:'nearest',behavior:calm?'auto':'smooth'});store.set('asmr-last',s.k);if(on||go)play()}
+function play(){on=true;var w=want();Object.keys(TR).forEach(function(k){if(w.indexOf(k)<0)TR[k].stop()});w.forEach(function(k){tr(k).start()});$('#pl').innerHTML=PA;$('#pl').setAttribute('aria-label','소리 멈추기');if(!end)setEnd();tickT();
+ try{if(navigator.mediaSession){navigator.mediaSession.metadata=new MediaMetadata({title:cur.n,artist:'날씨 ASMR'});navigator.mediaSession.setActionHandler('pause',function(){stop()});navigator.mediaSession.setActionHandler('play',play)}}catch(e){}}
+function stop(s){on=false;end=0;Object.keys(TR).forEach(function(k){TR[k].stop(s||.7)});$('#pl').innerHTML=PL;$('#pl').setAttribute('aria-label','소리 켜기');$('#tt').textContent='얼마나 들을까요'}
 function setEnd(){end=mins?Date.now()+mins*6e4:Infinity}
-function tickT(){if(!on)return;if(end!==Infinity){var l=end-Date.now();if(l<=0){stop(8);return}$('#tt').textContent=Math.ceil(l/6e4)+'분 뒤에 스르르 꺼져요'}else $('#tt').textContent='끄기 전까지 계속 나와요'}
+function tickT(){if(!on)return;if(end!==Infinity){var l=end-Date.now();if(l<=0){stop(8);return}$('#tt').textContent=Math.ceil(l/6e4)+'분 뒤에 꺼져요'}else $('#tt').textContent='끄기 전까지 계속 나와요'}
 setInterval(tickT,2000);
 $('#pl').onclick=function(){on?stop():play()};
 chips($('#tm'),[[15,'15분'],[30,'30분'],[60,'1시간'],[0,'계속']],30,function(v){mins=v;if(on){setEnd();tickT()}});
@@ -61,7 +63,8 @@ chips($('#out'),NOW,null,function(v){var a=FIT[v],s=SC.filter(function(x){return
 /* 그림을 갈아 끼우고 그 그림에 맞는 날씨를 얹는다 */
 var BG=$('#bg'),L=[el('i'),el('i')],li=0;BG.append(L[0],L[1]);var fx=FX(BG,cover(1080,1912));
 function show(s){li^=1;L[li].style.backgroundImage='url('+s.i+')';L[li].className='on';L[1-li].className='';fx.scene(s.f)}
-var roll=boom;boom=function(to){if(cur.k==='storm')fx.flash();setTimeout(function(){roll(to)},cur.k==='storm'?1600:0)};
+/* 천둥이 들리기 조금 전에 번쩍인다 */
+var ct=0;setInterval(function(){if(!on||cur.k!=='storm')return;var t=tr('snd-storm').time();if(CUE.some(function(q){return q>ct&&q<=t}))fx.flash();ct=t},150);
 $('#pl').innerHTML=PL;var last=store.get('asmr-last','eave');choose(SC.filter(function(s){return s.k===last})[0]||SC[0]);
 </script>
 </body>
