@@ -48,6 +48,10 @@ python -m pytest pickle-miniapp/test              # flask, pytest 필요
 스토어판 예보를 살리려면 제출 직전에 `build.mjs --refresh`를 돌린다.
 등록 정보는 `store.json`에 있고 `test/store.test.mjs`가 아래 규격을 검사한다.
 
+## 도시 찾기
+
+다른 이름은 `src/destinations.mjs`의 `AKA`에 적는다. 앞은 같은 곳을 부르는 말, 뒤는 그 도시 예보로 대신 보여 줄 가까운 곳이다. 오타와 뒤에 붙은 말은 `src/core.mjs`의 `findPlaces`가 알아서 처리한다.
+
 ## 디자인
 
 Content Studio 디자인 시스템을 따른다. 색은 그 토큰만 쓴다. 날씨 앱이라 다르게 둔 것은 셋이다.

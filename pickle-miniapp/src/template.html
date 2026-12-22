@@ -87,11 +87,13 @@ h3{font-size:18px;font-weight:650;line-height:1.4;letter-spacing:-.028em;text-wr
 .seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);border-radius:99px;background:var(--main);transform:translateX(calc(var(--at,0)*100%));transition:transform .42s var(--ease)}
 .seg button{position:relative;min-height:44px;border-radius:99px;font-size:14px;font-weight:550;text-align:center;white-space:nowrap;letter-spacing:-.03em}
 .seg button[aria-pressed=true]{color:var(--on-main)}
-.search{width:100%;min-height:52px;background:var(--surface-2);border:0;border-radius:15px;padding:0 16px;font-size:16px;margin-top:12px;-webkit-appearance:none;appearance:none}
+.search{width:100%;min-height:52px;background:var(--surface-2);border:0;border-radius:15px;padding:0 16px;font-size:16px;-webkit-appearance:none;appearance:none}
+.search::-webkit-search-cancel-button{-webkit-appearance:none}
 .search::placeholder{color:var(--muted);opacity:1}
 .found button{display:block;width:100%;padding:12px 4px;font-weight:600;border-bottom:1px solid var(--border)}
 .found small{display:block;color:var(--muted);font-size:14px;font-weight:400}
 .found button:last-child{border:0}
+.controls .ask{margin-top:12px}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:4px 20px}
 .chips::-webkit-scrollbar{display:none}
 .chips button{white-space:nowrap;min-height:44px;padding:0 16px;border-radius:99px;font-size:14px;font-weight:550;background:var(--surface);box-shadow:inset 0 0 0 1px var(--border)}
@@ -185,13 +187,13 @@ footer a{color:inherit;text-underline-offset:3px}
 <main class="wrap">
   <div class="cols" id="home">
     <section class="card controls" aria-label="여행 조건">
+      <input class="search" id="q" type="search" placeholder="도시나 나라 찾기" aria-label="도시나 나라 찾기" autocomplete="off" enterkeyhint="search">
+      <div class="found" id="found" aria-live="polite"></div>
       <div class="ask">
         <div class="field"><b id="dateText" style="font-weight:600"></b><span>출발</span><input type="date" id="date" aria-label="출발 날짜"></div>
         <div class="field step"><button type="button" id="less" aria-label="하루 줄이기"><svg class="i" aria-hidden="true"><use href="#minus"/></svg></button><b id="nightsText" aria-live="polite"></b><button type="button" id="plus" aria-label="하루 늘리기"><svg class="i" aria-hidden="true"><use href="#add"/></svg></button></div>
       </div>
       <div class="seg" id="moods" role="group" aria-label="원하는 날씨"><i></i></div>
-      <input class="search" id="q" type="search" placeholder="도시 이름으로 찾기" aria-label="도시 이름으로 찾기" autocomplete="off" enterkeyhint="search">
-      <div class="found" id="found" aria-live="polite"></div>
     </section>
     <div>
       <div class="chips" id="regions" role="group" aria-label="지역"></div>
@@ -495,12 +497,20 @@ $("q").addEventListener("input", () => {
   clearTimeout(timer);
   const q = $("q").value.trim(), my = ++turn;
   if (!q) return $("found").replaceChildren();
-  const norm = (x) => x.replace(/\s/g, "").toLowerCase();
-  const hit = DEST.filter((p) => p.region !== "ref" && [p.name, p.country, p.id].some((x) => norm(x).includes(norm(q)))).slice(0, 6);
+  const places = findPlaces(DEST.filter((p) => p.region !== "ref"), q), hit = places.slice(0, 8), f = hit.length ? null : findFilter(q);
   const item = (name, sub, on) => el("button", { type: "button", on }, name, el("small", null, sub));
-  const base = hit.map((p) => item(p.name, p.country, () => go(p)));
-  $("found").replaceChildren(...base, ...(base.length || (hasBackend && q.length > 1) ? [] : [el("p", { className: "note" }, "목록에 없는 도시예요." + (inPickle ? "" : " 피클에 설치하면 전 세계 도시를 찾을 수 있어요."))]));
-  if (!hasBackend || q.length < 2 || hit.length >= 3) return;
+  const base = hit.map(({ p, near }) => {
+    const days = trip(p), sky = days.length ? " · " + deg(Math.max(...days.map((d) => d.max))) + " · " + rain(days)[0] : "";
+    return item(p.name, (near ? near + "에서 가까운 도시" : p.country) + sky, () => go(p));
+  });
+  if (f) base.push(item([f.region && REGIONS.find((r) => r[0] === f.region)[1], f.mood && MOODS[f.mood].label].filter(Boolean).join(" "), "날씨 좋은 순서로 보기", () => {
+    if (f.region) S.region = f.region;
+    if (f.mood) S.mood = f.mood;
+    S.all = false; $("q").value = ""; $("found").replaceChildren(); renderHome(true); $("listTitle").scrollIntoView({ block: "center" });
+  }));
+  const none = isDomestic(q) ? "해외 여행지만 볼 수 있어요." : "아직 없는 도시예요. 가까운 큰 도시나 나라 이름으로 찾아보세요.";
+  $("found").replaceChildren(...base, ...(base.length || (hasBackend && q.length > 1) ? [] : [el("p", { className: "note" }, none)]));
+  if (!hasBackend || q.length < 2 || hit.length || f) return;
   timer = setTimeout(async () => {
     let res = null;
     try { res = await getJson("api/places?q=" + encodeURIComponent(q)); } catch (e) {}
@@ -509,6 +519,12 @@ $("q").addEventListener("input", () => {
     $("found").replaceChildren(...base, ...extra, ...(base.length + extra.length ? [] : [el("p", { className: "note" }, res ? "찾는 도시가 없어요. 영어 이름으로도 찾아보세요." : "지금은 도시를 찾을 수 없어요. 잠시 뒤에 다시 해 주세요.")]));
   }, 350);
 });
+$("q").addEventListener("keydown", (e) => { // 자판의 '검색'을 누르면 맨 위 결과를 연다. 한글 조합 중의 Enter는 넘긴다
+  if (e.key !== "Enter" || e.isComposing) return;
+  const first = $("found").querySelector("button");
+  if (first) { $("q").blur(); first.click(); }
+});
+$("q").addEventListener("focus", () => { if (innerWidth < 720) scrollTo({ top: $("q").getBoundingClientRect().top + scrollY - 16 }); });
 async function openPlace(r, btn) {
   const small = btn.querySelector("small");
   small.textContent = "예보를 불러오는 중…";

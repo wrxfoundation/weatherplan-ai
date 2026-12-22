@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { aggregate, addDays, bestMonths, climateAt, dayScore, packing, tripDays, tripScore } from "../src/core.mjs";
+import { aggregate, addDays, bestMonths, climateAt, dayScore, findFilter, findPlaces, isDomestic, packing, tripDays, tripScore } from "../src/core.mjs";
 import { DESTINATIONS } from "../src/destinations.mjs";
 import { buildPart, PARTS, PART_SIZE } from "../src/digest.mjs";
 
@@ -91,4 +91,28 @@ test("원본은 한 번에 한 건만 부르고, 503은 다시 해 본다", asyn
   assert.deepEqual(p.missing, []);
   const bad = await buildPart(1, { fetchImpl: async () => ({ ok: false, status: 500 }), retryMs: 1 });
   assert.equal(bad.missing.length, PART_SIZE);
+});
+
+const CITIES = DESTINATIONS.filter((d) => d.region !== "ref");
+const ids = (q) => findPlaces(CITIES, q).map((x) => x.p.id);
+test("도시 찾기: 사람들이 실제로 치는 말", () => {
+  const first = { 오사카: "KIX", osaka: "KIX", 푸켓: "HKT", 호치민: "SGN", 싱가폴: "SIN", 타이페이: "TPE", 하와이: "HNL", 홋카이도: "CTS", 북경: "PEK", LA: "LAX", 라스베가스: "LAS", 벤쿠버: "YVR",
+    오사까: "KIX", 후쿠오까: "FUK", 방콬: "BKK", ㅇㅅㅋ: "KIX", ㄷㄴ: "DAD", "다낭 날씨": "DAD", "오사카 여행": "KIX", LA여행: "LAX", "12월 도쿄": "NRT", "Bangkok weather": "BKK", HND: "NRT", 우붓: "DPS", "발리 우붓": "DPS",
+    다낭리조트: "DAD", 괌태교여행: "GUM", 포루투갈: "LIS", 바로셀로나: "BCN", 쿠알라룸프르: "KUL" };
+  for (const q in first) assert.equal(ids(q)[0], first[q], q);
+  for (let i = 1; i <= 3; i++) for (const d of CITIES) assert.ok(ids(d.name.slice(0, i)).includes(d.id), d.name.slice(0, i));
+  assert.equal(ids("옷")[0], "KIX"); // '오사'를 치는 중간
+  assert.deepEqual(ids("일본").sort(), ["CTS", "FUK", "KIX", "NGO", "NRT", "OKA"]);
+  assert.deepEqual(ids("일본여행").sort(), ids("일본").sort());
+  assert.ok(ids("미국").includes("JFK") && ids("터키").includes("IST"));
+});
+test("도시 찾기: 대신 보여 주는 곳은 밝히고, 없는 곳은 없다고 한다", () => {
+  assert.deepEqual(findPlaces(CITIES, "교토").map((x) => [x.p.id, x.near]), [["KIX", "교토"]]);
+  for (const q of ["바르샤바", "카이로", "비엔나", "마드리드", "가오슝", "시애틀", "퍼스", "제주", "서울", "asdf", "ㅋㅋㅋ", "", " "]) assert.deepEqual(ids(q), [], q);
+  assert.ok(isDomestic("제주도 여행") && !isDomestic("제네바"));
+  assert.equal(findFilter("유럽 여행").region, "eu");
+  assert.equal(findFilter("따뜻한 곳").mood, "warm");
+  assert.equal(findFilter("눈").mood, "snow");
+  assert.equal(findFilter("비 안오는 곳").mood, "any");
+  assert.equal(findFilter("카이로"), null);
 });

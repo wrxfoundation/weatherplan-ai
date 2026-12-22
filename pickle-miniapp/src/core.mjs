@@ -149,3 +149,68 @@ export function packing(days) {
   if (hi >= 26) out.push("선크림·모자");
   return out;
 }
+
+/* ---- 도시 찾기 ---- */
+const CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ", JUNG = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ";
+const JONG = ["", ..."ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ"];
+const syl = (c) => { const k = c.charCodeAt(0) - 0xac00; return k >= 0 && k < 11172 ? [CHO[Math.floor(k / 588)], JUNG[Math.floor(k / 28) % 21], JONG[k % 28]] : [c]; };
+const jamo = (s) => [...s].map((c) => syl(c).join("")).join(""); // 한글을 치는 중간('옷'→'오사')에도 결과가 끊기지 않게 풀어서 견준다
+const initials = (s) => [...s].map((c) => syl(c)[0]).join("");
+const LOOSE = { ㄲ: "ㄱ", ㅋ: "ㄱ", ㄸ: "ㄷ", ㅌ: "ㄷ", ㅃ: "ㅂ", ㅍ: "ㅂ", ㅆ: "ㅅ", ㅉ: "ㅈ", ㅊ: "ㅈ", ㅐ: "ㅔ", ㅒ: "ㅖ", ㅙ: "ㅚ", ㅞ: "ㅚ" };
+const loose = (s) => [...jamo(s)].map((c) => LOOSE[c] || c).join(""); // 푸켓=푸껫, 벤쿠버=밴쿠버
+const plain = (s) => s.toLowerCase().replace(/[\s·.,?!]/g, "");
+function typo(a, b) { // 자모로 풀어 몇 번 고쳐야 같아지는지. 짧은 이름은 엉뚱한 도시와 섞이므로 더 엄하게 본다
+  a = loose(a); b = loose(b);
+  const max = b.length >= 9 ? 2 : b.length >= 5 ? 1 : 0;
+  if (!max || Math.abs(a.length - b.length) > max) return false;
+  let row = [...Array(b.length + 1).keys()];
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    row = next;
+  }
+  return row[b.length] <= max;
+}
+const EXTRA = /(신혼여행|자유여행|가족여행|여행지|여행|날씨|기온|항공권|휴가|관광)$/;
+function trimQuery(q) {
+  let s = plain(q).replace(/^\d{1,2}월(에|의)?/, "");
+  while (EXTRA.test(s) && s.replace(EXTRA, "")) s = s.replace(EXTRA, "");
+  return s;
+}
+// 결과는 [{ p, near }]. near는 앱에 없는 곳이라 가까운 도시로 대신할 때 그 이름이다.
+export function findPlaces(list, query) {
+  const one = (q) => {
+    if (!q) return [];
+    const cho = q.length > 1 && [...q].every((c) => CHO.includes(c)), jq = jamo(q), lq = loose(q), out = [];
+    for (const p of list) {
+      const names = [plain(p.name), ...p.name.split(" ").slice(1), ...p.aka], lands = [p.country, ...p.land];
+      const near = p.near.find((x) => jamo(x).startsWith(jq) && q.length > 1);
+      const rank = cho ? (names.some((x) => initials(x).startsWith(q)) ? 1 : initials(p.country).startsWith(q) ? 3 : 0)
+        : names.includes(q) || p.id.toLowerCase() === q ? 1
+        : names.some((x) => jamo(x).startsWith(jq)) ? 2
+        : lands.some((x) => jamo(x).startsWith(jq)) ? 3
+        : near ? 4
+        : q.length > 1 && /[가-힣]/.test(q) && names.some((x) => x.includes(q)) ? 5
+        : q.length > 1 && [...names, ...lands].some((x) => loose(x).startsWith(lq)) ? 6
+        : /[가-힣]/.test(q) && [...names, ...lands].some((x) => (x.length > 1 || x === "괌") && /[가-힣]/.test(x) && q.startsWith(x)) ? 7 // '다낭리조트'
+        : /[가-힣]/.test(q) && [...names, ...lands].some((x) => typo(q, x)) ? 8 : 0;
+      if (rank) out.push({ p, rank, near: rank === 4 ? near : "" });
+    }
+    // 6부터는 짐작이라, 더 확실한 결과가 있으면 버린다
+    const best = Math.min(...out.map((x) => x.rank));
+    return out.filter((x) => x.rank === best || x.rank < 6).sort((a, b) => a.rank - b.rank);
+  };
+  const whole = one(trimQuery(query));
+  if (whole.length) return whole;
+  const seen = new Set(); // '발리 우붓'처럼 여러 말을 쓴 경우
+  return query.trim().split(/\s+/).length < 2 ? [] : query.trim().split(/\s+/).map(trimQuery).filter((w) => w.length > 1).flatMap(one)
+    .filter((x) => !seen.has(x.p.id) && seen.add(x.p.id));
+}
+// '유럽', '따뜻한 곳'처럼 도시가 아니라 조건을 친 경우
+export function findFilter(query) {
+  const q = trimQuery(query);
+  const region = { 동남아: "sea", 동남아시아: "sea", 유럽: "eu", 중동: "eu", 미주: "am", 북미: "am", 중화권: "cn", 태평양: "pac", 남태평양: "pac", 오세아니아: "pac", 가까운곳: "near", 가까운: "near", 단거리: "near" }[q];
+  const mood = /^눈(오는|내리는|구경|$)|설경|겨울왕국/.test(q) ? "snow" : /^(따뜻|따듯|더운)/.test(q) ? "warm" : /^(선선|시원|서늘)/.test(q) ? "cool" : /^(맑은|맑음|비(안|없|가?안))/.test(q) ? "any" : "";
+  return region || mood ? { region, mood } : null;
+}
+export const isDomestic = (query) => /^(한국|국내|대한민국|서울|제주|부산|강릉|속초|여수|경주|전주|인천|대구|대전|광주|울산|icn|gmp|cju|jeju|seoul)/.test(trimQuery(query));

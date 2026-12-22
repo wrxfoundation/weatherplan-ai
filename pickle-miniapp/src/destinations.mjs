@@ -59,6 +59,27 @@ const ROWS = [
   ["KEF", "레이캬비크", "아이슬란드", "eu", 64.1466, -21.9426, "Atlantic/Reykjavik", 18, 1],
 ];
 
+// 찾기용 다른 이름. aka는 같은 곳을 부르는 말, near는 100km 안팎이라 그 도시 예보로 대신 보여 주는 곳.
+const AKA = {
+  NRT: ["tokyo 동경 하네다 나리타 hnd", "요코하마 하코네 가마쿠라 디즈니랜드"], KIX: ["osaka 간사이 유니버설 usj", "교토 고베 나라 kyoto kobe"],
+  FUK: ["fukuoka 하카타", "유후인 벳푸 규슈 큐슈 구마모토 기타큐슈"], CTS: ["sapporo 홋카이도 북해도 hokkaido", "오타루 비에이 노보리베츠"],
+  OKA: ["okinawa 나하 naha", ""], NGO: ["nagoya", ""], TPE: ["taipei 타이완 taiwan 대북", "지우펀 예류"], HKG: ["hongkong", ""], MFM: ["macau macao", ""],
+  PVG: ["shanghai 상해", "쑤저우 항저우"], TAO: ["qingdao 청도", ""], PEK: ["beijing 북경", "만리장성"], SYX: ["sanya hainan 해남도 산야", ""], UBN: ["ulaanbaatar 몽고 울란바타르", "테를지"],
+  DAD: ["danang", "호이안"], CXR: ["nhatrang 나짱 냐짱 깜라인", ""], PQC: ["phuquoc 푸꾸억 푸쿠옥", ""], HAN: ["hanoi", "하롱베이 닌빈"], SGN: ["hochiminh saigon 호치민 사이공", ""], DLI: ["dalat 달랏", ""],
+  BKK: ["bangkok", "파타야 아유타야 pattaya"], CNX: ["chiangmai", "치앙라이"], HKT: ["phuket 푸켓 푸껫", "피피섬 카오락 끄라비"],
+  CEB: ["cebu 막탄", "보홀 bohol"], KLO: ["boracay 칼리보", ""], MNL: ["manila", "클락 따가이따이"], BKI: ["kotakinabalu", ""], KUL: ["kualalumpur", "말라카"], SIN: ["singapore 싱가폴", "조호르바루 바탐"],
+  DPS: ["bali 덴파사르", "우붓 꾸따 스미냑 길리"], MLE: ["maldives", ""], GUM: ["guam", ""], SPN: ["saipan", ""], HNL: ["hawaii honolulu 하와이 와이키키 오아후", ""],
+  SYD: ["sydney", "블루마운틴"], BNE: ["brisbane", "골드코스트"], MEL: ["melbourne 멜번", ""], AKL: ["auckland", ""],
+  LAX: ["losangeles la 엘에이 로스엔젤레스 로스앤젤리스", "애너하임 산타모니카"], SFO: ["sanfrancisco sf", "나파밸리"], LAS: ["lasvegas 라스베가스", ""], JFK: ["newyork nyc ny 맨해튼", ""],
+  YVR: ["vancouver", "휘슬러"], CUN: ["cancun", ""], CDG: ["paris", "베르사유 디즈니랜드파리"], LHR: ["london", ""], FCO: ["rome 바티칸", ""], BCN: ["barcelona", ""], PRG: ["prague", ""], BUD: ["budapest", ""],
+  ZRH: ["zurich 쮜리히", "루체른"], LIS: ["lisbon", "신트라"], IST: ["istanbul", ""], DXB: ["dubai", "아부다비"], KEF: ["reykjavik", ""],
+};
+const COUNTRY = { 일본: "japan", 대만: "taiwan", 중국: "china", 몽골: "mongolia", 베트남: "vietnam 월남", 태국: "thailand 타이", 필리핀: "philippines", 말레이시아: "malaysia", 인도네시아: "indonesia",
+  미국: "usa us 아메리카", 호주: "australia 오스트레일리아", 뉴질랜드: "newzealand", 캐나다: "canada", 멕시코: "mexico", 프랑스: "france", 영국: "uk england 잉글랜드", 이탈리아: "italy 이태리",
+  스페인: "spain", 체코: "czech", 헝가리: "hungary", 스위스: "switzerland swiss", 포르투갈: "portugal", 튀르키예: "turkey turkiye 터키", 아랍에미리트: "uae 에미리트", 아이슬란드: "iceland" };
+const words = (s) => (s ? s.split(" ") : []);
+
 export const DESTINATIONS = ROWS.map(([id, name, country, region, lat, lon, tz, hours, via]) => ({
   id, name, country, region, lat, lon, tz, hours, via,
+  aka: words((AKA[id] || [])[0]), near: words((AKA[id] || [])[1]), land: words(COUNTRY[country]),
 }));
