@@ -114,7 +114,7 @@ svg.i{width:1em;height:1em;flex:none;display:block}
 .bag{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin-top:10px}
 .bag li{border:1px solid var(--line);border-radius:6px;padding:7px 11px;font-size:14px}
 .cta{display:block;width:100%;background:var(--sign);color:var(--sign-ink);font-weight:800;text-align:center;text-decoration:none;border-radius:10px;padding:15px;margin-top:28px}
-.ghost{display:block;width:100%;min-height:50px;text-align:center;font-weight:700;border:1px solid var(--line);border-radius:10px;margin-top:10px}
+.ghost{display:block;width:100%;min-height:50px;padding:12px;color:inherit;text-decoration:none;text-align:center;font-weight:700;border:1px solid var(--line);border-radius:10px;margin-top:10px}
 
 .install{background:var(--panel);border-radius:12px;padding:18px;margin-top:28px}
 .install h3{font-size:17px;font-weight:800}
@@ -166,61 +166,116 @@ footer a{color:inherit}
 <main class="wrap" id="city" hidden></main>
 
 <!-- 피클은 HTML 원본에 처음부터 적힌 prompt: 링크만 알아본다. 그래서 도시마다 미리 적어 두고 하나만 꺼내 보인다. -->
-<div hidden id="prompts"><a data-p="NRT" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 도쿄 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 도쿄 일정 부탁하기</a>
-<a data-p="KIX" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 오사카 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 오사카 일정 부탁하기</a>
-<a data-p="FUK" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 후쿠오카 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 후쿠오카 일정 부탁하기</a>
-<a data-p="CTS" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 삿포로 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 삿포로 일정 부탁하기</a>
-<a data-p="OKA" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 오키나와 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 오키나와 일정 부탁하기</a>
-<a data-p="NGO" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 나고야 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 나고야 일정 부탁하기</a>
-<a data-p="TPE" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 타이베이 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 타이베이 일정 부탁하기</a>
-<a data-p="HKG" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 홍콩 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 홍콩 일정 부탁하기</a>
-<a data-p="MFM" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 마카오 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 마카오 일정 부탁하기</a>
-<a data-p="PVG" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 상하이 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 상하이 일정 부탁하기</a>
-<a data-p="TAO" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 칭다오 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 칭다오 일정 부탁하기</a>
-<a data-p="PEK" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 베이징 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 베이징 일정 부탁하기</a>
-<a data-p="SYX" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 하이난 싼야 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 하이난 싼야 일정 부탁하기</a>
-<a data-p="UBN" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 울란바토르 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 울란바토르 일정 부탁하기</a>
-<a data-p="DAD" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 다낭 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 다낭 일정 부탁하기</a>
-<a data-p="CXR" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 나트랑 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 나트랑 일정 부탁하기</a>
-<a data-p="PQC" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 푸꾸옥 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 푸꾸옥 일정 부탁하기</a>
-<a data-p="HAN" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 하노이 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 하노이 일정 부탁하기</a>
-<a data-p="SGN" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 호찌민 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 호찌민 일정 부탁하기</a>
-<a data-p="DLI" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 달랏 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 달랏 일정 부탁하기</a>
-<a data-p="BKK" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 방콕 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 방콕 일정 부탁하기</a>
-<a data-p="CNX" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 치앙마이 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 치앙마이 일정 부탁하기</a>
-<a data-p="HKT" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 푸껫 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 푸껫 일정 부탁하기</a>
-<a data-p="CEB" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 세부 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 세부 일정 부탁하기</a>
-<a data-p="KLO" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 보라카이 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 보라카이 일정 부탁하기</a>
-<a data-p="MNL" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 마닐라 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 마닐라 일정 부탁하기</a>
-<a data-p="BKI" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 코타키나발루 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 코타키나발루 일정 부탁하기</a>
-<a data-p="KUL" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 쿠알라룸푸르 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 쿠알라룸푸르 일정 부탁하기</a>
-<a data-p="SIN" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 싱가포르 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 싱가포르 일정 부탁하기</a>
-<a data-p="DPS" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 발리 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 발리 일정 부탁하기</a>
-<a data-p="MLE" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 몰디브 말레 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 몰디브 말레 일정 부탁하기</a>
-<a data-p="GUM" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 괌 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 괌 일정 부탁하기</a>
-<a data-p="SPN" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 사이판 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 사이판 일정 부탁하기</a>
-<a data-p="HNL" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 호놀룰루 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 호놀룰루 일정 부탁하기</a>
-<a data-p="SYD" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 시드니 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 시드니 일정 부탁하기</a>
-<a data-p="BNE" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 브리즈번 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 브리즈번 일정 부탁하기</a>
-<a data-p="MEL" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 멜버른 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 멜버른 일정 부탁하기</a>
-<a data-p="AKL" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 오클랜드 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 오클랜드 일정 부탁하기</a>
-<a data-p="LAX" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 로스앤젤레스 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 로스앤젤레스 일정 부탁하기</a>
-<a data-p="SFO" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 샌프란시스코 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 샌프란시스코 일정 부탁하기</a>
-<a data-p="LAS" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 라스베이거스 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 라스베이거스 일정 부탁하기</a>
-<a data-p="JFK" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 뉴욕 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 뉴욕 일정 부탁하기</a>
-<a data-p="YVR" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 밴쿠버 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 밴쿠버 일정 부탁하기</a>
-<a data-p="CUN" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 칸쿤 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 칸쿤 일정 부탁하기</a>
-<a data-p="CDG" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 파리 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 파리 일정 부탁하기</a>
-<a data-p="LHR" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 런던 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 런던 일정 부탁하기</a>
-<a data-p="FCO" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 로마 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 로마 일정 부탁하기</a>
-<a data-p="BCN" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 바르셀로나 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 바르셀로나 일정 부탁하기</a>
-<a data-p="PRG" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 프라하 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 프라하 일정 부탁하기</a>
-<a data-p="BUD" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 부다페스트 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 부다페스트 일정 부탁하기</a>
-<a data-p="ZRH" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 취리히 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 취리히 일정 부탁하기</a>
-<a data-p="LIS" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 리스본 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 리스본 일정 부탁하기</a>
-<a data-p="IST" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 이스탄불 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 이스탄불 일정 부탁하기</a>
-<a data-p="DXB" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 두바이 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 두바이 일정 부탁하기</a>
-<a data-p="KEF" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 레이캬비크 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 레이캬비크 일정 부탁하기</a></div>
+<div hidden id="prompts"><a data-p="NRT" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 도쿄 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 도쿄 실제 예보 물어보기</a>
+<a data-p="NRT" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 도쿄 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 도쿄 일정 부탁하기</a>
+<a data-p="KIX" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 오사카 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 오사카 실제 예보 물어보기</a>
+<a data-p="KIX" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 오사카 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 오사카 일정 부탁하기</a>
+<a data-p="FUK" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 후쿠오카 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 후쿠오카 실제 예보 물어보기</a>
+<a data-p="FUK" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 후쿠오카 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 후쿠오카 일정 부탁하기</a>
+<a data-p="CTS" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 삿포로 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 삿포로 실제 예보 물어보기</a>
+<a data-p="CTS" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 삿포로 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 삿포로 일정 부탁하기</a>
+<a data-p="OKA" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 오키나와 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 오키나와 실제 예보 물어보기</a>
+<a data-p="OKA" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 오키나와 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 오키나와 일정 부탁하기</a>
+<a data-p="NGO" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 나고야 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 나고야 실제 예보 물어보기</a>
+<a data-p="NGO" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 나고야 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 나고야 일정 부탁하기</a>
+<a data-p="TPE" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 타이베이 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 타이베이 실제 예보 물어보기</a>
+<a data-p="TPE" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 타이베이 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 타이베이 일정 부탁하기</a>
+<a data-p="HKG" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 홍콩 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 홍콩 실제 예보 물어보기</a>
+<a data-p="HKG" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 홍콩 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 홍콩 일정 부탁하기</a>
+<a data-p="MFM" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 마카오 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 마카오 실제 예보 물어보기</a>
+<a data-p="MFM" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 마카오 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 마카오 일정 부탁하기</a>
+<a data-p="PVG" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 상하이 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 상하이 실제 예보 물어보기</a>
+<a data-p="PVG" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 상하이 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 상하이 일정 부탁하기</a>
+<a data-p="TAO" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 칭다오 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 칭다오 실제 예보 물어보기</a>
+<a data-p="TAO" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 칭다오 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 칭다오 일정 부탁하기</a>
+<a data-p="PEK" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 베이징 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 베이징 실제 예보 물어보기</a>
+<a data-p="PEK" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 베이징 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 베이징 일정 부탁하기</a>
+<a data-p="SYX" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 하이난 싼야 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 하이난 싼야 실제 예보 물어보기</a>
+<a data-p="SYX" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 하이난 싼야 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 하이난 싼야 일정 부탁하기</a>
+<a data-p="UBN" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 울란바토르 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 울란바토르 실제 예보 물어보기</a>
+<a data-p="UBN" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 울란바토르 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 울란바토르 일정 부탁하기</a>
+<a data-p="DAD" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 다낭 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 다낭 실제 예보 물어보기</a>
+<a data-p="DAD" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 다낭 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 다낭 일정 부탁하기</a>
+<a data-p="CXR" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 나트랑 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 나트랑 실제 예보 물어보기</a>
+<a data-p="CXR" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 나트랑 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 나트랑 일정 부탁하기</a>
+<a data-p="PQC" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 푸꾸옥 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 푸꾸옥 실제 예보 물어보기</a>
+<a data-p="PQC" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 푸꾸옥 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 푸꾸옥 일정 부탁하기</a>
+<a data-p="HAN" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 하노이 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 하노이 실제 예보 물어보기</a>
+<a data-p="HAN" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 하노이 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 하노이 일정 부탁하기</a>
+<a data-p="SGN" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 호찌민 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 호찌민 실제 예보 물어보기</a>
+<a data-p="SGN" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 호찌민 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 호찌민 일정 부탁하기</a>
+<a data-p="DLI" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 달랏 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 달랏 실제 예보 물어보기</a>
+<a data-p="DLI" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 달랏 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 달랏 일정 부탁하기</a>
+<a data-p="BKK" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 방콕 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 방콕 실제 예보 물어보기</a>
+<a data-p="BKK" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 방콕 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 방콕 일정 부탁하기</a>
+<a data-p="CNX" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 치앙마이 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 치앙마이 실제 예보 물어보기</a>
+<a data-p="CNX" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 치앙마이 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 치앙마이 일정 부탁하기</a>
+<a data-p="HKT" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 푸껫 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 푸껫 실제 예보 물어보기</a>
+<a data-p="HKT" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 푸껫 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 푸껫 일정 부탁하기</a>
+<a data-p="CEB" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 세부 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 세부 실제 예보 물어보기</a>
+<a data-p="CEB" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 세부 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 세부 일정 부탁하기</a>
+<a data-p="KLO" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 보라카이 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 보라카이 실제 예보 물어보기</a>
+<a data-p="KLO" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 보라카이 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 보라카이 일정 부탁하기</a>
+<a data-p="MNL" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 마닐라 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 마닐라 실제 예보 물어보기</a>
+<a data-p="MNL" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 마닐라 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 마닐라 일정 부탁하기</a>
+<a data-p="BKI" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 코타키나발루 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 코타키나발루 실제 예보 물어보기</a>
+<a data-p="BKI" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 코타키나발루 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 코타키나발루 일정 부탁하기</a>
+<a data-p="KUL" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 쿠알라룸푸르 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 쿠알라룸푸르 실제 예보 물어보기</a>
+<a data-p="KUL" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 쿠알라룸푸르 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 쿠알라룸푸르 일정 부탁하기</a>
+<a data-p="SIN" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 싱가포르 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 싱가포르 실제 예보 물어보기</a>
+<a data-p="SIN" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 싱가포르 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 싱가포르 일정 부탁하기</a>
+<a data-p="DPS" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 발리 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 발리 실제 예보 물어보기</a>
+<a data-p="DPS" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 발리 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 발리 일정 부탁하기</a>
+<a data-p="MLE" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 몰디브 말레 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 몰디브 말레 실제 예보 물어보기</a>
+<a data-p="MLE" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 몰디브 말레 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 몰디브 말레 일정 부탁하기</a>
+<a data-p="GUM" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 괌 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 괌 실제 예보 물어보기</a>
+<a data-p="GUM" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 괌 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 괌 일정 부탁하기</a>
+<a data-p="SPN" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 사이판 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 사이판 실제 예보 물어보기</a>
+<a data-p="SPN" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 사이판 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 사이판 일정 부탁하기</a>
+<a data-p="HNL" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 호놀룰루 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 호놀룰루 실제 예보 물어보기</a>
+<a data-p="HNL" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 호놀룰루 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 호놀룰루 일정 부탁하기</a>
+<a data-p="SYD" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 시드니 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 시드니 실제 예보 물어보기</a>
+<a data-p="SYD" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 시드니 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 시드니 일정 부탁하기</a>
+<a data-p="BNE" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 브리즈번 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 브리즈번 실제 예보 물어보기</a>
+<a data-p="BNE" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 브리즈번 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 브리즈번 일정 부탁하기</a>
+<a data-p="MEL" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 멜버른 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 멜버른 실제 예보 물어보기</a>
+<a data-p="MEL" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 멜버른 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 멜버른 일정 부탁하기</a>
+<a data-p="AKL" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 오클랜드 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 오클랜드 실제 예보 물어보기</a>
+<a data-p="AKL" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 오클랜드 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 오클랜드 일정 부탁하기</a>
+<a data-p="LAX" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 로스앤젤레스 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 로스앤젤레스 실제 예보 물어보기</a>
+<a data-p="LAX" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 로스앤젤레스 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 로스앤젤레스 일정 부탁하기</a>
+<a data-p="SFO" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 샌프란시스코 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 샌프란시스코 실제 예보 물어보기</a>
+<a data-p="SFO" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 샌프란시스코 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 샌프란시스코 일정 부탁하기</a>
+<a data-p="LAS" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 라스베이거스 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 라스베이거스 실제 예보 물어보기</a>
+<a data-p="LAS" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 라스베이거스 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 라스베이거스 일정 부탁하기</a>
+<a data-p="JFK" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 뉴욕 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 뉴욕 실제 예보 물어보기</a>
+<a data-p="JFK" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 뉴욕 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 뉴욕 일정 부탁하기</a>
+<a data-p="YVR" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 밴쿠버 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 밴쿠버 실제 예보 물어보기</a>
+<a data-p="YVR" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 밴쿠버 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 밴쿠버 일정 부탁하기</a>
+<a data-p="CUN" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 칸쿤 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 칸쿤 실제 예보 물어보기</a>
+<a data-p="CUN" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 칸쿤 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 칸쿤 일정 부탁하기</a>
+<a data-p="CDG" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 파리 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 파리 실제 예보 물어보기</a>
+<a data-p="CDG" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 파리 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 파리 일정 부탁하기</a>
+<a data-p="LHR" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 런던 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 런던 실제 예보 물어보기</a>
+<a data-p="LHR" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 런던 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 런던 일정 부탁하기</a>
+<a data-p="FCO" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 로마 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 로마 실제 예보 물어보기</a>
+<a data-p="FCO" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 로마 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 로마 일정 부탁하기</a>
+<a data-p="BCN" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 바르셀로나 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 바르셀로나 실제 예보 물어보기</a>
+<a data-p="BCN" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 바르셀로나 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 바르셀로나 일정 부탁하기</a>
+<a data-p="PRG" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 프라하 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 프라하 실제 예보 물어보기</a>
+<a data-p="PRG" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 프라하 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 프라하 일정 부탁하기</a>
+<a data-p="BUD" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 부다페스트 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 부다페스트 실제 예보 물어보기</a>
+<a data-p="BUD" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 부다페스트 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 부다페스트 일정 부탁하기</a>
+<a data-p="ZRH" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 취리히 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 취리히 실제 예보 물어보기</a>
+<a data-p="ZRH" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 취리히 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 취리히 일정 부탁하기</a>
+<a data-p="LIS" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 리스본 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 리스본 실제 예보 물어보기</a>
+<a data-p="LIS" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 리스본 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 리스본 일정 부탁하기</a>
+<a data-p="IST" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 이스탄불 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 이스탄불 실제 예보 물어보기</a>
+<a data-p="IST" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 이스탄불 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 이스탄불 일정 부탁하기</a>
+<a data-p="DXB" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 두바이 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 두바이 실제 예보 물어보기</a>
+<a data-p="DXB" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 두바이 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 두바이 일정 부탁하기</a>
+<a data-p="KEF" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 레이캬비크 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 레이캬비크 실제 예보 물어보기</a>
+<a data-p="KEF" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 레이캬비크 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 레이캬비크 일정 부탁하기</a></div>
 
 <footer class="wrap">
   <p>관측·예보 <a href="https://worldweatherlive.io/?lang=ko">WorldWeather Live</a> (서비스 웰비안랩스, 데이터 케이웨더). 수치예보 원자료는 AWS Open Data의 Open-Meteo(CC BY 4.0)이며 웰비안랩스가 재가공했습니다. 평년값은 NASA POWER 2015–2024년 자료로, 섬과 산지는 실제와 몇 도 다를 수 있습니다.</p>
@@ -302,7 +357,7 @@ function aggregate(fc, tz) {
 }
 
 const MOODS = {
-  any: { label: "맑으면 다 좋아", lo: 17, hi: 31 },
+  any: { label: "맑으면 OK", lo: 17, hi: 31 },
   warm: { label: "따뜻하게", lo: 26, hi: 33 },
   cool: { label: "선선하게", lo: 11, hi: 22 },
   snow: { label: "눈 보러", lo: -12, hi: 2 },
@@ -322,7 +377,16 @@ function dayScore(d, mood) {
   return clamp(Math.round(s), 0, 100);
 }
 
-// 여행 날짜마다 예보가 있으면 예보, 없으면 그 달 평년값
+// 월평균을 그 달 한가운데 값으로 보고 날짜 사이를 이어, 월초와 월말을 구분한다
+function climateAt(climate, date) {
+  const [y, m, d] = date.split("-").map(Number);
+  const len = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const f = (d - 0.5) / len - 0.5;
+  const a = climate[m - 1], b = climate[(m - 1 + (f < 0 ? 11 : 1)) % 12], w = Math.abs(f);
+  return a.map((v, i) => Math.round(v * (1 - w) + b[i] * w));
+}
+
+// 여행 날짜마다 예보가 있으면 예보, 없으면 그 무렵 평년값
 // climate: 12달 × [평균최저, 평균최고, 비 온 날 비율%]
 function tripDays(entry, climate, start, nights) {
   const out = [];
@@ -332,7 +396,7 @@ function tripDays(entry, climate, start, nights) {
     const x = k >= 0 && entry.x[k];
     if (x) out.push({ date, lead: k, min: x[0], max: x[1], mm: x[2], c: x[3], wet: x[4], share: x[5] });
     else if (climate) {
-      const [min, max, p] = climate[+date.slice(5, 7) - 1];
+      const [min, max, p] = climateAt(climate, date);
       out.push({ date, clim: true, min, max, p });
     }
   }
@@ -410,7 +474,8 @@ const init = window.initialData && typeof window.initialData === "object" ? wind
 // 우리 웹 주소가 아니면 피클 안으로 본다. 스토어판처럼 백엔드(app.py)가 없을 수도 있다.
 const inPickle = !/(^|\.)(vercel\.app|kweather\.co\.kr)$|^localhost$/.test(location.hostname);
 const hasBackend = inPickle && !!(init && init.backend);
-const S = { data: Object.assign({}, SNAPSHOT), start: "", nights: 3, mood: "any", region: "all", all: false, open: null };
+const SNAPSHOT_DAYS = 4; // 앱에 담긴 예보가 이보다 오래되면 버리고 평년값을 쓴다
+const S = { data: {}, start: "", nights: 3, mood: "any", region: "all", all: false, open: null };
 
 function take(d) { // 도시마다 더 새로운 예보만 받아들인다
   for (const id in d || {}) if (d[id] && d[id].x && (!S.data[id] || d[id].t >= S.data[id].t)) S.data[id] = d[id];
@@ -430,6 +495,7 @@ function take(d) { // 도시마다 더 새로운 예보만 받아들인다
   if (Object.hasOwn(MOODS, q.get("m") || "")) S.mood = q.get("m");
   const c = DEST.find((p) => p.id === q.get("c") && p.region !== "ref");
   if (c) S.open = c;
+  for (const id in SNAPSHOT) if (Date.now() / 1000 - SNAPSHOT[id].t < SNAPSHOT_DAYS * 86400) S.data[id] = SNAPSHOT[id];
   if (init) take(init.d);
 })();
 
@@ -488,7 +554,8 @@ function renderStatus(list) {
   const clim = list.reduce((a, r) => a + r.days.filter((d) => d.clim).length, 0);
   const total = list.reduce((a, r) => a + r.days.length, 0);
   let msg;
-  if (clim === total) msg = "예보가 나오는 15일보다 먼 날짜라, 최근 10년 평년 날씨로 골랐어요. 출발이 가까워지면 실제 예보로 바뀝니다.";
+  if (clim === total && inPickle && !hasBackend) msg = "최근 10년 평년 날씨로 고른 순서예요. 실제 예보는 도시를 눌러 피클에게 물어보세요.";
+  else if (clim === total) msg = "예보가 나오는 15일보다 먼 날짜라, 최근 10년 평년 날씨로 골랐어요. 출발이 가까워지면 실제 예보로 바뀝니다.";
   else {
     const c = seoul(Math.max(...list.map((r) => (S.data[r.p.id] || { t: 0 }).t)));
     msg = md(c.date) + " " + c.time + " 예보 기준" + (clim ? " · 점선은 아직 예보가 없어 평년 날씨로 채운 날" : "");
@@ -506,7 +573,7 @@ function verdict(p, days, s) {
   const vs = Math.abs(diff) < 2 ? "서울과 기온이 비슷해요." : "낮에는 서울보다 " + Math.abs(diff) + "° " + (diff > 0 ? "따뜻해요." : "추워요.");
   return el("div", { className: "verdict" },
     el("h3", null, md(S.start) + "부터 " + S.nights + "박, " + me),
-    el("p", null, rainText(days) + ", 기온 " + lo + "°에서 " + hi + "°. " + vs));
+    el("p", null, (days.every((d) => d.clim) ? "최근 10년 평년값으로 " : "") + rainText(days) + ", 기온 " + lo + "°에서 " + hi + "°. " + vs));
 }
 
 function fortnight(entry) {
@@ -565,12 +632,13 @@ function renderCity() {
     fortnight(entry), year(p),
   ];
   if (inPickle) {
-    const a = document.querySelector('[data-p="' + p.id + '"]') || [...$("city").querySelectorAll("[data-p]")][0];
-    if (a && a.dataset.p === p.id) { a.className = "cta"; a.onclick = () => remember(p, days); kids.push(a); }
+    // 예보를 직접 못 받는 스토어판에서는 '실제 예보 물어보기'를 먼저 보인다
+    const links = [...document.querySelectorAll('[data-p="' + p.id + '"]')].filter((a) => a.dataset.k === "plan" || !entry);
+    links.forEach((a, i) => { a.className = i ? "ghost" : "cta"; a.onclick = () => remember(p, days); kids.push(a); });
   } else if (navigator.share && !p.entry) {
     kids.push(el("button", { type: "button", className: "ghost", on: () => share(p, days) }, "일행에게 날씨 보내기"));
   }
-  for (const a of $("city").querySelectorAll("[data-p]")) if (a.dataset.p !== p.id) $("prompts").append(a);
+  for (const a of $("city").querySelectorAll("[data-p]")) if (!kids.includes(a)) $("prompts").append(a);
   $("city").replaceChildren(...kids.filter(Boolean));
 }
 
@@ -646,7 +714,7 @@ async function refresh() {
   if (got) S.open ? renderCity() : renderHome();
 }
 
-for (const k in MOODS) $("moods").append(el("button", { type: "button", "data-v": k, on: () => { S.mood = k; S.all = false; renderHome(true); } }, k === "any" ? "맑으면 OK" : MOODS[k].label));
+for (const k in MOODS) $("moods").append(el("button", { type: "button", "data-v": k, on: () => { S.mood = k; S.all = false; renderHome(true); } }, MOODS[k].label));
 for (const [k, label] of REGIONS) $("regions").append(el("button", { type: "button", "data-v": k, on: () => { S.region = k; S.all = false; renderHome(true); } }, label));
 $("date").addEventListener("change", (e) => { if (e.target.value && e.target.value >= today()) S.start = e.target.value; renderHome(true); });
 $("date").addEventListener("click", (e) => { try { e.target.showPicker(); } catch (x) {} });

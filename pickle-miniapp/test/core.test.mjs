@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { aggregate, addDays, bestMonths, dayScore, packing, tripDays, tripScore } from "../src/core.mjs";
+import { aggregate, addDays, bestMonths, climateAt, dayScore, packing, tripDays, tripScore } from "../src/core.mjs";
 import { DESTINATIONS } from "../src/destinations.mjs";
 import { buildPart, PARTS, PART_SIZE } from "../src/digest.mjs";
 
@@ -37,6 +37,13 @@ test("예보 밖 날짜는 평년값으로 채운다", () => {
   assert.equal(d.length, 3);
   assert.deepEqual(d.map((x) => !!x.clim), [false, true, true]);
   assert.ok(tripDays(null, climate.DAD, "2027-05-01", 3).every((x) => x.clim));
+});
+test("평년값은 날짜에 따라 이어진다", () => {
+  const c = Array.from({ length: 12 }, (_, i) => [i * 10, i * 10 + 5, 0]);
+  assert.equal(climateAt(c, "2027-06-15")[0], 50);
+  assert.ok(climateAt(c, "2027-06-01")[0] < 50 && climateAt(c, "2027-06-30")[0] > 50);
+  assert.ok(Math.abs(climateAt(c, "2027-06-30")[0] - climateAt(c, "2027-07-01")[0]) <= 1);
+  assert.deepEqual(climateAt(c, "2027-01-01"), [53, 58, 0]); // 12월과 1월 사이
 });
 test("취향에 따라 순위가 바뀐다", () => {
   const sun = { min: 20, max: 28, mm: 0, c: 0, wet: 0 }, rain = { min: 20, max: 28, mm: 20, c: 3, wet: 8 }, snow = { min: -8, max: -2, mm: 5, c: 4, wet: 6 };

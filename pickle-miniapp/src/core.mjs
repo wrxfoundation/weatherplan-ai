@@ -71,7 +71,7 @@ export function aggregate(fc, tz) {
 }
 
 export const MOODS = {
-  any: { label: "맑으면 다 좋아", lo: 17, hi: 31 },
+  any: { label: "맑으면 OK", lo: 17, hi: 31 },
   warm: { label: "따뜻하게", lo: 26, hi: 33 },
   cool: { label: "선선하게", lo: 11, hi: 22 },
   snow: { label: "눈 보러", lo: -12, hi: 2 },
@@ -91,7 +91,16 @@ export function dayScore(d, mood) {
   return clamp(Math.round(s), 0, 100);
 }
 
-// 여행 날짜마다 예보가 있으면 예보, 없으면 그 달 평년값
+// 월평균을 그 달 한가운데 값으로 보고 날짜 사이를 이어, 월초와 월말을 구분한다
+export function climateAt(climate, date) {
+  const [y, m, d] = date.split("-").map(Number);
+  const len = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const f = (d - 0.5) / len - 0.5;
+  const a = climate[m - 1], b = climate[(m - 1 + (f < 0 ? 11 : 1)) % 12], w = Math.abs(f);
+  return a.map((v, i) => Math.round(v * (1 - w) + b[i] * w));
+}
+
+// 여행 날짜마다 예보가 있으면 예보, 없으면 그 무렵 평년값
 // climate: 12달 × [평균최저, 평균최고, 비 온 날 비율%]
 export function tripDays(entry, climate, start, nights) {
   const out = [];
@@ -101,7 +110,7 @@ export function tripDays(entry, climate, start, nights) {
     const x = k >= 0 && entry.x[k];
     if (x) out.push({ date, lead: k, min: x[0], max: x[1], mm: x[2], c: x[3], wet: x[4], share: x[5] });
     else if (climate) {
-      const [min, max, p] = climate[+date.slice(5, 7) - 1];
+      const [min, max, p] = climateAt(climate, date);
       out.push({ date, clim: true, min, max, p });
     }
   }

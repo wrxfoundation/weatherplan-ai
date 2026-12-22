@@ -114,7 +114,7 @@ svg.i{width:1em;height:1em;flex:none;display:block}
 .bag{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin-top:10px}
 .bag li{border:1px solid var(--line);border-radius:6px;padding:7px 11px;font-size:14px}
 .cta{display:block;width:100%;background:var(--sign);color:var(--sign-ink);font-weight:800;text-align:center;text-decoration:none;border-radius:10px;padding:15px;margin-top:28px}
-.ghost{display:block;width:100%;min-height:50px;text-align:center;font-weight:700;border:1px solid var(--line);border-radius:10px;margin-top:10px}
+.ghost{display:block;width:100%;min-height:50px;padding:12px;color:inherit;text-decoration:none;text-align:center;font-weight:700;border:1px solid var(--line);border-radius:10px;margin-top:10px}
 
 .install{background:var(--panel);border-radius:12px;padding:18px;margin-top:28px}
 .install h3{font-size:17px;font-weight:800}
@@ -214,7 +214,8 @@ const init = window.initialData && typeof window.initialData === "object" ? wind
 // 우리 웹 주소가 아니면 피클 안으로 본다. 스토어판처럼 백엔드(app.py)가 없을 수도 있다.
 const inPickle = !/(^|\.)(vercel\.app|kweather\.co\.kr)$|^localhost$/.test(location.hostname);
 const hasBackend = inPickle && !!(init && init.backend);
-const S = { data: Object.assign({}, SNAPSHOT), start: "", nights: 3, mood: "any", region: "all", all: false, open: null };
+const SNAPSHOT_DAYS = 4; // 앱에 담긴 예보가 이보다 오래되면 버리고 평년값을 쓴다
+const S = { data: {}, start: "", nights: 3, mood: "any", region: "all", all: false, open: null };
 
 function take(d) { // 도시마다 더 새로운 예보만 받아들인다
   for (const id in d || {}) if (d[id] && d[id].x && (!S.data[id] || d[id].t >= S.data[id].t)) S.data[id] = d[id];
@@ -234,6 +235,7 @@ function take(d) { // 도시마다 더 새로운 예보만 받아들인다
   if (Object.hasOwn(MOODS, q.get("m") || "")) S.mood = q.get("m");
   const c = DEST.find((p) => p.id === q.get("c") && p.region !== "ref");
   if (c) S.open = c;
+  for (const id in SNAPSHOT) if (Date.now() / 1000 - SNAPSHOT[id].t < SNAPSHOT_DAYS * 86400) S.data[id] = SNAPSHOT[id];
   if (init) take(init.d);
 })();
 
@@ -292,7 +294,8 @@ function renderStatus(list) {
   const clim = list.reduce((a, r) => a + r.days.filter((d) => d.clim).length, 0);
   const total = list.reduce((a, r) => a + r.days.length, 0);
   let msg;
-  if (clim === total) msg = "예보가 나오는 15일보다 먼 날짜라, 최근 10년 평년 날씨로 골랐어요. 출발이 가까워지면 실제 예보로 바뀝니다.";
+  if (clim === total && inPickle && !hasBackend) msg = "최근 10년 평년 날씨로 고른 순서예요. 실제 예보는 도시를 눌러 피클에게 물어보세요.";
+  else if (clim === total) msg = "예보가 나오는 15일보다 먼 날짜라, 최근 10년 평년 날씨로 골랐어요. 출발이 가까워지면 실제 예보로 바뀝니다.";
   else {
     const c = seoul(Math.max(...list.map((r) => (S.data[r.p.id] || { t: 0 }).t)));
     msg = md(c.date) + " " + c.time + " 예보 기준" + (clim ? " · 점선은 아직 예보가 없어 평년 날씨로 채운 날" : "");
@@ -310,7 +313,7 @@ function verdict(p, days, s) {
   const vs = Math.abs(diff) < 2 ? "서울과 기온이 비슷해요." : "낮에는 서울보다 " + Math.abs(diff) + "° " + (diff > 0 ? "따뜻해요." : "추워요.");
   return el("div", { className: "verdict" },
     el("h3", null, md(S.start) + "부터 " + S.nights + "박, " + me),
-    el("p", null, rainText(days) + ", 기온 " + lo + "°에서 " + hi + "°. " + vs));
+    el("p", null, (days.every((d) => d.clim) ? "최근 10년 평년값으로 " : "") + rainText(days) + ", 기온 " + lo + "°에서 " + hi + "°. " + vs));
 }
 
 function fortnight(entry) {
@@ -369,12 +372,13 @@ function renderCity() {
     fortnight(entry), year(p),
   ];
   if (inPickle) {
-    const a = document.querySelector('[data-p="' + p.id + '"]') || [...$("city").querySelectorAll("[data-p]")][0];
-    if (a && a.dataset.p === p.id) { a.className = "cta"; a.onclick = () => remember(p, days); kids.push(a); }
+    // 예보를 직접 못 받는 스토어판에서는 '실제 예보 물어보기'를 먼저 보인다
+    const links = [...document.querySelectorAll('[data-p="' + p.id + '"]')].filter((a) => a.dataset.k === "plan" || !entry);
+    links.forEach((a, i) => { a.className = i ? "ghost" : "cta"; a.onclick = () => remember(p, days); kids.push(a); });
   } else if (navigator.share && !p.entry) {
     kids.push(el("button", { type: "button", className: "ghost", on: () => share(p, days) }, "일행에게 날씨 보내기"));
   }
-  for (const a of $("city").querySelectorAll("[data-p]")) if (a.dataset.p !== p.id) $("prompts").append(a);
+  for (const a of $("city").querySelectorAll("[data-p]")) if (!kids.includes(a)) $("prompts").append(a);
   $("city").replaceChildren(...kids.filter(Boolean));
 }
 
@@ -450,7 +454,7 @@ async function refresh() {
   if (got) S.open ? renderCity() : renderHome();
 }
 
-for (const k in MOODS) $("moods").append(el("button", { type: "button", "data-v": k, on: () => { S.mood = k; S.all = false; renderHome(true); } }, k === "any" ? "맑으면 OK" : MOODS[k].label));
+for (const k in MOODS) $("moods").append(el("button", { type: "button", "data-v": k, on: () => { S.mood = k; S.all = false; renderHome(true); } }, MOODS[k].label));
 for (const [k, label] of REGIONS) $("regions").append(el("button", { type: "button", "data-v": k, on: () => { S.region = k; S.all = false; renderHome(true); } }, label));
 $("date").addEventListener("change", (e) => { if (e.target.value && e.target.value >= today()) S.start = e.target.value; renderHome(true); });
 $("date").addEventListener("click", (e) => { try { e.target.showPicker(); } catch (x) {} });

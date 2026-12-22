@@ -6,7 +6,7 @@ import { DESTINATIONS } from "../src/destinations.mjs";
 import { buildPart, PARTS } from "../src/digest.mjs";
 
 const at = (p) => new URL(p, import.meta.url);
-const LIMIT = 115 * 1024; // 피클 안에서 올릴 수 있는 파일 크기
+const LIMIT = 115 * 1024; // 공식 한도는 20MB지만, 커뮤니티 스토어가 피클 안에서 받는 크기에 맞춘다
 
 if (process.argv.includes("--refresh")) {
   const all = {}, missing = [];
@@ -22,7 +22,8 @@ const read = (p) => readFileSync(at(p), "utf8");
 const core = read("../src/core.mjs").replace(/^export /gm, "");
 if (/^import /m.test(core)) throw new Error("core.mjs에는 import를 쓸 수 없습니다");
 const prompts = DESTINATIONS.filter((d) => d.region !== "ref").map((d) =>
-  `<a data-p="${d.id}" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 ${d.name} 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 ${d.name} 일정 부탁하기</a>`).join("\n");
+  `<a data-p="${d.id}" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 ${d.name} 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 ${d.name} 실제 예보 물어보기</a>
+<a data-p="${d.id}" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 ${d.name} 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 ${d.name} 일정 부탁하기</a>`).join("\n");
 const parts = {
   CORE: core, DEST: JSON.stringify(DESTINATIONS), CLIMATE: JSON.stringify(JSON.parse(read("../src/climate.json"))),
   SNAPSHOT: read("../src/snapshot.json").trim(), PARTS: String(PARTS), PROMPTS: prompts,
