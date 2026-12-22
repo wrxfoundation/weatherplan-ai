@@ -1,3 +1,4 @@
+import{ico,secIco}from'./icons.mjs';
 // 문서 본문 문법 → HTML. 문법 설명은 WRITING.md
 export const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const HANGUL=/[가-힣A-Za-z0-9]/;
@@ -32,7 +33,7 @@ export function render(doc,ctx){
     if(!l){i++;continue}
     let m;
     if((m=l.match(/^===\s*(.+?)\s*=*$/))){b++;if(!a)errs.push('=== 가 == 보다 먼저 나옴');const no=`${a}.${b}`;toc.push([2,no,m[1]]);html+=`<h3 id="s${no}"><a class="no" href="#toc" aria-label="목차로">${no}.</a> ${esc(m[1])}</h3>`;i++;continue}
-    if((m=l.match(/^==\s*(.+?)\s*=*$/))){closeSec();a++;b=0;toc.push([1,String(a),m[1]]);open=true;html+=`<section class="sec" id="s${a}"><h2><a class="no" href="#toc" aria-label="목차로">${a}.</a> <span>${esc(m[1])}</span><button class="fold" type="button" aria-expanded="true" aria-label="${esc(m[1])} 접기"></button></h2><div class="sb">`;i++;continue}
+    if((m=l.match(/^==\s*(.+?)\s*=*$/))){closeSec();a++;b=0;toc.push([1,String(a),m[1]]);open=true;html+=`<section class="sec" id="s${a}"><h2><a class="no" href="#toc" aria-label="목차로">${a}.</a> <span>${ico(secIco(m[1],lines.slice(i+1,(j=>j<0?lines.length:i+1+j)(lines.slice(i+1).findIndex(x=>/^==\s/.test(x.trim())))).join('\n')))}${esc(m[1])}</span><button class="fold" type="button" aria-expanded="true" aria-label="${esc(m[1])} 접기"></button></h2><div class="sb">`;i++;continue}
     if(!open)errs.push('첫 줄은 == 소제목이어야 함');
     if(l.startsWith('||')){const rows=[];while(i<lines.length&&lines[i].trim().startsWith('||')){rows.push(lines[i].trim().replace(/^\|\||\|\|$/g,'').split('||').map(s=>s.trim()));i++}
       if(rows.some(r=>r.length!==rows[0].length))errs.push('표의 칸 수가 줄마다 다름: '+rows[0].join('/'));text.push(rows.flat().join(' '));

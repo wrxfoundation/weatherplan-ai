@@ -3122,3 +3122,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - 12/22 날씨위키 기록 정정: 우리나라 최고기온을 양산 41.6℃(8/1)로 적었던 것 → 42.5℃(2026-08-02)로 고침. 기록표와 문서 숫자가 다르면 빌드가 멈추게 함.
 - 12/22 날씨위키 AI 인용 준비: 서우 「ai agent가 인용하거나 떠가는 방식 · 날씨 얘기면 우리 사이트로」 → 문서별 `.md` · `llms.txt` · 값 파일 · 인용 문구 · `/records` 쪽, 계획 `site/weather-wiki/CITATION.md`. 정할 것 셋: 주소 · 이용 허락 · 영어판.
 - 12/22 재생산 자동화(쇼츠 · 릴스 · 스레드)는 계획만(`site/weather-wiki/REPURPOSE.md`).
+- 12/22 날씨위키 아이콘 · 지도 점: 서우 「이해를 돕는 심플한 아이콘을 메뉴나 단락에」 「점은 테두리 1px · 10% 어둡기로」 → 메뉴 · 갈래 · 기록표 · 소제목에 선 아이콘(`src/icons.mjs`), 지도 점은 흰 띠를 없애고 점 색보다 10% 어두운 1px 테두리. 미리보기에 반영, 배포는 안 함.

@@ -15,6 +15,7 @@
 | 갈래 · 지역 이름 | `src/meta.mjs` |
 | 문서 문법(각주 · 연결 · 표 · 막대 · 연표) | `src/markup.mjs` |
 | 화면 | `build.mjs` · `src/style.css` · `src/app.js` |
+| 아이콘(메뉴 · 갈래 · 기록 · 소제목) | `src/icons.mjs` 한 곳. 선 굵기 하나, 늘 글자 옆에. 소제목은 제목의 낱말로 저절로 고르고 2.1 같은 작은 제목에는 넣지 않는다 |
 | AI가 읽어 가는 판(문서별 `.md` · `llms.txt` · `data/*.json` · 인용 문구) | `src/open.mjs` · 까닭과 다음 순서는 `CITATION.md` |
 | 지도 | `src/geo.mjs`(펼치는 방법) · `src/land.mjs`(육지 윤곽, `tools/make-land.mjs` 가 만듦 · Natural Earth, 공유 저작물) |
 | 그림 · 영상 | `src/img/<이름>-1600.webp · -800.webp · -og.jpg` · `src/video/world*.mp4` |
