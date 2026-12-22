@@ -75,16 +75,23 @@ export async function saveIngest(link, c) {
   if (c.lastDataAt) patch.last_data_at = c.lastDataAt;
   if (c.appVersion) patch.app_version = c.appVersion;
   await run(db().from("health_links").update(patch).eq("id", link.id));
+  await sweepHourly();
+}
+
+// 시간별 기록은 90일만 둔다 (동의 안내 · 처리방침의 약속). 올린 어르신 것만이 아니라 모두를 훑는다 —
+// 앱을 지우거나 폰을 바꿔 다시는 올리지 않는 어르신의 기록도 남지 않게. 올릴 때 · 화면이 읽을 때마다 부른다
+async function sweepHourly() {
   try {
-    await run(db().from("health_hourly").delete().eq("elder_id", link.elder_id).lt("hour", new Date(Date.now() - HOURLY_KEEP_DAYS * 86400e3).toISOString()));
+    await run(db().from("health_hourly").delete().lt("hour", new Date(Date.now() - HOURLY_KEEP_DAYS * 86400e3).toISOString()));
   } catch (e) {
-    console.error("[health] 오래된 기록 정리 실패", dbErrorCode(e)); // 다음에 올릴 때 다시 지운다
+    console.error("[health] 오래된 기록 정리 실패", dbErrorCode(e)); // 다음 요청 때 다시 지운다
   }
 }
 
 // 한 가구의 요약 — 어르신마다 연결 상태 · 지난 30일 · 최근 48시간
 export async function householdHealth(household) {
   const links = await run(db().from("health_links").select("elder_id, elder_name, device, sources, status, linked_at, last_seen_at, last_data_at").eq("household_id", household).order("linked_at"));
+  await sweepHourly();
   if (!links.length) return [];
   const from = new Date(Date.now() - 31 * 86400e3).toISOString().slice(0, 10);
   const [days, hours] = await Promise.all([

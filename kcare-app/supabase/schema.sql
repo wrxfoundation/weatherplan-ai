@@ -308,6 +308,7 @@ create table if not exists public.health_hourly (
   updated_at    timestamptz not null default now(),
   primary key (elder_id, household_id, hour)
 );
+create index if not exists health_hourly_hour on public.health_hourly (hour); -- 90일 지난 것 지우기용
 
 -- 잠그기 — 서버 비밀 키만 읽고 쓴다 (브라우저용 키로는 못 본다)
 alter table public.health_codes  enable row level security;
