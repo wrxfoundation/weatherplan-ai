@@ -1,0 +1,51 @@
+// 문서 본문 문법 → HTML. 문법 설명은 WRITING.md
+export const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const HANGUL=/[가-힣A-Za-z0-9]/;
+// ctx: {slug, docs(Map slug→doc), href(slug), auto:[[이름,slug]…긴 것부터]}
+export function render(doc,ctx){
+  const errs=[],links=new Set(),notes=[],refAt={},toc=[],seen=new Set([doc.slug]);
+  const noteNo=(kind,val)=>{ // 같은 출처는 같은 번호
+    if(kind==='s'){let n=notes.findIndex(x=>x.s===val);if(n<0){notes.push({s:val});n=notes.length-1}return n+1}
+    notes.push({t:val});return notes.length};
+  const link=(slug,label)=>{const d=ctx.docs.get(slug);if(!d){errs.push('없는 문서로 가는 연결 '+slug);return esc(label||slug)}
+    if(slug===doc.slug){errs.push('자기 문서로 가는 연결');return esc(label)}
+    links.add(slug);seen.add(slug);return `<a class="wl" href="${ctx.href(slug)}" data-d="${slug}">${esc(label||d.title)}</a>`};
+  const mark=n=>{(refAt[n]??=0);refAt[n]++;const id=`r${n}-${refAt[n]}`;return `&#8288;<sup class="fn"><a href="#n${n}" id="${id}" data-n="${n}" aria-label="각주 ${n}">${n}</a></sup>`};
+  function auto(t){ // 다른 문서 이름이 처음 나오면 저절로 잇는다
+    const hits=[];
+    for(const[name,slug]of ctx.auto){if(seen.has(slug))continue;let i=-1;
+      while((i=t.indexOf(name,i+1))>=0){if(i&&HANGUL.test(t[i-1]))continue;if(hits.some(h=>i<h.i+h.n&&h.i<i+name.length))continue;hits.push({i,n:name.length,slug,name});seen.add(slug);break}}
+    hits.sort((a,b)=>a.i-b.i);let o='',p=0;for(const h of hits){o+=esc(t.slice(p,h.i))+link(h.slug,h.name);p=h.i+h.n}return o+esc(t.slice(p))}
+  const inline=(t,plain)=>{let o='',p=0;const re=/\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]|\[\^(\d+)\]|\[\*([^\]]+)\]|\*\*([^*]+)\*\*/g;let m;
+    // 본문에 직접 적은 연결은 자동 연결보다 먼저다
+    for(const x of t.matchAll(/\[\[([a-z0-9-]+)/g))seen.add(x[1]);
+    while((m=re.exec(t))){o+=plain?esc(t.slice(p,m.index)):auto(t.slice(p,m.index));p=re.lastIndex;
+      if(m[1])o+=link(m[1],m[2]);
+      else if(m[3]){const k=+m[3];if(!doc.src[k-1]){errs.push('없는 출처 번호 '+k);continue}o+=mark(noteNo('s',k))}
+      else if(m[4])o+=mark(noteNo('t',m[4].trim()));
+      else o+=`<strong>${esc(m[5])}</strong>`}
+    return o+(plain?esc(t.slice(p)):auto(t.slice(p)))};
+  const lines=doc.body.replace(/\r/g,'').split('\n').map(s=>s.trimEnd());let html='',a=0,b=0,open=false,i=0;
+  const text=[];
+  const closeSec=()=>{if(open){html+='</div></section>';open=false}};
+  while(i<lines.length){const l=lines[i].trim();
+    if(!l){i++;continue}
+    let m;
+    if((m=l.match(/^===\s*(.+?)\s*=*$/))){b++;if(!a)errs.push('=== 가 == 보다 먼저 나옴');const no=`${a}.${b}`;toc.push([2,no,m[1]]);html+=`<h3 id="s${no}"><a class="no" href="#toc" aria-label="목차로">${no}.</a> ${esc(m[1])}</h3>`;i++;continue}
+    if((m=l.match(/^==\s*(.+?)\s*=*$/))){closeSec();a++;b=0;toc.push([1,String(a),m[1]]);open=true;html+=`<section class="sec" id="s${a}"><h2><a class="no" href="#toc" aria-label="목차로">${a}.</a> <span>${esc(m[1])}</span><button class="fold" type="button" aria-expanded="true" aria-label="${esc(m[1])} 접기"></button></h2><div class="sb">`;i++;continue}
+    if(!open)errs.push('첫 줄은 == 소제목이어야 함');
+    if(l.startsWith('||')){const rows=[];while(i<lines.length&&lines[i].trim().startsWith('||')){rows.push(lines[i].trim().replace(/^\|\||\|\|$/g,'').split('||').map(s=>s.trim()));i++}
+      if(rows.some(r=>r.length!==rows[0].length))errs.push('표의 칸 수가 줄마다 다름: '+rows[0].join('/'));text.push(rows.flat().join(' '));
+      html+=`<div class="tw"><table class="wt"><thead><tr>${rows[0].map(c=>`<th scope="col">${inline(c,1)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r=>`<tr>${r.map((c,k)=>k?`<td>${inline(c)}</td>`:`<th scope="row">${inline(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;continue}
+    if(l.startsWith('* ')){const li=[];while(i<lines.length&&lines[i].trim().startsWith('* ')){li.push(lines[i].trim().slice(2));i++}text.push(li.join(' '));html+=`<ul class="ul">${li.map(x=>`<li>${inline(x)}</li>`).join('')}</ul>`;continue}
+    if(l.startsWith('@ ')){const li=[];while(i<lines.length&&lines[i].trim().startsWith('@ ')){const[t,...r]=lines[i].trim().slice(2).split('::');if(!r.length)errs.push('연표 줄에 :: 없음');li.push([t.trim(),r.join('::').trim()]);i++}text.push(li.flat().join(' '));html+=`<ol class="tl">${li.map(([t,x])=>`<li><b>${esc(t)}</b><span>${inline(x)}</span></li>`).join('')}</ol>`;continue}
+    if(l.startsWith('#bars ')){const[cap,unit='']=l.slice(6).split('|').map(s=>s.trim()),r=[];i++;while(i<lines.length&&lines[i].trim().startsWith('# ')){const[k,v,note='']=lines[i].trim().slice(2).split('|').map(s=>s.trim());if(!(+v>=0))errs.push('막대 값이 숫자가 아님(음수 불가): '+k);r.push([k,+v,note]);i++}
+      const mx=Math.max(...r.map(x=>x[1]));text.push(cap+' '+r.flat().join(' '));
+      html+=`<figure class="bars"><figcaption>${inline(cap)}</figcaption>${r.map(([k,v,n])=>`<div class="br${n?' hot':''}"><span class="bk">${esc(k)}</span><span class="bt"><i style="width:${(v/mx*100).toFixed(1)}%"></i></span><span class="bv">${v.toLocaleString('ko-KR')}${esc(unit)}${n?`<small>${esc(n)}</small>`:''}</span></div>`).join('')}</figure>`;continue}
+    if(l.startsWith('> ')){const q=[];while(i<lines.length&&lines[i].trim().startsWith('> ')){q.push(lines[i].trim().slice(2));i++}text.push(q.join(' '));html+=`<blockquote>${q.map(x=>`<p>${inline(x)}</p>`).join('')}</blockquote>`;continue}
+    text.push(l);html+=`<p>${inline(l)}</p>`;i++}
+  closeSec();
+  const noteHtml=notes.map((n,k)=>{const no=k+1,c=refAt[no]||0,more=c>1?` <span class="rf">본문 ${Array.from({length:c},(_,j)=>`<a href="#r${no}-${j+1}" aria-label="본문 ${j+1}번째 자리로">${j+1}</a>`).join(' ')}</span>`:'';
+    const s=n.s&&doc.src[n.s-1];return `<li id="n${no}"><a class="bk" href="#r${no}-1" aria-label="본문으로 돌아가기">${no}</a><span class="nw"><span class="nt">${s?`<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`:esc(n.t)}</span>${more}</span></li>`}).join('');
+  const used=new Set(notes.filter(n=>n.s).map(n=>n.s));
+  return{html,toc,notes:noteHtml,links,errs,unused:doc.src.map((s,k)=>k+1).filter(k=>!used.has(k)),plain:text.join('\n').replace(/\[\[[a-z0-9-]+\|([^\]]+)\]\]/g,'$1').replace(/\[\^\d+\]|\[\*[^\]]+\]|\*\*/g,'')}}
