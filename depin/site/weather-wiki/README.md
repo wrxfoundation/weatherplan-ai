@@ -24,4 +24,6 @@ weatherwiki.vercel.app 재출시판. 옛 원본 코드가 저장소에 없어 �
 - 기록 순위는 보도 기준. 기상청 공식 순위표는 열지 못했다. 새 기록이 나오면 `RECORDS` 와 해당 글을 고친다
 - 옛 사이트의 글 58편(본문 없음)과 가짜 조회수 · 구독 칸은 옮기지 않았다
 
+배포 전 확인용(비공개): https://claude.ai/artifact/Jiyzdw1KAiGGvnZDQPPFfQ
+
 배포: `www/` 안의 파일을 zip 으로 Vercel 에 올린다(서우). 기존 weatherwiki 프로젝트에 올리면 주소가 유지된다.
