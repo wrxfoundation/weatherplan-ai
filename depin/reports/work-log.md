@@ -3114,3 +3114,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - 12/21 재투자 복리 계산기 Vercel 배포 묶음(index.html + vercel.json, noindex · zip 은 저장소 밖).
 - 12/21 기기 수익 계산기 새로 만듦(`site/device-calc/` — smart79-cal 원본이 다른 Vercel 계정 · 배포 꺼짐이라 화면 구성만 보고 재작성 · 정가 1,083,000원 · 하루 2,700원 · Vercel zip 은 저장소 밖).
 - 12/21 기기 수익 계산기: 시뮬레이션 탭 '하루 수익 감소율' 입력칸 제거(서우 요청) — 감소 없이 고정 계산.
+- 12/22 서브앱 아이디어 발산 38 → 통합 20 → 1차 5개(`reports/subapp-ideas-1222.md` · 회사 허락 받은 개인 계정 서브앱).
