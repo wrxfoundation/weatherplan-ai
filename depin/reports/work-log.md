@@ -3116,3 +3116,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - 12/21 기기 수익 계산기: 시뮬레이션 탭 '하루 수익 감소율' 입력칸 제거(서우 요청) — 감소 없이 고정 계산.
 - 12/22 서브앱 아이디어 발산 38 → 통합 20 → 1차 5개(`reports/subapp-ideas-1222.md` · 회사 허락 받은 개인 계정 서브앱).
 - 12/22 날씨 앱 20개 다시 뽑음(날씨만 · 토스/구글 병행 — 토스 중복 앱 정책 때문에 「하는 일」 기준으로 재편 · 먼저 만들 4개) + 날씨 위키 검토(앱 보류, 바로 고칠 것 5) → `reports/weather-apps-1222.md`.
+- 12/22 날씨위키 새로 지음(`site/weather-wiki/` — 글 16편 이야기체 · 출처 대조 · Higgsfield 그림 17장과 첫 화면 루프 영상 · Vercel 묶음은 저장소 밖, 배포는 서우). 날씨 앱 목록에서 「태어난 날 날씨」 뺌(이미 있음).
