@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>어디맑음 · 세계여행지 날씨</title>
+<meta name="description" content="여행 날짜를 넣으면 그 날짜에 날씨 좋은 해외 여행지부터 순서대로 보여 줍니다.">
+<meta name="theme-color" content="#ffc61a">
+<style>
+:root{
+  --board:#111315; --panel:#1a1d21; --line:#2b3036; --ink:#f5f3ec; --dim:#a0a7af;
+  --sign:#ffc61a; --sign-ink:#17130a;
+  --sun:#ffc61a; --cloud:#a7b0ba; --rain:#5aaeff; --snow:#e6f2ff; --cold:#6fb7ff; --hot:#ff8a4c;
+  --good:#7ddc8a; --bad:#ff8f7a;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{background:var(--board)}
+body{font:400 16px/1.5 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;color:var(--ink);background:var(--board);
+  -webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:3px solid var(--sign);outline-offset:2px}
+.sign :focus-visible{outline-color:var(--sign-ink)}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+svg.i{width:1em;height:1em;flex:none;display:block}
+
+/* 노란 안내 사인: 날짜와 취향을 고르는 곳 */
+.sign{background:var(--sign);color:var(--sign-ink);padding:calc(18px + env(safe-area-inset-top)) 0 18px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .mark{width:38px;height:38px;border-radius:7px;background:var(--sign-ink);color:var(--sign);display:grid;place-items:center;font-size:24px}
+.brand h1{font-size:25px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.brand p{font-size:13px;font-weight:600}
+.ask{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:16px}
+.field{background:var(--sign-ink);color:var(--ink);border-radius:10px;min-height:52px;display:flex;align-items:center;padding:0 14px;position:relative}
+.field b{font-size:18px;font-weight:700;white-space:nowrap}
+.field span{color:var(--dim);font-size:14px;margin-left:8px;white-space:nowrap}
+.field input[type=date]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.field:focus-within{outline:3px solid var(--sign-ink);outline-offset:2px}
+.step{padding:0 4px}
+.step button{width:44px;height:44px;font-size:24px;line-height:1;text-align:center;border-radius:8px}
+.step button:disabled{opacity:.35}
+.step b{min-width:3.4em;text-align:center}
+.moods{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:6px;margin-top:8px}
+.moods button{min-height:44px;border-radius:10px;border:2px solid var(--sign-ink);font-weight:700;font-size:14px;text-align:center;padding:0 4px;letter-spacing:-.02em;white-space:nowrap}
+.moods button[aria-pressed=true]{background:var(--sign-ink);color:var(--sign)}
+
+.tools{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin-top:4px}
+.tools::-webkit-scrollbar{display:none}
+.tools button{white-space:nowrap;padding:0;min-height:48px;color:var(--dim);font-size:15px;border-bottom:3px solid transparent}
+.tools button[aria-pressed=true]{color:var(--ink);font-weight:700;border-color:var(--sign)}
+.search{width:100%;min-height:48px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 14px;font-size:16px;margin-top:14px}
+.search::placeholder{color:var(--dim)}
+.found button{display:block;width:100%;padding:12px 2px;border-bottom:1px solid var(--line)}
+.found small{display:block;color:var(--dim);font-size:13px}
+.note{color:var(--dim);font-size:13px;padding:12px 0}
+
+/* 안내판 */
+.rows{list-style:none;padding:0}
+.row{display:block;width:100%;padding:16px 0 14px;border-bottom:1px solid var(--line)}
+.top{display:grid;grid-template-columns:auto 1fr auto;column-gap:12px;align-items:center}
+.rank{font-size:15px;font-weight:700;color:var(--dim);min-width:1.4em}
+.row.first .rank{color:var(--sign)}
+.city{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.meta{font-size:13px;color:var(--dim)}
+.gate{text-align:right;line-height:1.2}
+.gate b{font-size:16px;font-weight:800;display:block}
+.gate small{font-size:13px;color:var(--dim)}
+.g3{color:var(--good)}.g2{color:var(--sign)}.g1{color:var(--ink)}.g0{color:var(--bad)}
+.cells{display:flex;gap:4px;margin-top:10px}
+.cell{flex:1 1 0;min-width:0;background:var(--panel);border-radius:6px;padding:6px 0 5px;text-align:center;font-size:13px;line-height:1.35;border-bottom:3px solid var(--k,var(--cloud))}
+.cell svg{margin:2px auto;font-size:20px;color:var(--k)}
+.cell em{font-style:normal;color:var(--dim);display:block;font-size:12px}
+.cell.clim{border-bottom-style:dashed}
+.k0{--k:var(--sun)}.k1{--k:#e2cf95}.k2{--k:var(--cloud)}.k3{--k:var(--rain)}.k4{--k:var(--snow)}
+.more{width:100%;min-height:52px;text-align:center;font-weight:700;border:1px solid var(--line);border-radius:10px;margin:16px 0}
+@media (prefers-reduced-motion:no-preference){
+  .flip .row{animation:flap .38s cubic-bezier(.2,.8,.3,1) both;transform-origin:50% 0;animation-delay:calc(var(--n)*28ms)}
+  @keyframes flap{from{transform:perspective(700px) rotateX(-78deg);opacity:0}}
+}
+
+/* 도시 상세 */
+.back{min-height:48px;padding:0 12px 0 0;font-weight:700;display:flex;align-items:center;gap:6px;font-size:15px}
+.hero{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end;padding:6px 0 18px}
+.hero h2{font-size:34px;font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.now{text-align:right;line-height:1.1}
+.now b{font-size:44px;font-weight:300;letter-spacing:-.04em}
+.now small{display:block;font-size:13px;color:var(--dim)}
+.verdict{background:var(--panel);border-left:6px solid var(--sign);border-radius:4px 10px 10px 4px;padding:14px 16px}
+.verdict h3{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.verdict p{margin-top:4px;font-size:15px}
+.sec{padding-top:28px}
+.sec>h3{font-size:17px;font-weight:800}
+.sec>p{font-size:13px;color:var(--dim)}
+.day{display:grid;grid-template-columns:58px 22px 62px 34px 1fr 34px;gap:7px;align-items:center;min-height:42px;border-bottom:1px solid var(--line);font-size:14px;padding-left:8px;border-left:4px solid transparent}
+.day.trip{border-left-color:var(--sign);background:var(--panel)}
+.day span{white-space:nowrap}
+.day svg{font-size:20px;color:var(--k)}
+.day .mm{font-size:12px;line-height:1.25;color:var(--rain)}
+.day .mm i{font-style:normal;color:var(--dim);display:block}
+.day .lo{color:var(--dim);text-align:right}
+.bar{height:6px;border-radius:3px;background:var(--line);position:relative}
+.bar i{position:absolute;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,var(--cold),var(--hot));background-size:var(--w) 100%;background-position:var(--p) 0}
+.far{font-size:12px;color:var(--dim);padding:10px 0 6px;border-bottom:1px solid var(--line)}
+.year{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-top:14px}
+.mon{text-align:center;font-size:12px;border-radius:6px;padding:6px 0;line-height:1.3}
+.mon.best{background:var(--panel);box-shadow:inset 0 3px 0 var(--sign)}
+.mon.trip b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+.mon .t{height:96px;position:relative;margin:4px 0}
+.mon .t i{position:absolute;left:50%;width:8px;margin-left:-4px;border-radius:4px;background:linear-gradient(0deg,var(--cold),var(--hot))}
+.mon .t s{position:absolute;left:0;right:0;text-decoration:none;font-size:11px}
+.mon u{text-decoration:none;color:var(--rain);font-size:11px;display:block}
+.bag{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin-top:10px}
+.bag li{border:1px solid var(--line);border-radius:6px;padding:7px 11px;font-size:14px}
+.cta{display:block;width:100%;background:var(--sign);color:var(--sign-ink);font-weight:800;text-align:center;text-decoration:none;border-radius:10px;padding:15px;margin-top:28px}
+.ghost{display:block;width:100%;min-height:50px;text-align:center;font-weight:700;border:1px solid var(--line);border-radius:10px;margin-top:10px}
+
+.install{background:var(--panel);border-radius:12px;padding:18px;margin-top:28px}
+.install h3{font-size:17px;font-weight:800}
+.install p{font-size:14px;color:var(--dim);margin-top:4px}
+.install code{display:block;font:inherit;font-size:15px;background:var(--board);border:1px dashed var(--dim);border-radius:8px;padding:12px;margin-top:12px;user-select:all;-webkit-user-select:all;word-break:break-all}
+footer.wrap{color:var(--dim);font-size:12px;line-height:1.7;padding:32px 16px calc(36px + env(safe-area-inset-bottom))}
+footer p+p{margin-top:8px}
+footer a{color:inherit}
+@media (max-width:359px){.moods button{font-size:13px;padding:0}.field{padding:0 10px}.field span{display:none}.step{padding:0}.step button{width:40px}.field b{font-size:16px}}
+@media (min-width:600px){.city{font-size:25px}.moods button{font-size:15px}.day{grid-template-columns:76px 24px 130px 38px 1fr 38px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="w0" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="w1" viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="4" fill="#ffc61a"/><path d="M8.5 1v1.8M1 8.5h1.8M3.2 3.2l1.3 1.3M13.8 3.2l-1.3 1.3" stroke="#ffc61a" stroke-width="2" stroke-linecap="round"/><path d="M10 21a4.5 4.5 0 0 1-.4-9 5.5 5.5 0 0 1 10.5 1.6A3.8 3.8 0 0 1 19.300 21z" fill="#c4cbd3"/></symbol>
+  <symbol id="w2" viewBox="0 0 24 24"><path d="M7 19.500a5 5 0 0 1-.5-9.970 6.200 6.200 0 0 1 11.900 1.700A4.200 4.200 0 0 1 17.800 19.500z" fill="currentColor"/></symbol>
+  <symbol id="w3" viewBox="0 0 24 24"><path d="M7 15a4.500 4.500 0 0 1-.4-8.980 5.700 5.700 0 0 1 11 1.600A3.750 3.750 0 0 1 17.500 15z" fill="#a7b0ba"/><path d="M8 17.500l-1.300 4M12.700 17.500l-1.300 4M17.400 17.500l-1.300 4" stroke="#5aaeff" stroke-width="2.200" stroke-linecap="round"/></symbol>
+  <symbol id="w4" viewBox="0 0 24 24"><path d="M12 2v20M3.300 7l17.400 10M20.700 7L3.300 17M9 3.500l3 2.500 3-2.500M9 20.500l3-2.500 3 2.500" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="plane" viewBox="0 0 24 24"><path d="M21.500 3.200c.9.900.4 2.500-.7 3.600L17 10.600l2 8.400-1.700 1.700-3.800-7.300-3.700 3.700.4 2.700-1.300 1.300-1.900-3.400-3.400-1.900 1.300-1.300 2.700.4 3.700-3.700L4 7.400l1.700-1.700 8.400 2 3.800-3.800c1.100-1.100 2.700-1.600 3.600-.7z" fill="currentColor"/></symbol>
+</svg>
+
+<div id="home">
+  <header class="sign"><div class="wrap">
+    <div class="brand"><span class="mark"><svg class="i" aria-hidden="true"><use href="#plane"/></svg></span>
+      <div><h1>어디맑음</h1><p>여행 날짜에 날씨 좋은 곳부터</p></div></div>
+    <div class="ask">
+      <div class="field"><b id="dateText"></b><span>출발</span><input type="date" id="date" aria-label="출발 날짜"></div>
+      <div class="field step"><button type="button" id="less" aria-label="하루 줄이기">−</button><b id="nightsText" aria-live="polite"></b><button type="button" id="plus" aria-label="하루 늘리기">+</button></div>
+    </div>
+    <div class="moods" id="moods" role="group" aria-label="원하는 날씨"></div>
+  </div></header>
+  <main class="wrap">
+    <div class="tools" id="regions" role="group" aria-label="지역"></div>
+    <input class="search" id="q" type="search" placeholder="도시 이름으로 찾기" aria-label="도시 이름으로 찾기" autocomplete="off" enterkeyhint="search">
+    <div class="found" id="found" aria-live="polite"></div>
+    <p class="note" id="status"></p>
+    <ol class="rows" id="rows"></ol>
+    <button type="button" class="more" id="more" hidden></button>
+    <section class="install" id="install" hidden>
+      <h3>피클에 이 앱 설치하기</h3>
+      <p>아래 문장을 길게 눌러 복사한 뒤 피클 채팅창에 붙여넣으세요.</p>
+      <code id="installText"></code>
+      <button type="button" class="ghost" id="copy">문장 복사하기</button>
+    </section>
+  </main>
+</div>
+
+<main class="wrap" id="city" hidden></main>
+
+<!-- 피클은 HTML 원본에 처음부터 적힌 prompt: 링크만 알아본다. 그래서 도시마다 미리 적어 두고 하나만 꺼내 보인다. -->
+<div hidden id="prompts">/*PROMPTS*/</div>
+
+<footer class="wrap">
+  <p>관측·예보 <a href="https://worldweatherlive.io/?lang=ko">WorldWeather Live</a> (서비스 웰비안랩스, 데이터 케이웨더). 수치예보 원자료는 AWS Open Data의 Open-Meteo(CC BY 4.0)이며 웰비안랩스가 재가공했습니다. 평년값은 NASA POWER 2015–2024년 자료로, 섬과 산지는 실제와 몇 도 다를 수 있습니다.</p>
+  <p>공식 예보나 특보가 아닙니다. 태풍 등 위험 기상은 현지 기상 당국의 발표를 확인하세요. 비행시간은 인천 출발 어림값입니다.</p>
+</footer>
+
+<script>
+"use strict";
+/*CORE*/
+const DEST = /*DEST*/;
+const CLIMATE = /*CLIMATE*/;
+const SNAPSHOT = /*SNAPSHOT*/;
+const PARTS = /*PARTS*/;
+const APP_URL = "https://weatherplan-ai.vercel.app/pickle/index.html";
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, props, ...kids) => {
+  const n = document.createElement(tag);
+  for (const k in props || {}) {
+    if (k === "on") n.addEventListener("click", props.on);
+    else if (k === "style") for (const p in props.style) n.style.setProperty(p, props.style[p]);
+    else if (k in n && k !== "role") n[k] = props[k];
+    else n.setAttribute(k, props[k]);
+  }
+  n.append(...kids.flat().filter((x) => x != null && x !== false));
+  return n;
+};
+const icon = (c) => {
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  s.setAttribute("class", "i"); s.setAttribute("role", "img"); s.setAttribute("aria-label", COND_KO[c]);
+  const u = document.createElementNS("http://www.w3.org/2000/svg", "use");
+  u.setAttribute("href", "#w" + c); s.append(u); return s;
+};
+const COND_KO = ["맑음", "구름 조금", "흐림", "비", "눈"];
+const REGIONS = [["all", "전체"], ["near", "4시간 이내"], ["jp", "일본"], ["sea", "동남아"], ["cn", "중화권·몽골"], ["pac", "괌·하와이·호주"], ["eu", "유럽·중동"], ["am", "미주"]];
+const WD = "일월화수목금토";
+const wd = (d) => WD[new Date(d + "T00:00:00Z").getUTCDay()];
+const md = (d) => +d.slice(5, 7) + "." + +d.slice(8);
+const deg = (n) => Math.round(n) + "°";
+const flight = (p) => (p.via ? "경유 " : "") + "약 " + (p.hours % 1 ? Math.floor(p.hours) + "시간 반" : p.hours + "시간");
+
+const seoul = localClock("Asia/Seoul");
+const today = () => seoul(Date.now() / 1000).date;
+const init = window.initialData && typeof window.initialData === "object" ? window.initialData : null;
+// 우리 웹 주소가 아니면 피클 안으로 본다. 스토어판처럼 백엔드(app.py)가 없을 수도 있다.
+const inPickle = !/(^|\.)(vercel\.app|kweather\.co\.kr)$|^localhost$/.test(location.hostname);
+const hasBackend = inPickle && !!(init && init.backend);
+const S = { data: Object.assign({}, SNAPSHOT), start: "", nights: 3, mood: "any", region: "all", all: false, open: null };
+
+function take(d) { // 도시마다 더 새로운 예보만 받아들인다
+  for (const id in d || {}) if (d[id] && d[id].x && (!S.data[id] || d[id].t >= S.data[id].t)) S.data[id] = d[id];
+}
+
+/* ---- 첫 상태: 공유 링크 → 없으면 다가오는 금요일 3박 ---- */
+(function () {
+  let q = new URLSearchParams();
+  try { q = new URLSearchParams(location.search); } catch (e) {}
+  const t = today();
+  let d = addDays(t, 2);
+  while (wd(d) !== "금") d = addDays(d, 1);
+  const want = q.get("d");
+  S.start = /^\d{4}-\d\d-\d\d$/.test(want || "") && !isNaN(Date.parse(want)) && want >= t ? want : d;
+  const n = parseInt(q.get("n"), 10);
+  if (n >= 1 && n <= 9) S.nights = n;
+  if (Object.hasOwn(MOODS, q.get("m") || "")) S.mood = q.get("m");
+  const c = DEST.find((p) => p.id === q.get("c") && p.region !== "ref");
+  if (c) S.open = c;
+  if (init) take(init.d);
+})();
+
+const trip = (p) => tripDays(S.data[p.id] || p.entry, CLIMATE[p.id], S.start, S.nights);
+const grade = (s) => (s >= 80 ? ["g3", "아주 좋음"] : s >= 62 ? ["g2", "좋음"] : s >= 42 ? ["g1", "보통"] : ["g0", "아쉬움"]);
+function rainText(days) {
+  const f = days.filter((d) => !d.clim);
+  if (f.length < days.length / 2) {
+    const p = Math.round(days.filter((d) => d.clim).reduce((a, d) => a + d.p, 0) / (days.length - f.length));
+    return (days.every((d) => d.max <= 2) ? "눈 온 날 " : "비 온 날 ") + p + "%";
+  }
+  const r = f.filter((d) => d.c === 3).length, s = f.filter((d) => d.c === 4).length;
+  return s ? "눈 " + s + "일" + (r ? " · 비 " + r + "일" : "") : r ? "비 " + r + "일" : "비 없음";
+}
+const climCond = (d) => (d.max <= 2 && d.p >= 30 ? 4 : d.p >= 45 ? 3 : d.p >= 22 ? 1 : 0);
+
+function cells(days) {
+  return el("div", { className: "cells" }, days.map((d) => {
+    const c = d.clim ? climCond(d) : d.c;
+    return el("div", { className: "cell k" + c + (d.clim ? " clim" : "") }, el("em", null, wd(d.date)), icon(c), deg(d.max));
+  }));
+}
+
+function ranked() {
+  return DEST.filter((p) => p.region !== "ref" && (S.region === "all" || (S.region === "near" ? p.hours <= 4 : p.region === S.region)))
+    .map((p) => { const days = trip(p); return { p, days, s: tripScore(days, S.mood) }; })
+    .sort((a, b) => b.s - a.s || a.p.hours - b.p.hours);
+}
+
+function renderHome(flip) {
+  $("date").value = S.start; $("date").min = today(); $("date").max = addDays(today(), 330);
+  $("dateText").textContent = md(S.start) + " " + wd(S.start);
+  $("nightsText").textContent = S.nights + "박 " + (S.nights + 1) + "일";
+  $("less").disabled = S.nights <= 1; $("plus").disabled = S.nights >= 9;
+  for (const [box, key] of [["moods", "mood"], ["regions", "region"]])
+    for (const b of $(box).children) b.setAttribute("aria-pressed", String(b.dataset.v === S[key]));
+
+  const list = ranked();
+  const shown = S.all ? list : list.slice(0, 10);
+  $("rows").className = "rows" + (flip ? " flip" : "");
+  $("rows").replaceChildren(...shown.map(({ p, days, s }, i) => {
+    const [g, label] = grade(s);
+    return el("li", null, el("button", { type: "button", className: "row" + (i ? "" : " first"), style: { "--n": Math.min(i, 10) }, on: () => go(p) },
+      el("div", { className: "top" },
+        el("span", { className: "rank" }, String(i + 1)),
+        el("div", null, el("div", { className: "city" }, p.name), el("div", { className: "meta" }, p.country + " · " + flight(p))),
+        el("div", { className: "gate" }, el("b", { className: g }, label), el("small", null, rainText(days)))),
+      cells(days)));
+  }));
+  $("more").hidden = S.all || list.length <= 10;
+  $("more").textContent = "나머지 " + (list.length - 10) + "곳 보기";
+  renderStatus(list);
+}
+
+function renderStatus(list) {
+  const clim = list.reduce((a, r) => a + r.days.filter((d) => d.clim).length, 0);
+  const total = list.reduce((a, r) => a + r.days.length, 0);
+  let msg;
+  if (clim === total) msg = "예보가 나오는 15일보다 먼 날짜라, 최근 10년 평년 날씨로 골랐어요. 출발이 가까워지면 실제 예보로 바뀝니다.";
+  else {
+    const c = seoul(Math.max(...list.map((r) => (S.data[r.p.id] || { t: 0 }).t)));
+    msg = md(c.date) + " " + c.time + " 예보 기준" + (clim ? " · 점선은 아직 예보가 없어 평년 날씨로 채운 날" : "");
+  }
+  $("status").textContent = msg;
+}
+
+/* ---- 도시 상세 ---- */
+function verdict(p, days, s) {
+  const me = grade(s)[1], ref = S.data.ICN || null;
+  const sd = tripDays(ref, CLIMATE.ICN, S.start, S.nights);
+  const avg = (a) => a.reduce((x, d) => x + d.max, 0) / (a.length || 1);
+  const diff = Math.round(avg(days) - avg(sd));
+  const hi = Math.round(Math.max(...days.map((d) => d.max))), lo = Math.round(Math.min(...days.map((d) => d.min)));
+  const vs = Math.abs(diff) < 2 ? "서울과 기온이 비슷해요." : "낮에는 서울보다 " + Math.abs(diff) + "° " + (diff > 0 ? "따뜻해요." : "추워요.");
+  return el("div", { className: "verdict" },
+    el("h3", null, md(S.start) + "부터 " + S.nights + "박, " + me),
+    el("p", null, rainText(days) + ", 기온 " + lo + "°에서 " + hi + "°. " + vs));
+}
+
+function fortnight(entry) {
+  if (!entry || !entry.x.length) return null;
+  const from = Math.max(0, Math.round((Date.parse(today()) - Date.parse(entry.s)) / 864e5) - 1);
+  const xs = entry.x.slice(from);
+  if (!xs.length) return null;
+  const lo = Math.min(...xs.map((x) => x[0])), hi = Math.max(...xs.map((x) => x[1])), span = hi - lo || 1;
+  const end = addDays(S.start, S.nights), out = [];
+  xs.forEach((x, i) => {
+    const date = addDays(entry.s, from + i);
+    if (i === 8) out.push(el("p", { className: "far" }, "여기부터는 바뀔 수 있어요. 흐름만 참고하세요."));
+    const a = (x[0] - lo) / span, w = Math.max((x[1] - x[0]) / span, .04);
+    out.push(el("div", { className: "day k" + x[3] + (date >= S.start && date <= end ? " trip" : "") },
+      el("span", null, md(date) + " " + wd(date)), icon(x[3]),
+      el("span", { className: "mm" }, x[2] >= .5 ? (x[2] < 10 ? x[2].toFixed(1) : Math.round(x[2])) + "mm" : "", x[5] >= 30 ? el("i", null, "모델 " + x[5] + "%") : null),
+      el("span", { className: "lo" }, deg(x[0])),
+      el("div", { className: "bar" }, el("i", { style: { left: a * 100 + "%", width: w * 100 + "%", "--w": 100 / w + "%", "--p": (w < 1 ? a / (1 - w) * 100 : 0) + "%" } })),
+      el("span", null, deg(x[1]))));
+  });
+  return el("section", { className: "sec" }, el("h3", null, "앞으로 15일"),
+    el("p", null, "모델 %는 낮에 비나 눈을 예상한 예보 모델의 비율이에요. 노란 줄은 여행 기간."), out);
+}
+
+function year(p) {
+  const cl = CLIMATE[p.id];
+  if (!cl) return null;
+  const best = bestMonths(cl, S.mood);
+  const lo = Math.min(...cl.map((m) => m[0])), hi = Math.max(...cl.map((m) => m[1])), y = (t) => ((t - lo) / (hi - lo || 1)) * 62 + 16;
+  const m0 = +S.start.slice(5, 7);
+  return el("section", { className: "sec" }, el("h3", null, best.length ? best.join("·") + "월이 가장 좋아요" : "‘" + MOODS[S.mood].label + "’에 맞는 달이 없어요"),
+    el("p", null, "‘" + MOODS[S.mood].label + "’ 기준. 월평균 최고·최저 기온과 비나 눈이 3mm 넘게 온 날의 비율."),
+    el("div", { className: "year" }, cl.map(([a, b, r], i) =>
+      el("div", { className: "mon" + (best.includes(i + 1) ? " best" : "") + (m0 === i + 1 ? " trip" : "") },
+        el("b", null, String(i + 1)),
+        el("div", { className: "t" }, el("s", { style: { bottom: y(b) + "px" } }, deg(b)),
+          el("i", { style: { bottom: y(a) + "px", height: Math.max(6, y(b) - y(a)) + "px" } }),
+          el("s", { style: { bottom: y(a) - 17 + "px" } }, deg(a))),
+        el("u", null, r + "%")))));
+}
+
+function renderCity() {
+  const p = S.open, entry = S.data[p.id] || p.entry, days = trip(p), s = tripScore(days, S.mood);
+  const clock = typeof p.tz === "string" ? localClock(p.tz)(Date.now() / 1000) : null;
+  const live = entry && Date.now() / 1000 - entry.t < 3 * 3600;
+  const kids = [
+    el("button", { type: "button", className: "back", on: back }, "← 목록"),
+    el("div", { className: "hero" },
+      el("div", null, el("h2", { tabIndex: -1 }, p.name),
+        el("div", { className: "meta" }, p.country + (p.hours ? " · " + flight(p) : "")),
+        clock && el("div", { className: "meta" }, "현지 " + wd(clock.date) + "요일 " + clock.time)),
+      live && el("div", { className: "now" }, el("b", null, deg(entry.n)), el("small", null, "지금"))),
+    days.length ? verdict(p, days, s) : el("div", { className: "verdict" }, el("h3", null, "아직 예보가 없는 날짜예요"), el("p", null, "출발 15일 전부터 볼 수 있어요.")),
+    days.length ? cells(days) : null,
+    days.length ? el("section", { className: "sec" }, el("h3", null, "챙길 것"), el("ul", { className: "bag" }, packing(days).map((x) => el("li", null, x)))) : null,
+    fortnight(entry), year(p),
+  ];
+  if (inPickle) {
+    const a = document.querySelector('[data-p="' + p.id + '"]') || [...$("city").querySelectorAll("[data-p]")][0];
+    if (a && a.dataset.p === p.id) { a.className = "cta"; a.onclick = () => remember(p, days); kids.push(a); }
+  } else if (navigator.share && !p.entry) {
+    kids.push(el("button", { type: "button", className: "ghost", on: () => share(p, days) }, "일행에게 날씨 보내기"));
+  }
+  for (const a of $("city").querySelectorAll("[data-p]")) if (a.dataset.p !== p.id) $("prompts").append(a);
+  $("city").replaceChildren(...kids.filter(Boolean));
+}
+
+// 고정 prompt: 문구에는 날짜를 못 넣으므로, 누르는 순간 고른 내용을 저장해 두고 피클이 읽게 한다.
+function remember(p, days) {
+  try {
+    localStorage.setItem("eodi_trip", JSON.stringify({ city: p.name, start: S.start, nights: S.nights,
+      days: days.map((d) => ({ date: d.date, weather: d.clim ? "평년값" : COND_KO[d.c], high: Math.round(d.max), low: Math.round(d.min) })) }));
+  } catch (e) {}
+}
+function share(p, days) {
+  const u = APP_URL + "?" + new URLSearchParams({ c: p.id, d: S.start, n: S.nights, m: S.mood });
+  navigator.share({ title: p.name + " 여행 날씨", text: p.name + " " + md(S.start) + "부터 " + S.nights + "박 · " + rainText(days), url: u }).catch(() => {});
+}
+
+function show() {
+  const c = !!S.open;
+  $("home").hidden = c; $("city").hidden = !c;
+  if (c) renderCity();
+}
+let homeY = 0;
+function go(p) {
+  homeY = window.scrollY; S.open = p;
+  try { history.pushState({ city: 1 }, ""); } catch (e) {}
+  show(); window.scrollTo(0, 0); $("city").querySelector("h2").focus({ preventScroll: true });
+}
+function back() { S.open = null; show(); renderHome(); window.scrollTo(0, homeY); }
+window.addEventListener("popstate", () => { if (S.open) back(); });
+
+/* ---- 도시 찾기: 앱에 있는 도시는 바로, 그 밖은 백엔드가 있을 때만 ---- */
+let timer = 0, turn = 0;
+$("q").addEventListener("input", () => {
+  clearTimeout(timer);
+  const q = $("q").value.trim(), my = ++turn;
+  if (!q) return $("found").replaceChildren();
+  const norm = (x) => x.replace(/\s/g, "").toLowerCase();
+  const hit = DEST.filter((p) => p.region !== "ref" && [p.name, p.country, p.id].some((x) => norm(x).includes(norm(q)))).slice(0, 6);
+  const item = (name, sub, on) => el("button", { type: "button", on }, name, el("small", null, sub));
+  const base = hit.map((p) => item(p.name, p.country, () => go(p)));
+  $("found").replaceChildren(...base, ...(base.length || (hasBackend && q.length > 1) ? [] : [el("p", { className: "note" }, "목록에 없는 도시예요." + (inPickle ? "" : " 피클에 설치하면 전 세계 도시를 찾을 수 있어요."))]));
+  if (!hasBackend || q.length < 2 || hit.length >= 3) return;
+  timer = setTimeout(async () => {
+    let res = null;
+    try { res = await getJson("api/places?q=" + encodeURIComponent(q)); } catch (e) {}
+    if (my !== turn) return;
+    const extra = res ? res.places.map((r) => item(r.name, r.full, (ev) => openPlace(r, ev.currentTarget))) : [];
+    $("found").replaceChildren(...base, ...extra, ...(base.length + extra.length ? [] : [el("p", { className: "note" }, res ? "찾는 도시가 없어요. 영어 이름으로도 찾아보세요." : "지금은 도시를 찾을 수 없어요. 잠시 뒤에 다시 해 주세요.")]));
+  }, 350);
+});
+async function openPlace(r, btn) {
+  const small = btn.querySelector("small");
+  small.textContent = "예보를 불러오는 중…";
+  try {
+    const fc = await getJson("api/place?lat=" + r.lat + "&lon=" + r.lon), tz = Math.round(r.lon / 15);
+    go({ id: "@", name: r.name, country: r.full, tz, entry: Object.assign({ t: fc.analysis_time }, aggregate(fc, tz)) });
+    small.textContent = r.full;
+  } catch (e) { small.textContent = "예보를 못 불러왔어요. 잠시 뒤에 다시 눌러 주세요."; }
+}
+
+async function getJson(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+
+/* ---- 새 예보 이어 받기. 못 받으면 앱에 담긴 예보와 평년값으로 그대로 동작한다 ---- */
+async function refresh() {
+  const base = inPickle ? "api/digest" : "/api/travel-weather";
+  let got = 0, bad = 0;
+  for (let i = 0; i < PARTS && bad < 2; i++) {
+    try { take((await getJson(base + "?part=" + i)).d); got++; } catch (e) { bad++; }
+  }
+  if (got) S.open ? renderCity() : renderHome();
+}
+
+for (const k in MOODS) $("moods").append(el("button", { type: "button", "data-v": k, on: () => { S.mood = k; S.all = false; renderHome(true); } }, k === "any" ? "맑으면 OK" : MOODS[k].label));
+for (const [k, label] of REGIONS) $("regions").append(el("button", { type: "button", "data-v": k, on: () => { S.region = k; S.all = false; renderHome(true); } }, label));
+$("date").addEventListener("change", (e) => { if (e.target.value && e.target.value >= today()) S.start = e.target.value; renderHome(true); });
+$("date").addEventListener("click", (e) => { try { e.target.showPicker(); } catch (x) {} });
+$("less").onclick = () => { S.nights = Math.max(1, S.nights - 1); renderHome(); };
+$("plus").onclick = () => { S.nights = Math.min(9, S.nights + 1); renderHome(); };
+$("more").onclick = () => { S.all = true; renderHome(); };
+if (!inPickle) {
+  $("install").hidden = false;
+  $("installText").textContent = APP_URL + " 과 같은 폴더의 app.py 로 ‘어디맑음’ 미니앱 만들어 줘. 코드는 고치지 말고 그대로 써 줘.";
+  $("copy").onclick = async () => {
+    try { await navigator.clipboard.writeText($("installText").textContent); $("copy").textContent = "복사했어요. 피클에 붙여넣으세요"; }
+    catch (e) { $("copy").textContent = "위 문장을 길게 눌러 복사해 주세요"; }
+  };
+}
+renderHome(true); show(); refresh();
+</script>
+</body>
+</html>
