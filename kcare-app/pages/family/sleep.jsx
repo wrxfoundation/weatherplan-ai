@@ -4,6 +4,8 @@ import { useState } from "react";
 import FamilyLayout from "../../components/FamilyLayout";
 import { MonthBars, NoWatch, StatusChip, WeekBars } from "../../components/GuardianCharts";
 import { Card, EvenGrid, Tog, TONE } from "../../components/ds";
+import { LiveSleep } from "../../components/BandHealth";
+import { useHealth } from "../../lib/health-client";
 import { useAppState } from "../../lib/state";
 import { useAuth } from "../../lib/auth";
 import { subjectLabel, trackOf } from "../../lib/tracks";
@@ -17,6 +19,7 @@ const FLOW_COLOR = { deep: "#3A4E96", light: "#C5CDE8", rem: "#7D95DA", wake: "#
 export default function SleepPage() {
   const { state } = useAppState();
   const live = !!useAuth().user?.household;
+  const band = useHealth({ on: live }); // 밴드 기록 (2026-12-22)
   const subj = subjectLabel(trackOf(state.onboarding?.track), state.onboarding);
   const [per, setPer] = useState(7);
   const month = fitMonth();
@@ -29,9 +32,9 @@ export default function SleepPage() {
       <Head>
         <title>수면 — K-CARE</title>
       </Head>
-      <FamilyLayout back="/family" backLabel="홈으로 돌아가기" sub={`${subj} · ${FIT3_INFO.device}`} title="수면">
+      <FamilyLayout back="/family" backLabel="홈으로 돌아가기" sub={live ? subj : `${subj} · ${FIT3_INFO.device}`} title="수면">
         {live ? (
-          <NoWatch what="수면" />
+          band.elders.length ? <LiveSleep elders={band.elders} /> : !band.loading && <NoWatch what="수면" ready={band.ready} failed={band.failed} />
         ) : (
           <>
             <div className="ds-hero ds-r" style={{ "--d": "40ms", background: TONE.blue.bg }}>

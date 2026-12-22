@@ -18,12 +18,14 @@ import groovy.xml.MarkupBuilder
 
 plugins {
     id 'com.android.application'
+    id 'org.jetbrains.kotlin.android' // 헬스 커넥트 연동(health/) — 2026-12-22
 }
 
 def twaManifest = [
     applicationId: 'com.kcarelife.app',
     hostName: 'kcarelife.com', // The domain being opened in the TWA.
-    launchUrl: '/start?app=android', // The start path for the TWA. Must be relative to the domain.
+    // hc=1 — '밴드 연결'을 할 줄 아는 앱이라는 표시 (웹 lib/app-mode.js hcMode · 1.1.0 부터)
+    launchUrl: '/start?app=android&hc=1', // The start path for the TWA. Must be relative to the domain.
     name: 'K-CARE', // The application name.
     launcherName: 'K-CARE', // The name shown on the Android Launcher.
     themeColor: '#0A1F3C', // The color used for the status bar.
@@ -55,10 +57,10 @@ android {
     namespace "com.kcarelife.app"
     defaultConfig {
         applicationId "com.kcarelife.app"
-        minSdkVersion 24
+        minSdkVersion 26 // 헬스 커넥트 라이브러리 1.1.0 의 최소 (안드로이드 8.0)
         targetSdkVersion 36
-        versionCode 1
-        versionName "1.0.0"
+        versionCode 2
+        versionName "1.1.0"
 
         // The name for the application
         resValue "string", "appName", twaManifest.name
@@ -154,10 +156,22 @@ android {
         release {
             minifyEnabled true
         }
+        // 시험용 — 스토어 앱과 패키지가 달라 같은 폰에 같이 깔린다. 웹은 hc=test 로 이 앱의 연결 화면을 연다
+        debug {
+            applicationIdSuffix '.test'
+            versionNameSuffix '-시험'
+            resValue "string", "appName", "K-CARE 시험"
+            resValue "string", "launcherName", "K-CARE 시험"
+            resValue "string", "launchUrl", "https://" + twaManifest.hostName + "/start?app=android&hc=test"
+            resValue "string", "providerAuthority", twaManifest.applicationId + '.test.fileprovider'
+        }
     }
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
     }
     lintOptions {
         checkReleaseBuilds false
@@ -209,5 +223,12 @@ dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
     
         implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.8.0'
+
+    // 헬스 커넥트 연동 (health/) — docs/HEALTH-CONNECT.md
+    implementation 'androidx.health.connect:connect-client:1.1.0'
+    implementation 'androidx.activity:activity-ktx:1.10.1'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.9.0'
+    implementation 'androidx.work:work-runtime-ktx:2.10.1'
+    testImplementation 'junit:junit:4.13.2'
     
 }

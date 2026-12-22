@@ -22,10 +22,19 @@ export function StatusChip({ kind = "ok", label }) {
 }
 
 // 7일 막대 — days: [{ label, value, text }] · dark(v): 진한 막대인가 · max: 막대 위쪽 기준값
+// value 가 null 이면 기록이 없는 날 — 0 처럼 보이지 않게 점선 바닥만 긋는다 (밴드 기록 · 2026-12-22)
 export function WeekBars({ days, color, dark, max, label }) {
   return (
     <div className="ds-bars" role="img" aria-label={`${label}: ${days.map((d) => `${d.label} ${d.text}`).join(", ")}`}>
       {days.map((d, i) => {
+        if (d.value === null)
+          return (
+            <div key={`${d.label}-${i}`}>
+              <span style={{ color: "#5E6270" }}>없음</span>
+              <i style={{ height: 2, borderTop: "2px dashed #B9BECB", background: "none" }} />
+              <b style={d.label === "오늘" ? { color: "#1B2340" } : undefined}>{d.label}</b>
+            </div>
+          );
         const on = dark(d.value);
         return (
           <div key={`${d.label}-${i}`}>
@@ -55,9 +64,10 @@ export function MonthBars({ days, value, lo, hi, color, dark, base, baseLabel, l
   const y = (v) => Math.max(6, Math.round(((v - lo) / (hi - lo)) * H));
   return (
     <div>
-      <div className="ds-m30" role="img" aria-label={`${label}: ${days.map((d) => `${d.md} ${value(d)}`).join(", ")}`}>
+      <div className="ds-m30" role="img" aria-label={`${label}: ${days.map((d) => `${d.md} ${value(d) ?? "기록 없음"}`).join(", ")}`}>
         {days.map((d, i) => {
           const v = value(d);
+          if (v === null) return <i key={d.md} title={`${d.md} 기록 없음`} style={{ height: 2, background: "#B9BECB" }} />;
           const on = dark(v);
           return (
             <i
@@ -92,16 +102,25 @@ export function MonthBars({ days, value, lo, hi, color, dark, base, baseLabel, l
 }
 
 // 워치를 연결하지 않은 가구 — 지어낸 숫자 대신 그렇다고 말한다 (테스트 가구 · 관제 센터 공간)
-export function NoWatch({ what, tone = "blue" }) {
+// ready — 밴드 연결을 쓸 수 있는 배포(supabase/health.sql 실행됨). failed — 읽지 못했다 ('연결 안 함'이라고 말하지 않는다)
+export function NoWatch({ what, tone = "blue", ready = false, failed = false }) {
+  if (failed)
+    return (
+      <Card tone={tone} shadow={false} className="text-center text-[16px] font-bold leading-[1.6]" pad={22}>
+        {what} 기록을 불러오지 못했습니다. 연결을 확인하고 화면을 다시 열어 주세요.
+      </Card>
+    );
   return (
     <Card tone={tone} shadow={false} className="flex flex-col items-center gap-3 text-center" pad={22}>
       <Clay name="sunNow" size={48} />
-      <div className="text-[20px] font-black">워치를 연결하지 않았어요</div>
+      <div className="text-[20px] font-black">{ready ? "밴드를" : "워치를"} 연결하지 않았어요</div>
       <p className="text-[15px] leading-[1.6]" style={{ color: "#5E6270" }}>
-        베타 테스트에서는 갤럭시 워치를 드리지 않아 {what} 기록을 받지 않습니다. 연결되면 여기에 지난 30일까지 보입니다.
+        {ready
+          ? `어르신 휴대폰의 K-CARE 앱 › 마이 › 밴드 연결에서 어르신이 동의하고 연결하면, ${what} 기록이 여기에 지난 30일까지 보입니다.`
+          : `베타 테스트에서는 갤럭시 워치를 드리지 않아 ${what} 기록을 받지 않습니다. 연결되면 여기에 지난 30일까지 보입니다.`}
       </p>
       <Link href="/family/watch" className="ds-press flex min-h-[48px] items-center rounded-[16px] bg-white px-4 text-[15px] font-extrabold" style={{ boxShadow: "0 4px 0 #E3DED3", color: TONE[tone].fg }}>
-        워치 연결 안내 보기
+        {ready ? "밴드" : "워치"} 연결 안내 보기
       </Link>
     </Card>
   );

@@ -21,6 +21,7 @@ import { authConfigured } from "../../lib/auth-server";
 import { dbConfigured, dbErrorCode } from "../../lib/db";
 import { ALL_ROLES, CENTERS, areaOfRole, centerOfHousehold, isFamilyRole } from "../../lib/centers";
 import { familyNames, familyRow, forgetFamilyAccess } from "../../lib/families";
+import { eraseHealthIfAny } from "../../lib/health-server";
 import { activityLine, audit, auditList, centerRow, deleteMember, forgetMember, getMember, listMembers, memberStillValid, patchMember, secOf, setJoinCode, setPassword } from "../../lib/members";
 import { hashPassword, newJoinCode, newTempPassword } from "../../lib/password";
 import { ROLE_LABEL, isCenterOwner } from "../../lib/test-accounts";
@@ -135,6 +136,7 @@ export default async function handler(req, res) {
       // 지우기 — 센터 관리자만. 지운 사실은 권한 변경 기록(이름을 같이 적어 둔다 — 계정 줄이 없어지므로)과 감사로그에 남긴다
       if (action === "delete") {
         if (!owner) return res.status(403).json({ error: "owner-only-delete", message: "계정 삭제는 센터 관리자만 할 수 있습니다" });
+        if (m.role === "elder") await eraseHealthIfAny(m.id); // 밴드 건강 기록(민감정보)부터 — 못 지우면 계정 삭제도 멈춘다
         const n = await deleteMember(m.id, center.id);
         forgetMember(m.id);
         if (!n) return res.status(409).json({ error: "bad-state", message: "지금 상태에서는 할 수 없는 일입니다" });
@@ -163,6 +165,8 @@ export default async function handler(req, res) {
         if (typeof household !== "string" || centerOfHousehold(household)?.id !== center.id) return res.status(400).json({ error: "bad-family" });
         if (household === from) return res.status(400).json({ error: "same-family", message: "이미 그 가족입니다" });
         if (household !== center.household && !(await familyRow(household))) return res.status(404).json({ error: "family-not-found" });
+        // 밴드 기록은 앞 가족에게 보이려고 동의한 것이다 — 옮기기 전에 지운다. 새 가족에서 다시 연결한다 (2026-12-22)
+        if (m.role === "elder") await eraseHealthIfAny(m.id);
         const moved = await patchMember(m.id, { household_id: household });
         forgetMember(m.id);
         forgetFamilyAccess();
@@ -187,6 +191,7 @@ export default async function handler(req, res) {
       // 직원 역할이 되면 계정에 적힌 가족 번호를 센터 첫 가족으로 되돌린다 (2026-11-18 점검 — 가족 가입 코드로 들어온 사람을
       // 컨시어지 등으로 승인 · 변경하면 그 가족 번호가 직원 계정에 남아, 보이지 않는 구성원 때문에 빈 가족을 지울 수 없었다)
       if ((action === "approve" || action === "role") && !isFamilyRole(nextRole) && m.household_id !== center.household) fields.household_id = center.household;
+      if (action === "role" && m.role === "elder") await eraseHealthIfAny(m.id); // 어르신이 아니게 되면 밴드 연결도 끝난다
       const after = await patchMember(m.id, fields);
       if (fields.household_id) forgetFamilyAccess();
       forgetMember(m.id);

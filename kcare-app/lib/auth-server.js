@@ -82,6 +82,8 @@ export const PUBLIC_PATHS = [
   /^\/delete-account$/,
   /^\/offline\.html$/,
   /^\/api\/consult$/,
+  // 2026-12-22 밴드 연결 — 안드로이드 앱이 로그인 쿠키 없이 부른다 (1회용 코드 · 기기 토큰으로 확인)
+  /^\/api\/health\/(link|ingest)$/,
   /^\/onboarding$/,
   /^\/login(\/|$)/,
   /^\/join(\/|$)/,

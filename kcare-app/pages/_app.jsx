@@ -5,7 +5,7 @@ import { useEffect } from "react";
 import { AppStateProvider } from "../lib/state";
 import { AuthProvider, useAuth } from "../lib/auth";
 import Boundary from "../components/Boundary";
-import { APP_PARAM, rememberAppMode } from "../lib/app-mode";
+import { APP_PARAM, HC_PARAM, rememberAppMode } from "../lib/app-mode";
 
 // 검색에 여는 화면 — 서비스 소개와 상담 신청 둘뿐이다 (2026-11-06 랜딩 요청 1장). 나머지는 전부 noindex.
 // 같은 목록이 세 군데 더 있다: public/robots.txt · public/sitemap.xml · next.config.js 의 X-Robots-Tag.
@@ -35,8 +35,8 @@ export default function App({ Component, pageProps, router }) {
   const appFlag = router.isReady ? router.query[APP_PARAM] : undefined;
   useEffect(() => {
     if (appFlag === undefined) return;
-    rememberAppMode(appFlag);
-    const { [APP_PARAM]: _drop, ...rest } = router.query;
+    rememberAppMode(appFlag, router.query[HC_PARAM]);
+    const { [APP_PARAM]: _drop, [HC_PARAM]: _drop2, ...rest } = router.query; // eslint-disable-line no-unused-vars
     router.replace({ pathname: router.pathname, query: rest }, undefined, { shallow: true, scroll: false });
   }, [appFlag, router]);
   const page = <Component {...pageProps} />;

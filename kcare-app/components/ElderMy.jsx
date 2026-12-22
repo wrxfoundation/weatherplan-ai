@@ -5,7 +5,7 @@
 // 2026-11-10 두 요금제 — 요금제 이름 · 월 요금 · 약정을 적는다. 지정 전이면 '요금제 확인 중' (금액을 지어내지 않는다).
 // 월 요금 자동 결제 등록은 관제가 연락해 안내한다 — 앱 결제창에서 카드를 등록하지 않는다. 해지할 때 드는 비용은 환불규정에 있다.
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BackHead, Btn, Sheet, SheetTitle, TONE, WhiteBtn } from "./ds";
 import { Line } from "./clay";
 import { PolicyAcc, PolicyBody } from "./Policy";
@@ -17,6 +17,8 @@ import { PROVIDER_LABEL, logout, useAuth } from "../lib/auth";
 import { useAppState, useSync } from "../lib/state";
 import { consentOn } from "../lib/consent";
 import { payGroup } from "../lib/membership";
+import { hcMode } from "../lib/app-mode";
+import { useHealth } from "../lib/health-client";
 
 const md = (t) => new Date(t).toLocaleDateString("ko-KR", { month: "long", day: "numeric" });
 const CHANGE_TOPICS = ["이용료 · 요금제", "결제일", "결제 방법", "방문 날짜 · 시간", "그 밖의 것"];
@@ -42,6 +44,11 @@ export default function ElderMy({ elderName, right }) {
   const auth = useAuth();
   const sync = useSync();
   const live = !!auth.user?.household;
+  // 밴드 연결 (2026-12-22) — 연결할 줄 아는 앱(1.1.0 ~)이거나 이미 연결한 분에게만. 그 밖에는 눌러도 할 수 있는 것이 없다
+  const band = useHealth({ on: auth.user?.role === "elder" });
+  const [appHc, setAppHc] = useState(false);
+  useEffect(() => setAppHc(!!hcMode()), []);
+  const myBand = band.elders.find((x) => x.elderId === auth.user?.id);
   const ob = state.onboarding;
   const [view, setView] = useState(null); // null | "consent"
   const [sheet, setSheet] = useState(null); // pay | refund | change | cancel | cs
@@ -264,6 +271,17 @@ export default function ElderMy({ elderName, right }) {
               </Link>
             )}
           </li>
+          {band.ready && (appHc || myBand) && (
+            <li className="ds-row">
+              <span className="ds-k">
+                <b className="!text-[19px]">밴드 연결</b>
+                <small className="!text-[15px]">{myBand ? (myBand.link.status === "ok" ? "연결됨 · 걸음 · 수면 · 심박" : "확인이 필요합니다") : "걸음 · 수면 · 심박을 가족과 나누기"}</small>
+              </span>
+              <Link href="/band" className={mini} style={{ boxShadow: `0 3px 0 ${TONE.green.sh}`, color: TONE.green.fg }}>
+                열기
+              </Link>
+            </li>
+          )}
           {/* 가입한 회원 — 비밀번호 바꾸기 · 탈퇴 (pages/account.jsx · 2026-11-18) */}
           {auth.user?.provider === "member" && (
             <li className="ds-row">

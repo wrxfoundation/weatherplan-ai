@@ -1,0 +1,120 @@
+// 밴드 건강 기록 (헬스 커넥트 연동 · 2026-12-22) — 화면과 서버가 같이 쓰는 규칙. 계획은 docs/HEALTH-CONNECT.md.
+//   밴드 → Mi Fitness · 삼성헬스 → 헬스 커넥트(어르신 폰) → K-CARE 앱 → /api/health/ingest → 보호자 · 관제 화면
+// 진단하지 않는다 — 숫자와 받은 시각만 보여 주고 '이상'을 판정하지 않는다.
+
+// 민감정보 동의 안내문. 글을 바꾸면 version 도 바꾼다 — 동의 기록에는 이 판 이름이 남는다.
+// 보유 기간 · 문장은 회사(법률 검토)가 확정한다.
+export const HEALTH_CONSENT = {
+  version: "2026-12-22",
+  title: "건강정보 수집 · 이용 동의",
+  rows: [
+    ["무엇을", "걸음 수 · 수면 · 심박수 · 산소포화도 (밴드가 잰 값을 시간별 · 날짜별로 줄인 요약)"],
+    ["왜", "가족과 K-CARE 관제 · 담당 컨시어지가 생활 변화를 살피고 방문 때 참고하려고"],
+    ["누가 보나", "내 가족(보호자) · K-CARE 관제 · 담당 컨시어지"],
+    ["언제까지", "연결을 끊거나 탈퇴하면 바로 지웁니다. 시간별 심박 · 산소포화도는 90일이 지나면 지웁니다"],
+  ],
+  refuse: "동의하지 않아도 됩니다. 밴드 기록만 안 보이고, 다른 서비스는 그대로 쓰십니다.",
+};
+export const HOURLY_KEEP_DAYS = 90;
+
+// 헬스 커넥트에 기록을 넣은 앱 — 패키지 이름을 사람 말로
+const SOURCE = { "com.mi.health": "Mi Fitness", "com.xiaomi.wearable": "Mi Fitness", "com.sec.android.app.shealth": "삼성헬스", "com.google.android.apps.fitness": "Google Fit" };
+export const sourceName = (pkg) => SOURCE[pkg] || pkg;
+
+export const LINK_STATUS = {
+  ok: { label: "연결됨", tone: "ok" },
+  no_permission: { label: "권한 꺼짐", tone: "warn" },
+  no_health_connect: { label: "헬스 커넥트 없음", tone: "warn" },
+};
+
+// ── 앱이 올린 값 거르기 — 말이 안 되는 값은 그 칸만 버린다 (한 칸 때문에 묶음 전체를 잃지 않게) ──
+const HOUR = 3600e3;
+const DAY = 24 * HOUR;
+const int = (v, lo, hi) => {
+  if (v === null || v === undefined || v === "" || typeof v === "boolean") return null;
+  const n = Math.round(Number(v));
+  return Number.isFinite(n) && n >= lo && n <= hi ? n : null;
+};
+const when = (v, lo, hi) => {
+  const t = typeof v === "string" ? Date.parse(v) : NaN;
+  return Number.isFinite(t) && t >= lo && t <= hi ? new Date(t).toISOString() : null;
+};
+
+export function cleanIngest(body, now = Date.now()) {
+  const b = body && typeof body === "object" ? body : {};
+  const steps = new Map();
+  const sleep = new Map();
+  for (const d of (Array.isArray(b.days) ? b.days : []).slice(0, 35)) {
+    const key = typeof d?.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.day) ? d.day : null;
+    const t = key ? Date.parse(`${key}T00:00:00Z`) : NaN;
+    // 없는 날짜(2026-02-31)는 다른 날로 넘어간다 — 되돌려 적어 같은지 본다
+    if (!Number.isFinite(t) || new Date(t).toISOString().slice(0, 10) !== key || t < now - 36 * DAY || t > now + DAY) continue;
+    const n = int(d.steps, 0, 150000);
+    if (n !== null) steps.set(key, { day: key, steps: n });
+    const start = when(d.sleepStart, now - 37 * DAY, now + HOUR);
+    const end = when(d.sleepEnd, now - 37 * DAY, now + HOUR);
+    const mins = int(d.sleepMin, 1, 24 * 60);
+    if (start && end && mins && Date.parse(end) > Date.parse(start)) {
+      sleep.set(key, {
+        day: key, sleep_start: start, sleep_end: end, sleep_min: mins,
+        deep_min: int(d.deepMin, 0, 1440), light_min: int(d.lightMin, 0, 1440), rem_min: int(d.remMin, 0, 1440), awake_min: int(d.awakeMin, 0, 1440),
+      });
+    }
+  }
+  const heart = new Map();
+  const oxygen = new Map();
+  for (const h of (Array.isArray(b.hours) ? b.hours : []).slice(0, 240)) {
+    const iso = when(h?.hour, now - 10 * DAY, now + HOUR);
+    if (!iso || Date.parse(iso) % HOUR !== 0) continue;
+    const lo = int(h.hrMin, 25, 250), av = int(h.hrAvg, 25, 250), hi = int(h.hrMax, 25, 250);
+    if (lo !== null && av !== null && hi !== null && lo <= av && av <= hi) heart.set(iso, { hour: iso, hr_min: lo, hr_avg: av, hr_max: hi, hr_n: int(h.hrN, 1, 100000) });
+    const ol = int(h.o2Min, 50, 100), oa = int(h.o2Avg, 50, 100);
+    if (ol !== null && oa !== null && ol <= oa) oxygen.set(iso, { hour: iso, o2_min: ol, o2_avg: oa });
+  }
+  return {
+    status: LINK_STATUS[b.status] ? b.status : "ok",
+    sources: [...new Set((Array.isArray(b.sources) ? b.sources : []).filter((s) => typeof s === "string" && /^[\w.]{3,100}$/.test(s)))].slice(0, 5),
+    lastDataAt: when(b.lastDataAt, now - 37 * DAY, now + HOUR),
+    appVersion: typeof b.appVersion === "string" ? b.appVersion.slice(0, 20) : null,
+    steps: [...steps.values()], sleep: [...sleep.values()], heart: [...heart.values()], oxygen: [...oxygen.values()],
+  };
+}
+
+// ── 화면용 ──
+const DOW = ["일", "월", "화", "수", "목", "금", "토"];
+export const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+// 지난 n일 (오늘 포함) — 기록이 없는 날은 null 로 둔다. 0 으로 채우면 '안 걸으셨다'로 읽힌다
+export function daySeries(rows, n = 30, now = new Date()) {
+  const by = new Map((rows || []).map((r) => [r.day, r]));
+  return Array.from({ length: n }, (_, i) => {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (n - 1 - i));
+    const r = by.get(ymd(d)) || {};
+    return {
+      day: ymd(d), md: `${d.getMonth() + 1}/${d.getDate()}`, label: i === n - 1 ? "오늘" : DOW[d.getDay()],
+      steps: r.steps ?? null, sleep: r.sleep_min ? Math.round((r.sleep_min / 60) * 10) / 10 : null, row: r.day ? r : null,
+    };
+  });
+}
+export const avgOf = (days, key) => {
+  const v = days.map((d) => d[key]).filter((x) => x !== null && x !== undefined);
+  return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null;
+};
+
+// 최근 24시간 심박 · 산소포화도 — 최소 · 최대와 마지막 시간
+export function vitals24(hours, now = Date.now()) {
+  const rows = (hours || []).filter((h) => Date.parse(h.hour) > now - DAY);
+  const hr = rows.filter((h) => h.hr_avg);
+  const o2 = rows.filter((h) => h.o2_avg);
+  const n = hr.reduce((s, h) => s + (h.hr_n || 1), 0);
+  return {
+    hr: hr.length ? { min: Math.min(...hr.map((h) => h.hr_min)), max: Math.max(...hr.map((h) => h.hr_max)), avg: Math.round(hr.reduce((s, h) => s + h.hr_avg * (h.hr_n || 1), 0) / n), at: hr[hr.length - 1].hour } : null,
+    o2: o2.length ? { min: Math.min(...o2.map((h) => h.o2_min)), avg: Math.round(o2.reduce((s, h) => s + h.o2_avg, 0) / o2.length), at: o2[o2.length - 1].hour } : null,
+  };
+}
+
+export const atText = (iso) => (iso ? new Date(iso).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }) : "아직 없음");
+export const clock = (iso) => (iso ? new Date(iso).toLocaleTimeString("ko-KR", { hour: "numeric", minute: "2-digit", hour12: false }) : "—");
+// 오래 안 들어옴 — 마지막 측정이 이만큼 지나면 '최근 기록이 아닙니다'라고 같이 말한다
+export const STALE_HOURS = 24;
+export const isStale = (link, now = Date.now()) => !link?.lastDataAt || now - Date.parse(link.lastDataAt) > STALE_HOURS * HOUR;

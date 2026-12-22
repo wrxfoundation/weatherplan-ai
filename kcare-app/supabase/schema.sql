@@ -8,6 +8,7 @@
 -- 여러 번 돌려도 된다 (이미 있는 표 · 칸은 건너뛴다). 2026-10-06 회원 · 관제 센터가 추가됐다 — 예전에 돌렸어도
 -- 이 파일 전체를 한 번 더 Run 하면 새 표 · 칸만 더해진다 (기존 기록은 그대로).
 -- 2026-10-14 목소리 표(voice_clips)가 추가됐다 — 이미 이 파일을 돌린 곳은 supabase/voice-clips.sql 짧은 것만 Run 해도 된다.
+-- 2026-12-22 밴드 건강 요약 표(health_*)가 추가됐다 — 이미 이 파일을 돌린 곳은 supabase/health.sql 짧은 것만 Run 하면 된다. 돌리면 밴드 연결이 켜진다.
 --
 -- 누가 읽고 쓰나: 우리 서버(Vercel API)만, 비밀 키(sb_secret_… 또는 service_role)로.
 -- 브라우저용 키(publishable · anon)로는 아무것도 못 보게 막는다 —
@@ -245,6 +246,75 @@ create table if not exists public.consults (
 create index if not exists consults_created_idx on public.consults (created_at desc);
 -- 같은 연락처 · 같은 신청자 구분의 '새 접수'는 한 줄만 — 겹친 접수 방지
 create unique index if not exists consults_open_key on public.consults (phone, who) where status = 'new';
+
+-- ── 밴드 건강 기록 (2026-12-22 · 헬스 커넥트 연동) — 이미 만든 프로젝트는 health.sql 만 실행해도 된다 ──
+-- 1회용 연결 코드 — 웹(로그인한 어르신)이 받아 앱 화면에 넘긴다. 10분 · 한 번. 코드 원문은 두지 않는다(해시)
+create table if not exists public.health_codes (
+  code_hash     text primary key,
+  household_id  text not null references public.households(id) on delete cascade,
+  elder_id      text not null,                 -- 어르신 계정 (accounts.id)
+  elder_name    text,
+  consent       text not null,                 -- 동의한 안내문 판 (lib/health.js HEALTH_CONSENT.version)
+  consent_at    timestamptz not null default now(),
+  expires_at    timestamptz not null,
+  used_at       timestamptz
+);
+
+-- 연결된 폰 — 어르신 한 분에 하나 (다시 연결하면 앞의 것은 지운다). 토큰은 '올리기만' 할 수 있고 해시로만 둔다
+create table if not exists public.health_links (
+  id            text primary key,              -- hl_…
+  household_id  text not null references public.households(id) on delete cascade,
+  elder_id      text not null unique,
+  elder_name    text,
+  token_hash    text not null unique,
+  device        text,                          -- 폰 모델
+  app_version   text,
+  sources       text[] not null default '{}',  -- 헬스 커넥트에 기록을 넣은 앱 (Mi Fitness · 삼성헬스)
+  status        text not null default 'ok' check (status in ('ok', 'no_permission', 'no_health_connect')),
+  consent       text not null,
+  consent_at    timestamptz not null,
+  linked_at     timestamptz not null default now(),
+  last_seen_at  timestamptz,                   -- 앱이 마지막으로 올린 때
+  last_data_at  timestamptz                    -- 받은 기록 가운데 가장 최근 측정 시각
+);
+create index if not exists health_links_household_idx on public.health_links (household_id);
+
+create table if not exists public.health_daily (
+  household_id  text not null references public.households(id) on delete cascade,
+  elder_id      text not null,
+  day           date not null,                 -- 어르신 폰의 날짜. 수면은 '일어난 날'
+  steps         integer,
+  sleep_start   timestamptz,
+  sleep_end     timestamptz,
+  sleep_min     integer,                       -- 깬 시간을 뺀 잠든 분
+  deep_min      integer,
+  light_min     integer,
+  rem_min       integer,
+  awake_min     integer,
+  updated_at    timestamptz not null default now(),
+  primary key (elder_id, household_id, day)
+);
+
+create table if not exists public.health_hourly (
+  household_id  text not null references public.households(id) on delete cascade,
+  elder_id      text not null,
+  hour          timestamptz not null,
+  hr_min        smallint,
+  hr_avg        smallint,
+  hr_max        smallint,
+  hr_n          integer,
+  o2_min        smallint,
+  o2_avg        smallint,
+  updated_at    timestamptz not null default now(),
+  primary key (elder_id, household_id, hour)
+);
+
+-- 잠그기 — 서버 비밀 키만 읽고 쓴다 (브라우저용 키로는 못 본다)
+alter table public.health_codes  enable row level security;
+alter table public.health_links  enable row level security;
+alter table public.health_daily  enable row level security;
+alter table public.health_hourly enable row level security;
+revoke all on table public.health_codes, public.health_links, public.health_daily, public.health_hourly from anon, authenticated;
 
 -- 잠그기 — 서버 비밀 키만 읽고 쓴다
 alter table public.voice_clips enable row level security;

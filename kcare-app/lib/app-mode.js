@@ -13,10 +13,30 @@ const KEY = "kcare-app";
 export const APP_PARAM = "app";
 export const APP_ANDROID = "android";
 
-export function rememberAppMode(value) {
+// 밴드 연결을 할 줄 아는 앱인지 (2026-12-22 · 앱 1.1.0 부터) — 시작 주소가 /start?app=android&hc=1 이다.
+//   1.0.0 앱(표시 없음)에서는 '밴드 연결'을 보이지 않는다 — 눌러도 열 화면이 없다. 시험용 앱은 hc=test (패키지가 다르다).
+const HC_KEY = "kcare-app-hc";
+export const HC_PARAM = "hc";
+const HC_PACKAGE = { 1: "com.kcarelife.app", test: "com.kcarelife.app.test" };
+export const isHcMode = (v) => typeof v === "string" && Object.prototype.hasOwnProperty.call(HC_PACKAGE, v);
+export function hcMode() {
+  if (typeof window === "undefined") return null;
+  try {
+    const v = window.sessionStorage.getItem(HC_KEY);
+    return isHcMode(v) ? v : null;
+  } catch (_) {
+    return null;
+  }
+}
+// 앱의 연결 화면을 여는 주소 — 그 화면이 없는 앱이면 크롬이 fallback 주소로 보낸다
+export const linkAppUrl = (code, mode, origin) =>
+  `intent://health-link?code=${encodeURIComponent(code)}#Intent;scheme=kcare;package=${HC_PACKAGE[mode] || HC_PACKAGE[1]};S.browser_fallback_url=${encodeURIComponent(`${origin}/band?update=1`)};end`;
+
+export function rememberAppMode(value, hc) {
   if (value !== APP_ANDROID || typeof window === "undefined") return false;
   try {
     window.sessionStorage.setItem(KEY, APP_ANDROID);
+    if (isHcMode(hc)) window.sessionStorage.setItem(HC_KEY, hc);
     return true;
   } catch (_) {
     return false; // 저장소를 막은 브라우저 — 웹과 같게 보인다

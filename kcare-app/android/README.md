@@ -7,14 +7,30 @@
 | 항목 | 값 |
 |---|---|
 | 패키지 이름 | `com.kcarelife.app` (Play Console 에 등록됨 — 바꿀 수 없다) |
-| 여는 주소 | `https://kcarelife.com/start?app=android` (`?app=android` = 앱으로 열림 표시 · `lib/app-mode.js`) |
-| 대상 / 최소 API | 36 (Android 16) / 24 (Android 7.0) |
-| 권한 | 없음 — 광고 ID · 알림 · 위치 · 구글 결제 모두 끔 |
+| 여는 주소 | `https://kcarelife.com/start?app=android&hc=1` (`app=android` = 앱으로 열림 · `hc=1` = 밴드 연결을 할 줄 아는 앱 · `lib/app-mode.js`) |
+| 대상 / 최소 API | 36 (Android 16) / **26 (Android 8.0)** — 1.0.0 은 24. 헬스 커넥트 라이브러리가 26 을 요구한다 |
+| 권한 | 헬스 커넥트 읽기 4종(걸음 · 수면 · 심박 · 산소포화도) + 백그라운드 읽기 · 인터넷. 광고 ID · 알림 · 위치 · 구글 결제는 없음 |
 | 아이콘 길게 누르기 | SOS 도움 요청(`/elder?sos=1`) · 지금 와 주세요(`/elder`) — 웹 매니페스트의 바로가기 |
-| 1.0.0 (버전 코드 1) | 2026-11-30 만듦 |
+| 1.0.0 (버전 코드 1) | 2026-11-30 만듦 · 2026-12-18 출시 |
+| 1.1.0 (버전 코드 2) | 2026-12-22 — 밴드 연결(헬스 커넥트). **아직 올리지 않았다** — 시험 · 처리방침 · 건강 앱 선언이 먼저다 (`../docs/HEALTH-CONNECT.md` 7장) |
 
 **`hctest/` 는 별도 앱이다** — 헬스 커넥트 연동 시험 앱(`com.kcarelife.hctest`, 2026-12-21). 스토어에 올리지 않고, 운영 앱 빌드(`:app`)에는 영향이 없다 (`hctest/README.md`).
 그 앱만 코틀린을 써서 맨 위 `build.gradle` 에 코틀린 플러그인 · `mavenCentral()` 이 들어갔다.
+
+## 밴드 연결 (`app/src/main/java/com/kcarelife/app/health/`)
+
+| 파일 | 하는 일 |
+|---|---|
+| `HealthLinkActivity` | 웹(`/band`)의 '동의하고 연결하기'가 `kcare://health-link?code=…` 로 연다. 이름 확인 → 권한 → 기기 토큰 → 첫 기록 |
+| `HealthSync` | 1시간마다 읽어 `/api/health/ingest` 로 올림 (WorkManager). 서버가 '연결 끊김'이라고 하면 토큰을 지우고 멈춘다 |
+| `HealthReader` · `SleepMath` | 시간별 · 날짜별 요약 만들기. 수면 묶기는 단위 시험이 있다 |
+| `HealthStore` | 기기 토큰을 안드로이드 키 저장소로 잠가 둔다 |
+| `HealthRationaleActivity` | 헬스 커넥트가 요구하는 '데이터를 이렇게 씁니다' 화면 |
+
+```bash
+./gradlew :app:testDebugUnitTest :app:assembleDebug   # 시험용 'K-CARE 시험' (com.kcarelife.app.test) — 스토어 앱과 같이 깔린다
+```
+시험용 앱은 앱-도메인 연결이 없어 주소창이 보인다 (정상). 단추를 누를 서버는 운영 사이트다 — 웹 배포와 `supabase/health.sql` 이 먼저다.
 
 ## 서명 키
 

@@ -48,6 +48,8 @@ const ROUTES = [
   "/join", "/partner/join", "/partner/login", "/ops/join", "/ops/login",
   // 내 정보 관리 — 비밀번호 바꾸기 · 회원 탈퇴 (2026-11-18). 로그인 전이면 로그인 안내가 뜬다
   "/account",
+  // 밴드 연결 — 헬스 커넥트 연동 동의 · 연결 (2026-12-22). 로그인 전이면 로그인 안내가 뜬다
+  "/band",
   // 리포트 3종은 고객에게 나가는 문서다 — 화면보다 오히려 더 봐야 한다.
   // 그동안 verify 만 돌고 있어서 본문 리포트의 회귀를 못 잡았다.
   "/report/verify", "/report/care", "/report/visit", "/report/escort", "/report/exec",

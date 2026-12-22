@@ -2,6 +2,8 @@ import Head from "next/head";
 import FamilyLayout from "../../components/FamilyLayout";
 import { Clay, Line } from "../../components/clay";
 import { Card, TONE } from "../../components/ds";
+import { LiveWatch } from "../../components/BandHealth";
+import { useHealth } from "../../lib/health-client";
 import { FIT3_INFO, FIT3_METRICS } from "../../lib/mock";
 import { useAuth } from "../../lib/auth";
 import { useAppState } from "../../lib/state";
@@ -22,13 +24,29 @@ export default function WatchPage() {
   const subj = subjectLabel(trackOf(state.onboarding?.track), state.onboarding);
   // 테스트 가구에는 워치가 없다 — 예시 수치를 '착용 중 · 마지막 수신'으로 보여 주면 실제 기록처럼 읽힌다 (2026-10-02 UX 점검)
   const live = !!useAuth().user?.household;
+  const band = useHealth({ on: live }); // 밴드 기록 (2026-12-22)
   return (
     <>
       <Head>
         <title>워치 모니터링 — K-CARE</title>
       </Head>
-      <FamilyLayout back="/family" backLabel="홈으로 돌아가기" sub={`${subj} · ${FIT3_INFO.device}`} title="워치">
-        {live ? (
+      <FamilyLayout back="/family" backLabel="홈으로 돌아가기" sub={live ? subj : `${subj} · ${FIT3_INFO.device}`} title={live && band.ready ? "밴드" : "워치"}>
+        {live && band.elders.length ? (
+          <LiveWatch elders={band.elders} />
+        ) : live && (band.ready || band.failed) ? (
+          <Card tone="blue" shadow={false} pad={20} className="ds-r flex flex-col gap-2.5">
+            <span className="text-[19px] font-black">{band.failed ? "기록을 불러오지 못했습니다" : "밴드를 연결하는 방법"}</span>
+            {band.failed ? (
+              <p className="text-[15px] leading-[1.7]">연결을 확인하고 화면을 다시 열어 주세요.</p>
+            ) : (
+              <ol className="m-0 flex list-decimal flex-col gap-1.5 pl-5 text-[15px] leading-[1.7]" style={{ color: "#3A3F50" }}>
+                <li>어르신 휴대폰에 밴드 앱(Mi Fitness · 삼성헬스)을 연결하고, 그 앱에서 헬스 커넥트 공유를 켭니다.</li>
+                <li>같은 휴대폰의 K-CARE 앱에 어르신 아이디로 로그인합니다. 앱은 최신 버전이어야 합니다.</li>
+                <li>마이 › 밴드 연결에서 어르신이 안내를 읽고 동의한 뒤 권한을 허용합니다.</li>
+              </ol>
+            )}
+          </Card>
+        ) : live ? (
           <Card tone="blue" shadow={false} pad={20} className="ds-r flex flex-col gap-2.5">
             <div className="flex items-center gap-2.5">
               <Clay name="shieldBlue" size={40} />

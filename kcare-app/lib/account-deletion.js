@@ -63,6 +63,7 @@ export const ACCOUNT_DELETION = {
       li: [
         "계정 정보 — 아이디 · 이름 · 연락처(휴대폰 번호) · 비밀번호(암호화해 둔 값) · 가입할 때 적은 내용",
         "센터가 적어 둔 내 연락 정보(보호자 기본정보)",
+        "밴드 연결과 받은 건강 기록 — 걸음 · 수면 · 심박 · 산소포화도 (어르신 계정)",
         "이 기기에 받아 둔 기록 사본",
       ],
     },
@@ -77,7 +78,7 @@ export const ACCOUNT_DELETION = {
     },
     {
       h: "5. 계정은 두고 일부 정보만 지우고 싶을 때",
-      p: "계정을 그대로 둔 채 특정 정보의 정정 · 삭제를 원하시면 고객센터(전화 · 전자우편)로 요청해 주세요. 절차는 개인정보 처리방침 '5. 정보주체의 권리 및 행사 방법'과 같습니다.",
+      p: "밴드 건강 기록은 어르신이 **K-CARE 앱 › 마이 › 밴드 연결 › 연결 끊기**로 바로 지울 수 있습니다. 그 밖의 정보의 정정 · 삭제를 원하시면 고객센터(전화 · 전자우편)로 요청해 주세요. 절차는 개인정보 처리방침 '5. 정보주체의 권리 및 행사 방법'과 같습니다.",
     },
     {
       h: "English summary — How to delete your K-CARE account",
@@ -85,7 +86,7 @@ export const ACCOUNT_DELETION = {
       li: [
         "**In the app or on the web:** sign in, open **My page › My account (내 정보 관리)**, choose **회원 탈퇴 (Delete account)**, confirm your password. The account is deleted immediately.",
         `**Without signing in:** call ${COMPANY.tel}${COMPANY.email ? ` or e-mail ${COMPANY.email}` : ""} with your name and login ID. We delete the account after verifying your identity.`,
-        "**Deleted:** login ID, name, phone number, password hash, sign-up details, and the contact details our staff recorded for you.",
+        "**Deleted:** login ID, name, phone number, password hash, sign-up details, the contact details our staff recorded for you, and all health data received from Health Connect (steps, sleep, heart rate, oxygen saturation).",
         "**Kept:** care records shared by your family (schedules, requests, visit reports), which remain for the other family members and can be deleted on request once the service has ended; payment records, kept for the period required by Korean law; one audit line noting the deletion.",
       ],
     },

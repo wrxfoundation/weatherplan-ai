@@ -8,6 +8,7 @@ import { NextResponse } from "next/server";
 import { getToken } from "next-auth/jwt";
 import { betaGateOn, isAllowedToken, isPublicPath, sessionConfigured } from "./lib/auth-server";
 import { ROLE_HOME } from "./lib/roles";
+import { isHcMode } from "./lib/app-mode";
 
 export async function middleware(req) {
   const { pathname, search } = req.nextUrl;
@@ -15,7 +16,9 @@ export async function middleware(req) {
   if (pathname === "/start") {
     const url = req.nextUrl.clone();
     // 구글 플레이 앱(TWA)은 /start?app=android 로 연다 — 그 표시만 다음 화면으로 넘기고 다른 값은 버린다 (lib/app-mode.js)
-    url.search = req.nextUrl.searchParams.get("app") === "android" ? "?app=android" : "";
+    // hc 는 밴드 연결을 할 줄 아는 앱(1.1.0 ~)의 표시다 — 아는 값일 때만 같이 넘긴다
+    const hc = req.nextUrl.searchParams.get("hc");
+    url.search = req.nextUrl.searchParams.get("app") === "android" ? `?app=android${isHcMode(hc) ? `&hc=${hc}` : ""}` : "";
     // 로그인 설정이 없는 배포(시연)는 예전 시작 화면 그대로 — 어르신 화면
     if (!sessionConfigured()) {
       url.pathname = "/elder";

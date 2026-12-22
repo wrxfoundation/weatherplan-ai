@@ -28,6 +28,7 @@ import { familyPeople, forgetFamilyAccess } from "../../lib/families";
 import { applyToHousehold } from "../../lib/household-server";
 import { hashPassword, verifyPassword } from "../../lib/password";
 import { sameSiteJson } from "../../lib/http";
+import { eraseHealthIfAny } from "../../lib/health-server";
 import { ROLE_LABEL } from "../../lib/test-accounts";
 
 const WINDOW = 10 * 60 * 1000;
@@ -116,6 +117,8 @@ export default async function handler(req, res) {
         left = null;
       }
     }
+    // 밴드 건강 기록(민감정보)은 계정보다 먼저 지운다 — 못 지우면 탈퇴도 멈춘다 (계정만 사라지고 기록이 남지 않게 · 2026-12-22)
+    if (m.role === "elder") await eraseHealthIfAny(m.id);
     const n = await deleteMember(m.id, center.id);
     forgetMember(m.id);
     forgetFamilyAccess();

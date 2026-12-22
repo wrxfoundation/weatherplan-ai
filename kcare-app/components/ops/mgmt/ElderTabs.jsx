@@ -13,6 +13,7 @@ import { VISITS, VISIT_STATE, visitPill, sevOf, demoTel, stampNow, OPERATOR } fr
 import { HistoryTable } from "./EditLog";
 import { askDoneText, asksOf, isOpenAsk } from "../../../lib/elder-asks";
 import PhoneLink from "../PhoneLink";
+import OpsBand from "../OpsBand";
 
 const RANGES = ["최근 1시간", "오늘", "최근 7일", "최근 30일"];
 const docTone = (s) => (s.startsWith("서명") ? "ok" : s.startsWith("갱신") || s.startsWith("확인") || s.startsWith("미서명") ? "warn" : "muted");
@@ -192,6 +193,8 @@ export default function ElderTabs({ e, tab, onChange }) {
       const w = e.devices.watch;
       return (
         <div>
+          {/* 이 가족이 연결한 밴드의 실제 기록 (2026-12-22) — 예시 어르신에게는 붙이지 않는다 */}
+          {(e.live || centerNow()) && <OpsBand />}
           <Sec title="워치" right={<FeedPill feed={w.feed} />}>
             <KV k="기기" v={`${w.model} · ${w.id}`} />
             <KV k="마지막 수신" v={<Stamp at={w.at} />} />

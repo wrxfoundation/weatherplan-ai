@@ -20,7 +20,24 @@
      application, the package attribute will need to reflect the correct path in order to use
      the abbreviated format. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     package="com.kcarelife.app">
+
+    <!-- 헬스 커넥트 연동 (1.1.0 · 2026-12-22) — 화면에 쓰는 네 가지만. 운동 경로 · 위치는 요청하지 않는다.
+         종류를 늘리거나 줄이면 Play Console 의 건강 앱 선언을 다시 낸다 (docs/HEALTH-CONNECT.md 6장) -->
+    <uses-permission android:name="android.permission.health.READ_STEPS" />
+    <uses-permission android:name="android.permission.health.READ_SLEEP" />
+    <uses-permission android:name="android.permission.health.READ_HEART_RATE" />
+    <uses-permission android:name="android.permission.health.READ_OXYGEN_SATURATION" />
+    <uses-permission android:name="android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- WorkManager 가 덤으로 넣는 권한 — 포그라운드 서비스를 쓰지 않는다 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove" />
+
+    <queries>
+        <!-- 안드로이드 13 이하: 헬스 커넥트 앱이 깔려 있는지 본다 -->
+        <package android:name="com.google.android.apps.healthdata" />
+    </queries>
 
     
 
@@ -156,6 +173,44 @@
 
             
         </activity>
+
+        <!-- 밴드 연결 화면 — 웹의 '동의하고 연결하기'가 kcare://health-link?code=… 로 연다.
+             누구나 부를 수 있는 주소라, 코드가 누구 것인지 이름을 보여 주고 사람이 누른 뒤에만 연결한다 -->
+        <activity
+            android:name=".health.HealthLinkActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="true"
+            android:label="밴드 연결"
+            android:launchMode="singleTop"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="kcare" android:host="health-link" />
+            </intent-filter>
+        </activity>
+
+        <!-- 헬스 커넥트 권한 창의 '이 앱이 데이터를 어떻게 쓰나' — 헬스 커넥트가 요구하는 화면 (안드로이드 13 이하 · 14 이상) -->
+        <activity
+            android:name=".health.HealthRationaleActivity"
+            android:exported="true"
+            android:label="건강 기록을 이렇게 씁니다"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar">
+            <intent-filter>
+                <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
+            </intent-filter>
+        </activity>
+        <activity-alias
+            android:name=".health.ViewPermissionUsageActivity"
+            android:exported="true"
+            android:permission="android.permission.START_VIEW_PERMISSION_USAGE"
+            android:targetActivity=".health.HealthRationaleActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
+                <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
+            </intent-filter>
+        </activity-alias>
 
         <activity android:name="com.google.androidbrowserhelper.trusted.FocusActivity" />
 

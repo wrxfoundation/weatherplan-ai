@@ -4,6 +4,8 @@ import { useState } from "react";
 import FamilyLayout from "../../components/FamilyLayout";
 import { MonthBars, NoWatch, StatusChip, WeekBars } from "../../components/GuardianCharts";
 import { Card, Tog, TONE } from "../../components/ds";
+import { LiveActivity } from "../../components/BandHealth";
+import { useHealth } from "../../lib/health-client";
 import { useAppState } from "../../lib/state";
 import { useAuth } from "../../lib/auth";
 import { subjectLabel, trackOf } from "../../lib/tracks";
@@ -20,6 +22,7 @@ const vital = (name) => VITALS.find((v) => v.name === name);
 export default function ActivityPage() {
   const { state } = useAppState();
   const live = !!useAuth().user?.household;
+  const band = useHealth({ on: live }); // 밴드 기록 (2026-12-22) — 연결 전이면 예전처럼 '연결하지 않았어요'
   const subj = subjectLabel(trackOf(state.onboarding?.track), state.onboarding);
   const [per, setPer] = useState(7);
   const month = fitMonth();
@@ -52,9 +55,9 @@ export default function ActivityPage() {
       <Head>
         <title>활동 — K-CARE</title>
       </Head>
-      <FamilyLayout back="/family" backLabel="홈으로 돌아가기" sub={`${subj} · ${FIT3_INFO.device}`} title="활동">
+      <FamilyLayout back="/family" backLabel="홈으로 돌아가기" sub={live ? subj : `${subj} · ${FIT3_INFO.device}`} title="활동">
         {live ? (
-          <NoWatch what="걸음" tone="green" />
+          band.elders.length ? <LiveActivity elders={band.elders} /> : !band.loading && <NoWatch what="걸음" tone="green" ready={band.ready} failed={band.failed} />
         ) : (
           <>
             <div className="ds-hero ds-r" style={{ "--d": "40ms", background: TONE.green.bg }}>
