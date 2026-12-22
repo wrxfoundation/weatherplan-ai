@@ -71,10 +71,10 @@ export function aggregate(fc, tz) {
 }
 
 export const MOODS = {
-  any: { label: "맑으면 OK", lo: 17, hi: 31 },
-  warm: { label: "따뜻하게", lo: 26, hi: 33 },
-  cool: { label: "선선하게", lo: 11, hi: 22 },
-  snow: { label: "눈 보러", lo: -12, hi: 2 },
+  any: { label: "맑은 곳", lo: 17, hi: 31 },
+  warm: { label: "따뜻한 곳", lo: 26, hi: 33 },
+  cool: { label: "선선한 곳", lo: 11, hi: 22 },
+  snow: { label: "눈 오는 곳", lo: -12, hi: 2 },
 };
 
 function tempPenalty(max, mood) {
@@ -85,8 +85,8 @@ function tempPenalty(max, mood) {
 // d: { min, max, mm, c, wet, share } 예보 | { min, max, p } 평년
 export function dayScore(d, mood) {
   let s = 100 - Math.min(60, tempPenalty(d.max, mood));
-  if (d.clim) return clamp(Math.round(s - (mood === "snow" && d.max <= 3 ? 10 : d.p * 0.6) - 5), 0, 100);
-  if (mood === "snow") return clamp(Math.round(s - (d.c === 4 ? 0 : d.c === 3 ? 40 : 18)), 0, 100);
+  if (d.clim) return clamp(Math.round(s - (mood === "snow" ? (100 - d.p) * 0.45 : d.p * 0.6 + 5)), 0, 100);
+  if (mood === "snow") return clamp(Math.round(s - (d.c === 4 ? 0 : d.c === 3 ? 65 : 45)), 0, 100);
   s -= Math.min(65, d.wet * 6 + d.mm * 0.8) + [0, 3, 9, 6, 6][d.c];
   return clamp(Math.round(s), 0, 100);
 }

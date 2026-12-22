@@ -6,7 +6,7 @@ import { DESTINATIONS } from "../src/destinations.mjs";
 import { buildPart, PARTS } from "../src/digest.mjs";
 
 const at = (p) => new URL(p, import.meta.url);
-const LIMIT = 115 * 1024; // 공식 한도는 20MB지만, 커뮤니티 스토어가 피클 안에서 받는 크기에 맞춘다
+const LIMIT = 600 * 1024; // 피클 공식 한도는 20MB. 폰에서 바로 열리도록 훨씬 작게 잡는다
 
 if (process.argv.includes("--refresh")) {
   const all = {}, missing = [];
@@ -24,7 +24,11 @@ if (/^import /m.test(core)) throw new Error("core.mjs에는 import를 쓸 수 �
 const prompts = DESTINATIONS.filter((d) => d.region !== "ref").map((d) =>
   `<a data-p="${d.id}" data-k="now" href="prompt:어디맑음에서 방금 고른 날짜의 ${d.name} 날씨 예보를 WorldWeather Live(worldweatherlive.io)에서 찾아 알려 줘">피클에게 ${d.name} 실제 예보 물어보기</a>
 <a data-p="${d.id}" data-k="plan" href="prompt:어디맑음에서 방금 고른 날짜와 날씨로 ${d.name} 여행 일정 짜 줘. 비 오는 날은 실내 위주로">피클에게 ${d.name} 일정 부탁하기</a>`).join("\n");
+const b64 = (f) => readFileSync(at("../src/art/" + f)).toString("base64");
+const art = `@font-face{font-family:"Montserrat Num";src:url(data:font/woff2;base64,${b64("montserrat-num.woff2")}) format("woff2");font-weight:100 900}\n`
+  + ["clear", "cloud", "rain", "snow"].map((k) => `.art.${k}{background-image:url(data:image/webp;base64,${b64(k + ".webp")})}`).join("\n");
 const parts = {
+  ART: art,
   CORE: core, DEST: JSON.stringify(DESTINATIONS), CLIMATE: JSON.stringify(JSON.parse(read("../src/climate.json"))),
   SNAPSHOT: read("../src/snapshot.json").trim(), PARTS: String(PARTS), PROMPTS: prompts,
 };

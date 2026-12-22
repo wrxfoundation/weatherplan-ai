@@ -23,6 +23,7 @@ WorldWeather Live의 `/api/forecast`는 동시 3건부터 503을 돌려준다(20
 | `src/template.html` | 화면. 고친 뒤 빌드해야 반영된다 |
 | `src/core.mjs` | 일별 요약·점수·추천 달. 화면과 서버가 함께 쓴다 |
 | `src/destinations.mjs` | 여행지 목록. 추가하면 평년값과 예보를 다시 받는다 |
+| `src/art/` | 날씨별 상단 이미지(힉스필드 nano_banana_3)와 숫자용 Montserrat(OFL) |
 | `src/digest.mjs` | 예보 수집. `pages/api/travel-weather.js`가 쓴다 |
 | `app.py` | 피클 백엔드(Flask). 비밀 키 없음 |
 | `public/pickle/` | 빌드 결과. 직접 고치지 않는다 |
@@ -47,9 +48,17 @@ python -m pytest pickle-miniapp/test              # flask, pytest 필요
 스토어판 예보를 살리려면 제출 직전에 `build.mjs --refresh`를 돌린다.
 등록 정보는 `store.json`에 있고 `test/store.test.mjs`가 아래 규격을 검사한다.
 
+## 디자인
+
+Content Studio 디자인 시스템을 따른다. 색은 그 토큰만 쓴다. 날씨 앱이라 다르게 둔 것은 셋이다.
+
+- 상단 이미지는 1위 도시(상세에서는 그 도시)의 여행 기간 날씨를 따라 맑음·구름·비·눈으로 바뀐다
+- 날씨 아이콘은 해 `gold`, 비·눈 `mark`, 구름 `muted`
+- 기온 막대만 `mark`에서 `gold`로 이어지는 두 색이다. 나머지 막대 규칙(6px, `surface-2` 트랙)은 같다
+
 ## 피클 규격 (2026-12-22 피클 답변)
 
-- 메인 HTML 20MB, 부속 파일 80개(각 5MB, 합계 30MB). 빌드 한도 115KB는 커뮤니티 스토어가 피클 안에서 받는 크기
+- 메인 HTML 20MB, 부속 파일 80개(각 5MB, 합계 30MB). 빌드는 600KB를 넘으면 실패한다. 커뮤니티 스토어는 피클 안에서 115KB까지만 받으므로 웹 주소에서 올린다
 - 화면은 외부 인터넷 차단. `alert`·`confirm`·`prompt`, `getUserMedia` 불가
 - 스토어 앱의 `app.py`는 외부 인터넷 차단, 날씨·지도·택배 조회만 가능. **날씨 조회를 부르는 방법은 아직 모른다.** 알게 되면 스토어판도 실제 예보로 바꿀 수 있다
 - 이름 60자, 소개 80자, 미리보기 3장(kicker 24 / title 40 / body 80자), 예시 데이터 100개 키·64KB

@@ -50,6 +50,8 @@ test("취향에 따라 순위가 바뀐다", () => {
   assert.ok(dayScore(sun, "warm") > 90);
   assert.ok(dayScore(rain, "warm") < 45);
   assert.ok(dayScore(snow, "snow") > dayScore(sun, "snow"));
+  assert.ok(dayScore({ min: -9, max: 0, mm: 0, c: 0, wet: 0 }, "snow") < 62); // 춥기만 하고 맑은 날은 추천하지 않는다
+  assert.ok(dayScore({ clim: true, min: -10, max: -3, p: 45 }, "snow") > dayScore({ clim: true, min: -10, max: -3, p: 2 }, "snow") + 15);
   assert.ok(dayScore(snow, "any") < dayScore(sun, "any"));
   assert.ok(tripScore([sun, sun, rain], "any") < tripScore([sun, sun, sun], "any"));
   for (const m of ["any", "warm", "cool", "snow"]) for (const d of [sun, rain, snow]) assert.ok(dayScore(d, m) >= 0 && dayScore(d, m) <= 100);
