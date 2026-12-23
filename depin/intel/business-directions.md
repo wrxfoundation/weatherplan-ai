@@ -5353,6 +5353,13 @@ Good to be connected.
 - **뺀 것**: 우리 도일 상품 · 지수 · 데이터 소개, 링크 · 태그, 우리가 확인하지 않은 현재 관측 수치(서울 11월 기온 등), 그의 수치 재인용.
 - **초안(영문 · A 327자 / B 246자)** 은 채팅에 — 게시 여부 · 문안 선택은 서우.
 
+**두 번째 게시물 (2026-12-23, 서우 캡처 + 「댓글기회」)** — MJO 가 2016년 1월 미 동부 폭설 직전과 비슷한 길을 약 1주 늦게 따라감 · 1월 후반 중서부/북동부 추위 가능성.
+- **판정**: 붙는다. 12/2 판정 그대로(관찰 댓글만 · 사업 0). 질문은 12/2(한기가 유라시아 · 북미 중 어디 먼저)와 겹치지 않게 「동북아도 같은 MJO 길로 읽나, 다른 위상에 오나」.
+- **각도**: 2016-01-23~24 같은 주말의 한국 — 서울 영하 18도(2001년 이후 처음) · 제주 12cm 로 공항 폐쇄. 출처: [Korea Times 2016-01-24](https://www.koreatimes.co.kr/southkorea/20160124/frozen) · [NASA](https://science.nasa.gov/earth/earth-observatory/snow-in-south-korea-87402/).
+- **뺀 것**: 올겨울 한국 전망, 천연가스 · 전력 가격, 우리 데이터 · 지수, 두 사건의 원인이 같다는 단정.
+- **초안 A(310자, 추천)**: January 2016 is hard to forget here too. The same weekend that blizzard hit the East Coast, Seoul fell to -18°C (about 0°F) for the first time since 2001, and 12 cm of snow shut Jeju's airport. / Do you read Northeast Asia from the same MJO path, or does our cold tend to arrive in a different phase than yours?
+- **초안 B(223자)**: Same weekend, other side of the Pacific: Seoul hit -18°C and snow closed Jeju's airport in January 2016. Does the MJO path you're tracking say anything about Northeast Asia this time, or is it mostly a North America signal?
+
 ## 체인링크 데이터 라이선스 — 진행 점검 (2026-12-08, 서우 텔레그램 대화 붙여 넣음 + 「진행내용 체크」)
 
 상대 개인 이름 · 연락처 · 금액 · 주소 · 초대 링크는 적지 않는다(대화 원문은 텔레그램).
