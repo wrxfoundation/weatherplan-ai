@@ -5368,6 +5368,12 @@ Good to be connected.
   - B(312자): Thank you, great tool. For Korea in mid-January, phases 7 and 8 in El Niño winters lean mild, almost the reverse of your region, though the signal is weak. It fits so far: December at Incheon Airport is about 2.5°C warmer than the same weeks in 2015. But that winter started mild too, so I'm keeping my coat out.
 - 사업 이야기 0 유지. 이 답글로 대화를 닫고 DM 은 보내지 않는다.
 
+**세 번째 게시물 (2026-12-24, 서우 캡처)** — NYSE Live 출연(성탄 전야 미 북동부 화씨 60도대 · 비, 엘니뇨 · 대기의 강).
+- **판정**: 붙는다. 짧은 안부 댓글 하나, 질문 0 · 사업 0. ICE 상품 링크 · 에너지 수요 · 거래 이야기에는 반응하지 않는다. 영상을 안 봤으면 「잘 봤다」도 쓰지 않는다.
+- **각도**: 미국은 포근한 비, 서울은 추위가 옴 — 12/24 최고 4~6도 → 12/26 아침 -12~-14도 예보(MET Norway 12/24 08:22 KST 갱신 · wttr.in, 두 예보 일치). 예보라서 12/24 안에 올릴 때만 유효.
+- **초안 A(252자, 추천)**: Funny how the map flips this week. You get rain and 60s for Christmas Eve, and Seoul is about to lose its mild December: around 40°F today, then forecast to drop near 10°F by Saturday morning. Looks like the cold found us first. / Happy holidays, David!
+- **초안 B(163자)**: Rain and 60s for you, and a cold snap for us. Seoul is forecast to go from around 40°F today to near 10°F by Saturday morning. Happy holidays from the chilly side!
+
 ## 체인링크 데이터 라이선스 — 진행 점검 (2026-12-08, 서우 텔레그램 대화 붙여 넣음 + 「진행내용 체크」)
 
 상대 개인 이름 · 연락처 · 금액 · 주소 · 초대 링크는 적지 않는다(대화 원문은 텔레그램).
