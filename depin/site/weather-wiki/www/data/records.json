@@ -1,0 +1,434 @@
+{
+ "name": "날씨위키",
+ "url": "https://weatherwiki.vercel.app",
+ "checked": "2026-12-22",
+ "cite": "문서 이름과 주소, 확인한 날을 함께 적어 주세요",
+ "items": [
+  {
+   "scope": "세계",
+   "what": "가장 높은 기온",
+   "value": "56.7℃",
+   "where": "미국 데스밸리, 1913년 7월 10일",
+   "note": "기록을 의심하는 연구가 있습니다",
+   "title": "데스밸리 56.7도",
+   "url": "https://weatherwiki.vercel.app/death-valley-1913",
+   "sources": [
+    {
+     "name": "세계기상기구 기록 보관소: Highest Temperature 56.7°C",
+     "url": "https://wmo.int/asu-map?map=Temp_001"
+    },
+    {
+     "name": "미국 해양대기청 NCEI: On This Day, Earth’s Hottest Temperature",
+     "url": "https://www.ncei.noaa.gov/news/earths-hottest-temperature"
+    },
+    {
+     "name": "앨라배마대 헌츠빌: UAH researchers question world record(2025-10-30)",
+     "url": "https://www.uah.edu/news/items/uah-earth-system-science-center-researchers-question-world-record-hottest-temperature-ever-observed"
+    },
+    {
+     "name": "Live Science: Death Valley record may be due to a human error(2025-12-03)",
+     "url": "https://www.livescience.com/planet-earth/weather/death-valleys-worlds-hottest-temperature-record-may-be-due-to-a-human-error"
+    },
+    {
+     "name": "미국 국립공원청: Death Valley, Weather",
+     "url": "https://www.nps.gov/deva/learn/nature/weather-and-climate.htm"
+    },
+    {
+     "name": "세계기상기구: WMO is monitoring potential new temperature records(2023-07-17)",
+     "url": "https://wmo.int/media/news/wmo-monitoring-potential-new-temperature-records"
+    },
+    {
+     "name": "Yale Climate Connections: Death Valley breaks the all-time world heat record(2021-07)",
+     "url": "https://yaleclimateconnections.org/2021/07/death-valley-california-breaks-the-all-time-world-heat-record-for-the-second-year-in-a-row/"
+    },
+    {
+     "name": "Outside: Overturning the Record for the World’s Hottest Temperature(2012)",
+     "url": "https://www.outsideonline.com/outdoor-adventure/environment/overturning-record-worlds-hottest-temperature/"
+    }
+   ]
+  },
+  {
+   "scope": "세계",
+   "what": "가장 낮은 기온",
+   "value": "−89.2℃",
+   "where": "남극 보스토크 기지, 1983년 7월 21일",
+   "note": "땅 위에서 잰 값입니다",
+   "title": "보스토크 기지 영하 89.2도",
+   "url": "https://weatherwiki.vercel.app/vostok-1983",
+   "sources": [
+    {
+     "name": "세계기상기구 기록 보관소: Lowest Temperature -89.2°C",
+     "url": "https://wmo.int/asu-map?map=Temp_020"
+    },
+    {
+     "name": "러시아 극지연구소(AARI): New wintering Vostok station",
+     "url": "https://www.aari.ru/science-and-projects/new-wintering-vostok-station"
+    },
+    {
+     "name": "러시아 극지연구소(AARI): Vostok station",
+     "url": "https://www.aari.ru/expeditions/russian-antarctic-expedition/vostok-eng"
+    },
+    {
+     "name": "Российские полярные исследования 2013년 3호: 지구 최저기온 관측 30주년(러시아어)",
+     "url": "https://data.aari.ru/publicat/rpr/sources/13/RPI-13-2013-03-52-52.pdf"
+    },
+    {
+     "name": "CIRES(콜로라도대): New study explains Antarctica’s coldest temperatures(2018)",
+     "url": "https://cires.colorado.edu/news/new-study-explains-antarcticas-coldest-temperatures"
+    },
+    {
+     "name": "National Geographic: How cold can it get on Earth’s surface(2018)",
+     "url": "https://www.nationalgeographic.com/science/article/coldest-place-earth-measured-temperature-antarctica-science"
+    },
+    {
+     "name": "The Conversation: Building a telescope in the coldest place on Earth(2013)",
+     "url": "https://theconversation.com/building-a-telescope-in-the-coldest-place-on-earth-21482"
+    },
+    {
+     "name": "Turner 등(2009) 보스토크 최저기온 분석 논문 초록(미국 환경보호청 HERO)",
+     "url": "https://hero.epa.gov/hero/index.cfm/reference/details/reference_id/2608197"
+    },
+    {
+     "name": "미국 국립빙설자료센터(NSIDC): Landsat 8 helps unveil the coldest place on Earth(2013)",
+     "url": "https://nsidc.org/news-analyses/news-stories/landsat-8-helps-unveil-coldest-place-earth"
+    }
+   ]
+  },
+  {
+   "scope": "세계",
+   "what": "한 해 비가 가장 많은 곳",
+   "value": "약 11,870mm",
+   "where": "인도 마우신람, 연평균",
+   "note": "바로 옆 체라푼지와 다툽니다",
+   "title": "마우신람과 체라푼지",
+   "url": "https://weatherwiki.vercel.app/mawsynram",
+   "sources": [
+    {
+     "name": "The Tribune(인도): Cherrapunji receives 972 mm rainfall in a day(2022-06-17)",
+     "url": "https://www.tribuneindia.com/news/nation/another-record-for-cherrapunji-receives-972-mm-rainfall-in-a-day-404694"
+    },
+    {
+     "name": "Down To Earth: Cherrapunjee, now a wet desert",
+     "url": "https://www.downtoearth.org.in/coverage/mining/cherrapunjee-now-a-wet-desert-6379"
+    },
+    {
+     "name": "세계기상기구 기록 보관소: 아시아 한 해 평균 강수량(마우신람)",
+     "url": "https://wmo.int/asu-map?map=Rain_041"
+    },
+    {
+     "name": "세계기상기구 기록 보관소: Greatest 12-Month Rainfall(체라푼지)",
+     "url": "https://wmo.int/asu-map?map=Rain_043"
+    },
+    {
+     "name": "Al Jazeera: ‘World’s wettest place’ suffers water shortage(2016)",
+     "url": "https://www.aljazeera.com/indepth/features/2016/01/india-worlds-wettest-place-suffers-water-shortage-160103073018896.html"
+    },
+    {
+     "name": "India Water Portal: Why the wettest hills of India are running dry(2026)",
+     "url": "https://www.indiawaterportal.org/climate-change/why-the-wettest-hills-of-india-are-running-dry-the-changing-water-story-of-meghalaya"
+    },
+    {
+     "name": "조지프 후커, Himalayan Journals 2권(1854년 출간, 구텐베르크 프로젝트)",
+     "url": "https://www.gutenberg.org/cache/epub/6477/pg6477.txt"
+    },
+    {
+     "name": "세계기상기구 기록 보관소: Greatest 48-Hour Rainfall(체라푼지)",
+     "url": "https://wmo.int/asu-map?map=Rain_042"
+    },
+    {
+     "name": "AFP · TheJournal.ie: Life in the wettest place on Earth(2013)",
+     "url": "https://thejournal.ie/life-village-india-wettest-place-on-earth-1014727-Aug2013"
+    },
+    {
+     "name": "미국 국립공원청: Death Valley, Weather",
+     "url": "https://www.nps.gov/deva/learn/nature/weather-and-climate.htm"
+    },
+    {
+     "name": "Scroll.in: 인도 북동부 119년 강수량 연구 소개(2021)",
+     "url": "https://scroll.in/article/986731/scroll_in"
+    },
+    {
+     "name": "Ludwig 등(2019) Living bridges using aerial roots of Ficus elastica, Scientific Reports",
+     "url": "https://www.nature.com/articles/s41598-019-48652-w"
+    },
+    {
+     "name": "기네스 세계기록: Driest place(킬라과)",
+     "url": "https://www.guinnessworldrecords.com/world-records/66573-driest-place"
+    }
+   ]
+  },
+  {
+   "scope": "세계",
+   "what": "가장 긴 번개",
+   "value": "829km",
+   "where": "미국 대평원, 2017년 10월 22일",
+   "note": "",
+   "title": "829km 번개",
+   "url": "https://weatherwiki.vercel.app/megaflash",
+   "sources": [
+    {
+     "name": "세계기상기구: WMO certifies megaflash lightning record in USA(2025-07-31)",
+     "url": "https://wmo.int/news/media-centre/wmo-certifies-megaflash-lightning-record-usa"
+    },
+    {
+     "name": "Eos(미국지구물리학회): There’s a New Record for the Longest Lightning Flash(2025)",
+     "url": "https://eos.org/research-and-developments/theres-a-new-record-for-the-longest-lightning-flash"
+    },
+    {
+     "name": "Physics Today: Megaflashes, the world’s longest lightning discharges(2026)",
+     "url": "https://physicstoday.aip.org/quick-study/megaflashes-the-worlds-longest-lightning-discharges"
+    },
+    {
+     "name": "조지아공대 연구소(GTRI): New Megaflash Lightning Record(2025)",
+     "url": "https://gtri.gatech.edu/newsroom/new-megaflash-lightning-record-set-could-provide-severe-storm-insights"
+    },
+    {
+     "name": "세계기상기구: WMO certifies Megaflash lightning extremes(2020-06-26)",
+     "url": "https://wmo.int/news/media-centre/wmo-certifies-megaflash-lightning-extremes"
+    },
+    {
+     "name": "세계기상기구: WMO certifies two megaflash lightning records(2022)",
+     "url": "https://wmo.int/news/media-centre/wmo-certifies-two-megaflash-lightning-records"
+    },
+    {
+     "name": "미국 기상청 푸에블로 사무소: Bolts from the Blue",
+     "url": "https://www.weather.gov/pub/lightningBoltBlue"
+    }
+   ]
+  },
+  {
+   "scope": "세계",
+   "what": "가장 낮은 바다 위 기압",
+   "value": "870hPa",
+   "where": "태풍 팁, 1979년 10월 12일",
+   "note": "",
+   "title": "태풍 팁 1979",
+   "url": "https://weatherwiki.vercel.app/typhoon-tip-1979",
+   "sources": [
+    {
+     "name": "JTWC: 1979 Annual Typhoon Report",
+     "url": "https://www.metoc.navy.mil/jtwc/products/atcr/1979atcr.pdf"
+    },
+    {
+     "name": "Weather Underground: Possible New World Record Lowest Barometric Pressure",
+     "url": "https://www.wunderground.com/cat6/possible-new-world-record-lowest-barometric-pressure-860-mb"
+    },
+    {
+     "name": "일본 기상청: 台風第20号 昭和54年10月10日～10月20日",
+     "url": "https://www.data.jma.go.jp/stats/data/bosai/report/1979/19791010/19791010.html"
+    },
+    {
+     "name": "Stars and Stripes: Camp Fuji fire (1979년 10월 21일 기사)",
+     "url": "https://stripes.com/history/2024-10-25/camp-fuji-fire-archives-1979-15593136.html"
+    },
+    {
+     "name": "Stars and Stripes: Camp Fuji remembers Marines killed in 1979 blaze (2018)",
+     "url": "https://www.stripes.com/theaters/asia_pacific/camp-fuji-remembers-marines-killed-in-1979-blaze-ignited-by-largest-typhoon-on-record-1.552496"
+    },
+    {
+     "name": "NHC Tropical Cyclone Report: Hurricane Patricia",
+     "url": "https://www.nhc.noaa.gov/data/tcr/EP202015_Patricia.pdf"
+    },
+    {
+     "name": "University of Rhode Island, Hurricanes: Science and Society: Typhoon Tip",
+     "url": "https://hurricanescience.org/history/storms/1970s/tip"
+    }
+   ]
+  },
+  {
+   "scope": "세계",
+   "what": "가장 멀리 간 토네이도",
+   "value": "약 352km",
+   "where": "미국 세 개 주, 1925년 3월 18일",
+   "note": "",
+   "title": "트라이스테이트 토네이도 1925",
+   "url": "https://weatherwiki.vercel.app/tri-state-tornado-1925",
+   "sources": [
+    {
+     "name": "NWS Paducah: 1925 Tri-State Tornado",
+     "url": "https://www.weather.gov/pah/1925Tornado"
+    },
+    {
+     "name": "NWS Heritage: The Tri-State Tornado of 1925",
+     "url": "https://vlab.noaa.gov/web/nws-heritage/-/the-tri-state-tornado-of-1925"
+    },
+    {
+     "name": "American Heritage: The Great Tri-State Tornado",
+     "url": "https://americanheritage.com/great-tri-state-tornado"
+    },
+    {
+     "name": "NOAA Storm Prediction Center: The Online Tornado FAQ",
+     "url": "https://www.spc.noaa.gov/faq/tornado/"
+    },
+    {
+     "name": "NOAA Storm Prediction Center: Early Severe Weather Forecast Efforts",
+     "url": "https://www.spc.noaa.gov/history/early.html"
+    },
+    {
+     "name": "Corfidi (1999): The Birth and Early Years of the Storm Prediction Center",
+     "url": "https://training.weather.gov/wdtd/courses/woc/severe/severe-weather-op/SPC-forecast-prod/story_content/external_files/birthspc.pdf"
+    },
+    {
+     "name": "NOAA NSSL: Scientists re-visit the Tri-State Tornado (2013)",
+     "url": "https://inside.nssl.noaa.gov/nsslnews/2013/05/scientists-re-visit-the-tri-state-tornado/"
+    },
+    {
+     "name": "UN News: WMO 날씨 재해 사망 기록 (2017)",
+     "url": "https://news.un.org/en/story/2017/05/557622"
+    }
+   ]
+  },
+  {
+   "scope": "한국",
+   "what": "가장 높은 기온",
+   "value": "42.5℃",
+   "where": "양산, 2026년 8월 2일",
+   "note": "그 전해까지는 홍천 41.0℃(2018년)",
+   "title": "양산 42.5도(2026)",
+   "url": "https://weatherwiki.vercel.app/yangsan-hottest-day",
+   "sources": [
+    {
+     "name": "뉴시스: 양산 41.6도 최고 경신(2026-08-01)",
+     "url": "https://www.newsis.com/view/NISX20260801_0003732623"
+    },
+    {
+     "name": "경향신문: 하루 만에 바뀐 최고기온(2026-08-01)",
+     "url": "https://www.khan.co.kr/article/202608011447001"
+    },
+    {
+     "name": "뉴시스: 서울 39.6도, 홍천 41도(2018-08-01)",
+     "url": "https://mobile.newsis.com/view/NISX20180801_0000380121"
+    },
+    {
+     "name": "대기 31권 2호: 홍천 고온 사례와 푄 바람(2021)",
+     "url": "https://koreascience.or.kr/article/JAKO202119559737490.page"
+    },
+    {
+     "name": "뉴시스: 양산 42.5도, 관측 이래 첫 42도(2026-08-02)",
+     "url": "https://www.newsis.com/view/NISX20260802_0003733120"
+    },
+    {
+     "name": "매일경제: 양산은 왜 뜨거웠나(2026-08-02)",
+     "url": "https://v.daum.net/v/20260802143601404"
+    },
+    {
+     "name": "기상청 보도자료: 2026년 여름철 기후 분석(2026-09-03)",
+     "url": "https://www.kma.go.kr/kma/flexer/html/press/2026/09/03/ATC202609031517582_d773a312-c6eb-45b3-8904-4e32dcbe8ce8.hwp.files/Sections1.html"
+    },
+    {
+     "name": "파이낸셜뉴스: 산에 둘러싸인 양산의 더위(2026-08-02)",
+     "url": "https://www.fnnews.com/news/202608021444298926"
+    }
+   ]
+  },
+  {
+   "scope": "한국",
+   "what": "가장 낮은 기온",
+   "value": "−32.6℃",
+   "where": "양평, 1981년 1월 5일",
+   "note": "",
+   "title": "양평 영하 32.6도(1981)",
+   "url": "https://weatherwiki.vercel.app/yangpyeong-coldest-day",
+   "sources": [
+    {
+     "name": "경향신문: 양평은 더 이상 혹한 도시가 아니다(2001-01-16)",
+     "url": "https://www.khan.co.kr/article/200101161907031"
+    },
+    {
+     "name": "Wikipedia(영문): Yangpyeong County, 기후 표",
+     "url": "https://en.wikipedia.org/wiki/Yangpyeong_County"
+    },
+    {
+     "name": "경향신문: 서울의 역대 추위와 1986년 양평(2023-01-28)",
+     "url": "https://www.khan.co.kr/article/202301280921001"
+    }
+   ]
+  },
+  {
+   "scope": "한국",
+   "what": "하루에 가장 많은 비",
+   "value": "870.5mm",
+   "where": "강릉, 2002년 8월 31일",
+   "note": "태풍 루사",
+   "title": "태풍 루사와 강릉 870.5mm(2002)",
+   "url": "https://weatherwiki.vercel.app/rusa-gangneung-870mm",
+   "sources": [
+    {
+     "name": "기상청 보도자료: 태풍별 강수 특성(2010-08-12)",
+     "url": "https://www.kma.go.kr/kma/flexer/html/press2/2010/08/12/ATC201008121839562_1409d524-9bdb-4cab-a7bc-c5ea6089b4bd.hwp.files/Sections1.html"
+    },
+    {
+     "name": "서울신문: 역대 태풍 사망자, 이재민, 재산피해(2022-09-05)",
+     "url": "https://www.seoul.co.kr/news/life/2022/09/05/20220905500037"
+    },
+    {
+     "name": "매일신문: 기록적인 역대급 태풍(2016-07-15)",
+     "url": "https://www.imaeil.com/page/view/2016071522531139290"
+    },
+    {
+     "name": "기상청: 태풍백서(2025)",
+     "url": "https://www.kma.go.kr/download_01/typhoon/typwhitebook_2025.pdf"
+    },
+    {
+     "name": "기상청 보도자료: 2026년 여름철 기후 분석(2026-09-03)",
+     "url": "https://www.kma.go.kr/kma/flexer/html/press/2026/09/03/ATC202609031517582_d773a312-c6eb-45b3-8904-4e32dcbe8ce8.hwp.files/Sections1.html"
+    },
+    {
+     "name": "서울신문: 물에 잠긴 강릉(2002-09-02)",
+     "url": "https://m.seoul.co.kr/news/2002/09/02/20020902003002"
+    },
+    {
+     "name": "학술발표 논문: 지형을 고려한 강릉지역 태풍 루사 연구(김문현 외, 2006)",
+     "url": "https://koreascience.or.kr/article/CFKO200610912727563.pdf"
+    },
+    {
+     "name": "서울신문: 루사는 왜 기세를 잃지 않았나(2002-09-02)",
+     "url": "https://www.seoul.co.kr/news/2002/09/02/20020902003001"
+    },
+    {
+     "name": "연합뉴스: 제주를 지나간 태풍의 기록(2025-07-26)",
+     "url": "https://v.daum.net/v/20250726090311661"
+    }
+   ]
+  },
+  {
+   "scope": "한국",
+   "what": "한 시간에 가장 많은 비",
+   "value": "152.2mm",
+   "where": "군산, 2025년 9월 7일",
+   "note": "오래 1위로 통한 값은 순천 145mm(1998년)",
+   "title": "군산 한 시간 152.2mm(2025)",
+   "url": "https://weatherwiki.vercel.app/hourly-rain-record",
+   "sources": [
+    {
+     "name": "서울신문: 시간당 145mm, 기상관측 이래 최대(1998-08-03)",
+     "url": "https://www.seoul.co.kr/news/1998/08/03/19980803003002"
+    },
+    {
+     "name": "트윅(세계일보): 군산 시간당 152.2mm(2025-09-07)",
+     "url": "https://twig24.com/news/2025/09/07/20250907500048"
+    },
+    {
+     "name": "파이낸셜뉴스: 거제 기록적 폭우(2026-08-17)",
+     "url": "https://v.daum.net/v/20260817145042196"
+    },
+    {
+     "name": "세계일보: 1년 치 비 10%가 1시간에(2024-07-10)",
+     "url": "https://www.segye.com/newsView/20240710504954"
+    },
+    {
+     "name": "기상청 보도자료: 2026년 여름철 기후 분석(2026-09-03)",
+     "url": "https://www.kma.go.kr/kma/flexer/html/press/2026/09/03/ATC202609031517582_d773a312-c6eb-45b3-8904-4e32dcbe8ce8.hwp.files/Sections1.html"
+    },
+    {
+     "name": "경향신문: 2025년 날씨 결산(2026-01-06)",
+     "url": "https://www.khan.co.kr/article/202601062050005/"
+    },
+    {
+     "name": "서울신문: 모두 잠든 밤 덮친 극한 폭우(2024-07-11)",
+     "url": "https://m.seoul.co.kr/news/2024/07/11/20240711001006"
+    }
+   ]
+  }
+ ]
+}

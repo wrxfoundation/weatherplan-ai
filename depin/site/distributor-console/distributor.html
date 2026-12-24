@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wellbians 총판 콘솔</title>
+<meta name="description" content="웰비안즈 총판대리점 관리 대시보드 시안 — 계약서 v26 기준 장소 파이프라인(A 공간 제공 / B 기기 매입) · 점검 · 재고 · BP/SP · 정산 · WLBN 나누기">
+<style>
+@font-face{font-family:"Pretendard Variable";src:url("fonts/PretendardVariable.woff2") format("woff2-variations");font-weight:45 920;font-display:swap}
+:root{
+  --bg:#F6F6FB; --panel:#FFFFFF; --panel-2:#F7F7FC; --line:#ECECF4; --line-2:#DFDFEC;
+  --ink:#17172B; --ink-2:#3A3A55; --muted:#6C6C87; --faint:#9696AF;
+  --accent:#4B4ACF; --accent-ink:#FFFFFF; --accent-soft:#EEEEFD; --accent-line:#D9D8FA;
+  --navy:#25246D; --navy-ink:#FFFFFF; --navy-sub:#C9C8F2;
+  --good:#2F6BE8; --ok:#1EAA57; --bad:#F09A17; --vbad:#E5484D; --none:#AFAFC4;
+  --pass-bg:#E5F6EC; --pass-ink:#15803D; --warn-bg:#FFF3DF; --warn-ink:#9A5B06; --crit-bg:#FDE9E9; --crit-ink:#BE3333;
+  --bp:#D9950F; --bp-bg:#FFF4DC; --sp:#4B4ACF; --sp-bg:#EEEEFD;
+  --shadow:0 1px 2px rgba(23,23,43,.04),0 6px 18px rgba(23,23,43,.045);
+  --r:16px; --r-s:11px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E0E1D; --panel:#16162B; --panel-2:#1C1C35; --line:#25254A; --line-2:#323260;
+    --ink:#EEEEF9; --ink-2:#CACAE2; --muted:#9E9EC0; --faint:#77779E;
+    --accent:#908FFF; --accent-ink:#10101F; --accent-soft:#24235A; --accent-line:#37367A;
+    --navy:#1F1E5C; --navy-ink:#FFFFFF; --navy-sub:#B9B8EE;
+    --good:#6E9DFF; --ok:#41CF7F; --bad:#F5B547; --vbad:#FF7B7F; --none:#6E6E92;
+    --pass-bg:#12331F; --pass-ink:#72E09F; --warn-bg:#382A0F; --warn-ink:#F4C46B; --crit-bg:#3B191B; --crit-ink:#FF9C9F;
+    --bp:#F2B640; --bp-bg:#372A0E; --sp:#A9A8FF; --sp-bg:#24235A;
+    --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 4px 14px rgba(0,0,0,.28);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E0E1D; --panel:#16162B; --panel-2:#1C1C35; --line:#25254A; --line-2:#323260;
+  --ink:#EEEEF9; --ink-2:#CACAE2; --muted:#9E9EC0; --faint:#77779E;
+  --accent:#908FFF; --accent-ink:#10101F; --accent-soft:#24235A; --accent-line:#37367A;
+  --navy:#1F1E5C; --navy-ink:#FFFFFF; --navy-sub:#B9B8EE;
+  --good:#6E9DFF; --ok:#41CF7F; --bad:#F5B547; --vbad:#FF7B7F; --none:#6E6E92;
+  --pass-bg:#12331F; --pass-ink:#72E09F; --warn-bg:#382A0F; --warn-ink:#F4C46B; --crit-bg:#3B191B; --crit-ink:#FF9C9F;
+  --bp:#F2B640; --bp-bg:#372A0E; --sp:#A9A8FF; --sp-bg:#24235A;
+  --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 4px 14px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.005em;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.i.s{width:16px;height:16px}
+
+/* 틀 */
+.app{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:26px 16px 20px;display:flex;flex-direction:column;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;padding:0 10px;text-decoration:none}
+.logo svg{width:34px;height:34px;color:var(--ink)}
+.logo b{font-size:25px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.logo small{display:block;font-size:12px;color:var(--muted);font-weight:500;letter-spacing:0;margin-top:-2px}
+.org{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--panel-2);border-radius:var(--r-s);padding:10px 12px}
+.org .av{width:34px;height:34px;border-radius:50%;background:var(--bp-bg);color:var(--bp);display:grid;place-items:center;font-weight:700;font-size:13px}
+.org b{font-size:14px;display:block}
+.org span{font-size:12px;color:var(--muted)}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav a{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;text-decoration:none;color:var(--ink-2);font-size:16px;font-weight:500}
+.nav a:hover{background:var(--panel-2)}
+.nav a[aria-current="page"]{background:var(--accent);color:var(--accent-ink);box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 28%,transparent)}
+.nav a .n{margin-left:auto;font-size:12px;font-weight:600;min-width:22px;height:22px;padding:0 7px;border-radius:11px;display:grid;place-items:center;background:var(--crit-bg);color:var(--crit-ink)}
+.nav a[aria-current="page"] .n{background:rgba(255,255,255,.22);color:var(--accent-ink)}
+.side h4{margin:4px 10px 0;font-size:12px;letter-spacing:.12em;color:var(--muted);font-weight:700}
+.links{border:1px solid var(--line);background:var(--panel-2);border-radius:var(--r-s);padding:8px 6px;display:flex;flex-direction:column}
+.links a{padding:7px 12px;font-size:14px;color:var(--ink-2);text-decoration:none;border-radius:8px}
+.links a:hover{background:var(--panel)}
+.links a::after{content:" ↗";color:var(--faint);font-size:12px}
+.side .foot{margin-top:auto;font-size:12px;color:var(--faint);padding:0 10px;line-height:1.5}
+
+main{min-width:0;padding:22px 32px 48px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.top h1{font-size:22px;margin:0;font-weight:700;letter-spacing:-.02em}
+.top .sub{color:var(--muted);font-size:13px}
+.top .sp{flex:1}
+.search{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 12px;height:40px;min-width:240px}
+.search input{border:0;background:transparent;outline:0;width:100%;font-size:14px}
+.ib{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;cursor:pointer;color:var(--ink-2)}
+.ib:hover{border-color:var(--line-2)}
+.draft{font-size:12px;font-weight:600;color:var(--warn-ink);background:var(--warn-bg);border-radius:999px;padding:5px 11px}
+
+/* 공통 조각 */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px}
+.card h2{margin:0;font-size:17px;font-weight:700;letter-spacing:-.015em;display:flex;align-items:center;gap:8px;text-wrap:balance}
+.card .hd{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.card .hd .note{color:var(--muted);font-size:13px}
+.card .hd .r{margin-left:auto}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g21{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.muted{color:var(--muted)}.faint{color:var(--faint)}
+.small{font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;background:var(--panel-2);color:var(--ink-2);border:1px solid var(--line)}
+.chip.pass{background:var(--pass-bg);color:var(--pass-ink);border-color:transparent}
+.chip.warn{background:var(--warn-bg);color:var(--warn-ink);border-color:transparent}
+.chip.crit{background:var(--crit-bg);color:var(--crit-ink);border-color:transparent}
+.chip.acc{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.chip.bp{background:var(--bp);color:#fff;border-color:transparent;height:20px;padding:0 7px;font-size:11px}
+.chip.spb{background:var(--sp);color:var(--accent-ink);border-color:transparent;height:20px;padding:0 7px;font-size:11px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.btn{height:38px;padding:0 16px;border-radius:11px;border:1px solid var(--line-2);background:var(--panel);font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{border-color:var(--accent-line)}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.btn.sm{height:30px;padding:0 11px;font-size:13px;border-radius:9px}
+.seg{display:inline-flex;gap:6px;flex-wrap:wrap}
+.seg button{height:36px;padding:0 15px;border-radius:999px;border:1px solid var(--line-2);background:var(--panel);font-size:14px;font-weight:600;cursor:pointer;color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.empty{color:var(--faint);font-size:14px;padding:18px 0;text-align:center}
+
+/* 배너 */
+.banner{background:var(--navy);color:var(--navy-ink);border-radius:var(--r);padding:24px 28px;position:relative;overflow:hidden;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.banner::after{content:"";position:absolute;right:-70px;top:-90px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.06)}
+.banner h2{margin:0;font-size:20px;font-weight:700;line-height:1.45;letter-spacing:-.02em;text-wrap:balance}
+.banner p{margin:6px 0 0;color:var(--navy-sub);font-size:14px}
+.banner .btn{background:#fff;color:#25246D;border:0;position:relative;z-index:1;margin-left:auto}
+
+/* 지표 타일 */
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);min-width:0}
+.kpi .l{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.kpi .v{font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin-top:6px}
+.kpi .v small{font-size:14px;font-weight:600;color:var(--muted);margin-left:3px;letter-spacing:0}
+.kpi .s{font-size:12.5px;color:var(--muted);margin-top:4px}
+.kpi.star{background:var(--accent-soft);border-color:var(--accent-line)}
+.kpi.star .l{color:var(--accent);font-weight:600}
+
+/* 파이프라인 줄 */
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.pst{position:relative;background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;text-align:left}
+.pst:hover{border-color:var(--accent-line)}
+.pst .k{font-size:13px;color:var(--muted);font-weight:600}
+.pst .c{font-size:26px;font-weight:700;letter-spacing:-.02em}
+.pst .c small{font-size:13px;color:var(--muted);font-weight:600;margin-left:2px}
+.pst .bar{height:5px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}
+.pst .bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.pst .h{font-size:12px;color:var(--faint);margin-top:6px}
+
+/* 할 일 */
+.todo{display:flex;flex-direction:column}
+.todo li{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 2px;border-top:1px solid var(--line)}
+.todo li:first-child{border-top:0}
+.todo .ti{width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
+.todo .ti.crit{background:var(--crit-bg);color:var(--crit-ink)}
+.todo .ti.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.todo .ti.acc{background:var(--accent-soft);color:var(--accent)}
+.todo .ti.pass{background:var(--pass-bg);color:var(--pass-ink)}
+.todo b{font-weight:600;font-size:14.5px}
+.todo .m{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ul.todo{margin:0;padding:0}
+
+/* 표 */
+.tw{overflow-x:auto;margin:0 -6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12.5px;color:var(--muted);font-weight:600;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right}
+tbody tr[data-place]{cursor:pointer}
+tbody tr[data-place]:hover td{background:var(--panel-2)}
+.pname{font-weight:600}
+.pname small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+
+/* 지수 */
+.idx{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.idxpill{display:inline-flex;align-items:baseline;gap:4px;height:28px;padding:0 11px;border-radius:999px;color:#fff;font-weight:700;font-size:15px;align-items:center}
+.idxpill small{font-size:11.5px;font-weight:600;opacity:.95}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+
+/* 타일 지도 */
+.tmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{aspect-ratio:1.25;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;text-align:left;min-width:0}
+.tile b{font-size:13px;font-weight:600}
+.tile .c{font-size:20px;font-weight:700;line-height:1}
+.tile .c small{font-size:11px;font-weight:600;color:var(--muted);margin-left:1px}
+.tile .dots{display:flex;gap:3px;flex-wrap:wrap;min-height:8px}
+.tile .dots i{width:7px;height:7px;border-radius:50%}
+.tile.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-line)}
+.tile.zero{opacity:.55}
+.tile.zero .c{color:var(--faint)}
+
+/* 칸반 */
+.board{display:grid;grid-template-columns:repeat(5,minmax(196px,1fr));gap:12px;overflow-x:auto;padding-bottom:6px;align-items:start}
+.col{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.col h3{margin:2px 4px 2px;font-size:14px;display:flex;align-items:center;gap:8px}
+.col h3 .c{font-size:12px;color:var(--muted);font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.col h3 .h{margin-left:auto;font-size:11.5px;color:var(--faint);font-weight:500}
+.pc{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 13px;cursor:pointer;display:flex;flex-direction:column;gap:7px;text-align:left}
+.pc:hover{border-color:var(--accent-line);box-shadow:var(--shadow)}
+.pc .t{font-weight:600;font-size:14.5px;line-height:1.35}
+.pc .m{font-size:12.5px;color:var(--muted)}
+.pc .nx{font-size:12.5px;color:var(--ink-2);display:flex;gap:6px;align-items:flex-start}
+.pc .nx svg{margin-top:2px}
+
+/* 점검 칸 */
+.ck{display:inline-flex;gap:4px}
+.ck i{width:16px;height:16px;border-radius:5px;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700}
+.ck i.y{background:var(--pass-bg);color:var(--pass-ink)}
+.ck i.x{background:var(--crit-bg);color:var(--crit-ink)}
+.ck i.o{background:var(--panel-2);color:var(--faint);border:1px dashed var(--line-2)}
+
+/* 파트너 */
+.bpc{display:flex;flex-direction:column;gap:14px}
+.bph{display:flex;align-items:center;gap:12px}
+.bph .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:var(--bp);font-size:15px}
+.bph b{font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stats div{background:var(--panel-2);border-radius:12px;padding:10px 12px}
+.stats b{display:block;font-size:19px;letter-spacing:-.02em}
+.stats span{font-size:12px;color:var(--muted)}
+.splist{display:flex;flex-direction:column;gap:2px}
+.splist div{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.splist .av{width:30px;height:30px;border-radius:50%;background:var(--sp-bg);color:var(--sp);display:grid;place-items:center;font-size:12px;font-weight:700}
+
+/* 정산 흐름 */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.flow div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel-2);position:relative}
+.flow div:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--faint);font-size:14px;background:var(--bg);width:14px;text-align:center}
+.flow b{font-size:24px;letter-spacing:-.02em;display:block}
+.flow span{font-size:13px;color:var(--muted)}
+.flow em{font-style:normal;font-size:12px;color:var(--faint);display:block;margin-top:2px}
+.masked{color:var(--faint);letter-spacing:.06em}
+
+/* WLBN 막대 */
+.split{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;min-width:120px}
+.split i{display:block;height:100%}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+/* 기록 */
+.log li{list-style:none;display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+.log li:first-child{border-top:0}
+.log time{color:var(--muted);font-size:13px}
+ul.log{margin:0;padding:0}
+
+/* 서랍(장소 상세) */
+.scrim{position:fixed;inset:0;background:rgba(14,14,32,.32);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100vh;width:min(520px,100vw);background:var(--bg);border-left:1px solid var(--line);z-index:41;transform:translateX(102%);transition:transform .25s cubic-bezier(.2,.8,.2,1);overflow:auto;padding:22px 22px 40px;display:flex;flex-direction:column;gap:14px}
+.drawer.on{transform:none}
+.dr-top{display:flex;align-items:center;gap:8px}
+.dr-top .x{margin-left:auto}
+.drawer h2{margin:4px 0 0;font-size:28px;letter-spacing:-.03em;line-height:1.2}
+.drawer .addr{color:var(--ink-2);font-size:15px}
+.drawer .pin{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.ipanel{border-radius:var(--r);padding:18px 20px;display:flex;align-items:center;gap:12px;background:color-mix(in srgb,var(--band) 12%,var(--panel))}
+.ipanel .big{font-size:58px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--band)}
+.ipanel .lab{font-size:14px;color:var(--ink-2)}
+.ipanel .r{margin-left:auto;text-align:right}
+.ipanel .r b{color:var(--band);font-size:19px;display:block}
+.dev{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.dev .dh{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:14px}
+.dev .dh b{font-size:16px}
+.dev .dh .idxpill{margin-left:auto}
+.mx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mx div{border:1px solid var(--line);border-radius:11px;padding:8px 11px 7px;border-bottom:3px solid var(--band, var(--line-2))}
+.mx span{font-size:12px;color:var(--muted);display:block}
+.mx b{font-size:18px;letter-spacing:-.02em}
+.mx b small{font-size:11.5px;font-weight:500;color:var(--muted);margin-left:2px}
+.cklist{display:flex;flex-direction:column}
+.cklist div{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.cklist div:first-child{border-top:0}
+.cklist .st{margin-left:auto}
+.kv{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px 12px;font-size:14px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+.steps{display:flex;gap:4px}
+.steps i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.steps i.on{background:var(--accent)}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;font-size:14px;opacity:0;transition:.2s;z-index:60;pointer-events:none;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.fine{font-size:12.5px;color:var(--muted);line-height:1.6}
+.fine p{margin:0 0 4px}
+.sec{display:flex;flex-direction:column;gap:16px}
+
+@media (max-width:1280px){
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:1100px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{min-width:0}
+  .tile{aspect-ratio:auto;min-height:74px}
+  .side{position:sticky;top:0;height:auto;z-index:30;flex-direction:row;align-items:center;padding:10px 16px;gap:12px;border-right:0;border-bottom:1px solid var(--line);overflow:visible}
+  .side .org,.side h4,.side .links,.side .foot{display:none}
+  .logo b{font-size:20px}.logo svg{width:28px;height:28px}.logo small{display:none}
+  .nav{flex-direction:row;overflow-x:auto;gap:4px;scrollbar-width:none;min-width:0;flex:1}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{padding:8px 12px;font-size:14px;white-space:nowrap;gap:7px}
+  .nav a svg{width:17px;height:17px}
+  main{padding:18px 16px 40px}
+  .g21,.g2{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pipe{grid-template-columns:repeat(5,minmax(118px,1fr));overflow-x:auto}
+  .g3{grid-template-columns:1fr}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow div::after{display:none}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .search{min-width:0;flex:1 1 100%;order:5}
+  .top h1{font-size:19px}
+  .banner{padding:20px}
+  .banner h2{font-size:17px}
+  .banner .btn{margin-left:0}
+  .card{padding:18px 16px}
+  .kpi .v{font-size:25px}
+  .mx{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .drawer h2{font-size:24px}
+  .ipanel .big{font-size:48px}
+  .log li{grid-template-columns:1fr;gap:2px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ══ Wellbian 디자인 기준 C · 브랜드 블록형 (DESIGN.md) ══ */
+:root{
+  --blue:#1f45d0; --navy:#0b1640; --tint:#f8faff; --chip:#e7ecfb; --yellow:#ffc83d;
+  --bg:#ffffff; --panel:var(--tint); --panel-2:#ffffff; --item:#ffffff;
+  --line:#eceff5; --line-2:#d1d7e8;
+  --ink:#0d1638; --ink-2:#2c3a6b; --muted:#4b5682; --faint:#6a7499;
+  --accent:var(--blue); --accent-ink:#ffffff; --accent-soft:var(--chip); --accent-line:#d1d7e8;
+  --navy-ink:#ffffff; --navy-sub:#c9d3f5;
+  --g-navy:linear-gradient(180deg,#0a1433 0%,#122058 55%,#1e3070 100%);
+  --g-blue:linear-gradient(180deg,#16318f 0%,#1f43c0 55%,#2b52d4 100%);
+  --shadow:none; --r:4px; --r-s:4px; --cp:22px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --blue:#7b98ff; --navy:#16224f; --tint:#18203a; --chip:#283359;
+    --bg:#0f1529; --panel:var(--tint); --panel-2:#1e2744; --item:#1e2744;
+    --line:#262d46; --line-2:#364475;
+    --ink:#e8ecfa; --ink-2:#c3cbea; --muted:#a3acd0; --faint:#8a94bb;
+    --accent:var(--blue); --accent-ink:#0b1640; --accent-soft:var(--chip); --accent-line:#364475;
+    --navy-ink:#ffffff; --navy-sub:#b9c5ef;
+  }
+}
+:root[data-theme="dark"]{
+  --blue:#7b98ff; --navy:#16224f; --tint:#18203a; --chip:#283359;
+  --bg:#0f1529; --panel:var(--tint); --panel-2:#1e2744; --item:#1e2744;
+  --line:#262d46; --line-2:#364475;
+  --ink:#e8ecfa; --ink-2:#c3cbea; --muted:#a3acd0; --faint:#8a94bb;
+  --accent:var(--blue); --accent-ink:#0b1640; --accent-soft:var(--chip); --accent-line:#364475;
+  --navy-ink:#ffffff; --navy-sub:#b9c5ef;
+}
+body{word-break:keep-all;overflow-wrap:anywhere}
+/* 그림자 · 빛 · 유리 없음 */
+.card,.kpi,.pc,.pst,.tile,.col,.dev,.bpc,.org,.links,.search,.ib,.btn,.nav a,.side{box-shadow:none!important}
+.nav a[aria-current="page"]{background:var(--blue);color:var(--accent-ink);border-radius:4px}
+.nav a{border-radius:4px}
+.side{background:var(--bg)}
+.org,.links{background:var(--tint);border-color:var(--line);border-radius:4px}
+/* 옅은 카드 4px · 패널 6px + 네이비 제목줄 */
+.card{background:var(--tint);border:1px solid var(--line);border-radius:4px;padding:var(--cp)}
+.card:has(> .hd:first-child){border-radius:6px}
+.card > .hd:first-child{margin:calc(var(--cp) * -1) calc(var(--cp) * -1) 16px;padding:12px var(--cp);background:var(--navy);color:var(--navy-ink);border-radius:6px 6px 0 0;align-items:center}
+.card > .hd:first-child h2{color:var(--navy-ink)}
+.card > .hd:first-child .note{color:var(--navy-sub)}
+.card > .hd:first-child .btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff}
+.card > .hd:first-child .btn.pri{background:#fff;color:var(--navy);border-color:#fff}
+.card > .hd:first-child .chip{background:rgba(255,255,255,.14);color:#fff;border-color:transparent}
+.card > .hd:first-child a{color:#fff}
+/* 카드 안 항목 = 흰 면 + 같은 1px 테두리 */
+.pst,.tile,.pmini,.dev,.pc,.stats div,.mx div,.pcond,.flow div,.col{background:var(--item);border:1px solid var(--line);border-radius:4px}
+.col{background:var(--tint)}
+.kpi{background:var(--tint);border:1px solid var(--line);border-radius:4px}
+/* 숫자 */
+.kpi .v,.score,.stats b,.flow b,.pst .c,.tile .c,.ipanel .big,.dhead b,.idxpill{font-weight:800;letter-spacing:-.035em}
+.kpi .v small,.pst .c small,.tile .c small{font-size:.48em;letter-spacing:0}
+/* 어두운 블록(세로 그라데이션) */
+.banner{background:var(--g-navy);border-radius:6px}
+.banner::after{display:none}
+.banner .hl{color:var(--yellow)}
+.banner .btn{background:#fff;color:#0b1640;border-radius:4px}
+.kpi.star{background:var(--g-blue);border-color:transparent;color:#fff}
+.kpi.star .l,.kpi.star .s,.kpi.star .v small{color:rgba(255,255,255,.82)!important}
+.kpi.star .v{color:#fff!important}
+.kpi.star b{color:#fff!important}
+.kpi.star .track{background:rgba(255,255,255,.22)}
+.kpi.star .track .done{background:#fff}
+.kpi.star .track .fc{background:rgba(255,255,255,.45)}
+.kpi.star .track .tg{background:#fff}
+.kpi.star svg polyline{stroke:#fff}.kpi.star svg circle{fill:#fff}
+/* 칩 · 도구 단추 · 표 머리 = chip 바탕 + 버튼 테두리 */
+.chip{border-radius:4px;background:var(--chip);border-color:var(--line-2);color:var(--ink-2)}
+.chip.pass,.chip.warn,.chip.crit,.chip.acc{border-color:transparent}
+.chip.acc{background:var(--chip);color:var(--blue)}
+.btn{background:var(--chip);border:1px solid var(--line-2);border-radius:4px;color:var(--ink)}
+.btn.pri{background:var(--blue);border-color:transparent;color:var(--accent-ink)}
+.ib{background:var(--chip);border-color:var(--line-2);border-radius:4px}
+.seg button{border-radius:4px;background:var(--chip);border-color:var(--line-2)}
+.seg button[aria-pressed="true"]{background:var(--blue);color:var(--accent-ink)}
+.seg-ind{border-radius:4px;background:var(--blue);transition:transform .38s cubic-bezier(.2,.8,.2,1),width .38s cubic-bezier(.2,.8,.2,1)!important}
+th{background:var(--chip);color:var(--ink-2);border-bottom-color:var(--line-2)}
+thead tr th:first-child{border-radius:4px 0 0 4px}thead tr th:last-child{border-radius:0 4px 4px 0}
+.search{background:var(--item);border-radius:4px}
+.av2,.org .av{border-radius:4px;background:var(--chip);color:var(--blue)}
+.grade{border-radius:4px}
+.draft{border-radius:4px}
+/* 아이콘 표(긴 설명 나열) */
+.itab{width:100%;border-collapse:separate;border-spacing:0}
+.itab td{background:var(--item);border-bottom:1px solid var(--line);vertical-align:top;padding:11px 10px;font-size:14px}
+.itab td.ic34{width:54px}
+.itab .ic34 span{display:grid;place-items:center;width:34px;height:34px;border-radius:4px;background:var(--chip);color:var(--blue);font-weight:800;font-size:13px;border:1px solid var(--line-2)}
+.itab td.k{font-weight:700;white-space:nowrap;width:22%}
+.itab td.ref{color:var(--muted);font-size:12.5px;width:18%}
+/* 흐름 = 한 덩어리 네이비 블록(통계 카드 나열이 아님) */
+.flow{background:var(--g-navy);border-radius:6px;padding:6px;gap:0}
+.flow div{background:transparent;border:0;border-right:1px solid rgba(255,255,255,.14);border-radius:0;color:#fff}
+.flow div:last-child{border-right:0}
+.flow div span,.flow div em,.flow div small{color:rgba(255,255,255,.75)!important}
+.flow div b{color:#fff}
+.flow div:not(:last-child)::after{background:transparent;color:rgba(255,255,255,.5)}
+/* 사진 */
+.ipanel{border-radius:4px}
+/* 차트: 화면에 들어올 때 그려짐 · 끝점 */
+.chart.anim polyline.hl{stroke-dasharray:var(--l);stroke-dashoffset:var(--l)}
+.chart.anim.in polyline.hl{transition:stroke-dashoffset .9s cubic-bezier(.3,.7,.2,1);stroke-dashoffset:0}
+.chart.anim .bar{transform:scaleY(0);transform-box:fill-box;transform-origin:50% 100%}
+.chart.anim.in .bar{transform:scaleY(1);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.chart.anim .endpt{opacity:0}
+.chart.anim.in .endpt{opacity:1;transition:opacity .3s .8s}
+@media (max-width:760px){:root{--cp:14px}.itab tr{display:grid;grid-template-columns:44px 1fr;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}.itab td{border:0;padding:2px 0;background:transparent}.itab td.ic34{grid-row:span 3;width:auto}.itab td.k,.itab td.ref{width:auto}}
+@media (prefers-reduced-motion:reduce){.chart.anim polyline.hl{stroke-dasharray:none}.chart.anim .bar{transform:none}.chart.anim .endpt{opacity:1}.seg-ind{transition:none!important}}
+
+.kpis.lead{grid-template-columns:2.1fr repeat(5,minmax(0,1fr))}
+.kpis.lead4{grid-template-columns:2fr repeat(3,minmax(0,1fr))}
+.kpis.lead .star,.kpis.lead4 .star{display:flex;flex-direction:column;justify-content:space-between}
+@media (max-width:1280px){.kpis.lead{grid-template-columns:repeat(3,minmax(0,1fr))}.kpis.lead .star{grid-column:1/-1}}
+@media (max-width:760px){.kpis.lead,.kpis.lead4{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis.lead .star,.kpis.lead4 .star{grid-column:1/-1}.kpis.lead > .kpi:last-child:nth-child(even){grid-column:1/-1}}
+@media print{.chart.anim polyline.hl{stroke-dasharray:none}.chart.anim .bar{transform:none}.chart.anim .endpt{opacity:1}.card > .hd:first-child{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+:root{--c1:var(--blue);--c2:#b8790b;--c3:#0b1640}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c2:#f2b640;--c3:#dfe6ff}}
+:root[data-theme="dark"]{--c2:#f2b640;--c3:#dfe6ff}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <a class="logo" href="#home" aria-label="Wellbians 총판 콘솔 홈">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="20" r="6"/><circle cx="20" cy="20" r="1.6" fill="currentColor" stroke="none"/><path d="M20 3v6M20 31v6M3 20h6M31 20h6M8 8l4.2 4.2M27.8 27.8L32 32M8 32l4.2-4.2M27.8 12.2L32 8"/></svg>
+      <span><b>Wellbians</b><small>총판 콘솔</small></span>
+    </a>
+    <div class="org"><span class="av">예시</span><span><b>예시 총판대리점</b><span>BP 5곳 · SP 10명</span></span></div>
+    <nav class="nav" id="nav" aria-label="총판 콘솔 메뉴"></nav>
+    <h4>WELLBIAN</h4>
+    <div class="links">
+      <a href="index.html">본사 총판 성과 관리</a>
+      <a href="https://wellbians.io/" target="_blank" rel="noopener">웰비안즈 커뮤니티</a>
+      <a href="https://wellbians.io/standards" target="_blank" rel="noopener">설치 활동 기준</a>
+      <a href="https://wellbians.io/places" target="_blank" rel="noopener">공개 설치 장소</a>
+      <a href="https://wellbian.io/network" target="_blank" rel="noopener">익스플로러</a>
+    </div>
+    <div class="foot">시안 · 계약서 2026-11 v26 · 정책 v5 기준. 모든 장소 · 사람 · 숫자는 예시이고 저장되지 않습니다.</div>
+  </aside>
+  <main>
+    <div class="top">
+      <div><h1 id="title">개요</h1><div class="sub" id="subtitle"></div></div>
+      <span class="draft">시안 · 예시 자료</span>
+      <span class="sp"></span>
+      <label class="search"><svg class="i s" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="장소 · 지역 · 담당자 찾기" aria-label="장소 · 지역 · 담당자 찾기"></label>
+      <button class="ib" id="theme" type="button" aria-label="어두운 화면 켜기/끄기" title="어두운 화면"><svg class="i" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+    </div>
+    <div id="view" class="sec"></div>
+  </main>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="장소 상세" aria-hidden="true"></aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+'use strict';
+/* ───── 계약서 2026-11 v26 · 정책 v5 기준 ─────
+   공간주 계약(손님이 보는 조건)은 그대로 쓴다. 파트너 요율(총판 · BP 할인율 · SP 수수료율 · 설치 지원비 · 관리수수료 ·
+   총판 / BP WLBN 몫 · 최소 물량)은 TERMS 에만 — 저장소 판은 비워 두고 화면은 「계약서」로 가린다. */
+var TERMS=null;/*@TERMS@*/
+var PRICE=1083000;     /* 정가(부가세 포함) — 사이트 공개 값 */
+var TOTAL=7;           /* 정상 가동 기기 한 대 하루 WLBN */
+var HOST_M1=1;         /* 공간주 · 1개월차 무상 기간(A) 하루 · 대 */
+var HOST_B=TOTAL;      /* 공간주 · 기기 매입(B) 완납 뒤 하루 · 대(전액) */
+var CHOOSE=30;         /* 설치 뒤 A/B 선택 기간 — 고르지 않으면 A */
+var KEEP_M=24;         /* A 유지 의무 개월 */
+var WITHDRAW=14;       /* B 결제일부터 청약 철회 */
+var FREE_D=30;         /* SP 영업용 기기 무상 지원 기간 */
+var RET_FIX=50000, RET_VAR=50000; /* A 중도 반납 비용 = 고정 + 변동 × 남은 개월 ÷ 24 (설치 30일 안은 면제) */
+var CYCLE=30;          /* 정기 점검 주기 */
+var HOLD=30;           /* 영업 중 장소 선점 — 제안값(11/26 전략안), 계약서에 없음 */
+var WALL=60;           /* 벽면 고정 기준 하한(60~70%) */
+
+var STAGES=['영업 중','계약','설치 · 선택 기간','공간 제공 (A)','기기 매입 (B)'];
+var STAGE_HINT=['포털 등록 · 선점','계약 서명 · 설치 일정','1개월차 · 30일 안 A/B 선택','2년 유지 · BP 관리','대금 완납 · 공간주 전액'];
+var CHECK=['설치 높이','바람·열원 이격','상시 전원','네트워크','보이는 화면','안내물 부착','위치 일치 · 커뮤니티 등록'];
+var CHECK_SUB=['바닥에서 1.2~1.5m(사람이 숨 쉬는 높이), 벽이나 받침에 단단히 고정','출입문·창문·환풍구·냉난방기 바람, 직사광선, 주방 열원에서 1m 이상','꺼지지 않는 콘센트 — 영업시간 뒤에도 24시간 측정','공간 와이파이 연결 유지 · 비밀번호를 바꾸면 바로 알림','계산대 주변 · 입구 안쪽 · 대기 공간처럼 방문객이 보는 곳, 가리거나 뒤집지 않음','본사 공식 안내 스티커 · QR 을 붙이고 떼거나 가리지 않음','등록 주소 · 실내 위치가 실제와 같고, 위치 설명 · 설치 사진을 공식 커뮤니티에 등록'];
+var CH={B2C:'개인·소상공인',B2B:'기업·매장',B2B2G:'프랜차이즈·위탁',B2G:'공공기관'};
+
+function band(v){ if(v==null) return {t:'기록 없음',c:'var(--none)'};
+  if(v>=90) return {t:'좋음',c:'var(--good)'}; if(v>=80) return {t:'보통',c:'var(--ok)'};
+  if(v>=50) return {t:'나쁨',c:'var(--bad)'}; return {t:'매우나쁨',c:'var(--vbad)'}; }
+
+/* ───── 예시 자료 ───── */
+var ORDER=120;         /* 예시 — 총판 초도 발주 대수 */
+var BPS=[
+  {name:'BP 고양 일산',ab:'고양',r:'경기',st:'승인',age:120,order:18,sps:[{n:'김○○',st:'승인',free:44},{n:'이○○',st:'승인',free:12},{n:'박○○',st:'승인',free:27}]},
+  {name:'BP 서울 마포',ab:'마포',r:'서울',st:'승인',age:95,order:14,sps:[{n:'최○○',st:'승인',free:61},{n:'정○○',st:'승인',free:8}]},
+  {name:'BP 대전 유성',ab:'유성',r:'대전',st:'승인',age:70,order:10,sps:[{n:'강○○',st:'승인',free:33},{n:'조○○',st:'승인',free:19}]},
+  {name:'BP 부산 해운대',ab:'해운대',r:'부산',st:'승인',age:341,order:12,sps:[{n:'윤○○',st:'승인',free:90},{n:'한○○',st:'승인',free:26},{n:'서○○',st:'전자 서명 대기',free:null}]},
+  {name:'BP 청주 (신청)',ab:'청주',r:'충북',st:'전자 서명 대기',age:0,order:0,sps:[]}
+];
+/* st 단계 · ins 설치 뒤 며칠 · dv 기기별 지금 지수(null = 지금 값 없음) · off 접속 끊긴 대수 · wall 벽면 고정 대수
+   lc 마지막 점검 며칠 전 · fail 미달 항목 · pin 매장 자리 찍음 · acq 매입 결제 {pay, d 결제 뒤 며칠} · sup 총판이 설치 지원
+   ret 중도 반납 요청 · hold 선점 뒤 며칠 · sign 매장 서명 대기 · own 공간주 웰비안즈 계정 · posts 연결된 커뮤니티 글 */
+var P=[
+ {n:'숲길 소아청소년과',k:'병원',ch:'B2B',r:'경기',g:'고양시 일산동구',in:'2층 대기실 · 접수대 옆',bp:0,sp:'김○○',st:3,ins:64,dv:[96,94,97],wall:2,lc:12,pin:1,own:1,posts:4,sup:1},
+ {n:'온기 카페',k:'카페',ch:'B2C',r:'경기',g:'고양시 일산서구',in:'1층 카운터 뒤 벽',bp:0,sp:'이○○',st:4,ins:52,dv:[91],wall:1,lc:8,pin:1,own:1,posts:6,acq:{pay:'카드',d:25}},
+ {n:'해맑은 어린이집',k:'어린이집',ch:'B2C',r:'경기',g:'파주시',in:'1층 놀이실 입구',bp:0,sp:'박○○',st:2,ins:4,dv:[null,null],wall:1,lc:null,pin:0,own:0,posts:0},
+ {n:'새벽 피트니스',k:'피트니스',ch:'B2B',r:'경기',g:'고양시 덕양구',in:'GX룸 · 프리웨이트 구역',bp:0,sp:'김○○',st:4,ins:38,dv:[84,79],wall:2,lc:26,pin:1,own:1,posts:3,acq:{pay:'계좌 입금',d:15},sup:1},
+ {n:'글빛 수학학원',k:'학원',ch:'B2C',r:'경기',g:'김포시',bp:0,sp:'이○○',st:1,plan:2,pin:0,own:0,posts:0,sign:1},
+ {n:'일산 호수 스터디카페',k:'카페',ch:'B2C',r:'경기',g:'고양시 일산동구',in:'열람실 중앙 기둥',bp:0,sp:'박○○',st:3,ins:300,dv:[93,95],wall:1,off:1,lc:19,fail:[3],pin:1,own:1,posts:2,ret:1},
+ {n:'고양 ○○동 주민센터',k:'공공시설',ch:'B2G',r:'경기',g:'고양시 일산서구',bp:0,sp:'김○○',st:0,plan:3,hold:22,pin:0,own:0,posts:0},
+ {n:'책방 오후',k:'카페',ch:'B2C',r:'서울',g:'마포구',in:'서가 사이 기둥',bp:1,sp:'최○○',st:3,ins:90,dv:[88],wall:1,lc:33,pin:1,own:1,posts:2,live:0},
+ {n:'연남 필라테스',k:'피트니스',ch:'B2C',r:'서울',g:'마포구',in:'리포머룸 안쪽 벽',bp:1,sp:'정○○',st:4,ins:33,dv:[92],wall:1,lc:5,pin:1,own:1,posts:5,acq:{pay:'카드',d:3}},
+ {n:'합정 이비인후과',k:'병원',ch:'B2B',r:'서울',g:'마포구',in:'대기실 TV 아래',bp:1,sp:'최○○',st:2,ins:26,dv:[97,null],wall:2,lc:null,pin:1,own:0,posts:1,sup:1},
+ {n:'상암 공유오피스',k:'사무실',ch:'B2B',r:'서울',g:'마포구',in:'라운지 · 회의실 3곳',bp:1,sp:'정○○',st:3,ins:75,dv:[95,91,86,72],wall:2,lc:14,pin:1,own:0,posts:2,sup:1},
+ {n:'서대문 ○○도서관',k:'공공시설',ch:'B2G',r:'서울',g:'서대문구',bp:1,sp:'최○○',st:1,plan:4,pin:0,own:0,posts:0},
+ {n:'한숨베이커리 가맹 3곳',k:'프랜차이즈',ch:'B2B2G',r:'서울',g:'은평구',bp:1,sp:'정○○',st:0,plan:3,hold:27,pin:0,own:0,posts:0},
+ {n:'망원 플라워',k:'소매',ch:'B2C',r:'서울',g:'마포구',bp:1,sp:'최○○',st:0,plan:1,hold:4,pin:0,own:0,posts:0},
+ {n:'유성 키즈카페',k:'키즈카페',ch:'B2C',r:'대전',g:'유성구',in:'놀이존 보호자석 옆',bp:2,sp:'강○○',st:3,ins:58,dv:[89,92],wall:2,lc:21,pin:1,own:1,posts:3},
+ {n:'도룡 치과',k:'병원',ch:'B2B',r:'대전',g:'유성구',in:'대기실 안내 데스크',bp:2,sp:'조○○',st:4,ins:70,dv:[98],wall:1,lc:2,pin:1,own:1,posts:2,acq:{pay:'계좌 입금',d:44}},
+ {n:'세종 ○○초등학교',k:'학교',ch:'B2G',r:'세종',g:'세종시',bp:2,sp:'강○○',st:0,plan:6,hold:12,pin:0,own:0,posts:0},
+ {n:'둔산 요가',k:'피트니스',ch:'B2C',r:'대전',g:'서구',in:'수련실 뒤쪽 벽',bp:2,sp:'조○○',st:2,ins:11,dv:[90],wall:1,lc:null,pin:0,own:1,posts:1},
+ {n:'청주 ○○ 산후조리원',k:'산후조리원',ch:'B2B',r:'충북',g:'청주시',bp:2,sp:'강○○',st:1,plan:5,pin:0,own:0,posts:0,sign:1},
+ {n:'해운대 오션 카페',k:'카페',ch:'B2C',r:'부산',g:'해운대구',in:'2층 창가 반대편 벽',bp:3,sp:'윤○○',st:3,ins:120,dv:[83],wall:1,lc:28,pin:1,own:1,posts:3},
+ {n:'센텀 소아과',k:'병원',ch:'B2B',r:'부산',g:'해운대구',in:'대기실 · 수액실',bp:3,sp:'한○○',st:3,ins:44,dv:[94,96],wall:1,lc:9,pin:1,own:0,posts:2},
+ {n:'광안 크로스핏',k:'피트니스',ch:'B2C',r:'부산',g:'수영구',in:'박스 입구 기둥',bp:3,sp:'윤○○',st:4,ins:61,dv:[64],wall:1,lc:17,pin:1,own:1,posts:2,acq:{pay:'카드',d:31}},
+ {n:'동래 한의원',k:'병원',ch:'B2B',r:'부산',g:'동래구',in:'탕전실 반대편 대기실',bp:3,sp:'한○○',st:4,ins:150,dv:[86],wall:1,lc:41,pin:0,own:1,posts:1,live:0,acq:{pay:'카드',d:120}},
+ {n:'기장 베이커리',k:'카페',ch:'B2C',r:'부산',g:'기장군',in:'매장 안쪽 계산대',bp:3,sp:'윤○○',st:2,ins:25,dv:[null],wall:1,lc:null,pin:1,own:0,posts:0},
+ {n:'양산 ○○ 요양원',k:'요양시설',ch:'B2B',r:'경남',g:'양산시',bp:3,sp:'한○○',st:0,plan:8,hold:30,pin:0,own:0,posts:0},
+ {n:'울산 ○○ 영어학원',k:'학원',ch:'B2C',r:'울산',g:'남구',bp:3,sp:'윤○○',st:1,plan:2,pin:0,own:0,posts:0}
+];
+P.forEach(function(p,i){p.id=i;p.dv=p.dv||[];p.off=p.off||0;p.fail=p.fail||[];if(p.live==null)p.live=1;});
+
+var LOG=[
+ ['11/30 09:12','연남 필라테스','기기 매입(B) 카드 결제 확인 — 공급사 명의 · 청약 철회 기간 뒤 SP 추가 수수료 확정','정○○ · SP'],
+ ['11/29 18:40','일산 호수 스터디카페','정기 점검 — 네트워크 미달(24시간 안 끊김 1회) · 공간주 중도 반납 요청 접수','박○○ · SP'],
+ ['11/29 15:05','BP 청주 (신청)','비즈니스파트너 계약서 발송 · 전자 서명 대기','총판'],
+ ['11/28 11:20','상암 공유오피스','총판 설치 지원 4대 — 설치 지원비 청구','총판 · BP 서울 마포'],
+ ['11/27 16:48','새벽 피트니스','기기 매입(B) 계좌 입금 확인 · 공급사 명의 계좌','김○○ · SP'],
+ ['11/27 10:02','합정 이비인후과','설치 완료 · 기기 2대 장소 연결 · 선택 기간 시작','최○○ · SP'],
+ ['11/26 14:30','기장 베이커리','설치 · 커뮤니티 등록 전 — SP 1단계 수수료 보류','윤○○ · SP'],
+ ['11/25 09:55','도룡 치과','정기 점검 통과 · X 게시물 연결','조○○ · SP'],
+ ['11/24 17:10','한숨베이커리 가맹 3곳','영업 중 장소로 등록 — 선점 시작','정○○ · SP'],
+ ['11/22 13:44','동래 한의원','담당 변경: 윤○○ → 한○○','BP 부산 해운대']
+];
+
+/* ───── 계산 ───── */
+function on(p){return Math.max(0,p.dv.length-p.off);}
+function nDev(p){return p.st>=2?p.dv.length:0;}
+function avg(p){var a=p.dv.slice(0,on(p)).filter(function(v){return v!=null;});if(!a.length)return null;return Math.round(a.reduce(function(s,v){return s+v;},0)/a.length);}
+function meets(p){return p.st>=2&&p.lc!=null&&p.lc<=CYCLE&&!p.fail.length&&p.off===0;}
+function due(p){return p.lc==null?null:CYCLE-p.lc;}
+function wallOk(p){return !p.dv.length||p.wall/p.dv.length*100>=WALL;}
+function bpOf(p){return BPS[p.bp];}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function fmt(n){return Math.round(n).toLocaleString('ko-KR');}
+function won(n){return fmt(n)+'원';}
+function pct(a,b){return b?Math.round(a/b*100):0;}
+function q(){return (document.getElementById('q').value||'').trim();}
+function match(p){var s=q();if(!s)return true;return (p.n+' '+p.k+' '+p.r+' '+p.g+' '+bpOf(p).name+' '+p.sp).indexOf(s)>=0;}
+var M='<span class="masked" title="파트너 요율 — 계약서 기준(시안에서는 가림)">계약서</span>';
+function T(k){return TERMS&&TERMS[k]!=null;}
+function keepLeft(p){return Math.max(0,KEEP_M-Math.floor(p.ins/30));}            /* A 남은 개월 */
+function retFee(p){ if(p.ins<=30) return 0; return RET_FIX+RET_VAR*keepLeft(p)/KEEP_M; }
+function bought(p){return p.st===4&&p.acq&&p.acq.d>WITHDRAW;}                     /* 철회 기간 지난 매입 */
+/* 하루 WLBN 몫(접속 기기 기준) — 1개월차: 총판 + 공간주 / A: 총판 + BP(공간주는 BP 와 협의) / B: 공간주 전액 */
+function share(p){ var o=on(p), d=T('wD')?TERMS.wD:null, b=T('wB')?TERMS.wB:null;
+  if(p.st===2) return {host:o*HOST_M1,bp:0,dist:d==null?null:o*d,rest:o*(TOTAL-HOST_M1),note:'1개월차'};
+  if(p.st===3) return {host:null,bp:b==null?null:o*b,dist:d==null?null:o*d,rest:o*TOTAL,note:'공간 제공'};
+  if(p.st===4) return {host:o*HOST_B,bp:0,dist:0,rest:0,note:'기기 매입'};
+  return null; }
+
+var IC={
+ home:'<path d="M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z"/>',
+ pipe:'<rect x="3" y="4" width="4.5" height="16" rx="1.2"/><rect x="9.75" y="4" width="4.5" height="11" rx="1.2"/><rect x="16.5" y="4" width="4.5" height="7" rx="1.2"/>',
+ check:'<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5V2.8h6v.7M8.5 12l2.4 2.4 4.6-4.9"/>',
+ map:'<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+ users:'<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><circle cx="16.8" cy="9.5" r="2.5"/><path d="M16.5 14.6c2.2.1 3.7 1.6 4.1 4"/>',
+ wallet:'<rect x="3" y="6" width="18" height="13" rx="2.2"/><path d="M3 9.5h18M15.5 14h2.5"/><path d="M6 6l9-2.8a1 1 0 0 1 1.3.9V6"/>',
+ share:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12l6.5 5.2M12 12l-7.2 4.4"/>',
+ box:'<path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/>',
+ log:'<path d="M7 4.5h12M7 9.5h12M7 14.5h12M7 19.5h8"/><circle cx="3.8" cy="4.5" r=".6"/><circle cx="3.8" cy="9.5" r=".6"/><circle cx="3.8" cy="14.5" r=".6"/><circle cx="3.8" cy="19.5" r=".6"/>',
+ alert:'<path d="M12 4l9 16H3z"/><path d="M12 10v4.5M12 17.3v.2"/>',
+ plug:'<path d="M9 3v5M15 3v5M6.5 8h11v3a5.5 5.5 0 0 1-11 0zM12 16.5V21"/>',
+ pin:'<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><path d="M12 7.5v5M9.5 10h5"/>',
+ card:'<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',
+ clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+ arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ ok:'<path d="M5 12.5l4.2 4.2L19 7"/>',
+ flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+ sign:'<path d="M4 18c3-6 5-8 6-6s-2 6 0 6 3-4 5-4 1 4 3 4h2"/>',
+ split:'<path d="M12 3v7M12 10l-6 5v6M12 10l6 5v6"/>',
+ undo:'<path d="M9 7H4V2"/><path d="M4.5 7A8.5 8.5 0 1 1 3.5 13"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4z"/>'
+};
+function ic(n,cls){return '<svg class="i'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>';}
+
+/* ───── 할 일 ───── */
+function todos(){
+  var t=[];
+  P.forEach(function(p){
+    if(p.st>=2&&p.off) t.push({s:0,lv:'crit',ic:'plug',p:p,b:'기기 '+p.off+'대 접속 끊김',m:p.n+' · 24시간 넘게 데이터 없음 — 끊긴 동안 WLBN 도 쌓이지 않습니다'});
+    if(p.lc!=null&&p.lc>CYCLE) t.push({s:1,lv:'crit',ic:'alert',p:p,b:'정기 점검 '+(p.lc-CYCLE)+'일 지남',m:p.n+' · 기준 충족 표시가 꺼졌습니다'});
+    if(p.ret) t.push({s:1,lv:'crit',ic:'undo',p:p,b:'중도 반납 요청 · 반납 비용 '+won(retFee(p)),m:p.n+' · 공간 제공 남은 '+keepLeft(p)+'개월 — 고정 5만 원 + 5만 원 × 남은 개월 ÷ 24'});
+    if(p.fail.length) t.push({s:2,lv:'warn',ic:'check',p:p,b:'점검 미달 · '+p.fail.map(function(i){return CHECK[i];}).join(', '),m:p.n+' · 다시 점검하면 기준 충족으로 돌아옵니다'});
+    if(p.st===2){var l=CHOOSE-p.ins; t.push({s:l<=7?3:7,lv:l<=7?'warn':'acc',ic:'split',p:p,b:'A/B 선택 기간 D-'+Math.max(0,l),m:p.n+' · 고르지 않으면 A(공간 제공 · 2년 유지)로 운영됩니다'});}
+    if(p.st===4&&p.acq&&p.acq.d<=WITHDRAW) t.push({s:6,lv:'acc',ic:'clock',p:p,b:'매입 청약 철회 기간 D-'+(WITHDRAW-p.acq.d),m:p.n+' · '+p.acq.pay+' · 공급사 명의 결제 확인 — 지나면 SP 추가 수수료 확정'});
+    if(p.st>=2&&!p.posts) t.push({s:4,lv:'warn',ic:'chat',p:p,b:'커뮤니티 등록 전',m:p.n+' · 위치 설명 · 설치 사진을 올려야 SP 1단계 수수료가 확정됩니다'});
+    if(p.st>=2&&!wallOk(p)) t.push({s:4,lv:'warn',ic:'alert',p:p,b:'벽면 고정 '+p.wall+'/'+p.dv.length+'대',m:p.n+' · 기준 '+WALL+'~70%'});
+    if(p.sign) t.push({s:5,lv:'acc',ic:'sign',p:p,b:'공간주 계약 서명 대기',m:p.n+' · '+p.plan+'대'});
+    if(p.st>=2&&p.lc!=null&&p.lc<=CYCLE&&CYCLE-p.lc<=5) t.push({s:8,lv:'pass',ic:'clock',p:p,b:'정기 점검 D-'+(CYCLE-p.lc),m:p.n+' · 방문 일정을 잡아 두세요'});
+    if(p.st>=2&&!p.pin) t.push({s:9,lv:'warn',ic:'pin',p:p,b:'매장 자리를 아직 안 찍음',m:p.n+' · 지금은 지도에 '+p.g+' 중심으로 표시됩니다'});
+    if(p.st===0&&HOLD-p.hold<=5) t.push({s:9,lv:'warn',ic:'flag',p:p,b:'선점 '+(HOLD-p.hold<=0?'끝남':'D-'+(HOLD-p.hold)),m:p.n+' · 계약을 등록하지 않으면 다른 담당자도 등록할 수 있습니다'});
+  });
+  BPS.forEach(function(b){
+    if(b.st!=='승인') t.push({s:5,lv:'acc',ic:'sign',b:'BP 계약 · 전자 서명 대기',m:b.name+' · 서명 뒤 포털과 BP 코드가 열립니다',go:'partners'});
+    if(b.st==='승인'&&365-b.age<=30) t.push({s:5,lv:'warn',ic:'clock',b:'BP 계약 만료 D-'+(365-b.age),m:b.name+' · 1년 계약 — 만료 30일 전 합의로 연장',go:'partners'});
+    b.sps.forEach(function(s){
+      if(s.st!=='승인') t.push({s:5,lv:'acc',ic:'sign',b:'SP 위촉 계약 · 전자 서명 대기',m:s.n+' · 소속 '+b.name,go:'partners'});
+      else if(s.free!=null&&s.free>FREE_D-5&&s.free<=FREE_D+30) t.push({s:6,lv:s.free>FREE_D?'warn':'acc',ic:'box',b:'SP 영업용 기기 '+(s.free>FREE_D?'무상 기간 끝남 · '+(s.free-FREE_D)+'일':'무상 D-'+(FREE_D-s.free)),m:s.n+' · '+b.name+' — 반납 또는 다음 조건 정하기',go:'partners'});
+    }); });
+  return t.sort(function(a,b){return a.s-b.s;});
+}
+function todoHTML(list,max){
+  if(!list.length) return '<div class="empty">지금 챙길 일이 없습니다.</div>';
+  return '<ul class="todo">'+list.slice(0,max||99).map(function(t){
+    return '<li><span class="ti '+t.lv+'">'+ic(t.ic,'s')+'</span><div style="min-width:0"><b>'+esc(t.b)+'</b><div class="m">'+esc(t.m)+'</div></div>'+
+      (t.p?'<button class="btn sm" type="button" data-place="'+t.p.id+'">열기</button>':'<a class="btn sm" href="#'+t.go+'">보기</a>')+'</li>';}).join('')+'</ul>';
+}
+
+/* ───── 화면들 ───── */
+var VIEWS=[
+ {id:'home',t:'개요',ic:'home',sub:'2026년 11월 30일 월요일 · 예시 총판대리점'},
+ {id:'places',t:'장소 파이프라인',ic:'pipe',sub:'영업 중 → 계약 → 설치 · 선택 기간 → 공간 제공(A) / 기기 매입(B)'},
+ {id:'checks',t:'설치 기준 점검',ic:'check',sub:'설치할 때와 '+CYCLE+'일마다 같은 7개 항목 · 벽면 고정 '+WALL+'~70%'},
+ {id:'map',t:'기기 · 지도',ic:'map',sub:'종합 지수 0~99 · 측정기 화면과 같은 기준'},
+ {id:'stock',t:'재고 · 발주',ic:'box',sub:'총판 발주 → BP 공급 → 설치 · SP 영업용'},
+ {id:'partners',t:'BP · SP',ic:'users',sub:'비즈니스파트너(지역 지점)와 세일즈파트너(현장 영업)'},
+ {id:'payouts',t:'정산',ic:'wallet',sub:'받을 돈 · 줄 돈 · 산하 수수료 · 매입 대금 — 계약서 v26 기준'},
+ {id:'wlbn',t:'WLBN 나누기',ic:'share',sub:'정상 가동 기기 한 대 하루 '+TOTAL+' WLBN 을 누가 받는지'},
+ {id:'log',t:'운영 기록',ic:'log',sub:'매입 확인 · 정산 · 담당 변경 · 반납 — 모든 변경이 남습니다'}
+];
+function navHTML(cur){
+  var tl=todos(), crit=tl.filter(function(t){return t.lv==='crit';}).length;
+  var overdue=P.filter(function(p){return (p.lc!=null&&p.lc>CYCLE)||p.fail.length;}).length;
+  var badge={home:crit,checks:overdue};
+  return VIEWS.map(function(v){return '<a href="#'+v.id+'"'+(v.id===cur?' aria-current="page"':'')+'>'+ic(v.ic)+'<span>'+v.t+'</span>'+(badge[v.id]?'<span class="n">'+badge[v.id]+'</span>':'')+'</a>';}).join('');
+}
+function idxPill(v){var b=band(v);return '<span class="idxpill" style="background:'+b.c+'">'+(v==null?'—':v)+' <small>'+b.t+'</small></span>';}
+function idxInline(v){var b=band(v);return '<span class="idx"><span class="dot" style="background:'+b.c+'"></span>'+(v==null?'<span class="faint">기록 없음</span>':v+' <span class="small muted" style="font-weight:500">'+b.t+'</span>')+'</span>';}
+function placeCell(p){return '<span class="pname">'+esc(p.n)+'<small>'+esc(p.r+' '+p.g+' · '+p.k)+'</small></span>';}
+function modeChip(p){return p.st===3?'<span class="chip">A 공간 제공</span>':p.st===4?'<span class="chip">B 기기 매입</span>':p.st===2?'<span class="chip acc">선택 기간</span>':'';}
+function stChip(p){ if(meets(p)) return '<span class="chip pass">기준 충족</span>';
+  if(p.st<2) return '<span class="chip">'+STAGES[p.st]+'</span>';
+  if(p.off) return '<span class="chip crit">접속 끊김</span>';
+  if(p.lc!=null&&p.lc>CYCLE) return '<span class="chip crit">점검 지남</span>';
+  if(p.fail.length) return '<span class="chip warn">미달 항목</span>';
+  return '<span class="chip acc">첫 점검 전</span>'; }
+
+function stock(){
+  var toBP=BPS.reduce(function(s,b){return s+b.order;},0);
+  var per=BPS.map(function(b,bi){var inst=P.filter(function(p){return p.bp===bi;}).reduce(function(s,p){return s+nDev(p);},0),free=b.sps.filter(function(s){return s.free!=null&&s.free<=FREE_D+30;}).length;return {inst:inst,free:free,left:b.order-inst-free};});
+  return {order:ORDER,toBP:toBP,left:ORDER-toBP,per:per};
+}
+
+function vHome(){
+  var inst=P.filter(function(p){return p.st>=2;});
+  var dev=inst.reduce(function(s,p){return s+p.dv.length;},0), live=inst.reduce(function(s,p){return s+on(p);},0);
+  var ok=inst.filter(meets), okA=ok.filter(function(p){return p.st===3;}).length, okB=ok.filter(function(p){return p.st===4;}).length;
+  var avgs=inst.map(avg).filter(function(v){return v!=null;}), mAvg=avgs.length?Math.round(avgs.reduce(function(s,v){return s+v;},0)/avgs.length):null;
+  var nA=P.filter(function(p){return p.st===3;}).length,nB=P.filter(function(p){return p.st===4;}).length,nC=P.filter(function(p){return p.st===2;}).length;
+  var sk=stock(), tl=todos(), urgent=tl.filter(function(t){return t.lv==='crit';}).length;
+  var counts=STAGES.map(function(_,i){return P.filter(function(p){return p.st===i;});});
+  var mx=Math.max.apply(null,counts.map(function(c){return c.length;}));
+  var html='';
+  html+='<div class="banner"><div><h2>오늘 챙길 일 <span class="hl">'+tl.length+'건</span>'+(urgent?' — 바로 볼 것 '+urgent+'건':'')+'</h2><p>선택 기간이 끝나는 장소는 고르지 않으면 공간 제공(A)으로 넘어갑니다. 점검이 지나거나 기기가 끊긴 장소는 ‘기준 충족’ 표시가 꺼집니다.</p></div><a class="btn" href="#places">장소 보기 '+ic('arrow','s')+'</a></div>';
+  html+='<div class="kpis lead">'+
+    '<div class="kpi star"><div class="l">'+ic('ok','s')+'공개된 기준 충족 장소</div><div class="v">'+ok.length+'<small>곳</small></div><div class="s">A '+okA+' · B '+okB+' · 선택 기간 '+(ok.length-okA-okB)+'</div></div>'+
+    '<div class="kpi"><div class="l">설치 장소</div><div class="v">'+inst.length+'<small>곳</small></div><div class="s">A '+nA+' · B '+nB+' · 선택 기간 '+nC+'</div></div>'+
+    '<div class="kpi"><div class="l">설치 기기</div><div class="v">'+dev+'<small>대</small></div><div class="s">계약 · 영업 중 예정 '+P.filter(function(p){return p.st<2;}).reduce(function(s,p){return s+(p.plan||0);},0)+'대</div></div>'+
+    '<div class="kpi"><div class="l">지금 접속 중</div><div class="v">'+live+'<small>대</small></div><div class="s">'+(dev-live?'<span style="color:var(--crit-ink)">끊김 '+(dev-live)+'대</span>':'모두 접속 중')+'</div></div>'+
+    '<div class="kpi"><div class="l">평균 종합 지수</div><div class="v" style="color:'+band(mAvg).c+'">'+(mAvg==null?'—':mAvg)+'</div><div class="s">설치 장소 평균 · '+band(mAvg).t+'</div></div>'+
+    '<div class="kpi"><div class="l">총판 재고</div><div class="v">'+sk.left+'<small>대</small></div><div class="s">발주 '+sk.order+' · BP 공급 '+sk.toBP+'</div></div>'+
+  '</div>';
+  html+='<div class="card"><div class="hd"><h2>장소 파이프라인</h2><span class="note">눌러서 그 단계 장소 보기</span><a class="r btn sm" href="#places">전체 보기</a></div><div class="pipe">'+
+    counts.map(function(c,i){var d=c.reduce(function(s,p){return s+(p.st>=2?p.dv.length:(p.plan||0));},0);return '<button type="button" class="pst" data-stage="'+i+'"><div class="k">'+STAGES[i]+'</div><div class="c">'+c.length+'<small>곳 · '+d+'대</small></div><div class="bar"><i style="width:'+pct(c.length,mx)+'%"></i></div><div class="h">'+STAGE_HINT[i]+'</div></button>';}).join('')+'</div></div>';
+  html+='<div class="grid g21"><div class="card"><div class="hd"><h2>오늘 할 일</h2><span class="note">급한 순</span></div>'+todoHTML(tl,8)+(tl.length>8?'<div class="small muted" style="padding-top:8px">그 밖 '+(tl.length-8)+'건은 각 화면에서 보입니다.</div>':'')+'</div>'+
+    '<div class="card"><div class="hd"><h2>지역 분포</h2><a class="r btn sm" href="#map">지도</a></div>'+tileMap(null)+'<div class="legend" style="margin-top:12px">'+legend()+'</div></div></div>';
+  html+='<div class="card"><div class="hd"><h2>BP별 현황</h2><span class="note">모집 숫자가 아니라 설치 · 관리된 장소로 봅니다</span></div><div class="tw"><table><thead><tr><th>BP</th><th class="n">SP</th><th class="n">공급 받은 기기</th><th class="n">설치</th><th class="n">A 관리</th><th class="n">B 매입</th><th class="n">기준 충족</th><th class="n">점검 지남</th><th class="n">계약 · 영업 중</th></tr></thead><tbody>'+
+    BPS.map(function(b,bi){var ps=P.filter(function(p){return p.bp===bi;}),ins=ps.filter(function(p){return p.st>=2;}),okn=ins.filter(meets).length;
+      return '<tr><td><b>'+esc(b.name)+'</b>'+(b.st!=='승인'?' <span class="chip acc">서명 대기</span>':'')+'</td><td class="n">'+b.sps.length+'</td><td class="n">'+b.order+'</td><td class="n">'+ps.reduce(function(s,p){return s+nDev(p);},0)+'</td><td class="n">'+ps.filter(function(p){return p.st===3;}).length+'</td><td class="n">'+ps.filter(function(p){return p.st===4;}).length+'</td><td class="n">'+(ins.length?okn+' <span class="muted small">('+pct(okn,ins.length)+'%)</span>':'—')+'</td><td class="n">'+(ps.filter(function(p){return p.lc>CYCLE;}).length||'—')+'</td><td class="n">'+ps.filter(function(p){return p.st<2;}).length+'</td></tr>';}).join('')+
+  '</tbody></table></div></div>';
+  return html;
+}
+function legend(){return [['good','좋음'],['ok','보통'],['bad','나쁨'],['vbad','매우나쁨'],['none','기록 없음']].map(function(x){return '<span><i class="dot" style="background:var(--'+x[0]+')"></i>'+x[1]+'</span>';}).join('');}
+
+var TILE=[['인천',0,0],['서울',1,0],['경기',2,0],['강원',3,0],['충남',0,1],['세종',1,1],['충북',2,1],['경북',3,1],['전북',0,2],['대전',1,2],['대구',2,2],['울산',3,2],['광주',0,3],['전남',1,3],['경남',2,3],['부산',3,3],['제주',0,4]];
+var selR=null;
+function tileMap(sel){
+  return '<div class="tmap" role="list">'+TILE.map(function(t){var ps=P.filter(function(p){return p.r===t[0]&&p.st>=2;}),all=P.filter(function(p){return p.r===t[0];});
+    var dots=ps.map(function(p){return '<i style="background:'+band(avg(p)).c+'"></i>';}).join('');
+    return '<button type="button" role="listitem" class="tile'+(sel===t[0]?' on':'')+(all.length?'':' zero')+'" data-region="'+t[0]+'" style="grid-column:'+(t[1]+1)+';grid-row:'+(t[2]+1)+'" aria-label="'+t[0]+' 설치 장소 '+ps.length+'곳"><b>'+t[0]+'</b><span class="c">'+ps.length+'<small>곳</small></span><span class="dots">'+dots+'</span></button>';}).join('')+'</div>';
+}
+
+var stageF=null, bpF=-1, chF=null;
+function vPlaces(){
+  var html='<div class="row" style="justify-content:space-between"><div class="seg"><button type="button" aria-pressed="'+(!chF)+'" data-ch="">전체 채널</button>'+Object.keys(CH).map(function(k){return '<button type="button" aria-pressed="'+(chF===k)+'" data-ch="'+k+'" title="'+CH[k]+'">'+k+'</button>';}).join('')+'</div>'+
+    '<div class="row"><select class="btn" id="bpf" aria-label="BP 고르기"><option value="-1">모든 BP</option>'+BPS.map(function(b,i){return '<option value="'+i+'"'+(bpF===i?' selected':'')+'>'+esc(b.name)+'</option>';}).join('')+'</select><button class="btn pri" type="button" data-toast="장소 등록 창이 열립니다 — 시안이라 저장하지 않습니다">+ 장소 등록</button></div></div>';
+  html+='<div class="board">'+STAGES.map(function(s,i){
+    var ps=P.filter(function(p){return p.st===i&&match(p)&&(bpF<0||p.bp===bpF)&&(!chF||p.ch===chF);});
+    return '<section class="col"'+(stageF===i?' style="border-color:var(--accent)"':'')+'><h3>'+s+' <span class="c">'+ps.length+'</span></h3><div class="small faint" style="margin:-6px 4px 0">'+STAGE_HINT[i]+'</div>'+
+      (ps.length?ps.map(pCard).join(''):'<div class="empty">없음</div>')+'</section>';}).join('')+'</div>';
+  html+='<p class="fine">설치 뒤 '+CHOOSE+'일 안에 공간주가 A(공간 제공) 또는 B(기기 매입)를 고릅니다 — 고르지 않으면 A. A 는 설치일부터 2년 유지 뒤 기기를 반납하고, 그동안 BP 가 관리합니다. ‘영업 중’ 선점 '+HOLD+'일은 제안값(계약서에 없음)입니다.</p>';
+  return html;
+}
+function nextAction(p){
+  if(p.st===0) return (HOLD-p.hold>0?'선점 D-'+(HOLD-p.hold):'선점 끝남')+' · 상담 후 계약 등록';
+  if(p.st===1) return p.sign?'공간주 계약 서명 대기':'설치 일정 잡기';
+  if(p.off) return '접속 끊김 '+p.off+'대 확인';
+  if(p.ret) return '중도 반납 요청 · '+won(retFee(p));
+  if(p.lc!=null&&p.lc>CYCLE) return '점검 '+(p.lc-CYCLE)+'일 지남';
+  if(p.fail.length) return '미달: '+p.fail.map(function(i){return CHECK[i];}).join(', ');
+  if(!p.posts) return '커뮤니티 등록 · 사진';
+  if(p.st===2) return 'A/B 선택 D-'+Math.max(0,CHOOSE-p.ins)+(p.lc==null?' · 첫 점검':'');
+  if(p.st===4&&p.acq.d<=WITHDRAW) return '청약 철회 D-'+(WITHDRAW-p.acq.d);
+  if(p.st===3) return '유지 '+keepLeft(p)+'개월 남음 · 점검 D-'+due(p);
+  return '다음 점검 D-'+due(p);
+}
+function pCard(p){
+  var b=bpOf(p), dv=p.st>=2?p.dv.length+'대':'예정 '+(p.plan||0)+'대';
+  var urgent=p.off||p.lc>CYCLE||p.ret;
+  return '<button type="button" class="pc" data-place="'+p.id+'"><div class="row" style="gap:6px">'+stChip(p)+'<span class="chip" title="'+CH[p.ch]+'">'+p.ch+'</span></div>'+
+    '<div class="t">'+esc(p.n)+'</div><div class="m">'+esc(p.r+' '+p.g+' · '+p.k+' · '+dv)+'</div>'+
+    (p.st>=2?'<div>'+idxInline(avg(p))+'</div>':'')+
+    '<div class="m">'+esc(b.ab)+' BP · '+esc(p.sp)+' SP</div>'+
+    '<div class="nx" style="'+(urgent?'color:var(--crit-ink)':'')+'">'+ic(urgent?'alert':'arrow','s')+'<span>'+esc(nextAction(p))+'</span></div></button>';
+}
+
+var ckF='all';
+function vChecks(){
+  var rows=P.filter(function(p){return p.st>=2&&match(p);});
+  var F={all:function(){return true;},over:function(p){return p.lc>CYCLE;},soon:function(p){return p.lc!=null&&p.lc<=CYCLE&&CYCLE-p.lc<=7;},fail:function(p){return p.fail.length||p.off||!wallOk(p);},first:function(p){return p.lc==null;}};
+  var lab={all:'전체',over:'기한 지남',soon:'7일 안',fail:'미달 · 끊김 · 벽면',first:'첫 점검 전'};
+  var cnt={}; Object.keys(F).forEach(function(k){cnt[k]=rows.filter(F[k]).length;});
+  rows=rows.filter(F[ckF]).sort(function(a,b){var da=a.lc==null?50:due(a),db=b.lc==null?50:due(b);return da-db;});
+  var html='<div class="card"><div class="hd"><h2>점검 일정</h2><span class="note">기준 충족 = 최근 '+CYCLE+'일 안의 정기 점검에서 설치 기준 전 항목을 통과한 장소</span></div>'+
+    '<div class="seg" style="margin-bottom:12px">'+Object.keys(lab).map(function(k){return '<button type="button" data-ck="'+k+'" aria-pressed="'+(ckF===k)+'">'+lab[k]+' '+cnt[k]+'</button>';}).join('')+'</div>'+
+    '<div class="tw"><table><thead><tr><th>장소</th><th>담당</th><th>최근 점검</th><th>다음 점검</th><th>7개 항목</th><th>벽면 고정</th><th>상태</th></tr></thead><tbody>'+
+    (rows.length?rows.map(function(p){var d=due(p);
+      return '<tr data-place="'+p.id+'"><td>'+placeCell(p)+'</td><td class="small">'+esc(bpOf(p).ab)+' BP · '+esc(p.sp)+'</td><td>'+(p.lc==null?'<span class="faint">없음</span>':p.lc+'일 전')+'</td>'+
+      '<td>'+(p.lc==null?'<span class="chip acc">첫 점검</span>':d<0?'<span class="chip crit">'+(-d)+'일 지남</span>':d<=7?'<span class="chip warn">D-'+d+'</span>':'<span class="muted">D-'+d+'</span>')+'</td>'+
+      '<td>'+ckDots(p)+'</td><td>'+(wallOk(p)?'<span class="small">'+p.wall+'/'+p.dv.length+'대</span>':'<span class="chip warn">'+p.wall+'/'+p.dv.length+'대</span>')+'</td><td>'+stChip(p)+'</td></tr>';}).join(''):'<tr><td colspan="7"><div class="empty">해당하는 장소가 없습니다.</div></td></tr>')+
+    '</tbody></table></div></div>';
+  html+='<div class="card"><div class="hd"><h2>설치 기준 7개 항목</h2><span class="note">계약서 v26 문구 · 현장에서 체크하고 사진 · 메모를 남깁니다</span></div><table class="itab"><tbody>'+CHECK.map(function(c,i){return '<tr><td class="ic34"><span>'+(i+1)+'</span></td><td class="k">'+c+'</td><td>'+CHECK_SUB[i]+'</td><td class="ref">'+(i===6?'커뮤니티 등록 = SP 1단계 수수료 조건':i===3?'끊기면 가동률 · 기준 충족에 반영':'설치 때 · 30일마다')+'</td></tr>';}).join('')+'<tr><td class="ic34"><span>+</span></td><td class="k">벽면 고정 '+WALL+'~70%</td><td>계약서의 별도 기준 — 시안은 설치 대수 가운데 벽에 고정한 대수 비율로 봅니다</td><td class="ref">무엇의 비율인지 계약서 확인 필요</td></tr></tbody></table></div>';
+  return html;
+}
+function ckDots(p){return '<span class="ck" aria-label="설치 기준 7개 항목">'+CHECK.map(function(c,i){var cls=p.lc==null?'o':(p.fail.indexOf(i)>=0||(i===3&&p.off)||(i===6&&!p.posts))?'x':'y';return '<i class="'+cls+'" title="'+c+'">'+(cls==='y'?'✓':cls==='x'?'!':'')+'</i>';}).join('')+'</span>';}
+
+function vMap(){
+  var inst=P.filter(function(p){return p.st>=2;});
+  var list=inst.filter(function(p){return (!selR||p.r===selR)&&match(p);}).sort(function(a,b){return (avg(b)||-1)-(avg(a)||-1);});
+  var html='<div class="grid g21"><div class="card"><div class="hd"><h2>지역별 설치 장소</h2><span class="note">눌러서 지역 고르기</span>'+(selR?'<button class="r btn sm" type="button" data-region="">전체 보기</button>':'')+'</div>'+tileMap(selR)+
+    '<div class="legend" style="margin-top:14px">'+legend()+'</div></div>'+
+    '<div class="card"><div class="hd"><h2>종합 지수 읽는 법</h2></div><div class="fine">'+
+    '<p><b>‘기준 충족’</b>은 최근 30일 안의 정기 점검에서 설치 기준 전 항목을 통과한 장소입니다.</p>'+
+    '<p><b>종합 지수</b>는 측정기 화면과 같은 0~99 기준이며, 지금 측정값이 없으면 최근 하루 평균을 보여 줍니다.</p>'+
+    '<p style="margin:10px 0">'+[['good','90 이상 좋음'],['ok','80~89 보통'],['bad','50~79 나쁨'],['vbad','49 이하 매우나쁨']].map(function(x){return '<span class="chip" style="margin:0 4px 4px 0"><i class="dot" style="background:var(--'+x[0]+')"></i>'+x[1]+'</span>';}).join('')+'</p>'+
+    '<p><b>지도의 점</b>은 담당자가 찍은 매장 자리이고, 찍지 않은 장소는 시·군·구 중심에 표시됩니다.</p></div></div></div>';
+  html+='<div class="card"><div class="hd"><h2>'+(selR?esc(selR)+' ':'')+'기기 현황</h2><span class="note">설치 장소 '+list.length+'곳</span></div><div class="tw"><table><thead><tr><th>장소</th><th>방식</th><th>종합 지수</th><th>측정</th><th class="n">기기</th><th class="n">접속 중</th><th>지도 자리</th><th>상태</th></tr></thead><tbody>'+
+    (list.length?list.map(function(p){return '<tr data-place="'+p.id+'"><td>'+placeCell(p)+'</td><td>'+modeChip(p)+'</td><td>'+idxInline(avg(p))+'</td><td class="small muted">'+(avg(p)==null?'—':p.live?'방금 측정':'최근 하루 평균')+'</td><td class="n">'+p.dv.length+'</td><td class="n">'+(p.off?'<span style="color:var(--crit-ink)">'+on(p)+'</span>':on(p))+'</td><td class="small">'+(p.pin?'<span class="row" style="gap:5px">'+ic('pin','s')+'찍은 자리</span>':'<span class="muted">시·군·구 중심</span>')+'</td><td>'+stChip(p)+'</td></tr>';}).join(''):'<tr><td colspan="8"><div class="empty">이 지역에는 설치된 장소가 없습니다.</div></td></tr>')+
+    '</tbody></table></div></div>';
+  return html;
+}
+
+function vStock(){
+  var sk=stock();
+  var html='<div class="flow">'+
+    '<div><span>총판 발주</span><b>'+sk.order+'<small class="muted" style="font-size:13px;font-weight:600"> 대</small></b><em>최소 물량 '+(T('moq')?TERMS.moq+'대':M)+' 이상 · 공급사 명의 결제</em></div>'+
+    '<div><span>BP 공급</span><b>'+sk.toBP+'<small class="muted" style="font-size:13px;font-weight:600"> 대</small></b><em>BP 는 최소 물량 없음</em></div>'+
+    '<div><span>설치</span><b>'+sk.per.reduce(function(s,x){return s+x.inst;},0)+'<small class="muted" style="font-size:13px;font-weight:600"> 대</small></b><em>A · B · 선택 기간</em></div>'+
+    '<div><span>총판 남은 재고</span><b>'+sk.left+'<small class="muted" style="font-size:13px;font-weight:600"> 대</small></b><em>BP 재고는 아래</em></div></div>';
+  html+='<div class="card"><div class="hd"><h2>BP별 재고</h2><span class="note">공급 받은 기기 − 설치 − SP 영업용</span></div><div class="tw"><table><thead><tr><th>BP</th><th class="n">공급 받음</th><th class="n">설치</th><th class="n">SP 영업용</th><th class="n">BP 재고</th><th>공급 할인율</th><th class="n">공급 단가</th></tr></thead><tbody>'+
+    BPS.map(function(b,bi){var x=sk.per[bi],d=T('bpDisc')&&b.order?TERMS.bpDisc[bi]:null;return '<tr><td><b>'+esc(b.name)+'</b></td><td class="n">'+b.order+'</td><td class="n">'+x.inst+'</td><td class="n">'+x.free+'</td><td class="n">'+(b.order?(x.left<3?'<span class="chip warn">'+x.left+'</span>':x.left):'—')+'</td><td>'+(d==null?(b.order?M:'—'):'정가의 '+d+'% 할인')+'</td><td class="n">'+(d==null?(b.order?M:'—'):won(PRICE*(1-d/100)))+'</td></tr>';}).join('')+
+    '</tbody></table></div><p class="fine" style="margin-top:10px">BP 공급 할인율은 정가 '+won(PRICE)+'(부가세 포함) 기준으로 총판이 '+(T('bpRange')?TERMS.bpRange[0]+'~'+TERMS.bpRange[1]+'% 범위 안에서':'계약서 범위 안에서')+' 정합니다.</p></div>';
+  html+='<div class="card"><div class="hd"><h2>SP 영업용 기기</h2><span class="note">위촉 계약일부터 '+FREE_D+'일 무상 지원 · 공간주 매입 전에는 공급사 자산</span></div><div class="tw"><table><thead><tr><th>SP</th><th>소속</th><th>시리얼</th><th>무상 기간</th></tr></thead><tbody>'+
+    BPS.reduce(function(a,b){return a.concat(b.sps.filter(function(s){return s.free!=null;}).map(function(s,i){return {s:s,b:b,i:i};}));},[]).map(function(x,k){var l=FREE_D-x.s.free;return '<tr><td>'+x.s.n+' <span class="chip spb">SP</span></td><td class="small">'+esc(x.b.name)+'</td><td class="small muted">KW-WF-2026-00'+String(k+11)+'</td><td>'+(l>=0?(l<=5?'<span class="chip warn">D-'+l+'</span>':'<span class="muted">D-'+l+'</span>'):'<span class="chip">끝남 · '+(-l)+'일</span>')+'</td></tr>';}).join('')+
+    '</tbody></table></div><p class="fine" style="margin-top:10px">무상 기간이 끝난 뒤 반납 · 구매 · 연장 중 무엇으로 하는지는 계약서에 없습니다.</p></div>';
+  return html;
+}
+
+function vPartners(){
+  var html='<div class="grid g2">'+BPS.map(function(b,bi){var ps=P.filter(function(p){return p.bp===bi;}),ins=ps.filter(function(p){return p.st>=2;}),okn=ins.filter(meets).length,left=365-b.age;
+    return '<div class="card bpc"><div class="bph"><span class="av">'+esc(b.ab.slice(0,2))+'</span><div><b>'+esc(b.name)+'</b><div class="small muted">'+b.r+' · BP 계약 '+(b.st==='승인'?'<span style="color:var(--pass-ink)">승인</span> · 1년 · 만료 '+(left<=30?'<span style="color:var(--warn-ink)">D-'+left+'</span>':'D-'+left):'<span style="color:var(--warn-ink)">'+b.st+'</span>')+'</div></div><span class="chip bp" style="margin-left:auto">BP</span></div>'+
+      '<div class="stats"><div><b>'+ps.filter(function(p){return p.st===3;}).length+'</b><span>A 관리 (2년)</span></div><div><b>'+ps.filter(function(p){return p.st===4;}).length+'</b><span>B 매입</span></div><div><b>'+(ins.length?pct(okn,ins.length)+'%':'—')+'</b><span>기준 충족</span></div><div><b>'+(T('mgmt')&&b.order?TERMS.mgmt[bi]+'%':b.order?'<span class="masked" style="font-size:14px">계약서</span>':'—')+'</b><span>관리수수료 (연)</span></div></div>'+
+      '<div class="splist">'+(b.sps.length?b.sps.map(function(s){var sp=ps.filter(function(p){return p.sp===s.n;});return '<div><span class="av">'+s.n.slice(0,1)+'</span><span>'+s.n+' <span class="chip spb">SP</span>'+(s.st!=='승인'?' <span class="chip acc">'+s.st+'</span>':'')+'</span><span class="small muted">장소 '+sp.length+' · 기기 '+sp.reduce(function(a,p){return a+nDev(p);},0)+'</span><span class="small">'+(sp.filter(function(p){return p.lc>CYCLE||p.off||(p.st>=2&&!p.posts);}).length?'<span class="chip crit">확인 필요</span>':'')+'</span></div>';}).join(''):'<div style="display:block" class="small muted">아직 소속 SP 가 없습니다. 계약 서명 뒤 SP 를 위촉할 수 있습니다.</div>')+'</div></div>';}).join('')+'</div>';
+  html+='<div class="card fine"><p>총판대리점 ↔ BP(1년) · BP ↔ SP(위촉) 계약입니다. SP 영업수수료는 소속 BP 가 줍니다. SP 는 공간주에게 계약을 안내 · 확인하고 설치할 뿐 어떤 대금도 직접 받지 않습니다.</p><p><b>모집만으로 생기는 보상은 없습니다.</b> 보상은 실제 계약 · 설치 · 매입 · 가동 기록에서만 생깁니다.</p></div>';
+  return html;
+}
+
+/* 정산 — 계약서 v26: 총판 → 공급사(초도 발주) · BP → 총판(공급 대금 · 설치 지원비) · 총판 → BP(관리수수료) · BP → SP(5% · 10%) · 공간주 → 공급사(매입) */
+function ledger(){
+  var L=[], D=['11/30','11/29','11/28','11/27','11/26','11/25','11/22','11/20','11/18','11/14'];
+  var amt=function(f){return TERMS?f():null;};
+  L.push({d:'10/02',who:'총판 → 공급사',kind:'줌',ty:'초도 발주 대금',to:'공급사',u:ORDER,s:'지급',a:amt(function(){return ORDER*PRICE*(1-TERMS.dDisc/100);})});
+  BPS.forEach(function(b,bi){ if(!b.order) return;
+    L.push({d:D[(bi*3)%D.length],who:'BP → 총판',kind:'받음',ty:'BP 공급 대금',to:b.name,u:b.order,s:'지급',a:amt(function(){return b.order*PRICE*(1-TERMS.bpDisc[bi]/100);})});
+    L.push({d:'12/31 예정',who:'총판 → BP',kind:'줌',ty:'BP 관리수수료 (연)',to:b.name,u:P.filter(function(p){return p.bp===bi&&p.st===3;}).reduce(function(s,p){return s+p.dv.length;},0),s:'발생',a:null,note:'관리 대수에 따라 연 0~10% — 무엇의 %인지 계약서 확인 필요'}); });
+  P.forEach(function(p,i){ if(p.st<2) return; var dn=p.dv.length, d=D[i%D.length], b=bpOf(p);
+    if(p.sup) L.push({d:d,p:p,who:'BP → 총판',kind:'받음',ty:'설치 지원비',to:b.name,u:dn,s:p.st===2?'발생':'지급',a:amt(function(){return dn*TERMS.inst;}),note:'부가세 별도'});
+    L.push({d:d,p:p,who:'BP → SP',kind:'참고',ty:'SP 1단계 수수료',to:p.sp+' · SP',u:dn,s:!p.posts?'보류':p.st===2&&p.ins<10?'확정':'지급',a:amt(function(){return dn*PRICE*TERMS.sp1/100;}),note:!p.posts?'커뮤니티 등록 전':''});
+    if(p.st===4){ var w=p.acq.d<=WITHDRAW;
+      L.push({d:d,p:p,who:'공간주 → 공급사',kind:'참고',ty:'기기 매입 대금',to:'공급사',u:dn,s:w?'확정 대기':'지급',a:dn*PRICE,note:p.acq.pay});
+      L.push({d:d,p:p,who:'BP → SP',kind:'참고',ty:'SP 2단계 수수료',to:p.sp+' · SP',u:dn,s:w?'확정 대기':(p.acq.d>40?'지급':'확정'),a:amt(function(){return dn*PRICE*TERMS.sp2/100;})}); }
+  });
+  return L.sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:0;});
+}
+var payF='all';
+function vPayouts(){
+  var L=ledger(), kinds=['받음','줌','참고'];
+  var sum=function(k){var r=L.filter(function(x){return x.kind===k;});return {n:r.length,a:r.reduce(function(s,x){return s+(x.a||0);},0),has:r.some(function(x){return x.a!=null;})};};
+  var cards=[['받을 돈','받음','BP 공급 대금 · 설치 지원비'],['줄 돈','줌','초도 발주 · BP 관리수수료'],['산하 수수료 (BP → SP)','참고','SP 1단계 · 2단계'],['매입 대금 (공간주 → 공급사)','참고','공급사 명의 · 카드 / 계좌 입금']];
+  var html='<div class="flow">'+cards.map(function(c,i){var r=L.filter(function(x){return x.kind===c[1]&&(i<2||(i===2?x.who==='BP → SP':x.who==='공간주 → 공급사'));}),a=r.reduce(function(s,x){return s+(x.a||0);},0),has=r.some(function(x){return x.a!=null;});
+    return '<div><span>'+c[0]+'</span><b style="font-size:20px">'+(has?won(a):r.length+'건')+'</b><em>'+c[2]+(has?' · '+r.length+'건':'')+'</em></div>';}).join('')+'</div>';
+  var rows=L.filter(function(x){return (payF==='all'||x.kind===payF||x.s===payF)&&(!x.p||match(x.p));});
+  var cl={'발생':'','보류':'warn','확정 대기':'warn','확정':'acc','지급':'pass'};
+  html+='<div class="card"><div class="hd"><h2>정산 내역</h2><span class="note">누가 누구에게 · 무엇을 · 어느 단계인지</span><button class="r btn sm" type="button" data-toast="CSV 내려받기 — 시안이라 파일을 만들지 않습니다">CSV</button></div>'+
+    '<div class="seg" style="margin-bottom:12px"><button type="button" data-pay="all" aria-pressed="'+(payF==='all')+'">전체 '+L.length+'</button>'+kinds.map(function(k){return '<button type="button" data-pay="'+k+'" aria-pressed="'+(payF===k)+'">'+(k==='참고'?'산하 · 매입':k==='받음'?'받을 돈':'줄 돈')+' '+L.filter(function(x){return x.kind===k;}).length+'</button>';}).join('')+'<button type="button" data-pay="보류" aria-pressed="'+(payF==='보류')+'">보류 '+L.filter(function(x){return x.s==='보류';}).length+'</button></div>'+
+    '<div class="tw"><table><thead><tr><th>날짜</th><th>흐름</th><th>종류</th><th>장소 · 대상</th><th class="n">기기</th><th class="n">금액</th><th>단계</th></tr></thead><tbody>'+
+    rows.map(function(x){return '<tr'+(x.p?' data-place="'+x.p.id+'"':'')+'><td class="small muted">'+x.d+'</td><td><span class="chip '+(x.kind==='받음'?'pass':x.kind==='줌'?'crit':'')+'">'+x.who+'</span></td><td>'+x.ty+(x.note?'<div class="small muted">'+esc(x.note)+'</div>':'')+'</td><td><span class="pname">'+esc(x.p?x.p.n:x.to)+(x.p?'<small>'+esc(x.to)+'</small>':'')+'</span></td><td class="n">'+x.u+'</td><td class="n">'+(x.a!=null?won(x.a):'<span class="masked">₩ ••••</span>')+'</td><td><span class="chip '+cl[x.s]+'">'+x.s+'</span></td></tr>';}).join('')+
+    '</tbody></table></div></div>';
+  html+='<div class="grid g2"><div class="card"><div class="hd"><h2>기기 매입(B) 결제 확인</h2><span class="note">공급사 명의 계좌 입금 또는 카드만 · 가상자산 안 받음</span></div>'+
+    '<div class="tw"><table><thead><tr><th>장소</th><th>결제</th><th>청약 철회 ('+WITHDRAW+'일)</th></tr></thead><tbody>'+
+    P.filter(function(p){return p.st===4;}).sort(function(a,b){return a.acq.d-b.acq.d;}).map(function(p){var left=WITHDRAW-p.acq.d;
+      return '<tr data-place="'+p.id+'"><td><span class="pname">'+esc(p.n)+'<small>'+p.dv.length+'대 · '+won(p.dv.length*PRICE)+' · '+esc(bpOf(p).ab)+' BP</small></span></td><td class="small">'+p.acq.pay+' · '+p.acq.d+'일 전</td><td>'+(left>=0?'<span class="chip warn">D-'+left+'</span>':'<span class="chip pass">지남 · 확정</span>')+'</td></tr>';}).join('')+
+    '</tbody></table></div><p class="fine" style="margin-top:10px">완납일부터 공간주가 하루 '+HOST_B+' WLBN/대 전액을 받습니다. SP 2단계 수수료는 시안에서 철회 기간이 지난 뒤 확정으로 봅니다(계약서는 「대금 납부 완료 시」).</p></div>'+
+    '<div class="card"><div class="hd"><h2>수수료 · 지원비 기준</h2></div><div class="fine">'+
+    '<p><b>SP 1단계</b> — 신규 공간주 계약 · 설치 · 커뮤니티 등록을 마치면 판매가의 '+(T('sp1')?TERMS.sp1+'%':M)+' (BP 가 지급)</p>'+
+    '<p><b>SP 2단계</b> — 공간주가 기기를 매입(B)하고 공급사 명의로 완납하면 판매가의 '+(T('sp2')?TERMS.sp2+'%':M)+' 추가 · A 를 고르면 없음</p>'+
+    '<p><b>설치 지원비</b> — BP 요청으로 총판이 설치하면 대당 '+(T('inst')?won(TERMS.inst):M)+' (부가세 별도, BP 가 총판에)</p>'+
+    '<p><b>BP 관리수수료</b> — 관리 대수에 따라 연 '+(T('mgmtRange')?TERMS.mgmtRange[0]+'~'+TERMS.mgmtRange[1]+'%':M)+' (총판이 BP 에)</p>'+
+    '<p style="margin-top:10px">'+(TERMS?'금액은 정가 '+won(PRICE)+' 기준 계산 — 실제 판매가 · 협의가로 달라집니다.':'파트너 요율 · 금액은 이 시안에 넣지 않았습니다(내부판에만).')+'</p></div></div></div>';
+  return html;
+}
+
+function vWlbn(){
+  var ps=P.filter(function(p){return p.st>=2&&match(p);});
+  var tot={host:0,bp:0,dist:0,known:true}; ps.forEach(function(p){var s=share(p);if(s.host)tot.host+=s.host;if(s.bp==null||s.dist==null)tot.known=false;else{tot.bp+=s.bp;tot.dist+=s.dist;}});
+  var col={host:'var(--c1)',bp:'var(--c2)',dist:'var(--c3)'};
+  var html='<div class="kpis lead4">'+'<div class="kpi star"><div class="l">합계 · 어제 하루</div><div class="v">'+fmt(ps.reduce(function(s,p){return s+on(p)*TOTAL;},0))+'<small>WLBN</small></div><div class="s">접속 기기 × '+TOTAL+'</div></div>'+
+    [['공간주','host'],['BP','bp'],['총판','dist']].map(function(x){var v=x[1]==='host'||tot.known?fmt(tot[x[1]]):null;return '<div class="kpi"><div class="l"><i class="sw" style="background:'+col[x[1]]+'"></i>'+x[0]+'</div><div class="v">'+(v==null?'<span class="masked" style="font-size:20px">계약서</span>':v+'<small>WLBN</small>')+'</div><div class="s">어제 하루 · 접속 기기 기준</div></div>';}).join('')+'</div>';
+  html+='<div class="card"><div class="hd"><h2>장소별 하루 몫</h2><span class="note">정상 가동 기기 한 대 하루 '+TOTAL+' WLBN</span></div>'+
+    '<div class="legend" style="margin-bottom:10px"><span><i class="sw" style="background:'+col.host+'"></i>공간주</span><span><i class="sw" style="background:'+col.bp+'"></i>BP</span><span><i class="sw" style="background:'+col.dist+'"></i>총판</span><span><i class="sw" style="background:var(--line-2)"></i>계약서 기준(가림)</span></div>'+
+    '<div class="tw"><table><thead><tr><th>장소</th><th>방식</th><th class="n">접속 기기</th><th class="n">공간주</th><th class="n">BP</th><th class="n">총판</th><th>나누기</th><th>공간주 계정</th></tr></thead><tbody>'+
+    ps.sort(function(a,b){return a.st-b.st;}).map(function(p){var s=share(p),o=on(p),tt=o*TOTAL||1;
+      var seg=[['host',s.host],['bp',s.bp],['dist',s.dist]], known=s.bp!=null&&s.dist!=null;
+      var bar=known?seg.map(function(x){return x[1]?'<i style="width:'+(x[1]/tt*100)+'%;background:'+col[x[0]]+'"></i>':'';}).join(''):(s.host?'<i style="width:'+(s.host/tt*100)+'%;background:'+col.host+'"></i>':'')+(s.rest?'<i style="width:'+(s.rest/tt*100)+'%;background:var(--line-2)"></i>':'');
+      var cell=function(v,h){return v==null?(h?'<span class="small muted">BP 와 협의</span>':M):v===0?'<span class="faint">0</span>':v;};
+      return '<tr data-place="'+p.id+'"><td>'+placeCell(p)+'</td><td>'+modeChip(p)+'</td><td class="n">'+o+' / '+p.dv.length+'</td><td class="n">'+cell(s.host,1)+'</td><td class="n">'+cell(s.bp)+'</td><td class="n">'+cell(s.dist)+'</td><td>'+(o?'<span class="split" style="width:130px">'+bar+'</span>':'<span class="faint small">접속 기기 없음</span>')+'</td><td>'+(p.own?'<span class="chip pass">연결됨</span>':'<span class="chip warn">연결 안 됨</span>')+'</td></tr>';}).join('')+
+    '</tbody></table></div></div>';
+  html+='<div class="card fine"><p><b>선택 기간(1개월차)</b> — 공간주 하루 '+HOST_M1+' WLBN/대, 나머지는 '+(T('wD')?'총판 '+TERMS.wD:'총판(계약서 기준)')+'. <b>A 공간 제공</b> — 2년 동안 '+(T('wD')?'총판 '+TERMS.wD+' · BP '+TERMS.wB:'총판 · BP 가 계약서 기준으로')+' 받고, 공간주 몫은 담당 BP 와 따로 협의합니다. <b>B 기기 매입</b> — 완납일부터 공간주가 '+HOST_B+' WLBN/대 전액.</p><p>접속이 끊긴 기기는 몫을 계산하지 않습니다. 받은 양은 수량(WLBN)으로만 보여 주며 원화로 바꿔 적지 않습니다. <b>WLBN 가격이나 수익은 약속하지 않습니다. 보상의 지급량과 가치는 보장되지 않습니다.</b></p></div>';
+  return html;
+}
+
+function vLog(){
+  var rows=LOG.filter(function(l){var s=q();return !s||l.join(' ').indexOf(s)>=0;});
+  return '<div class="card"><div class="hd"><h2>최근 변경</h2><span class="note">지우거나 고칠 수 없고, 고치면 새 기록이 남습니다</span></div><ul class="log">'+
+    rows.map(function(l){var p=P.filter(function(x){return x.n===l[1];})[0];return '<li><time>'+l[0]+'</time><div><b>'+esc(l[1])+'</b> — '+esc(l[2])+'<div class="small muted">'+esc(l[3])+(p?' · <a href="#log" data-place="'+p.id+'">장소 열기</a>':'')+'</div></div></li>';}).join('')+'</ul></div>';
+}
+
+/* ───── 장소 상세 ───── */
+function metrics(v,seed){
+  if(v==null) return null;
+  var r=function(a,b,k){var x=Math.sin((seed+1)*12.9898+k*78.233)*43758.5453;x=x-Math.floor(x);return Math.round(a+(b-a)*x);};
+  var bad=(99-v);
+  return [['미세먼지',r(8,16,1)+bad,'µg/m³',bad<8?'good':bad<20?'ok':'bad'],['초미세먼지',r(5,12,2)+Math.round(bad*.7),'µg/m³',bad<8?'good':bad<20?'ok':'bad'],['이산화탄소',r(420,520,3)+bad*18,'ppm',bad<6?'good':bad<18?'ok':'bad'],
+    ['온도',(r(190,235,4)/10).toFixed(1),'°C','good'],['습도',r(35,52,5),'%','ok'],['VOC',r(80,160,6)+bad*6,'ppb',bad<8?'good':'ok']];
+}
+function contractRows(p){
+  if(p.st===2) return '<dt>방식</dt><dd>선택 기간 · 설치 '+p.ins+'일째 — <b>A/B 선택 D-'+Math.max(0,CHOOSE-p.ins)+'</b> (고르지 않으면 A)</dd><dt>기기 소유</dt><dd>공급사</dd>';
+  if(p.st===3) return '<dt>방식</dt><dd>A 공간 제공 · 2년 유지 · 남은 '+keepLeft(p)+'개월 · 끝나면 반납</dd><dt>중도 반납</dt><dd>'+(p.ins<=30?'설치 30일 안 — 면제':won(retFee(p))+' <span class="small muted">(5만 원 + 5만 원 × '+keepLeft(p)+' ÷ 24)</span>')+(p.ret?' · <span style="color:var(--crit-ink)">요청 접수</span>':'')+'</dd><dt>기기 소유</dt><dd>공급사 · 계약 중 언제든 B 로 전환 가능</dd>';
+  if(p.st===4) return '<dt>방식</dt><dd>B 기기 매입 · '+won(p.dv.length*PRICE)+' (정가 기준)</dd><dt>결제</dt><dd>'+p.acq.pay+' · 공급사 명의 · '+p.acq.d+'일 전 · '+(p.acq.d<=WITHDRAW?'<span style="color:var(--warn-ink)">청약 철회 D-'+(WITHDRAW-p.acq.d)+'</span>':'철회 기간 지남')+'</dd><dt>기기 소유</dt><dd>공간주 · 품질 보증 12개월</dd>';
+  return '<dt>방식</dt><dd>설치 뒤 '+CHOOSE+'일 안에 A/B 선택</dd>';
+}
+function openPlace(id){
+  var p=P[id]; if(!p) return; var b=bpOf(p), a=avg(p), bd=band(a), s=share(p);
+  var h='<div class="dr-top">'+stChip(p)+modeChip(p)+'<span class="chip">'+esc(p.k)+'</span><button class="ib x" type="button" data-close aria-label="닫기">'+ic('x')+'</button></div>';
+  h+='<div><h2>'+esc(p.n)+'</h2><div class="addr">'+esc(p.r+' '+p.g)+(p.in?' · '+esc(p.in):'')+'</div><div class="pin" style="margin-top:4px">'+ic('pin','s')+(p.pin?'지도 점 = 담당자가 찍은 매장 자리':'지도의 점은 시·군·구 중심의 대략 위치입니다 — 매장 자리를 찍어 주세요')+'</div></div>';
+  if(p.st>=2){
+    h+='<div class="ipanel" style="--band:'+bd.c+'"><div><div class="lab">실내 공기 종합 지수 (기기 '+p.dv.length+'대 평균)</div><div class="big">'+(a==null?'—':a)+'</div></div><div class="r"><b>'+bd.t+'</b><span class="small muted">'+(a==null?'아직 측정 기록 없음':p.live?'방금 측정':'최근 하루 평균')+'</span></div></div>';
+    h+='<div class="row" style="justify-content:space-between"><b>기기별 지금 값</b><span class="small muted">기기 '+p.dv.length+'대 · 벽면 고정 '+p.wall+'대</span></div>';
+    p.dv.forEach(function(v,i){var offline=i>=on(p), m=offline?null:metrics(v,id*7+i);
+      h+='<div class="dev"><div class="dh"><b>기기 '+(i+1)+'</b>'+(offline?'<span class="dot" style="background:var(--vbad)"></span><span class="small" style="color:var(--crit-ink)">접속 끊김</span>':'<span class="dot" style="background:var(--ok)"></span><span class="small muted">접속 중</span>')+(offline?'':idxPill(v))+'</div>'+
+        (m?'<div class="mx">'+m.map(function(x){return '<div style="--band:var(--'+x[3]+')"><span>'+x[0]+'</span><b>'+x[1]+'<small>'+x[2]+'</small></b></div>';}).join('')+'</div>':'<div class="small muted">'+(offline?'마지막 데이터 26시간 전 · 전원과 와이파이를 확인하세요':'아직 측정값이 들어오지 않았습니다')+'</div>')+'</div>';});
+    h+='<div class="card" style="padding:16px"><div class="hd" style="margin-bottom:6px"><h2 style="font-size:15px">설치 기준 점검</h2><span class="note">'+(p.lc==null?'첫 점검 전':'최근 '+p.lc+'일 전 · 다음 '+(due(p)<0?(-due(p))+'일 지남':'D-'+due(p)))+'</span></div><div class="cklist">'+
+      CHECK.map(function(c,i){var x=p.lc==null?'o':(p.fail.indexOf(i)>=0||(i===3&&p.off)||(i===6&&!p.posts))?'x':'y';return '<div><span class="ck"><i class="'+x+'">'+(x==='y'?'✓':x==='x'?'!':'')+'</i></span>'+c+'<span class="st small '+(x==='x'?'':'muted')+'" style="'+(x==='x'?'color:var(--crit-ink)':'')+'">'+(x==='y'?'통과':x==='x'?'미달':'—')+'</span></div>';}).join('')+
+      '<div><span class="ck"><i class="'+(wallOk(p)?'y':'x')+'">'+(wallOk(p)?'✓':'!')+'</i></span>벽면 고정 '+WALL+'~70%<span class="st small muted">'+p.wall+'/'+p.dv.length+'대</span></div></div></div>';
+  } else {
+    h+='<div class="card" style="padding:16px"><div class="small muted">'+(p.st===0?'영업 중 · 선점 '+(HOLD-p.hold>0?'D-'+(HOLD-p.hold):'끝남')+' · 예정 '+p.plan+'대':'계약 등록됨 · '+p.plan+'대 · '+(p.sign?'공간주 서명 대기':'설치 일정 잡기'))+'</div></div>';
+  }
+  h+='<div class="card" style="padding:16px"><div class="hd" style="margin-bottom:10px"><h2 style="font-size:15px">담당 · 계약</h2></div><div class="steps" aria-label="단계 '+STAGES[p.st]+'">'+STAGES.map(function(_,i){return '<i class="'+(i<=p.st&&!(p.st===4&&i===3)?'on':'')+'"></i>';}).join('')+'</div><div class="small muted" style="margin:6px 0 12px">'+STAGES.map(function(x,i){return i===p.st?'<b style="color:var(--ink)">'+x+'</b>':x;}).join(' → ')+'</div>'+
+    '<dl class="kv"><dt>BP</dt><dd>'+esc(b.name)+'</dd><dt>SP</dt><dd>'+esc(p.sp)+'</dd><dt>영업 채널</dt><dd>'+p.ch+' · '+CH[p.ch]+'</dd>'+contractRows(p)+
+    (p.sup?'<dt>설치 지원</dt><dd>총판 설치 · 지원비 BP 청구</dd>':'')+
+    (s?'<dt>하루 WLBN</dt><dd>공간주 '+(s.host==null?'BP 와 협의':s.host)+' · BP '+(s.bp==null?M:s.bp)+' · 총판 '+(s.dist==null?M:s.dist)+' <span class="small muted">(접속 '+on(p)+'대)</span></dd>':'')+
+    '<dt>공간주 계정</dt><dd>'+(p.own?'웰비안즈 계정 연결됨':'<span style="color:var(--warn-ink)">연결 안 됨</span>')+'</dd><dt>커뮤니티</dt><dd>'+(p.posts?'연결된 설치 · 점검 글 '+p.posts+'개':'<span style="color:var(--warn-ink)">등록 전 — SP 1단계 수수료 보류</span>')+'</dd></dl></div>';
+  h+='<div class="row"><button class="btn pri" type="button" data-toast="점검 기록 창이 열립니다 — 시안이라 저장하지 않습니다">'+ic('check','s')+'점검 기록 남기기</button><button class="btn" type="button" data-toast="지도에서 매장 자리를 찍습니다 — 시안이라 저장하지 않습니다">'+ic('pin','s')+'매장 자리 찍기</button><button class="btn" type="button" data-toast="담당 변경은 운영 기록에 남습니다 — 시안이라 저장하지 않습니다">'+ic('users','s')+'담당 변경</button></div>';
+  var d=document.getElementById('drawer'); d.innerHTML=h; d.classList.add('on'); d.setAttribute('aria-hidden','false'); document.getElementById('scrim').classList.add('on');
+  lastFocus=document.activeElement; d.querySelector('[data-close]').focus();
+}
+var lastFocus=null;
+function closePlace(){var d=document.getElementById('drawer');if(!d.classList.contains('on'))return;d.classList.remove('on');d.setAttribute('aria-hidden','true');document.getElementById('scrim').classList.remove('on');if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+
+/* ───── 그리기 · 이벤트 ───── */
+var R={home:vHome,places:vPlaces,checks:vChecks,map:vMap,stock:vStock,partners:vPartners,payouts:vPayouts,wlbn:vWlbn,log:vLog};
+function cur(){var h=location.hash.slice(1);return R[h]?h:'home';}
+function render(){var c=cur(),v=VIEWS.filter(function(x){return x.id===c;})[0];
+  document.getElementById('nav').innerHTML=navHTML(c);
+  document.getElementById('title').textContent=v.t; document.getElementById('subtitle').textContent=v.sub;
+  document.getElementById('view').innerHTML=R[c]();
+  document.title=(c==='home'?'':v.t+' · ')+'Wellbians 총판 콘솔';
+}
+var tt;
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on');},2400);}
+if(TERMS){var dr=document.querySelector('.draft');dr.textContent='내부판 · 계약 요율 포함';dr.style.background='var(--crit-bg)';dr.style.color='var(--crit-ink)';}
+window.addEventListener('hashchange',function(){closePlace();render();window.scrollTo(0,0);});
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-place],[data-close],[data-toast],[data-stage],[data-region],[data-ch],[data-ck],[data-pay]'); if(!el) return;
+  if(el.hasAttribute('data-toast')){e.stopPropagation();toast(el.getAttribute('data-toast'));return;}
+  if(el.hasAttribute('data-close')){closePlace();return;}
+  if(el.hasAttribute('data-place')){e.preventDefault();openPlace(+el.getAttribute('data-place'));return;}
+  if(el.hasAttribute('data-stage')){stageF=+el.getAttribute('data-stage');location.hash='places';return;}
+  if(el.hasAttribute('data-region')){var r=el.getAttribute('data-region');selR=(r&&selR!==r)?r:null;if(cur()!=='map'){location.hash='map';}else render();return;}
+  if(el.hasAttribute('data-ch')){chF=el.getAttribute('data-ch')||null;render();return;}
+  if(el.hasAttribute('data-ck')){ckF=el.getAttribute('data-ck');render();return;}
+  if(el.hasAttribute('data-pay')){payF=el.getAttribute('data-pay');render();return;}
+});
+document.addEventListener('change',function(e){if(e.target.id==='bpf'){bpF=+e.target.value;render();}});
+document.getElementById('scrim').addEventListener('click',closePlace);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePlace();});
+var qt; document.getElementById('q').addEventListener('input',function(){clearTimeout(qt);qt=setTimeout(function(){if(cur()==='home'&&q())location.hash='places';else render();},160);});
+document.getElementById('theme').addEventListener('click',function(){var r=document.documentElement,dark=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);r.setAttribute('data-theme',dark?'light':'dark');try{localStorage.setItem('dc-theme',r.getAttribute('data-theme'));}catch(_){}});
+try{var th=localStorage.getItem('dc-theme');if(th)document.documentElement.setAttribute('data-theme',th);}catch(_){}
+render();
+})();
+</script>
+</body>
+</html>

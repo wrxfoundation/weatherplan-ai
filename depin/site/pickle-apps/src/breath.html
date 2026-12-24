@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>구름 호흡 타이머</title>
+<style>
+:root{--bg:#cfe4f4;--ink:#17354f;--mu:#42617a;--sf:rgba(255,255,255,.62);--ln:#a9c8de;--ac:#17354f;--on:#fff;color-scheme:light}
+/*base.css*/
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:#dfe9f2 url({{img:breath:900:56}}) center bottom/cover}.app{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;gap:16px}
+.sky{flex:1;min-height:300px;display:grid;place-items:center;position:relative}
+.cl{width:min(96vw,440px);margin:0 -20px;transform:scale(.5);transition:transform ease-in-out;filter:drop-shadow(0 26px 24px rgba(70,90,140,.2))}
+.wd{position:absolute;text-align:center;pointer-events:none;padding-top:10px;text-shadow:0 0 16px #fff,0 0 6px #fff}.wd b{display:block;font-size:25px;letter-spacing:-.02em}.wd span{font-size:17px;color:var(--mu);font-weight:600}
+.dots{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}.dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.8)}.dots i.on{background:#e8a90c}
+.box{background:rgba(255,253,250,.86);border-radius:26px;padding:20px 18px;margin:0 -6px;display:grid;gap:16px}.box .chip{background:#e6edf3}.box .chip[aria-checked=true]{background:var(--ink)}
+</style>
+</head>
+<body>
+<main class="app">
+  <div><h1>구름을 따라 숨을 쉬어요</h1><p class="mu" id="sub">구름이 커지면 들이쉬고, 작아지면 내쉬어요</p></div>
+  <div class="sky"><img class="cl" id="cl" src="{{img:cloud1:760:70}}" alt=""><div class="wd" aria-live="polite"><b id="w">준비됐나요</b><span id="n" class="num"></span></div></div>
+  <div class="box"><div class="st" id="set"><div class="st" style="gap:8px"><h3>숨의 길이</h3><div id="pt"></div></div><div class="st" style="gap:8px"><h3>시간</h3><div id="mn"></div></div></div>
+  <button class="btn" id="go" type="button">시작하기</button>
+  <div class="st" style="gap:8px"><p class="sm mu" id="rec" style="text-align:center"></p><div class="dots" id="dots" aria-hidden="true"></div></div>
+  <p class="sm mu">숨이 차거나 어지러우면 바로 멈추고 평소처럼 쉬세요. 쉬어 가는 놀이이고 치료가 아니에요.</p></div>
+</main>
+<script>
+/*js:base.js*/
+/*js:track.js*/
+var WI=Track('{{snd:breath-wind}}');
+var PT={a:['가볍게 4 · 6',[4,0,6,0]],b:['네모 4 · 4 · 4 · 4',[4,4,4,4]],c:['길게 5 · 2 · 7',[5,2,7,0]]},WD=['들이쉬고','잠깐 멈추고','내쉬고','비워 두고'];
+var p='a',m=2,on=false,tm=[],end=0;
+chips($('#pt'),Object.keys(PT).map(function(k){return[k,PT[k][0]]}),'a',function(v){p=v});chips($('#mn'),[[1,'1분'],[2,'2분'],[3,'3분'],[5,'5분']],2,function(v){m=v});
+function key(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function rec(){var r=store.get('breath',{}),d=new Date(),b=$('#dots'),n=0,s=0;b.textContent='';for(var i=13;i>=0;i--){var q=new Date(d);q.setDate(d.getDate()-i);var h=r[key(q)];b.appendChild(el('i',h?'on':''));if(h)n++}var t=new Date(d);if(!r[key(t)])t.setDate(t.getDate()-1);while(r[key(t)]){s++;t.setDate(t.getDate()-1)}$('#rec').textContent=n?(s>1?s+'일 이어서 쉬었어요. ':'')+'지난 2주 동안 '+n+'일':'끝까지 하면 여기에 하루가 표시돼요'}
+function later(f,s){tm.push(setTimeout(f,s*1000))}
+function phase(i){if(!on)return;var T=PT[p][1];if(i===0&&Date.now()>=end){done();return}if(!T[i]){phase((i+1)%4);return}
+ $('#w').textContent=WD[i];var c=$('#cl');if(i===0||i===2){c.style.transitionDuration=T[i]+'s';c.style.transform='scale('+(i?.5:1)+')';WI.to(i?.4:1,T[i])}
+ for(var k=0;k<T[i];k++)(function(k){later(function(){$('#n').textContent=T[i]-k;if(!k)buzz(12)},k)})(k);later(function(){phase((i+1)%4)},T[i])}
+function clear(){tm.forEach(clearTimeout);tm=[]}
+function start(){on=true;$('#set').hidden=true;$('#go').textContent='그만하기';$('#go').classList.add('s');end=Date.now()+m*6e4;WI.start();WI.to(.4,.3);$('#w').textContent='숨을 다 내쉬고';$('#n').textContent='';later(function(){phase(0)},2.2);try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(function(l){start.l=l}).catch(function(){})}catch(e){}}
+function stop(){on=false;clear();WI.stop(1.5);var c=$('#cl');c.style.transitionDuration='1s';c.style.transform='scale(.5)';$('#set').hidden=false;$('#go').textContent='시작하기';$('#go').classList.remove('s');$('#n').textContent='';if(start.l){start.l.release().catch(function(){});start.l=null}}
+function done(){stop();var r=store.get('breath',{});r[key(new Date())]=1;store.set('breath',r);rec();$('#w').textContent='잘 쉬었어요';buzz([20,60,20])}
+$('#go').onclick=function(){if(on){stop();$('#w').textContent='준비됐나요'}else start()};rec();
+</script>
+</body>
+</html>

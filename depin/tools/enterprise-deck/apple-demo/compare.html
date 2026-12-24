@@ -1,0 +1,126 @@
+<title>제안서 애플 시안</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 한 열 읽기 흐름: 장마다 「지금 | 적용 시안」 두 그림 → 바꾼 것(근거 쪽수) · 끝에 옮길 원칙과 하지 않을 것 */
+:root{
+  --bg:#F5F5F7; --card:#FFFFFF; --ink:#1D1D1F; --muted:#5E5E63; --line:#D2D2D7; --accent:#2F45D0; --chip:#E8EBFB;
+  --sans:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#111113;--card:#1C1C1F;--ink:#F2F2F4;--muted:#A6A6AD;--line:#3A3A40;--accent:#8C9BFF;--chip:#252A4A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111113;--card:#1C1C1F;--ink:#F2F2F4;--muted:#A6A6AD;--line:#3A3A40;--accent:#8C9BFF;--chip:#252A4A;color-scheme:dark}
+@font-face{font-family:Pretendard;src:url(PretendardVariable.woff2) format('woff2');font-weight:45 920;font-display:swap}
+html,body{background:var(--bg);color:var(--ink)}
+body{font-family:var(--sans);word-break:keep-all;overflow-wrap:break-word;line-height:1.55;padding-block:48px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto;display:grid;gap:56px}
+p,h1,h2,h3,ul{margin:0}
+.ey{font-size:15px;font-weight:600;color:var(--accent)}
+h1{font-size:clamp(34px,5vw,56px);font-weight:700;letter-spacing:-.035em;line-height:1.08;margin:10px 0 16px;text-wrap:balance}
+.lede{font-size:clamp(16px,1.6vw,19px);color:var(--muted);max-width:70ch}
+.lede b{color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.meta span{font-size:13px;font-weight:600;background:var(--chip);color:var(--accent);border-radius:999px;padding:5px 12px}
+section{display:grid;gap:18px}
+h2{font-size:clamp(24px,2.6vw,32px);font-weight:700;letter-spacing:-.03em;line-height:1.2}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+figure{margin:0;display:grid;gap:8px;min-width:0}
+figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#fff}
+figcaption{font-size:13px;font-weight:600;color:var(--muted)}
+figcaption.new{color:var(--accent)}
+.changes{background:var(--card);border-radius:20px;padding:22px 26px;display:grid;gap:14px}
+.changes li{list-style:none;display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:baseline;padding-top:14px;border-top:1px solid var(--line)}
+.changes li:first-child{border-top:0;padding-top:0}
+.changes b{font-size:17px;letter-spacing:-.01em}
+.changes span{font-size:15px;color:var(--muted);grid-column:1/2}
+.changes code{grid-column:2/3;grid-row:1/3;font-family:var(--sans);font-size:12.5px;font-weight:600;color:var(--muted);background:var(--bg);border-radius:6px;padding:3px 8px;white-space:nowrap;align-self:start}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{background:var(--card);border-radius:20px;padding:24px 26px;display:grid;gap:12px;align-content:start;min-width:0}
+.box h3{font-size:19px;font-weight:700;letter-spacing:-.02em}
+.box ul{padding-left:0;display:grid;gap:10px}
+.box li{list-style:none;font-size:15.5px;color:var(--muted);padding-left:16px;position:relative}
+.box li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.box.no li::before{background:var(--muted)}
+.box li b{color:var(--ink);font-weight:600}
+.swatch{display:flex;flex-wrap:wrap;gap:8px}
+.swatch span{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.swatch i{width:18px;height:18px;border-radius:5px;border:1px solid var(--line);display:inline-block}
+.foot{font-size:13px;color:var(--muted)}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+@media (max-width:760px){.pair,.two{grid-template-columns:1fr}.changes li{grid-template-columns:1fr}.changes code{grid-column:1;grid-row:auto;justify-self:start}}
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="ey">기업 제휴 소개서 · 디자인 시안</p>
+    <h1>애플 디자인 원칙을 우리 소개서에 얹으면</h1>
+    <p class="lede">공유해 주신 <a href="https://github.com/dickwu/apple-design-skill">apple-design-skill</a>은 애플 디자인 가이드(HIG) 원문 123쪽과 검토 절차를 묶은 것입니다. 앱 화면용이지만, 원칙과 기초(글자 · 색 · 배치 · 브랜드)는 문서와 슬라이드에도 그대로 씁니다. 지금 소개서 세 장을 그 기준으로 다시 짜 보았습니다. <b>내용과 숫자는 같고, 모양만 바꿨습니다.</b></p>
+    <div class="meta"><span>표지</span><span>02 이미 일상</span><span>같은 구조 표</span><span>근거 = HIG 쪽 이름</span></div>
+  </header>
+
+  <section>
+    <h2>표지 · 한 문장과 실물 하나</h2>
+    <div class="pair">
+      <figure><img src="before-cover.jpg" alt="지금 표지: 남색 그림 배경 위에 제목 두 줄과 설명"><figcaption>지금</figcaption></figure>
+      <figure><img src="after-cover.jpg" alt="시안 표지: 흰 바탕에 큰 제목 세 줄, 오른쪽에 측정기 실물 사진"><figcaption class="new">애플 원칙 적용 시안</figcaption></figure>
+    </div>
+    <ul class="changes">
+      <li><b>큰 글자 한 덩어리와 여백</b><span>제목을 112px 세 줄로 키우고 나머지는 줄였습니다. 굵기 · 크기 · 색 세 가지로만 위계를 만듭니다.</span><code>typography › Conveying hierarchy</code></li>
+      <li><b>AI 그림 대신 실물 사진</b><span>제품이 무엇인지 첫 장에서 바로 보이게. 측정기 사진은 판매 사이트의 실물이고 AI 그림이 아닙니다.</span><code>design-principles › Purpose</code></li>
+      <li><b>브랜드 색은 한 곳만</b><span>제목 끝의 파란 기운 하나로 끝냅니다. 남색 배경 · 띠를 걷어냈습니다.</span><code>branding › Best practices</code></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>02 이미 일상 · 숫자가 주인공인 벤토 칸</h2>
+    <div class="pair">
+      <figure><img src="before-everyday.jpg" alt="지금 이미 일상 장: 같은 크기 카드 여섯 칸"><figcaption>지금</figcaption></figure>
+      <figure><img src="after-everyday.jpg" alt="시안: 큰 숫자 350만 명 칸과 166만 세대, 42% 칸, 마지막 파란 칸 실내 공기도 같은 방식"><figcaption class="new">애플 원칙 적용 시안</figcaption></figure>
+    </div>
+    <ul class="changes">
+      <li><b>숫자를 크게, 설명은 한 줄</b><span>350만 · 166만 · +42%가 먼저 읽히고, 설명은 그 아래 한 줄입니다. 같은 크기 카드 여섯 개를 크기가 다른 다섯 칸으로.</span><code>charting-data › Best practices</code></li>
+      <li><b>테두리 대신 여백으로 묶기</b><span>카드 테두리 · 그림자를 없애고 회색 바탕 위 흰 칸과 간격만으로 묶었습니다.</span><code>layout › Visual hierarchy</code></li>
+      <li><b>결론 칸 하나만 색</b><span>「실내 공기도, 같은 방식.」 한 칸에만 브랜드 색. 강조는 배경 한 곳에만 주고 여러 곳에 칠하지 않습니다.</span><code>liquid-glass › Color on glass</code></li>
+      <li><b>짧게 말하기</b><span>카드 문장을 「걸으면 포인트」 「덜 쓰면 요금에서 차감」처럼 이름표 길이로 줄였습니다.</span><code>design-principles › Simplicity</code></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>같은 구조 · 표를 비교 열로</h2>
+    <div class="pair">
+      <figure><img src="before-same.jpg" alt="지금 같은 구조 장: 다섯 열 표와 오른쪽 장식 그림"><figcaption>지금</figcaption></figure>
+      <figure><img src="after-same.jpg" alt="시안: 걸음 · 운전 · 전기 · 실내 공기 네 열을 아이콘과 가는 구분선으로 비교, 실내 공기 열만 흰 칸"><figcaption class="new">애플 원칙 적용 시안</figcaption></figure>
+    </div>
+    <ul class="changes">
+      <li><b>사람들이 아는 비교 모양</b><span>제품 비교 페이지처럼 열마다 아이콘 · 이름 · 같은 줄 항목. 표를 읽는 법을 따로 배울 필요가 없습니다.</span><code>design-principles › Familiarity</code></li>
+      <li><b>가운데 정렬과 가는 선</b><span>네 열의 같은 항목이 같은 높이에 서도록 맞추고, 구분은 1px 선 하나로.</span><code>layout › Visual hierarchy</code></li>
+      <li><b>우리 열은 색과 글자로 함께 표시</b><span>흰 칸 · 파란 아이콘에 「제안」 글자를 같이 붙였습니다. 색만으로 뜻을 전하지 않습니다.</span><code>color › Inclusive color</code></li>
+      <li><b>요점은 제목 바로 아래</b><span>「다른 점은 하나」를 표 밑에서 제목 밑으로 올렸습니다. 중요한 것부터 위에.</span><code>layout › Visual hierarchy</code></li>
+    </ul>
+  </section>
+
+  <div class="two">
+    <div class="box">
+      <h3>전체 소개서에 옮길 원칙</h3>
+      <ul>
+        <li><b>바탕 · 글자 · 보조 회색 세 가지</b>와 브랜드 파랑 하나로 끝냅니다.</li>
+        <li><b>글꼴은 지금 쓰는 Pretendard 하나.</b> 굵기와 크기로만 위계를 만들고, 얇은 굵기는 작은 글자에 쓰지 않습니다.</li>
+        <li><b>장마다 강조색은 한 곳.</b> 상단 남색 띠 · 왼쪽 강조 막대 · 카드 테두리는 걷어냅니다.</li>
+        <li><b>큰 숫자, 짧은 문장.</b> 한 장에 요점 하나.</li>
+        <li><b>실물 사진이 먼저.</b> AI 그림은 배경 장식으로만 흐리게.</li>
+        <li><b>작은 글자도 대비 4.5:1 이상.</b> 출처 · 쪽 번호 회색을 한 단계 진하게 바꿨습니다(3.3:1 → 4.7:1).</li>
+      </ul>
+      <div class="swatch"><span><i style="background:#F5F5F7"></i>바탕 #F5F5F7</span><span><i style="background:#1D1D1F"></i>글자 #1D1D1F</span><span><i style="background:#6E6E73"></i>보조 #6E6E73</span><span><i style="background:#2F45D0"></i>브랜드 #2F45D0</span></div>
+    </div>
+    <div class="box no">
+      <h3>하지 않는 것</h3>
+      <ul>
+        <li><b>애플 로고 · 상표 · 제품 이름</b>을 자료에 넣지 않습니다. 가이드도 상표를 앱 이름 · 그림에 쓰지 말라고 합니다(branding › Best practices).</li>
+        <li><b>애플 시스템 글꼴(SF)을 따로 받아 쓰지 않습니다.</b> 인상이 비슷한 Pretendard를 그대로 씁니다.</li>
+        <li><b>유리 효과(Liquid Glass)를 내용 카드에 쓰지 않습니다.</b> 가이드는 유리를 떠 있는 조작 요소에만 쓰라고 합니다. 슬라이드는 전부 내용입니다(liquid-glass › Where the material belongs).</li>
+        <li><b>「애플 같은」이라고 말하지 않습니다.</b> 원칙만 빌리고, 이름은 빌리지 않습니다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="foot">시안 세 장은 1920×1080 슬라이드를 줄인 그림입니다. 숫자 출처는 소개서와 같습니다(유니콘팩토리 2026.7 · 뉴데일리 2026.3 · 뉴시스 2026.7 · 뉴스1). 근거 쪽 이름은 apple-design-skill 의 references/hig 파일과 제목입니다.</p>
+</div>

@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>기기 수익 계산기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root{--bg:#F3F5FA;--card:#FFFFFF;--ink:#141B2D;--sub:#5B6477;--mute:#8C94A6;--line:#E2E6EE;--soft:#EEF1F8;--accent:#2146C7;--accent-soft:#E6ECFB;--bar:#0F1A3D;--bar-ink:#E8ECF8;--pos:#C81E3A;--neg:#2146C7;--pos-soft:#FCEBEE;--fs:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1220;--card:#151C2E;--ink:#E9EDF6;--sub:#A3ACC0;--mute:#737D93;--line:#283149;--soft:#1C2438;--accent:#7B9BFF;--accent-soft:#1F2A4A;--bar:#0A1022;--bar-ink:#DCE3F5;--pos:#FF6B81;--neg:#7B9BFF;--pos-soft:#3A1A22}}
+:root[data-theme="dark"]{--bg:#0D1220;--card:#151C2E;--ink:#E9EDF6;--sub:#A3ACC0;--mute:#737D93;--line:#283149;--soft:#1C2438;--accent:#7B9BFF;--accent-soft:#1F2A4A;--bar:#0A1022;--bar-ink:#DCE3F5;--pos:#FF6B81;--neg:#7B9BFF;--pos-soft:#3A1A22}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:calc(15px * var(--fs))}
+body{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);word-break:keep-all;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 48px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.05rem}
+.logo i{width:26px;height:26px;border-radius:7px;background:var(--accent);display:grid;place-items:center}
+.logo i svg{width:15px;height:15px;stroke:#fff}
+nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto}
+nav button{border:0;background:none;padding:8px 12px;border-radius:8px;font-size:.92rem;color:var(--sub);cursor:pointer;white-space:nowrap}
+nav button[aria-selected="true"]{color:var(--accent);font-weight:700;background:var(--accent-soft)}
+.tools{display:flex;gap:6px}
+.ib{border:1px solid var(--line);background:var(--card);border-radius:8px;height:34px;min-width:34px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;font-size:.86rem}
+.ib svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6}
+.ib.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hero{margin:18px 0 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.hero small{color:var(--sub);font-size:.85rem}
+.hero .big{font-size:2.5rem;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:4px 0}
+.hero .big span{font-size:1.2rem;font-weight:700;margin-left:2px}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--pos-soft);color:var(--pos);white-space:nowrap}
+.badge.no{background:var(--soft);color:var(--sub)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:14px}
+.ph{background:var(--bar);color:var(--bar-ink);padding:10px 16px;display:flex;align-items:center;gap:10px}
+.ph b{font-size:.98rem}.ph small{opacity:.7;font-size:.8rem}
+.ph .sp{flex:1}
+.ph .ib{background:transparent;border-color:rgba(255,255,255,.25);color:var(--bar-ink);height:30px}
+.pb{padding:16px}
+.quick{display:grid;grid-template-columns:330px 1fr;gap:20px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--soft);border-radius:10px;padding:4px;gap:4px;margin-bottom:16px}
+.seg button{border:0;background:none;padding:9px 4px;border-radius:7px;cursor:pointer;font-size:.88rem;color:var(--sub)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff;font-weight:700}
+label.l{display:block;font-size:.82rem;color:var(--sub);margin:0 0 6px}
+.step{display:grid;grid-template-columns:40px 1fr 40px;gap:6px;margin-bottom:8px}
+.step button{border:1px solid var(--line);background:var(--card);border-radius:8px;font-size:1.2rem;cursor:pointer}
+.field{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:0 10px;height:42px}
+.field input{border:0;background:none;width:100%;text-align:right;font-size:1.15rem;font-weight:700;outline:none;font-variant-numeric:tabular-nums}
+.field span{color:var(--sub);font-size:.85rem;margin-left:6px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.chips button{border:1px solid var(--line);background:var(--card);border-radius:7px;padding:6px 12px;font-size:.85rem;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.hint{font-size:.78rem;color:var(--mute);margin-bottom:14px}
+.sentence{font-size:1rem;line-height:1.65;margin-bottom:14px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:8px;margin-bottom:16px}
+.flow .arr{align-self:center;color:var(--mute)}
+.box{background:var(--soft);border-radius:10px;padding:12px 14px;border:1px solid transparent}
+.box small{display:block;color:var(--sub);font-size:.78rem}
+.box b{display:block;font-size:1.25rem;margin-top:2px}
+.box em{font-style:normal;font-size:.75rem;color:var(--mute)}
+.box.hl{background:var(--card);border-color:var(--pos)}
+.prog{margin:4px 0 16px}
+.prog .row{display:flex;justify-content:space-between;font-size:.8rem;color:var(--sub);margin-bottom:6px}
+.prog .row b{color:var(--accent)}
+.track{position:relative;height:6px;border-radius:3px;background:var(--line)}
+.track i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--accent)}
+.track u{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--accent);transform:translate(-50%,-50%)}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.kpis small{display:block;color:var(--sub);font-size:.76rem}
+.kpis b{font-size:1rem}
+.cols{display:grid;grid-template-columns:330px 1fr;gap:14px}
+.form{display:grid;gap:12px;align-content:start}
+.form .field input{font-size:1rem}
+select{border:1px solid var(--line);border-radius:8px;background:var(--card);height:42px;padding:0 10px;width:100%}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.88rem}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{color:var(--sub);font-weight:600;font-size:.8rem;background:var(--soft);position:sticky;top:0}
+tr.pay td{background:var(--accent-soft)}
+.tw{overflow:auto;max-height:560px}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.8rem;box-shadow:0 6px 20px rgba(0,0,0,.12);display:none;min-width:150px}
+.tip b{display:block;margin-bottom:2px}
+.cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.note{font-size:.78rem;color:var(--mute);line-height:1.7;margin-top:18px}
+.hidden{display:none!important}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:8px;font-size:.85rem;opacity:0;transition:opacity .2s}
+.toast.on{opacity:1}
+@media (max-width:860px){.quick,.cols{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:1fr}.flow .arr{display:none}.cmp{grid-template-columns:1fr}.hero .big{font-size:2rem}.tools .lbl{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{header,.ph .ib,.tools{display:none}body{background:#fff}.panel{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="hd">
+  <div class="logo"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M16 11v4"/></svg></i>기기 수익 계산기</div>
+  <nav role="tablist">
+    <button role="tab" data-tab="quick" aria-selected="true">빠른 계산</button>
+    <button role="tab" data-tab="inst" aria-selected="false">할부</button>
+    <button role="tab" data-tab="sim" aria-selected="false">시뮬레이션</button>
+    <button role="tab" data-tab="table" aria-selected="false">월별 표</button>
+  </nav>
+  <div class="tools">
+    <button class="ib pri" id="csv" title="월별 표 CSV 내려받기"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="lbl">내보내기</span></button>
+    <button class="ib" id="print" title="인쇄 · PDF"><svg viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5v-7h14v7h-2M7 14h10v6H7z"/></svg></button>
+    <button class="ib" id="font" title="글자 크기">가<b style="font-size:1.1em">가</b></button>
+    <button class="ib" id="theme" title="밝게 · 어둡게"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <small id="heroLbl">운용 기간 뒤 누적 손익</small>
+      <div class="big num" id="heroVal">0<span>원</span></div>
+      <small class="num" id="heroSub"></small>
+    </div>
+    <span class="badge" id="heroBadge"></span>
+  </section>
+
+  <!-- 빠른 계산 -->
+  <section data-pane="quick">
+    <div class="panel">
+      <div class="ph"><b>빠른 계산</b><small>대수 · 예산 · 목표 수익 중 하나만 넣으면 됩니다</small><span class="sp"></span><button class="ib" data-copy>결과 복사</button></div>
+      <div class="pb quick">
+        <div>
+          <div class="seg" role="group" aria-label="계산 방식">
+            <button data-mode="units" aria-pressed="true">대수로</button>
+            <button data-mode="budget" aria-pressed="false">예산으로</button>
+            <button data-mode="target" aria-pressed="false">목표 수익으로</button>
+          </div>
+          <div id="mUnits">
+            <label class="l" for="units">구매 대수</label>
+            <div class="step"><button data-step="-1" aria-label="한 대 줄이기">−</button><div class="field"><input id="units" inputmode="numeric" value="100"><span>대</span></div><button data-step="1" aria-label="한 대 늘리기">+</button></div>
+            <div class="chips" id="unitChips"></div>
+          </div>
+          <div id="mBudget" class="hidden">
+            <label class="l" for="budget">예산</label>
+            <div class="field" style="margin-bottom:8px"><input id="budget" inputmode="numeric" value="100,000,000"><span>원</span></div>
+            <div class="chips" id="budgetChips"></div>
+          </div>
+          <div id="mTarget" class="hidden">
+            <label class="l" for="target">기간 끝 목표 손익</label>
+            <div class="field" style="margin-bottom:8px"><input id="target" inputmode="numeric" value="30,000,000"><span>원</span></div>
+            <div class="chips" id="targetChips"></div>
+          </div>
+          <div class="hint num" id="unitHint"></div>
+          <label class="l">운용 기간</label>
+          <div class="chips" id="periodChips"></div>
+        </div>
+        <div>
+          <p class="sentence" id="sentence"></p>
+          <div class="flow">
+            <div class="box"><small>투자 원금</small><b class="num" id="fInv"></b><em class="num" id="fInvK"></em></div>
+            <div class="arr">→</div>
+            <div class="box"><small id="fRevL">기간 수익</small><b class="num" id="fRev"></b><em class="num" id="fRevK"></em></div>
+            <div class="arr">→</div>
+            <div class="box hl"><small>예상 손익</small><b class="num" id="fPl"></b><em class="num" id="fPlK"></em></div>
+          </div>
+          <div class="prog">
+            <div class="row"><span>원금 회수까지</span><b class="num" id="pLbl"></b></div>
+            <div class="track"><i id="pBar"></i><u id="pDot"></u></div>
+            <div class="row" style="margin-top:6px"><span>1개월</span><span id="pEnd"></span></div>
+          </div>
+          <div class="kpis">
+            <div><small>원금 회수</small><b class="num" id="kPay"></b></div>
+            <div><small>첫 달 수익</small><b class="num" id="kMon"></b></div>
+            <div><small>하루 수익</small><b class="num" id="kDay"></b></div>
+            <div><small>대당 하루</small><b class="num" id="kUnitDay"></b></div>
+            <div><small>대당 원금 회수</small><b class="num" id="kUnitPay"></b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 할부 -->
+  <section data-pane="inst" class="hidden">
+    <div class="panel">
+      <div class="ph"><b>카드 할부 시나리오</b><small id="instHead"></small><span class="sp"></span><button class="ib" data-copy>결과 복사</button></div>
+      <div class="pb cols">
+        <div class="form">
+          <div><label class="l" for="instM">무이자 할부 개월</label><select id="instM"></select></div>
+          <div><label class="l" for="instFee">할부 수수료(연, 무이자면 0)</label><div class="field"><input id="instFee" inputmode="decimal" value="0"><span>%</span></div></div>
+          <p class="hint">달마다 낼 할부금과 그달 수익을 나란히 봅니다. 할부금이 수익보다 크면 그달은 내 돈이 더 나갑니다.</p>
+        </div>
+        <div>
+          <div class="cmp">
+            <div class="box"><small>월 할부금</small><b class="num" id="iPay"></b></div>
+            <div class="box"><small>월 수익(30일)</small><b class="num" id="iRev"></b></div>
+            <div class="box hl"><small>월 차액</small><b class="num" id="iDiff"></b></div>
+          </div>
+          <div class="tw"><table><thead><tr><th>달</th><th>할부금</th><th>수익</th><th>차액</th><th>누적 차액</th></tr></thead><tbody id="iBody"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 시뮬레이션 -->
+  <section data-pane="sim" class="hidden">
+    <div class="cols">
+      <div class="panel" style="margin:0">
+        <div class="ph"><b>입력</b><small>칸을 바꾸면 바로 계산</small><span class="sp"></span><button class="ib" id="reset">초기화</button></div>
+        <div class="pb form">
+          <div><label class="l" for="price">대당 가격</label><div class="field"><input id="price" inputmode="numeric"><span>원</span></div></div>
+          <div><label class="l" for="daily">대당 하루 수익</label><div class="field"><input id="daily" inputmode="numeric"><span>원</span></div></div>
+          <div><label class="l" for="uptime">가동률</label><div class="field"><input id="uptime" inputmode="decimal"><span>%</span></div></div>
+          <div><label class="l" for="units2">대수</label><div class="field"><input id="units2" inputmode="numeric"><span>대</span></div></div>
+          <div><label class="l" for="months">기간</label><div class="field"><input id="months" inputmode="numeric"><span>개월</span></div></div>
+          <p class="hint">한 달은 30일로 셉니다(1년 = 365일). 하루 수익은 가정값입니다.</p>
+        </div>
+      </div>
+      <div class="panel" style="margin:0">
+        <div class="ph"><b>누적 손익 차트</b><small>선을 가리키면 그달 값</small></div>
+        <div class="pb">
+          <div class="num" style="font-size:.85rem;color:var(--sub);margin-bottom:8px" id="chartHead"></div>
+          <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 월별 표 -->
+  <section data-pane="table" class="hidden">
+    <div class="panel">
+      <div class="ph"><b>월별 표</b><small id="tHead"></small><span class="sp"></span><button class="ib" id="csv2">CSV</button></div>
+      <div class="tw"><table><thead><tr><th>달</th><th>날 수</th><th>대당 하루</th><th>그달 수익</th><th>누적 수익</th><th>누적 손익</th><th>회수율</th></tr></thead><tbody id="tBody"></tbody></table></div>
+    </div>
+  </section>
+
+  <p class="note">모든 값은 입력한 가정으로 계산한 예시입니다. 보상의 지급량과 가치는 보장되지 않으며, 실제 결과는 다를 수 있습니다. 내부 검토용 — 대외 안내 · 수익 약속에 쓰지 않습니다.</p>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const DEF={price:1083000,daily:2700,uptime:100,units:100,months:12,mode:"units",budget:100000000,target:30000000,instM:12,instFee:0};
+const S=Object.assign({},DEF);
+const PERIODS=[[6,"6개월"],[12,"1년"],[24,"2년"],[36,"3년"],[60,"5년"]];
+const $=id=>document.getElementById(id);
+const won=n=>(n<0?"−":"")+Math.round(Math.abs(n)).toLocaleString("ko-KR");
+const sgn=n=>(n>0?"+":n<0?"−":"")+Math.round(Math.abs(n)).toLocaleString("ko-KR");
+const man=n=>{const a=Math.abs(n),s=n<0?"−":"";if(a>=1e8){const e=Math.floor(a/1e8),r=Math.round((a%1e8)/1e4);return s+e+"억"+(r?" "+r.toLocaleString("ko-KR")+"만":"")+"원"}if(a<1e4)return s+Math.round(a).toLocaleString("ko-KR")+"원";return s+Math.round(a/1e4).toLocaleString("ko-KR")+"만원"};
+const parse=v=>{const n=parseFloat(String(v).replace(/[^0-9.\-]/g,""));return isFinite(n)?n:0};
+// 기간 날 수: 1년 = 365일, 한 달 = 30일(마지막 달에 나머지)
+const daysOf=m=>Math.round(m*365/12);
+function months(m){const total=daysOf(m),out=[];let used=0;for(let i=1;i<=m;i++){const d=i<m?30:total-used;out.push(Math.max(d,0));used+=30}return out}
+function run(units,m){
+  const ds=months(m),rows=[];let cum=0,pay=null;const inv=units*S.price;
+  ds.forEach((d,i)=>{const unitDay=S.daily*(S.uptime/100);const rev=unitDay*d*units;cum+=rev;const pl=cum-inv;if(pay===null&&pl>=0)pay=i+1;rows.push({m:i+1,d,unitDay,rev,cum,pl,ratio:inv?cum/inv:0})});
+  return {inv,rows,rev:cum,pl:cum-inv,pay,days:daysOf(m)};
+}
+function unitsFromMode(){
+  if(S.mode==="budget")return Math.max(0,Math.floor(S.budget/S.price));
+  if(S.mode==="target"){const per=run(1,S.months).pl;if(per<=0)return 0;return Math.ceil(S.target/per)}
+  return Math.max(0,Math.round(S.units));
+}
+function periodLabel(m){const p=PERIODS.find(x=>x[0]===m);return p?p[1]:m+"개월"}
+let last=null;
+function render(){
+  const units=unitsFromMode(),R=run(units,S.months),pl=R.pl,cls=pl>=0?"pos":"neg";
+  last={units,R};
+  const firstDay=S.daily*(S.uptime/100)*units;
+  // 대당 원금 회수(근사)
+  const unitPayDays=S.daily*S.uptime/100>0?S.price/(S.daily*S.uptime/100):Infinity;
+  $("heroLbl").textContent=periodLabel(S.months)+" 뒤 누적 손익 ("+S.months+"개월)";
+  $("heroVal").className="big num "+cls;$("heroVal").innerHTML=sgn(pl)+"<span>원</span>";
+  $("heroSub").textContent="약 "+(pl>=0?"+":"")+man(pl)+" · 투자 "+man(R.inv)+" → 수익 약 "+man(R.rev);
+  const b=$("heroBadge");if(R.pay){b.className="badge";b.textContent=R.pay+"개월째 원금 회수"}else{b.className="badge no";b.textContent="기간 안에 원금 미회수"}
+  // quick
+  if(S.mode==="target"&&units===0){$("sentence").textContent="이 기간에는 대당 손익이 0 이하라 목표 수익을 맞출 대수가 없습니다. 기간을 늘려 보세요."}
+  else $("sentence").innerHTML=`<b>${units.toLocaleString()}대</b>를 ${periodLabel(S.months)} 운용하면 ${man(R.inv)}을 넣고 예상 손익은 <b class="${cls}">약 ${(pl>=0?"+":"")+man(pl)}</b>입니다. 원금은 ${R.pay?`<b>${R.pay}개월째</b>에 회수합니다.`:"이 기간 안에는 회수하지 못합니다."}`;
+  $("unitHint").textContent=S.mode==="units"?`대당 ${won(S.price)}원 × ${units.toLocaleString()}대`:`→ ${units.toLocaleString()}대 (대당 ${won(S.price)}원)`;
+  $("fInv").textContent=won(R.inv)+"원";$("fInvK").textContent=man(R.inv);
+  $("fRevL").textContent=periodLabel(S.months)+" 뒤 수익";$("fRev").textContent=won(R.rev)+"원";$("fRevK").textContent="약 "+man(R.rev);
+  $("fPl").className="num "+cls;$("fPl").textContent=sgn(pl)+"원";$("fPlK").textContent="약 "+(pl>=0?"+":"")+man(pl);
+  const endRatio=R.rows.length?R.rows[R.rows.length-1].ratio:0,prog=R.pay?R.pay/S.months:Math.min(1,endRatio);$("pBar").style.width=Math.min(100,prog*100)+"%";$("pDot").style.left=Math.min(100,prog*100)+"%";
+  $("pLbl").textContent=R.pay?`${R.pay}개월차 · ${periodLabel(S.months)} 중`:`기간 끝 회수율 ${(endRatio*100).toFixed(1)}% · 미회수`;$("pEnd").textContent=S.months+"개월";
+  $("kPay").textContent=R.pay?R.pay+"개월째":"—";$("kMon").textContent=won(firstDay*30)+"원";$("kDay").textContent=won(firstDay)+"원";
+  $("kUnitDay").textContent=won(S.daily*S.uptime/100)+"원";$("kUnitPay").textContent=isFinite(unitPayDays)?(unitPayDays/30.4).toFixed(1)+"개월":"—";
+  syncChips();renderInst(units);renderTable(R,units);renderChart(R,units);
+}
+function renderInst(units){
+  const n=S.instM,inv=units*S.price,r=S.instFee/100/12;
+  const pay=r>0?inv*r/(1-Math.pow(1+r,-n)):inv/n;
+  const R=run(units,Math.max(n,S.months));let cum=0,h="";
+  $("iPay").textContent=won(pay)+"원";$("iRev").textContent=won(R.rows[0]?R.rows[0].rev:0)+"원";
+  const d0=(R.rows[0]?R.rows[0].rev:0)-pay;$("iDiff").className="num "+(d0>=0?"pos":"neg");$("iDiff").textContent=sgn(d0)+"원";
+  $("instHead").textContent=`${n}개월 ${S.instFee>0?"할부":"무이자 할부"} · 월 차액 ${sgn(d0)}원`;
+  R.rows.slice(0,n).forEach(x=>{const p=pay,df=x.rev-p;cum+=df;h+=`<tr><td>${x.m}개월</td><td>${won(p)}</td><td>${won(x.rev)}</td><td class="${df>=0?"pos":"neg"}">${sgn(df)}</td><td class="${cum>=0?"pos":"neg"}">${sgn(cum)}</td></tr>`});
+  $("iBody").innerHTML=h;
+}
+function renderTable(R,units){
+  $("tHead").textContent=`${units.toLocaleString()}대 · ${S.months}개월 · 대당 하루 ${won(S.daily)}원 · 가동률 ${S.uptime}%`;
+  $("tBody").innerHTML=R.rows.map(x=>`<tr class="${x.m===R.pay?"pay":""}"><td>${x.m}개월${x.m===R.pay?" · 회수":""}</td><td>${x.d}</td><td>${won(x.unitDay)}</td><td>${won(x.rev)}</td><td>${won(x.cum)}</td><td class="${x.pl>=0?"pos":"neg"}">${sgn(x.pl)}</td><td>${(x.ratio*100).toFixed(1)}%</td></tr>`).join("");
+}
+function renderChart(R,units){
+  const W=760,H=300,P={l:88,r:16,t:16,b:30},rows=R.rows;
+  $("chartHead").innerHTML=`${S.months}개월째 손익 <b class="${R.pl>=0?"pos":"neg"}">${sgn(R.pl)}원</b> · 월 수익 ${won(rows[0]?rows[0].rev:0)}원 · 가동 ${units.toLocaleString()}대`;
+  const vals=[-R.inv,...rows.map(x=>x.pl)],mn=Math.min(0,...vals),mx=Math.max(0,...vals),span=(mx-mn)||1;
+  const x=i=>P.l+(i/rows.length)*(W-P.l-P.r),y=v=>P.t+(mx-v)/span*(H-P.t-P.b);
+  const pts=[[0,-R.inv],...rows.map((r,i)=>[i+1,r.pl])];
+  const line=pts.map((p,i)=>(i?"L":"M")+x(p[0]).toFixed(1)+","+y(p[1]).toFixed(1)).join("");
+  const area=line+`L${x(rows.length)},${y(0)}L${x(0)},${y(0)}Z`;
+  let grid="";for(let k=0;k<=4;k++){const v=mn+span*k/4;grid+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${P.l-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${man(v)}</text>`}
+  const step=Math.max(1,Math.ceil(rows.length/12));let xl="";rows.forEach((r,i)=>{if((i+1)%step===0||i===rows.length-1)xl+=`<text x="${x(i+1)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--mute)">${r.m}</text>`});
+  const end=pts[pts.length-1],payMark=R.pay?`<line x1="${x(R.pay)}" x2="${x(R.pay)}" y1="${P.t}" y2="${H-P.b}" stroke="var(--accent)" stroke-dasharray="3 4" stroke-width="1"/><text x="${x(R.pay)+5}" y="${P.t+12}" font-size="11" fill="var(--accent)">${R.pay}개월 회수</text>`:"";
+  const svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${S.months}개월 누적 손익, 끝 값 ${sgn(R.pl)}원"><defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".18"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>${grid}<line x1="${P.l}" x2="${W-P.r}" y1="${y(0)}" y2="${y(0)}" stroke="var(--sub)" stroke-width="1.2"/>${payMark}<path d="${area}" fill="url(#g)"/><path d="${line}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/><circle cx="${x(end[0])}" cy="${y(end[1])}" r="4.5" fill="var(--accent)" stroke="var(--card)" stroke-width="2"/>${xl}<line id="cx" y1="${P.t}" y2="${H-P.b}" stroke="var(--sub)" stroke-width="1" opacity="0"/><circle id="cd" r="4" fill="var(--accent)" stroke="var(--card)" stroke-width="2" opacity="0"/><rect x="${P.l}" y="${P.t}" width="${W-P.l-P.r}" height="${H-P.t-P.b}" fill="transparent" id="hit"/></svg>`;
+  const c=$("chart"),tip=$("tip");c.innerHTML=svg;c.appendChild(tip);
+  const s=c.querySelector("svg"),hit=s.querySelector("#hit"),cx=s.querySelector("#cx"),cd=s.querySelector("#cd");
+  const move=e=>{const b=s.getBoundingClientRect(),sx=(e.clientX-b.left)*W/b.width;let i=Math.round((sx-P.l)/(W-P.l-P.r)*rows.length);i=Math.max(1,Math.min(rows.length,i));const r=rows[i-1];cx.setAttribute("x1",x(i));cx.setAttribute("x2",x(i));cx.setAttribute("opacity",".5");cd.setAttribute("cx",x(i));cd.setAttribute("cy",y(r.pl));cd.setAttribute("opacity","1");
+    tip.style.display="block";tip.innerHTML=`<b>${r.m}개월째</b>누적 손익 <span class="${r.pl>=0?"pos":"neg"}">${sgn(r.pl)}원</span><br>그달 수익 ${won(r.rev)}원<br>회수율 ${(r.ratio*100).toFixed(1)}%`;
+    const px=x(i)*b.width/W;tip.style.left=Math.min(b.width-170,Math.max(0,px+10))+"px";tip.style.top="10px"};
+  hit.addEventListener("pointermove",move);hit.addEventListener("pointerleave",()=>{tip.style.display="none";cx.setAttribute("opacity","0");cd.setAttribute("opacity","0")});
+}
+function chips(el,items,key,fmt){$(el).innerHTML=items.map(v=>`<button data-v="${v[0]}">${v[1]}</button>`).join("");$(el).onclick=e=>{const t=e.target.closest("button");if(!t)return;S[key]=+t.dataset.v;if(key==="units")S.mode="units";fill();render()}}
+function syncChips(){[["unitChips","units"],["budgetChips","budget"],["targetChips","target"],["periodChips","months"]].forEach(([el,k])=>$(el).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===S[k]?"true":"false")))}
+chips("unitChips",[[1,"1대"],[10,"10대"],[50,"50대"],[100,"100대"],[500,"500대"]],"units");
+chips("budgetChips",[[10000000,"1천만"],[50000000,"5천만"],[100000000,"1억"],[300000000,"3억"]],"budget");
+chips("targetChips",[[10000000,"1천만"],[30000000,"3천만"],[100000000,"1억"]],"target");
+chips("periodChips",PERIODS,"months");
+$("instM").innerHTML=[2,3,4,5,6,10,12,24,36].map(n=>`<option value="${n}">${n}개월</option>`).join("");
+function fill(){$("units").value=S.units.toLocaleString();$("budget").value=S.budget.toLocaleString();$("target").value=S.target.toLocaleString();
+  $("price").value=S.price.toLocaleString();$("daily").value=S.daily.toLocaleString();$("uptime").value=S.uptime;$("units2").value=unitsFromMode().toLocaleString();$("months").value=S.months;$("instM").value=S.instM;$("instFee").value=S.instFee;
+  document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===S.mode?"true":"false"));
+  $("mUnits").classList.toggle("hidden",S.mode!=="units");$("mBudget").classList.toggle("hidden",S.mode!=="budget");$("mTarget").classList.toggle("hidden",S.mode!=="target")}
+const bind=(id,key,o={})=>$(id).addEventListener("input",e=>{let v=parse(e.target.value);if(o.min!=null)v=Math.max(o.min,v);if(o.max!=null)v=Math.min(o.max,v);S[key]=v;if(o.mode)S.mode=o.mode;if(o.fmt){const p=e.target.selectionStart,len=e.target.value.length;e.target.value=v.toLocaleString();const d=e.target.value.length-len;try{e.target.setSelectionRange(p+d,p+d)}catch(_){}}render();if(id==="units2")$("units").value=S.units.toLocaleString();if(id==="units")$("units2").value=S.units.toLocaleString();if(id==="months")syncChips()});
+bind("units","units",{min:0,fmt:1});bind("budget","budget",{min:0,fmt:1});bind("target","target",{min:0,fmt:1});
+bind("price","price",{min:1,fmt:1});bind("daily","daily",{min:0,fmt:1});bind("uptime","uptime",{min:0,max:100});
+bind("units2","units",{min:0,fmt:1,mode:"units"});bind("months","months",{min:1,max:120});bind("instFee","instFee",{min:0,max:30});
+$("instM").addEventListener("change",e=>{S.instM=+e.target.value;render()});
+document.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>{S.units=Math.max(0,S.units+ +b.dataset.step);S.mode="units";fill();render()});
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{S.mode=b.dataset.mode;fill();render()});
+$("reset").onclick=()=>{Object.assign(S,DEF);fill();render();toast("처음 값으로 돌렸습니다")};
+document.querySelectorAll("[role=tab]").forEach(t=>t.onclick=()=>{document.querySelectorAll("[role=tab]").forEach(x=>x.setAttribute("aria-selected",x===t?"true":"false"));document.querySelectorAll("[data-pane]").forEach(p=>p.classList.toggle("hidden",p.dataset.pane!==t.dataset.tab));try{localStorage.setItem("dc-tab",t.dataset.tab)}catch(_){}});
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),1600)}
+function summary(){const {units,R}=last;return `[기기 수익 계산 · 가정값]\n${units.toLocaleString()}대 × ${won(S.price)}원 = 투자 ${won(R.inv)}원\n대당 하루 ${won(S.daily)}원 · 가동률 ${S.uptime}%\n${periodLabel(S.months)} 수익 ${won(R.rev)}원 → 손익 ${sgn(R.pl)}원\n원금 회수 ${R.pay?R.pay+"개월째":"기간 안 미회수"}\n※ 보상 지급량·가치 비보장 · 내부 검토용`}
+document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(summary());toast("결과를 복사했습니다")}catch(_){toast("복사하지 못했습니다 — 브라우저 권한을 확인하세요")}});
+function csv(){const {units,R}=last;const head="달,날 수,대당 하루,그달 수익,누적 수익,누적 손익,회수율(%)";const body=R.rows.map(x=>[x.m,x.d,Math.round(x.unitDay),Math.round(x.rev),Math.round(x.cum),Math.round(x.pl),(x.ratio*100).toFixed(1)].join(",")).join("\n");
+  const blob=new Blob(["\ufeff"+`# ${units}대 · 대당 ${S.price}원 · 하루 ${S.daily}원 · 가동률 ${S.uptime}% · 가정값\n`+head+"\n"+body],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`기기수익_${units}대_${S.months}개월.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast("CSV를 내려받았습니다")}
+$("csv").onclick=csv;$("csv2").onclick=csv;$("print").onclick=()=>window.print();
+let fsI=0;const FS=[1,1.1,1.2];$("font").onclick=()=>{fsI=(fsI+1)%FS.length;document.documentElement.style.setProperty("--fs",FS[fsI])};
+$("theme").onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark";try{localStorage.setItem("dc-theme",r.dataset.theme)}catch(_){};render()};
+try{const th=localStorage.getItem("dc-theme");if(th)document.documentElement.dataset.theme=th;const tb=localStorage.getItem("dc-tab");if(tb){const t=document.querySelector(`[data-tab="${tb}"]`);t&&t.click()}}catch(_){}
+fill();render();
+</script>
+</body>
+</html>

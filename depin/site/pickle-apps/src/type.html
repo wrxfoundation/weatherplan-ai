@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>날씨 성격 테스트</title>
+<style>
+:root{--bg:#12303f;--ink:#f8f2e6;--mu:#adc5cc;--sf:#1f4657;--ln:#36606f;--ac:#ffc45e;--on:#2a1a02;color-scheme:dark}
+/*base.css*/
+.app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:22px}
+.cov{margin:-22px -20px 0;height:46vh;min-height:280px;background:center/cover;position:relative}.cov::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(rgba(18,48,63,0),var(--bg))}
+.bld{margin:-22px -20px -34px;aspect-ratio:3/4;max-height:66vh;background:url({{img:type:1080:58}}) center 62%/cover;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.zoom{position:fixed;inset:0;z-index:30;background:#12303f;overflow:hidden;transition:opacity .5s}.zoom i{position:absolute;left:50%;top:50%;width:max(100vw,75vh);aspect-ratio:3/4;background:url({{img:type:1080:58}}) center/cover;transition:transform 1.7s cubic-bezier(.5,0,.15,1)}
+@media(min-width:600px){.cov,.bld{margin-top:0;border-radius:26px 26px 0 0}}
+.op{display:grid;gap:12px;margin-top:auto}.op button{min-height:84px;padding:16px 20px;border-radius:20px;background:var(--sf);font-size:18px;font-weight:600;text-align:left;line-height:1.45}.op button:active{background:var(--ac);color:var(--on)}
+.pb{height:6px;border-radius:3px;background:var(--sf);overflow:hidden}.pb i{display:block;height:100%;background:var(--ac);transition:width .3s}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pair div i{display:block;aspect-ratio:4/3;border-radius:14px;background:center/cover;margin-bottom:8px}.pair span{font-size:14px;color:var(--mu)}.pair b{display:block;line-height:1.35}
+ul{padding-left:20px}li{margin:6px 0}
+</style>
+</head>
+<body>
+<main class="app" id="m"></main>
+<script>
+/*js:base.js*/
+var Q=[
+ ['갑자기 하루가 비었어요',['일단 나가서 걷는다',0,1],['이불 속에서 하루를 산다',0,-1]],
+ ['여행 가방을 싸는 밤',['일정은 가서 정한다',1,1],['분 단위로 적어 뒀다',1,-1]],
+ ['친구가 울면서 전화했어요',['같이 울고 있다',2,1],['뭐부터 풀지 차근차근 묻는다',2,-1]],
+ ['모임에서 나는',['먼저 말을 거는 쪽',0,1],['누가 말 걸면 답하는 쪽',0,-1]],
+ ['좋아하는 식당이 문을 닫았어요',['새로 찾을 핑계가 생겼다',1,1],['며칠 동안 서운하다',1,-1]],
+ ['칭찬을 들으면',['얼굴에 다 티가 난다',2,1],['담담하게 고맙다고 한다',2,-1]],
+ ['비 오는 토요일 약속',['우산 쓰고 그대로 간다',0,1],['다음 주로 미루자고 한다',0,-1]],
+ ['취미를 고를 때',['한 달마다 바뀐다',1,1],['몇 년째 하나만 판다',1,-1]],
+ ['다툰 다음 날',['먼저 따뜻한 말을 건넨다',2,1],['생각이 정리될 때까지 기다린다',2,-1]]];
+var T={
+ '111':['번개 번쩍이는 소나기','확 쏟아 내고 금세 환해지는 사람','{{img:a-storm@8_6_84_50:900:52}}',['감정이 빠르고 솔직해서 곁에 있으면 지루할 틈이 없어요','화를 내도 오래 담아 두지 않아요','새로운 일에 먼저 뛰어들고, 뒷정리는 조금 약해요'],'계획을 하나만 끝까지 해 보면 스스로 놀랄 거예요','-1-1-1'],
+ '11-1':['바람 부는 언덕','한자리에 묶어 둘 수 없는 사람','{{img:wuthering-heights:900:52}}',['하고 싶은 일이 생기면 혼자서라도 가요','남의 눈치를 덜 보고 판단이 빨라요','가까운 사람에게도 거리를 두는 때가 있어요'],'가끔은 어디 가는지 말해 주고 떠나세요','-1-11'],
+ '1-11':['한여름 땡볕','있는 힘껏 비추는 사람','{{img:yangsan:900:52}}',['한번 정하면 끝까지 밀고 가요','사람을 챙기는 손이 크고 따뜻해요','쉬는 법을 자주 잊어요'],'그늘에 앉아 있는 시간도 일정에 넣으세요','-11-1'],
+ '1-1-1':['맑은 가을 하늘','멀리까지 또렷하게 보는 사람','{{img:sky-clear:900:52}}',['말과 행동이 같아서 믿음이 가요','문제를 만나면 순서부터 세워요','서운한 마음을 말로 꺼내는 데 시간이 걸려요'],'맞는 말보다 먼저 고개를 끄덕여 주세요','-111'],
+ '-111':['노을 지는 저녁','잠깐인데 오래 남는 사람','{{img:sun@0_16_100_50:900:52}}',['분위기를 읽는 감각이 남달라요','작은 것에서 예쁜 것을 찾아내요','마음이 자주 바뀌어 스스로도 헷갈려요'],'좋았던 순간을 한 줄씩 적어 두세요','1-1-1'],
+ '-11-1':['안개 낀 아침','가까이 가야 보이는 사람','{{img:a-fog@0_14_100_50:900:52}}',['혼자 생각하는 시간이 깊어요','뻔한 답을 싫어하고 엉뚱한 데서 길을 찾아요','속마음을 물으면 웃고 넘겨요'],'한 사람에게만은 안개를 걷어 보여 주세요','1-11'],
+ '-1-11':['빗소리 듣는 오후','곁에 있으면 마음이 놓이는 사람','{{img:a-eave@0_4_100_50:900:52}}',['남의 이야기를 끝까지 들어 줘요','늘 가던 길, 늘 먹던 것에서 편안해요','싫다는 말을 못 해서 혼자 지쳐요'],'거절도 다정하게 할 수 있어요. 오늘 하나만 해 보세요','11-1'],
+ '-1-1-1':['함박눈 내리는 밤','조용히 세상을 덮는 사람','{{img:a-walk@0_16_100_50:900:52}}',['말수는 적어도 한 말은 지켜요','시끄러운 일도 차분하게 가라앉혀요','도움이 필요할 때 말하지 않아요'],'먼저 연락하는 날을 하루 정해 보세요','111']};
+/* 표지 건물에서 유형마다 제 창문 (가운데 자리) */
+var WIN={'111':[.651,.3615],'11-1':[.35,.774],'1-11':[.352,.141],'1-1-1':[.648,.774],'-111':[.352,.565],'-11-1':[.651,.565],'-1-11':[.651,.1425],'-1-1-1':[.352,.3615]};
+function enter(k,f){if(calm){f();return}var z=el('div','zoom'),i=el('i'),w=WIN[k];z.append(i);D.body.append(z);i.style.transform='translate(-50%,-50%) scale(1)';i.getBoundingClientRect();i.style.transform='translate('+(-w[0]*100)+'%,'+(-w[1]*100)+'%) scale(6)';i.style.transformOrigin=w[0]*100+'% '+w[1]*100+'%';setTimeout(function(){f();z.style.opacity=0;setTimeout(function(){z.remove()},500)},1650)}
+var M=$('#m'),i=0,s,h=[];
+function bg(e,u){e.style.backgroundImage='url('+u+')';return e}
+function home(){M.textContent='';M.append(el('div','bld'));var d=el('div','st');d.append(el('h1','','여덟 창문 가운데\n내 날씨는 어디일까요'),el('p','mu','두 가지 가운데 끌리는 쪽을 골라요. 아홉 번이면 끝나요.'));d.firstChild.style.whiteSpace='pre-line';var b=el('button','btn','시작하기');b.type='button';b.onclick=function(){i=0;h=[];ask()};M.append(d,b);var l=store.get('type',null);if(l&&T[l]){var r=el('button','btn s','지난 결과 보기');r.type='button';r.onclick=function(){res(l)};M.append(r)}}
+function ask(){M.textContent='';var q=Q[i],p=el('div','pb'),f=el('i'),o=el('div','op'),t=el('h1','',q[0]);f.style.width=(i/9*100)+'%';p.appendChild(f);t.tabIndex=-1;t.style.marginTop='8vh';[q[1],q[2]].forEach(function(a){var b=el('button','',a[0]);b.type='button';b.onclick=function(){h[i]=[a[1],a[2]];buzz(8);i++;i<9?ask():calc()};o.appendChild(b)});M.append(p,t,o);if(i){var k=el('button','mu','앞 질문으로');k.type='button';k.style.minHeight='44px';k.onclick=function(){i--;ask()};M.append(k)}t.focus({preventScroll:true});scrollTo(0,0)}
+function calc(){s=[0,0,0];h.forEach(function(a){s[a[0]]+=a[1]});var k=s.map(function(v){return v>0?1:-1}).join('');store.set('type',k);enter(k,function(){res(k)})}
+function res(k){var r=T[k],c=T[r[5]],w=T[k.replace(/(-?1)(-?1)(-?1)/,function(_,a,b,d){return a+(-b)+(-d)})];M.textContent='';var d=el('div','st'),u=el('ul');r[3].forEach(function(x){u.appendChild(el('li','',x))});d.append(el('p','mu','당신은'),el('h1','',r[0]),el('h2','',r[1]),u,el('p','',r[4]));d.style.gap='12px';var p=el('div','pair');[[c,'서로 채워 주는 날씨'],[w,'만나면 날이 궂는 날씨']].forEach(function(z){var e=el('div');e.append(bg(el('i'),z[0][2]),el('span','',z[1]),el('b','',z[0][0]));p.appendChild(e)});
+ var a=el('button','btn','결과 그림 만들기'),b=el('button','btn s','친구에게 보내기'),e=el('button','btn s','다시 하기');a.onclick=function(){pic(r)};b.onclick=function(){share('나를 날씨로 치면 「'+r[0]+'」. '+r[1]+'이래. 너는 뭐 나와?')};e.onclick=function(){i=0;h=[];ask()};var g=el('div','st');g.style.gap='10px';g.append(a,b,e);M.append(bg(el('div','cov'),r[2]),d,p,g,el('p','sm mu','재미로 보는 테스트예요. 그림은 AI로 그렸어요.'));scrollTo(0,0)}
+function pic(r){var I=new Image();I.onload=function(){var c=el('canvas'),x=c.getContext('2d');c.width=900;c.height=1200;var s=Math.max(900/I.width,760/I.height);x.drawImage(I,(900-I.width*s)/2,(760-I.height*s)/2,I.width*s,I.height*s);x.fillStyle='#12303f';x.fillRect(0,740,900,460);x.fillStyle='#ffc45e';x.font='600 36px '+FF;x.fillText('나를 날씨로 치면',70,830);x.fillStyle='#fff';x.font='800 72px '+FF;x.fillText(r[0],70,920);x.font='500 40px '+FF;x.fillStyle='#dfe9ea';wrap(x,r[1],760).forEach(function(l,j){x.fillText(l,70,1000+j*54)});x.font='500 30px '+FF;x.fillStyle='#8fb0b9';x.fillText(D.title,70,1140);card(c,'weather-type')};I.src=r[2]}
+home();
+</script>
+</body>
+</html>
