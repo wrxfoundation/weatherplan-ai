@@ -5359,6 +5359,11 @@ Good to be connected.
 - **뺀 것**: 올겨울 한국 전망, 천연가스 · 전력 가격, 우리 데이터 · 지수, 두 사건의 원인이 같다는 단정.
 - **초안 A(310자, 추천)**: January 2016 is hard to forget here too. The same weekend that blizzard hit the East Coast, Seoul fell to -18°C (about 0°F) for the first time since 2001, and 12 cm of snow shut Jeju's airport. / Do you read Northeast Asia from the same MJO path, or does our cold tend to arrive in a different phase than yours?
 - **초안 B(223자)**: Same weekend, other side of the Pacific: Seoul hit -18°C and snow closed Jeju's airport in January 2016. Does the MJO path you're tracking say anything about Northeast Asia this time, or is it mostly a North America signal?
+- **12/24 결과**: 서우가 A안 게시(노출 18) → 본인 답글 「아시아 쪽은 그만큼 자세히 보지 않았다, 진단 도구를 써 보라」 + mjo.wxprediction.com. 관계 자산 성공 사례(질문이 답을 끌어냄).
+- **도구로 본 한국**(2m 기온 · 1/15 중심 45일 · 진폭 1 이상 · ERA5 1991~2020 평년 · 추세 제거, 지도 색 읽기): 위상 3 = 한반도 중북부 약 -0.5~-1도(241일 · 51건) / 엘니뇨(ONI 0.5 이상) 위상 7 · 8 = 한국 약 +0.5~+1.5도(84일 21건 · 48일 13건), 5일 뒤까지 비슷하고 10~15일 뒤에는 옅어짐. 한국 위에는 유의 표시가 거의 없음 → 「힌트」로만 말한다. 올겨울 한국 전망으로 쓰지 않는다.
+- **답글 초안 A(401자, 추천)**: Thank you, this is a really useful tool. I ran 2 m temperature for mid-January and looked at Korea. / Phase 3 leans cold for us, while phases 7 and 8 in El Niño winters lean mild. So the phases you're watching for the Midwest and Northeast look almost like the mirror image here. / The signal over Korea is weak, with little stippling, so I'd take it as a hint rather than a rule. Thanks for sharing it.
+- **답글 초안 B(204자)**: Thank you, very helpful. I tried it for Korea in mid-January: phase 3 leans cold, while phases 7 and 8 in El Niño winters lean mild. Almost the mirror image of your region, though the signal here is weak.
+- 사업 이야기 0 유지. 이 답글로 대화를 닫고 DM 은 보내지 않는다.
 
 ## 체인링크 데이터 라이선스 — 진행 점검 (2026-12-08, 서우 텔레그램 대화 붙여 넣음 + 「진행내용 체크」)
 
