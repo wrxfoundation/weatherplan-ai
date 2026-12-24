@@ -5373,6 +5373,9 @@ Good to be connected.
 - **각도**: 미국은 포근한 비, 서울은 추위가 옴 — 12/24 최고 4~6도 → 12/26 아침 -12~-14도 예보(MET Norway 12/24 08:22 KST 갱신 · wttr.in, 두 예보 일치). 예보라서 12/24 안에 올릴 때만 유효.
 - **초안 A(252자, 추천)**: Funny how the map flips this week. You get rain and 60s for Christmas Eve, and Seoul is about to lose its mild December: around 40°F today, then forecast to drop near 10°F by Saturday morning. Looks like the cold found us first. / Happy holidays, David!
 - **초안 B(163자)**: Rain and 60s for you, and a cold snap for us. Seoul is forecast to go from around 40°F today to near 10°F by Saturday morning. Happy holidays from the chilly side!
+- **12/24 서우 「둘 다 올렸어」** — 도구 답글 · 성탄 댓글 게시 완료(어느 안인지는 미확인).
+- **관계를 두는 까닭**: ① 공개 답글이 그의 날씨 · 에너지 쪽 독자에게 보임 ② 에너지 시장이 날씨를 읽는 법을 배움 ③ 나중에 ICE 와 날씨 데이터 이야기가 열릴 때 내용을 알아볼 사람. 구매 결정자로 보지 않는다.
+- **다음**: 그가 말을 걸 때까지 쉼 → 1월 하순, 그가 말한 「1월 후반 추위」가 맞았는지에 맞춰 댓글 하나. 업무 질문이 오면 본부장 라인에 먼저 알린다.
 
 ## 체인링크 데이터 라이선스 — 진행 점검 (2026-12-08, 서우 텔레그램 대화 붙여 넣음 + 「진행내용 체크」)
 
