@@ -1,8 +1,9 @@
-# 입체 지도 만들기. 나라 · 시도마다 두툼한 반투명 덩어리를 세워 비스듬히 내려다본 그림을 src/img/map-*.webp 로 만든다.
+# 입체 지도 만들기. 나라 · 시도마다 두툼한 유리판을 세우고 그 위에 산맥을 돋운 뒤 비스듬히 내려다본 그림을 src/img/map-*.webp 로 만든다.
 #   python tools/make-map.py <폴더> <world|krw|wx> <light|dark>     (pip install bpy shapely opencv-python-headless numpy pillow, 한 장에 2~4분)
 # krw 를 만들면 가운데를 잘라 kr 도 함께 만든다. wx 는 예측게임 일기도의 바탕(game-map).  시험할 때는 Q=.5 SMP=12 OUT=/tmp/x 를 앞에 붙인다
 # 폴더: c50m.json · c10m.json(world-atlas 2.0.2 의 나라 도형을 [{n:이름,p:다각형들}] 로 푼 것. Natural Earth, 퍼블릭 도메인)
 #       kr_sido.json(korea-drilldown-svg-map 0.1.0 의 시 · 도 도형을 {이름:다각형들} 로 푼 것. 2026-02-01 기준 행정동 경계, MIT. 원자료는 행정안전부 공개자료를 가공한 admdongkor)
+#       dem/world.npz · kr.npz · wx.npz(높낮이. tools/get-dem.py 가 Terrain Tiles 에서 받는다)
 # 바깥 윤곽은 Natural Earth, 시 · 도 사이 금만 뒤의 자료를 쓴다.
 # 구역 자리는 src/geo.mjs 의 식과 그대로 맞는다: 카메라가 TH 만큼 눕는 대신 도형을 위아래로 미리 늘려, 윗면이 평평한 지도의 자리에 놓인다(점 자리가 안 틀어진다)
 import sys,os,json,math,time
@@ -94,7 +95,8 @@ def smooth(L,sg):
     return out
 kr=NAME!='world';wx=NAME=='wx';px=1800 if wx else 2160;H=round(KH*px/KW) if kr else round((VB-VT)*px/W0)
 # 크기는 화면 px. sg 윤곽을 고르는 정도, gap 틈, rd 모서리 둥글기, T 두께, bv 윗모서리 깎기, mn 이보다 작은 섬은 뺀다
-P=dict(sg=1.6,gap=1.3,rd=1.4,T=38,bv=1.2,mn=9) if not kr else dict(sg=2.6,gap=1.3,rd=2,T=44,bv=1.6,mn=24) if wx else dict(sg=6,gap=3.2,rd=4,T=80,bv=3.6,mn=60)
+# a 테두리의 짙은 선, b 그 안쪽 밝은 선, hi 산 높이, lo 산줄기만 남기려고 빼는 넓은 높낮이의 너비, e0 이만큼 울퉁불퉁한 곳부터 산으로 친다(m)
+P=dict(sg=1.0,gap=.7,rd=.5,T=36,bv=.9,mn=7,a=1.5,b=1.5,hi=15,lo=16,e0=(130,520)) if not kr else dict(sg=1.6,gap=.8,rd=1,T=44,bv=1.2,mn=20,a=1.8,b=1.8,hi=10,lo=18,e0=(45,300)) if wx else dict(sg=2.6,gap=1.5,rd=1.4,T=76,bv=2.6,mn=50,a=3.2,b=2.6,hi=21,lo=46,e0=(50,190))
 TH,U=math.radians(38),.01
 c=lambda *v:np.array(v,np.float32)
 def pieces():
@@ -127,7 +129,7 @@ def palette():
         B=[(cx(.36),.16,.2/s,.24,'mint',.9),(cx(.60),.22,.2/s,.2,'sky',.9),(cx(.30),.42,.16/s,.16,'sky',.8),(cx(.62),.44,.17/s,.17,'aqua',.9),(cx(.40),.33,.09/s,.10,'lime',.75),(cx(.30),.66,.17/s,.13,'aqua',1),(cx(.50),.60,.13/s,.12,'mint',.9),(cx(.62),.57,.15/s,.13,'lime',1.2),(cx(.635),.585,.08/s,.07,'apri',1.3),(cx(.27),.93,.10/s,.08,'mint',.9),(cx(.80),.85,.3/s,.2,'sky',.6)]
     else:B=[(.16,.18,.12,.2,'aqua',.9),(.24,.32,.10,.12,'mint',.8),(.33,.62,.09,.2,'mint',.9),(.30,.5,.06,.1,'lime',.6),(.50,.28,.07,.1,'aqua',.8),(.555,.47,.10,.17,'lime',1.0),(.56,.50,.055,.09,'apri',.85),(.57,.66,.08,.12,'mint',.7),(.70,.18,.16,.16,'sky',.8),(.78,.36,.10,.12,'aqua',.9),(.83,.52,.08,.1,'lime',.5),(.88,.66,.09,.12,'mint',.85),(.38,.12,.08,.12,'sky',.9),(.6,.97,.3,.08,'sky',.9)]
     C=dict(base=c(150,188,212),sky=c(126,172,202),aqua=c(124,184,194),mint=c(138,196,178),lime=c(172,206,164),apri=c(226,184,150)) if not dk else dict(base=c(66,98,120),sky=c(64,98,126),aqua=c(54,106,116),mint=c(58,112,102),lime=c(88,120,94),apri=c(136,100,80))
-    return([],dict(base=c(168,204,190) if not dk else c(66,104,102))) if wx else(B,C) # 일기도 바탕은 선이 잘 보이게 한 색
+    return([],dict(base=c(150,194,194) if not dk else c(66,104,102))) if wx else(B,C) # 일기도 바탕은 선이 잘 보이게 한 색
 def tint(x,y,B,C):
     F=C['base'].copy()
     for a,b,r1,r2,k,al in B:t=min(.92,math.exp(-(((x-a)/r1)**2+((y-b)/r2)**2))*al*.85);F=F*(1-t)+C[k]*t
@@ -136,42 +138,77 @@ def node(m,k,**kw):
     n=m.node_tree.nodes.new('ShaderNode'+k)
     for a,b in kw.items():setattr(n,a,b)
     return n
-def mat(col,far):
-    m=bpy.data.materials.new('g');m.use_nodes=True;l=m.node_tree.links.new;b=m.node_tree.nodes['Principled BSDF']
-    for k,v in{'Base Color':lin(col),'Roughness':.9,'IOR':1.35,'Specular IOR Level':.1,'Subsurface Weight':1,'Subsurface Radius':(1,1,1),'Subsurface Scale':.10 if kr and not wx else .05}.items():b.inputs[k].default_value=v
-    # 겉의 고운 서리
-    nz=node(m,'TexNoise');nz.inputs['Scale'].default_value=9 if kr else 16;nz.inputs['Detail'].default_value=6;bp=node(m,'Bump');bp.inputs['Strength'].default_value=.06;bp.inputs['Distance'].default_value=.05
-    l(node(m,'TexCoord').outputs['Object'],nz.inputs['Vector']);l(nz.outputs[0],bp.inputs['Height']);l(bp.outputs[0],b.inputs['Normal'])
-    # 옆면은 빛이 속까지 들어와, 바닥으로 갈수록 환하다
-    ge=node(m,'NewGeometry');no,po=node(m,'SeparateXYZ'),node(m,'SeparateXYZ');l(ge.outputs['Normal'],no.inputs[0]);l(ge.outputs['Position'],po.inputs[0])
+DT=c(-14,2,2)
+def deep(k,m):l=k@c(.3,.59,.11);return np.clip((l+(k-l)*(1.95 if not dk else 1.7))*m+DT,0,255)# 같은 빛깔의 짙은 유리
+def links(m):
+    l=m.node_tree.links.new
     def ramp(s,a,b_,y0,y1):n=node(m,'MapRange');[n.inputs[k].default_value.__class__ and setattr(n.inputs[k],'default_value',v) for k,v in(('From Min',a),('From Max',b_),('To Min',y0),('To Max',y1))];l(s,n.inputs[0]);return n.outputs[0]
-    def mul(a,k):n=node(m,'Math',operation='MULTIPLY');l(a,n.inputs[0]);l(k,n.inputs[1]) if hasattr(k,'links') else setattr(n.inputs[1],'default_value',k);return n.outputs[0]
-    l(mul(mul(ramp(no.outputs[2],.25,.75,1,0),ramp(po.outputs[2],0,P['T']*U,1,.12)),.24 if not dk else .24*(.3 if far else 1)),b.inputs['Emission Strength'])
-    b.inputs['Emission Color'].default_value=lin(col*.42+c(255,253,244)*.58) if not dk else lin(col*.8+c(170,215,225)*.3)
-    # 무광 반투명: 덩어리 뒤가 열에 넷쯤 비치고, 그림자에도 덩어리의 색이 묻는다
-    tr=node(m,'BsdfTransparent');tr.inputs[0].default_value=lin(col*1.05+10);mx=node(m,'MixShader');ad=node(m,'Math',operation='MAXIMUM');ad.inputs[1].default_value=.4;l(mul(node(m,'LightPath').outputs['Is Shadow Ray'],.72),ad.inputs[0]);l(ad.outputs[0],mx.inputs[0]);l(b.outputs[0],mx.inputs[1]);l(tr.outputs[0],mx.inputs[2]);l(mx.outputs[0],m.node_tree.nodes['Material Output'].inputs['Surface'])
-    return m
+    def out(b,col,k):# 그림자에도 유리의 색이 묻는다
+        tr=node(m,'BsdfTransparent');tr.inputs[0].default_value=lin(col);mx=node(m,'MixShader');mu=node(m,'Math',operation='MULTIPLY');mu.inputs[1].default_value=k;l(node(m,'LightPath').outputs['Is Shadow Ray'],mu.inputs[0]);l(mu.outputs[0],mx.inputs[0]);l(b.outputs[0],mx.inputs[1]);l(tr.outputs[0],mx.inputs[2]);l(mx.outputs[0],m.node_tree.nodes['Material Output'].inputs['Surface'])
+    return l,ramp,out
+def side(col,far,T):# 옆면: 짙고 매끈한 유리. 위 모서리는 짙고, 바로 아래에 빛이 고인 띠, 바닥으로 갈수록 환하다
+    m=bpy.data.materials.new('g');m.use_nodes=True;l,ramp,out=links(m);b=m.node_tree.nodes['Principled BSDF'];D_=deep(col,.62 if not dk else .8);L_=deep(col,1.0 if not dk else 1.15)
+    if far:D_,L_=D_*.35+col*.65,L_*.3+col*.7
+    po=node(m,'SeparateXYZ');l(node(m,'NewGeometry').outputs['Position'],po.inputs[0]);cr=node(m,'ValToRGB');l(ramp(po.outputs[2],0,T*U,0,1),cr.inputs[0]);e=cr.color_ramp.elements
+    st=[(0,L_*.55+c(255,255,255)*.45 if not dk else L_*1.25),(.16,L_),(.55,D_*.75+L_*.25),(.82,D_),(.875,L_*.6+c(255,255,255)*.4 if not dk else L_*1.35),(.93,D_*.9)]
+    while len(e)<len(st):e.new(.5)
+    for q,(a,k) in zip(e,st):q.position=a;q.color=lin(k)
+    l(cr.outputs[0],b.inputs['Base Color']);l(cr.outputs[0],b.inputs['Emission Color']);b.inputs['Emission Strength'].default_value=.22 if not dk else .12;b.inputs['Roughness'].default_value=.16;b.inputs['Specular IOR Level'].default_value=.75;out(b,L_*.4+c(150,160,165)*.5,.5);return m
+def topmat():# 윗면: 서리 낀 무광 유리. 빛깔은 꼭짓점마다 칠해 둔 것을 쓴다
+    m=bpy.data.materials.new('t');m.use_nodes=True;l,ramp,out=links(m);b=m.node_tree.nodes['Principled BSDF'];a=node(m,'Attribute',attribute_name='Col');l(a.outputs['Color'],b.inputs['Base Color']);l(a.outputs['Color'],b.inputs['Emission Color']);b.inputs['Emission Strength'].default_value=.16 if not dk else .06;b.inputs['Roughness'].default_value=.5;b.inputs['Specular IOR Level'].default_value=.25;out(b,c(225,240,242),.55);return m
+ss=lambda v,a,b:(lambda t:t*t*(3-2*t))(np.clip((v-a)/(b-a),0,1))
+def elev(w,h,g,pd):# 그림의 칸마다 땅의 높이(m)
+    z=np.load(os.path.join(D,'dem','world.npz' if not kr else NAME.replace('krw','kr')+'.npz'));e=z['h'].astype(np.float32);N=256*2**int(z['z']);X,Y=np.meshgrid((np.arange(w)+.5)/g-pd,(np.arange(h)+.5)/g-pd)
+    if kr:lo=KW_+X/px*KW/kk/LC;la=KN-Y/px*KW/kk
+    else:
+        t=np.linspace(-89.9,89.9,3600);y=world(np.stack([0*t,t],1))[:,1];la=np.interp(Y*W0/px,y[::-1],t[::-1]);x1=world(np.stack([0*t+1,t],1))[:,0]-W0/2;lo=(X*W0/px-W0/2)/np.interp(la,t,x1)
+    la=np.radians(np.clip(la,-84.9,84.9));mx=(lo+180)/360*N-int(z['x0'])*256-.5;my=(1-np.arcsinh(np.tan(la))/math.pi)/2*N-int(z['y0'])*256-.5
+    e=cv2.GaussianBlur(np.clip(e,0,7000),(0,0),1.25 if kr and not wx else 1.2 if wx else .8);return cv2.remap(e,mx.astype(np.float32),my.astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
+def tops(it):# it: (도형, 높이, 빛깔, 멀리 있는 땅인지). 모든 윗면을 고운 그물 하나로 만들고 산맥을 돋운다
+    G=1.5 if not kr else 1;G*=max(Q,.5);pd=40;w,h=round((px+pd*2)*G),round((H+pd*2)*G);S=3;Lb=np.zeros((h*S,w*S),np.int32)
+    for i,(p,*_) in enumerate(it):
+        q=lambda r:np.round((np.array(r.coords)+pd)*G*S*16).astype(np.int32);cv2.fillPoly(Lb,[q(r) for r in [p.exterior,*p.interiors]],i+1,shift=4)
+    d=cv2.resize(cv2.distanceTransform((Lb>0).astype(np.uint8),cv2.DIST_L2,5),(w,h),interpolation=cv2.INTER_AREA)/S/G;Lb=Lb[S//2::S,S//2::S];on=(Lb>0)&(d>P['bv']*.75)
+    e=elev(w,h,G,pd);sg=lambda a,v:cv2.GaussianBlur(a,(0,0),v*G);hp=e-sg(e,P['lo']);am=np.sqrt(sg(hp*hp,P['lo']*.55));k=ss(am,*P['e0']);T=np.r_[0,[i[1] for i in it]][Lb];far=np.r_[False,[i[3] for i in it]][Lb]
+    # 산줄기만 남기고 들판은 매끈하게. 테두리 가까이에서는 낮춰 테두리 선을 살린다
+    rel=np.clip(hp/(am+P['e0'][0])*.5+.45,0,1.6)*k*np.clip(am/P['e0'][1],.45,1.25);rel=rel*ss(d,P['a']+P['b'],P['a']+P['b']+(7 if kr and not wx else 4))*np.where(far,.5,1);z=rel*P['hi']
+    K=np.vstack([c(0,0,0)[None],np.array([i[2] for i in it],np.float32)])[Lb];lum=(K@c(.3,.59,.11))[...,None]
+    if not dk:top=(lum+(K-lum)*1.35)*.62+c(255,255,255)*.38;rim=np.clip((lum+(K-lum)*1.95)*.60+DT,0,255);hl=top*.3+c(255,255,255)*.7;pk=c(252,255,255)
+    else:top=K*1.0;rim=np.clip((lum+(K-lum)*1.7)*.5,0,255);hl=K*1.6+20;pk=K*1.7+30
+    a,b=P['a'],P['b'];f=lambda v:v[...,None];C_=top*(1-f(.16*np.exp(-np.maximum(d-a-b,0)/(5*b))));C_=C_+(pk-C_)*f(np.clip(rel*.62-.1,0,.55 if kr else .7));C_=C_+(hl-C_)*f(ss(d,a*.8,a*1.25)*(1-ss(d,a+b*.7,a+b*1.2))*.9);C_=rim+(C_-rim)*f(ss(d,a*.7,a*1.2));C_=np.where(far[...,None],C_*.55+top*.45,C_)
+    x=np.clip(C_,0,255)/255;x=np.where(x<=.04045,x/12.92,((x+.055)/1.055)**2.4)
+    id_=np.full((h,w),-1,np.int64);id_[on]=np.arange(on.sum());ys,xs=np.nonzero(on);Z=T*U+z*U+.002;cs=1/math.cos(TH)
+    V=np.stack([((xs+.5)/G-pd-px/2)*U,(H/2+pd-(ys+.5)/G)*U*cs-T[on]*U*math.tan(TH),Z[on]],1).astype(np.float32)
+    same=lambda A:(A[:-1,:-1]==A[1:,1:])&(A[:-1,:-1]==A[:-1,1:])&(A[:-1,:-1]==A[1:,:-1]);sq=on[:-1,:-1]&on[1:,1:]&on[:-1,1:]&on[1:,:-1]&same(Lb)
+    F=np.stack([id_[1:,:-1][sq],id_[1:,1:][sq],id_[:-1,1:][sq],id_[:-1,:-1][sq]],1).astype(np.int32);me=bpy.data.meshes.new('t');n=len(F)
+    me.vertices.add(len(V));me.vertices.foreach_set('co',V.ravel());me.loops.add(n*4);me.loops.foreach_set('vertex_index',F.ravel());me.polygons.add(n);me.polygons.foreach_set('loop_start',np.arange(n,dtype=np.int32)*4);me.polygons.foreach_set('use_smooth',np.ones(n,bool))
+    at=me.color_attributes.new('Col','FLOAT_COLOR','POINT');at.data.foreach_set('color',np.concatenate([x[on],np.ones((len(V),1))],1).astype(np.float32).ravel());me.update();me.materials.append(topmat());return me
 def finish(im,g=1,w=.96,s=1.05):# 밝은 화면 판은 윗면과 옆면의 차이가 또렷하게 마무리한다
     x=np.clip(np.asarray(im,np.float32)/255/w,0,1)**g;l=(x@c(.3,.59,.11))[...,None];return Image.fromarray((np.clip(l+(x-l)*s,0,1)*255+.5).astype(np.uint8))
+def studio(w,bg):# 옆면에만 비치는 세로 조명. 유리 결이 생긴다
+    l=w.node_tree.links.new;n=lambda k,**a:node(w,k,**a);g=n('Background');g.inputs[1].default_value=1.5 if not dk else .8;wv=n('TexWave',wave_type='BANDS',bands_direction='X');wv.inputs['Scale'].default_value=1.7;wv.inputs['Distortion'].default_value=2.5;cr=n('ValToRGB');cr.color_ramp.elements[0].position=.35;cr.color_ramp.elements[1].position=.8;cr.color_ramp.elements[0].color=(.10,.14,.17,1);l(n('TexCoord').outputs['Generated'],wv.inputs['Vector']);l(wv.outputs[0],cr.inputs[0]);l(cr.outputs[0],g.inputs[0])
+    mx=n('MixShader');l(n('LightPath').outputs['Is Glossy Ray'],mx.inputs[0]);l(bg.outputs[0],mx.inputs[1]);l(g.outputs[0],mx.inputs[2]);l(mx.outputs[0],w.node_tree.nodes['World Output'].inputs['Surface'])
 def main():
     t0=time.time();bpy.ops.wm.read_factory_settings(use_empty=True);sc=bpy.context.scene;put=lambda n,d:(o:=bpy.data.objects.new(n,d),sc.collection.objects.link(o))[0]
-    ps=pieces();B,C=palette();cs=1/math.cos(TH);ms,big,tot={},{},{}
+    ps=pieces();B,C=palette();cs=1/math.cos(TH);ms,big,tot,it={},{},{},[]
     for v,p in ps:t=tot.setdefault(v,[0,0,0]);t[0]+=p.area;t[1]+=p.centroid.x*p.area;t[2]+=p.centroid.y*p.area;big[v]=max(big.get(v,0),p.area)
+    sd={}
     for v,p in ps:
         far=kr and not wx and v>=100
         if v not in ms:
-            t=tot[v];k=tint(t[1]/t[0]/px,t[2]/t[0]/H,B,C);ms[v]=mat((k*.92+38 if not far else k*.3+c(206,217,224)*.7) if not dk else (k*1.1+8 if not far else k*.4+c(40,54,64)*.6),far)
+            t=tot[v];k=tint(t[1]/t[0]/px,t[2]/t[0]/H,B,C);ms[v]=(k if not far else k*.3+c(200,212,220)*.7) if not dk else (k if not far else k*.4+c(40,54,64)*.6)
         # 떨어진 작은 섬은 낮게 둔다. 제 높이로 세우면 기둥처럼 보인다
-        z=math.sqrt(p.area);T=P['T']*(1 if p.area>(.12 if kr else .5)*big[v] and z>(24 if kr else 16) else min(1,.22+z/(190 if kr else 95)))*(.45 if far else 1);bv=min(P['bv'],z*.12)*U
+        z=math.sqrt(p.area);T=P['T']*(1 if p.area>(.12 if kr else .5)*big[v] and z>(24 if kr else 16) else min(1,.22+z/(190 if kr else 95)))*(.45 if far else 1);bv=min(P['bv'],z*.12)*U;it.append((p,T,ms[v],far))
         cu=bpy.data.curves.new('c','CURVE');cu.dimensions='2D';cu.fill_mode='BOTH';cu.extrude=T/2*U-bv;cu.bevel_depth=bv;cu.bevel_resolution=2;cu.offset=-bv*.9
         for r in[p.exterior,*p.interiors]:
             a=chaikin(r.coords,2 if kr and not wx else 1);s=cu.splines.new('POLY');s.points.add(len(a)-1);s.points.foreach_set('co',np.stack([(a[:,0]-px/2)*U,(H/2-a[:,1])*U*cs,0*a[:,0],0*a[:,0]+1],1).astype(np.float32).ravel());s.use_cyclic_u=True
-        cu.materials.append(ms[v]);put('c',cu).location=(0,-T*U*math.tan(TH),T/2*U)
+        cu.materials.append(sd.setdefault((v,round(T)),None) or sd.__setitem__((v,round(T)),side(ms[v],far,T)) or sd[(v,round(T))]);put('c',cu).location=(0,-T*U*math.tan(TH),T/2*U)
+    put('t',tops(it))
     me=bpy.data.meshes.new('f');me.from_pydata([(-60,-60,0),(60,-60,0),(60,60,0),(-60,60,0)],[],[(0,1,2,3)]);put('f',me);m=bpy.data.materials.new('s');m.use_nodes=True;b=m.node_tree.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=lin((224,236,244) if not dk else (44,62,72));b.inputs['Roughness'].default_value=.8;me.materials.append(m)
     ca=bpy.data.cameras.new('c');ca.type='ORTHO';ca.ortho_scale=px*U;ca.clip_end=500;co=put('c',ca);sc.camera=co;co.rotation_euler=(TH,0,0);co.location=(0,-40*math.sin(TH),40*math.cos(TH))
     # 왼쪽 위에서 드는 창가의 햇빛
     su=bpy.data.lights.new('s','SUN');su.energy=2.6 if not dk else 2.3;su.angle=math.radians(11);su.color=(1,.955,.88) if not dk else (.80,.92,1);put('s',su).rotation_euler=Vector((.62,-.42,-.72)).to_track_quat('-Z','Y').to_euler()
-    w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;bg=w.node_tree.nodes['Background'];bg.inputs[0].default_value=lin((222,234,244));bg.inputs[1].default_value=.44 if not dk else .34
+    w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;bg=w.node_tree.nodes['Background'];bg.inputs[0].default_value=lin((222,234,244));studio(w,bg);bg.inputs[1].default_value=.44 if not dk else .34
     r=sc.render;r.engine='CYCLES';cy=sc.cycles;cy.device='CPU';cy.samples=SMP;cy.use_denoising=True;cy.use_adaptive_sampling=True;cy.adaptive_threshold=.05;cy.max_bounces=6
     r.resolution_x,r.resolution_y=round(px*Q),round(H*Q);sc.view_settings.view_transform='Standard';sc.view_settings.look='None';r.image_settings.file_format='PNG';f=os.path.join(OUT,f'_{NAME}-{MODE}.png');r.filepath=f;bpy.ops.render.render(write_still=True)
     im=Image.open(f).convert('RGB') if dk else finish(Image.open(f).convert('RGB'));os.remove(f);sx='-d' if dk else ''
