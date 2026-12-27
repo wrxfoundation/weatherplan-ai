@@ -1,13 +1,14 @@
-# 유리 덩어리 지도 만들기(한 번만). 나라 · 시도 구역을 두꺼운 무광 유리 덩어리로 세워 src/img/map-*.webp 를 굽는다.
-#   python tools/make-map.py <폴더> <kr|krw|world> <light|dark> [크기 % 100] [표본 수 48]     (pip install bpy opencv-python-headless numpy pillow)
+# 유리 조약돌 지도 만들기. 나라 · 시도 구역을 바닷가 유리처럼 둥글게 깎인 뿌연 유리 덩어리로 그려 src/img/map-*.webp 를 만든다(한 장에 5~15초).
+#   python tools/make-map.py <폴더> <kr|krw|world> <light|dark>     (pip install opencv-python-headless numpy pillow)
 # 폴더: c50m.json · c10m.json(world-atlas 2.0.2 의 나라 도형을 [{n:이름,p:다각형들}] 로 푼 것. Natural Earth, 퍼블릭 도메인)
 #       kr_sido.json(korea-drilldown-svg-map 0.1.0 의 시 · 도 도형을 {이름:다각형들} 로 푼 것. 2026-02-01 기준 행정동 경계, MIT. 원자료는 행정안전부 공개자료를 가공한 admdongkor)
 # 바깥 윤곽은 Natural Earth, 시 · 도 사이 금만 뒤의 자료를 쓴다.
-# 위에서 곧게 내려다보는 카메라에 덩어리를 남쪽으로 기울여 세운다. 그래서 윗면은 src/geo.mjs 의 식과 그대로 맞고(점 자리가 안 틀어진다) 옆면만 남쪽으로 보인다
+# 윗면은 src/geo.mjs 의 식과 그대로 맞고(점 자리가 안 틀어진다) 옆면만 남쪽으로 보인다. 화면의 .tm0 유리 칸과 같은 빛이다:
+# 왼쪽 위 모서리에 색이 고이고, 오른쪽 아래 모서리와 옆면으로 빛이 모여 앞면보다 밝다. 구역 사이는 어두운 금이 아니라 빛이 고인 틈으로 나눈다
 import sys,os,json,math,time
-import numpy as np,cv2,bpy,bmesh
+import numpy as np,cv2
 from PIL import Image
-D,NAME,MODE=sys.argv[1:4];PCT=int((sys.argv+['']*9)[4] or 100);SMP=int((sys.argv+['']*9)[5] or 48);OUT=os.environ.get('OUT') or os.path.join(os.path.dirname(os.path.abspath(__file__)),'../src/img')
+D,NAME,MODE=sys.argv[1:4];OUT=os.environ.get('OUT') or os.path.join(os.path.dirname(os.path.abspath(__file__)),'../src/img')
 J=lambda f:json.load(open(os.path.join(D,f),encoding='utf8'))
 W0,H0,VT,VB=1000,520,8,516
 KE,KW_,KS,KN,KW=132.2,124.4,32.95,38.85,400
@@ -65,8 +66,6 @@ def korea_labels(px):
         a=np.concatenate([np.array(r) for p in c['p'] for r in p])
         if a[:,0].max()>KW_-1 and a[:,0].min()<KE+1 and a[:,1].max()>KS-1 and a[:,1].min()<KN+1:paint(L,c['p'],korea,sc,100+i,False)
     sk=np.zeros_like(L);paint(sk,next(x for x in C if x['n']=='South Korea')['p'],korea,sc,1,False)
-    for la,lo,r in((37.5,130.87,2.2),(37.24,131.87,1.5)):# 울릉도와 독도는 작아서 조금 키운다
-        x,y=korea(np.array([[lo,la]]))[0]*sc;cv2.circle(sk,(round(x),round(y)),round(r*sc),1,-1)
     # 시 · 도 자료는 해안선이 조금 달라서, 땅마다 가장 가까운 시 · 도의 번호를 준다. 광주와 전남은 2026-07-01 에 전남광주통합특별시로 합쳤다
     T=np.zeros_like(L);same={'광주광역시':'전라남도'};names=list(S)
     for k,ps in S.items():paint(T,ps,korea,sc,names.index(same.get(k,k))+1,False)
@@ -82,77 +81,82 @@ def smooth(L,sg):
         m=cv2.GaussianBlur((L[y0:y1,x0:x1]==v[a]).astype(np.float32),(0,0),sg,borderType=cv2.BORDER_REPLICATE)
         B=best[y0:y1,x0:x1];w=m>B;B[w]=m[w];out[y0:y1,x0:x1][w]=v[a]
     return out
-# ── 구역 번호 그림에서 윤곽을 딴다. gap 만큼 안으로 물려 덩어리 사이를 띄운다
-def rings(L,gap,sg):
-    e=np.zeros(L.shape,bool);v=L[1:]!=L[:-1];h=L[:,1:]!=L[:,:-1];e[1:]|=v;e[:-1]|=v;e[:,1:]|=h;e[:,:-1]|=h
-    d=cv2.distanceTransform(((L>0)&~e).astype(np.uint8),cv2.DIST_L2,5);m=(d>gap).astype(np.uint8)
-    cs,hi=cv2.findContours(m,cv2.RETR_CCOMP,cv2.CHAIN_APPROX_NONE);out=[]
-    def sm(c):
-        c=c[:,0,:].astype(float);n=len(c)
-        if n<12:return None
-        k=np.arange(-4*int(sg+1),4*int(sg+1)+1);g=np.exp(-(k/sg)**2/2);g/=g.sum();q=sum(np.roll(c,-i,0)*w for i,w in zip(k,g)) if n>4*len(k)//3 else c
-        st=max(2,int(sg*.9));return q[::st] if len(q)//st>5 else q[::2]
-    for i,c in enumerate(cs):
-        if hi[0][i][3]>=0:continue
-        a=cv2.contourArea(c);o=sm(c)
-        if o is None:continue
-        hs=[];j=hi[0][i][2]
-        while j>=0:
-            q=sm(cs[j]);
-            if q is not None and cv2.contourArea(cs[j])>500*SS*SS/(8 if NAME=='world' else 1):hs.append(q)
-            j=hi[0][j][0]
-        x,y=c[0,0];out.append((int(L[y,x]),a,[o]+hs))
-    return out
-def build(rs,scale,deep,slant,far,mat,matf,o_isle):
-    for lab,a,poly in rs:
-        isfar=far(lab);h=min(deep*(.38 if isfar else 1),o_isle*math.sqrt(a)*scale)
-        cu=bpy.data.curves.new('b','CURVE');cu.dimensions='2D';cu.fill_mode='BOTH';cu.extrude=h/2
-        for r in poly:
-            sp=cu.splines.new('POLY');sp.points.add(len(r)-1);sp.points.foreach_set('co',np.c_[r[:,0]*scale,-r[:,1]*scale,np.zeros(len(r)),np.ones(len(r))].astype(np.float32).ravel());sp.use_cyclic_u=True
-        ob=bpy.data.objects.new('b',cu);bpy.context.collection.objects.link(ob);bpy.context.view_layer.update();me=bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()));bpy.data.objects.remove(ob)
-        n=len(me.vertices);co=np.empty(n*3,np.float32);me.vertices.foreach_get('co',co);co=co.reshape(-1,3);t=(h/2-co[:,2]) # 윗면에서 내려온 깊이
-        co[:,1]-=t*slant;co[:,2]=h+.004-t;me.vertices.foreach_set('co',co.ravel());bm=bmesh.new();bm.from_mesh(me);bmesh.ops.remove_doubles(bm,verts=bm.verts,dist=1e-5);bmesh.ops.recalc_face_normals(bm,faces=bm.faces);bm.to_mesh(me);bm.free();me.update()
-        me.materials.clear();me.materials.append(matf if isfar else mat);bpy.context.collection.objects.link(bpy.data.objects.new('m',me))
-def lin(c):return tuple(((v/255)/12.92 if v/255<=.04045 else ((v/255+.055)/1.055)**2.4) for v in c)+(1,)
-def glassmat(o,far=False):
-    m=bpy.data.materials.new('g');m.use_nodes=True;t=m.node_tree;N=t.nodes;K=t.links;N.clear();out=N.new('ShaderNodeOutputMaterial');p=N.new('ShaderNodeBsdfPrincipled');h=o['deep']*(.38 if far else 1)
-    p.inputs['Roughness'].default_value=o['rough'];p.inputs['IOR'].default_value=o['ior'];p.inputs['Transmission Weight'].default_value=o['trans']
-    # 높이에 따라 빛깔이 달라진다: 윗면은 뿌연 유리, 옆면 가운데는 진하고 바닥 쪽으로 빛이 모인다
-    g=N.new('ShaderNodeNewGeometry');s=N.new('ShaderNodeSeparateXYZ');K.new(g.outputs['Position'],s.inputs[0]);mr=N.new('ShaderNodeMapRange');mr.inputs['From Min'].default_value=0;mr.inputs['From Max'].default_value=h;K.new(s.outputs['Z'],mr.inputs['Value'])
-    cr=N.new('ShaderNodeValToRGB');e=cr.color_ramp.elements;e[0].position=0;e[0].color=lin(o['foot']);e[1].position=1;e[1].color=lin(o['body']);q=e.new(.45);q.color=lin(o['mid']);q=e.new(.93);q.color=lin(o['edge']);K.new(mr.outputs[0],cr.inputs[0]);K.new(cr.outputs[0],p.inputs['Base Color'])
-    er=N.new('ShaderNodeValToRGB');e=er.color_ramp.elements;e[0].position=0;e[0].color=(o['glow'],)*3+(1,);e[1].position=.55;e[1].color=(0,0,0,1);K.new(mr.outputs[0],er.inputs[0]);p.inputs['Emission Color'].default_value=lin(o['foot']);K.new(er.outputs[0],p.inputs['Emission Strength'])
-    b=N.new('ShaderNodeBevel');b.samples=4;b.inputs['Radius'].default_value=o['bev']
-    tx=N.new('ShaderNodeTexNoise');tx.inputs['Scale'].default_value=o['nz'];tx.inputs['Detail'].default_value=5;bp=N.new('ShaderNodeBump');bp.inputs['Strength'].default_value=o['bump'];bp.inputs['Distance'].default_value=.05
-    K.new(tx.outputs[0],bp.inputs['Height']);K.new(b.outputs[0],bp.inputs['Normal']);K.new(bp.outputs[0],p.inputs['Normal'])
-    lp=N.new('ShaderNodeLightPath');tr=N.new('ShaderNodeBsdfTransparent');tr.inputs[0].default_value=lin(o['shadow']);mx=N.new('ShaderNodeMixShader');K.new(lp.outputs['Is Shadow Ray'],mx.inputs[0]);K.new(p.outputs[0],mx.inputs[1]);K.new(tr.outputs[0],mx.inputs[2]);K.new(mx.outputs[0],out.inputs['Surface']);return m
-def scene(rs,W,H,px,o,far,out,samples,pct,sea):
-    bpy.ops.wm.read_factory_settings(use_empty=True);sc=bpy.context.scene;sc.render.engine='CYCLES';cy=sc.cycles;cy.device='CPU';cy.samples=samples;cy.use_denoising=True;cy.use_adaptive_sampling=True;cy.adaptive_threshold=.03;cy.max_bounces=10;cy.transmission_bounces=8;cy.caustics_refractive=False;cy.caustics_reflective=False;cy.sample_clamp_indirect=4
-    sc.render.resolution_x=W;sc.render.resolution_y=H;sc.render.resolution_percentage=pct;sc.view_settings.view_transform='Standard'
-    u=W/100;v=H/100;scale=.01 # 화면 100px 이 한 칸
-    build(rs,scale,o['deep'],o['slant'],far,glassmat(o),glassmat({**o,**o["far"]},True),o["isle"])
-    bpy.ops.mesh.primitive_plane_add(size=1,location=(u/2,-v/2,0));pl=bpy.context.object;pl.scale=(u,v,1);pm=bpy.data.materials.new('p');pm.use_nodes=True;q=pm.node_tree.nodes['Principled BSDF'];im=bpy.data.images.load(sea);ti=pm.node_tree.nodes.new('ShaderNodeTexImage');ti.image=im;pm.node_tree.links.new(ti.outputs[0],q.inputs['Base Color']);q.inputs['Roughness'].default_value=1;q.inputs['Specular IOR Level'].default_value=0;pl.data.materials.append(pm)
-    cam=bpy.data.cameras.new('c');cam.type='ORTHO';cam.ortho_scale=max(u,v);co=bpy.data.objects.new('c',cam);co.location=(u/2,-v/2,20);bpy.context.collection.objects.link(co);sc.camera=co
-    su=bpy.data.lights.new('s','SUN');su.energy=o['sun'];su.angle=math.radians(o['soft']);so=bpy.data.objects.new('s',su);so.rotation_euler=(math.radians(0),math.radians(-o['tilt']),math.radians(-38));bpy.context.collection.objects.link(so)
-    w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=lin(o['sky']);w.node_tree.nodes['Background'].inputs[1].default_value=o['amb']
-    sc.render.image_settings.file_format='PNG';sc.render.filepath=out;bpy.ops.render.render(write_still=True)
-
-# 구운 그림을 마무리한다: 바다 빛깔이 화면의 --sea 와 똑같아지게 맞추고, 잿빛으로 뜨는 자리는 하늘빛 쪽으로 조금 당긴다
-def finish(T,sea,kr):
-    im=np.asarray(Image.open(T+'.png').convert('RGB')).astype(np.float32);h,w=im.shape[:2];p=im[2:round(h*.03),-round(w*.1):] if kr else im[round(h*.45):round(h*.49),round(w*.1):round(w*.14)]
-    k=np.array(sea)/np.median(p.reshape(-1,3),0);im=im*k;d=np.clip(9-(im[...,2]-im[...,0]),0,None);im[...,0]-=d*.75;im[...,1]-=d*.2;im[...,2]+=d*.25
-    f=os.path.join(OUT,f"map-{NAME}{'' if MODE=='light' else '-d'}.webp");Image.fromarray(np.clip(im,0,255).round().astype(np.uint8)).save(f,quality=88,method=5);print(f,k.round(2),os.path.getsize(f)//1024,'KB')
-BASE=dict(slant=.84,rough=.34,ior=1.3,trans=.25,nz=2.2,bump=.12,sun=2.2,soft=9,tilt=48,sky=(236,244,250),amb=.58)
-LIGHT=dict(body=(214,230,240),edge=(196,218,232),mid=(104,158,190),foot=(176,212,230),glow=.24,shadow=(178,205,220),far=dict(body=(228,239,246),edge=(214,229,238),mid=(182,206,220)))
-DARK=dict(body=(108,137,152),edge=(150,181,197),mid=(44,72,87),foot=(92,130,149),glow=.1,shadow=(120,140,150),far=dict(body=(44,59,67),edge=(58,76,86),mid=(26,39,46)))
-SEA=dict(light=((234,244,250),(80,96,107)),dark=((23,33,38),(143,157,165))) # style.css 의 --sea 와 --ink-3. 바꾸면 여기도 바꾼다
-if __name__=='__main__':
-    kr=NAME!='world';px=1120 if NAME=='kr' else 2160;H=round(KH*px/KW) if kr else round((VB-VT)*px/W0);o={**BASE,**(LIGHT if MODE=='light' else DARK),**(dict(deep=.62,bev=.06,isle=2.9) if kr else dict(deep=.25,bev=.025,isle=4))}
-    L=korea_labels(px)[0] if kr else world_labels(px)[0];L=smooth(L,(3.2 if kr else .9)*SS);M=40;L=cv2.copyMakeBorder(L,M*SS,M*SS,M*SS,M*SS,cv2.BORDER_REPLICATE) # 화면 가장자리에서 땅이 잘려 보이지 않게 밖으로 더 늘인다
-    # 아주 작은 섬은 기둥처럼 보여서 낮게 세우고, 더 작은 것은 뺀다
-    rs=[(l,a/SS**2,[r/SS-M for r in p]) for l,a,p in rings(L,(2.9 if kr else .75)*SS,12 if kr else 5) if a/SS**2>(22 if kr else 7)]
-    sea,ink=SEA[MODE];b=np.empty((H,px,3),np.uint8);b[:]=sea
-    if not kr:# 위도선은 바다에 그려 유리 밑에 깔린다
+kr=NAME!='world';px=1120 if NAME=='kr' else 2160;H=round(KH*px/KW) if kr else round((VB-VT)*px/W0)
+P=dict(gap=3,R=44,T=30,sg=8,sh=34) if kr else dict(gap=1,R=9,T=11,sg=2,sh=14)
+G=2 # 셈하는 배율
+def blur(a,s):return cv2.GaussianBlur(a,(0,0),s) if s<12 else cv2.resize(cv2.GaussianBlur(cv2.resize(a,None,fx=.25,fy=.25,interpolation=cv2.INTER_AREA),(0,0),s/4),(a.shape[1],a.shape[0]),interpolation=cv2.INTER_LINEAR)
+c=lambda *v:np.array(v,np.float32)
+def shade():
+    t0=time.time();L=(korea_labels if kr else world_labels)(px)[0];L=smooth(L,P['sg']*SS)[::SS//G,::SS//G].astype(np.int32);L=smooth(L,P['sg']*G*.8)
+    n,cc,st,_=cv2.connectedComponentsWithStats((L>0).astype(np.uint8),connectivity=4);L[(st[:,4]/G/G<(260 if kr else 24))[cc]]=0 # 점처럼 남은 섬은 뺀다
+    if kr:# 울릉도와 독도는 둥글리면 사라지니 뒤에 조금 키워 놓는다
+        for la,lo,rr in((37.5,130.87,10),(37.24,131.87,7)):x,y=korea(np.array([[lo,la]]))[0]*px/KW*G;cv2.circle(L,(round(x),round(y)),rr*G,1,-1)
+    M=60*G;L=cv2.copyMakeBorder(L.astype(np.int32),M,M,M,M,cv2.BORDER_REPLICATE);h,w=L.shape
+    e=np.zeros(L.shape,bool);v=L[1:]!=L[:-1];q=L[:,1:]!=L[:,:-1];e[1:]|=v;e[:-1]|=v;e[:,1:]|=q;e[:,:-1]|=q
+    d=cv2.distanceTransform(((L>0)&~e).astype(np.uint8),cv2.DIST_L2,5)/G-P['gap'] # 화면 px 단위의 안쪽 거리
+    n,cc,st,_=cv2.connectedComponentsWithStats((d>0).astype(np.uint8),connectivity=4);ar=st[:,4]/G/G;ar[0]=0
+    d[(ar<(30 if kr else 9))[cc]]=-9
+    A=np.clip(d*G/1.5+.5,0,1) # 가장자리를 매끈하게
+    top=d>0;size=np.sqrt(ar)[cc] # 조각 크기
+    far=(L>=100)&kr
+    T=np.minimum(P['T'],size*(.32 if kr else .3))*np.where(far,.45,1);T[~top]=0
+    # 옆면: 위로 올라가 처음 만나는 윗면까지의 거리
+    ys=np.arange(h)[:,None]*np.ones((1,w),np.int32);last=np.maximum.accumulate(np.where(top,ys,-10**6),0);up=(ys-last)/G
+    li=np.clip(last,0,h-1);xi=np.arange(w)[None,:]*np.ones((h,1),np.int32);Ts=T[li,xi];Ts=np.where(last<0,0,Ts)
+    # 두께가 옆 조각으로 갑자기 바뀌지 않게
+    side=np.clip((Ts-up)*G/1.5+.5,0,1)*(Ts>0);sf=np.clip(up/np.maximum(Ts,.1),0,1) # 0 윗모서리, 1 바닥
+    farS=far[li,xi]
+    # 빛깔: 유리 뒤에 놓인 하늘빛 · 옥빛 · 연둣빛 · 살구빛이 번져 비친다
+    dk=MODE=='dark'
+    yy,xx=np.mgrid[0:h:8,0:w:8].astype(np.float32);X=(xx-M)/(w-2*M);Y=(yy-M)/(h-2*M)
+    if kr:
+        s=KW/400;cx=lambda v:.5+(v-.5)/s
+        B=[(cx(.36),.16,.2/s,.24,'mint',.9),(cx(.60),.22,.2/s,.2,'sky',.9),(cx(.30),.42,.16/s,.16,'sky',.8),(cx(.62),.44,.17/s,.17,'aqua',.9),(cx(.40),.33,.09/s,.10,'lime',.75),(cx(.30),.66,.17/s,.13,'aqua',1),(cx(.50),.60,.13/s,.12,'mint',.9),(cx(.62),.57,.15/s,.13,'lime',1.2),(cx(.635),.585,.08/s,.07,'apri',1.3),(cx(.27),.93,.10/s,.08,'mint',.9),(cx(.80),.85,.3/s,.2,'sky',.6)]
+    else:B=[(.16,.18,.12,.2,'aqua',.9),(.24,.32,.10,.12,'mint',.8),(.33,.62,.09,.2,'mint',.9),(.30,.5,.06,.1,'lime',.6),(.50,.28,.07,.1,'aqua',.8),(.555,.47,.10,.17,'lime',1.0),(.56,.50,.055,.09,'apri',.85),(.57,.66,.08,.12,'mint',.7),(.70,.18,.16,.16,'sky',.8),(.78,.36,.10,.12,'aqua',.9),(.83,.52,.08,.1,'lime',.5),(.88,.66,.09,.12,'mint',.85),(.38,.12,.08,.12,'sky',.9),(.6,.97,.3,.08,'sky',.9)]
+    C=dict(base=c(158,206,235),sky=c(120,184,228),aqua=c(108,200,210),mint=c(122,212,184),lime=c(196,226,130),apri=c(252,190,146)) if not dk else dict(base=c(72,112,138),sky=c(66,112,150),aqua=c(52,124,132),mint=c(62,134,118),lime=c(118,142,78),apri=c(166,112,84))
+    F=np.zeros(X.shape+(3,),np.float32)+C['base']
+    for a,b,r1,r2,k,al in B:
+        m=(np.exp(-(((X-a)/r1)**2+((Y-b)/r2)**2))*al*(.6 if k in('lime','apri') else .85)).clip(0,.92)[...,None];F=F*(1-m)+C[k]*m
+    F=cv2.resize(F,(w,h),interpolation=cv2.INTER_CUBIC)
+    sea=c(234,244,250) if not dk else c(23,33,38) # style.css 의 --sea. 바꾸면 여기도 바꾼다
+    F=np.where(farS[...,None]|far[...,None],F*.0+(sea*.62+C['base']*.38),F)
+    wh=c(255,255,255);lit=wh if not dk else c(196,232,240)
+    # 윗면의 둥근 모서리
+    R=np.minimum(P['R'],np.maximum(size*.36,1.5));R=np.where(top,R,1);u=np.clip(d/R,0,1);hh=np.sqrt(np.clip(1-(1-u)**2,0,1)).astype(np.float32);hh=blur(hh,P['R']*G*.16)
+    gx=cv2.Sobel(hh,cv2.CV_32F,1,0,ksize=3)/8*R*G;gy=cv2.Sobel(hh,cv2.CV_32F,0,1,ksize=3)/8*R*G # 밖에서 안으로 오르는 기울기
+    lx,ly=.5,.866;f=np.clip(gx*lx+gy*ly,-1.4,1.4) # +: 빛(왼쪽 위)을 보는 모서리, -: 빛이 빠져나오는 모서리
+    ds=cv2.distanceTransform((L>0).astype(np.uint8),cv2.DIST_L2,5)/G-P['gap'];ink=1-(.22 if kr else .5)*blur(np.clip((ds-d-1)/4,0,1).astype(np.float32),2*G) # 이웃과 맞닿은 모서리는 바닷가보다 얕게
+    f=f*ink;lp,ln=np.clip(f,0,1),np.clip(-f,0,1);sl=np.clip(np.hypot(gx,gy),0,1)
+    big=blur(np.where(top,1,0).astype(np.float32),P['R']*G*1.6) # 덩어리 속: 가운데는 옅고 가장자리로 갈수록 진하다
+    core=np.clip((d/R-.6)/3,0,1)
+    deepc=F*(.80 if not dk else .72)-(c(18,4,0) if not dk else c(6,0,0))
+    Tp=F+(lit-F)*(.22*core)[...,None]                    # 속이 맑다
+    Tp=Tp+(deepc-Tp)*(np.clip(lp*1.1,0,1)*.55*(1-.5*u))[...,None] # 빛 쪽 가장자리는 색이 고인다
+    Tp=Tp+(lit-Tp)*(blur((ln**1.7).astype(np.float32),P['R']*G*.1)*(.78 if not dk else .4))[...,None]   # 반대쪽 가장자리로 빛이 모인다
+    sheen=np.exp(-((u-.62)/.2)**2)*np.clip(f+.12,0,1);sheen=blur(sheen.astype(np.float32),P['R']*G*.16)
+    Tp=Tp+(lit-Tp)*np.clip(sheen*(1.0 if not dk else .6),0,.42)[...,None]    # 뿌연 표면에 넓게 번진 반사
+    rim=np.exp(-((d-.9)/.8)**2)*top;Tp=Tp+(lit-Tp)*(rim*(.12+.5*ln+.1*lp)*(1 if not dk else .55)*ink)[...,None]
+    # 옆면: 앞면보다 밝고 투명하다
+    Sc=F+(lit-F)*(.46 if not dk else .16);mid=np.exp(-((sf-.5)/.28)**2);Sc=Sc+(F-Sc)*(mid*.55)[...,None]
+    Sc=Sc+(lit-Sc)*(np.exp(-((sf-1)/.16)**2)*(.75 if not dk else .5)+np.exp(-(sf/.12)**2)*(.6 if not dk else .35))[...,None].clip(0,1)
+    # 바닥: 색이 묻은 부드러운 그림자와 유리를 지나온 빛
+    body=np.maximum(A*top,side).astype(np.float32);hw=np.where(farS|far,.4,1).astype(np.float32)*body;sh=P['sh']*G
+    def sft(a,dx,dy,s):return blur(cv2.warpAffine(a,np.float32([[1,0,dx*G],[0,1,dy*G]]),(w,h),borderMode=cv2.BORDER_REPLICATE),s*G)
+    k=P['sh']/26
+    s1=sft(hw,10*k,16*k,14*k);s2=sft(hw,3*k,5*k,4*k)
+    colr=blur((F*hw[...,None]).astype(np.float32),sh*.6)/np.maximum(blur(hw,sh*.6),.05)[...,None]
+    bg=np.zeros((h,w,3),np.float32)+sea
+    if not kr:
+        sc=px*G/W0
         for la in(-60,-30,0,30,60):
-            l=b.copy();cv2.polylines(l,[np.round(world(np.stack([np.linspace(-180,180,73),np.full(73,float(la))],1))*px/W0*16).astype(np.int32)],False,ink,2,cv2.LINE_AA,4);k=.17 if la else .3;b=cv2.addWeighted(b,1-k,l,k,0)
-    T=os.path.join(os.environ.get('TMPDIR','/tmp'),f'mk-{NAME}-{MODE}');Image.fromarray(b).save(T+'-sea.png');scene(rs,px,H,px,o,lambda l:kr and l>=100,T+'.png',SMP,PCT,T+'-sea.png')
-    print(len(rs),'덩어리');finish(T,sea,kr)
+            z=np.zeros((h,w),np.uint8);cv2.polylines(z,[np.round((world(np.stack([np.linspace(-180,180,73),np.full(73,float(la))],1))*sc+M)*16).astype(np.int32)],False,255,3 if la else 4,cv2.LINE_AA,4);bg=bg+((c(80,96,107) if not dk else c(143,157,165))-bg)*(z/255*(.13 if la else .24))[...,None]
+    shc=(colr*c(.62,.74,.80)) if not dk else c(6,11,14)
+    bg=bg+(shc-bg)*(s1*(.62 if not dk else .55))[...,None];bg=bg+(shc-bg)*(s2*(.42 if not dk else .4))[...,None]
+    gl=sft(hw,4*k,20*k,5*k)*(1-s2*.6);bg=bg+(colr*.35+lit*.65-bg)*(np.clip(gl,0,1)*np.clip(1-s2,0,1)*(.45 if not dk else .10))[...,None]
+    land=blur(np.clip(ds+P['gap']-1,0,1).astype(np.float32),.8*G);bg=bg+((F*.62+lit*.38 if not dk else F*.86+lit*.14)-bg)*(land*(.8 if not dk else .92))[...,None] # 조각 사이의 틈에는 빛이 고인다
+    im=bg+(Sc-bg)*(side*np.where(farS,.6,.93))[...,None]
+    im=im+(Tp-im)*(A*top*np.where(far,.8,1))[...,None]
+    nz=np.random.default_rng(3).normal(0,1,(h//2+1,w//2+1)).astype(np.float32);nz=cv2.resize(nz,(w,h));im=im+(nz*(A*top)*1.1)[...,None]
+    im=im[M:-M,M:-M];im=cv2.resize(im,(px,H),interpolation=cv2.INTER_AREA);f=os.path.join(OUT,f"map-{NAME}{'' if MODE=='light' else '-d'}.webp")
+    Image.fromarray(np.clip(im,0,255).round().astype(np.uint8)).save(f,quality=90,method=5);print(f,os.path.getsize(f)//1024,'KB',round(time.time()-t0,1),'초')
+if __name__=='__main__':shade()

@@ -29,6 +29,7 @@ const P={
  drop:'<path d="M12 3.500c3.700 4.500 5.700 7.700 5.700 10.700a5.700 5.700 0 0 1-11.400 0c0-3 2-6.200 5.700-10.700zM9.300 14.500a2.700 2.700 0 0 0 2.700 2.700"/>',
  sword:'<path d="M5 4l10.500 11M19 4 8.500 15M12.500 18l5-5M11.500 18l-5-5M16 16l3.500 4M8 16l-3.500 4"/>',
  boat:'<path d="M3.500 15.500h17l-2.700 4.500H6.200zM11.500 3.500v12M11.500 4.500c4 1.700 6 4.500 6.500 8.500h-6.500M9.500 7c-1.700 1.700-2.700 3.700-3 6h3"/>',
+ tv:'<path d="M4 7.500h16v11H4zM8.500 3.500l3.500 4 3.500-4M16.500 11v.01M16.500 14.500v.01"/>',
  film:'<path d="M4 9.500h16v10H4zM4 9.500l1-4.500 15.300 2.700M8 5.500l2.500 4M13 6.400l2.500 3.100"/>',
  me:'<circle cx="10" cy="8.500" r="3.500"/><path d="M3.500 20c.5-4 2.900-6 6.500-6 1.300 0 2.400.3 3.300.8M18 12.500v1.500M18 20v1.500M14.500 17H13M23 17h-1.500"/><circle cx="18" cy="17" r="2"/>',
  list:'<path d="M9 6.500h11M9 12h11M9 17.500h11M4.500 6.500h.6M4.500 12h.6M4.500 17.500h.6"/>',
@@ -48,6 +49,7 @@ const P={
  link:'<path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/>'};
 export const ico=(k,c='')=>`<svg class="i ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[k]}</svg>`;
 export const CATICO={record:'medal',disaster:'warn',phenomenon:'storm',forecast:'gauge',history:'glass',people:'man',culture:'bowl',story:'film'};
+export const WORKICO={drama:'tv',film:'film',novel:'book',poem:'quote'};
 export const GENREICO={mystery:'loupe',wonder:'spark',horror:'eye',suspense:'clock',tragedy:'drop',war:'sword',adventure:'boat',people:'man',discovery:'bulb',folk:'bowl'};
 // 문서 소제목: 제목의 낱말로 고르고, 없으면 그 절에 든 것(연표 · 막대나 표)으로 고른다
 export const secIco=(t,body='')=>({개요:'info',이야기:'book',여담:'talk',논란:'scale','숫자로 보기':'bars',연표:'clock'})[t]

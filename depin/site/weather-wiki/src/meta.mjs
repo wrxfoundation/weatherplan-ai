@@ -5,4 +5,7 @@ export const CATNOTE={record:'가장 덥고, 춥고, 많이 내린 곳',disaster
 // 장르: 갈래(무엇에 관한 글)와 따로, 어떤 맛으로 읽히는지. 문서마다 genre:[첫 장르, 곁 장르] 하나나 둘
 export const GENRES={mystery:'추리',wonder:'신비',horror:'공포',suspense:'긴박',tragedy:'비극',war:'전쟁',adventure:'모험',people:'인생',discovery:'발견',folk:'풍속'};
 export const GENRENOTE={mystery:'남은 단서로 그날을 되짚는다',wonder:'눈으로 보고도 믿기 어려운 하늘',horror:'등 뒤가 서늘해지는 날씨',suspense:'시간이 얼마 남지 않았다',tragedy:'막을 수 있었을까 묻게 되는 이야기',war:'날씨가 갈라놓은 싸움',adventure:'날씨를 재러 끝까지 간 사람들',people:'하늘에 한평생을 건 사람',discovery:'처음으로 까닭을 알아낸 순간',folk:'날씨가 만든 장터와 밥상과 놀이'};
+// 작품 종류: 드라마 · 영화 · 소설 · 시와 희곡. 새 글은 문서에 work:'drama' 처럼 하나를 적는다. 그 칸이 없던 때의 글은 여기에 적어 둔다
+export const WORKS={drama:'드라마',film:'영화',novel:'소설',poem:'시와 희곡'};
+export const WORKOF={'first-snow':'drama','day-after-tomorrow':'film','parasite-rain':'film','rashomon-rain':'film','singin-in-the-rain':'film','martian-storm':'novel','mujin-fog':'novel','oz-tornado':'novel','snow-country':'novel',sonagi:'novel','wuthering-heights':'novel','tempest-1609':'poem','yun-dongju-snow-map':'poem'};
 export const REGIONS={kr:'한국',asia:'아시아',eu:'유럽',na:'북아메리카',sa:'중남미',af:'아프리카',oc:'오세아니아',polar:'극지방',world:'세계 전체'};
