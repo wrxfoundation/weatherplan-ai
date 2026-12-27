@@ -126,23 +126,41 @@ var cal=$('.cal');if(cal){var sec=$('[data-m="'+M+'"]',cal);sec.classList.add('c
   if(!lis.some(function(l){return l.classList.contains('on')})){var ml=el('li');ml.id='now';ml.appendChild(mark);var u=$('ul',sec);if(u)u.insertBefore(ml,after?after.nextSibling:u.firstChild)}
   var tn=$('#tonow');if(tn&&$('#now')){tn.textContent='오늘 '+M+'월 '+Dd+'일로 가기';tn.hidden=false}}
 
+// 태그 지도: 고른 태그와 가까운 태그를 선으로 잇는다. pick(태그 또는 '')은 쪽마다 할 일
+function tagMap(box,pick){var as=$$('a',box),sv=$('svg',box),cur='';
+  function draw(t){sv.textContent='';as.forEach(function(a){a.classList.remove('on','nr')});box.classList.toggle('sel',!!t);var a=as.filter(function(x){return x.dataset.t===t})[0];if(!a)return;a.classList.add('on');
+    a.dataset.n.split(' ').forEach(function(i){var b=as[i];if(!b||!b.offsetWidth)return;b.classList.add('nr');var l=D.createElementNS('http://www.w3.org/2000/svg','line'),W0=box.clientWidth,H0=box.clientHeight;l.setAttribute('x1',a.offsetLeft/W0*100);l.setAttribute('y1',a.offsetTop/H0*100);l.setAttribute('x2',b.offsetLeft/W0*100);l.setAttribute('y2',b.offsetTop/H0*100);sv.appendChild(l)})}
+  function set(t){cur=t;as.forEach(function(a){a.dataset.t===t?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});draw(t)}
+  as.forEach(function(a){a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();pick(cur===a.dataset.t?'':a.dataset.t)});
+    a.addEventListener('mouseenter',function(){draw(a.dataset.t)});a.addEventListener('focus',function(){draw(a.dataset.t)})});
+  box.addEventListener('mouseleave',function(){draw(cur)});box.addEventListener('focusout',function(){draw(cur)});addEventListener('resize',function(){draw(cur)});return set}
+function tagNote(tg,t,msg,clear,more){tg.hidden=!t;tg.textContent='';if(!t)return;tg.appendChild(D.createTextNode(msg));var b=el('button','','모두 보기');b.type='button';b.onclick=clear;tg.appendChild(b);if(more){var a=el('a','',more[0]);a.href=more[1];tg.appendChild(a)}}
+
+/* calendar: topics */
+if(cal){var cset=tagMap($('.ctg .tg0'),function cpick(t){cset(t);var k=0;$$('section',cal).forEach(function(s){var m=0;$$('li[data-s]',s).forEach(function(li){var ok=!t||by[li.dataset.s].g.indexOf(t)>=0;li.hidden=!ok;if(ok)m++});$$('.nowl',s).forEach(function(x){x.parentNode.hidden=!!t});s.hidden=!!t&&!m;k+=m});
+    var all=W.items.filter(function(x){return x.g.indexOf(t)>=0}).length,ln=$('.ctg [data-t="'+(window.CSS&&CSS.escape?CSS.escape(t):t)+'"]');tagNote($('.ctg .tagon'),t,k?'「'+t+'」 이야기가 있는 날 '+k+'번. ':'「'+t+'」 글에는 날짜가 적힌 이야기가 없습니다. ',function(){cpick('')},t&&ln?['문서 '+all+'편 보기',ln.href]:null)})}
+
+/* treemap: 다 들어가지 않는 제목은 초점도 받지 않게 감춘다 */
+(function(){var us=$$('.tm0 ul');if(!us.length)return;function fit(){us.forEach(function(u){var w=u.clientWidth,h=u.clientHeight;[].forEach.call(u.children,function(l){l.style.visibility=h<26||l.offsetLeft-u.offsetLeft>=w-4||l.offsetTop-u.offsetTop+l.offsetHeight>h+3?'hidden':''})})}fit();addEventListener('resize',fit);D.fonts&&D.fonts.ready.then(fit)})();
+
 /* all documents */
 var vp=$('#vpic');if(vp){
-  var cat='all',gen='',gch=$$('.gchips button'),tag='',reg=$('#reg'),qi=$('#q'),its=$$('.it',vp),lis2=$$('.abc li'),none=$('.none'),cnt=$('#cnt'),box=$('.dl'),tg=$('.tagon');
+  var cat='all',gen='',gch=$$('.gchips button'),tag='',reg=$('#reg'),qi=$('#q'),its=$$('.it',vp),lis2=$$('.abc li'),none=$('.none'),cnt=$('#cnt'),box=$('.dl'),tg=$('.tagon'),tset=null;
   filter=function(){var w=words(qi.value),k=0,ok={};W.items.forEach(function(x){ok[x.s]=(cat==='all'||(cat==='saved'?saved.indexOf(x.s)>=0:x.c===cat))&&(!gen||x.e.indexOf(gen)>=0)&&(!reg.value||x.r===reg.value)&&(!tag||x.g.indexOf(tag)>=0)&&w.every(function(t){return score(x,t)>0});if(ok[x.s])k++});
     its.concat(lis2).forEach(function(e){e.hidden=!ok[e.dataset.s]});$$('.abc section').forEach(function(s){s.hidden=!$$('li',s).some(function(l){return!l.hidden})});
     none.hidden=k>0;none.textContent=cat==='saved'&&!saved.length?'저장한 문서가 없습니다. 그림 위의 책갈피를 누르면 여기에 모입니다.':'찾는 문서가 없습니다. 조건을 줄이거나 다른 낱말로 찾아보세요.';cnt.textContent=k+'개';
-    tg.hidden=!tag;tg.textContent='';if(tag){tg.appendChild(D.createTextNode('분류 「'+tag+'」만 보고 있습니다.'));var b=el('button','','모두 보기');b.type='button';b.onclick=function(){tag='';filter()};tg.appendChild(b)}
+    tagNote(tg,tag,'「'+tag+'」 태그가 달린 글입니다. ',function(){tag='';filter()});tset&&tset(tag);
     // 고른 조건을 주소에 적어 둔다. 문서를 읽고 되돌아와도, 주소를 보내도 그대로 열린다
     var u=new URLSearchParams();if(cat!=='all')u.set('c',cat);if(gen)u.set('g',gen);if(reg.value)u.set('r',reg.value);if(tag)u.set('t',tag);if(qi.value.trim())u.set('q',qi.value.trim());u=u.toString();
     try{history.replaceState(null,'',location.pathname+(u?'?'+u:'')+location.hash)}catch(e){}};
+  tset=tagMap($('.tgw .tg0'),function(t){tag=t;filter()});
   var chips=$$('.chips button');function pick(v2){cat=v2;chips.forEach(function(c){c.setAttribute('aria-pressed',c.value===v2)})}
   chips.forEach(function(b){b.addEventListener('click',function(){pick(b.value);filter()})});
   function pickG(g){gen=g;gch.forEach(function(c){c.setAttribute('aria-pressed',c.value===g)})}
   gch.forEach(function(b){b.addEventListener('click',function(){pickG(gen===b.value?'':b.value);filter()})});
   reg.addEventListener('change',filter);qi.addEventListener('input',function(){filter();loadText(filter)});
-  var vw=$$('.view button');function view(x){box.classList.toggle('abcv',x==='abc');vw.forEach(function(b){b.setAttribute('aria-pressed',b.value===x)})}
-  vw.forEach(function(b){b.addEventListener('click',function(){view(b.value);store.set('ww-view',b.value)})});if(store.get('ww-view')==='abc')view('abc');
+  var vw=$$('.view button');function view(x){box.classList.toggle('abcv',x==='abc');box.classList.toggle('tagv',x==='tag');if(tset)tset(tag);vw.forEach(function(b){b.setAttribute('aria-pressed',b.value===x)})}
+  vw.forEach(function(b){b.addEventListener('click',function(){view(b.value);store.set('ww-view',b.value)})});var v0=store.get('ww-view');if(v0==='abc'||v0==='tag')view(v0);
   var ps=new URLSearchParams(qs);if(W.cats[ps.get('c')]||ps.get('c')==='saved')pick(ps.get('c'));if(W.regs[ps.get('r')])reg.value=ps.get('r');if(W.genres[ps.get('g')]){pickG(ps.get('g'));var go0=$('.gchips [aria-pressed="true"]'),gb=go0.parentNode;gb.scrollLeft=go0.offsetLeft-gb.offsetLeft-gb.clientWidth/2+go0.offsetWidth/2}tag=ps.get('t')||'';if(ps.get('q')){qi.value=ps.get('q');loadText(filter)}
   filter()}
 paint();
