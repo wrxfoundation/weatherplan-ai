@@ -14,7 +14,7 @@ export default {
   days: [],
   body: `
 == 개요
-**「태풍」**은 조지프 콘래드(Joseph Conrad)가 1902년에 낸 소설이다. 상상력이라고는 없는 선장 맥훠가 기압계의 경고를 읽고도 태풍 한가운데로 배를 몰고 들어간다[^1]. 콘래드는 작가가 되기 전에 배를 탔고, 일등항해사로 일한 적도 있다[^5].
+**「태풍」**은 조지프 콘래드(Joseph Conrad)가 1902년에 낸 소설이다[^6]. 상상력이라고는 없는 선장 맥훠가 기압계의 경고를 읽고도 태풍 한가운데로 배를 몰고 들어간다[^1]. 콘래드는 작가가 되기 전에 배를 탔고, 1886년에는 선장 자격도 땄다[^6].
 
 소설에는 당시 뱃사람들이 배우던 태풍 피하는 법이 그대로 나온다. 이 문서는 그 방법이 무엇이었는지, 선장이 무엇을 놓쳤는지를 살핀다. 결말이 나온다.
 
@@ -58,6 +58,6 @@ export default {
 * 배를 지키려고 폭풍 예보를 시작한 사람은 [[fitzroy|피츠로이]]다. 폭풍을 겪은 작가가 쓴 다른 소설은 [[okeechobee-1928|호수가 기울던 밤]]에 있다.
 `,
   tail: ['기압계 하나로 배들을 살리려 한 사람이 있었습니다', 'fitzroy'],
-  src: [['EBSCO, 조지프 콘래드의 「태풍」 해설', 'https://www.ebsco.com/research-starters/literature-and-writing/typhoon-joseph-conrad'], ['조지프 콘래드, 「태풍」 원문과 작가의 말 (프로젝트 구텐베르크)', 'https://www.gutenberg.org/files/1142/1142-h/1142-h.htm'], ['홍콩 천문대, 태풍 둘레의 바람과 물결', 'https://www.hko.gov.hk/en/wservice/tsheet/pms/files/Wind_and_wave_tropical_cyclones_final.pdf'], ['미국 국립허리케인센터, 바다에서 허리케인 피하기', 'https://www.nhc.noaa.gov/prepare/marine.php'], ['조지프 콘래드, 「바다의 거울」 원문 (프로젝트 구텐베르크)', 'https://www.gutenberg.org/files/1058/1058-0.txt']],
+  src: [['EBSCO, 조지프 콘래드의 「태풍」 해설', 'https://www.ebsco.com/research-starters/literature-and-writing/typhoon-joseph-conrad'], ['조지프 콘래드, 「태풍」 원문과 작가의 말 (프로젝트 구텐베르크)', 'https://www.gutenberg.org/files/1142/1142-h/1142-h.htm'], ['홍콩 천문대, 태풍 둘레의 바람과 물결', 'https://www.hko.gov.hk/en/wservice/tsheet/pms/files/Wind_and_wave_tropical_cyclones_final.pdf'], ['미국 국립허리케인센터, 바다에서 허리케인 피하기', 'https://www.nhc.noaa.gov/prepare/marine.php'], ['조지프 콘래드, 「바다의 거울」 원문 (프로젝트 구텐베르크)', 'https://www.gutenberg.org/files/1058/1058-0.txt'], ['Encyclopedia.com, 조지프 콘래드', 'https://www.encyclopedia.com/people/literature-and-arts/english-literature-20th-cent-present-biographies/joseph-conrad']],
   checked: '2026-12-27',
 };
