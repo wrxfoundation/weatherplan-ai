@@ -20,7 +20,8 @@ h1{font:500 17px/44px var(--serif);letter-spacing:-.02em;color:var(--ink);paddin
 .tools button+button{border-left:.7px solid var(--line);border-radius:0}.tools button:last-child{border-radius:0 9px 9px 0}.tools button:hover{color:var(--ink);background:#efe9d9}.tools button[aria-pressed=true]{color:var(--sky)}
 .pn{position:fixed;z-index:3;background:var(--card);border:.7px solid var(--line);border-radius:14px;box-shadow:0 10px 24px -14px #1c2a3866;padding:20px;transition:transform .7s var(--e),opacity .4s;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--dot) transparent}
 .pn h2{font:600 18px/1.4 var(--serif);letter-spacing:-.025em}.pn .sub{font-size:14px;color:var(--ink-3);line-height:1.5}
-.bld{left:20px;top:76px;width:246px}
+.bld{left:20px;top:76px;width:246px;max-height:calc(100% - 100px)}
+@media(min-width:861px) and (max-height:800px){.pn{padding-block:14px}.bud{margin-top:4px}.tl button{min-height:44px;padding-block:2px}.tip{min-height:0;margin:6px 0}}
 .dis,.live,.res{right:20px;top:76px;width:344px;max-height:calc(100% - 100px)}
 body:not([data-state=ready]) :is(.bld,.dis),body:not([data-state=run]) .live,body:not([data-state=done]) .res{opacity:0;pointer-events:none;visibility:hidden;transition:transform .7s var(--e),opacity .3s,visibility 0s .3s}
 body:not([data-state=ready]) .bld{transform:translateX(-24px)}body:not([data-state=ready]) .dis,body:not([data-state=run]) .live,body:not([data-state=done]) .res{transform:translateX(24px)}
