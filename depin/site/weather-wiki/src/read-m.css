@@ -12,12 +12,13 @@
 .tcd::backdrop{background:rgba(14,22,31,.42)}.tcd>div:first-child{flex:none;display:flex;align-items:center;justify-content:space-between;padding:8px 0 4px}.tcd h2{font:600 17px/1.4 var(--sans);letter-spacing:0}
 .tcl{overflow:auto;overscroll-behavior:contain;margin-inline:-8px;font-size:16px;line-height:1.5}.tcd ol{list-style:none}.tcd li a{display:grid;grid-template-columns:32px minmax(0,1fr);gap:6px;align-items:baseline;padding:11px 8px;border-radius:var(--r0);color:var(--ink);text-decoration:none;text-wrap:pretty}.tcd ol ol a{font-size:15px;padding-block:9px;color:var(--ink-2)}.tcd i{font-style:normal;color:var(--ink-3);font-variant-numeric:tabular-nums}
 .tcd nav a.on{background:var(--mist);font-weight:600;color:var(--ink)}
-/* 표: 화면 끝까지 쓰고, 더 있으면 그쪽 가장자리에 그늘이 진다 */
-.dp .tw{margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);background:linear-gradient(90deg,var(--paper) 40%,transparent) 0 0/36px 100% no-repeat local,linear-gradient(270deg,var(--paper) 40%,transparent) 100% 0/36px 100% no-repeat local,linear-gradient(90deg,var(--sh),transparent) 0 0/12px 100% no-repeat scroll,linear-gradient(270deg,var(--sh),transparent) 100% 0/12px 100% no-repeat scroll}
+/* 표: 화면 끝까지 쓰고, 더 있으면 그쪽 가장자리가 옅어진다(어느 쪽인지는 ease.js 가 more · less 로 적는다) */
+.dp .tw{--a:#000;--z:#000;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut)}.dp .tw.more{--z:transparent}.dp .tw.less{--a:transparent}
+.dp .tw:is(.more,.less){-webkit-mask-image:linear-gradient(90deg,var(--a),#000 34px calc(100% - 34px),var(--z));mask-image:linear-gradient(90deg,var(--a),#000 34px calc(100% - 34px),var(--z))}
 /* 누르는 자리: 글줄은 그대로 두고 둘레만 넓힌다 */
 .crumb{line-height:1.9}.crumb a{padding-block:9px}
 .fn a{padding:14px 5px;margin-inline:-3px}.fn a+a{margin-left:0}
-.notes .bk{padding:8px 8px 8px 0;margin:-8px -8px -8px 0;min-width:34px}.notes .rf a{display:inline-block;min-width:30px;padding:6px 4px;text-align:center}.notes .nt a{padding-block:8px}
+.notes li{align-items:baseline}.notes .bk{padding:8px 8px 8px 0;margin:-8px -8px -8px 0;min-width:34px}.notes .rf a{display:inline-block;min-width:30px;padding:6px 4px;text-align:center}.notes .nt a{padding-block:8px}
 .cite a,.links p a,.tags a{padding-block:9px}.links p{gap:0 20px}.tags{gap:0 18px}
 .toc li a,.toc ol ol a{padding-block:11px}.fold{width:46px;height:46px;margin:-10px -8px -10px 0}
 }

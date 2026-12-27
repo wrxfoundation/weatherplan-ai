@@ -118,6 +118,8 @@ if(tx){
   tcb.addEventListener('click',function(){stopAuto();if(!ez.hidden)open(false);hide();tcl.innerHTML=$('.toc nav').outerHTML;tcd.showModal();var o=$('a.on',tcl);if(o){o.setAttribute('aria-current','true');tcl.scrollTop=o.offsetTop-tcl.offsetTop-tcl.clientHeight/3}});
   tcd.addEventListener('click',function(e){var a=e.target.closest('a');if(a){e.preventDefault();tcd.close();$('.toc a[href="'+a.getAttribute('href')+'"]').click()}else if(e.target===tcd||e.target.closest('button'))tcd.close()});
   addEventListener('scroll',secSoon,{passive:true});if(NW.addEventListener)NW.addEventListener('change',secSoon);
+  $$('.tw').forEach(function(w){function e(){var r=w.scrollWidth-w.clientWidth-w.scrollLeft;w.classList.toggle('more',r>4);w.classList.toggle('less',w.scrollLeft>4)}
+    w.addEventListener('scroll',e,{passive:true});if(window.ResizeObserver){var o=new ResizeObserver(e);o.observe(w);if(w.firstElementChild)o.observe(w.firstElementChild)}else e()});
   if(set.t){set.t=false;turn(true)}
   if(location.hash==='#go'&&old)goTo(old);else{var mm=location.hash.match(/^#mark(\d+)$/);if(mm&&mk[here]&&mk[here][mm[1]])goTo(mk[here][mm[1]])}
   track()}
