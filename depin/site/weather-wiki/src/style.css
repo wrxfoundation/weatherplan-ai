@@ -278,7 +278,6 @@ figure.fg{border:1px solid var(--line);background:var(--card);border-radius:var(
 @media (max-width:1200px){.yr u{display:none}}
 @media (max-width:1000px){.yg{flex-direction:column;gap:14px}.yr{flex:none;flex-direction:row;align-items:flex-end;gap:10px}.yr>b{flex:0 0 78px;margin:0;line-height:1.45}.yr ul{flex:1;grid-template-columns:repeat(10,minmax(0,1fr))}.yr li{--yh:44px}.yb small{line-height:18px}.yb{height:calc(var(--yh) + 20px)}.grid.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:480px){.yr{gap:6px}.yr>b{flex-basis:66px;font-size:13.5px}.yb i{width:calc(100% - 4px)}}
-.yg::after{content:"";position:absolute;left:0;right:0;bottom:25px;height:1px;background:var(--ink-3)}.yg{border-bottom:0}
 
 /* ── 연표: 줄기와 점 ── */
 .tl{position:relative}.tl li{border:0!important;padding:9px 0 9px 26px;position:relative}.tl li::before{content:"";position:absolute;left:3px;top:calc(9px + .62em);width:9px;height:9px;border-radius:50%;background:var(--card);border:2px solid var(--sky);z-index:1}.tl li::after{content:"";position:absolute;left:7px;top:0;bottom:0;width:1px;background:var(--line)}.tl li:first-child::after{top:calc(9px + .62em)}.tl li:last-child::after{bottom:auto;height:calc(9px + .62em)}
