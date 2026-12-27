@@ -13,6 +13,7 @@ const STATUS_EN = { operating: 'Operating', construction: 'Construction', planne
 const GEOCODE_EN = {
   road: 'Road-name address (verified)',
   parcel: 'Parcel (operator public address)',
+  dong: 'Neighbourhood or industrial-park point',
   sigungu: 'Sigungu centroid',
   sido: 'Sido centroid',
 }

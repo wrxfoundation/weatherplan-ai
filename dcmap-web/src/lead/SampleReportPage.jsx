@@ -6,7 +6,7 @@ import { useMapLang, setMapLang } from '../i18n/mapLang.js'
 
 const TITLE = '정밀 부지 리포트 — 견본 | AI InfraMap'
 const DESC =
-  '정밀 부지 리포트 견본(가상 부지·예시 데이터) — 계통영향평가 통과 전망, 변전소 실측 여유, 수전전압 트랙, 인허가 리드타임, 리스크. 한국어·English.'
+  '정밀 부지 리포트 견본(가상 부지·예시 데이터) — 계통영향평가 점수 범위, 변전소 실측 여유, 수전전압 트랙, 인허가 리드타임, 리스크. 한국어·English.'
 
 /* 세일즈 담보물(KO/EN) — 정밀 리포트 산출물 견본. 정직성: 가상 부지 + 예시 데이터 명시, 실제 판정 아님. */
 const AXES = [
@@ -17,11 +17,11 @@ const AXES = [
   { got: 7, max: 10, ko: '기상 (냉각)', en: 'Climate (cooling)', koNote: '연평균 기온·프리쿨링 일수 — 예시', enNote: 'Annual temp · free-cooling days — illustrative' },
 ]
 const GATE = [
-  { ko: '입지(수도권 억제 배점)', en: 'Location (capital-region penalty)', vKo: '비수도권 +10', vEn: 'Non-capital +10', tone: 'good' },
-  { ko: '계통 공급여유', en: 'Regional grid headroom', vKo: '시도 여유 충분', tone: 'good', vEn: 'Ample provincial headroom' },
-  { ko: '관할 변전소 실측 여유', en: 'Substation reserve (measured)', vKo: '240MW (154kV)', vEn: '240MW (154kV)', tone: 'good' },
-  { ko: '지역 승인율(참고)', en: 'Regional approval rate (ref)', vKo: '비수도권 89.7%', vEn: 'Non-capital 89.7%', tone: 'good' },
-  { ko: '필요 수전용량', en: 'Required capacity', vKo: '60MW → 154kV 의무', vEn: '60MW → 154kV mandatory', tone: 'warn' },
+  { ko: '통과선 (비수도권 데이터센터)', en: 'Pass line (non-capital datacenter)', vKo: '70점', vEn: '70 pts', tone: 'good' },
+  { ko: '입지 점수 (자립도·분산효과·이용밀도)', en: 'Location points (self-sufficiency, dispersion, density)', vKo: '18점', vEn: '18 pts', tone: 'good' },
+  { ko: '적정전압 (60MW → 154kV)', en: 'Proper voltage (60MW → 154kV)', vKo: '감점 없음', vEn: 'No deduction', tone: 'good' },
+  { ko: '한전 기술검토 (회신 전)', en: 'KEPCO technical review (pending)', vKo: '20~45점', vEn: '20–45 pts', tone: 'warn' },
+  { ko: '사업자 서류·심의회 항목', en: 'Applicant and council items', vKo: '0~55점 (미정)', vEn: '0–55 pts (open)', tone: 'warn' },
 ]
 const TIMELINE = [
   { t: '0–2', ko: '사전검토·수전예정통지서 적정성', en: 'Pre-review · intake-notice validation', sKo: '착수', sEn: 'start' },
@@ -82,15 +82,15 @@ export default function SampleReportPage() {
               <span className="rv-cov">{t('근거 확보 커버리지 82%', 'Evidence coverage 82%')}</span>
             </div>
             <p className="rv-text">
-              {t('비수도권 산업단지 입지로 수도권 억제 배점을 피하고, 관할 변전소 실측 여유(예시 240MW)가 충분해 계통영향평가 통과 전망이 우호적입니다. 다만 60MW는 154kV 수전 의무 구간이라 수전 설비·리드타임을 초기에 확정해야 합니다. 네트워크 백본 거리는 일부 데이터 대기 — 실측 검증 권고.',
-                'A non-capital industrial-park location avoids the capital-region penalty, and substation reserve (240MW, illustrative) is ample — so the PSIA pass outlook is favorable. At 60MW the site mandates 154kV intake, so fix intake equipment and lead time early. Backbone distance is partly pending — verify on site.')}
+              {t('비수도권 산업단지라 계통영향평가 통과선이 70점이고 입지 점수가 높습니다. 관할 변전소 실측 여유(예시 240MW)도 60MW보다 큽니다. 다만 60MW는 154kV 수전 의무 구간이라 수전 설비·리드타임을 초기에 확정해야 합니다. 네트워크 백본 거리는 일부 데이터 대기 — 실측 검증 권고.',
+                'As a non-capital industrial park, the site faces a PSIA pass line of 70 and scores well on location. Substation reserve (240MW, illustrative) also exceeds the 60MW needed. At 60MW the site mandates 154kV intake, so fix intake equipment and lead time early. Backbone distance is partly pending — verify on site.')}
             </p>
           </div>
         </section>
 
         <section className="report-sec">
-          <h2>2 · {t('계통영향평가 통과 전망', 'PSIA pass outlook')}</h2>
-          <p className="report-sub">{t('5요소 가중 스코어카드 — 각 항목은 공개 근거로 산출(예시).', 'Weighted 5-factor scorecard — each from public proxies (illustrative).')}</p>
+          <h2>2 · {t('계통영향평가 점수 범위', 'PSIA score range')}</h2>
+          <p className="report-sub">{t('고시 제2026-284호 배점표로 계산합니다(예시 값).', 'Computed from the tables of Notice No. 2026-284 (illustrative values).')}</p>
           <div className="gate-scorecard">
             {GATE.map((g) => (
               <div key={g.ko} className={`gsc-row gsc-${g.tone}`}>
@@ -99,8 +99,8 @@ export default function SampleReportPage() {
               </div>
             ))}
           </div>
-          <p className="report-note">{t('판정은 확률적 전망이며 확정이 아닙니다. 실제 심사 결과·모수와 시점에 따라 달라질 수 있어, 근거와 불확실성을 함께 표기합니다.',
-            'This is a probabilistic outlook, not a decision. It varies with actual review results, sample and timing — so evidence and uncertainty are shown together.')}</p>
+          <p className="report-note">{t('공식 판정이 아닙니다. 한전 회신과 사업자 서류가 있어야 정해지는 항목은 범위로 표기합니다.',
+            'This is not an official decision. Items that depend on KEPCO’s reply or applicant documents are shown as ranges.')}</p>
         </section>
 
         <section className="report-sec">

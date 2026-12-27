@@ -1,7 +1,7 @@
 {
  "version": 2,
- "updated": "2026-10-23",
- "note": "변전소 여유 스냅샷 수집 대상 — 시군구 단위(법정동코드 앞 5자리). scripts/snapshot-headroom.mjs가 읽는다. 선정: DC 시설 좌표 → vworld 역지오코딩 법정동코드 → 한전ON 조회 결과의 시군구명이 일치한 것만(2026-10-23 검증). 확장 시 같은 검증을 거친 코드만 추가(미확인 코드 금지 — 정직성).",
+ "updated": "2026-12-27",
+ "note": "변전소 여유 스냅샷 수집 대상 — 시군구 단위(법정동코드 앞 5자리). scripts/snapshot-headroom.mjs가 읽는다. 선정: DC 시설 좌표 → vworld 역지오코딩 법정동코드 → 한전ON 조회 결과의 시군구명이 일치한 것만(2026-10-23 검증). 확장 시 같은 검증을 거친 코드만 추가(미확인 코드 금지 — 정직성). kepcoPending=true인 시군구는 법정동코드만 확인한 상태라, 수집 때 한전ON 응답의 시군구명이 일치할 때만 저장한다.",
  "verifiedVia": "vworld getAddress(legalCode) + 한전ON 변전소 검색 scope 일치",
  "targets": [
   {
@@ -82,7 +82,8 @@
    "kepcoSido": "서울특별시",
    "facilities": [
     "kr-kt-gangnam",
-    "kr-digitaledge-sel1"
+    "kr-digitaledge-sel1",
+    "kr-dbhitek-sinsa"
    ]
   },
   {
@@ -101,7 +102,8 @@
    "sigungu": "해남군",
    "kepcoSido": "전남광주통합특별시",
    "facilities": [
-    "kr-solaseado-haenam"
+    "kr-solaseado-haenam",
+    "kr-national-ai-computing-center"
    ]
   },
   {
@@ -151,7 +153,8 @@
    "facilities": [
     "kr-hana-cheongna",
     "kr-hana-cheongna-2",
-    "kr-brookfield-cheongna"
+    "kr-brookfield-cheongna",
+    "kr-idoterraone-wonchang"
    ]
   },
   {
@@ -188,7 +191,8 @@
    "kepcoSido": "세종특별자치시",
    "facilities": [
     "kr-naver-gak-sejong",
-    "kr-naver-gak-sejong-phase2"
+    "kr-naver-gak-sejong-phase2",
+    "kr-sksecurities-sejong-aidc"
    ]
   },
   {
@@ -366,12 +370,21 @@
    ]
   },
   {
+   "admCd": "41820",
+   "sido": "경기",
+   "sigungu": "가평군",
+   "kepcoSido": "경기도",
+   "facilities": [],
+   "note": "2026-07 시드(가평·미금) 시계열 연속용"
+  },
+  {
    "admCd": "47111",
    "sido": "경북",
    "sigungu": "포항시남구",
    "kepcoSido": "경상북도",
    "facilities": [
-    "kr-pohang-bluevalley"
+    "kr-pohang-bluevalley",
+    "kr-neoaicloud-pohang"
    ]
   },
   {
@@ -380,8 +393,39 @@
    "sigungu": "구미시",
    "kepcoSido": "경상북도",
    "facilities": [
-    "kr-samsungsds-gumi"
+    "kr-samsungsds-gumi",
+    "kr-samsungsds-gumi-aidc"
    ]
+  },
+  {
+   "admCd": "48121",
+   "sido": "경남",
+   "sigungu": "창원시의창구",
+   "kepcoSido": "경상남도",
+   "facilities": [
+    "kr-changwon-paryong-defense"
+   ],
+   "kepcoPending": true
+  },
+  {
+   "admCd": "48123",
+   "sido": "경남",
+   "sigungu": "창원시성산구",
+   "kepcoSido": "경상남도",
+   "facilities": [
+    "kr-hanwha-aerospace-changwon"
+   ],
+   "kepcoPending": true
+  },
+  {
+   "admCd": "48127",
+   "sido": "경남",
+   "sigungu": "창원시마산회원구",
+   "kepcoSido": "경상남도",
+   "facilities": [
+    "kr-changwon-yangdeok"
+   ],
+   "kepcoPending": true
   },
   {
    "admCd": "48250",
@@ -405,21 +449,24 @@
    ]
   },
   {
+   "admCd": "51170",
+   "sido": "강원",
+   "sigungu": "동해시",
+   "kepcoSido": "강원특별자치도",
+   "facilities": [
+    "kr-gs-donghae-aidc"
+   ],
+   "kepcoPending": true
+  },
+  {
    "admCd": "52130",
    "sido": "전북",
    "sigungu": "군산시",
    "kepcoSido": "전북특별자치도",
    "facilities": [
-    "kr-saemangeum-dc"
+    "kr-saemangeum-dc",
+    "kr-sgc-gunsan-aidc"
    ]
-  },
-  {
-   "admCd": "41820",
-   "sido": "경기",
-   "sigungu": "가평군",
-   "kepcoSido": "경기도",
-   "facilities": [],
-   "note": "2026-07 시드(가평·미금) 시계열 연속용"
   }
  ]
 }

@@ -3,7 +3,7 @@
  * - 시도 17개: 개정 로마자 표기(행정안전부 영문 표기 기준).
  * - 시군구: 시설 데이터에 실제 등장하는 값 + 권역 차트에 나오는 값. 사전에 없으면 원문(KO) 그대로 —
  *   누락은 화면에서 바로 보이므로 그때 여기 한 줄 추가하면 된다(추측 로마자 자동 생성은 하지 않음).
- * - 시설명은 데이터의 name_en(81곳 전부 보유)을 쓴다.
+ * - 시설명은 데이터의 name_en(전 시설 보유)을 쓴다.
  */
 export const SIDO_EN = {
   서울: 'Seoul', 부산: 'Busan', 대구: 'Daegu', 인천: 'Incheon', 광주: 'Gwangju', 대전: 'Daejeon',
@@ -18,7 +18,7 @@ export const SIGUNGU_EN = {
   고양시: 'Goyang', 과천시: 'Gwacheon', 구미시: 'Gumi', 군산시: 'Gunsan', 김포시: 'Gimpo', 김해시: 'Gimhae',
   부천시: 'Bucheon', 성남시: 'Seongnam', 세종시: 'Sejong', 수원시: 'Suwon', 시흥시: 'Siheung', 안산시: 'Ansan',
   안양시: 'Anyang', 용인시: 'Yongin', 의왕시: 'Uiwang', 춘천시: 'Chuncheon', 파주시: 'Paju', 포항시: 'Pohang',
-  하남시: 'Hanam', 해남군: 'Haenam-gun', 화성시: 'Hwaseong',
+  동해시: 'Donghae', 창원시: 'Changwon', 하남시: 'Hanam', 해남군: 'Haenam-gun', 화성시: 'Hwaseong',
 }
 
 /* 한글 → 로마자 — 국어의 로마자 표기법 기본 규칙 + 자주 나오는 자음 동화·연음.

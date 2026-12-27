@@ -9,7 +9,7 @@ export const PROCESS_NODES = [
   { id: 'P05', title: '부지·건축 인허가', basis: '국토계획법·건축법·지자체 조례' },
   { id: 'P06', title: '환경영향평가', basis: '환경영향평가법' },
   { id: 'P07', title: '한전 접속 신청', basis: '한전 기본공급약관 제23조' },
-  { id: 'P08', title: '계통영향평가 심의', basis: '기후에너지환경부 공고 제2025-139호 · 분산에너지법 · AIDC 특별법' },
+  { id: 'P08', title: '계통영향평가 심의', basis: '기후에너지환경부고시 제2026-284호 · 분산에너지법 · AIDC 특별법' },
   { id: 'P09', title: '송·변전 확충', basis: '한전 송변전 건설 정보공개 플랫폼' },
   { id: 'P10', title: '발전 조달', basis: '발전사업 허가대장 · EPSIS' },
   { id: 'P11', title: '금융·투자 조달', basis: '사업자 공시(DART)' },

@@ -157,9 +157,9 @@ const ARTICLES = {
   'psia-exemption-2027': {
     component: PsiaExemption,
     sources: [
-      '전력계통영향평가 시범운영: 기후에너지환경부 공고 제2025-139호 (10MW 기준·지역 배점·절차)',
-      'AI데이터센터 특별법: 비수도권 일정 규모 이하 계통영향평가 면제, 2027.2 시행 — 규모 기준은 대통령령 위임(미정, 추적 중)',
-      '345kV 여유 변전소 정보 공개 예고: 산업통상부 참고자료(2026.6.29) — 콘텐츠 등급 ①법령·고시',
+      '「전력계통영향평가 제도 운영에 관한 규정」: 기후에너지환경부고시 제2026-284호 (2026.11.16 시행) 본문·별표 1~16 — 콘텐츠 등급 ①법령·고시',
+      'AIDC 특별법(2026.6.9 공포·2027.3.10 시행)·시행령안 입법예고: 기후에너지환경부 보도자료(2026.11.20) — 확정 전',
+      '전력 이용밀도 계산: 한전 2025년 지역별 판매량 ÷ 시도 면적 — AI InfraMap 계산',
     ],
   },
   'gpu-to-mw': {
@@ -276,6 +276,9 @@ function setMeta(attr, key, content) {
   el.setAttribute('content', content)
 }
 
+/* 고시 시행(2026.11.16) 전에 쓴 글 — 본문은 당시 기록으로 두고, 바뀐 제도를 머리에 알린다 */
+const PRE_NOTICE = new Set(['market-2025h2', 'landing-edge', 'hyperscale-jukjeon', 'mega-project-aidc', 'cbre-exit-scarcity-2026', 'build-reality-2026', 'external-gates-2026'])
+
 export default function InsightPage() {
   const { slug } = useParams()
   const en = useMapLang() === 'en'
@@ -337,6 +340,13 @@ export default function InsightPage() {
             </summary>
             <p>{meta.en}</p>
           </details>
+        )}
+        {PRE_NOTICE.has(slug) && (
+          <p className="insight-update">
+            {en
+              ? <>Written before the PSIA notice took effect on 16 November 2026. The current scoring, pass lines and exemption are in <Link to="/insights/psia-exemption-2027">this article</Link> and the <Link to="/psia">score calculator</Link>.</>
+              : <>2026년 11월 16일 전력계통영향평가 고시가 시행되기 전에 쓴 글입니다. 현재 배점과 통과선, 면제 기준은 <Link to="/insights/psia-exemption-2027">새 글</Link>과 <Link to="/psia">점수 계산기</Link>에서 확인하세요.</>}
+          </p>
         )}
         <div className="prose">
           <Body />

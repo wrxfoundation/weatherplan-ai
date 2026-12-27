@@ -399,7 +399,7 @@ export default function DashboardPage() {
                   <strong> demand in the capital region, new supply outside it</strong>.
                   {rollupInsight.topDc && ` Densest DC cluster: ${sidoT(rollupInsight.topDc.sido, true)} (${rollupInsight.topDc.dcCount})`}
                   {rollupInsight.topNew && `; new generation concentrates in ${sidoT(rollupInsight.topNew.sido, true)} (${rollupInsight.topNew.newMw.toLocaleString()}MW)`}.
-                  With the PSIA ±15 points (capital penalty, non-capital bonus) on top, <strong>the incentive for new AIDCs to move to power-rich non-capital regions</strong> shows up in the numbers.
+                  With a PSIA pass line of 75 in the capital region against 70 elsewhere, <strong>the incentive for new AIDCs to move to power-rich non-capital regions</strong> shows up in the numbers.
                 </p>
               ) : (
                 <p>
@@ -409,7 +409,7 @@ export default function DashboardPage() {
                   <strong> 수요는 수도권, 신규 공급은 비수도권</strong>으로 갈린다.
                   {rollupInsight.topDc && ` 최다 DC 밀집은 ${rollupInsight.topDc.sido}(${rollupInsight.topDc.dcCount}곳)`}
                   {rollupInsight.topNew && `, 신규 발전은 ${rollupInsight.topNew.sido}(${rollupInsight.topNew.newMw.toLocaleString()}MW)에 집중`}.
-                  계통영향평가 ±15점(수도권 감점·비수도권 가점)까지 겹쳐, <strong>전력이 있는 비수도권으로 신규 AIDC가 내려갈 유인</strong>이
+                  계통영향평가 통과선도 수도권 75점, 비수도권 70점으로 달라, <strong>전력이 있는 비수도권으로 신규 AIDC가 내려갈 유인</strong>이
                   수치로 드러난다.
                 </p>
               )}
@@ -1032,7 +1032,7 @@ export default function DashboardPage() {
                       <strong>KPX 전력거래실적</strong>(data.go.kr, 연료원별 실거래).
                     </>
                   )}{' '}
-                  <Link to="/insights/market-2025h2">{en ? 'The ±15-point era →' : '±15점 시대 →'}</Link>
+                  <Link to="/psia">{en ? 'PSIA score calculator →' : '계통영향평가 점수 계산기 →'}</Link>
                 </p>
               </>
             ) : (

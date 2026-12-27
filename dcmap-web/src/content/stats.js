@@ -131,9 +131,9 @@ export const MARKET_2025H2 = {
   noteEn:
     'Limited capital-region power availability and high land costs are accelerating development decentralization (other-region pipeline 31%). Vacancy rate 6.9%. Asia construction cost in Korea $9.0/W. Large investments flowing in — OpenAI Stargate (Samsung · SK hynix · SKT · Samsung SDS), AWS $5B, Warburg Pincus Yongin, etc.',
   policy:
-    '2025.11 계통영향평가 개편 — 적정전압 필수·비기술(지역수용성·정책부합) 평가 강화·입지별 최대 ±15점 가감점(수도권 억제)·자가발전/에너지효율 의무 정량화·기술검토비 신설. 2025.9 국가기간 전력망 확충 특별법 시행(국무총리 산하 위원회·인허가 간소화·환경영향평가 특례) — 비수도권 개발 신속 지원.',
+    '2025.11 계통영향평가 개편 — 적정전압 필수·비기술(지역수용성·정책부합) 평가 강화·최대 ±15점 가감점·자가발전/에너지효율 의무 정량화·기술검토비 신설. 2025.9 국가기간 전력망 확충 특별법 시행(국무총리 산하 위원회·인허가 간소화·환경영향평가 특례) — 비수도권 개발 신속 지원.',
   policyEn:
-    '2025.11 grid-impact-assessment overhaul — mandatory adequate-voltage, strengthened non-technical (regional acceptance · policy alignment) evaluation, up to ±15 points by location (curbing the capital region), quantified self-generation / energy-efficiency obligations, and a new technical-review fee. 2025.9 National Backbone Power Grid Expansion Special Act took effect (committee under the Prime Minister · streamlined permitting · environmental-impact-assessment exceptions) — fast-tracking non-capital development.',
+    '2025.11 grid-impact-assessment overhaul — mandatory adequate-voltage, strengthened non-technical (regional acceptance · policy alignment) evaluation, adjustments of up to ±15 points, quantified self-generation / energy-efficiency obligations, and a new technical-review fee. 2025.9 National Backbone Power Grid Expansion Special Act took effect (committee under the Prime Minister · streamlined permitting · environmental-impact-assessment exceptions) — fast-tracking non-capital development.',
 }
 
 export const CUSTOMERS = {

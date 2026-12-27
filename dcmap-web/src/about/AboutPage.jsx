@@ -10,7 +10,7 @@ import { PROCESS_NODES } from '../content/processOntology.js'
 
 const TITLE = '서비스 소개 — AI InfraMap'
 const DESC =
-  'AI 데이터센터 부지 인텔리전스. 전국 시설·전력계통·인허가를 한 장의 지도로 — 임의 지점 5축 스코어, 계통영향평가 통과 전망, GPU→전력 계산기, 법령 원문 인용 AI 브리프. 공개 데이터만, 정직한 커버리지로.'
+  'AI 데이터센터 부지 인텔리전스. 전국 시설·전력계통·인허가를 한 장의 지도로 — 임의 지점 5축 스코어, 계통영향평가 점수 계산기, GPU→전력 계산기, 법령 원문 인용 AI 브리프. 공개 데이터만, 정직한 커버리지로.'
 
 /* 시장 페인 수치 — 로드맵 P07·P08과 동일한 공개 근거 문자열을 재사용(수치 단일 출처 유지) */
 const PAINS = [
@@ -52,12 +52,12 @@ const WOWS = [
   {
     num: '02',
     icon: 'power',
-    title: '계통영향평가 통과 전망 + AIDC 특별법 시나리오',
-    title_en: 'PSIA pass outlook + AIDC Special Act scenario',
-    desc: '입지·계통 여유·승인율·변전소·용량 5요소 가중 스코어카드로 심의 통과 전망을 제시하고, AIDC 특별법 면제 상한(대통령령 미정)을 슬라이더로 시뮬레이션합니다.',
-    desc_en: 'A weighted scorecard over five factors — region, grid headroom, approval rate, substation, capacity — gives a review-pass outlook, and a slider simulates the AIDC Special Act exemption cap (presidential decree pending).',
+    title: '계통영향평가 점수 계산 + AIDC 특별법 시나리오',
+    title_en: 'PSIA score calculator + AIDC Special Act scenario',
+    desc: '2026년 11월 시행된 고시 배점표로 부지별 점수 범위와 통과선까지의 여지를 계산합니다. 한전 회신이 있어야 정해지는 항목은 범위로 남깁니다. AIDC 특별법 면제 상한(시행령안 50MW)도 바꿔 가며 볼 수 있습니다.',
+    desc_en: 'Computes a site’s score range and its distance to the pass line from the official tables in force since November 2026. Items only KEPCO can settle stay as ranges. You can also vary the AIDC Special Act exemption cap (50MW in the draft decree).',
     links: [
-      { label: '부지 클릭 → 전망 보기', label_en: 'Click a site → see outlook', to: '/' },
+      { label: '점수 계산기 열기', label_en: 'Open the calculator', to: '/psia' },
       { label: '면제 시나리오', label_en: 'Exemption scenario', to: '/calc' },
     ],
   },
@@ -107,7 +107,7 @@ const WOWS = [
 
 const STEPS = [
   { n: '1', title: '검색하거나 클릭', title_en: 'Search or click', desc: '주소를 검색하거나 지도의 임의 지점을 클릭하면 그 자리가 곧 후보 부지입니다.', desc_en: 'Search an address or click any point on the map, and that spot becomes a candidate site.' },
-  { n: '2', title: '판정과 전망', title_en: 'Verdict and outlook', desc: '5축 스코어, 수전전압 트랙(22.9/154/345kV), 계통영향평가 통과 전망이 한 패널에 뜹니다.', desc_en: 'The 5-axis score, supply-voltage track (22.9/154/345kV) and PSIA pass outlook appear in a single panel.' },
+  { n: '2', title: '판정과 전망', title_en: 'Verdict and outlook', desc: '5축 스코어, 수전전압 트랙(22.9/154/345kV), 계통영향평가 점수 범위가 한 패널에 뜹니다.', desc_en: 'The 5-axis score, supply-voltage track (22.9/154/345kV) and PSIA score range appear in a single panel.' },
   { n: '3', title: '브리프와 리포트', title_en: 'Brief and report', desc: 'AI 임원 브리프·PDF로 정리하고, 더 깊은 검토가 필요하면 정밀 리포트를 요청하세요.', desc_en: 'Wrap it up as an AI executive brief / PDF, and request a detailed report when a deeper review is needed.' },
 ]
 
@@ -176,14 +176,14 @@ const FAQ = [
   {
     q: '전력계통영향평가가 무엇이고 왜 중요한가요?',
     q_en: 'What is the power-system impact assessment (PSIA) and why does it matter?',
-    a: '분산에너지 활성화 특별법에 따라 계약전력 10MW 이상 대규모 전력수요의 계통 영향을 심사하는 제도입니다. 시범운영(2025.8–2026.3)에서 수도권 1차 기술검토 522건 중 53.4%가 전력 공급 불가 판정을 받았고, 본심사 통과는 수도권 10/24건 대 비수도권 26/29건이었습니다. 데이터센터 부지 선정의 최대 관문입니다.',
-    a_en: 'Under the Distributed Energy Activation Special Act, it reviews the grid impact of large loads with contracted capacity of 10MW or more. In the pilot (Aug 2025–Mar 2026), 53.4% of 522 capital-region first-stage technical reviews were judged “power supply not possible”, and main-review passes were 10/24 in the capital region vs. 26/29 outside it. It is the biggest gate in datacenter site selection.',
+    a: '분산에너지 활성화 특별법에 따라 계약전력 10MW 이상 대규모 전력수요가 전력망에 주는 영향을 심사하는 제도입니다. 2026년 11월 16일 고시(제2026-284호)가 시행되면서 배점과 통과선이 확정됐고, 데이터센터는 수도권 75점, 비수도권 70점을 넘어야 합니다. 앞선 시범운영(2025.8–2026.3)에서는 수도권 1차 기술검토 522건 중 53.4%가 전력 공급 불가 판정을 받았고, 본심사 통과는 수도권 10/24건, 비수도권 26/29건이었습니다.',
+    a_en: 'Under the Special Act on the Promotion of Distributed Energy, it reviews how a load of 10MW or more would affect the grid. Notice No. 2026-284, in force since 16 November 2026, fixed the scoring and the pass line: a datacenter needs 75 points in the capital region and 70 elsewhere. In the earlier pilot (Aug 2025–Mar 2026), 53.4% of 522 capital-region first-stage technical reviews were judged “power supply not possible”, and main-review passes were 10/24 in the capital region vs 26/29 outside it.',
   },
   {
     q: '데이터센터 부지는 왜 비수도권이 유리한가요?',
     q_en: 'Why are non-capital regions more favorable for datacenter sites?',
-    a: '전력계통영향평가에 수도권 억제 배점(±15점)이 있고, 전국 공급불가 판정의 91%가 수도권에 집중돼 있습니다. 여기에 AIDC 특별법(2027.3.10 시행)이 비수도권 신·증축에 평가 면제 트랙을 열어줍니다(면제 용량 상한은 대통령령 미정).',
-    a_en: 'The PSIA carries a capital-region suppression score (±15 points), and 91% of nationwide “not possible” verdicts are concentrated in the capital region. On top of this, the AIDC Special Act (effective 2027.3.10) opens an assessment-exemption track for non-capital new-builds and expansions (the exemption capacity cap is pending a presidential decree).',
+    a: '통과선이 비수도권은 70점으로 수도권(75점)보다 낮고, 지원사업(6점)과 송변전 부지제공 가점(5점)은 비수도권만 받을 수 있습니다. 2025년 통계로 계산하면 전력 이용밀도 감점(−5점)도 수도권에만 해당합니다. 시범운영에서 나온 전국 공급불가 판정의 91%가 수도권이었습니다. 2027년 3월 10일 AIDC 특별법이 시행되면 비수도권 AI 데이터센터에는 면제 길도 열립니다. 시행령안의 기준은 50MW 이하이며 아직 확정 전입니다.',
+    a_en: 'The pass line is 70 points outside the capital region against 75 inside it, and two items — regional support projects (6 points) and land offered for grid works (5 points) — are open only to non-capital sites. On 2025 statistics, the usage-density deduction (−5) also falls only on the capital region, which received 91% of the pilot’s “not possible” verdicts. From 10 March 2027 the AIDC Special Act also opens an exemption for non-capital AI datacenters; the draft decree sets the cap at 50MW, which is not final.',
   },
   {
     q: '데이터는 어디서 오고 믿을 수 있나요?',
@@ -372,8 +372,8 @@ export default function AboutPage() {
           <h2>{en ? 'The site is the bottleneck' : '부지가 병목입니다'}</h2>
           <p className="about-sec-sub">
             {en
-              ? 'With the PSIA piloted in 2026 and the AI-DC Special Act taking effect in 2027, site selection became a “grid” problem, not a “land-price” one — and it is regulation, not the market alone, that now creates the demand.'
-              : '전력계통영향평가가 2026년 시범 시행되면서, 부지 선정은 “땅값”이 아니라 “계통”의 문제가 됐습니다.'}
+              ? 'With the PSIA notice in force since November 2026 and the AIDC Special Act taking effect in March 2027, the grid now comes before land price in site selection.'
+              : '2026년 11월 전력계통영향평가 고시가 시행되면서, 부지 선정은 땅값보다 계통이 먼저인 문제가 됐습니다.'}
           </p>
           <div className="pain-grid">
             {PAINS.map((p) => (

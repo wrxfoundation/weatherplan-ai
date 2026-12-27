@@ -20,7 +20,7 @@ const pipelineTotal = Object.values(GRID_CONSTRUCTION_META?.stageTotals || {}).r
 
 // 데이터룸 커버리지 지표(EN 라벨 병기) — 실집계값.
 export const COVERAGE = [
-  { k: 'facilities', en: 'DC facilities (parcel-geocoded)', v: FACILITIES.length, unit: '', src: 'AI InfraMap curation' },
+  { k: 'facilities', en: 'DC facilities', v: FACILITIES.length, unit: '', src: 'AI InfraMap curation' },
   { k: 'substations', en: '154kV+ substations (coordinates)', v: SUBSTATION_POINTS_META.count, unit: '', src: 'OSM / OpenInfraMap' },
   { k: 'gridHeadroom', en: 'Regional grid headroom mapped', v: `${gridHeadroomGw}`, unit: 'GW', src: `KEPCO ${GRID_HEADROOM_META.year}` },
   { k: 'sido', en: 'Provinces with headroom data', v: sidoCount, unit: '', src: `KEPCO ${GRID_HEADROOM_META.year}` },
@@ -47,5 +47,5 @@ export const DATA_DICTIONARY = [
   { name: 'Substation reserve (live)', source: 'KEPCO ON substation search', cadence: 'quarterly + on-demand proxy', coverage: `snapshots: ${SNAPSHOT_COUNT} mo (P1, expanding)` },
   { name: '154kV+ substations', source: 'OSM / OpenInfraMap', cadence: 'periodic export', coverage: `${SUBSTATION_POINTS_META.count} coordinates` },
   { name: 'T&D construction pipeline', source: 'KEPCO T&D disclosure', cadence: 'periodic', coverage: `${constructionRows} rows / ${pipelineTotal} nodes` },
-  { name: 'PSIA pass model', source: 'Public proxies (weighted scorecard)', cadence: 'live', coverage: 'any clicked point' },
+  { name: 'PSIA score range', source: 'MCEE Notice No. 2026-284 scoring tables + KEPCO/KDI/SGIS inputs', cadence: 'live', coverage: 'any clicked point' },
 ]

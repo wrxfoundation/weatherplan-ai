@@ -16,6 +16,8 @@ import SiteFooter from './ui/SiteFooter.jsx'
 const Map3DPage = lazy(() => import('./map3d/Map3DPage.jsx'))
 const FacilityPage = lazy(() => import('./dc/FacilityPage.jsx'))
 const CalcPage = lazy(() => import('./calc/CalcPage.jsx'))
+const PsiaPage = lazy(() => import('./psia/PsiaPage.jsx'))
+const NewsPage = lazy(() => import('./news/NewsPage.jsx'))
 const GlossaryPage = lazy(() => import('./glossary/GlossaryPage.jsx'))
 const RegionPage = lazy(() => import('./region/RegionPage.jsx'))
 const StatsPage = lazy(() => import('./stats/StatsPage.jsx'))
@@ -62,6 +64,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(
           <Route path="/map3d" element={<Map3DPage />} />
           <Route path="/dc/:slug" element={<FacilityPage />} />
           <Route path="/calc" element={<CalcPage />} />
+          <Route path="/psia" element={<PsiaPage />} />
+          <Route path="/news" element={<NewsPage />} />
           <Route path="/glossary" element={<GlossaryPage />} />
           <Route path="/region/:slug" element={<RegionPage />} />
           <Route path="/stats" element={<StatsPage />} />

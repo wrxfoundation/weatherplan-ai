@@ -1,5 +1,5 @@
 // 전력 인허가 트랙 판정 — M2 스코어링 엔진 전력축의 첫 구현 (규칙 기반, 완전 계산 가능)
-// 근거: data/power_rules_v0.json (기본공급약관 제23조 · 기후부공고 2025-139호 · AIDC 특별법)
+// 근거: data/power_rules_v0.json (기본공급약관 제23조 · 기후에너지환경부고시 제2026-284호 · AIDC 특별법)
 import rules from '../../data/power_rules_v0.json'
 
 const KRW = (n) => `${(n / 10000).toLocaleString()}만 원`
@@ -57,12 +57,15 @@ export function checkPowerTrack(mw, { nonCapital = false } = {}) {
   const preNoticeRequired = kw >= t.pre_notice_required_kw
   const psiaRequired = mw >= t.psia_required_mw
 
-  // AIDC 특별법 비수도권 면제 (2027.2 시행, 규모 기준 대통령령 미제정)
+  // AIDC 특별법 비수도권 면제 (2027-03-10 시행). 상한 50MW는 시행령안 입법예고 값 — 확정 전이라 '가능성'으로만 표시.
+  // 초안 상한을 넘으면 exemption은 null이고, exemptionOverCap으로 이유를 설명한다.
   const ex = rules.exemptions?.non_capital_small_aidc
+  const exemptTrack = psiaRequired && nonCapital && ex
   const exemption =
-    psiaRequired && nonCapital && ex
-      ? { possible: true, effective: ex.effective, threshold: ex.threshold }
+    exemptTrack && mw <= ex.draft_cap_mw
+      ? { possible: true, effective: ex.effective, threshold: ex.threshold, capMw: ex.draft_cap_mw }
       : null
+  const exemptionOverCap = exemptTrack && mw > ex.draft_cap_mw ? { capMw: ex.draft_cap_mw } : null
 
   // 심의회 상정까지 확정 비용 — 40MW 이하는 22.9kV(③-1 조건부) 기준, 40MW 초과 154kV, 400MW 초과 345kV
   const is154 = mw > 40
@@ -79,6 +82,7 @@ export function checkPowerTrack(mw, { nonCapital = false } = {}) {
     preNoticeRequired,
     psiaRequired,
     exemption,
+    exemptionOverCap,
     fees: {
       label: `${is345 ? '345kV' : is154 ? '154kV' : '22.9kV'} 트랙 (사전검토+기술검토비, VAT 별도)`,
       labelEn: `${is345 ? '345kV' : is154 ? '154kV' : '22.9kV'} track (pre-review + technical review fee, VAT excl.)`,
@@ -88,8 +92,8 @@ export function checkPowerTrack(mw, { nonCapital = false } = {}) {
     leadTime: {
       review: `한전 기술검토 최대 ${lt.technical_review_days_max}일(보완 제외)`,
       reviewEn: `KEPCO technical review up to ${lt.technical_review_days_max} days (excl. supplements)`,
-      assessment: psiaRequired ? `평가서 심사 최대 ${lt.assessment_review_days_max}일` : null,
-      assessmentEn: psiaRequired ? `Assessment report review up to ${lt.assessment_review_days_max} days` : null,
+      assessment: psiaRequired ? `평가서 전문기관 검토 최대 ${lt.assessment_review_days_max}일` : null,
+      assessmentEn: psiaRequired ? `Assessment report expert review up to ${lt.assessment_review_days_max} days` : null,
       deadline: psiaRequired ? `개발 인허가 신청 ${lt.assessment_deadline_before_permit_months}개월 전 평가서 제출 의무` : null,
       deadlineEn: psiaRequired ? `Assessment report must be submitted ${lt.assessment_deadline_before_permit_months} months before the development-permit application` : null,
     },
@@ -101,8 +105,8 @@ export function checkPowerTrack(mw, { nonCapital = false } = {}) {
     // EN 병렬 근거 — JSON은 편집 대상 아니므로 여기서 실무 영문으로 병기(법령 조문 번호는 유지)
     basisEn: [
       'KEPCO Basic Supply Terms Art.23 and enforcement rules',
-      psiaRequired ? 'Ministry of Climate, Energy & Environment Notice No. 2025-139 (2025-11-28, PSIA pilot operation)' : null,
-      exemption ? 'Special Act on the Promotion of the AI Datacenter Industry (passed 2026-05-07, effective 2027-02 expected)' : null,
+      psiaRequired ? 'PSIA Operating Regulation — MCEE Notice No. 2026-284 (effective 2026-11-16)' : null,
+      exemption ? 'Special Act on the Promotion of the AI Datacenter Industry (promulgated 2026-06-09, effective 2027-03-10) · draft decree of 2026-11-20 (not final)' : null,
     ].filter(Boolean),
   }
 }

@@ -6,8 +6,11 @@
   "power-reserve": "2026-07",
   "renewable-ess": "2025-05",
   "nuclear": "2025-06-12",
-  "dc-facilities": "2026-07-14",
+  "dc-facilities": "2026-12-27",
   "capital-pipeline": "2026-03",
+  "psia-rule": "2026-11-16",
+  "news": "2026-12-27",
+  "solar": "2025-12",
   "dc-deals": "2025-11",
   "exclusions": null
 }

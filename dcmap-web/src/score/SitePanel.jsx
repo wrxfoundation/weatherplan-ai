@@ -28,7 +28,13 @@ import AiResultCard from '../ai/AiResultCard.jsx'
 import CopyButton from '../ui/CopyButton.jsx'
 import LineIcon from '../components/LineIcon.jsx'
 import PsiaScorecard from './PsiaScorecard.jsx'
-import { psiaScore, psiaOutlook } from './psia.js'
+import { psiaOfficial, psiaVerdict, PSIA_RULE } from './psiaOfficial.js'
+import { fmtRange } from './PsiaRange.jsx'
+import { parseRegion } from '../data/addrRegion.js'
+import { sidoOf } from '../data/sido.js'
+import { solarAt, SOLAR_META } from '../data/solarResource.js'
+import { substBase } from '../data/radiusSubstations.js'
+import RadiusSubstations from './RadiusSubstations.jsx'
 
 /* SGIS 행정구역명은 레벨 경계 공백 없이 붙어 옴("경기도남양주시오남읍") — 시도/시군구(최대 2)/읍면동으로 분해해 띄어쓰기 */
 function fmtAdmNm(s) {
@@ -97,14 +103,11 @@ const SP_T = {
   '자체 수전설비 투자 + 154kV 변전소 거리가 지배 변수': 'Own receiving-station investment + distance to a 154kV substation govern',
   '10MW 미만 · 비대상': 'Under 10MW · not subject',
   '전력계통영향평가 대상 아님': 'Not subject to grid impact assessment',
-  '대상 · 비수도권 유인': 'Subject · non-capital incentive',
-  '지역 배점 가점 여지': 'Regional scoring bonus room',
-  'AIDC 특별법 면제 가능성': 'possible AIDC-Act exemption',
-  '지역 배점 가점 여지 — 계통영향평가 대상': 'Regional scoring bonus room — subject to grid impact assessment',
-  '대상 · 수도권 감점': 'Subject · capital-area penalty',
-  '±15점 중 수도권 억제 배점 — 핵심 관문': 'Capital-suppression weighting within ±15 pts — key gate',
+  '대상 · 통과선 70': 'Subject · pass line 70',
+  '대상 · 통과선 75': 'Subject · pass line 75',
+  '주소 확인 후 점수 범위 계산': 'Score range appears once the address resolves',
   '한전 접속·수전전압': 'KEPCO connection · supply voltage',
-  '전력계통영향평가 ±15점': 'Grid impact assessment ±15 pts',
+  '전력계통영향평가 (고시 배점)': 'Grid impact assessment (official scoring)',
   '프로세스 관문 전망 — 이 지점': 'Process-gate outlook — this point',
 
   // timeline steps
@@ -285,23 +288,25 @@ export default function SitePanel({ point, onClose, onSelectFacility, onAddCompa
   const [headroom, setHeadroom] = useState(null)
   const [transHr, setTransHr] = useState(null) // 변전소 송전망 여유용량(연도별) — 한전ON
 
-  // 전력공급 여유 변전소 → 실좌표 매칭 후 지도 레이어로 전달(색상=여유 유무). 부모(MapPage)가 플롯.
+  const [near, setNear] = useState(null) // 반경 내 변전소 목록(RadiusSubstations가 계산) — { rows, years, radius }
+
+  // 여유 값이 있는 변전소를 지도 레이어로 전달 — 한전ON 라이브(시군구 관할) + 반경 안 저장본. 값이 없는 곳은 보내지 않는다.
   useEffect(() => {
     if (!onSubstations) return
-    if (!transHr?.available) {
-      onSubstations([])
-      return
-    }
     const byName = new Map()
-    for (const s of transHr.supply?.kv154 || []) byName.set(s.name, { ...s, kv: '154kV' })
-    for (const s of transHr.supply?.kv23 || []) if (!byName.has(s.name)) byName.set(s.name, { ...s, kv: '22.9kV' })
+    for (const s of transHr?.supply?.kv154 || []) byName.set(substBase(s.name), { ...s, kv: '154kV' })
+    for (const s of transHr?.supply?.kv23 || []) if (!byName.has(substBase(s.name))) byName.set(substBase(s.name), { ...s, kv: '22.9kV' })
     const out = []
     for (const s of byName.values()) {
       const c = matchSubstationCoord(s.name)
       if (c) out.push({ name: s.name, kv: s.kv, lat: c.lat, lng: c.lng, series: s.series, years: s.years, maxMw: s.maxMw, firstAvailYear: s.firstAvailYear })
     }
-    onSubstations(out)
-  }, [transHr, onSubstations])
+    for (const r of near?.rows || []) {
+      if (!r.supply || byName.has(substBase(r.name))) continue
+      out.push({ name: substBase(r.name), kv: `${r.kv}kV`, lat: r.lat, lng: r.lng, series: r.supply, years: near.years, maxMw: r.maxMw, firstAvailYear: r.firstYear })
+    }
+    onSubstations(out, near?.radius ?? null)
+  }, [transHr, near, onSubstations])
   const [flood, setFlood] = useState(null)
   const [pop, setPop] = useState(null)
   const [disaster, setDisaster] = useState(null)
@@ -431,30 +436,15 @@ export default function SitePanel({ point, onClose, onSelectFacility, onAddCompa
     [climate, wx, normal],
   )
 
-  // 주소 시도(정규화) — 지역 전력 여건·계통 공급여유 조회 키.
-  const sido = useMemo(() => {
-    const s = addr?.parcel || addr?.road || ''
-    // 특별자치도 신명칭·법정 장형·단형 모두 수용(전북특별자치도 등 미매칭 방지)
-    const m = s.match(
-      /^(서울|부산|대구|인천|광주|대전|울산|세종|경기|강원특별자치도|강원|충청북도|충청남도|전북특별자치도|전라북도|전라남도|경상북도|경상남도|충북|충남|전북|전남|경북|경남|제주특별자치도|제주)/,
-    )
-    const map = {
-      강원특별자치도: '강원',
-      충청북도: '충북',
-      충청남도: '충남',
-      전북특별자치도: '전북',
-      전라북도: '전북',
-      전라남도: '전남',
-      경상북도: '경북',
-      경상남도: '경남',
-      제주특별자치도: '제주',
-    }
-    return m ? map[m[1]] || m[1] : null
-  }, [addr])
+  // 주소 시도·시군구(정규화) — 지역 전력 여건·계통 공급여유·계통영향평가 배점 조회 키.
+  const { sido, sigungu } = useMemo(() => parseRegion(addr?.parcel || addr?.road), [addr])
   // 지역 계통 공급여유(한전 연계가능용량, 시도 총량) — 배전 여유 점수 근거.
   const grid = useMemo(() => gridHeadroomForSido(sido), [sido])
   // DC 전력계통영향평가 공급 승인율(시도) — 계통 공급 가능성 점수 근거(실데이터).
   const approval = useMemo(() => dcApprovalForSido(sido), [sido])
+  // 계통영향평가 공식 배점 범위 — 인구밀도는 기초지자체 전체 값(cityDensity)만 쓴다. 읍면동 밀도로 대신하지 않는다.
+  const psiaDensity = pop?.available ? pop.cityDensity ?? null : null
+  const psia = useMemo(() => (sido ? psiaOfficial({ sido, sigungu, mw, density: psiaDensity }) : null), [sido, sigungu, mw, psiaDensity])
 
   // 경쟁·집적 밀도 — 반경 내 기존/계획 DC 수. 집적=인프라 성숙, 과밀=전력·부지 경쟁(양면).
   const competition = useMemo(() => {
@@ -520,11 +510,10 @@ export default function SitePanel({ point, onClose, onSelectFacility, onAddCompa
       기상: { 기후등급: climateIdx?.level ?? null, 기후라벨: climateIdx?.label ?? null },
       발전단지거리km: plantKm ?? null,
       축상태: r.axes.map((a) => ({ 축: a.label, 확보: a.knownMax > 0 ? `${a.known}/${a.max}` : '대기' })),
-      // 계통영향평가 통과 전망(공개 대리지표 규칙 추정 — 공식 판정 아님) — AI가 브리프에 인용
-      계통영향평가전망: (() => {
-        const { composite, coverage } = psiaScore({ nonCapital, mw, gridMw: grid?.mw ?? null, approvalPct: approval?.ratePct ?? null, subKm: r.nearestSub?.km ?? null })
-        return { 점수100: composite, 판정: psiaOutlook(composite, mw).label, 커버리지pct: coverage, 주의: '공개 대리지표 규칙 추정 — 공식 배점 아님' }
-      })(),
+      // 계통영향평가 공식 배점 범위(고시 별표 산술 — 판정 아님) — AI가 브리프에 인용
+      계통영향평가_배점범위: psia
+        ? { 가능점수: fmtRange(psia.min, psia.max), 통과선: psia.pass, 입지점수: fmtRange(psia.location.min, psia.location.max), 기술평가_최소필요: psia.techNeeded, 판단: psiaVerdict(psia).label, 근거: PSIA_RULE.no, 주의: '한전 기술검토·사업자 서류·심의회 항목은 미정이라 범위로 표시 — 공식 판정 아님' }
+        : null,
     }
     run('report', { data: snap })
   }
@@ -738,8 +727,10 @@ export default function SitePanel({ point, onClose, onSelectFacility, onAddCompa
 
         {/* 전력계통영향평가 통과 스코어카드 — 공개 요인 정량화(규제 독점 분석) */}
         <PsiaScorecard
-          nonCapital={nonCapital}
+          sido={sido}
+          sigungu={sigungu}
           mw={mw}
+          density={psiaDensity}
           gridMw={grid?.mw ?? null}
           approvalPct={approval?.ratePct ?? null}
           subKm={r.nearestSub?.km ?? null}
@@ -757,20 +748,18 @@ export default function SitePanel({ point, onClose, onSelectFacility, onAddCompa
 
           let p08
           if (!trk.psiaRequired) p08 = { sev: 'ok', verdict: t('10MW 미만 · 비대상'), note: t('전력계통영향평가 대상 아님') }
-          else if (nonCapital)
-            p08 = {
-              sev: 'talk',
-              verdict: t('대상 · 비수도권 유인'),
-              note: trk.exemption
-                ? `${t('지역 배점 가점 여지')} + ${trk.exemption.effective}~ ${t('AIDC 특별법 면제 가능성')}`
-                : t('지역 배점 가점 여지 — 계통영향평가 대상'),
-            }
-          else p08 = { sev: 'gate', verdict: t('대상 · 수도권 감점'), note: t('±15점 중 수도권 억제 배점 — 핵심 관문') }
+          else {
+            const range = psia ? (lang === 'en' ? `${fmtRange(psia.min, psia.max)} pts possible, pass line ${psia.pass}` : `가능 점수 ${fmtRange(psia.min, psia.max)} · 통과선 ${psia.pass}점`) : t('주소 확인 후 점수 범위 계산')
+            const ex = trk.exemption
+              ? lang === 'en' ? ` · exempt from ${trk.exemption.effective} if the draft ${trk.exemption.capMw}MW cap is adopted` : ` · 시행령안(${trk.exemption.capMw}MW 이하)대로 확정되면 ${trk.exemption.effective}부터 면제`
+              : ''
+            p08 = { sev: nonCapital ? 'talk' : 'gate', verdict: t(nonCapital ? '대상 · 통과선 70' : '대상 · 통과선 75'), note: `${range}${ex}` }
+          }
 
           const chip = (s) => (s === 'ok' ? 'status-operating' : 'verify')
           const rows = [
             { id: 'P07', title: t('한전 접속·수전전압'), ...p07 },
-            { id: 'P08', title: t('전력계통영향평가 ±15점'), ...p08 },
+            { id: 'P08', title: t('전력계통영향평가 (고시 배점)'), ...p08 },
           ]
           return (
             <>
@@ -1023,6 +1012,12 @@ export default function SitePanel({ point, onClose, onSelectFacility, onAddCompa
               )}
             </div>
           </div>
+          <div className="spec-cell" style={{ gridColumn: '1 / -1' }}>
+            <div className="k">{lang === 'en' ? 'Substations nearby (154kV and above)' : '반경 내 변전소 (154kV 이상)'}</div>
+            <div className="v">
+              <RadiusSubstations point={point} sido={sido ?? sidoOf(point.lat, point.lng)} live={transHr} onRows={setNear} />
+            </div>
+          </div>
           {(() => {
             if (!transHr?.available) return null
             // 전력공급 여유(소비자 수전) 1순위: 154kV 우선, 없으면 22.9kV. 변전소명으로 병합.
@@ -1122,6 +1117,25 @@ export default function SitePanel({ point, onClose, onSelectFacility, onAddCompa
                   {t('최근접')} <strong>{re.name || (re.type === 'W' ? t('풍력단지') : t('태양광단지'))}</strong> ({re.type === 'W' ? t('풍력') : t('태양광')}) {re.km.toFixed(1)}km
                   <span className={`badge ${re.km <= 10 ? 'status-operating' : re.km <= 30 ? 'verify' : 'pending'}`} style={{ marginLeft: 6 }}>{label}</span>
                   <div className="cell-basis">{t('하이퍼스케일러 RE100/CFE 요건 — 대형 재생단지 근접 = 직접 PPA 잠재. OSM 대형 발전단지(소형 태양광 제외) 기준')}</div>
+                </div>
+              </div>
+            )
+          })()}
+          {(() => {
+            const s = solarAt(point.lat, point.lng)
+            if (!s) return null
+            const en = lang === 'en'
+            const diff = Math.abs(s.vsMeanPct) < 0.5 ? (en ? 'same as the national average' : '전국 평균과 비슷') : en ? `${s.vsMeanPct > 0 ? '+' : ''}${s.vsMeanPct}% vs national average` : `전국 평균보다 ${Math.abs(s.vsMeanPct)}% ${s.vsMeanPct > 0 ? '높음' : '낮음'}`
+            return (
+              <div className="spec-cell" style={{ gridColumn: '1 / -1' }}>
+                <div className="k">{en ? 'Solar resource (on-site PV, regional value)' : '태양광 자원 (자가발전·권역 값)'}</div>
+                <div className="v">
+                  {en ? 'Irradiation' : '일사량'} <strong>{s.ghi.toFixed(2)}{en ? ' kWh/m²/day' : 'kWh/㎡/일'}</strong> <span className="muted">· {diff}</span>
+                  <div className="cell-basis">
+                    {en
+                      ? `NASA POWER, ${SOLAR_META.period[0].slice(0, 4)}–${SOLAR_META.period[1].slice(0, 4)} average. One grid cell covers about 90×110km, so shading and slope at the site are not reflected.`
+                      : `NASA POWER ${SOLAR_META.period[0].slice(0, 4)}~${SOLAR_META.period[1].slice(0, 4)}년 평균입니다. 격자 한 칸이 약 90×110km라 부지의 그늘이나 경사는 반영되지 않습니다.`}
+                  </div>
                 </div>
               </div>
             )
@@ -1700,7 +1714,10 @@ export default function SitePanel({ point, onClose, onSelectFacility, onAddCompa
                       lng: point.lng,
                       label: dong || (addr?.parcel ? addr.parcel.split(' ').slice(-2).join(' ') : `${point.lat.toFixed(3)}, ${point.lng.toFixed(3)}`),
                       nonCapital,
-                      mw, // 계통영향평가 전망 비교용(추가 시점의 필요 용량)
+                      sido,
+                      sigungu,
+                      psiaDensity,
+                      mw, // 계통영향평가 배점 비교용(추가 시점의 필요 용량)
                       score: r.knownScore,
                       coverage: r.knownMax,
                       pct: r.knownMax ? Math.round((r.knownScore / r.knownMax) * 100) : null,

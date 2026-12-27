@@ -43,7 +43,10 @@ async function fetchTarget(t) {
       const r = await fetch(url, { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(40000) })
       if (!r.ok) throw new Error(`HTTP ${r.status}`)
       const j = await r.json()
-      if (!j.available) throw new Error(j.reason || 'unavailable')
+      if (!j.available) throw new Error([j.reason || 'unavailable', ...new Set((j.errs || []).filter(Boolean))].join(' · '))
+      // 코드만 확인된 시군구 — 한전ON이 돌려준 시군구명이 다르면 버린다(엉뚱한 지역 값 저장 방지)
+      const strip = (x) => String(x || '').replace(/\s+/g, '')
+      if (t.kepcoPending && strip(j.scope?.sigg) !== strip(t.sigungu)) throw new Error(`시군구 불일치(${j.scope?.sigg ?? '없음'})`)
       return j
     } catch (e) {
       if (attempt === 3) {

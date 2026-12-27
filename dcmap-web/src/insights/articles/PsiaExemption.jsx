@@ -1,101 +1,116 @@
 import { Link } from 'react-router-dom'
 import { useMapLang } from '../../i18n/mapLang.js'
 
-/* 콘텐츠 등급 ①법령·고시 — 전력계통영향평가 제도(공고 2025-139호)·AIDC 특별법 기반 */
+/* 콘텐츠 등급 ①법령·고시 — 전력계통영향평가 고시(제2026-284호, 2026.11.16 시행)·AIDC 특별법 시행령안(2026.11.20 입법예고) 기반.
+ * 2026.12 전면 개정: 시범운영 공고와 '상한 미정' 시점의 원고를 고시 시행 이후 내용으로 바꿈. */
 export default function PsiaExemption() {
   const en = useMapLang() === 'en'
   return en ? (
     <>
       <p>
-        From 2025, large-scale power demand with contracted capacity of <strong>10MW or more</strong> must undergo a{' '}
-        <strong>Power System Impact Assessment (PSIA)</strong>. The data-center industry calls it "effectively the
-        gateway to new capital-region builds." And in February 2027, a <strong>non-capital-region bypass</strong>{' '}
-        opens on this gateway — the AI Data Center Special Act.
+        Any project drawing <strong>10MW or more</strong> of contract power has to pass the Power System Impact
+        Assessment (PSIA) before KEPCO can supply it. Since <strong>16 November 2026</strong> the assessment has had
+        statutory scoring tables (MCEE Notice No. 2026-284). On <strong>10 March 2027</strong> the AIDC Special Act
+        opens a way around it for some AI datacenters outside the capital region.
       </p>
 
-      <h2>The frame of the system — 10MW and the capital-region penalty</h2>
+      <h2>What the notice fixed</h2>
       <p>
-        The system impact assessment reviews the burden a new large load places on the regional power grid. Its
-        evaluation items include not only grid headroom but a <strong>regional score</strong>, so the capital region,
-        where the grid is saturated, is structurally disadvantaged, while non-capital regions with surplus generation
-        are favored. Under the pilot-operation notice (Ministry of Climate, Energy and Environment Notice No.
-        2025-139), the procedure and scoring are already in operation, and failing to pass blocks the power-supply
-        consultation with KEPCO itself.
+        The score is 55 technical points plus 45 non-technical points, with bonuses and deductions on top. A datacenter
+        passes at <strong>75 points in the capital region and 70 elsewhere</strong>. Whatever the score, a project fails
+        if equipment would run at 100% or more in normal operation, or if voltage limits cannot be held.
+      </p>
+      <p>
+        The capital region is at a disadvantage in more than the pass line. Points for regional support projects (6)
+        and the bonus for offering land for grid works (5) are open only to non-capital sites. On 2025 statistics, the
+        usage-density deduction (−5) also applies only to the capital region.
       </p>
 
-      <h2>The special act — exemption for small non-capital AIDCs</h2>
+      <h2>The ±15 points do not follow the capital-region line</h2>
       <p>
-        The AI Data Center Special Act contains a special provision that <strong>exempts AI data centers below a
-        certain size in non-capital regions from the system impact assessment</strong>, and it is scheduled to{' '}
-        <strong>take effect in February 2027</strong>. The crux is the threshold of that "certain size" — the specific
-        figure is <strong>delegated to a presidential decree and still undecided</strong>. That single decree number
-        determines the effective reach of the exemption track. AI InfraMap has flagged this threshold's enactment as a
-        tracking item and will reflect it in the track-determination engine (
-        <Link to="/calc">calculator</Link> and site analysis) the moment it is finalized.
+        The largest adjustment, demand dispersion, runs from −15 to +15. It is set by the municipality’s backwardness
+        index, population density and fiscal self-reliance, not by whether it is in the capital region. A sparsely
+        populated county in northern Gyeonggi can gain points while a dense non-capital city loses them. Two sites in
+        the same province can differ by more than ten points.
       </p>
 
-      <h2>A practitioner's reading — three scenarios</h2>
+      <h2>The exemption: 50MW in the draft decree</h2>
       <p>
-        First, <strong>capital region + 10MW or more</strong>: only the head-on approach. It is subject to assessment
-        and carries the regional-score disadvantage. Second,{' '}
-        <strong>non-capital region + large scale</strong>: subject to assessment but favored on the regional score,
-        with a possible benefit from an expedited-processing track. Third,{' '}
-        <strong>non-capital region + below the decree threshold</strong>: exempt from February 2027 — if you can design
-        the groundbreaking timing to come after that, one whole permitting risk disappears. Enter the location
-        category (capital / non-capital) and the MW figure in the map's site analysis and this scenario determination
-        is displayed at once.
+        The draft enforcement decree published on 20 November 2026 exempts non-capital AI datacenters of{' '}
+        <strong>50MW or less</strong> of contract power. Expansions and conversions count the total contract power. The
+        comment period runs to 30 December, industry has asked for 100MW, and <strong>the figure is not final</strong>.
+        Inside a designated AIDC zone the government also plans to waive the non-technical part regardless of size,
+        which needs a further change to the notice.
       </p>
 
-      <h2>The remaining variable — 345kV information disclosure</h2>
+      <h2>Three cases in practice</h2>
       <p>
-        The government has signaled it will <strong>disclose information on 345kV substations</strong> with grid
-        headroom. The moment it does, "where is the headroom" turns from estimate into data, and AI InfraMap's
-        power-axis scoring (15 points for substation distance) becomes quantifiable. Until then, the power axis
-        honestly remains "on standby" — <Link to="/insights/land-pulse-methodology">not manufacturing fake scores</Link>{' '}
-        is this map's principle.
+        <strong>Capital region, 10MW or more.</strong> No exemption, and 75 points are needed. KEPCO’s technical items
+        have to come out near their maximum. <strong>Non-capital, over 50MW.</strong> The assessment applies, with a
+        pass line of 70 and more items to score on. <strong>Non-capital, 50MW or less.</strong> If the decree is adopted
+        as drafted, the assessment falls away from 10 March 2027, so the timing of the permit application matters.
+      </p>
+
+      <h2>If you already hold a notice from the pilot</h2>
+      <p>
+        Result notices and technical reviews issued before the notice took effect are valid for one year counted from
+        16 November 2026. If you had applied but not yet received a result, the new tables apply.
+      </p>
+      <p>
+        You can score a site yourself in the <Link to="/psia">PSIA calculator</Link>. Leave blank what you don’t know;
+        it shows a range rather than a guess.
       </p>
     </>
   ) : (
     <>
       <p>
-        2025년부터 계약전력 <strong>10MW 이상</strong>의 대규모 전력 수요는{' '}
-        <strong>전력계통영향평가(PSIA)</strong>를 받아야 한다. 데이터센터 업계가 “수도권 신설의 사실상 관문”이라
-        부르는 제도다. 그리고 2027년 2월, 이 관문에 <strong>비수도권 우회로</strong>가 열린다 — AI데이터센터
-        특별법이다.
+        계약전력 <strong>10MW 이상</strong>을 쓰려면 전력계통영향평가를 통과해야 한전에서 전기를 받을 수 있다. 이 평가는{' '}
+        <strong>2026년 11월 16일</strong> 고시(제2026-284호)가 시행되면서 배점과 통과선이 법정 기준이 됐다. 그리고{' '}
+        <strong>2027년 3월 10일</strong>에는 AIDC 특별법이 시행돼, 비수도권 일부 AI 데이터센터에 면제 길이 열린다.
       </p>
 
-      <h2>제도의 뼈대 — 10MW와 수도권 감점</h2>
+      <h2>고시가 정한 것</h2>
       <p>
-        계통영향평가는 신규 대수요가 지역 전력망에 주는 부담을 심사한다. 평가 항목에는 계통 여유뿐 아니라{' '}
-        <strong>지역 배점</strong>이 있어서, 계통이 포화된 수도권은 구조적으로 불리하고 발전력이 남는 비수도권은
-        유리하다. 시범운영 공고(기후에너지환경부 공고 제2025-139호) 기준으로 절차와 배점이 운영 중이며, 통과하지
-        못하면 한전과의 전력 공급 협의 자체가 막힌다.
+        점수는 기술 55점과 비기술 45점에 가점과 감점을 더한다. 데이터센터 통과선은{' '}
+        <strong>수도권 75점, 비수도권 70점</strong>이다. 점수가 아무리 높아도 평상시 설비 부하율이 100% 이상이 되거나 전압
+        기준을 지킬 수 없으면 미통과다.
+      </p>
+      <p>
+        수도권이 불리한 것은 통과선만이 아니다. 해당지역 지원사업 점수(6점)와 송변전 부지제공 가점(5점)은 비수도권만 받을 수
+        있다. 2025년 통계로 계산하면 전력 이용밀도 감점(−5점)도 수도권에만 붙는다.
       </p>
 
-      <h2>특별법 — 비수도권 소형 AIDC 면제</h2>
+      <h2>±15점은 수도권 여부로 갈리지 않는다</h2>
       <p>
-        AI데이터센터 특별법은 <strong>비수도권의 일정 규모 이하 AI데이터센터에 대해 계통영향평가를
-        면제</strong>하는 특례를 담았고, <strong>2027년 2월 시행</strong> 예정이다. 관건은 “일정 규모”의 기준선 —
-        구체 수치는 <strong>대통령령에 위임돼 아직 미정</strong>이다. 이 시행령 숫자 하나가 면제 트랙의 실효
-        범위를 결정한다. AI InfraMap은 이 기준선 제정을 추적 항목으로 걸어두고, 확정되는 즉시 트랙 판정 엔진(
-        <Link to="/calc">계산기</Link>·지점 분석)에 반영한다.
+        가장 큰 가감점인 전력 분산효과는 −15점에서 +15점까지다. 수도권인지가 아니라 기초지자체의 지역낙후도, 인구밀도,
+        재정자립도로 정해진다. 그래서 인구가 적은 경기 북부의 시군은 점수를 얻을 수 있고, 인구가 밀집한 비수도권 도시는 잃을 수
+        있다. 같은 도 안에서도 부지에 따라 10점 넘게 차이가 난다.
       </p>
 
-      <h2>실무 독법 — 세 가지 시나리오</h2>
+      <h2>면제 기준은 시행령안에서 50MW</h2>
       <p>
-        첫째, <strong>수도권 + 10MW 이상</strong>: 정공법뿐이다. 평가 대상이고 지역 배점 불리를 안고 간다. 둘째,{' '}
-        <strong>비수도권 + 대형</strong>: 평가 대상이지만 지역 배점이 유리하고, 신속 처리 트랙의 수혜 가능성이
-        있다. 셋째, <strong>비수도권 + 시행령 기준 이하</strong>: 2027년 2월부터 면제 — 착공 시점을 그 뒤로 설계할
-        수 있다면 인허가 리스크 하나가 통째로 사라진다. 맵의 지점 분석에서 입지 구분(수도권/비수도권)과 MW를
-        입력하면 이 시나리오 판정이 바로 표시된다.
+        2026년 11월 20일 입법예고된 시행령안은 비수도권 AI 데이터센터 가운데 계약전력 <strong>50MW 이하</strong>를 면제한다.
+        확장이나 전환은 총 계약전력으로 따진다. 의견수렴은 12월 30일까지이고 업계는 100MW를 요구하고 있어{' '}
+        <strong>아직 확정된 숫자가 아니다</strong>. AIDC 특구 안에서는 규모와 관계없이 비기술적 평가를 면제할 계획도 나왔는데,
+        이는 고시를 다시 고쳐야 한다.
       </p>
 
-      <h2>남은 변수 — 345kV 정보 공개</h2>
+      <h2>실무에서 갈리는 세 경우</h2>
       <p>
-        정부는 계통 여유가 있는 <strong>345kV 변전소 정보 공개</strong>를 예고했다. 공개되는 순간 “어디에 여유가
-        있는가”가 추정에서 데이터가 되고, AI InfraMap의 전력축 스코어링(변전소 거리 15점)이 점수화된다. 그때까지 전력축은
-        정직하게 ‘대기’로 남는다 — <Link to="/insights/land-pulse-methodology">가짜 점수를 만들지 않는 것</Link>이
-        이 맵의 원칙이다.
+        <strong>수도권 10MW 이상.</strong> 면제가 없고 75점이 필요하다. 한전 기술검토 항목이 만점에 가깝게 나와야 한다.{' '}
+        <strong>비수도권 50MW 초과.</strong> 평가 대상이지만 통과선이 70점이고 점수를 얻을 항목이 더 많다.{' '}
+        <strong>비수도권 50MW 이하.</strong> 시행령이 안대로 확정되면 2027년 3월 10일부터 평가가 면제되므로, 인허가 신청
+        시점이 중요해진다.
+      </p>
+
+      <h2>시범운영 때 통보서를 받았다면</h2>
+      <p>
+        고시 시행 전에 받은 결과 통보서와 기술검토는 2026년 11월 16일부터 1년 동안 유효하다. 신청만 하고 결과를 받지 못했다면
+        새 배점표가 적용된다.
+      </p>
+      <p>
+        부지 점수는 <Link to="/psia">전력계통영향평가 점수 계산기</Link>에서 직접 계산할 수 있다. 모르는 항목은 비워 두면
+        추측하지 않고 범위로 보여준다.
       </p>
     </>
   )

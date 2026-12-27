@@ -4,10 +4,10 @@ import { STATUS_LABEL } from '../data/facilities.js'
 import { fmtRate } from '../data/landPrice.js'
 import { dcClimateIndex, nearestNormal } from './climateIndex.js'
 import { dongLabel } from '../data/liveApi.js'
-import { gridHeadroomForSido } from '../data/gridHeadroom.js'
 import { dcApprovalForSido } from '../data/gridAssessment.js'
 import { POWER_BALANCE, selfSufficiencyLabel } from '../data/powerBalance.js'
-import { psiaScore, psiaOutlook } from './psia.js'
+import { psiaOfficial, psiaVerdict, PSIA_RULE } from './psiaOfficial.js'
+import { parseRegion } from '../data/addrRegion.js'
 
 export function buildSiteReport({ point, r, nonCapital, mw, addr, landUse, wx, fc, landPrice, dongPulse, plantCtx, windCtx, headroom, flood, pop, disaster, energy, warning, climate, officialPrice, landReg, sido, water, kwater, re, waterSource, cluster }) {
   const L = []
@@ -25,7 +25,7 @@ export function buildSiteReport({ point, r, nonCapital, mw, addr, landUse, wx, f
   L.push(`- 수전전압: ${r.track.track.voltage} (${r.track.track.circuits})`)
   L.push(`- 전기사용예정통지: ${r.track.preNoticeRequired ? '대상 (5,000kW 이상)' : '비대상'}`)
   L.push(
-    `- 전력계통영향평가: ${r.track.psiaRequired ? '대상 (10MW 이상)' : '비대상'}${r.track.exemption ? ` — 비수도권 특례로 ${r.track.exemption.effective}부터 면제 가능성 (규모 기준 대통령령 미제정)` : ''}`,
+    `- 전력계통영향평가: ${r.track.psiaRequired ? '대상 (10MW 이상)' : '비대상'}${r.track.exemption ? ` — 시행령안(비수도권 ${r.track.exemption.capMw}MW 이하)대로 확정되면 ${r.track.exemption.effective}부터 면제` : ''}`,
   )
   L.push(`- 확정 수수료(심의회 상정까지): ${r.track.fees.total} · 리드타임 골자: ${r.track.leadTime.review}${r.track.leadTime.assessment ? ` + ${r.track.leadTime.assessment}` : ''}`)
   L.push(``)
@@ -40,22 +40,23 @@ export function buildSiteReport({ point, r, nonCapital, mw, addr, landUse, wx, f
           : '154kV 의무 (핵심 관문) — 자체 수전설비 투자 + 변전소 거리'
     const p08 = !t.psiaRequired
       ? '10MW 미만 · 비대상'
-      : nonCapital
-        ? `대상 · 비수도권 유인 — 지역 배점 가점 여지${t.exemption ? ` + ${t.exemption.effective}~ AIDC 특별법 면제 가능성` : ''}`
-        : '대상 · 수도권 감점 (핵심 관문) — ±15점 억제 배점'
+      : `대상 · 데이터센터 통과선 ${nonCapital ? 70 : 75}점${t.exemption ? ` · 시행령안 확정 시 ${t.exemption.effective}부터 면제` : ''}`
     L.push(`- P07 한전 접속·수전전압: ${p07}`)
-    L.push(`- P08 전력계통영향평가(±15점): ${p08}`)
+    L.push(`- P08 전력계통영향평가: ${p08}`)
   }
-  // 계통영향평가 통과 전망(공개 대리지표 규칙 추정) — 부지 분석 스코어카드와 동일 기준(psia.js)
+  // 계통영향평가 공식 배점 범위 — 부지 분석 카드·/psia 계산기와 동일 기준(psiaOfficial.js)
   {
-    const gridMw = gridHeadroomForSido(sido)?.mw ?? null
-    const approvalPct = dcApprovalForSido(sido)?.ratePct ?? null
-    const { composite, coverage, factors } = psiaScore({ nonCapital, mw, gridMw, approvalPct, subKm: r.nearestSub?.km ?? null })
-    if (mw >= 10 && composite != null) {
+    const reg = parseRegion(addr?.parcel || addr?.road)
+    if (mw >= 10 && sido) {
+      const ps = psiaOfficial({ sido, sigungu: reg.sigungu, mw, density: pop?.available ? pop.cityDensity ?? null : null })
+      const rg = (x) => (x.min === x.max ? `${x.min}` : `${x.min}~${x.max}`)
       L.push(``)
-      L.push(`## 계통영향평가 통과 전망 — ${composite}/100 · ${psiaOutlook(composite, mw).label} (커버리지 ${coverage}%)`)
-      for (const f of factors) L.push(`- ${f.label}: ${f.score != null ? `${f.score}/100 (w${f.weight}) — ${f.basis}` : '데이터 대기'}`)
-      L.push(`(공개 대리지표 규칙 추정 — 공식 ±15 배점 아님 · 실제 판정은 한전·기후에너지환경부 심의)`)
+      L.push(`## 계통영향평가 배점 범위 — ${rg(ps)}점 가능 · 통과선 ${ps.pass}점 · ${psiaVerdict(ps).label}`)
+      L.push(`- 입지로 정해지는 점수: ${rg(ps.location)}점 · 비기술 만점이어도 기술평가 최소 ${ps.techNeeded}/55점 필요`)
+      for (const f of ps.items) L.push(`- ${f.label}: ${rg(f)}점${f.min !== f.max ? ' (미정)' : ''}${f.basis ? ` — ${f.basis}` : ''}`)
+      L.push(`(${PSIA_RULE.no} 별표 배점 산술 · 한전 기술검토·사업자 서류·심의회 항목은 미정이라 범위로 표시 · 부하율·전압 기준 미달이면 점수와 무관하게 미통과)`)
+      const ap = dcApprovalForSido(sido)?.ratePct
+      if (ap != null) L.push(`- 참고 실적(배점 항목 아님): ${sido} DC 공급가능 판정률 ${ap}% (한전 1차 기술검토, ’26.3)`)
     }
     // 지역 전력 수급 맥락 — 자급률(발전÷소비)은 계통 여유의 잠재 신호(접속 여유와는 별개 명시)
     const pb = sido ? POWER_BALANCE[sido] : null
@@ -69,8 +70,9 @@ export function buildSiteReport({ point, r, nonCapital, mw, addr, landUse, wx, f
     // 제도 일정 — 리포트 수신자가 규제 타이밍을 함께 보도록(제도 트래커 요약, 확정 사실만)
     L.push(``)
     L.push(`## 제도 일정 (확정 사실 기준)`)
-    L.push(`- AIDC 특별법: ’26.6.9 공포 · **’27.3.10 시행** — 비수도권 면제 상한은 대통령령 미정(시행령 제정 중)`)
-    L.push(`- 전력계통영향평가 법정 고시: 행정예고 완료(’26.6) · 연내 제정 추진 — 평가 배점·대행자 제도 법정화 예정`)
+    L.push(`- 전력계통영향평가 고시(제2026-284호): **’26.11.16 시행** — 시행 전 받은 통보서·기술검토 유효기간은 시행일부터 1년`)
+    L.push(`- AIDC 특별법: **’27.3.10 시행** — 시행령안은 비수도권 50MW 이하 면제(’26.11.20 입법예고, 확정 전)`)
+    L.push(`- 산업용 지역요금제: **’27.4.1 시행** — 11개 지역, 최대 17.4원/kWh 인하. 산업용(갑)·(을)만 해당하므로 계약종별 확인 필요`)
     L.push(`- 시범운영 본심사(’25.8–’26.3): 통과 수도권 10/24건 vs 비수도권 26/29건 (기후에너지환경부 공표)`)
   }
   L.push(``)
@@ -210,7 +212,7 @@ export function buildSiteReport({ point, r, nonCapital, mw, addr, landUse, wx, f
   L.push(``)
   L.push(`---`)
   L.push(
-    `근거: 한전 기본공급약관 제23조 · 전력계통영향평가 시범운영(공고 2025-139호) · AIDC 특별법 · KOSIS/한국부동산원 · 케이웨더 OpenAPI · vworld. ` +
+    `근거: 한전 기본공급약관 제23조 · 전력계통영향평가 고시(제2026-284호) · AIDC 특별법 · KOSIS/한국부동산원 · 케이웨더 OpenAPI · vworld. ` +
       `본 리포트는 공개 데이터 기반 간이 판정이며, 미산출 축은 '데이터 대기'로 명시합니다(가짜 점수 없음). 정밀 스코어링 리포트는 M2에서 제공 예정.`,
   )
   return L.join('\n')

@@ -214,8 +214,8 @@ function TrackCard({ mw, nonCapital, onRegion }) {
       {r.exemption && (
         <p className="chart-note">
           {lang === 'en'
-            ? `AIDC special act: non-capital sites below a set size are exempt from the PSIA from ${r.exemption.effective} — the size threshold is delegated to a presidential decree (not yet enacted), so it is not final.`
-            : `AIDC 특별법: 비수도권 일정 규모 이하 시설은 ${r.exemption.effective}부터 전력계통영향평가 면제 — 규모 기준은 대통령령 위임(미제정)이라 확정 전입니다.`}
+            ? `Under the draft decree of the AIDC special act, non-capital AI datacenters of ${r.exemption.capMw}MW or less would be exempt from the PSIA from ${r.exemption.effective}. The decree is not final.`
+            : `AIDC 특별법 시행령안대로 확정되면 비수도권 ${r.exemption.capMw}MW 이하 AI 데이터센터는 ${r.exemption.effective}부터 전력계통영향평가가 면제됩니다. 아직 확정 전입니다.`}
         </p>
       )}
       {r.leadTime.deadline && <p className="chart-note">⚠ {en ? r.leadTime.deadlineEn ?? r.leadTime.deadline : r.leadTime.deadline}</p>}
@@ -422,7 +422,7 @@ export default function CalcPage() {
       ...buildSnapshot(),
       수전전압트랙: track.track.voltage,
       전력계통영향평가: track.psiaRequired ? '대상(10MW+)' : '비대상',
-      계통영향평가면제: track.exemption ? `${track.exemption.effective}~ 가능성` : null,
+      계통영향평가면제: track.exemption ? `시행령안(${track.exemption.capMw}MW 이하) 확정 시 ${track.exemption.effective}부터 — 확정 전` : null,
       이_용량_가능_공개시설수: candidates,
     }
     run('calc', { query: `${gpu.label} ${count.toLocaleString()}대 ${work.label} 클러스터 계산 결과 해설`, data: snap })

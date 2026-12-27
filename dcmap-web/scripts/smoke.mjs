@@ -10,8 +10,8 @@
  *   CHROME_PATH=/path/to/chrome 로 실행 파일 지정 가능
  */
 const BASE = (process.argv[2] || 'http://localhost:4173').replace(/\/$/, '')
-const ROUTES = ['/', '/map3d', '/calc', '/dashboard', '/data', '/stats', '/land', '/compare', '/pricing',
-  '/insights', '/insights/ops-timing-2026', '/roadmap', '/benchmark', '/glossary', '/about', '/global',
+const ROUTES = ['/', '/map3d', '/calc', '/psia', '/dashboard', '/data', '/stats', '/land', '/compare', '/pricing',
+  '/news', '/insights', '/insights/ops-timing-2026', '/roadmap', '/benchmark', '/glossary', '/about', '/global',
   '/methodology', '/report-sample', '/dc/naver-gak-chuncheon', '/region/busan', '/region/gyeonggi']
 const VIEWS = [
   { lang: 'ko', w: 1280 },

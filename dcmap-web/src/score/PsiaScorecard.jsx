@@ -1,76 +1,68 @@
 import { useMemo } from 'react'
+import { Link } from 'react-router-dom'
 import Term from '../components/Term.jsx'
-import { psiaScore, psiaOutlook } from './psia.js'
+import { psiaOfficial, psiaVerdict, PSIA_RULE } from './psiaOfficial.js'
+import { PsiaRangeBar, PsiaItems, fmtRange } from './PsiaRange.jsx'
 import { useMapLang } from '../i18n/mapLang.js'
 
-/* 전력계통영향평가 통과 스코어카드 (해자 — 규제 독점 분석 심화)
- * 로직은 psia.js 공유(CompareTray와 동일 기준). 정직성: 공개 대리지표 기반 '추정'·공식 판정 아님. */
+/* 전력계통영향평가 — 공식 배점표(고시 제2026-284호)로 계산한 이 지점의 점수 범위.
+ * 로직은 psiaOfficial.js 공유(CompareTray·report·/psia 계산기와 동일). 지역 승인율·계통 여유는 배점 항목이
+ * 아니므로 점수에 섞지 않고 '참고 실적'으로만 병기한다. */
 
-export default function PsiaScorecard({ nonCapital, mw, gridMw = null, approvalPct = null, subKm = null }) {
+/** 지점 정보를 담아 /psia 계산기로 넘기는 링크 */
+export function psiaLink({ sido, sigungu, mw, density }) {
+  const q = new URLSearchParams()
+  if (sido) q.set('sido', sido)
+  if (sigungu) q.set('sgg', sigungu)
+  q.set('mw', String(Math.round(mw * 10) / 10))
+  if (density != null) q.set('dens', String(Math.round(density)))
+  return `/psia?${q}`
+}
+
+export default function PsiaScorecard({ sido, sigungu = null, mw, density = null, gridMw = null, approvalPct = null, subKm = null }) {
   const en = useMapLang() === 'en'
-  const { factors, composite, coverage } = useMemo(
-    () => psiaScore({ nonCapital, mw, gridMw, approvalPct, subKm }),
-    [nonCapital, mw, gridMw, approvalPct, subKm],
-  )
-
-  const psiaTarget = mw >= 10
-  const outlook = psiaOutlook(composite, mw)
+  const r = useMemo(() => (sido ? psiaOfficial({ sido, sigungu, mw, density }) : null), [sido, sigungu, mw, density])
+  const v = r ? psiaVerdict(r) : { tone: 'wait', label: '주소 확인 중', labelEn: 'Resolving address' }
+  const ref = [
+    approvalPct != null && (en ? `regional DC supply approval ${approvalPct}% (KEPCO, Mar 2026)` : `시도 DC 공급가능 판정률 ${approvalPct}%(한전 ’26.3)`),
+    gridMw != null && (en ? `province headroom ${gridMw.toLocaleString()}MW` : `시도 계통 여유 ${gridMw.toLocaleString()}MW`),
+    subKm != null && (en ? `154kV+ substation ${subKm.toFixed(1)}km` : `154kV+ 변전소 ${subKm.toFixed(1)}km`),
+  ].filter(Boolean)
 
   return (
     <div className="psia-card">
       <div className="psia-head">
         <span className="psia-title">
-          <Term k="전력계통영향평가">{en ? 'PSIA' : '전력계통영향평가'}</Term> {en ? 'pass outlook' : '통과 전망'}
+          <Term k="전력계통영향평가">{en ? 'PSIA' : '전력계통영향평가'}</Term> {en ? 'official score range' : '공식 배점 범위'}
         </span>
-        <span className={`psia-verdict tone-${outlook.tone}`}>{en ? (outlook.labelEn ?? outlook.label) : outlook.label}</span>
+        <span className={`psia-verdict tone-${v.tone}`}>{en ? v.labelEn : v.label}</span>
       </div>
 
-      {psiaTarget && composite != null ? (
-        <>
-          <div className="psia-gauge">
-            <div className="psia-gauge-track">
-              <div className={`psia-gauge-fill tone-${outlook.tone}`} style={{ width: `${composite}%` }} />
-              <span className="psia-gauge-mark" style={{ left: '45%' }} title={en ? 'Conditional threshold' : '조건부 경계'} />
-              <span className="psia-gauge-mark" style={{ left: '68%' }} title={en ? 'Favorable threshold' : '유리 경계'} />
-            </div>
-            <div className="psia-gauge-meta">
-              <span className="psia-score">{composite}<span className="psia-score-max">/100</span></span>
-              <span className="psia-cov">{en ? 'Public-factor coverage' : '공개 요인 커버리지'} {coverage}%</span>
-            </div>
-          </div>
-
-          <div className="psia-factors">
-            {factors.map((f) => (
-              <div key={f.key} className={`psia-row${f.score == null ? ' pending' : ''}`}>
-                <span className="psia-f-label">
-                  {en ? f.labelEn ?? f.label : f.label}
-                  <em className="psia-f-w">w{f.weight}</em>
-                </span>
-                <span className="psia-f-track">
-                  {f.score != null && <span className="psia-f-fill" style={{ width: `${f.score}%` }} />}
-                </span>
-                <span className="psia-f-val">{f.score != null ? f.score : en ? 'pending' : '대기'}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className="psia-basis">
-            {factors.filter((f) => f.score != null).map((f) => (
-              <div key={f.key}>
-                <b>{en ? f.labelEn ?? f.label : f.label}</b> {en ? f.basisEn ?? f.basis : f.basis}
-              </div>
-            ))}
-          </div>
-        </>
+      {!r ? (
+        <p className="psia-na">{en ? 'The range is computed once the address resolves.' : '주소가 확인되면 점수 범위를 계산합니다.'}</p>
+      ) : r.status === 'na' ? (
+        <p className="psia-na">{en ? 'Contract power under 10MW — not subject to the assessment.' : '계약전력 10MW 미만 — 전력계통영향평가 대상이 아닙니다.'}</p>
       ) : (
-        <p className="psia-na">{!psiaTarget ? (en ? 'Contract power under 10MW — not subject to the power-grid impact assessment.' : '계약전력 10MW 미만 — 전력계통영향평가 대상이 아닙니다.') : (en ? 'Outlook is computed once public factors (grid headroom, approval rate, etc.) are available.' : '계통 여유·승인율 등 공개 요인 확보 후 전망이 산출됩니다.')}</p>
+        <>
+          <PsiaRangeBar r={r} en={en} />
+          <PsiaItems r={r} en={en} only={['selfsuff', 'dispersion', 'usage']} />
+          <p className="psia-need">
+            {en
+              ? <>Location points <b>{fmtRange(r.location.min, r.location.max)}</b>{r.techNeeded > 0 && <> · even with a perfect non-technical score, the technical part needs at least <b>{r.techNeeded}</b> of 55</>}.</>
+              : <>입지로 정해지는 점수 <b>{fmtRange(r.location.min, r.location.max)}점</b>{r.techNeeded > 0 && <> · 비기술 항목이 모두 만점이어도 기술평가에서 최소 <b>{r.techNeeded}점</b>(55점 만점)이 필요합니다</>}.</>}
+          </p>
+          {ref.length > 0 && <p className="psia-ref">{en ? 'Reference (not scored): ' : '참고(배점 항목 아님): '}{ref.join(' · ')}</p>}
+          <Link className="btn psia-open" to={psiaLink({ sido, sigungu, mw, density })}>
+            {en ? 'Fill in the remaining items →' : '나머지 항목 채워 계산하기 →'}
+          </Link>
+        </>
       )}
 
       <p className="psia-note">
         {en ? (
-          <>A <b>rule-based estimate</b> from public proxy indicators (region · grid headroom · DC approval rate · substation · capacity). The official ±15-point detailed scoring is non-public, and the actual pass decision is made by KEPCO / Ministry of Climate, Energy and Environment review.</>
+          <>Computed from the scoring tables of <a href={PSIA_RULE.url} target="_blank" rel="noreferrer">{PSIA_RULE.noEn}</a> (effective 2026-11-16). Items that need KEPCO’s technical review, applicant documents or council judgment stay as ranges. The decision is made by the Ministry of Climate, Energy and Environment.</>
         ) : (
-          <>공개 대리지표(입지·계통 여유·DC 승인율·변전소·용량) 기반 <b>규칙 추정</b>입니다. 공식 ±15점 세부 배점은 비공개이며, 실제 통과 판정은 한전·기후에너지환경부 심의로 결정됩니다.</>
+          <><a href={PSIA_RULE.url} target="_blank" rel="noreferrer">{PSIA_RULE.no}</a>(2026.11.16 시행) 별표 배점으로 계산했습니다. 한전 기술검토·사업자 서류·심의회 판단이 필요한 항목은 범위로 두었고, 실제 판정은 기후에너지환경부가 합니다.</>
         )}
       </p>
     </div>

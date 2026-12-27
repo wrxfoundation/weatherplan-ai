@@ -204,12 +204,12 @@ export const INSIGHTS = [
   {
     slug: 'psia-exemption-2027',
     enTitle: 'PSIA and the 2027 non-capital exemption — reading the AIDC act',
-    en: 'At ≥10MW a project falls under the Power System Impact Assessment, where the capital region is structurally disadvantaged by regional scoring. From Feb 2027 the AIDC special act opens an exemption for small non-capital AIDCs — but the threshold is delegated to a presidential decree (still undecided). Three practical scenarios, plus the 345kV information-disclosure variable.',
+    en: 'The assessment’s scoring tables took effect on 16 November 2026: a datacenter needs 75 points in the capital region and 70 elsewhere. From 10 March 2027 the AIDC act exempts some non-capital AI datacenters — 50MW or less in the draft decree, not final. What the notice fixed, how the ±15 points really work, and three practical cases.',
     category: '정책·인허가',
     title: '계통영향평가와 2027년 비수도권 면제 — AIDC 특별법 독법',
     description:
-      '10MW 이상이면 전력계통영향평가 대상, 수도권은 지역 배점에서 구조적으로 불리 — 그리고 2027년 2월 비수도권 소형 AIDC 면제가 열린다. 기준선은 대통령령 위임(미정). 세 가지 실무 시나리오와 345kV 정보 공개 변수.',
-    date: '2026-07-11',
+      '2026년 11월 16일 시행된 고시로 배점과 통과선(데이터센터 수도권 75점, 비수도권 70점)이 확정됐다. 2027년 3월 10일부터는 비수도권 AI 데이터센터 일부가 면제된다. 시행령안 기준 50MW 이하이며 확정 전이다. 고시가 정한 내용, ±15점의 실제 작동 방식, 실무에서 갈리는 세 경우를 정리했다.',
+    date: '2026-12-27',
   },
   {
     slug: 'gpu-to-mw',

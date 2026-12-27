@@ -23,6 +23,7 @@ const COLS = [
       { to: '/data', label: '데이터 탐색기', en: 'Data explorer' },
       { to: '/stats', label: '통계', en: 'Statistics' },
       { to: '/calc', label: 'GPU 계산기', en: 'GPU calculator' },
+      { to: '/psia', label: '계통영향평가 점수 계산기', en: 'PSIA score calculator' },
     ],
   },
   {
@@ -30,6 +31,8 @@ const COLS = [
     links: [
       { to: '/insights', label: '인사이트', en: 'Insights' },
       { to: '/roadmap', label: '인허가 로드맵', en: 'Permitting roadmap' },
+      { to: '/news', label: '뉴스·정책', en: 'News & policy' },
+      { to: '/benchmark', label: '글로벌 벤치마크', en: 'Global benchmark' },
       { to: '/glossary', label: '용어집·온톨로지', en: 'Glossary · ontology' },
     ],
   },

@@ -7,8 +7,8 @@ import { useMapLang, setMapLang } from './i18n/mapLang.js'
 
 // 라우트 → GNB 섹션(색상 톤). 페이지 전체 accent가 섹션 톤을 따른다.
 const SECTION_PREFIX = [
-  ['/calc', 'data'], ['/dashboard', 'data'], ['/data', 'data'], ['/stats', 'data'], ['/land', 'data'], ['/compare', 'data'], ['/pricing', 'data'],
-  ['/insights', 'knowledge'], ['/roadmap', 'knowledge'], ['/benchmark', 'knowledge'], ['/glossary', 'glossary'], ['/about', 'about'],
+  ['/calc', 'data'], ['/psia', 'data'], ['/dashboard', 'data'], ['/data', 'data'], ['/stats', 'data'], ['/land', 'data'], ['/compare', 'data'], ['/pricing', 'data'],
+  ['/insights', 'knowledge'], ['/news', 'knowledge'], ['/roadmap', 'knowledge'], ['/benchmark', 'knowledge'], ['/glossary', 'glossary'], ['/about', 'about'],
   ['/map3d', 'explore'], ['/power', 'explore'], ['/dc', 'explore'], ['/region', 'explore'],
 ]
 function sectionForPath(pathname) {
@@ -238,11 +238,14 @@ export default function TopBar() {
         <NavLink to="/" end data-nav="explore" className={({ isActive }) => (isActive ? 'active' : '')}>
           {en ? 'Map' : '맵'}
         </NavLink>
-        <NavLink to="/map3d" data-nav="explore" className={({ isActive }) => (isActive ? 'active' : '')}>
+        <NavLink to="/map3d" data-nav="explore" className={({ isActive }) => `nav-lo2${isActive ? ' active' : ''}`}>
           3D <sup className="beta-sup">β</sup>
         </NavLink>
         <NavLink to="/calc" data-nav="data" className={({ isActive }) => (isActive ? 'active' : '')}>
           {en ? 'GPU calc' : 'GPU 계산기'}
+        </NavLink>
+        <NavLink to="/psia" data-nav="data" className={({ isActive }) => (isActive ? 'active' : '')}>
+          {en ? 'PSIA' : '영향평가'}
         </NavLink>
         <NavLink to="/dashboard" data-nav="data" className={({ isActive }) => (isActive ? 'active' : '')}>
           {en ? 'Dashboard' : '대시보드'}
@@ -250,7 +253,7 @@ export default function TopBar() {
         <NavLink to="/data" data-nav="data" className={({ isActive }) => (isActive ? 'active' : '')}>
           {en ? 'Data' : '데이터'}
         </NavLink>
-        <NavLink to="/stats" data-nav="data" className={({ isActive }) => (isActive ? 'active' : '')}>
+        <NavLink to="/stats" data-nav="data" className={({ isActive }) => `nav-lo${isActive ? ' active' : ''}`}>
           {en ? 'Stats' : '통계'}
         </NavLink>
         <NavLink to="/insights" data-nav="knowledge" className={({ isActive }) => (isActive ? 'active' : '')}>
@@ -259,7 +262,7 @@ export default function TopBar() {
         <NavLink to="/roadmap" data-nav="knowledge" className={({ isActive }) => (isActive ? 'active' : '')}>
           {en ? 'Roadmap' : '로드맵'}
         </NavLink>
-        <NavLink to="/benchmark" data-nav="knowledge" className={({ isActive }) => (isActive ? 'active' : '')}>
+        <NavLink to="/benchmark" data-nav="knowledge" className={({ isActive }) => `nav-lo${isActive ? ' active' : ''}`}>
           {en ? 'Benchmark' : '벤치마크'}
         </NavLink>
         <NavLink to="/glossary" data-nav="glossary" className={({ isActive }) => (isActive ? 'active' : '')}>
