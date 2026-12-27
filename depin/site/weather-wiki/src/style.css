@@ -374,11 +374,18 @@ body{background:linear-gradient(180deg,var(--air),transparent 620px),var(--paper
 .top{background:none;border-bottom:0}.top::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--paper) 70%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);border-bottom:.7px solid var(--line)}
 section.blk{padding-block:clamp(36px,4.6vw,68px)}section.blk.more{padding-bottom:clamp(56px,7vw,96px)}
 
-/* 첫 화면: 비스듬히 겹쳐 세운 그림판을 넘겨 본다. 움직임은 app.js, 자바스크립트가 없으면 옆으로 미는 목록 */
-.gal{overflow:clip;padding-block:clamp(28px,4vw,56px) clamp(20px,3vw,40px)}
-.gal .wrap{display:grid;gap:28px}.gt{display:grid;gap:18px;justify-items:start;align-content:center}
-.gal h1{font-size:clamp(35px,4.7vw,66px);line-height:1.16;letter-spacing:-.045em;font-weight:600}.gal h1 span{display:block}
-.gt>p:not(.try){font-size:clamp(16px,1.35vw,18px);line-height:1.7;max-width:26em;color:var(--ink-2)}
+/* 첫 화면 머리: 한 폭 하늘이 되풀이해 움직인다. 글은 비워 둔 왼쪽 하늘에 */
+.top0{position:relative;isolation:isolate;overflow:hidden;margin-top:-61px;padding-top:61px;background:var(--air)}
+.top0::before{position:absolute;inset:0;z-index:-1}.top0 img,.top0 video{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;filter:brightness(var(--dimv,1))}.top0 video{opacity:0;transition:opacity 1.2s}.top0 video.on{opacity:1}
+.top0::before{content:"";background:linear-gradient(90deg,color-mix(in srgb,var(--paper) 72%,transparent),transparent 58%)}
+.top0 .wrap{display:grid;align-content:center;min-height:clamp(480px,calc(86svh - 61px),760px);padding-block:28px 104px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .top0{--dimv:.6}}:root[data-theme="dark"] .top0{--dimv:.6}:root[data-paper="sepia"] .top0,:root[data-paper="ink"] .top0{--dimv:1}
+.gt{display:grid;gap:18px;justify-items:start}
+.top0 h1{font-size:clamp(36px,4.7vw,68px);line-height:1.18;letter-spacing:-.045em}.top0 h1 span{display:block}
+.gt>p:not(.try){font-size:clamp(16px,1.35vw,18px);line-height:1.7;max-width:26em;color:var(--ink)}.gt .try a{color:var(--ink)}
+
+/* 고른 이야기: 비스듬히 겹쳐 세워 넘겨 보거나(app.js), 격자로 본다. 자바스크립트가 없으면 옆으로 미는 목록 */
+.stv button{display:inline-flex;align-items:center;gap:7px}.stv .ic{width:18px;height:18px;color:inherit}html:not(.js) .stv{display:none}.gal .head{align-items:center}
 .stk{--w:min(66vw,300px);--h:calc(var(--w)*1.3)}
 .stl{display:flex;gap:calc(var(--w)*.2);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(var(--gut)*-1);padding:10px calc(50% - var(--w)/2 + var(--gut)) 40px;-webkit-overflow-scrolling:touch}.stl::-webkit-scrollbar{display:none}
 .pl{flex:none;scroll-snap-align:center;width:var(--w);height:var(--h)}.pl a{position:relative;display:block;width:100%;height:100%;text-decoration:none;color:var(--ink);-webkit-user-drag:none}
@@ -393,12 +400,20 @@ section.blk{padding-block:clamp(36px,4.6vw,68px)}section.blk.more{padding-bottom
 .stn{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink-2)}.stn button{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--r0);border:1px solid var(--line);background:var(--card)}.stn button:hover{border-color:var(--ink-3)}.stc{min-width:3.6em;text-align:center;font-variant-numeric:tabular-nums}.stn a{margin-left:auto;color:var(--sky);text-underline-offset:4px;text-decoration-thickness:1px}
 html:not(.js) .stn button{display:none}
 @media (min-width:1000px){
- .gal .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);min-height:min(76vh,680px)}
- .stk{--w:clamp(250px,23vw,310px);align-self:center}
- .d3 .stl{display:block;position:relative;overflow:visible;margin:0;padding:0;height:calc(var(--h) + 190px);perspective:1500px;perspective-origin:30% 40%;cursor:grab;touch-action:pan-y}.d3 .stl.dg{cursor:grabbing}
- .d3 .pl{position:absolute;left:calc(var(--w)*.1);bottom:30px;transform-origin:0 60%;will-change:transform}.d3 .pl .pt{transition:opacity .3s}.d3 .pl:not(.on) .pt span{opacity:0}
- .d3 .pl a{transition:transform .5s var(--ez)}.d3 .pl:not(.on):hover a{transform:translateY(-16px)}
+ .stk{--w:clamp(270px,25vw,320px)}.gal{overflow:clip}
+ .d3 .stl{display:block;position:relative;overflow:visible;margin:0;padding:0;height:calc(var(--h) + 176px);perspective:1500px;perspective-origin:34% 40%;cursor:grab;touch-action:pan-y}.d3 .stl.dg{cursor:grabbing}
+ .d3 .pl{position:absolute;left:calc(var(--w)*.07);bottom:26px;transform-origin:0 60%;will-change:transform}
+ /* 뒤에 선 판은 그림만. 이름표는 맨 앞 판에만 붙는다 */
+ .d3 .pk{transition:opacity .35s}.d3 .pl:not(.on) .pk{opacity:0}
+ .d3 .pl a{transition:transform .3s var(--ez)}.d3 .pl:not(.on):hover a{transform:translateY(-12px)}
 }
+.grd .stl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px;overflow:visible;margin:0;padding:0 0 28px}
+.grd .pl{width:auto;height:auto}.grd .pl a{height:auto}.grd .cv{position:relative;inset:auto;display:block;aspect-ratio:4/3;box-shadow:none}
+.grd .pk{position:static;width:auto;height:auto;background:none;box-shadow:none;overflow:visible}.grd .pk>img,.grd .pk::after{display:none}.grd .pt{position:static;padding:12px 0 0;background:none}.grd .pl a:hover b{color:var(--sky)}
+.grd .stn button,.grd .stc{display:none}
+@media (max-width:640px){.gal .stv{margin-left:0;width:100%}.gal .stv button{flex:1;justify-content:center}.grd .stl{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.grd .pt b{font-size:17.5px}.grd .pt span{font-size:14.5px}.grd .stl .pl:first-child{grid-column:1/-1}}
+@media (max-width:820px){.top0 .wrap{align-content:start;min-height:min(86svh,680px);padding-block:32px}.top0 img,.top0 video{object-position:74% 60%}.top0::before{background:linear-gradient(180deg,color-mix(in srgb,var(--paper) 84%,transparent) 30%,transparent 72%)}.top0 .vbtn{bottom:14px}}
+@media print{.top0 video{display:none}}
 @media (max-width:999px){.stn button,.stc{display:none}.stn a{margin:0 auto}.stk{min-width:0}}
 
 /* 한 폭 그림: 좁은 화면에서는 옆으로 민다 */

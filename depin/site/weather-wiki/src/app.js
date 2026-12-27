@@ -92,14 +92,16 @@ if(folds.length){addEventListener('hashchange',reveal);reveal();
   var tick;addEventListener('scroll',function(){if(!tick){tick=1;requestAnimationFrame(function(){tick=0;spy()})}},{passive:true});spy()}
 
 /* home */
-var hero=$('.hero');if(hero){
-  var v=$('video',hero),vb=$('.vbtn'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,save=navigator.connection&&navigator.connection.saveData,want=!calm&&!save;
+// 되풀이 영상: 화면에 들어왔을 때만 받아 튼다. 데이터 아끼기나 움직임 줄이기면 그림 그대로
+$$('.lv').forEach(function(box){
+  var v=$('video',box),vb=$('.vbtn',box),want=!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(navigator.connection&&navigator.connection.saveData)&&R.dataset.paper!=='ink';
   var go=function(){if(!v.src)v.src=innerWidth*Math.min(devicePixelRatio||1,2)>1300?v.dataset.l:v.dataset.s;var p=v.play();p&&p.catch(function(){vl(true)})};
   var vl=function(paused){vb.setAttribute('aria-pressed',paused);vb.setAttribute('aria-label',paused?'배경 영상 재생':'배경 영상 멈춤')};
   v.addEventListener('playing',function(){v.classList.add('on')});
-  vb.hidden=false;vl(!want);if(want)go();
+  vb.hidden=false;vl(!want);
   vb.addEventListener('click',function(){want=v.paused;vl(!want);want?go():v.pause()});
-  if('IntersectionObserver'in window)new IntersectionObserver(function(e){if(!want)return;e[0].isIntersecting?go():v.pause()}).observe(hero);
+  if('IntersectionObserver'in window)new IntersectionObserver(function(e){if(!want)return;e[0].isIntersecting?go():v.pause()}).observe(box);else if(want)go()});
+if($('.top0')){
   var mw=$('.mw'),kr=$('.pin.many');if(mw&&kr&&mw.scrollWidth>mw.clientWidth)mw.scrollLeft=kr.offsetLeft-mw.clientWidth*.62;
   var yw=$('.yw');if(yw)yw.scrollLeft=yw.scrollWidth; // 좁은 화면에서는 요즘 쪽부터 보인다
   // the day closest to today
@@ -115,9 +117,10 @@ var hero=$('.hero');if(hero){
 
 /* 첫 화면의 그림판: 넓은 화면에서만 입체로 세운다. 좁은 화면은 옆으로 미는 목록 그대로 */
 var sk=$('.stk');if(sk){(function(){
-  var ul=$('.stl',sk),pl=$$('.pl',sk),N=pl.length,out=$('.stc',sk),wide=matchMedia('(min-width:1000px)'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches||R.dataset.paper==='ink',p=0,to=0,raf=0,on=-1,dx=0,x0=null,p0=0,vis=true;
+  var ul=$('.stl',sk),pl=$$('.pl',sk),N=pl.length,out=$('.stc',sk),wide=matchMedia('(min-width:1000px)'),grid=store.get('ww-stk')==='grid',calm=matchMedia('(prefers-reduced-motion:reduce)').matches||R.dataset.paper==='ink',p=0,to=0,raf=0,on=-1,dx=0,x0=null,p0=0,vis=true;
+  function flip(){return wide.matches&&!grid}
   function mod(a){return((a%N)+N)%N}
-  function put(){var st=pl[0].offsetWidth*.27,near=mod(Math.round(p));
+  function put(){var st=(ul.offsetWidth-pl[0].offsetWidth)/5.4,near=mod(Math.round(p));
     pl.forEach(function(e,i){var d=mod(i-p+1.5)-1.5,f=Math.max(0,Math.min(1,d)),o=d<0?1+d*1.15:d>N-3?Math.max(0,(N-2-d)):1;
       // 맨 앞 판은 정면, 뒤로 갈수록 비스듬히 서서 오른쪽 위로 물러난다. 지나간 판은 왼쪽 아래로 빠진다
       var x=d<0?d*st*2.2:f*st*1.75+Math.max(0,d-1)*st*1.02,y=d<0?-d*46:-d*27,z=d<0?-d*70:-d*96,r=d<0?-d*-16:f*34;
@@ -125,18 +128,21 @@ var sk=$('.stk');if(sk){(function(){
     if(near!==on){on=near;pl.forEach(function(e,i){e.classList.toggle('on',i===on);$('a',e).tabIndex=i===on?0:-1});out.textContent=on+1+' / '+N}}
   function tick(){raf=0;var g=to-p;p=Math.abs(g)<.002?to:p+g*.13;put();if(p!==to&&vis)raf=requestAnimationFrame(tick)}
   function go(t){to=t;if(calm){p=to;put()}else if(!raf)raf=requestAnimationFrame(tick)}
-  function mode(){var w=wide.matches;sk.classList.toggle('d3',w);if(w){put()}else{on=-1;pl.forEach(function(e){e.style.cssText='';e.classList.remove('on');$('a',e).removeAttribute('tabindex')})}}
+  function mode(){var w=flip();sk.classList.toggle('d3',w);sk.classList.toggle('grd',grid);if(w){put()}else{on=-1;pl.forEach(function(e){e.style.cssText='';e.classList.remove('on');$('a',e).removeAttribute('tabindex')})}}
   $$('[data-st]',sk).forEach(function(b){b.addEventListener('click',function(){go(Math.round(to)+ +b.dataset.st)})});
-  ul.addEventListener('pointerdown',function(e){if(!wide.matches||e.button)return;x0=e.clientX;p0=to;dx=0});
+  ul.addEventListener('pointerdown',function(e){if(!flip()||e.button)return;x0=e.clientX;p0=to;dx=0});
   addEventListener('pointermove',function(e){if(x0===null)return;dx=e.clientX-x0;if(Math.abs(dx)>5){ul.classList.add('dg');to=p0-dx/130;go(to)}});
   function up(){if(x0===null)return;x0=null;ul.classList.remove('dg');if(Math.abs(dx)>5)go(Math.round(p0-dx/130-(dx>0?.25:-.25)))}
   addEventListener('pointerup',up);addEventListener('pointercancel',up);
-  ul.addEventListener('click',function(e){if(!wide.matches)return;var li=e.target.closest('.pl');if(!li)return;if(Math.abs(dx)>5){e.preventDefault();dx=0;return}var i=pl.indexOf(li);if(i!==on){e.preventDefault();go(Math.round(to)+mod(i-Math.round(to)))}});
-  var wl=0;ul.addEventListener('wheel',function(e){if(!wide.matches||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();var n=Date.now();if(n-wl<260||Math.abs(e.deltaX)<8)return;wl=n;go(Math.round(to)+(e.deltaX>0?1:-1))},{passive:false});
-  sk.addEventListener('keydown',function(e){if(!wide.matches||!/^Arrow(Left|Right)$/.test(e.key))return;e.preventDefault();var f=D.activeElement.closest('.pl');go(Math.round(to)+(e.key==='ArrowRight'?1:-1));if(f){var a=$('a',pl[mod(to)]);a.tabIndex=0;a.focus({preventScroll:true})}});
+  ul.addEventListener('click',function(e){if(!flip())return;var li=e.target.closest('.pl');if(!li)return;if(Math.abs(dx)>5){e.preventDefault();dx=0;return}var i=pl.indexOf(li);if(i!==on){e.preventDefault();go(Math.round(to)+mod(i-Math.round(to)))}});
+  var wl=0;ul.addEventListener('wheel',function(e){if(!flip()||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();var n=Date.now();if(n-wl<260||Math.abs(e.deltaX)<8)return;wl=n;go(Math.round(to)+(e.deltaX>0?1:-1))},{passive:false});
+  sk.addEventListener('keydown',function(e){if(!flip()||!/^Arrow(Left|Right)$/.test(e.key))return;e.preventDefault();var f=D.activeElement.closest('.pl');go(Math.round(to)+(e.key==='ArrowRight'?1:-1));if(f){var a=$('a',pl[mod(to)]);a.tabIndex=0;a.focus({preventScroll:true})}});
   if('IntersectionObserver'in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&p!==to&&!raf)raf=requestAnimationFrame(tick)}).observe(sk);
   wide.addEventListener?wide.addEventListener('change',mode):wide.addListener(mode);
-  if(!calm&&wide.matches){p=-2.6}mode();if(p!==to)setTimeout(function(){go(0)},120)})()}
+  // 보는 방법: 넘겨 보기 · 격자로 보기. 고른 것은 이 브라우저에 남는다
+  var sb=$$('.stv button');function pick(){sb.forEach(function(b){b.setAttribute('aria-pressed',(b.value==='grid')===grid)});mode()}
+  sb.forEach(function(b){b.addEventListener('click',function(){grid=b.value==='grid';store.set('ww-stk',b.value);pick()})});
+  addEventListener('resize',function(){if(flip())put()});pick()})()}
 /* 좁은 화면의 아래 메뉴: 내려 읽는 동안 비켜 있다가 올리면 나온다 */
 (function(){var y=scrollY;addEventListener('scroll',function(){var n=scrollY;if(Math.abs(n-y)<8)return;R.classList.toggle('nd',n>y&&n>160&&innerHeight+n<R.scrollHeight-40);y=n},{passive:true})})();
 
