@@ -5,7 +5,7 @@ const Q=new URLSearchParams(location.search),small=matchMedia('(max-width:860px)
 const opt={small,low,dpr:small?1.6:1.75,msaa:low?0:4,shadow:small||low?2048:4096,ground:small?1.7:3,tex:small||low?256:512,aniso:small?2:4,rain:low?2600:small?4200:9000,puffs:low?240:small?420:900,trees:low?1400:small?2300:4600,...(Q.has('dpr')&&{dpr:+Q.get('dpr')})};
 const S={mode:byId[Q.get('m')]?Q.get('m'):'typhoon',tide:0,night:0,o:Object.fromEntries(HZ.map(h=>[h.id,Object.fromEntries(h.opts.map(o=>[o.k,o.def]))]))};const DT=.17,TIDE=1;
 const canvas=$('#c'),snd=new Sound;let view,city,w,fx,bed,river,ui,E=null,tool=null,used=0,prev=null,t=0,last=0,shT=0,undo=[],hold=false,ghost,sheetH=0;const REST={wind:4,dir:[3,-2]};
-const mod=()=>byId[S.mode],fail=m=>{$('#load p').innerHTML='<b>이 기기에서는 입체 화면을 열 수 없습니다</b><span></span>';$('#load span').textContent=m||'다른 브라우저나 컴퓨터에서 열어 주세요.'};
+const mod=()=>byId[S.mode],fail=(t='이 기기에서는 입체 화면을 열 수 없습니다',m='다른 브라우저나 컴퓨터에서 열어 주세요.')=>{$('#lt').textContent=t;$('#lp').textContent=m;$('#lb').hidden=true};
 
 // ── 시점
 const CAMS=[['내려다보기',[-470,300,560],[-10,0,20]],['바닷가',[-226,7.5,82],[-186,3,190]],['골목',[-256,9,34],[-330,5,-60]],['높은 건물',[186,121,-92],[60,0,170]],['부두',[420,46,250],[190,6,110]],['하늘 위',[0,980,300],[0,0,10]]];let camI=0,fly=null;
@@ -16,9 +16,11 @@ const cam=(i,s)=>{camI=i;const[,p,q]=CAMS[i];const k=view.cam.aspect<.8&&p[1]>30
 const off={x:0,y:0};const offset=now=>{const W0=innerWidth,H0=innerHeight,nar=W0<=860,x=nar?0:document.body.dataset.state==='ready'?46:150,y=nar?sheetH*.42:0,dx=x-off.x,dy=y-off.y;if(!now&&Math.abs(dx)+Math.abs(dy)<.3)return;const k=now?1:.07;off.x+=dx*k;off.y+=dy*k;view.cam.setViewOffset(W0,H0,off.x,off.y,W0,H0)};
 
 // ── 준비
+// 진행 막대: 받은 파일의 크기만큼 찬다. 뒤의 한 칸은 도시를 짓는 몫
+let got=0;const say=kb=>{got+=kb;const p=Math.min(.9,got/6300*.9);$('#lb').style.setProperty('--p',Math.max(.03,p));$('#lb').setAttribute('aria-valuenow',Math.round(p*100))};
 async function boot(){
  try{view=new View(canvas,opt)}catch(e){console.error(e);return fail()}
- bed=makeBed();river=bed.map((_,k)=>isRiver(cx(k%NX),cz(k/NX|0))&&bed[k]<20?1:0);const[models]=await Promise.all([loadModels('assets/'),new Promise(r=>setTimeout(r,20)).then(()=>view.init('assets/',lots,bed))]);$('#lp').textContent='집과 나무를 놓는 중';await new Promise(r=>setTimeout(r,20));
+ bed=makeBed();river=bed.map((_,k)=>isRiver(cx(k%NX),cz(k/NX|0))&&bed[k]<20?1:0);const[models]=await Promise.all([loadModels('assets/',say),new Promise(r=>setTimeout(r,20)).then(()=>view.init('assets/',lots,bed,say))]);$('#lp').textContent='집과 나무를 놓는 중. 거의 다 됐습니다';$('#lb').style.setProperty('--p',.97);$('#lb').setAttribute('aria-valuenow',97);await new Promise(r=>setTimeout(r,20));
  fx=view.fx=new FX(view,opt,view.fxT);city=new City(view,models,bed);w=new Water(bed);
  ui=new UI(S,{tool:onTool,pick:onPick,change:onChange,act:onAct,sheet:h=>{sheetH=h}});
  ghost=new T.Mesh(new T.BoxGeometry(1,1,1),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{c:{value:new T.Color('#1f5f9e')}},vertexShader:'void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 c;void main(){gl_FragColor=vec4(c*1.6,.5);}'}));ghost.visible=false;ghost.renderOrder=30;view.scene.add(ghost);
@@ -82,4 +84,4 @@ let fps=0,fn=0;function loop(now){requestAnimationFrame(loop);if(document.hidden
  // 느린 기기에서는 해상도를 낮춰 움직임을 지킨다
  if(d<200){fps+=d;if(++fn===50){const a=fps/fn;fps=fn=0;if(a>34&&opt.dpr>.75){opt.dpr=Math.max(.75,Math.min(devicePixelRatio,opt.dpr)*.8);size()}}}}
 window.__hold=v=>hold=v;
-boot().catch(e=>{console.error(e);fail('불러오지 못했습니다. 새로 고쳐 주세요.')});
+boot().catch(e=>{console.error(e);fail('불러오지 못했습니다','새로 고침을 눌러 주세요.')});
