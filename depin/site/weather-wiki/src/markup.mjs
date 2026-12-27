@@ -6,8 +6,8 @@ import{cmp,lab}from'./play.mjs';
 export const barRows=l=>{const mx=Math.max(...l.map(x=>x.v)),nt=l.filter(x=>x.n),hot=nt.length===1?nt[0]:l.reduce((a,b)=>b.v>a.v?b:a);
  return l.map(x=>{const t=x.href?'a':'div';return`<${t}${x.href?` href="${x.href}"`:''} class="br${x===hot?' hot':''}" style="--v:${(x.v/mx).toFixed(4)}"><span class="bk">${x.k}</span><span class="bt"><i></i></span><span class="bv">${x.t}</span>${x.n?`<small class="bn">${x.n}</small>`:''}</${t}>`}).join('')};
 // 이름과 값이 짧으면 세운 막대(vb). 휴대폰에서도 들어갈 만큼 짧으면 그대로 세우고(vs), 아니면 눕힌다
-const plain=x=>x.replace(/\[\^[^\]]*\]/g,''),upright=(r,unit)=>{const k=Math.max(...r.map(x=>plain(x[0]).length)),v=Math.max(...r.map(x=>(x[1].toLocaleString('ko-KR')+unit).length)),n=Math.max(...r.map(x=>x[2].length)),c=r.length;
- return c<=7&&k<=18&&v<=10?' vb'+(c<=3&&k<=14&&n<=14||c===4&&k<=8&&v<=6&&n<=10?' vs':''):''};
+const plain=x=>x.replace(/\[\^[^\]]*\]/g,''),upright=(r,unit)=>{const k=Math.max(...r.map(x=>plain(x[0]).length)),v=Math.max(...r.map(x=>(x[1].toLocaleString('ko-KR')+unit).length)),n=Math.max(...r.map(x=>x[2].length)),c=r.length,w=320/c;
+ return c<=7&&k<=18&&v<=10?' vb'+(k*15<=w*1.8&&v*11<=w&&n*13.5<=w*2.6?' vs':''):''};
 export const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const HANGUL=/[가-힣A-Za-z0-9]/;
 // ctx: {slug, docs(Map slug→doc), href(slug), auto:[[이름,slug]…긴 것부터]}
