@@ -17,7 +17,7 @@ const T = {
   표시: 'Show', 추천입지: 'Top sites', 라벨: 'Labels',
   전력: 'Power', 자원: 'Resource', 수요: 'Demand', 망: 'Network',
   변전소: 'Substations', 송전선: 'Lines', 발전소: 'Plants', 발전허가: 'Gen permits',
-  여유용량: 'Headroom', 승인율: 'Approval', 재생: 'Renewable', 수원: 'Water',
+  여유용량: 'Headroom', 승인율: 'Approval', 재생: 'Renewable', 수원: 'Water', 일사량: 'Solar',
   반도체: 'Semiconductor', 산단: 'Ind. parks', 공공DC: 'Public DC', 공급예정: 'Pipeline', 통신망: 'Telecom',
   규제: 'Regulation', 배제구역: 'Exclusion zones', '데이터 대기': 'data pending',
   '유형 필터': 'Type filter', '시도 필터': 'Region filter',
@@ -81,6 +81,8 @@ export default function FilterBar({
   onToggleRe,
   showWater,
   onToggleWater,
+  showSolar,
+  onToggleSolar,
   showSemi,
   onToggleSemi,
   showReco,
@@ -118,6 +120,7 @@ export default function FilterBar({
       label: '자원',
       chips: [
         { key: 're', icon: 'renew', text: '재생', on: showRe, toggle: onToggleRe, title: '재생발전단지 — 대형 태양광·풍력(OSM). RE100/PPA 조달 맥락. 초록=풍력/노랑=태양광' },
+        { key: 'solar', icon: 'renew', text: '일사량', on: showSolar, toggle: onToggleSolar, title: '태양광 자원 — 수평면 일사량 2001~2025 평균(NASA POWER, kWh/㎡/일). 한 칸이 약 90×110km인 권역 비교용' },
         { key: 'water', icon: 'water', text: '수원', on: showWater, toggle: onToggleWater, title: '주요 수원 — 한국수자원공사 다목적댐 20·용수댐 14. DC 냉각수 공급원 근접 맥락. 크기=총저수용량(좌표는 행정주소 근사)' },
       ],
     },
@@ -195,7 +198,7 @@ export default function FilterBar({
         MW
       </label>
       {/* 입지: 전체 / 수도권 / 비수도권 */}
-      <div className="group" title="수도권(서울·경기·인천)은 계통영향평가 ±15점 감점, 비수도권은 가점·AIDC 특별법 면제 유인">
+      <div className="group" title="데이터센터 계통영향평가 통과선: 수도권(서울·경기·인천) 75점, 비수도권 70점">
         <button type="button" className={`chip ${!zone ? 'on' : ''}`} onClick={() => onZone('')} aria-pressed={!zone}>
           {t('입지 전체')}
         </button>

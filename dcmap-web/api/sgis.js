@@ -404,6 +404,23 @@ export default async function handler(req, res) {
       return
     }
     const population = num(pick(row, ['tot_ppltn', 'population', 'ppltn']))
+    // 기초지자체 전체 인구밀도 — 전력계통영향평가 '전력 분산효과'(고시 별표 15)가 시·군·구 단위라 함께 준다.
+    // 일반구가 있는 시(수원시 영통구 등)는 구별 행을 합쳐 시 전체로 계산. 실패해도 본 응답에는 영향 없음.
+    let cityDensity = null
+    if (geo?.sgg5 && usedYear && popLeft() > 1500) {
+      const nm = String(geo.sggNm || '').replace(/\s+/g, '')
+      const city = nm.match(/^(.+?시)(?=.+구$)/)?.[1] ?? nm
+      const b = await fetchJson(popUrl(POP_BASE, token, usedYear, geo.sgg5.slice(0, 2), 1)).catch(() => null)
+      const hit = (Array.isArray(b?.result) ? b.result : []).filter((r) => {
+        const n = String(r.adm_nm || '').replace(/\s+/g, '')
+        return n === city || (/시$/.test(city) && n.startsWith(city) && /구$/.test(n))
+      })
+      const parts = hit.map((r) => ({ p: num(r.tot_ppltn), d: num(r.ppltn_dnsty) }))
+      if (parts.length && parts.every((x) => x.p > 0 && x.d > 0)) {
+        const area = parts.reduce((a, x) => a + x.p / x.d, 0)
+        cityDensity = Math.round((parts.reduce((a, x) => a + x.p, 0) / area) * 10) / 10
+      }
+    }
     // 세대(가구) = tot_family(총가구). tot_house는 총주택이라 세대와 다름 → tot_family 우선.
     const households = num(pick(row, ['tot_family', 'household', 'hshld']))
     const density = num(pick(row, ['ppltn_dnsty', 'density']))
@@ -413,6 +430,7 @@ export default async function handler(req, res) {
       population,
       households,
       density,
+      cityDensity,
       admNm: admNm ? String(admNm) : undefined,
       level: usedLevel || '시군구',
       year: usedYear || undefined,

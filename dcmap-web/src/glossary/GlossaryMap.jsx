@@ -11,7 +11,7 @@ import { useMapLang } from '../i18n/mapLang.js'
 
 const LAW_DEFS = [
   { id: 'yakgwan', label: '한전 기본공급약관 §23', labelEn: 'KEPCO Basic Supply Provisions §23', re: /약관|기본공급|제23조/, url: 'https://cyber.kepco.co.kr/ckepco/front/jsp/CY/D/C/CYDCHP00201.jsp' },
-  { id: 'psia', label: '전력계통영향평가\n(분산에너지법·공고 2025-139)', labelEn: 'Power System Impact Assessment\n(Distributed Energy Act · Notice 2025-139)', re: /계통영향평가|분산에너지|2025-139/, url: 'https://www.law.go.kr/법령/분산에너지활성화특별법' },
+  { id: 'psia', label: '전력계통영향평가\n(분산에너지법·고시 2026-284)', labelEn: 'Power System Impact Assessment\n(Distributed Energy Act · Notice 2026-284)', re: /계통영향평가|분산에너지|2025-139|2026-284/, url: 'https://www.law.go.kr/법령/분산에너지활성화특별법' },
   { id: 'aidc', label: 'AIDC 특별법', labelEn: 'AIDC Special Act', re: /AIDC/ },
   { id: 'env', label: '환경영향평가법', labelEn: 'Environmental Impact Assessment Act', re: /환경영향평가법|환경영향평가\s*대상/, url: 'https://www.law.go.kr/법령/환경영향평가법' },
   { id: 'kukto', label: '국토계획법(용도지역)', labelEn: 'National Land Planning Act (Use Districts)', re: /국토계획법|용도지역/, url: 'https://www.law.go.kr/법령/국토의계획및이용에관한법률' },

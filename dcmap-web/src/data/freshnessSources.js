@@ -16,6 +16,9 @@ import { GRID_CONSTRUCTION_META } from './gridConstruction.js'
 import { CAPITAL_PIPELINE_META } from './capitalPipeline.js'
 import { DC_DEALS_META } from './dcRealEstate.js'
 import { RENEWABLE_ESS_META } from './renewableEss.js'
+import solar from '../../data/solar_ghi_v0.json' with { type: 'json' }
+import { NEWS_ASOF } from './newsFeed.js'
+import { PSIA_RULE } from '../score/psiaOfficial.js'
 import { RESERVE_12M } from './powerReserve.js'
 
 const yyyymm = (p) => (p ? `${String(p).slice(0, 4)}-${String(p).slice(4, 6)}` : null)
@@ -37,6 +40,9 @@ export function deriveAsOf() {
     nuclear: nuclear.date ?? null,
     'dc-facilities': maxUpdated(dcCenters.facilities),
     'capital-pipeline': CAPITAL_PIPELINE_META.asOf ?? null,
+    'psia-rule': PSIA_RULE.effective ?? null,
+    news: NEWS_ASOF,
+    solar: solar.asOf ?? null,
     'dc-deals': DC_DEALS_META.asOf ?? null,
     exclusions: exclusions.asOf ?? null,
   }

@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
@@ -16,6 +16,7 @@ import CompareTray from '../score/CompareTray.jsx'
 import { FACILITIES, STATUS_LABEL, STATUS_LABEL_EN, HYPERSCALE_MW, applyFilters, isCoarseGeocode } from '../data/facilities.js'
 import { PLANTS, WIND_PLANTS, PUBLIC_DCS } from '../data/plants.js'
 import { SUBSTATION_POINTS } from '../data/substationPoints.js'
+import { SOLAR_CELLS, SOLAR_COLOR, solarOpacity } from '../data/solarResource.js'
 import { INDUSTRIAL_COMPLEXES } from '../data/industrialComplexes.js'
 import { POWER_BALANCE, selfSufficiencyLabel } from '../data/powerBalance.js'
 import { GRID_HEADROOM, GRID_HEADROOM_META } from '../data/gridHeadroom.js'
@@ -118,7 +119,7 @@ function hoverCard(f, t) {
     <div class="hc-head"><span class="hc-dot ${key}"></span><strong>${esc(f.name)}</strong></div>
     <div class="hc-meta">${esc(f.operator ?? t('운영사 미공개', 'operator undisclosed'))} · ${esc(f.sido)}${f.sigungu ? ' ' + esc(f.sigungu) : ''}</div>
     <div class="hc-row">${t(STATUS_LABEL[f.status] ?? f.status, STATUS_LABEL_EN[f.status] ?? f.status)}${f.power_mw_public != null ? ` · ${f.power_mw_public}MW` : t(' · 용량 비공개', ' · capacity undisclosed')}${f.year ? ` · ${f.year}` : ''}</div>
-    ${isCoarseGeocode(f.geocode_level) ? `<div class="hc-approx">${t('📍 위치 근사 — 시군구 중심점(실제 부지 아님)', '📍 approx. location — sigungu centroid (not the actual site)')}</div>` : ''}
+    ${isCoarseGeocode(f.geocode_level) ? `<div class="hc-approx">${t('📍 위치 근사 — 행정구역 대표점(실제 부지 아님)', '📍 approx. location — administrative-area point (not the actual site)')}</div>` : ''}
     ${f.needs_verify ? `<div class="hc-verify">${t('검증 필요', 'needs verification')}</div>` : ''}
     <div class="hc-cta">${t('클릭 → 상세 카드', 'Click → detail card')}</div>
   </div>`
@@ -218,10 +219,17 @@ export default function MapPage({ power = false }) {
   const [showPipeline, setShowPipeline] = useState(() => _initLayers.has('pipeline')) // 수도권 공급예정 DC(근사)
   const pipelineLayerRef = useRef(null)
   const siteSubstLayerRef = useRef(null)
+  const [siteRadius, setSiteRadius] = useState(null) // 부지 패널에서 고른 변전소 조회 반경(km) — 지도에 원으로 표시
   const [siteSubsts, setSiteSubsts] = useState([]) // 부지 분석 시 반환된 변전소(실좌표·여유) — 색상 레이어
+  const onSiteSubstations = useCallback((list, radiusKm) => {
+    setSiteSubsts(list)
+    setSiteRadius(radiusKm)
+  }, [])
   const [livePulse, setLivePulse] = useState(null) // 전국 실시간 전력시장 배지(SMP·발전믹스·예비율)
   const [showRe, setShowRe] = useState(() => _initLayers.has('re')) // 재생발전단지 레이어(RE100)
   const reLayerRef = useRef(null)
+  const [showSolar, setShowSolar] = useState(() => _initLayers.has('solar')) // 태양광 자원(일사량) 격자
+  const solarLayerRef = useRef(null)
   const [showWater, setShowWater] = useState(() => _initLayers.has('water')) // 주요 수원(다목적·용수댐) 레이어
   const waterLayerRef = useRef(null)
   const [showSemi, setShowSemi] = useState(() => _initLayers.has('semi')) // 반도체·AI 메가클러스터 레이어
@@ -602,6 +610,32 @@ export default function MapPage({ power = false }) {
     }
   }, [showRe, en]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  // 태양광 자원 레이어 — 1° 격자를 그대로 칠한다(보간 없음). 지점 클릭을 막지 않도록 비대화형.
+  useEffect(() => {
+    const map = mapObj.current
+    if (!map) return
+    if (solarLayerRef.current) {
+      map.removeLayer(solarLayerRef.current)
+      solarLayerRef.current = null
+    }
+    if (!showSolar) return
+    // 숫자 라벨은 시설 마커(600) 아래에 둔다
+    if (!map.getPane('solarLabel')) {
+      map.createPane('solarLabel').style.zIndex = 450
+      map.getPane('solarLabel').style.pointerEvents = 'none'
+    }
+    const g = L.layerGroup()
+    for (const c of SOLAR_CELLS) {
+      L.rectangle([[c.lat - 0.5, c.lng - 0.5], [c.lat + 0.5, c.lng + 0.5]], {
+        color: SOLAR_COLOR, weight: 0.6, opacity: 0.35, fillColor: SOLAR_COLOR, fillOpacity: solarOpacity(c.ghi), interactive: false,
+      })
+        .bindTooltip(c.ghi.toFixed(2), { pane: 'solarLabel', permanent: true, direction: 'center', className: 'solar-label', opacity: 1, interactive: false })
+        .addTo(g)
+    }
+    g.addTo(map)
+    solarLayerRef.current = g
+  }, [showSolar])
+
   // 주요 수원(다목적·용수댐) 레이어 — 냉각수 공급원 근접 맥락. 크기는 저수용량 로그 스케일.
   useEffect(() => {
     const map = mapObj.current
@@ -736,8 +770,13 @@ export default function MapPage({ power = false }) {
       map.removeLayer(siteSubstLayerRef.current)
       siteSubstLayerRef.current = null
     }
-    if (!sitePoint || !siteSubsts.length) return
+    if (!sitePoint || (!siteSubsts.length && !siteRadius)) return
     const g = L.layerGroup()
+    if (siteRadius) {
+      L.circle([sitePoint.lat, sitePoint.lng], {
+        radius: siteRadius * 1000, color: '#7dd3fc', weight: 1.2, opacity: 0.7, dashArray: '5 6', fillOpacity: 0.03, interactive: false,
+      }).addTo(g)
+    }
     for (const s of siteSubsts) {
       const has = s.maxMw > 0
       const color = has ? '#34d399' : '#94a3b8'
@@ -756,7 +795,7 @@ export default function MapPage({ power = false }) {
     }
     g.addTo(map)
     siteSubstLayerRef.current = g
-  }, [siteSubsts, sitePoint, en]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [siteSubsts, siteRadius, sitePoint, en]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // 전국 실시간 전력시장 배지 — SMP·발전믹스(재생 비중)·예비율. 마운트 1회(라이브, 실패는 미표시).
   useEffect(() => {
@@ -1105,7 +1144,7 @@ export default function MapPage({ power = false }) {
   useEffect(() => {
     const active = [
       showReco && 'reco', showLabels && 'labels', showSubs && 'subs', showLines && 'lines',
-      showPlants && 'plants', showRe && 're', showWater && 'water', showSemi && 'semi',
+      showPlants && 'plants', showRe && 're', showWater && 'water', showSolar && 'solar', showSemi && 'semi',
       showComplexes && 'complex', showNet && 'net', showPipeline && 'pipeline', !power && showGenPermits && 'permit',
       showHeadroom && 'headroom', showApproval && 'approval', showPublic && 'public',
       showExclusions && 'exclusions',
@@ -1114,7 +1153,7 @@ export default function MapPage({ power = false }) {
     if (active.length) next.set('layers', active.join(','))
     else next.delete('layers')
     if (next.toString() !== searchParams.toString()) setSearchParams(next, { replace: true })
-  }, [showReco, showLabels, showSubs, showLines, showPlants, showRe, showWater, showSemi, showComplexes, showNet, showPipeline, showGenPermits, showHeadroom, showApproval, showPublic, showExclusions]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [showReco, showLabels, showSubs, showLines, showPlants, showRe, showWater, showSolar, showSemi, showComplexes, showNet, showPipeline, showGenPermits, showHeadroom, showApproval, showPublic, showExclusions]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const cluster = clusterRef.current
@@ -1266,6 +1305,8 @@ export default function MapPage({ power = false }) {
         onTogglePipeline={() => setShowPipeline((v) => !v)}
         showRe={showRe}
         onToggleRe={() => setShowRe((v) => !v)}
+        showSolar={showSolar}
+        onToggleSolar={() => setShowSolar((v) => !v)}
         showWater={showWater}
         onToggleWater={() => setShowWater((v) => !v)}
         showSemi={showSemi}
@@ -1580,7 +1621,7 @@ export default function MapPage({ power = false }) {
               }}
               onAddCompare={addCompare}
               inCompare={compare.some((c) => c.id === `${sitePoint.lat.toFixed(5)},${sitePoint.lng.toFixed(5)}`)}
-              onSubstations={setSiteSubsts}
+              onSubstations={onSiteSubstations}
             />
             </Suspense>
           ) : (
@@ -1674,7 +1715,7 @@ export default function MapPage({ power = false }) {
                       <span className="meta">
                         {placeT(f.sido, f.sigungu, en)} · {t(STATUS_LABEL[f.status] ?? f.status, STATUS_LABEL_EN[f.status] ?? f.status)}
                         {f.power_mw_public != null && ` · ${f.power_mw_public}MW`}
-                        {isCoarseGeocode(f.geocode_level) && <span className="approx-tag" title={t('좌표가 시군구 중심점 — 실제 부지 아님', 'coordinates are sigungu centroid — not the actual site')}>{t('위치 근사', 'approx. location')}</span>}
+                        {isCoarseGeocode(f.geocode_level) && <span className="approx-tag" title={t('좌표가 행정구역 대표점 — 실제 부지 아님', 'coordinates are an administrative-area point — not the actual site')}>{t('위치 근사', 'approx. location')}</span>}
                       </span>
                     </span>
                   </button>

@@ -57,7 +57,8 @@ async function fetchJson(url, ms = 6000) {
  * undici(전역 fetch)의 happy-eyeballs가 CONNECT_TIMEOUT/SOCKET을 낸다(openapi.kpx와 동일 증상).
  * 해석한 IPv4로 직접 붙으면 프록시 없이도 뚫린다. https는 SNI(servername)로 인증서 검증 유지.
  */
-async function rawGetText(urlStr, ms = 7000) {
+const rawGetText = (urlStr, ms = 7000) => rawText(urlStr, ms)
+async function rawText(urlStr, ms, { method = 'GET', body = null, headers = {} } = {}) {
   const u = new URL(urlStr)
   const ips = await dnsp.resolve4(u.hostname)
   if (!ips?.length) throw new Error('no_a_record')
@@ -67,9 +68,16 @@ async function rawGetText(urlStr, ms = 7000) {
     host: ips[0],
     port: u.port || (isHttps ? 443 : 80),
     path: u.pathname + u.search,
-    method: 'GET',
+    method,
     timeout: ms,
-    headers: { Host: u.hostname, 'User-Agent': UA, Accept: 'application/json', Connection: 'close' },
+    headers: {
+      Host: u.hostname,
+      'User-Agent': UA,
+      Accept: 'application/json',
+      Connection: 'close',
+      ...headers,
+      ...(body ? { 'Content-Length': Buffer.byteLength(body) } : {}),
+    },
   }
   if (isHttps) opts.servername = u.hostname
   return await new Promise((resolve, reject) => {
@@ -86,7 +94,7 @@ async function rawGetText(urlStr, ms = 7000) {
     })
     req.on('timeout', () => req.destroy(new Error('raw_timeout')))
     req.on('error', reject)
-    req.end()
+    req.end(body || undefined)
   })
 }
 
@@ -243,26 +251,37 @@ async function kepcoPost(url, bodyObj, ms = 7000, referer = 'https://online.kepc
     Origin: 'https://online.kepco.co.kr',
     Referer: referer,
   }
-  // 1) 프록시 경유(POST 지원 시) → 2) undici 직접
+  // 1) 프록시 경유(POST 지원 시) → 2) undici 직접 → 3) IPv4 직결. 모두 실패하면 마지막 사유를 err에 남긴다.
+  let err = null
   if (proxyConfigured()) {
     try {
       const t = asJson(await proxyGetText(url, ms, { method: 'POST', body: payload, headers }))
-      if (t) return t
-    } catch {
-      /* 폴백 */
+      if (t) return { body: t }
+      err = 'proxy_not_json'
+    } catch (e) {
+      err = `proxy_${e?.cause?.code || e?.message || 'error'}`
     }
   }
   const ctrl = new AbortController()
-  const timer = setTimeout(() => ctrl.abort(), ms)
+  const timer = setTimeout(() => ctrl.abort(), Math.min(ms, 5000))
   try {
     const r = await fetch(url, { method: 'POST', headers, body: payload, signal: ctrl.signal })
-    if (r.ok) return await r.json()
-  } catch {
-    /* null */
+    const t = r.ok ? asJson(await r.text()) : null
+    if (t) return { body: t }
+    err = r.ok ? 'not_json' : `status_${r.status}`
+  } catch (e) {
+    err = e?.cause?.code || e?.name || 'fetch_error'
   } finally {
     clearTimeout(timer)
   }
-  return null
+  try {
+    const t = asJson(await rawText(url, 4500, { method: 'POST', body: payload, headers }))
+    if (t) return { body: t }
+    err = `${err}+raw_not_json`
+  } catch (e) {
+    err = `${err}+raw_${e?.code || e?.message || 'error'}`
+  }
+  return { body: null, err }
 }
 
 // 한전ON 응답행 → 연도별 여유 표준화. 전력공급(subSt154/23)·재생e(retrieveTransCpct) 필드 공통 매핑.
@@ -311,21 +330,30 @@ async function transHandler(req, res) {
   const supBody = (k) => ({ [`dma_subSt${k}`]: { sidoCode, siggCode, emdCode: '', year } }) // 시군구 전체 조회(한전 화면과 동일)
   const O = 'https://online.kepco.co.kr'
   try {
-    const [sup154, sup23, renew] = await Promise.all([
-      kepcoPost(`${O}/ew/api/energy/subSt154`, supBody('154'), 7000, `${O}/EWM104D04`).catch(() => null),
-      kepcoPost(`${O}/ew/api/energy/subSt23`, supBody('23'), 7000, `${O}/EWM104D04`).catch(() => null),
+    const replies = await Promise.all([
+      kepcoPost(`${O}/ew/api/energy/subSt154`, supBody('154'), 7000, `${O}/EWM104D04`),
+      kepcoPost(`${O}/ew/api/energy/subSt23`, supBody('23'), 7000, `${O}/EWM104D04`),
       kepcoPost(
         `${O}/ew/cpct/retrieveTransCpct154kV`,
         { dma_reqParam: { sido_code: sidoCode, sigg_code: siggCode, emd_code: emdCode, year, gubun: 'etc' } },
         7000,
-      ).catch(() => null),
+      ),
     ])
+    const [sup154, sup23, renew] = replies.map((x) => x.body)
+    const errs = replies.map((x) => x.err || null)
     const supply154 = normSubst(sup154?.dma_subSt154list, year)
     const supply23 = normSubst(sup23?.dma_subSt23list, year)
     const renewList = normSubst(renew?.dlt_resultList, year)
     const anySupply = supply154.length + supply23.length
     if (req.query.debug) {
-      res.status(200).json({ available: anySupply > 0, codeBase: { sidoCode, siggCode, emdCode }, raw: { sup154, sup23, renew } })
+      res.setHeader('Cache-Control', 'no-store') // 진단용 — 옛 실패가 남지 않게
+      res.status(200).json({ available: anySupply > 0, codeBase: { sidoCode, siggCode, emdCode }, errs, raw: { sup154, sup23, renew } })
+      return
+    }
+    // 세 조회가 모두 실패 = 한전ON 접속 장애. '여유 없음'과 구분하고, 실패를 12시간 캐시하지 않는다.
+    if (errs.every(Boolean)) {
+      res.setHeader('Cache-Control', 's-maxage=600')
+      res.status(200).json({ available: false, reason: 'kepco_unreachable', errs })
       return
     }
     res.status(200).json({

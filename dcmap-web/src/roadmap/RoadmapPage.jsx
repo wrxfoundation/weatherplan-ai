@@ -11,7 +11,7 @@ const axisT = (a, en) => (en ? AXIS_EN[a] ?? a : a)
 // 로드맵 핵심 용어 칩 KO→EN(표시만; Term의 조회 key는 KO 유지)
 const TERM_EN = {
   용도지역: 'Zoning', 지가변동률: 'Land-price change', 계약전력: 'Contracted capacity', 수전전압: 'Supply voltage',
-  전력계통영향평가: 'PSIA', '±15점': '±15 points', 계통여유: 'Grid headroom', 헤드룸: 'Headroom',
+  전력계통영향평가: 'PSIA', 전력분산효과: 'Demand dispersion', 계통여유: 'Grid headroom', 헤드룸: 'Headroom',
   프리쿨링: 'Free cooling', 침수심: 'Flood depth', 인구격자: 'Population grid', 육양국: 'Cable landing station', 백본: 'Backbone',
 }
 const termT = (t, en) => (en ? TERM_EN[t] ?? t : t)
@@ -20,7 +20,7 @@ const termT = (t, en) => (en ? TERM_EN[t] ?? t : t)
 const STEP_TERMS = {
   1: ['용도지역', '지가변동률'],
   2: ['계약전력', '수전전압', '154kV', '22.9kV'],
-  3: ['전력계통영향평가', '±15점', '계통여유'],
+  3: ['전력계통영향평가', '전력분산효과', '계통여유'],
   4: ['헤드룸'],
   5: ['PPA', 'RE100'],
   6: ['프리쿨링', 'PUE'],
@@ -66,10 +66,10 @@ const STEPS = [
   {
     n: 3, axis: '전력', title: '계통 연계·계통영향평가',
     title_en: 'Grid connection · power-system impact assessment',
-    what: '10MW 이상은 전력계통영향평가 대상. 2025.11 개편으로 적정전압이 필수 요건이 되고 입지별 최대 ±15점 가감점(수도권 억제)·자가발전/에너지효율 의무가 정량화됐다. 비수도권은 AIDC 특별법(2027.2) 면제 가능 + 국가기간 전력망 특별법(2025.9)이 인프라 구축을 앞당긴다. 계통 여유용량이 큰 권역을 먼저 본다.',
-    what_en: 'Loads of 10MW or more are subject to the PSIA. The Nov 2025 revision made adequate voltage a mandatory requirement and quantified location-based scoring of up to ±15 points (capital-region suppression) plus self-generation / energy-efficiency obligations. Non-capital regions can be exempt under the AIDC Special Act (Feb 2027), and the National Backbone Power Grid Act (Sep 2025) speeds up infrastructure. Look first at regions with large grid headroom.',
-    source: '기후에너지환경부 공고 제2025-139호(±15점 개편) · 국가기간 전력망 확충 특별법 · AIDC 특별법',
-    links: [{ to: '/power', label: '전력지도(발전·여유)', label_en: 'Power map (generation · headroom)' }, { to: '/insights/market-2025h2', label: '±15점 시대', label_en: 'The ±15-point era' }, { to: '/insights/psia-exemption-2027', label: '계통영향평가·특례', label_en: 'PSIA · exemptions' }],
+    what: '10MW 이상은 전력계통영향평가 대상이다. 2026년 11월 16일 시행된 고시(제2026-284호)는 기술 55점과 비기술 45점에 가감점을 더하고, 데이터센터 통과선을 수도권 75점, 비수도권 70점으로 정했다. 부하율이나 전압 기준을 못 맞추면 점수와 무관하게 미통과다. 비수도권 AI 데이터센터는 2027년 3월 10일 AIDC 특별법 시행 뒤 면제될 수 있다(시행령안 50MW 이하, 확정 전).',
+    what_en: 'Loads of 10MW or more are subject to the PSIA. Notice No. 2026-284, in force since 16 November 2026, sets 55 technical and 45 non-technical points plus adjustments, with a datacenter pass line of 75 in the capital region and 70 elsewhere. Missing the loading or voltage limits fails regardless of score. Non-capital AI datacenters may be exempt once the AIDC Special Act takes effect on 10 March 2027 (50MW or less in the draft decree, not final).',
+    source: '기후에너지환경부고시 제2026-284호 · 국가기간 전력망 확충 특별법 · AIDC 특별법',
+    links: [{ to: '/power', label: '전력지도(발전·여유)', label_en: 'Power map (generation · headroom)' }, { to: '/psia', label: '점수 계산기', label_en: 'Score calculator' }, { to: '/insights/psia-exemption-2027', label: '계통영향평가·특례', label_en: 'PSIA · exemptions' }],
   },
   {
     n: 4, axis: '전력', title: '송·변전 인프라 확인 — 한전 건설 4단계',
@@ -166,8 +166,8 @@ const NODES = [
     branch: '규모별 환경영향평가 / 소규모 환경영향평가 / 비대상', branch_en: 'Scale-based EIA / small-scale EIA / not applicable' },
   { id: 'P07', lane: 'kepco', gate: 'g2', axis: '전력', title: '한전 접속 신청·기술검토', title_en: 'KEPCO connection application · technical review', note: '수전전압 트랙(22.9/154kV)별 접속 신청과 기술검토. 40MW 초과는 154kV 의무.', note_en: 'Connection application and technical review by supply-voltage track (22.9/154kV). Above 40MW, 154kV is mandatory.', basis: '한전 기본공급약관 제23조', links: [{ to: '/calc', label: 'GPU→MW 계산기', label_en: 'GPU→MW calculator' }], gatekeeper: true,
     docs: '전기사용신청 · 전기사용예정통지(5,000kW+)', docs_en: 'Electricity-use application · electricity-use advance notice (5,000kW+)', bottleneck: '변전소·계통 여유 부족 → 공급 불가 판정 — 수도권 1차 기술검토 522건 중 53.4%가 불가(’25.8–’26.3, 기후부 공표)', bottleneck_en: 'Insufficient substation / grid headroom → “supply not possible” — of 522 capital-region first-stage technical reviews, 53.4% were “not possible” (Aug ’25–Mar ’26, Ministry of Climate, Energy & Environment)', branch: '여유 有 → 접속 계약 / 여유 無 → 송변전 보강 대기 또는 입지 변경', branch_en: 'Headroom yes → connection contract / no → wait for transmission reinforcement or change site' },
-  { id: 'P08', lane: 'psia', gate: 'g2', axis: '전력', title: '전력계통영향평가 심의(±15점)', title_en: 'PSIA deliberation (±15 points)', note: st(3).what, note_en: st(3).what_en, basis: st(3).source, links: st(3).links, gatekeeper: true,
-    time: '평가 대행 수수료 10MW당 약 1–1.5억원(국정감사 지적) + 심의 리드타임', time_en: 'Assessment agency fee about KRW 100–150M per 10MW (flagged in a National Assembly audit) + review lead time', bottleneck: '수도권 억제 배점(±15) — 본심사 통과 수도권 10/24 vs 비수도권 26/29, 전국 공급불가의 91%가 수도권(’25.8–’26.3 기후부 공표)', bottleneck_en: 'Capital-region suppression score (±15) — main-review passes 10/24 in the capital region vs. 26/29 outside; 91% of nationwide “not possible” cases are in the capital region (Aug ’25–Mar ’26, Ministry of Climate, Energy & Environment)', branch: '비수도권 + 상한(대통령령 미정) 이내면 2027.3~ 면제 트랙 · 법정 고시 연내 제정 추진(대행자 제도 포함)', branch_en: 'Non-capital and within the cap (presidential decree pending) → exemption track from Mar 2027 · statutory notice targeted for enactment this year (incl. an agency scheme)' },
+  { id: 'P08', lane: 'psia', gate: 'g2', axis: '전력', title: '전력계통영향평가 심의', title_en: 'PSIA deliberation', note: st(3).what, note_en: st(3).what_en, basis: st(3).source, links: st(3).links, gatekeeper: true,
+    time: '평가 대행 수수료 10MW당 약 1–1.5억원(국정감사 지적) + 심의 리드타임', time_en: 'Assessment agency fee about KRW 100–150M per 10MW (flagged in a National Assembly audit) + review lead time', bottleneck: '통과선 수도권 75점·비수도권 70점 — 시범운영 본심사 통과 수도권 10/24 vs 비수도권 26/29, 전국 공급불가의 91%가 수도권(’25.8–’26.3 기후부 공표)', bottleneck_en: 'Pass line 75 in the capital region, 70 elsewhere — pilot main-review passes 10/24 in the capital region vs. 26/29 outside; 91% of nationwide “not possible” cases are in the capital region (Aug ’25–Mar ’26, Ministry of Climate, Energy & Environment)', branch: '비수도권 50MW 이하면 2027.3.10부터 면제(시행령안, 확정 전) · 결과 통보서 유효기간 1년', branch_en: 'Non-capital and 50MW or less → exempt from 10 Mar 2027 (draft decree, not final) · the result notice is valid for one year' },
   { id: 'P09', lane: 'kepco', gate: 'g2', axis: '전력', title: '송·변전 인프라 확인·확충', title_en: 'Transmission / substation infrastructure check · reinforcement', note: st(4).what, note_en: st(4).what_en, basis: st(4).source, links: st(4).links,
     bottleneck: '송변전 건설은 수년 단위 — 완공 대기 리스크(한전 건설 4단계 공개)', bottleneck_en: 'Transmission-substation construction runs on a multi-year scale — completion-wait risk (KEPCO’s 4 build stages disclosed)' },
   { id: 'P10', lane: 'gen', gate: 'g3', axis: '전력', title: '발전 조달(PPA·자가발전·재생E)', title_en: 'Generation procurement (PPA · self-generation · renewables)', note: st(5).what, note_en: st(5).what_en, basis: st(5).source, links: st(5).links },
@@ -540,8 +540,8 @@ export default function RoadmapPage() {
 
         <p className="footer-note">
           {en
-            ? 'The stage breakdown is a public-reference synthesis drawing on KEPCO’s 4 transmission-substation build stages (plan confirmed · project approval · construction start · project completion), the AIDC Special Act and the PSIA pilot notice, and KEPCO’s Basic Supply Provisions. Actual projects vary by site, capacity and timing; for individual permits, check the latest KEPCO / Ministry of Climate, Energy and Environment / local-government notices. Following the Oct 2025 reorganization, check the Ministry of Climate, Energy and Environment first for the competent authority.'
-            : '단계 구분은 한전 송변전 건설 4단계(계획확정·사업승인·공사착수·사업완료)와 AIDC 특별법·전력계통영향평가 시범운영 공고, 한전 기본공급약관을 참고한 공개 기준 정리입니다. 실제 사업은 부지·용량·시기에 따라 달라지며, 개별 인허가는 한전·기후에너지환경부·지자체 최신 공고를 확인하세요. 소관 부처는 \'25.10 조직개편으로 기후에너지환경부 우선 확인.'}
+            ? 'The stage breakdown is a public-reference synthesis drawing on KEPCO’s 4 transmission-substation build stages (plan confirmed · project approval · construction start · project completion), the AIDC Special Act and the PSIA notice, and KEPCO’s Basic Supply Provisions. Actual projects vary by site, capacity and timing; for individual permits, check the latest KEPCO / Ministry of Climate, Energy and Environment / local-government notices. Following the Oct 2025 reorganization, check the Ministry of Climate, Energy and Environment first for the competent authority.'
+            : '단계 구분은 한전 송변전 건설 4단계(계획확정·사업승인·공사착수·사업완료)와 AIDC 특별법·전력계통영향평가 고시, 한전 기본공급약관을 참고한 공개 기준 정리입니다. 실제 사업은 부지·용량·시기에 따라 달라지며, 개별 인허가는 한전·기후에너지환경부·지자체 최신 공고를 확인하세요. 소관 부처는 \'25.10 조직개편으로 기후에너지환경부 우선 확인.'}
         </p>
       </main>
     </>

@@ -4,19 +4,11 @@
 import { FACILITIES } from '../data/facilities.js'
 import { checkPowerTrack } from '../calc/trackCheck.js'
 import { SUBSTATION_POINTS } from '../data/substationPoints.js'
+import { haversineKm } from '../data/geo.js'
 import { nearestIndustrialComplex } from '../data/industrialComplexes.js'
 import { networkContext } from '../data/network.js'
 
-const EARTH_R = 6371
-
-export function haversineKm(lat1, lng1, lat2, lng2) {
-  const rad = (d) => (d * Math.PI) / 180
-  const dLat = rad(lat2 - lat1)
-  const dLng = rad(lng2 - lng1)
-  const a =
-    Math.sin(dLat / 2) ** 2 + Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(dLng / 2) ** 2
-  return 2 * EARTH_R * Math.asin(Math.sqrt(a))
-}
+export { haversineKm }
 
 export function nearestFacilities(lat, lng, n = 3) {
   return FACILITIES.map((f) => ({ facility: f, km: haversineKm(lat, lng, f.lat, f.lng) }))
@@ -163,11 +155,11 @@ export function scoreSite({ lat, lng, mw = 40, nonCapital = true, flood = null, 
           points: nonCapital ? 10 : 0,
           proxy: true,
           basis: nonCapital
-            ? '비수도권 유인(신속 처리 + AIDC 특별법 면제 2027.2~) — 코스 프록시, 정밀 DC 승인율 확보 시 대체'
-            : '수도권 감점(계통영향평가 전면 적용) — 코스 프록시, 정밀 DC 승인율 확보 시 대체',
+            ? '비수도권(계통영향평가 통과선 70점 + AIDC 특별법 면제 2027.3.10~) — 코스 프록시, 정밀 DC 승인율 확보 시 대체'
+            : '수도권(계통영향평가 통과선 75점) — 코스 프록시, 정밀 DC 승인율 확보 시 대체',
           basisEn: nonCapital
-            ? 'Non-capital incentive (fast-track + AIDC special-act exemption from 2027.2) — coarse proxy, replaced by precise DC approval rate'
-            : 'Capital penalty (full PSIA applies) — coarse proxy, replaced by precise DC approval rate',
+            ? 'Non-capital (PSIA pass line 70 + AIDC special-act exemption from 10 Mar 2027) — coarse proxy, replaced by precise DC approval rate'
+            : 'Capital region (PSIA pass line 75) — coarse proxy, replaced by precise DC approval rate',
         }
 
   // 토지축(25): 용도지역 적합성(12) + 산업단지 입지(6) + 부지 면적(4) + 지가 부담(3)

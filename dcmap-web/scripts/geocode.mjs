@@ -16,6 +16,11 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
+// dc_centers.json은 이제 직접 관리한다(시드에 없는 시설·갱신 이력 포함). 그냥 돌리면 그 내용을 덮어쓰므로 막는다.
+if (!process.argv.includes('--overwrite')) {
+  console.error('dc_centers.json을 시드(최초 동결본)로 덮어쓰게 됩니다. 정말 필요하면 --overwrite를 붙이세요.')
+  process.exit(1)
+}
 const seed = JSON.parse(readFileSync(join(ROOT, 'data/dc_seed_v0.1.json'), 'utf8'))
 const lookup = JSON.parse(readFileSync(join(ROOT, 'data/geo_lookup.json'), 'utf8'))
 

@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import TopBar from '../TopBar.jsx'
-import { FACILITIES } from '../data/facilities.js'
+import { FACILITIES, isCoarseGeocode } from '../data/facilities.js'
 import { GRID_HEADROOM, GRID_HEADROOM_META } from '../data/gridHeadroom.js'
 import { INSIGHTS } from '../content/insights_meta.js'
 import { SNAPSHOT_COUNT, LATEST_SNAPSHOT } from '../data/headroomSnapshots.js'
@@ -9,6 +9,7 @@ import { COVERAGE, DATA_DICTIONARY, PIPELINE } from '../data/dataCoverage.js'
 import { CONTACT_EMAIL } from '../data/leadApi.js'
 import AcquirerNav from './AcquirerNav.jsx'
 
+const PRECISE = FACILITIES.filter((f) => !isCoarseGeocode(f.geocode_level)).length
 const TITLE = 'AI InfraMap — Korea AI Datacenter Site Intelligence (for partners & investors)'
 const DESC =
   'The Korea AI-datacenter siting market is opaque from the outside. AI InfraMap turns Korean public grid, permitting and facility data into instant site feasibility — grid-impact pass outlook, substation headroom, 22.9/154/345kV track, permitting lead time. Partnership, data licensing and strategic conversations.'
@@ -18,13 +19,13 @@ const DESC =
 const MOATS = [
   {
     n: '01',
-    h: 'Grid-impact pass model',
-    p: 'A weighted scorecard for Korea’s new Power System Impact Assessment (PSIA) — capital-region penalty, grid headroom, substation reserve, regional approval rate, required capacity. Synthesised from public data into a probabilistic pass outlook, not a raw table.',
+    h: 'Official-rubric permit scoring',
+    p: 'Korea’s Power System Impact Assessment (PSIA) got its statutory scoring tables in November 2026. We compute a site’s attainable score range against the pass line (75 in the capital region, 70 elsewhere) and show which items only KEPCO or the applicant can settle.',
   },
   {
     n: '02',
     h: 'Curated grid + facility dataset',
-    p: `${FACILITIES.length} verified datacenters (operating/under-construction/planned) hand-geocoded to parcel level, plus 154kV+ substation reserve (live KEPCO ON readings), regional grid headroom, and transaction/conflict records — the layers a foreign entrant cannot assemble from Korean-only sources.`,
+    p: `${FACILITIES.length} datacenters (operating, under construction, planned), ${PRECISE} of them placed at their exact address, plus 154kV+ substation reserve (live KEPCO ON readings), regional grid headroom, and transaction/conflict records — the layers a foreign entrant cannot assemble from Korean-only sources.`,
   },
   {
     n: '03',
@@ -68,7 +69,7 @@ export default function GlobalPage() {
           </p>
           <div className="global-stats">
             <div className="gstat"><b>1.9%</b><span>Capital-region PSIA final approval rate — the barrier global entrants can’t see</span></div>
-            <div className="gstat"><b>{FACILITIES.length}</b><span>Verified DC facilities, parcel-level geocoded</span></div>
+            <div className="gstat"><b>{FACILITIES.length}</b><span>DC facilities, {PRECISE} at exact addresses</span></div>
             <div className="gstat"><b>{headroomGw}<small>GW</small></b><span>National grid headroom mapped (KEPCO {GRID_HEADROOM_META.year})</span></div>
             <div className="gstat"><b>{INSIGHTS.length}+</b><span>Sourced research briefs</span></div>
           </div>
@@ -180,11 +181,11 @@ export default function GlobalPage() {
 
         <section className="global-sec">
           <div className="eyebrow">METHODOLOGY &amp; HONESTY</div>
-          <h2>How the pass model works — and where it stops</h2>
+          <h2>How the permit score works — and where it stops</h2>
           <p className="global-sub">
-            The PSIA pass outlook is a weighted scorecard over five public proxies — capital-region penalty, regional
-            grid headroom, nearest-substation reserve, regional approval rate, and required capacity vs voltage track.
-            It is a probabilistic outlook, explicitly <b>not</b> the official scoring.
+            The PSIA range is arithmetic on the official tables (MCEE Notice No. 2026-284). Items fixed by public data are
+            settled; items that need KEPCO’s technical review, applicant documents or council judgment stay as a range.
+            It is <b>not</b> an official decision.
           </p>
           <ul className="global-pain">
             <li><b>Axes without evidence are shown as “data pending”</b> — never back-filled with a plausible number.</li>

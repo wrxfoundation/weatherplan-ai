@@ -1,4 +1,4 @@
-// 데이터센터 전력 인허가 용어집 — 공개 규정(기본공급약관·기후부공고 2025-139호) 기반 일반 설명.
+// 데이터센터 전력 인허가 용어집 — 공개 규정(기본공급약관·기후에너지환경부고시 제2026-284호) 기반 일반 설명.
 // docs/power-licensing-rulebook-v0.md §7 콘텐츠 트랙 산출물. 특정 부지·사업자 정보 없음.
 
 export const GLOSSARY_CATEGORIES = [
@@ -77,16 +77,16 @@ export const GLOSSARY = [
     category: 'power',
     term: '전력계통영향평가',
     en: 'Power System Impact Assessment',
-    def: '10MW 이상 대규모 시설이 전력망(계통)에 주는 부담을 정부가 사전에 평가하는 제도. 분산에너지 활성화 특별법(2024.6 시행)에 근거하며, 이를 거쳐야 전기사용계약을 맺을 수 있다.',
-    defEn: 'A system under which the government assesses in advance the burden that a large facility (10MW or more) places on the power grid. It is based on the Special Act on the Promotion of Distributed Energy (effective Jun 2024), and passing it is a prerequisite for concluding an electricity-use contract.',
+    def: '10MW 이상 대규모 시설이 전력망(계통)에 주는 부담을 정부가 사전에 평가하는 제도. 분산에너지 활성화 특별법에 근거하며, 이를 거쳐야 전기사용계약을 맺을 수 있다. 2026년 11월 16일 시행된 고시(제2026-284호)는 기술 55점과 비기술 45점에 가감점을 더하고, 데이터센터 통과선을 수도권 75점, 비수도권 70점으로 정했다.',
+    defEn: 'A system under which the government assesses in advance the burden that a large facility (10MW or more) places on the power grid. It is based on the Special Act on the Promotion of Distributed Energy, and passing it is a prerequisite for concluding an electricity-use contract. Notice No. 2026-284, in force since 16 November 2026, sets 55 technical and 45 non-technical points plus adjustments, with a datacenter pass line of 75 in the capital region and 70 elsewhere.',
   },
   {
     id: 'trial-operation',
     category: 'power',
     term: '시범운영 (특례)',
     en: 'Trial Operation',
-    def: '전력계통영향평가의 세부 규정(고시)이 만들어지기 전 임시 절차로 운영 중인 상태. 이 기간에는 "한전이 공급 가능하다고 하면 점수와 무관하게 심의회에 올려주는" 완화 특례가 적용된다(기후에너지환경부공고 제2025-139호).',
-    defEn: 'The state of operating under an interim procedure before the detailed rules (notice) of the Power System Impact Assessment are established. During this period an eased exception applies whereby "if KEPCO says supply is feasible, the case is put before the review council regardless of score" (Ministry of Climate, Energy and Environment Notice No. 2025-139).',
+    def: '전력계통영향평가 고시가 만들어지기 전에 임시 절차로 운영하던 기간. 한전이 공급 가능하다고 하면 점수와 무관하게 심의회에 올리는 완화 특례가 있었다(기후에너지환경부공고 제2025-139호). 2026년 11월 16일 고시 시행으로 끝났고, 시범운영 때 받은 통보서의 유효기간은 그날부터 1년으로 다시 센다.',
+    defEn: 'The interim period before the Power System Impact Assessment notice existed, when a case went to the review council regardless of score as long as KEPCO said supply was feasible (Announcement No. 2025-139). It ended when the notice took effect on 16 November 2026; result notices issued in the pilot are valid for one year from that date.',
   },
   {
     id: 'admin-info-sharing',
@@ -125,8 +125,8 @@ export const GLOSSARY = [
     category: 'power',
     term: '적정전압 유지',
     en: 'Voltage Maintenance',
-    def: '새 수요가 붙은 뒤에도 주변 전압이 기준 범위 안에 머무는 상태. 시범운영 특례에서도 유일하게 반드시 통과해야 하는 요건이다.',
-    defEn: 'The state in which surrounding voltage stays within the standard range even after new demand is connected. It is the one requirement that must be met even under the pilot-operation exception.',
+    def: '새 수요가 붙은 뒤에도 주변 전압이 기준 범위 안에 머무는 상태. 고시가 정한 전압 기준을 못 맞추면 점수와 무관하게 미통과가 된다.',
+    defEn: 'The state in which surrounding voltage stays within the standard range even after new demand is connected. Missing the voltage limits in the notice fails the assessment regardless of score.',
   },
   {
     id: 'overload-ratio',
@@ -149,8 +149,8 @@ export const GLOSSARY = [
     category: 'power',
     term: 'ESS / xEMS',
     en: 'Energy Storage / Energy Management System',
-    def: '배터리 저장장치(ESS)와 에너지관리시스템(xEMS). 설치 계획을 내면 전력계통영향평가에서 가점을 주는 선택 항목이다.',
-    defEn: 'Battery energy storage systems (ESS) and energy management systems (xEMS). Submitting an installation plan is an optional item that earns bonus points in the Power System Impact Assessment.',
+    def: '배터리 저장장치(ESS)와 에너지관리시스템(xEMS). 전력계통영향평가에서 xEMS 구체 계획은 2점, 계약전력 10% 이상의 ESS는 2점을 받는다.',
+    defEn: 'Battery energy storage systems (ESS) and energy management systems (xEMS). In the Power System Impact Assessment, a specific xEMS plan earns 2 points and an ESS of at least 10% of contract power earns 2.',
   },
   {
     id: 'power-policy-council',
@@ -257,14 +257,6 @@ export const GLOSSARY = [
     defEn: 'Equipment that handles heat exchange and flow/temperature control between the facility coolant loop and the server (IT) cooling loop. It acts as the heart of a liquid-cooled data center and is used in both D2C and immersion cooling.',
   },
   {
-    id: 'psia',
-    category: 'power',
-    term: '전력계통영향평가',
-    en: 'Power System Impact Assessment',
-    def: '대규모 전력수요(통상 10MW 이상)가 계통에 미치는 영향을 사전에 평가·검토하는 제도. 2025년 개편으로 적정전압 확보가 필수 요건이 되고, 입지에 따라 최대 ±15점의 가감점(수도권 억제)과 자가발전·에너지효율 의무가 정량화됐다.',
-    defEn: 'A system that assesses and reviews in advance the impact large power demand (typically 10MW or more) has on the grid. Under the 2025 overhaul, securing adequate voltage became a mandatory requirement, and location-based add/deduct points of up to ±15 (curbing the Seoul metropolitan area) plus self-generation and energy-efficiency obligations were quantified.',
-  },
-  {
     id: 'reserve-margin',
     category: 'power',
     term: '공급예비율',
@@ -277,8 +269,8 @@ export const GLOSSARY = [
     category: 'power',
     term: 'AIDC 특별법',
     en: 'AI Data Center Special Act',
-    def: '인공지능 데이터센터의 비수도권 입지를 유도하기 위한 특별법. 통합 인허가 창구·처리기한(타임아웃)과 비수도권 전력계통영향평가 면제 가능 등의 유인을 담는다. 시행 시기·세부 요건은 공고를 확인해야 한다.',
-    defEn: 'A special act meant to encourage AI data centers to locate outside the Seoul metropolitan area. It offers incentives such as a unified permitting window, processing deadlines (timeouts), and possible exemption from the Power System Impact Assessment for non-metropolitan sites. The effective date and detailed requirements must be checked against the official notice.',
+    def: '인공지능 데이터센터의 비수도권 입지를 유도하기 위한 특별법. 통합 인허가 창구, 처리기한(타임아웃), 비수도권 전력계통영향평가 면제를 담았고 2027년 3월 10일 시행된다. 면제 기준은 시행령안(2026.11.20 입법예고)에서 계약전력 50MW 이하이며 아직 확정 전이다.',
+    defEn: 'A special act meant to encourage AI data centers to locate outside the Seoul metropolitan area. It provides a unified permitting window, processing deadlines, and an exemption from the Power System Impact Assessment outside the capital region, and takes effect on 10 March 2027. The draft decree (20 November 2026) sets the exemption at 50MW of contract power or less; it is not final.',
   },
   {
     id: 'ppa',

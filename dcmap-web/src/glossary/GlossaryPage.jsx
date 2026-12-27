@@ -83,11 +83,11 @@ export default function GlossaryPage() {
           {en ? (
             <>
               {GLOSSARY.length} terms explained against public rules (KEPCO Basic Supply Provisions · Ministry of Climate,
-              Energy and Environment Notice No. 2025-139).
+              Energy and Environment Notice No. 2026-284).
             </>
           ) : (
             <>
-              공개 규정(한전 기본공급약관 · 기후에너지환경부공고 제2025-139호) 기준으로 풀어 쓴 {GLOSSARY.length}개
+              공개 규정(한전 기본공급약관 · 기후에너지환경부고시 제2026-284호) 기준으로 풀어 쓴 {GLOSSARY.length}개
               용어입니다.
             </>
           )}
@@ -136,8 +136,8 @@ export default function GlossaryPage() {
 
         <p className="footer-note">
           {en
-            ? 'This glossary gives general explanations based on public rules and public technical materials; figures and procedures may change once the pilot notice is formally enacted. Cooling-technology terms draw on public technical materials such as the OCP educational webinar (Jun 2025). For a specific project review, check the latest KEPCO / Ministry of Climate, Energy and Environment notices.'
-            : '본 용어집은 공개 규정·공개 기술 자료 기준의 일반 설명이며, 시범운영 고시가 정식 제정되면 수치·절차가 바뀔 수 있습니다. 냉각 기술 용어는 OCP 교육 웨비나(2025.6) 등 공개 기술 자료를 참고했습니다. 구체적 사업 검토는 한전·기후부 최신 공고를 확인하세요.'}
+            ? 'This glossary gives general explanations based on public rules and public technical materials; figures and procedures can change as manuals and decrees are issued. Cooling-technology terms draw on public technical materials such as the OCP educational webinar (Jun 2025). For a specific project review, check the latest KEPCO / Ministry of Climate, Energy and Environment notices.'
+            : '본 용어집은 공개 규정·공개 기술 자료 기준의 일반 설명이며, 세부 매뉴얼과 시행령이 나오면 수치·절차가 바뀔 수 있습니다. 냉각 기술 용어는 OCP 교육 웨비나(2025.6) 등 공개 기술 자료를 참고했습니다. 구체적 사업 검토는 한전·기후부 최신 공고를 확인하세요.'}
         </p>
       </main>
     </>

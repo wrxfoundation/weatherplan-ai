@@ -13,8 +13,8 @@ const TRACKS = [
     titleEn: 'AIDC Special Act — subordinate legislation (enforcement decree) track',
     sub: '인허가 원스톱(통합창구)·타임아웃제 · 비수도권 전력계통영향평가 면제 · 특구 지정',
     subEn: 'One-stop permitting (integrated window) · timeout rule · non-capital-region grid impact assessment exemption · special-zone designation',
-    impact: '면제 용량 상한이 확정되면 GPU 계산기 AIDC 면제 시나리오의 기본 상한과 부지 패널 판정에 자동 반영합니다.',
-    impactEn: "Once the exemption capacity cap is confirmed, it auto-updates the default cap of the GPU calculator's AIDC exemption scenario and the site-panel verdict.",
+    impact: 'GPU 계산기의 면제 시나리오와 부지 패널은 시행령안 값(50MW)을 쓰고 있습니다. 확정되면 그 값으로 바꿉니다.',
+    impactEn: 'The GPU calculator’s exemption scenario and the site panel use the draft figure (50MW). We switch to the final figure once the decree is adopted.',
     steps: [
       {
         date: '2026.05',
@@ -38,19 +38,26 @@ const TRACKS = [
         src: { name: '머니투데이 26.6.18', url: 'https://www.mt.co.kr/tech/2026/06/18/2026061810061765879' },
       },
       {
-        date: '미정',
-        dateEn: 'TBD',
-        label: '시행령(대통령령) 입법예고 — 면제 용량 상한 · 최소 규모 기준 · 특구 지정 기준',
-        labelEn: 'Enforcement decree (presidential decree) legislative notice — exemption capacity cap · minimum-scale criteria · special-zone designation criteria',
+        date: '2026.11.20',
+        label: '시행령안 입법예고 — 비수도권 계약전력 50MW 이하 전력계통영향평가 면제',
+        labelEn: 'Draft enforcement decree published — non-capital AIDCs of 50MW or less exempt from the PSIA',
+        state: 'done',
+        note: '확장·전환은 총 계약전력 기준. AIDC 특구 안에서는 규모와 무관하게 비기술적 평가를 면제할 계획(고시 개정 필요).',
+        noteEn: 'Expansions and conversions count total contract power. Inside AIDC zones the non-technical part would be waived regardless of size (needs a change to the notice).',
+        src: { name: '기후에너지환경부 26.11.20', url: 'https://eiec.kdi.re.kr/policy/materialView.do?num=289842' },
+      },
+      {
+        date: '2026.12.30',
+        label: '의견수렴 종료 → 시행령 확정 — 업계는 면제 상한 100MW를 요구',
+        labelEn: 'Comment period ends → decree finalised — industry is asking for a 100MW cap',
         state: 'wait',
-        note: '제19조 면제 상한은 대통령령 위임 — 수치 미정(우리 계산기 시나리오는 이 값을 가정값으로 시뮬레이션)',
-        noteEn: 'Article 19 exemption cap is delegated to the presidential decree — figure undecided (our calculator scenario simulates it as an assumed value)',
-        src: { name: '아주경제 26.7.8', url: 'https://www.ajunews.com/view/20260708135842105' },
+        note: '확정 전까지 50MW는 초안 값입니다. 확정되면 계산기 기본값을 바꿉니다.',
+        noteEn: 'Until then 50MW is a draft figure. We change the calculator default once it is final.',
       },
       {
         date: '2027.03.10',
-        label: '법 시행 — 통합창구 · 비수도권 면제 트랙 개시',
-        labelEn: 'Act takes effect — integrated window · non-capital-region exemption track begins',
+        label: '법 시행 — 통합창구 · 비수도권 면제 시작',
+        labelEn: 'Act takes effect — integrated window · non-capital exemption begins',
         state: 'future',
       },
     ],
@@ -59,10 +66,10 @@ const TRACKS = [
     key: 'psia',
     title: '전력계통영향평가 — 법정 고시 트랙',
     titleEn: 'Power grid impact assessment — statutory notification track',
-    sub: '2년째 시범운영 → 고시 제정(평가항목 · 대행자 제도 · 종합정보지원시스템)',
-    subEn: 'Second year of pilot operation → notification enactment (assessment items · authorized-agent system · integrated information support system)',
-    impact: '고시가 제정되면 평가 배점·대행자 제도를 PSIA 스코어카드 근거·용어집·절차 P08에 반영합니다.',
-    impactEn: 'Once the notification is enacted, we reflect the assessment scoring and authorized-agent system in the PSIA scorecard basis, glossary, and procedure P08.',
+    sub: '시범운영 종료 → 고시 시행(2026.11.16) → 세부 매뉴얼 · 종합정보지원시스템',
+    subEn: 'Pilot ended → notice in force (16 Nov 2026) → detailed manual · integrated information system',
+    impact: '고시 배점표로 계산하는 점수 계산기(/psia)와 부지 패널에 반영했습니다. 매뉴얼이 나오면 남은 해석을 맞춥니다.',
+    impactEn: 'Reflected in the score calculator (/psia) and the site panel, which use the official tables. We align the remaining interpretation once the manual is out.',
     steps: [
       {
         date: '2025.08–2026.03',
@@ -88,17 +95,26 @@ const TRACKS = [
         src: { name: '에너지데일리', url: 'https://www.energydaily.co.kr/news/articleView.html?idxno=200250' },
       },
       {
-        date: '2026 7–8월 (예상)',
-        dateEn: 'Jul–Aug 2026 (est.)',
-        label: '고시 제정 — 평가 배점 · 대행자 제도 법정화',
-        labelEn: 'Notification enacted — assessment scoring · authorized-agent system codified',
+        date: '2026.11.16',
+        label: '고시 제2026-284호 시행 — 기술 55점 + 비기술 45점, 데이터센터 통과선 수도권 75 · 비수도권 70',
+        labelEn: 'Notice No. 2026-284 in force — 55 technical + 45 non-technical points, datacenter pass line 75 capital / 70 elsewhere',
+        state: 'done',
+        note: '시행 전에 받은 통보서·기술검토는 이날부터 1년 유효. 결과를 받지 못한 신청 건은 새 배점표 적용.',
+        noteEn: 'Results issued earlier are valid for one year from this date. Pending applications are scored under the new tables.',
+        src: { name: '고시 원문 (KDI 경제정보센터)', url: 'https://eiec.kdi.re.kr/policy/materialView.do?num=289572' },
+      },
+      {
+        date: '2026년 내 (예고)',
+        dateEn: 'By end-2026 (announced)',
+        label: '세부 업무 매뉴얼 — 자립도·재정자립도 등 적용 기준 구체화',
+        labelEn: 'Detailed manual — how self-sufficiency, fiscal self-reliance and other inputs are applied',
         state: 'wait',
       },
       {
-        date: '제정 이후',
-        dateEn: 'After enactment',
+        date: '2027년 초 (예고)',
+        dateEn: 'Early 2027 (announced)',
         label: '종합정보지원시스템 개설 — 계통 여유 정보의 공식 창구가 될 가능성',
-        labelEn: 'Integrated information support system launch — may become the official channel for grid-headroom information',
+        labelEn: 'Integrated information system launch — may become the official channel for grid-headroom information',
         state: 'future',
       },
     ],
@@ -139,13 +155,13 @@ const TRACKS = [
         noteEn: "The official disclosure trigger for the 345kV headroom information our service left as 'awaiting disclosure' — to be reflected in the substation layer as soon as it is released.",
       },
       {
-        date: '2026 하반기',
-        dateEn: 'H2 2026',
-        label: '지역별 전기요금제 도입 · 초거대 AIDC 전기요금 체계 개편',
-        labelEn: 'Introduction of regional electricity pricing · overhaul of hyperscale AIDC electricity tariff structure',
-        state: 'wait',
-        note: '지역별 요금이 확정되면 GPU 계산기 TCO의 전력단가를 시도별로 분기 — 현재는 전국 평균 가정.',
-        noteEn: "Once regional pricing is confirmed, the GPU calculator TCO's power unit price will branch by province — currently assumes a national average.",
+        date: '2027.04.01',
+        label: '산업용 지역요금제 시행 — 11개 지역, kWh당 최대 17.4원 인하(평균 181.9 → 172.9원)',
+        labelEn: 'Regional industrial tariff takes effect — 11 regions, up to ₩17.4/kWh lower (average ₩181.9 → ₩172.9)',
+        state: 'future',
+        note: '산업용(갑)·(을)만 해당하고 제주는 제외. 데이터센터에 적용되는지는 계약종별에 달려 있어 계산기 단가에는 아직 넣지 않았습니다.',
+        noteEn: 'Applies only to industrial contracts and excludes Jeju. Whether a datacenter qualifies depends on its contract type, so the calculator’s unit price does not use it yet.',
+        src: { name: '기후에너지환경부 26.12.22', url: 'https://eiec.kdi.re.kr/policy/materialView.do?num=291851' },
       },
       {
         date: '2030',
@@ -208,8 +224,8 @@ export default function PolicyTracker() {
     <div className="policy-tracker">
       <p className="chart-note" style={{ marginTop: 4 }}>
         {en
-          ? 'Two core policies shaping data-center siting are being written right now. We track confirmed facts (promulgation · announcement) separately from undecided items (exemption caps, etc.), and reflect them in the calculator and scorecard as soon as they are finalized. Every step is sourced.'
-          : '데이터센터 입지의 두 핵심 제도가 지금 만들어지는 중입니다. 확정된 사실(공포·공표)과 미정 항목(면제 상한 등)을 구분해 추적하고, 확정되는 즉시 계산기·스코어카드에 반영합니다. 모든 단계에 출처를 답니다.'}
+          ? 'Where the rules shaping datacenter siting stand. Confirmed facts and open items are listed separately, and the calculator and site panel are updated once something is final.'
+          : '데이터센터 입지를 좌우하는 제도의 진행 상황입니다. 확정된 사실과 아직 정해지지 않은 항목을 나눠 적고, 확정되면 계산기와 부지 패널에 반영합니다.'}
       </p>
       {TRACKS.map((t) => (
         <section key={t.key} className="calc-card plc-track">

@@ -51,7 +51,8 @@ export default function InsightsIndexPage() {
         <p className="sub">
           {en
             ? `English summaries of ${EN_COUNT} flagship briefs — Korea AI-datacenter siting, power and investment. Full articles are in Korean.`
-            : DESC}
+            : DESC}{' '}
+          <Link to="/news">{en ? 'News and policy →' : '뉴스·정책 →'}</Link>
         </p>
 
         {!en && <AiDraftTool />}

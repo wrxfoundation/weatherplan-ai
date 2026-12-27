@@ -9,3 +9,11 @@ export const SNAPSHOT_MONTHS = Object.keys(files)
   .sort()
 export const SNAPSHOT_COUNT = SNAPSHOT_MONTHS.length
 export const LATEST_MONTH = SNAPSHOT_MONTHS.at(-1) ?? null
+
+/** 최신 저장본 본문을 필요할 때만 받는다 — { asOf, capturedAt, years, entries } | null */
+export const loadLatestSnapshot = async () => {
+  const path = Object.keys(files).find((p) => p.endsWith(`${LATEST_MONTH}.json`))
+  if (!path) return null
+  const mod = await files[path]()
+  return mod.default || mod
+}

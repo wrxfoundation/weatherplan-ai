@@ -4,24 +4,26 @@
 import { useEffect, useState } from 'react'
 import { useAiStream } from '../ai/useAiStream.js'
 import AiResultCard from '../ai/AiResultCard.jsx'
-import { psiaScore, psiaOutlook } from './psia.js'
+import { psiaOfficial, psiaVerdict } from './psiaOfficial.js'
+import { fmtRange } from './PsiaRange.jsx'
 import { useMapLang } from '../i18n/mapLang.js'
 
-/* i18n 사전 — 라벨만 번역(값·데이터·AI 프롬프트 키는 원본 유지). psia.js 파생 outlook은 EN 시 labelEn 사용(공유 모듈). */
+/* i18n 사전 — 라벨만 번역(값·데이터·AI 프롬프트 키는 원본 유지). 판정 라벨은 EN 시 labelEn 사용(공유 모듈). */
 const AXIS_EN = { 전력: 'Power', 토지: 'Land', 리스크: 'Risk', 네트워크: 'Network', 기상: 'Climate' }
 const PROFILE_EN = { 균형: 'Balanced', '전력 중시': 'Power-first', '냉각 중시': 'Cooling-first' }
 const ROWLABEL_EN = {
-  '근거 점수': 'Evidence score', '계통영향평가 전망': 'Grid impact outlook', 입지: 'Region', '계통 공급여유': 'Grid headroom',
+  '근거 점수': 'Evidence score', '계통영향평가 배점': 'Grid impact score range', 입지: 'Region', '계통 공급여유': 'Grid headroom',
   'DC 공급승인율': 'DC approval rate', '변전소 거리': 'Substation distance', 네트워크: 'Network', '산단 거리': 'Ind. complex distance',
   '부지 면적': 'Site area', '냉각(기후)': 'Cooling (climate)', '침수 노출': 'Flood exposure', '산사태 노출': 'Landslide exposure',
   인구밀도: 'Population density', 용도지역: 'Zoning',
 }
 const VAL_EN = { 비수도권: 'Non-capital', 수도권: 'Capital', 낮음: 'Low' }
 
-// 후보의 계통영향평가 통과 전망(공유 로직) — 스냅샷 필드로 산출
+// 후보의 계통영향평가 공식 배점 범위(공유 로직). 시도가 없는 예전 스냅샷은 null
 const psiaOf = (c) => {
-  const { composite } = psiaScore({ nonCapital: c.nonCapital, mw: c.mw ?? 40, gridMw: c.gridMw ?? null, approvalPct: c.approvalPct ?? null, subKm: c.subKm ?? null })
-  return { composite, outlook: psiaOutlook(composite, c.mw ?? 40) }
+  if (!c.sido) return null
+  const r = psiaOfficial({ sido: c.sido, sigungu: c.sigungu ?? null, mw: c.mw ?? 40, density: c.psiaDensity ?? null })
+  return { r, v: psiaVerdict(r), room: r.max - r.pass }
 }
 
 const TONE = { good: 'tone-good', warn: 'tone-warn', bad: 'tone-bad' }
@@ -204,15 +206,15 @@ const ROWS = [
   { key: 'score', label: '근거 점수', get: (c) => (c.score != null ? `${c.score}/${c.coverage}` : '–'), best: (c) => c.pct ?? null, dir: 1 },
   {
     key: 'psia',
-    label: '계통영향평가 전망',
+    label: '계통영향평가 배점',
     get: (c, en) => {
-      const { composite, outlook } = psiaOf(c)
-      const lbl = en ? (outlook.labelEn ?? outlook.label) : outlook.label
-      const short = en ? lbl.replace('Pass ', '') : lbl.replace('통과 ', '')
-      return composite == null ? lbl : `${composite} · ${short}`
+      const p = psiaOf(c)
+      if (!p) return '–'
+      if (p.r.status === 'na') return en ? p.v.labelEn : p.v.label
+      return en ? `${fmtRange(p.r.min, p.r.max)} (pass ${p.r.pass})` : `${fmtRange(p.r.min, p.r.max)} (통과 ${p.r.pass})`
     },
-    tone: (c) => psiaOf(c).outlook.tone,
-    best: (c) => psiaOf(c).composite,
+    tone: (c) => psiaOf(c)?.v.tone ?? null,
+    best: (c) => psiaOf(c)?.room ?? null,
     dir: 1,
   },
   { key: 'zone', label: '입지', get: (c) => (c.nonCapital ? '비수도권' : '수도권'), tone: (c) => (c.nonCapital ? 'good' : 'warn') },
@@ -266,10 +268,10 @@ export default function CompareTray({ items, onRemove, onClear, onOpen }) {
       산사태노출pct: c.landslidePct ?? null,
       인구밀도: c.density ?? null,
       용도지역: c.zoneUse ?? null,
-      // 계통영향평가 통과 전망(규칙 추정 — 공식 판정 아님) — AI 비교평이 인용
-      계통영향평가전망: (() => {
-        const { composite, outlook } = psiaOf(c)
-        return composite == null ? '데이터 대기' : `${composite}/100 · ${outlook.label}`
+      // 계통영향평가 공식 배점 범위(고시 별표 산술 — 공식 판정 아님) — AI 비교평이 인용
+      계통영향평가_배점: (() => {
+        const p = psiaOf(c)
+        return p ? `가능 ${fmtRange(p.r.min, p.r.max)}점 · 통과선 ${p.r.pass}점 · ${p.v.label}` : '데이터 대기'
       })(),
     }))
     run('compare', { data })

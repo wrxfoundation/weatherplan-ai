@@ -23,6 +23,7 @@ export const STATUS_LABEL_EN = {
 export const GEOCODE_LABEL = {
   road: '도로명주소(검증)',
   parcel: '필지(사업자 공개주소)',
+  dong: '읍면동·산단 대표점',
   sigungu: '시군구 중심점',
   sido: '시도 중심점',
 }
@@ -42,7 +43,7 @@ export const SIDOS = [...new Set(FACILITIES.map((f) => f.sido))].sort((a, b) => 
 
 export const TYPES = [...new Set(FACILITIES.map((f) => f.type))].sort((a, b) => a.localeCompare(b, 'ko'))
 
-// 수도권(서울·경기·인천) — 계통영향평가 ±15점 감점·억제 권역
+// 수도권(서울·경기·인천) — 계통영향평가 통과선 75점(비수도권 70점)
 export const CAPITAL_SIDOS = new Set(['서울', '경기', '인천'])
 
 // 주소 문자열(시도 접두)로 수도권 여부 판정 — vworld 지번주소 앞부분 기준(가장 정확).

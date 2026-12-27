@@ -4,7 +4,7 @@
 
 ## M1 범위 (맵 v0)
 
-- 시드 65개(`data/dc_seed_v0.1.json`) → vworld 지오코딩 → `data/dc_centers.json`
+- 시설 92곳 `data/dc_centers.json`(직접 관리). 최초 시드는 `data/dc_seed_v0.1.json`에 동결 보관
 - React 18 + Vite + Leaflet 다크맵 (CartoDB dark_matter), 상태별 마커(운영 blue / 건설 amber / 계획 grey outline), 클러스터링
 - 필터: 상태 · 유형 · 시도, `?min_mw=` 쿼리(계산기 CTA 진입점)
 - 시설 상세 `/dc/[slug]`: 메타태그 + schema.org Place JSON-LD, 빌드 시 정적 프리렌더
@@ -17,7 +17,7 @@
 npm install
 npm run dev        # 개발 서버
 npm run build      # vite build + 프리렌더/sitemap (scripts/postbuild.mjs)
-npm run geocode    # 시드 변경 시 dc_centers.json 재생성
+npm run geocode    # 최초 시드로 dc_centers.json을 덮어씀(--overwrite 필요, 평소 사용 금지)
 ```
 
 - `VITE_SITE_ORIGIN` — sitemap/canonical 기준 도메인 (기본 `https://dc.koreaapi.dev`)

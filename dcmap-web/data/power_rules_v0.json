@@ -1,25 +1,33 @@
 {
-  "version": "0.1",
+  "version": "0.2",
   "purpose": "스코어링 엔진 전력축(SPEC §5.2) 정량 룰. docs/power-licensing-rulebook-v0.md와 쌍.",
   "valid_basis": {
     "law": "분산에너지 활성화 특별법 (2024-06 시행)",
-    "aidc_special_law": "인공지능 데이터센터 산업 진흥에 관한 특별법 (2026-05-07 국회 통과, 2027-02 시행 예정 — 정책브리핑 korea.kr 2026-05-08)",
-    "notice": "기후에너지환경부공고 제2025-139호 (2025-11-28, 전력계통영향평가 시범운영)",
+    "aidc_special_law": "인공지능 데이터센터 산업 진흥에 관한 특별법 (2026-06-09 공포, 2027-03-10 시행) · 시행령안 입법예고 (2026-11-20, 확정 전)",
+    "notice": "전력계통영향평가 제도 운영에 관한 규정 (기후에너지환경부고시 제2026-284호, 2026-11-16 시행)",
     "tariff": "한전 기본공급약관 제23조 및 시행세칙",
-    "caveat": "시범운영 기준 — 고시 정식 제정·약관 개정·AIDC 특별법 하위법령 제정 시 갱신 필요"
+    "caveat": "고시 시행 기준 — 세부 매뉴얼(2026년 내 예고)·AIDC 특별법 시행령 확정·약관 개정 시 갱신 필요",
+    "notice_url": "https://eiec.kdi.re.kr/policy/materialView.do?num=289572"
   },
   "exemptions": {
     "non_capital_small_aidc": {
       "psia_exempt": true,
-      "scope": "비수도권 일정 규모 이하 AIDC 신축·증축 또는 기존 DC의 AIDC 전환",
-      "threshold": "대통령령 위임 (미제정)",
-      "effective": "2027-02",
-      "source": "AIDC 특별법"
+      "scope": "비수도권 AIDC 신축·증축 또는 기존 DC의 AIDC 전환(확장·전환은 총 계약전력 기준)",
+      "threshold": "계약전력 50MW 이하 (시행령안 입법예고 — 확정 전)",
+      "effective": "2027-03-10",
+      "source": "AIDC 특별법 제19조 · 시행령안 입법예고(2026-11-20, 의견수렴 ~2026-12-30)",
+      "draft_cap_mw": 50,
+      "source_url": "https://eiec.kdi.re.kr/policy/materialView.do?num=289842"
     },
     "permit_timeout": {
       "description": "과기정통부 통합 창구 일괄 처리 + 기한 경과 시 인허가 처리 간주(타임아웃제)",
-      "effective": "2027-02",
+      "effective": "2027-03-10",
       "source": "AIDC 특별법"
+    },
+    "aidc_zone_nontechnical": {
+      "description": "AIDC 특구 내 AIDC는 규모와 무관하게 비기술적 평가 면제 — 고시 개정 예정(확정 전, 기술평가 점수구간 조정 가능)",
+      "effective": "미정",
+      "source": "기후에너지환경부 (2026-11-20)"
     }
   },
   "policy_signals": [
@@ -29,9 +37,9 @@
       "use": "substations.json·D3 공식 소스"
     },
     {
-      "signal": "지역별 전기요금제 + AI 데이터센터 전용 요금제 도입 계획",
-      "source": "산업부 3대 메가프로젝트 발표 (2026-06-29)",
-      "use": "스코어링 전력축 비용 프록시"
+      "signal": "산업용 지역요금제 2027-04-01 시행 — 11개 지역, 최대 17.4원/kWh 인하(평균 181.9→172.9원). 산업용(갑)·(을)만 적용",
+      "source": "기후에너지환경부 (2026-12-22 국무회의 보고)",
+      "use": "스코어링 전력축 비용 프록시 — 데이터센터 적용 여부는 계약종별에 따름(단정 금지)"
     },
     {
       "signal": "AIDC 1단계 8.4GW(SK 5·GS 2.4·네이버 1)→2035년 18.4GW, 약 550조",
@@ -40,11 +48,11 @@
     },
     {
       "id": "psia-operating-rule-2026",
-      "signal": "「전력계통영향평가 제도 운영에 관한 규정」 제정안 행정예고 — 대규모 전력수요 시설(AIDC·반도체) 입지 적정성 사전 검증, 수도권 완화·비수도권 분산 기준, 종합정보지원시스템 구축 명시",
-      "implication": "종합정보지원시스템 구축 시 평가 프로세스 자체가 조회 창구화 — D1 psia-tracker의 공식 소스로 흡수 예정",
+      "signal": "「전력계통영향평가 제도 운영에 관한 규정」 제정·시행 — 기술 55점 + 비기술 45점 + 가감점, 통과선 데이터센터 수도권 75 / 비수도권 70",
+      "implication": "배점표가 공개돼 부지별 점수 범위를 산술로 계산 가능(src/score/psiaOfficial.js). 종합정보지원시스템은 2027년 초 예고",
       "authority": "기후에너지환경부 (주의: '25.10 조직개편으로 산업통상부 아님)",
-      "status": "행정예고",
-      "recorded": "2026-07-11"
+      "status": "시행 (2026-11-16)",
+      "recorded": "2026-12-27"
     }
   ],
   "voltage_tracks": [
@@ -91,7 +99,13 @@
     "trial_gate": [
       "공급 가능",
       "적정전압 유지"
-    ]
+    ],
+    "psia_pass_line_dc": {
+      "capital": 75,
+      "non_capital": 70
+    },
+    "psia_pass_line_other": 70,
+    "psia_pass_line_demand_zone_tech_only": 28
   },
   "fees_krw": {
     "pre_review": {
@@ -125,9 +139,12 @@
   "lead_times": {
     "technical_review_days_max": 90,
     "technical_review_excludes_supplement": true,
-    "assessment_review_days_max": 60,
+    "assessment_review_days_max": 40,
     "assessment_deadline_before_permit_months": 3,
-    "contract_deadline_after_approval_months": 12
+    "contract_deadline_after_approval_months": 12,
+    "assessment_request_days_max": 7,
+    "assessment_validity_months": 12,
+    "technical_review_validity_months": 12
   },
   "assessment_requirements": [
     {
