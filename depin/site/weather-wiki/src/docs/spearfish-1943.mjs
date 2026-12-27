@@ -93,7 +93,7 @@ export default {
     ['기네스 세계기록: Fastest temperature drop', 'https://www.guinnessworldrecords.com/world-records/112682-fastest-temperature-drop'],
     ['Monthly Weather Review 71권 3호(1943), 롤런드 해먼: The Remarkable Temperature Fluctuations in the Black Hills Region, January 1943', 'https://www.weather.gov/media/unr/historical/mwre-1520-0493_1943_71_29_trtfit_2_0_co_2.pdf'],
     ['사우스다코타 공영방송: Spearfish sets world record', 'https://sdpb.org/rural-life-and-history/2024-01-22/spearfish-sets-world-record-of-largest-variance-in-temperature-south-dakota-history'],
-    ['사우스다코타 뉴스워치(2025-12-02): 스피어피시 기록 사실 확인', 'https://www.sdnewswatch.org/fact-brief-temperature-change-guiness-world-record-spearfish-sd.md'],
+    ['사우스다코타 뉴스워치(2025-12-02): 스피어피시 기록 사실 확인', 'https://www.sdnewswatch.org/fact-brief-temperature-change-guiness-world-record-spearfish-sd/'],
   ],
   checked: '2026-12-27',
 };
