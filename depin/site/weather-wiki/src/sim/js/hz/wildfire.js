@@ -22,7 +22,7 @@ export default{id:'wildfire',g:'heat',name:'산불',go:'산불 일으키기',wat
  step(E){const{o,d,city,fx,view,U,w,dt}=E,v=o.wind*(.92+.12*Math.sin(E.T*.9)),wx=DIR[0],wz=DIR[1],L=Math.hypot(wx,wz),ux=wx/L,uz=wz/L,wet=o.dry?1:.42,gr=smooth(0,7,E.T)*.85+.15,dm=dt*MIN;d.m+=dm;
   const Rh=speed(v)*wet,Rb=.57*wet,Rf=Math.min(Rh,Rb+(Rh-Rb)*.16);d.R=Rh;let live=0;
   // 칸에서 칸으로
-  const next=[];for(const k of d.on){d.A[k]+=dm;const F=d.F[k],life=.8+F*1.7+(d.tr.has(k)?.7:0),u=d.A[k]/life;const i=k%NX,j=k/NX|0;
+  const next=[];const slow=Math.min(9,DX/(Rh*.62+.01)*.8);for(const k of d.on){d.A[k]+=E.T<9?dm*.2:dm;const F=d.F[k],life=.8+F*1.7+(d.tr.has(k)?.7:0)+slow,u=d.A[k]/life;const i=k%NX,j=k/NX|0;
    if(u<1){live++;if(i>1&&j>1&&i<NX-2&&j<NZ-2)for(const[a,b]of N8){const n=k+a+b*NX;if(d.S[n]||d.F[n]<=.02)continue;const l=a&&b?1.414:1,c=(a*ux+b*uz)/l,sl=(city.bed[n]-city.bed[k])/(DX*l),hd=Math.max(0,c);const r=(c>0?Rf+(Rh-Rf)*hd**3:lerp(Rf,Rb,-c))*clamp(Math.exp(1.9*sl),.55,3)*clamp(.35+d.F[n]*.75,.3,1.35)*gr;d.H[n]+=r*dm/(DX*l)*.62;if(d.H[n]>=1)this.light(E,n)}next.push(k)}else{d.S[k]=2;d.A[k]=d.m}
    const t=d.tr.get(k);if(t&&(d.tk=(d.tk||0)+1)%3===0||u>=1&&t){const B=u>=1?.92+(k%7)*.01:clamp(.08+u*.6);for(const f of t)if(Math.abs((f.burn||0)-B)>.03){f.burn=B;city.forest.sync(f)}}}d.on=next;d.live=live;
   // 불씨: 바람이 셀수록 많이, 멀리

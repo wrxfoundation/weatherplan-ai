@@ -44,8 +44,8 @@ export default{id:'heat',g:'heat',name:'폭염',go:'폭염 시작하기',water:f
  len:()=>LEN,gauge:{max:60,unit:'℃',marks:[[0],[20],[35,'경보',1],[60]]},
  shots:[[0,[-470,300,560],[-10,0,20],2],[4.5,[-300,95,40],[-215,0,-70],6]],
  start(E){const{city,o,view}=E,R=rng(31);E.d={h:0,night:null,heave:[],cut:0,peak:0,low:99,sm:[]};view.sky('hot',2.5);
-  // 나무 그늘: 칸마다 7m 안에 있는 나무 수
-  const sh=E.d.sh=new Float32Array(NX*NZ);for(const t of city.trees){if(t.h<1)continue;const i=ix(t.x),j=iz(t.z);for(let b=-1;b<2;b++)for(let a=-1;a<2;a++){const k=(j+b)*NX+i+a;if(k>=0&&k<NX*NZ)sh[k]+=a||b?.3:.8}}
+  // 나무 그늘: 칸마다 둘레 12m 안의 나무가 드리우는 몫
+  const sh=E.d.sh=new Float32Array(NX*NZ);for(const t of city.trees){if(t.h<1)continue;const i=ix(t.x),j=iz(t.z);for(let b=-2;b<3;b++)for(let a=-2;a<3;a++){const k=(j+b)*NX+i+a,q=Math.max(Math.abs(a),Math.abs(b));if(k>=0&&k<NX*NZ)sh[k]+=q>1?.13:q?.3:.8}}
   // 솟을 자리: 길의 이음매. 그늘진 곳은 덜 달아오른다
   const C=[];for(const z of RZ)for(let x=LANDX[0]+16;x<LANDX[1]-10;x+=24){if(x>-112&&x<26||RX.some(r=>Math.abs(r-x)<15))continue;C.push([x+(R()-.5)*8,z,0])}for(const x of RX)for(let z=RZ[4]+28;z<RZ[0]-12;z+=24){if(RZ.some(r=>Math.abs(r-z)<15))continue;C.push([x,z,Math.PI/2])}
   let road=0,cool=0;for(let k=0;k<NX*NZ;k++)if(city.occ[k]===-1){road++;if(sh[k]>.5)cool++}E.d.shade=road?cool/road:0;
