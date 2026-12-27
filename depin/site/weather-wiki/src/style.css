@@ -116,7 +116,7 @@ button:active,.btn:active{translate:0 1px}
 .dl{padding-top:clamp(36px,5vw,64px)!important}.dl h1{font-size:clamp(28px,3vw,40px);margin-bottom:22px}.dl h1 span{font:400 17px var(--sans);letter-spacing:0;color:var(--ink-3)}
 .t2{display:flex;flex-wrap:wrap;gap:8px;width:100%}
 .sel select{appearance:none;font:inherit;font-size:16px;color:inherit;min-height:44px;padding:0 38px 0 14px;border:1px solid var(--ctb);border-radius:var(--r0);background:var(--ctl) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23748594' stroke-width='2'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 10px center/20px;background-clip:padding-box}
-.view{display:flex;margin-left:auto}.view button{min-height:44px;padding:0 16px;border:1px solid var(--ctb);background:var(--ctl);font-size:15.5px;background-clip:padding-box}.view button:first-child{border-radius:var(--r0) 0 0 var(--r0)}.view button+button{border-left:0}.view button:last-child{border-radius:0 var(--r0) var(--r0) 0}.view [aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.view{display:flex;margin-left:auto}.view button{min-height:44px;padding:0 16px;border:1px solid var(--ctb);background:var(--ctl);font-size:15.5px;background-clip:padding-box}.view button:first-child{border-radius:var(--r0) 0 0 var(--r0)}.view button+button{border-left:0}.view button:last-child{border-radius:0 var(--r0) var(--r0) 0}.view [aria-pressed="true"]{background:color-mix(in srgb,var(--ink) 90%,transparent);color:var(--paper);border-color:var(--ink)}
 .tagon{margin:-8px 0 22px;font-size:16px}.tagon button{border:0;background:none;color:var(--sky);text-decoration:underline;text-underline-offset:4px;padding:8px}
 .js #vabc{display:none}.js .abcv #vabc{display:block}.js .abcv #vpic{display:none}
 .abc section{display:grid;grid-template-columns:64px 1fr;border-top:1px solid var(--line);padding:16px 0}.abc section[hidden],.abc li[hidden]{display:none}.abc h2{font-size:24px;color:var(--ink-3)}
@@ -580,7 +580,7 @@ footer{border-top:.7px solid var(--line)}
 #mmd{background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:none;backdrop-filter:none}
 :root[data-theme="dark"] .tg0 section{--hl:#8fb9c6}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tg0 section{--hl:#8fb9c6}}
 /* 흰 단추와 적는 칸은 뒤가 10% 비친다(12/27 서우). 테두리는 바탕이 8% 어두워지는 선이라 칸 색 위에 겹치지 않게 padding-box 로 자른다 */
-:root{--ctl:color-mix(in srgb,var(--card) 90%,transparent);--ctb:var(--rim)}
+:root{--ctl:color-mix(in srgb,var(--card) 80%,transparent);--ctb:var(--rim)}
 :root[data-theme="dark"]{--ctb:var(--line)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ctb:var(--line)}}
 :root[data-paper]{--ctb:var(--line)}:root[data-paper="ink"]{--ctl:var(--card)}
 /* 날짜 목록은 날짜 · 일 · 해를 옅은 세로 점선으로 나눈다. 줄마다 선이 이어지도록 여백은 칸 안에 두고 해의 너비를 붙박는다 */
