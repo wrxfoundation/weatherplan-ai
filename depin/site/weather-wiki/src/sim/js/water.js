@@ -44,7 +44,7 @@ export class Water{
    let x=i-u[k]*a,z=j-v[k]*a;x=x<0?0:x>NX-1.001?NX-1.001:x;z=z<0?0:z>NZ-1.001?NZ-1.001:z;const x0=x|0,z0=z|0,fx=x-x0,fz=z-z0,p=z0*NX+x0,A=(1-fx)*(1-fz),B=fx*(1-fz),C=(1-fx)*fz,E=fx*fz;
    const e=b[k]+H,ge=i<NX-1&&h[k+1]>.05?Math.abs(b[k+1]+h[k+1]-e):0,gs=j<NZ-1&&h[k+NX]>.05?Math.abs(b[k+NX]+h[k+NX]-e):0,sp=Math.hypot(u[k],v[k]);
    const sl=ge+gs,src=Math.min(1.4,(!land[k]&&sp>1&&H<16?Math.max(0,sl-.11)*2.6:0)+Math.max(0,sl-.3)*.7+(sp>1.4?Math.max(0,sp/Math.sqrt(G*H+.3)-.6)*.5:0)+Math.max(0,sp-4)*.05)*(H>.25?1:.3)*this.froth;
-   f2[k]=Math.min(.95,(foam[p]*A+foam[p+1]*B+foam[p+NX]*C+foam[p+NX+1]*E)*kf+src*dt);
+   f2[k]=Math.min(.7,(foam[p]*A+foam[p+1]*B+foam[p+NX]*C+foam[p+NX+1]*E)*kf+src*dt);
    m2[k]=Math.min(1,(mud[p]*A+mud[p+1]*B+mud[p+NX]*C+mud[p+NX+1]*E)*km+(land[k]?muddy*dt*.16+sp*dt*.03:H<7?Math.max(0,sp-2)*dt*.006:0))}
   this.foam=f2;this.f2=foam;this.mud=m2;this.m2=mud;this.surface()}
  // 마른 칸에도 옆 칸의 물 높이를 이어 두면 물가가 매끈하게 그려진다
