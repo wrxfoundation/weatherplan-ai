@@ -78,12 +78,14 @@ export class View{
  res(n){const q=SKIES[n];if(!this.night)return{t:n,e:q.e,h:q.h,d:q.d,s:q.s,c:q.c,x:q.x};if(['clear','fair','hot'].includes(n))return{...SKIES.night,t:'night'};const l=.05;return{t:n,e:q.e*l,h:q.h.map((v,i)=>v*l*[.8,.95,1.25][i]),d:q.d,s:.12,c:[.62,.76,1],x:2.7}}
  light(force){const a=this.res(this.cur),b=this.res(this.nxt),k=smooth(0,1,this.k),U=this.U,P=this.P,m=(p,q)=>lerp(p,q,k);if(!this.tex[a.t]?.image||!this.tex[b.t]?.image)return;U.skyA.value=this.tex[a.t];U.skyB.value=this.tex[b.t];U.skyMix.value=k;
   U.skyTA.value.setScalar(a.e*P.dim);U.skyTB.value.setScalar(b.e*P.dim);U.hazeC.value.set(m(a.h[0],b.h[0]),m(a.h[1],b.h[1]),m(a.h[2],b.h[2])).multiplyScalar(P.dim);U.hazeP.value.set(m(a.d,b.d)*P.haze,.0016);const si=m(a.s,b.s)*P.sun*P.dim;
-  this.sun.color.setRGB(m(a.c[0],b.c[0]),m(a.c[1],b.c[1]),m(a.c[2],b.c[2]));this.sun.intensity=si;U.sunC.value.set(this.sun.color.r,this.sun.color.g,this.sun.color.b).multiplyScalar(si);U.night.value=this.night;U.lamp.value=Math.max(this.night,smooth(1.12,1.5,m(a.x,b.x))*.35);this.exp=m(a.x,b.x);if(this.comp)this.comp.uniforms.ex.value=this.exp;
+  this.sun.color.setRGB(m(a.c[0],b.c[0]),m(a.c[1],b.c[1]),m(a.c[2],b.c[2]));this.sun.intensity=si;U.sunC.value.set(this.sun.color.r,this.sun.color.g,this.sun.color.b).multiplyScalar(si);U.night.value=this.night;U.lamp.value=Math.max(this.night,smooth(1.12,1.5,m(a.x,b.x))*.24);this.exp=m(a.x,b.x);if(this.comp)this.comp.uniforms.ex.value=this.exp;
   const h=U.hazeC.value,e=m(a.e,b.e)*P.dim;U.amb.value.set(lerp(h.x,.52*e,.5),lerp(h.y,.58*e,.5),lerp(h.z,.68*e,.5));const key=k+P.dim*3+(this.night?9:0)+this.nxt.length*20+P.sun;if(force||Math.abs(key-(this.ek??-1))>.45||(this.ek!==key&&this.et>1.5)){this.ek=key;this.et=0;const o=this.env;this.env=this.pm.fromScene(this.envS,0,1,100);this.scene.environment=this.env.texture;o?.dispose()}}
  // 하늘빛 지도는 굽는 값이 비싸서 크게 바뀌었을 때나 1.5초에 한 번만 새로 굽는다
  skyStep(dt){this.et=(this.et||0)+dt;if(this.k<1){this.k=Math.min(1,this.k+dt*this.ks);if(this.k>=1)this.cur=this.nxt;this.light()}else if(this.dirty){this.dirty=0;this.light()}}
  mood(o){for(const k in o)if(Math.abs(this.P[k]-o[k])>.004){this.P[k]=o[k];this.dirty=1}}
  setNight(n){this.night=n?1:0;(n?this.getSky('night'):Promise.resolve()).then(()=>this.light(1))}
+ // 먼 땅은 성글게 그려서 식의 높이와 다르다. 나무는 그려진 땅에 맞춰 세운다
+ meshY(x,z){const f=(a,v)=>{let l=0,r=a.length-1;while(r-l>1){const m=l+r>>1;a[m]<=v?l=m:r=m}return[l,clamp((v-a[l])/(a[l+1]-a[l]))]},[i,u]=f(XS,x),[j,v]=f(ZT,z),h=(a,b)=>height(XS[a],ZT[b]);return Math.min(lerp(lerp(h(i,j),h(i+1,j),u),lerp(h(i,j+1),h(i+1,j+1),u),v),u+v<1?h(i,j)+(h(i+1,j)-h(i,j))*u+(h(i,j+1)-h(i,j))*v:h(i+1,j+1)+(h(i,j+1)-h(i+1,j+1))*(1-u)+(h(i+1,j)-h(i+1,j+1))*(1-v))}
  makeTerrain(lots,bed){const g=gridGeo(XS,ZT,(x,z)=>height(x,z)),p=g.attributes.position,n=p.count,c=new Float32Array(n*3);for(let i=0;i<n;i++){const x=p.getX(i),z=p.getZ(i),h=p.getY(i),e=4,s=Math.hypot(height(x+e,z)-h,height(x,z+e)-h)/e;c.set(nature(x,z,h,s),i*3)}
   g.setAttribute('gk',new T.BufferAttribute(c,3));g.computeVertexNormals();
   // stain: r 흙탕물이 닿은 자리 · g 불탄 자리 · b 쏟아진 흙 · a 건물 둘레의 그늘 / disp: 땅이 깎이거나 쌓인 높이
@@ -107,7 +109,7 @@ export class View{
     #define LAY(I,V) if(V>.015){float sc=SC[I];bool v=I==4;vec2 p=v?sw:w,X=v?sx:gx,Y=v?sy:gy;vec3 q=vec3(p*sc,float(I));vec3 t=textureGrad(tD,q,X*sc,Y*sc).rgb/MEAN[I];if(I!=5&&I!=6)t=mix(t,textureGrad(tD,vec3(p.yx*sc*.23+.37,float(I)),X*sc*.23,Y*sc*.23).rgb/MEAN[I],.35+.3*far);t=mix(t,vec3(1.),I==8?.72:far*.45);vec3 k=t*TG[I];vec3 h=textureGrad(tN,q,X*sc,Y*sc).rgb;col+=k*V;nn+=vec3(h.rg-.5,0.)*V*(I==4?1.6:I==8?.5:1.);ro+=V*h.b;sum+=V;}
     LAY(a,va)LAY(b,vb)LAY(c,vc)col/=max(sum,.01);nn/=max(sum,.01);ro/=max(sum,.01);
     float lum=max(ti.r,max(ti.g,ti.b));float pa=smoothstep(.62,.8,lum)*art*step(.32,n2.a+n2.g*.4)*(1.-sn)*(1.-cov);vec3 tn=ti/.2159;col*=mix(vec3(1.),tn,(1.-sn)*(1.-cov)*step(lum,.62));col=mix(col,ti*.68,pa*.88);
-    col*=.82+.36*n1.r;col*=mix(1.,.8+.4*n3.g,nat);
+    col*=.82+.36*n1.r;col*=mix(vec3(1.),vec3(1.85,1.35,.98),so*(1.-sn)*.85);col*=mix(1.,.8+.4*n3.g,nat);
     float bu=smoothstep(.1,.5,st.g+(n2.g-.5)*.3*step(.01,st.g));col=mix(col,vec3(.02,.018,.016)*(.7+n2.r),bu*.94);
     float pud=wet*art*smoothstep(.5,.72,n1.g*.6+n2.r*.45)*(1.-sn);col*=1.-wet*.42*(1.-sn);ro=mix(ro,.5,wet*.6);ro=mix(ro,.04,pud);nn*=1.-pud*.95;float under=smoothstep(.05,-.5,vWp.y);col*=1.-under*.35;
     col*=1.-.5*st.a;gR=clamp(ro,.04,1.);gN=nn;diffuseColor.rgb=col;}`)

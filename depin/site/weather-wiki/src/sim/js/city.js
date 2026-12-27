@@ -42,7 +42,7 @@ export class City{
   this.wire=new T.LineSegments(new T.BufferGeometry(),new T.ShaderMaterial({transparent:true,uniforms:pick(this.view.U,SKYU),vertexShader:'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}',fragmentShader:`varying vec3 p;${SKY}void main(){float l=length(cameraPosition-p);gl_FragColor=vec4(mix(vec3(.03,.032,.036),hazeC,hazeF(l,p.y)),.7*(1.-smoothstep(300.,900.,l)));}`}));this.wire.frustumCulled=false;this.view.scene.add(this.wire)}
  // 산의 숲: 아래는 넓은잎나무, 위는 소나무와 전나무
  hills(){const R=rng(21),F=this.forest,cap=this.view.opt.trees;let n=0,t=0;while(n<cap&&t<cap*16){t++;const far=R()<.3,x=(R()-.5)*(far?2900:1230),z=far?lerp(-1450,330,R()):lerp(-508,330,R());if(far&&Math.abs(x)<612&&z>-510)continue;const h=height(x,z);if(h<9||(Math.abs(x)<388&&z>-205))continue;const s=Math.hypot(height(x+4,z)-h,height(x,z+4)-h)/4;if(s>1.05||(fbm(x/60,z/60,3)<.36&&R()<.75))continue;
-   const a=fbm(x/120+9,z/120,3)+(R()-.5)*.35,k=a>.56?TREE.zelk:a>.47?TREE.oak:a>.36?TREE.pine:TREE.fir;F.add({k,x,y:h-.4,z,h:(k===TREE.oak?8:k===TREE.zelk?11:12)*(.75+R()*.6)*(far?1.35:1),ry:R(),seed:R(),tint:clamp(fbm(x/40,z/40,2)+(R()-.5)*.4),r:R(),far,wild:1});n++}this.nWild=n}
+   const a=fbm(x/120+9,z/120,3)+(R()-.5)*.35,k=a>.56?TREE.zelk:a>.47?TREE.oak:a>.36?TREE.pine:TREE.fir;F.add({k,x,y:this.view.meshY(x,z)-(far?.8:.4),z,h:(k===TREE.oak?8:k===TREE.zelk?11:12)*(.75+R()*.6)*(far?1.35:1),ry:R(),seed:R(),tint:clamp(fbm(x/40,z/40,2)+(R()-.5)*.4),r:R(),far,wild:1});n++}this.nWild=n}
  rand(a,R){return a[R()*a.length|0]}
  free(i0,j0,w,d,relax){for(let j=j0;j<j0+d;j++)for(let i=i0;i<i0+w;i++){if(i<1||j<1||i>=NX-1||j>=NZ-1)return false;const k=j*NX+i;if(this.occ[k]!==0)return false;if(!relax&&this.bed[k]<1)return false}return true}
  // 건물 하나. i0, j0 는 왼쪽 위 칸
@@ -58,7 +58,7 @@ export class City{
    else if(l==='office'){P('office',0,0,2);P('shop2',5,0,2);P('office',5,4,0);P('shop1',0,5,0)}
    else if(l==='tower'){P('tower',2,1,0);P('shop1',0,5,0)}
    else if(l==='apt'){P('apt1',1,0,0);P(R()<.5?'apt2':'apt1',R()<.5?2:1,5,0)}
-   else if(l==='farm'){P('green',0,0,0);P('green',0,2,0)}else if(l==='school')P('school',1,0,0);else if(l==='hospital')P('hospital',1,1,0);
+   else if(l==='farm'){for(const j of[0,2,4,6])P('green',0,j,0);P('green',7,0,1);P('green',7,6>nd?6:1,1)}else if(l==='school')P('school',1,0,0);else if(l==='hospital')P('hospital',1,1,0);
    else if(l==='port'){if(a===9){for(const[i,j]of[[0,0],[4,0],[0,4],[4,4]])P('tank',i,j,0)}else{P('warehouse',2,0,0);P('warehouse',2,4,0)}}}
   // 산비탈 마을
   for(let t=0,n=0;t<900&&n<46;t++){const i=ix(lerp(-384,372,R())),j=iz(lerp(-236,-196,R())),k=j*NX+i;if(this.bed[k]>19)continue;const s=Math.abs(this.bed[k+2]-this.bed[k])+Math.abs(this.bed[k+NX*2]-this.bed[k]);if(s>2.6||!this.free(i-1,j-1,4,4))continue;if(this.key(R()<.7?'house1':'house2',i,j,0,R))n++}
@@ -105,15 +105,15 @@ export class City{
  toWater(w){const N=NX*NZ;for(let k=0;k<N;k++){w.b[k]=this.bed[k]-(this.dug.get(k)||0);const x=cx(k%NX),z=cz(k/NX|0);w.n[k]=this.bed[k]<.8?.024:.055;if(this.occ[k]===-4)w.n[k]=.16;if(this.walls[k])w.b[k]=Math.max(w.b[k],this.walls[k])}
   w.block.fill(0);for(const b of this.blds)if(b.K.c!=='open')for(const k of b.cells){w.b[k]=this.bed[k]+45;w.block[k]=1}for(const[k,h]of this.wallCells)w.b[k]=this.bed[k]+h;this.w=w;w.range()}
  closeGate(w,on){if(!this.gate)return;const j=iz(96);for(let i=ix(riverX(96)-30);i<=ix(riverX(96)+30);i++){const k=j*NX+i;if(on&&this.bed[k]<4)w.b[k]=Math.max(this.bed[k],4.6);else w.b[k]=this.bed[k]}this.gateOn=on}
- drop(b,st){b.st=st;if(b.K.c!=='open')for(const k of b.cells){this.w.b[k]=this.bed[k];this.w.block[k]=0}}
+ drop(b,st){b.st=st;if(b.K.c!=='open')for(const k of b.cells){this.w.b[k]=this.bed[k];this.w.block[k]=0;if(this.w.h[k]<.02)this.w.top[k]=this.bed[k]-1.2}}
  // ── 부서짐. L: 0~1 얼마나 부서졌나, mode: 0 바람 1 물 2 내려앉음 3 휩쓸림, (dx, dz): 미는 쪽, F: 튕겨 나가는 빠르기 m/s
  // 조각이 날아가고 떨어지는 길은 셰이더(mat.js 의 shatter)가 셈한다. 여기서는 언제 얼마나 부서졌는지만 적는다
  shat(b,L,mode,dx=0,dz=1,F=5){const X=this.X[b.type],now=this.view.U.ft.value;if(!X||!b.b)return false;const D=b.D;if(D){const cur=Math.max(D[1],D[3]);if(L<=cur+.025)return false;if(L<.95&&now-Math.max(D[0],D[2])<1.6)return false;if(D[3]>0){D[1]=D[3]}D[2]=now;D[3]=L;b.b.sync(b)}
   else{if(X.n>=X.cap){const old=X.items.filter(o=>o.st===2&&!o.age).sort((p,q)=>p.D[0]-q.D[0])[0];if(!old)return false;X.remove(old);this.rubble(old.x,old.z,old.ry,Math.min(2.2,.8+old.K.w*.18))}b.D=[now,L,now,0];b.F=[dx,dz,F,mode];b.b.remove(b);X.add(b)}return true}
  // 건물이 부서질 때는 이 함수 하나만 부른다. L 이 1 이면 무너진다
- hurt(b,L,mode,dx,dz,F,why){if(b.st===2)return false;const full=L>=.95,ok=this.shat(b,full?1.01:L,mode,dx,dz,F);if(!ok&&!full)return false;b.why=why||b.why;b.power=full?0:b.power;b.glass=Math.max(b.glass,Math.min(1,L*1.5));const fx=this.view.fx,h=(b.b?.box||this.X[b.type]?.box||[[0,0,0],[0,6,0]])[1][1],s=clamp(b.K.w*.22+h*.02,.7,3.2),wet=this.w&&this.w.h[this.w.at(b.x,b.z)]>.9;
-  if(full){this.drop(b,2);for(const k of b.cells)this.occ[k]=0;if(!ok&&b.b){b.b.remove(b);this.rubble(b.x,b.z,b.ry,1.2)}else b.b&&b.b.sync(b);if(wet){this.chips(b.x,b.z,b.y+1.5,4);for(let i=0;i<3;i++)fx.spray(b.x,b.y+3,b.z,s)}else{fx.dust(b.x,b.y+1,b.z,Math.round(5+s*5),s);if(h>25)for(let i=1;i<4;i++)fx.dust(b.x,b.y+h*i/4,b.z,5,s)}}
-  else{b.st=1;b.b.sync(b);if(!wet)fx.dust(b.x,b.y+h*.75,b.z,2+Math.round(L*5),s*.6)}this.boom=Math.max(this.boom||0,full?s:.4*s);return true}
+ hurt(b,L,mode,dx,dz,F,why){if(b.st===2)return false;const full=L>=.95,ok=this.shat(b,full?1.01:L,mode,dx,dz,F);if(!ok&&!full)return false;b.why=why||b.why;b.power=full?0:b.power;b.glass=Math.max(b.glass,Math.min(1,L*1.5));const fx=this.view.fx,dc=this.view.U.wet.value>.4?[.3,.265,.22]:undefined,h=(b.b?.box||this.X[b.type]?.box||[[0,0,0],[0,6,0]])[1][1],s=clamp(b.K.w*.22+h*.02,.7,3.2),wet=this.w&&this.w.h[this.w.at(b.x,b.z)]>.9;
+  if(full){this.drop(b,2);for(const k of b.cells)this.occ[k]=0;if(!ok&&b.b){b.b.remove(b);this.rubble(b.x,b.z,b.ry,1.2)}else b.b&&b.b.sync(b);if(wet){this.chips(b.x,b.z,b.y+1.5,4);for(let i=0;i<3;i++)fx.spray(b.x,b.y+3,b.z,s)}else{fx.dust(b.x,b.y+1,b.z,Math.round(5+s*5),s,dc);if(h>25)for(let i=1;i<4;i++)fx.dust(b.x,b.y+h*i/4,b.z,5,s,dc)}}
+  else{b.st=1;b.b.sync(b);if(!wet)fx.dust(b.x,b.y+h*.75,b.z,2+Math.round(L*5),s*.6,dc)}this.boom=Math.max(this.boom||0,full?s:.4*s);return true}
  // 나무집은 물에 뜬 채 떠내려가다 부서진다
  float(b,dx,dz,why){if(b.st===2)return;b.why=why||'flood';b.power=0;this.drop(b,2);for(const k of b.cells)this.occ[k]=0;if(!this.shat(b,.34,1,dx,dz,2.5)&&!b.D&&b.b){b.b.remove(b);this.rubble(b.x,b.z,b.ry,1);return}b.age=.01;b.vx=b.vz=0;this.drift.push(b);b.b?.sync(b);this.chips(b.x,b.z,b.y+1.5,3)}
  // 한 장면마다: 떠다니는 것과 쓰러지는 것
