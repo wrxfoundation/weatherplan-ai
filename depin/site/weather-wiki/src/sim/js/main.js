@@ -62,7 +62,7 @@ function disaster(dt){const H=E.H,sdt=dt*E.rate;E.dt=dt;E.sdt=sdt;E.T+=dt;E.s+=s
  if(H.water!==false){E.acc+=sdt;let n=0;const b0=performance.now();while(E.acc>=DT&&(hold||n<4||performance.now()-b0<16)){w.step(DT);E.acc-=DT;n++}if(!hold&&E.acc>DT*3)E.acc=0;w.post(Math.max(sdt,.02),V.muddy??.02)}
  const g=near(200,150);E.g=lerp(E.T<.1?g:E.g,g,Math.min(1,sdt/2.5));w.gauge=Math.max(w.gauge,E.g-E.tide);E.pk.sea=Math.max(E.pk.sea,E.g);
  E.j+=dt;if(E.j>.2){E.j=0;if(H.water===false)V.water=false;if(city.judge(V))shT=0;if(H.water!==false)view.pushStain(w);const r=E.r=city.tally(),[v,rows]=H.read(E,r);ui.meter(v,rows,E.T/E.len)}
- for(const s of E.shots)if(E.auto&&!s.d&&E.T>=s[0]){s.d=1;const k=view.cam.aspect<.8&&s[1][1]>60?1.3:1,nar=view.cam.aspect<.8?1:0;goCam([s[1][0]*k,s[1][1]*k,s[1][2]*k],[s[2][0]-60*nar,s[2][1],s[2][2]-90*nar],s[3])}
+ for(const s of E.shots)if(E.auto&&!s.d&&E.T>=s[0]){s.d=1;const k=view.cam.aspect<.8&&s[1][1]>60?1.3:1,nar=view.cam.aspect<.8&&s[1][1]>=100?1:0;goCam([s[1][0]*k,s[1][1]*k,s[1][2]*k],[s[2][0]-60*nar,s[2][1],s[2][2]-90*nar],s[3])}
  if(E.T>=E.len)finish();return V}
 function finish(){if(!E||E.over)return;E.over=true;const r={...city.tally(),evac:E.evac},R=E.res=E.H.end(E,r);R.docs=E.H.docs||[];const key=E.H.id;prev=ui.result(R,r,prev&&prev.key===key?prev.rows:null);prev={key,rows:prev};ui.cap();ui.state('done');$('#res').focus({preventScroll:true});if(E.auto)goCam(E.H.last?.[0]||[-360,250,430],E.H.last?.[1]||[10,0,-10],5)}
 

@@ -1,5 +1,5 @@
 // 산불. 칸마다 탈 것이 있고, 불은 바람과 비탈을 따라 옆 칸으로 번진다. 불씨는 바람을 타고 앞질러 날아가 집과 숲에 떨어진다
-import{NX,NZ,DX,cx,cz,ix,iz,LANDX,clamp,lerp,smooth,rng}from"../world.js";import{TREE}from"../trees.js";import{one}from'../fmt.js';import{overlay,closeUp}from'./heat.js';
+import{NX,NZ,DX,cx,cz,ix,iz,LANDX,clamp,lerp,smooth,rng}from"../world.js";import{TREE}from"../trees.js";import{one}from'../fmt.js';import{overlay}from'./heat.js';
 // 바람 v(m/s)일 때 불머리가 나아가는 빠르기(분당 m). 바람이 없으면 0.57, 초속 6m 에 26배(국립산림과학원 실험).
 // 그보다 센 바람은 초속 27m 에 시속 8.2km(2025년 의성)가 되도록 이었다
 export const speed=v=>v<=0?.57:v<6?.57*Math.exp(v/6*Math.log(26)):14.82*(v/6)**1.478;
@@ -7,7 +7,7 @@ const MIN=.33,LEN=78,DIR=[.34,.94],N8=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-
 export default{id:'wildfire',g:'heat',name:'산불',go:'산불 일으키기',water:false,sub:'산 위에서 시작된 불이 마을 쪽으로 내려옵니다. 집을 지키는 것은 무엇일까요.',tools:['fbreak','house','apt','clear'],
  opts:[{k:'wind',n:'바람',type:'range',min:0,max:27,step:1,def:12,val:v=>[v,'m/s'],note:v=>v<1?'바람이 없으면 불은 아주 느리게 번집니다.':`이 바람이면 불머리가 한 시간에 약 ${one(speed(v)*.06)}km를 갑니다.`+(v>=25?' 2025년 의성 산불 때와 비슷한 세기입니다.':'')},{k:'dry',n:'낙엽',type:'seg',def:1,list:[[1,'바싹 마름'],[0,'조금 촉촉함']]},{k:'gap',n:'집 둘레 나무',type:'seg',def:0,list:[[0,'그대로'],[1,'10m 비워 둠']]}],
  len:()=>LEN,gauge:{max:30,unit:'ha',marks:[[0],[10],[20],[30]]},
- shots:closeUp([[0,[-560,165,-120],[-290,48,-390],2.2],[11,[-470,120,-60],[-270,20,-280],5],[24,[-404,40,-198],[-312,8,-238],5],[37,[-410,54,-208],[-275,6,-222],4],[50,[-415,150,20],[-215,6,-215],5],[64,[-500,250,170],[-150,0,-190],6]]),
+ shots:[[0,[-560,165,-120],[-290,48,-390],2.2],[11,[-470,120,-60],[-270,20,-280],5],[24,[-404,40,-198],[-312,8,-238],5],[37,[-410,54,-208],[-275,6,-222],4],[50,[-415,150,20],[-215,6,-215],5],[64,[-500,250,170],[-150,0,-190],6]],
  start(E){const{city,o}=E,N=NX*NZ,R=rng(57),d=E.d={F:new Float32Array(N),H:new Float32Array(N),A:new Float32Array(N),S:new Uint8Array(N),on:[],tr:new Map,ember:[],bl:[],ha:0,by:{near:0,ember:0,next:0},m:0,front:0,sm:0,char:0,ph:0};E.view.sky('fair',2);
   if(o.gap){const H=city.blds.filter(b=>b.K.home&&b.K.c!=='rc'||b.K.c==='light');for(const f of city.forest.items){if(f.far)continue;for(const b of H){const e=b.b?.box[1]||[5,5,5];if(Math.abs(f.x-b.x)<e[0]+10&&Math.abs(f.z-b.z)<e[2]+10){f.cutH??=f.h;f.h=.01;city.forest.sync(f,1);break}}}
    for(const b of H)for(const k of b.cells)for(let j=-2;j<3;j++)for(let i=-2;i<3;i++)d.S[k+j*NX+i]=9}

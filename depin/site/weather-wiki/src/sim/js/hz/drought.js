@@ -1,5 +1,5 @@
 // 가뭄. 여섯 달을 줄여 보여 준다: 저수지와 강이 마르고, 바닥이 갈라지고, 지하수를 퍼 쓴 자리의 땅이 내려앉아 집과 길에 금이 간다
-import{NX,NZ,cx,cz,ix,iz,riverX,isRiver,clamp,lerp,smooth,rng,fbm}from'../world.js';import{overlay,cracks,batch,closeUp}from'./heat.js';
+import{NX,NZ,cx,cz,ix,iz,riverX,isRiver,clamp,lerp,smooth,rng,fbm}from'../world.js';import{overlay,cracks,batch}from'./heat.js';
 // 저수지: 마을 뒤 골짜기를 둑으로 막은 자리. 가득 찼을 때의 물 높이와 바닥
 const LK={x:-158,z:-276,rx:92,rz:34,full:12.4,deep:10},WEIR=-60,WELL={x:-176,z:-8,r:84};
 const lakeR=(x,z)=>{const u=(x-LK.x)/LK.rx,v=(z-LK.z)/LK.rz;return Math.sqrt(Math.abs(u)**2.6+Math.abs(v)**2.6)+(fbm(x/34,z/34,2)-.5)*.22};
@@ -15,7 +15,7 @@ function levee(){const F=[],n=26,L=186;for(let i=0;i<n;i++){const a=(i/n-.5)*L,b
 export default{id:'drought',g:'heat',name:'가뭄',go:'가뭄 시작하기',water:false,sub:'소리 없이 오는 재난입니다. 여섯 달 동안 저수지와 땅이 어떻게 바뀌는지 봅니다.',tools:['pond','clear'],
  opts:[{k:'rain',n:'여섯 달 동안 내린 비',type:'range',min:25,max:100,step:5,def:40,head:v=>v<=45?'심한 가뭄':v<=55?'보통 가뭄':v<=65?'약한 가뭄':'가뭄 아님',val:v=>['평년의 '+v,'%'],note:v=>v<=45?'여섯 달 동안 온 비가 평년의 45% 아래면 심한 가뭄, 이 상태가 20일 넘게 이어지면 극심한 가뭄으로 봅니다.':v<=65?'비가 평년의 65% 아래로 줄면 약한 가뭄, 55% 아래면 보통 가뭄으로 봅니다.':'비가 조금 적은 해입니다. 저수지가 버텨 줍니다.'},{k:'use',n:'모자란 물은',type:'seg',def:1,list:[[1,'지하수를 퍼 씀'],[0,'아껴 씀']]}],
  len:()=>LEN,gauge:{max:100,unit:'%',marks:[[0],[25],[50,'심각'],[70,'주의'],[100]]},
- shots:closeUp([[0,[-330,120,-120],[-160,4,-275],2.2],[13,[-215,34,-222],[-150,6,-282],5],[24,[-92,30,-92],[-54,-3,-190],5],[35,[-262,46,62],[-172,4,-14],5],[54,[-330,170,-20],[-140,0,-190],6]]),
+ shots:[[0,[-330,120,-120],[-160,4,-275],2.2],[13,[-215,34,-222],[-150,6,-282],5],[24,[-92,30,-92],[-54,-3,-190],5],[35,[-262,46,62],[-172,4,-14],5],[54,[-330,170,-20],[-140,0,-190],6]],
  start(E){const{city,w,view,o}=E,R=rng(44),N=NX*NZ,d=E.d={S:1,t:0,sub:0,pump:0,use:0,evap:0,runoff:0,hit:0,out:0};view.sky('hot',3);
   d.pond=city.user.filter(u=>u.t==='pond').length;
   // 저수지 자리의 땅을 파고 물을 채운다. 칸의 바닥(w.b)은 물 셈에서 쓰던 것을 빌려 쓴다

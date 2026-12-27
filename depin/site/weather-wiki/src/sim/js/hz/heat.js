@@ -22,8 +22,6 @@ export function cracks(E,list,y,seed=5){const c=E.city,R=rng(seed),p=[],q=[],id=
    fragmentShader:`varying vec3 v,p;uniform float g;uniform vec3 col;${SKY}void main(){float o=clamp((g*1.4-v.y)*4.,0.,1.);if(o<=0.)discard;float d=length(cameraPosition-p),e=abs(v.x)/max(o,.05);float a=1.-smoothstep(.55,1.,e);a*=clamp(v.z*900./d,0.,1.);if(a<.01)discard;gl_FragColor=vec4(mix(col,hazeC,hazeF(d,p.y)),a*.93);}`}));m.frustumCulled=false;m.renderOrder=4;E.view.scene.add(m);
   b=c.B.hzCrack={items:[],m,clear(){m.visible=false},grow(v){m.material.uniforms.g.value=v;m.visible=v>.001},color(r,g,b){m.material.uniforms.col.value.setRGB(r,g,b)}}}
  b.m.geometry.dispose();const g=b.m.geometry=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('q',new T.Float32BufferAttribute(q,3));g.setIndex(id);b.grow(0);return b}
-// 좁은 화면에서는 틀이 보는 곳을 북서쪽으로 옮긴다. 가까이 다가간 장면은 그만큼 되돌려 놓아야 보여 줄 것이 가운데 온다
-export const closeUp=l=>()=>innerWidth/innerHeight<.8?l.map(([t,p,q,s])=>p[1]<100?[t,p,[q[0]+60,q[1],q[2]+90],s]:[t,p,q,s]):l;
 // 덩어리 모양을 새로 빚어 도시의 묶음(Batch)에 더한다. faces: [[점들], 색, 무늬 번호]
 export function batch(E,name,cap,faces){const c=E.city;if(c.B[name])return c.B[name];const p=[],n=[],k=[],m=[],id=[],lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];
  for(const[P,col,mt]of faces){const o=p.length/3,A=new T.Vector3(...P[0]),N=new T.Vector3;for(let i=2;i<P.length;i++)N.add(new T.Vector3(...P[i-1]).sub(A).cross(new T.Vector3(...P[i]).sub(A)));N.normalize();for(const v of P){p.push(...v);n.push(N.x,N.y,N.z);k.push(...col,0);m.push(mt);for(let a=0;a<3;a++){lo[a]=Math.min(lo[a],v[a]);hi[a]=Math.max(hi[a],v[a])}}for(let i=2;i<P.length;i++)id.push(o,o+i-1,o+i)}
