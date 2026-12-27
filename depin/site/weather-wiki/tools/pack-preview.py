@@ -51,6 +51,8 @@ for r,dirs,files in os.walk(out):
         b=names.sub(r'img/\1.webp',a)
         # 두 벌이 한 벌이 되면 srcset 도 필요 없다
         b=re.sub(r' (?:imagesrcset|srcset)="img/([a-z0-9-]+)\.webp 800w, img/\1\.webp 1600w"','',b)
+        # 첫 화면 영상의 표지는 이름을 스크립트가 끼워 넣는다(home-@k)
+        b=re.sub(r'img/home-@k-(?:800|1600)\.webp','img/home-@k.webp',b)
         if spot:b=re.sub(r'<img src="img/(gq-[a-z0-9-]+\.webp)"',sheeted,b)
         if f=='app.js':b=re.sub(r"\.i\+'-(?:800|1600)\.webp",".i+'.webp",b)
         if b!=a:open(p,'w',encoding='utf8').write(b)
