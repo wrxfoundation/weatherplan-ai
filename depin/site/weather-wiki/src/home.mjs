@@ -13,5 +13,7 @@ export const KOREA=[
  {slug:'hourly-rain-record',i:'rain',what:'한 시간에 가장 많은 비',v:'152.2mm',where:'군산, 2025년 9월 7일',note:'오래 1위로 통한 값은 순천 145mm(1998년)'}];
 // 「처음 오셨다면 이 이야기부터」
 export const STARTERS=['fish-rain','parasite-rain','great-smog-1952','bermuda-triangle','first-snow','year-without-summer','cheugugi','aurora','butterfly-effect'];
+// 「오늘」 칸에 같은 이야기가 나온 날, 겹친 카드 자리에 대신 들어간다
+export const SPARE='sailing-stones';
 // 찾기 상자 아래 바로가기
 export const TRY=[['fish-rain','물고기 비'],['parasite-rain','기생충의 폭우'],['aurora','오로라'],['krakatoa-1883','크라카타우']];

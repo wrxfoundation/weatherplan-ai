@@ -5,7 +5,7 @@ import{ico,CATICO,GENREICO}from'./src/icons.mjs';
 import{SKIES,CMP}from'./src/play.mjs';
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
 import {load,lint,autoList} from './check.mjs';import {render,esc} from './src/markup.mjs';
-import {CATS,CATNOTE,GENRES,GENRENOTE,REGIONS,CHECKED} from './src/meta.mjs';import {WORLD,KOREA,STARTERS,TRY} from './src/home.mjs';
+import {CATS,CATNOTE,GENRES,GENRENOTE,REGIONS,CHECKED} from './src/meta.mjs';import {WORLD,KOREA,STARTERS,SPARE,TRY} from './src/home.mjs';
 import {project,projectKr,inKr,W as MW,H as MH,KW,KH} from './src/geo.mjs';import {LAND,LAND_KR} from './src/land.mjs';import {theater} from './src/scenes.mjs';
 import {toMd,llms,overview,cite} from './src/open.mjs';
 const HERE=path.dirname(fileURLToPath(import.meta.url)),S=path.join(HERE,'src'),HTML=process.argv.includes('--html'),DRAFT=process.argv.includes('--draft'),OUT=path.join(HERE,HTML?'preview':'www');
@@ -101,8 +101,6 @@ const HOT=[['aurora','오로라',.12,.2],['vostok-1983','가장 추운 곳',.052
 const hot=`<div class="hsw">${HOT.filter(([s])=>has(s)).map(([s,t,x,y])=>`<a class="hs" href="${L(s)}" data-x="${x}" data-y="${y}" hidden><i></i>${t}</a>`).join('')}</div>`;
 const PAUSE=`<button class="vbtn" type="button" hidden>${sv('<path d="M9 6v12M15 6v12"/>','p1')}${sv('<path d="M8.500 5.500v13l10-6.500z"/>','p2')}</button>`;
 const pano=`<section class="blk pano"><div class="wrap"><div class="head"><h2>한 폭에 담은 하늘</h2><p>점을 누르면 그 하늘의 이야기가 열립니다.</p></div><div class="hsc"><div class="hero lv"><img src="img/world.webp" alt="왼쪽 극지의 오로라와 얼음에서 비 내리는 북쪽 바다, 사막, 번개 치는 삼각주를 지나 오른쪽 태풍의 바다까지 한 폭에 이어진 그림" width="1760" height="762" loading="lazy" decoding="async"><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-l="video/world.mp4" data-s="video/world-s.mp4"></video>${hot}${PAUSE}</div></div></div></section>`;
-// 첫 화면에서 넘겨 보는 그림판. 아래쪽 유리 주머니는 같은 그림을 흐리게 한 장 더 깐 것이다(backdrop-filter 는 입체로 돌린 판에서 믿을 수 없다)
-const plate=(d,i)=>`<li class="pl" data-s="${d.slug}"><a href="${L(d.slug)}"><span class="cv"><img src="img/${d.img}-800.webp" width="800" height="600" alt="${esc(d.alt)}" loading="lazy" decoding="async"></span><span class="pk"><img src="img/${d.img}-800.webp" width="800" height="600" alt="" loading="lazy" decoding="async"><span class="pt"><b>${esc(d.title)}</b><span>${esc(d.hook)}</span></span></span></a></li>`;
 // 첫 화면의 기록 장면(「날씨가 남긴 숫자들」)을 보일지. 12/27 서우: 너무 화려해서 일단 숨김. 기록 쪽의 옆으로 넘기는 장면은 그대로
 const HOMERECS=false;
 const REC='<script src="rec.js"></script>',show=way=>theater({docs,L,ico,fail,vid:k=>fs.existsSync(path.join(S,'video','rec-'+k+'.mp4'))?` data-v="rec-${k}"`:''},way);
@@ -119,8 +117,8 @@ pages.index=page({home:1,here:'home',url:'',title:'날씨위키',og:'world-og.jp
 <section class="top0 lv"><picture><source media="(max-width:640px)" srcset="img/home-800.webp"><img src="img/home-1600.webp" width="1600" height="900" alt="억새가 핀 바닷가 언덕의 풍향계 너머로, 맑은 하늘 한쪽의 큰 구름이 바다에 비를 뿌리는 그림" fetchpriority="high" decoding="async"></picture><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-l="video/home.mp4" data-s="video/home-s.mp4"></video><div class="wrap"><div class="gt"><h1><span>그날 하늘에서는</span> <span>무슨 일이 있었을까요</span></h1><p>가장 뜨거웠던 하루부터 이름을 잃은 태풍까지. 이야기로 읽고 출처로 확인하는 세계 날씨 백과사전입니다.</p>
 <a class="sbox" href="${L('docs')}" data-find>${I.q}<span>문서 ${ALL.length}개에서 찾기</span></a>
 <p class="try">${TRY.filter(([s])=>has(s)).map(([s,t])=>`<a href="${L(s)}">${esc(t)}</a>`).join('')}<a href="${L(T0.slug)}" data-random>${I.dice}아무 문서</a></p></div></div>${PAUSE}</section>
-<section class="blk gal" id="stories"><div class="wrap"><div class="head"><h2>처음 오셨다면 이 이야기부터</h2><div class="view stv" role="group" aria-label="보는 방법"><button type="button" value="flip" aria-pressed="true">${ico('film')}넘겨 보기</button><button type="button" value="grid" aria-pressed="false">${ico('grid')}격자로 보기</button></div></div>
-<div class="stk" role="group" aria-label="처음 오셨다면 이 이야기부터"><ul class="stl">${STARTERS.filter(has).map((s,i)=>plate(docs.get(s),i)).join('')}</ul><div class="stn"><button type="button" data-st="-1" aria-label="앞 이야기">${I.left}</button><span class="stc" aria-live="polite"></span><button type="button" data-st="1" aria-label="다음 이야기">${I.right}</button><a href="${L('docs')}">문서 ${ALL.length}개 모두 보기</a></div></div></div></section>
+<section class="blk gal" id="stories"><div class="wrap"><div class="head"><h2>처음 오셨다면 이 이야기부터</h2></div>
+<div class="grid one">${STARTERS.filter(has).map(s=>card(docs.get(s))).join('')}${has(SPARE)?card(docs.get(SPARE)).replace('<article class="it"','<article class="it spare" hidden'):''}</div><p class="all0"><a class="btn line" href="${L('docs')}">${ico('grid')}문서 ${ALL.length}개 모두 보기</a></p></div></section>
 ${HOMERECS?`<section class="recs" id="records"><div class="wrap sch"><h2>날씨가 남긴 숫자들</h2><p>내려가면서 하나씩 재어 봅니다. 숫자마다 출처를 적은 문서로 이어집니다. <a href="${L('records')}">기록을 표로 보기</a></p></div>${show('v')}</section>`:''}
 <section class="blk" id="today"><div class="wrap today" data-s="${T0.slug}"><a class="pic" href="${L(T0.slug)}" tabindex="-1" aria-hidden="true">${pic(T0,'(max-width:820px) 100vw, 620px')}</a><div class="tt"><p class="when">12월 22일</p><h2><a href="${L(T0.slug)}">${esc(T0.title)}</a></h2><p class="lead">${esc(T0.hook)}</p><p class="ev0"></p><div class="mon"><h3 class="hi">${ico('cal')}이달의 날씨</h3><ul>${days.filter(d=>d.m===12).map(d=>`<li><a href="${L(d.s)}"><b>${d.m}.${d.d}</b><span>${esc(d.t)}</span><small>${d.y||''}</small></a></li>`).join('')}</ul><p><a href="${L('calendar')}">열두 달 모두 보기</a></p></div></div></div></section>
 ${shelf}
@@ -155,7 +153,7 @@ pages.docs=page({here:'docs',url:'docs',title:'모든 문서 | 날씨위키',og:
 <p class="none" hidden></p></div></section>`});
 // ── 달력
 pages.calendar=page({here:'calendar',url:'calendar',title:'날씨 달력 | 날씨위키',og:'hero-og.jpg',desc:'열두 달, 그날에 있었던 세계의 날씨를 날짜로 찾습니다.',
- body:`<section class="cband"><img src="img/hero.webp" alt="왼쪽 봄 새벽부터 여름 소나기구름, 가을 하늘, 눈 내리는 겨울 바다까지 한 해가 한 폭에 이어진 그림" width="1760" height="742" fetchpriority="high"><div class="wrap"><h1>날씨 달력</h1><p>오늘과 같은 날짜에 하늘에서 일어난 일을 찾아보세요.</p></div></section>
+ body:`<section class="cband"><img src="img/hero.webp" alt="왼쪽 봄 새벽부터 여름 소나기구름, 가을 하늘, 눈 내리는 겨울 바다까지 한 해가 한 폭에 이어진 그림" width="1760" height="742" fetchpriority="high"><div class="wrap"><h1>날씨 달력</h1><p>오늘과 같은 날짜에 하늘에서 일어난 일을 찾아보세요.</p><a class="btn line" id="tonow" href="#now" hidden></a></div></section>
 <nav class="mnav" aria-label="달"><div class="wrap">${Array.from({length:12},(_,i)=>`<a href="#m${i+1}">${i+1}월</a>`).join('')}</div></nav>
 <div class="wrap cal">${Array.from({length:12},(_,i)=>{const l=days.filter(d=>d.m===i+1);return`<section id="m${i+1}" data-m="${i+1}"><h2>${i+1}월</h2>${l.length?`<ul>${l.map(d=>`<li data-md="${d.m}-${d.d}"><a href="${L(d.s)}"><b>${d.d}일</b><span>${esc(d.t)}</span><small>${d.y||'해마다'}</small></a></li>`).join('')}</ul>`:'<p class="none">아직 문서가 없습니다.</p>'}</section>`}).join('')}</div>`});
 // ── 읽기 도구(문서마다 같은 것)
@@ -217,7 +215,7 @@ pages.about=page({url:'about',here:'about',title:'만드는 방법 | 날씨위�
 // ── 쓰기
 fs.rmSync(OUT,{recursive:true,force:true});fs.mkdirSync(path.join(OUT,'fonts'),{recursive:true});
 for(const[k,h]of Object.entries(pages))fs.writeFileSync(path.join(OUT,k+'.html'),h);
-const use=new Set(['world','home','my',...(HOMESKY?SKIES.map(s=>'sky-'+s[0]):[]),...Object.values(CMP).map(c=>c.b),'cmp-catatumbo',...ALL.map(d=>d.img)]);
+const use=new Set(['world','home','hero','my',...(HOMESKY?SKIES.map(s=>'sky-'+s[0]):[]),...Object.values(CMP).map(c=>c.b),'cmp-catatumbo',...ALL.map(d=>d.img)]);
 fs.cpSync(path.join(S,'video'),path.join(OUT,'video'),{recursive:true,filter:f=>!OLDV.has(path.basename(f,'.mp4'))});fs.mkdirSync(path.join(OUT,'img'));fs.cpSync(path.join(S,'birth'),path.join(OUT,'birth'),{recursive:true});
 for(const f of fs.readdirSync(path.join(S,'img')))if(use.has(f.replace(/(-(1600|800|og))?\.(webp|jpg)$/,'')))fs.copyFileSync(path.join(S,'img',f),path.join(OUT,'img',f));
 for(const f of['style.css','app.js','my.js','play.js','rec.js','icon.svg'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));
@@ -246,4 +244,6 @@ if(!HTML){
  put('days.json',days.map(x=>({month:x.m,day:x.d,year:x.y||null,event:x.t,url:`${site}/${x.s}`})));
  fs.copyFileSync(path.join(S,'vercel.json'),path.join(OUT,'vercel.json'));
 }
+// 화면에 적은 그림과 영상이 묶음에 다 들었는지 본다
+for(const[k,h]of Object.entries(pages))for(const f of new Set(h.match(/(?:img|video)\/[\w-]+\.(?:webp|jpg|mp4)/g)))if(!fs.existsSync(path.join(OUT,f)))fail(`${k}: ${f} 이 묶음에 없다`);
 console.log(path.basename(OUT),`문서 ${ALL.length}개`,`${Object.keys(pages).length}쪽`,'연결',ALL.reduce((a,d)=>a+R[d.slug].links.size,0),'글꼴 조각',nf);
