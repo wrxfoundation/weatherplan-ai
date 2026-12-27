@@ -1,0 +1,105 @@
+// 「날씨가 바꾼 값」의 움직임. 문제와 해설은 game.mjs 가 HTML 로 적어 두고, 여기서는 그래프와 예측만 맡는다
+(function(){
+const Q=window.WWG,G=document.getElementById('gm');if(!Q||!G)return;
+const $=(s,e)=>(e||G).querySelector(s),$$=(s,e)=>[...(e||G).querySelectorAll(s)],still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.dataset.paper==='ink';
+const KEY='ww-game',save=()=>{try{localStorage.setItem(KEY,JSON.stringify(got))}catch(e){}};let got={};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const q of Q)if(Number.isFinite(o[q.id])&&o[q.id]>=0)got[q.id]=o[q.id]}catch(e){}
+const fm=(v,d)=>v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
+// 가로 자리: 달 이름, 바람 세기, 연-월, 연-월-일을 모두 수로
+const px=k=>{if(typeof k==='number')return k;let m;if((m=/^(\d+)월$/.exec(k)))return+m[1];const p=k.split('-').map(Number);return p.length===2?p[0]*12+p[1]:Date.UTC(p[0],p[1]-1,p[2])/864e5};
+const nm=k=>typeof k==='number'?`초속 ${k}m`:/^\d{4}-\d\d$/.test(k)?`${k.slice(0,4)}년 ${+k.slice(5)}월`:/^\d{4}-/.test(k)?`${+k.slice(5,7)}월 ${+k.slice(8)}일`:k;
+const step=s=>{const p=Math.pow(10,Math.floor(Math.log10(s))),r=s/p;return(r<=1?1:r<=2?2:r<=2.5?2.5:r<=5?5:10)*p};
+const grid=(lo,hi)=>{const s=step((hi-lo)/4),o=[];for(let v=Math.ceil(lo/s-1e-9)*s;v<=hi+s*1e-6;v+=s)o.push(+v.toFixed(6));return o};
+// 오르내림을 말로. 2% 안쪽은 거의 그대로로 본다
+const dir=(a,b)=>Math.abs(b/a-1)<.02?0:b>a?1:-1;
+const chg=(a,b)=>{const r=b/a;return dir(a,b)===0?'거의 그대로':r>=1.5?`${r<10?r.toFixed(1).replace(/\.0$/,''):Math.round(r)}배로 오름`:r>1?`${Math.round((r-1)*100)}% 오름`:`${Math.round((1-r)*100)}% 내림`};
+
+function chart(el,q,o){ // o: {quiz, get()} 
+ const xs=q.s.map(r=>px(r[0])),x0=xs[0],x1=xs[xs.length-1],ci=o.quiz?q.s.findIndex(r=>r[0]===q.cut):q.s.length-1,ti=o.quiz?q.s.findIndex(r=>r[0]===q.at):-1,a=q.s[ci][1],mx=Math.max(...q.s.map(r=>r[1])),mn=Math.min(...q.s.map(r=>r[1]));
+ const S={lo:q.lo,hi:q.hi||mx*1.12,g:a,done:!o.quiz,p:1,hov:-1};let W=0,H=0,M;
+ const X=v=>M.l+(v-x0)/(x1-x0)*(W-M.l-M.r),Y=v=>M.t+(1-(v-S.lo)/(S.hi-S.lo))*(H-M.t-M.b);
+ const id='c'+Math.random().toString(36).slice(2,8);
+ function draw(){
+  W=el.clientWidth;if(!W)return;H=o.quiz?(W<520?270:340):170;const gs=grid(S.lo,S.hi),big=gs[gs.length-1],lab=v=>v.toLocaleString('ko-KR',{maximumFractionDigits:2});
+  M={l:Math.max(...gs.map(v=>lab(v).length))*7.6+12,r:18,t:o.quiz?30:14,b:30};
+  let h=`<defs><clipPath id="${id}"><rect x="0" y="-9" width="${S.done?M.l+(X(xs[ci])-M.l)+(W-X(xs[ci]))*S.p:W}" height="${H+18}"/></clipPath></defs>`;
+  for(const v of gs)h+=`<line class="g" x1="${M.l}" x2="${W-M.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="y" x="${M.l-8}" y="${Y(v)+4.5}">${lab(v)}</text>`;
+  // 가로 눈금: 서로 붙으면 뒤의 것을 뺀다
+  const tk=q.ticks.map(t=>Array.isArray(t)?t:[t,t]).map(([k,t])=>({x:X(px(k)),t:String(t),w:[...String(t)].reduce((n,c)=>n+(/[가-힣]/.test(c)?12.4:7.4),0),must:k===q.at}));
+  const put=[];for(const t of[...tk].sort((m,n)=>n.must-m.must)){let c=Math.min(W-t.w/2-2,Math.max(t.w/2+2,t.x));if(put.some(z=>Math.abs(z.c-c)<(z.w+t.w)/2+8))continue;put.push({...t,c});}
+  for(const t of put)h+=`<text class="x${t.must?' on':''}" x="${t.c}" y="${H-8}">${t.t}</text>`;
+  const path=(i,j)=>{let d='';for(let k=i;k<=j;k++)d+=(k>i?'L':'M')+X(xs[k]).toFixed(1)+' '+Y(q.s[k][1]).toFixed(1);return d};
+  if(o.quiz)h+=`<line class="at" x1="${X(xs[ti])}" x2="${X(xs[ti])}" y1="${M.t}" y2="${H-M.b}"/>`;
+  h+=`<path class="ln" clip-path="url(#${id})" d="${path(0,S.done?q.s.length-1:ci)}"/>`;
+  if(o.quiz){const tx=X(xs[ti]),gy=Y(S.g),cx=X(xs[ci]),cy=Y(a);
+   h+=`<line class="gs" x1="${cx}" y1="${cy}" x2="${tx}" y2="${gy}"/><circle class="dt" cx="${cx}" cy="${cy}" r="4.5"/>`;
+   const side=tx>W-110?-1:1,b=q.s[ti][1],by=Y(b),shown=S.done&&S.p>=1;let ly=gy+5;
+   if(shown&&Math.abs(by-gy)<19)ly=gy>=by?by+24:by-14;
+   if(shown)h+=`<circle class="dt a" cx="${tx}" cy="${by}" r="6"/><text class="v" x="${tx+side*13}" y="${by+5}" text-anchor="${side>0?'start':'end'}">${fm(b,q.d)}</text>`;
+   h+=`<circle class="${S.done?'gd':'gh'}" cx="${tx}" cy="${gy}" r="${S.done?6:12}"/>${S.done?'':`<path class="ga" d="M${tx-3.5} ${gy-2.5}l3.5-3.500 3.500 3.500M${tx-3.5} ${gy+2.5}l3.500 3.500 3.500-3.500"/>`}`;
+   h+=`<text class="gv" x="${tx+side*(S.done?13:20)}" y="${ly}" text-anchor="${side>0?'start':'end'}">${S.done?'예측 ':''}${fm(S.g,q.d)}</text>`;
+   if(!S.done)h+=`<rect class="hit" x="${tx-34}" y="0" width="68" height="${H}"/>`;
+  }
+  if(S.hov>=0&&S.done){const k=S.hov,hx=X(xs[k]),t=`${nm(q.s[k][0])} ${fm(q.s[k][1],q.d)}${q.unit}`,w=[...t].reduce((n,c)=>n+(/[가-힣]/.test(c)?12.6:7.6),0)+18,lx=Math.min(W-w-2,Math.max(2,hx-w/2));
+   h+=`<line class="hv" x1="${hx}" x2="${hx}" y1="${M.t}" y2="${H-M.b}"/><circle class="dt" cx="${hx}" cy="${Y(q.s[k][1])}" r="4.5"/><rect class="tp" x="${lx}" y="0" width="${w}" height="26" rx="6"/><text class="tt" x="${lx+w/2}" y="18">${t}</text>`}
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);svg.innerHTML=h;
+ }
+ el.innerHTML='<svg role="img"></svg>';const svg=el.firstChild;
+ svg.setAttribute('aria-label',o.quiz?`${q.yl} 그래프. ${nm(q.cut)} ${fm(a,q.d)}${q.unit}까지 보입니다.`:`${q.yl} 그래프`);
+ new ResizeObserver(()=>{if(el.clientWidth!==W)draw()}).observe(el);
+ const near=e=>{const r=svg.getBoundingClientRect(),v=x0+(e.clientX-r.left-M.l)/(W-M.l-M.r)*(x1-x0);let b=0;xs.forEach((x,i)=>{if(Math.abs(x-v)<Math.abs(xs[b]-v))b=i});return b};
+ svg.addEventListener('pointermove',e=>{if(!S.done||S.p<1)return;const n=near(e);if(n!==S.hov){S.hov=n;draw()}});svg.addEventListener('pointerdown',e=>{if(S.done&&S.p>=1){S.hov=near(e);draw()}});
+ svg.addEventListener('pointerleave',()=>{if(S.hov>=0){S.hov=-1;draw()}});
+ return{S,draw,a,ti,mx,mn,Y:e=>{const r=svg.getBoundingClientRect(),y=e.clientY-r.top;return S.lo+(1-(y-M.t)/(H-M.t-M.b))*(S.hi-S.lo)},svg};
+}
+
+const secs=$$('.gq'),nav=$('.gst'),nx=$('.gnx'),end=$('.gend'),C={};let cur=-1;
+const tween=(ms,f,done)=>{if(still()){f(1);done&&done();return}const t0=performance.now();(function go(t){const k=Math.min(1,Math.max(0,(t-t0)/ms));f(k);k<1?requestAnimationFrame(go):done&&done()})(t0)};
+const ease=k=>1-Math.pow(1-k,3);
+
+function setup(n){
+ const q=Q[n],el=secs[n];if(C[q.id])return C[q.id];
+ const c=C[q.id]=chart($('[data-c]',el),q,{quiz:1}),S=c.S,box=$('.gct',el),r=$('input',box),now=$('.gnow',box);let drag=0;
+ const put=v=>{S.g=Math.min(S.hi,Math.max(S.lo,v));r.value=Math.round((S.g-S.lo)/(S.hi-S.lo)*1000);say();c.draw()};
+ const say=()=>{const t=`${fm(S.g,q.d)}${q.unit}`;now.innerHTML=`${q.atL} 예측 <b>${t}</b> <span>${chg(c.a,S.g)}</span>`;r.setAttribute('aria-valuetext',`${t}, ${chg(c.a,S.g)}`)};
+ // 끝에 닿은 채 손을 떼면 눈금을 늘려 더 멀리 갈 수 있게 한다
+ const grow=()=>{const w=S.hi-S.lo;let lo=S.lo,hi=S.hi;if(S.g>=S.hi-w*.015)hi=S.lo+w*1.8;else if(S.g<=S.lo+w*.015&&S.lo>0)lo=Math.max(0,S.lo-w*.8);else return;const a=S.lo,b=S.hi;tween(320,k=>{S.lo=a+(lo-a)*ease(k);S.hi=b+(hi-b)*ease(k);put(S.g)})};
+ r.addEventListener('input',()=>put(S.lo+r.value/1000*(S.hi-S.lo)));r.addEventListener('change',grow);
+ c.svg.addEventListener('pointerdown',e=>{if(S.done||!e.target.classList.contains('hit'))return;drag=1;c.svg.setPointerCapture(e.pointerId);put(c.Y(e));e.preventDefault()});
+ c.svg.addEventListener('pointermove',e=>{if(drag)put(c.Y(e))});
+ for(const t of['pointerup','pointercancel'])c.svg.addEventListener(t,()=>{if(drag){drag=0;grow()}});
+ $('[data-ok]',box).addEventListener('click',()=>{got[q.id]=+S.g.toFixed(q.d);save();show(n,1)});
+ c.box=box;box.hidden=false;
+ if(q.id in got){S.g=got[q.id];show(n,0)}else put(S.g);
+ return c;
+}
+// 답 보이기: 눈금을 답까지 넓히고, 선을 이어 그린 뒤 해설을 편다
+function show(n,live){
+ const q=Q[n],el=secs[n],c=C[q.id],S=c.S,g=S.g,b=q.s[c.ti][1],lo=S.lo,hi=S.hi;
+ const top=Math.max(c.mx,g),low=Math.min(c.mn,g),HI=top>hi||top<q.hi*.6||hi>q.hi*1.05?top*1.1:hi,LO=S.lo>0?Math.min(q.lo,low):0;
+ c.box.hidden=true;S.done=true;S.p=0;
+ const da=dir(c.a,b),dg=dir(c.a,g),off=Math.abs(g-b)/b,say=da!==dg?(dg===0?`실제로는 ${da>0?'올랐습니다':'내렸습니다'}.`:da===0?'실제로는 거의 그대로였습니다.':'방향이 반대였습니다.'):off<=.1?'거의 맞혔습니다.':`방향을 맞혔습니다. 실제로는 ${(da>0)===(b>g)?'더 크게':'더 작게'} 움직였습니다.`;
+ const fin=()=>{el.classList.add('done');$('.gme',el).innerHTML=`내 예측 <b>${fm(g,q.d)}${q.unit}</b> <span>${say}</span>`;const s=$('[data-side]',el);if(s&&!s.firstChild)chart(s,q.side,{quiz:0}).draw();mark();bar();c.svg.setAttribute('aria-label',`${q.yl} 그래프. ${nm(q.cut)} ${fm(c.a,q.d)}${q.unit}, ${nm(q.at)} ${fm(b,q.d)}${q.unit}`)};
+ if(!live||still()){S.lo=LO;S.hi=HI;S.p=1;c.draw();fin();if(live)$('.gvd',el).scrollIntoView({block:'nearest'});return}
+ tween(450,k=>{S.lo=lo+(LO-lo)*ease(k);S.hi=hi+(HI-hi)*ease(k);c.draw()},()=>tween(1300,k=>{S.p=k*(2-k);c.draw()},()=>{S.p=1;c.draw();fin();$('.gvd',el).scrollIntoView({block:'nearest',behavior:'smooth'})}));
+}
+const mark=()=>$$('.gst a').forEach((a,i)=>{a.classList.toggle('ok',Q[i].id in got);i===cur?a.setAttribute('aria-current','step'):a.removeAttribute('aria-current')});
+const bar=()=>{const fin=cur===Q.length;nx.hidden=fin;if(fin)return;$('[data-prev]',nx).hidden=cur===0;const b=$('[data-next]',nx),ok=Q[cur].id in got;b.textContent=cur===Q.length-1?'결과 보기':ok?'다음 문제':'건너뛰기';b.className='btn '+(ok?'go':'line')};
+function result(){
+ const l=Q.filter(q=>q.id in got),box=$('.grs',end);box.hidden=!l.length;$('.gag',end).hidden=!l.length;if(!l.length)return;
+ const ok=l.filter(q=>{const v=k=>q.s.find(r=>r[0]===k)[1];return dir(v(q.cut),v(q.at))===dir(v(q.cut),got[q.id])});
+ box.innerHTML=`<h2 tabindex="-1">내 예측과 실제</h2><p class="gsc"><b>${ok.length}</b><span>${l.length}문제 가운데 방향을 맞힌 문제</span></p><table><thead><tr><th scope="col">문제</th><th scope="col">내 예측</th><th scope="col">실제</th></tr></thead><tbody>${l.map(q=>{const a=q.s.find(r=>r[0]===q.cut)[1],b=q.s.find(r=>r[0]===q.at)[1],g=got[q.id];return`<tr${ok.includes(q)?' class="y"':''}><th scope="row"><a href="#${q.id}">${q.nm}</a></th><td>${fm(g,q.d)}${q.unit}<small>${chg(a,g)}</small></td><td>${fm(b,q.d)}${q.unit}<small>${chg(a,b)}</small></td></tr>`}).join('')}</tbody></table>`;
+}
+function go(n,focus){
+ cur=n;secs.forEach((s,i)=>s.classList.toggle('on',i===n));end.classList.toggle('on',n===Q.length);
+ if(n<Q.length)setup(n).draw();else result();mark();bar();
+ if(focus){const h=$('h2',n<Q.length?secs[n]:end);h.focus({preventScroll:true});scrollTo({top:Math.max(0,nav.getBoundingClientRect().top+scrollY-64),behavior:'instant'})}
+}
+const at=()=>{const h=location.hash.slice(1),i=Q.findIndex(q=>q.id===h);return h==='ways'?Q.length:i};
+const move=n=>{const h='#'+(n===Q.length?'ways':Q[n].id);if(location.hash!==h)history.pushState(null,'',h);go(n,1)};
+G.classList.add('live');nav.hidden=false;
+G.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){const h=a.getAttribute('href').slice(1),i=h==='ways'?Q.length:Q.findIndex(q=>q.id===h);if(i>=0){e.preventDefault();move(i)}return}
+ const b=e.target.closest('button');if(!b)return;if('next'in b.dataset)move(cur+1);else if('prev'in b.dataset)move(cur-1);else if('again'in b.dataset){got={};save();history.replaceState(null,'',location.pathname+location.search);location.reload()}});
+addEventListener('popstate',()=>{const i=at();go(i<0?0:i,1)});
+const i=at(),first=Q.findIndex(q=>!(q.id in got));go(i>=0?i:first<0?Q.length:first);
+})();
