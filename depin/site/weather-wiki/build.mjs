@@ -6,7 +6,7 @@ import{SKIES,CMP}from'./src/play.mjs';
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
 import {load,lint,autoList} from './check.mjs';import {render,esc} from './src/markup.mjs';
 import {CATS,CATNOTE,GENRES,GENRENOTE,REGIONS,CHECKED} from './src/meta.mjs';import {WORLD,KOREA,STARTERS,SPARE,TRY,HEROES,FIRST} from './src/home.mjs';
-import {project,projectKr,inKr,W as MW,H as MH,KW,KH,KR} from './src/geo.mjs';import {theater} from './src/scenes.mjs';
+import {project,projectKr,inKr,W as MW,H as MH,KW,KH,KRW,KWW,KR} from './src/geo.mjs';import {theater} from './src/scenes.mjs';
 import {gear,panel,bars} from './src/ease.mjs';import {MEMS,MCITY} from './src/memories.mjs';import {tagmap} from './src/tagmap.mjs';import {game} from './src/game.mjs';import {toMd,llms,overview,cite} from './src/open.mjs';
 const HERE=path.dirname(fileURLToPath(import.meta.url)),S=path.join(HERE,'src'),HTML=process.argv.includes('--html'),DRAFT=process.argv.includes('--draft'),OUT=path.join(HERE,HTML?'preview':'www');
 export const CONFIG={site:'https://weatherwiki.vercel.app',contact:''}; // contact: 정정 요청 받을 주소. 비우면 화면에 나오지 않는다
@@ -241,20 +241,20 @@ pages.numbers=page({here:'numbers',url:'numbers',title:'숫자로 보는 날씨�
 // ── 날씨의 기억(시험판): 쓴 글은 그 브라우저에만 남는다. 서버를 붙일 때는 memory.js 의 STORE 만 바꾼다
 {const WX={sun:['맑음','sun0'],cloud:['흐림','cloud'],rain:['비','rain'],snow:['눈','cold'],shower:['소나기','storm'],fog:['안개','fog'],heat:['폭염','hot'],wind:['바람','wind'],typhoon:['태풍','eyew']};
 for(const m of MEMS)if(!WX[m.w]||!m.place||!m.text||m.text.length>500)fail('기억 예시가 잘못됨 '+m.place);
-const wwm={w:Object.fromEntries(Object.entries(WX).map(([k,[t,i]])=>[k,[t,ico(i)]])),ex:MEMS.map((m,i)=>({...m,id:'ex'+i,ex:1})),city:MCITY,kr:{...KR,W:KW,H:KH},wd:{W:MW,H:MH,t:VT,b:VB}},noAt='지도에서 자리를 누르거나 아래에서 도시를 고르세요.';
-const mm=(k,s,p,h)=>`<div class="mm" data-k="${k}" style="aspect-ratio:${s}"${h?' hidden':''}>${p}</div>`,opts=(a,b)=>MCITY.map((c,i)=>[c,i]).filter(([c])=>inKr(c[1],c[2])===a).map(([c,i])=>`<option value="${i}">${c[0]}</option>`).join('');
+const wwm={w:Object.fromEntries(Object.entries(WX).map(([k,[t,i]])=>[k,[t,ico(i)]])),ex:MEMS.map((m,i)=>({...m,id:'ex'+i,ex:1})),city:MCITY,kr:{...KRW,W:KWW,H:KH},wd:{W:MW,H:MH,t:VT,b:VB}},noAt='지도에서 자리를 누르거나 아래에서 도시를 고르세요.';
+const mm=(k,s,p,h)=>`<div class="mm" data-k="${k}" style="--ar:${s}"${h?' hidden':''}><div class="mi">${p}</div></div>`,opts=(a,b)=>MCITY.map((c,i)=>[c,i]).filter(([c])=>inKr(c[1],c[2])===a).map(([c,i])=>`<option value="${i}">${c[0]}</option>`).join('');
 pages.memory=page({here:'memory',url:'memory',no:1,title:'날씨의 기억 | 날씨위키',og:'my-og.jpg',desc:'그날의 날씨와 함께 떠오르는 기억을 지도 위에 남겨 봅니다.',js:`<script>window.WWM=${json(wwm)}</script><script src="memory.js"></script>`,
- body:`<div class="wrap mem0"><h1>날씨의 기억</h1><p class="lead">그날의 날씨와 함께 떠오르는 기억을 지도 위에 남겨 보세요.</p>
-<p class="mnote"><b>시험판입니다.</b> 「예시」가 붙은 글은 모양을 보이려고 저희가 지어 넣은 것입니다. 새로 쓴 글은 이 브라우저에만 남고 어디로도 보내지 않아서, 다른 사람에게는 보이지 않습니다.</p>
+ body:`<div class="wrap mem0"><header class="mhd"><div><h1>날씨의 기억</h1><p class="lead">그날의 날씨와 함께 떠오르는 기억을 지도 위에 남겨 보세요.</p></div>
+<p class="mnote"><b>시험판입니다.</b> 「예시」가 붙은 글은 모양을 보이려고 저희가 지어 넣은 것입니다. 새로 쓴 글은 이 브라우저에만 남고 어디로도 보내지 않아서, 다른 사람에게는 보이지 않습니다.</p></header>
 <noscript><p>이 쪽은 자바스크립트를 켜야 쓸 수 있습니다.</p></noscript>
 <div id="mem" hidden><div class="mbar"><div class="view mmt" role="group" aria-label="지도 고르기"><button type="button" value="kr" aria-pressed="true">우리나라</button><button type="button" value="world" aria-pressed="false">세계</button></div><p id="mmc" aria-live="polite"></p></div>
-<div class="mg2"><div class="ml2">${mm('kr',KW+'/'+KH,land('kr',1120,1047))}${mm('world',MW+'/'+(VB-VT),land('world',2160,1097),1)}<div id="mmd" aria-live="polite" hidden></div></div>
-<form id="mmf" autocomplete="off" novalidate><h2>기억 남기기</h2><p id="mma" data-t="${noAt}" aria-live="polite">${noAt}</p>
+<div class="ml2">${mm('kr',KWW+'/'+KH,land('krw',2160,1097))}${mm('world',MW+'/'+(VB-VT),land('world',2160,1097),1)}<div id="mmd" aria-live="polite" hidden></div></div>
+<div class="mg2"><form id="mmf" autocomplete="off" novalidate><div class="fc"><h2>기억 남기기</h2><p id="mma" data-t="${noAt}" aria-live="polite">${noAt}</p>
 <div class="f2"><label>도시로 고르기<select name="city"><option value="">지도에서 고름</option><optgroup label="우리나라">${opts(true)}</optgroup><optgroup label="세계">${opts(false)}</optgroup></select></label><label>장소<input name="place" maxlength="40" placeholder="예: 부산 해운대"></label></div>
-<fieldset><legend>그날의 날씨</legend><div class="wxs">${Object.entries(WX).map(([k,[t,i]])=>`<label><input type="radio" name="w" value="${k}"><span>${ico(i)}${t}</span></label>`).join('')}</div></fieldset>
-<label class="tc">기온(℃)<input name="t" inputmode="text" maxlength="5" placeholder="비워도 됩니다"></label>
+<fieldset><legend>그날의 날씨</legend><div class="wxs">${Object.entries(WX).map(([k,[t,i]])=>`<label><input type="radio" name="w" value="${k}"><span>${ico(i)}${t}</span></label>`).join('')}</div></fieldset></div>
+<div class="fc"><label class="tc">기온(℃)<input name="t" inputmode="text" maxlength="5" placeholder="비워도 됩니다"></label>
 <label>기억<textarea name="text" rows="5" maxlength="500" placeholder="그날 무슨 일이 있었나요"></textarea><small id="mmn">0 / 500</small></label>
-<p id="mme" role="alert"></p><p><button class="btn go" type="submit">기억 남기기</button></p></form>
+<p id="mme" role="alert"></p><p><button class="btn go" type="submit">기억 남기기</button></p></div></form>
 <section class="mgd"><h2>글쓰기 가이드</h2><ul><li>이름, 전화번호, 집 주소처럼 누구인지 알 수 있는 것은 적지 마세요.</li><li>욕설, 차별, 특정한 사람이나 집단을 깎아내리는 말은 쓰지 마세요.</li><li>지도에서 고른 자리는 0.1도(약 10km) 단위로 줄여 남깁니다.</li></ul></section></div>
 <section class="mal"><h2>지도에 있는 기억</h2><div id="mml"></div></section></div></div>`})}
 const GAME=game({L,ico,esc,docs});pages.game=page(GAME);
@@ -271,7 +271,7 @@ pages.about=page({url:'about',here:'about',title:'만드는 방법 | 날씨위�
 // ── 쓰기
 fs.rmSync(OUT,{recursive:true,force:true});fs.mkdirSync(path.join(OUT,'fonts'),{recursive:true});
 for(const[k,h]of Object.entries(pages))fs.writeFileSync(path.join(OUT,k+'.html'),h);
-const use=new Set([...GAME.imgs,'world','map-world','map-world-d','map-kr','map-kr-d','hero','my',...HEROES.map(h=>'home-'+h[0]),...(HOMESKY?SKIES.map(s=>'sky-'+s[0]):[]),...Object.values(CMP).map(c=>c.b),'cmp-catatumbo',...ALL.map(d=>d.img)]);
+const use=new Set([...GAME.imgs,'world','map-world','map-world-d','map-kr','map-kr-d','map-krw','map-krw-d','hero','my',...HEROES.map(h=>'home-'+h[0]),...(HOMESKY?SKIES.map(s=>'sky-'+s[0]):[]),...Object.values(CMP).map(c=>c.b),'cmp-catatumbo',...ALL.map(d=>d.img)]);
 fs.cpSync(path.join(S,'video'),path.join(OUT,'video'),{recursive:true,filter:f=>!OLDV.has(path.basename(f,'.mp4'))});fs.mkdirSync(path.join(OUT,'img'));fs.cpSync(path.join(S,'birth'),path.join(OUT,'birth'),{recursive:true});
 for(const f of fs.readdirSync(path.join(S,'img')))if(use.has(f.replace(/(-(1600|800|og))?\.(webp|jpg)$/,'')))fs.copyFileSync(path.join(S,'img',f),path.join(OUT,'img',f));
 // 보기 설정(ease)은 따로 받지 않게 style.css 와 app.js 뒤에 이어 붙인다

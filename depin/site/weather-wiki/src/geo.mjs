@@ -5,5 +5,7 @@ export function project(lat,lon){const p=lat*Math.PI/180,l=lon*Math.PI/180,q=p*p
   const k=W/(2*Math.PI*0.8707);return[W/2+x*k,H/2-y*k]}
 const kk=KW/((KR.e-KR.w)*Math.cos(36*Math.PI/180));
 export const KH=Math.round((KR.n-KR.s)*kk);
+// 좌우로 넓힌 우리나라 그림(map-krw). 가운데와 축척은 그대로다. 1.84 는 tools/make-map.py 의 WIDE 와 같은 값
+const dw=(KR.e-KR.w)*.42;export const KRW={...KR,w:KR.w-dw,e:KR.e+dw},KWW=KW*1.84;
 export const projectKr=(lat,lon)=>[(lon-KR.w)*Math.cos(36*Math.PI/180)*kk,(KR.n-lat)*kk];
 export const inKr=(lat,lon)=>lat>KR.s&&lat<KR.n&&lon>KR.w&&lon<KR.e;

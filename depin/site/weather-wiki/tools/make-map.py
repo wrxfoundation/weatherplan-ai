@@ -1,5 +1,5 @@
 # 유리 덩어리 지도 만들기(한 번만). 나라 · 시도 구역을 두꺼운 무광 유리 덩어리로 세워 src/img/map-*.webp 를 굽는다.
-#   python tools/make-map.py <폴더> <kr|world> <light|dark> [크기 % 100] [표본 수 48]     (pip install bpy opencv-python-headless numpy pillow)
+#   python tools/make-map.py <폴더> <kr|krw|world> <light|dark> [크기 % 100] [표본 수 48]     (pip install bpy opencv-python-headless numpy pillow)
 # 폴더: c50m.json · c10m.json(world-atlas 2.0.2 의 나라 도형을 [{n:이름,p:다각형들}] 로 푼 것. Natural Earth, 퍼블릭 도메인)
 #       kr_sido.json(korea-drilldown-svg-map 0.1.0 의 시 · 도 도형을 {이름:다각형들} 로 푼 것. 2026-02-01 기준 행정동 경계, MIT. 원자료는 행정안전부 공개자료를 가공한 admdongkor)
 # 바깥 윤곽은 Natural Earth, 시 · 도 사이 금만 뒤의 자료를 쓴다.
@@ -11,6 +11,8 @@ D,NAME,MODE=sys.argv[1:4];PCT=int((sys.argv+['']*9)[4] or 100);SMP=int((sys.argv
 J=lambda f:json.load(open(os.path.join(D,f),encoding='utf8'))
 W0,H0,VT,VB=1000,520,8,516
 KE,KW_,KS,KN,KW=132.2,124.4,32.95,38.85,400
+WIDE=1.84 # krw: 우리나라를 가운데 두고 좌우로 넓힌 그림(기억 쪽). src/geo.mjs 의 KRW 와 같은 값
+if NAME=='krw':d=(KE-KW_)*(WIDE-1)/2;KE+=d;KW_-=d;KW*=WIDE
 def world(ll):
     la,l=np.radians(ll[:,1]),np.radians(ll[:,0]);q=la*la;q2=q*q
     x=l*(.8707-.131979*q+q2*(-.013791+q2*(.003971*q-.001529*q2)));y=la*(1.007226+q*(.015085+q2*(-.044475+.028874*q-.005916*q2)))
@@ -97,7 +99,7 @@ def rings(L,gap,sg):
         hs=[];j=hi[0][i][2]
         while j>=0:
             q=sm(cs[j]);
-            if q is not None and cv2.contourArea(cs[j])>500*SS*SS/(1 if L.shape[1]<6000 else 8):hs.append(q)
+            if q is not None and cv2.contourArea(cs[j])>500*SS*SS/(8 if NAME=='world' else 1):hs.append(q)
             j=hi[0][j][0]
         x,y=c[0,0];out.append((int(L[y,x]),a,[o]+hs))
     return out
@@ -140,11 +142,11 @@ def finish(T,sea,kr):
     k=np.array(sea)/np.median(p.reshape(-1,3),0);im=im*k;d=np.clip(9-(im[...,2]-im[...,0]),0,None);im[...,0]-=d*.75;im[...,1]-=d*.2;im[...,2]+=d*.25
     f=os.path.join(OUT,f"map-{NAME}{'' if MODE=='light' else '-d'}.webp");Image.fromarray(np.clip(im,0,255).round().astype(np.uint8)).save(f,quality=88,method=5);print(f,k.round(2),os.path.getsize(f)//1024,'KB')
 BASE=dict(slant=.84,rough=.34,ior=1.3,trans=.25,nz=2.2,bump=.12,sun=2.2,soft=9,tilt=48,sky=(236,244,250),amb=.58)
-LIGHT=dict(body=(238,246,250),edge=(222,238,246),mid=(120,172,200),foot=(196,226,240),glow=.24,shadow=(178,205,220),far=dict(body=(208,225,234),edge=(196,216,227),mid=(160,190,206)))
+LIGHT=dict(body=(214,230,240),edge=(196,218,232),mid=(104,158,190),foot=(176,212,230),glow=.24,shadow=(178,205,220),far=dict(body=(228,239,246),edge=(214,229,238),mid=(182,206,220)))
 DARK=dict(body=(108,137,152),edge=(150,181,197),mid=(44,72,87),foot=(92,130,149),glow=.1,shadow=(120,140,150),far=dict(body=(44,59,67),edge=(58,76,86),mid=(26,39,46)))
-SEA=dict(light=((201,221,231),(80,96,107)),dark=((23,33,38),(143,157,165))) # style.css 의 --sea 와 --ink-3. 바꾸면 여기도 바꾼다
+SEA=dict(light=((234,244,250),(80,96,107)),dark=((23,33,38),(143,157,165))) # style.css 의 --sea 와 --ink-3. 바꾸면 여기도 바꾼다
 if __name__=='__main__':
-    kr=NAME=='kr';px=1120 if kr else 2160;H=round(KH*px/KW) if kr else round((VB-VT)*px/W0);o={**BASE,**(LIGHT if MODE=='light' else DARK),**(dict(deep=.62,bev=.06,isle=2.9) if kr else dict(deep=.25,bev=.025,isle=4))}
+    kr=NAME!='world';px=1120 if NAME=='kr' else 2160;H=round(KH*px/KW) if kr else round((VB-VT)*px/W0);o={**BASE,**(LIGHT if MODE=='light' else DARK),**(dict(deep=.62,bev=.06,isle=2.9) if kr else dict(deep=.25,bev=.025,isle=4))}
     L=korea_labels(px)[0] if kr else world_labels(px)[0];L=smooth(L,(3.2 if kr else .9)*SS);M=40;L=cv2.copyMakeBorder(L,M*SS,M*SS,M*SS,M*SS,cv2.BORDER_REPLICATE) # 화면 가장자리에서 땅이 잘려 보이지 않게 밖으로 더 늘인다
     # 아주 작은 섬은 기둥처럼 보여서 낮게 세우고, 더 작은 것은 뺀다
     rs=[(l,a/SS**2,[r/SS-M for r in p]) for l,a,p in rings(L,(2.9 if kr else .75)*SS,12 if kr else 5) if a/SS**2>(22 if kr else 7)]
