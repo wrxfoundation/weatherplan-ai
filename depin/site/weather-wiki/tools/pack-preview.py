@@ -37,11 +37,13 @@ for k in range(0,len(gq),N):
     w,h=ims[0].size;sheet=Image.new('RGB',(w,h*len(ims)))
     for i,im in enumerate(ims):
         if im.size!=(w,h):sys.exit('문제 그림의 크기가 다름: '+part[i])
-        sheet.paste(im,(0,h*i));spot[part[i]]=(k//N+1,100*i/max(1,len(ims)-1))
+        sheet.paste(im,(0,h*i));spot[part[i]]=(k//N+1,i,len(ims))
     sheet.save(os.path.join(out,'img',f'gqs-{k//N+1}.webp'),quality=84,method=4)
     for f in part:os.remove(os.path.join(out,'img',f))
 def sheeted(m):
-    n,y=spot[m[1]];return f'<img src="img/gqs-{n}.webp" style="object-position:0 {y:g}%"'
+    # 칸이 그림(3:2)보다 납작해도(휴대폰 16:5.4) 가운데가 보이게 한다
+    n,i,c=spot[m[1]];y=lambda a:100*(i*2/3+(2/3-1/a)/2)/(c*2/3-1/a)
+    return f'<img src="img/gqs-{n}.webp" style="--y:{y(1.5):.3f}%;--ym:{y(16/5.4):.3f}%"'
 
 for r,dirs,files in os.walk(out):
     if 'sim' in dirs and r==out:dirs.remove('sim')
@@ -60,6 +62,8 @@ for r,dirs,files in os.walk(out):
 for f in os.listdir(os.path.join(out,'fonts')):
     if re.fullmatch(r'pretendard-\d+\.woff2',f):os.remove(os.path.join(out,'fonts',f))
 shutil.copyfile(font,os.path.join(out,'fonts','pretendard.woff2'))
+if spot:
+    with open(os.path.join(out,'game.css'),'a',encoding='utf8') as g:g.write('\n.gqa img{object-position:0 var(--y)}@media (max-width:900px){.gqa img{object-position:0 var(--ym)}}\n')
 css=os.path.join(out,'fonts.css');a=open(css,encoding='utf8').read()
 b=re.sub(r"@font-face\s*\{[^}]*fonts/pretendard-\d+\.woff2[^}]*\}\s*",'',a)
 open(css,'w',encoding='utf8').write("@font-face{font-family:'Pretendard Variable';font-style:normal;font-display:swap;font-weight:45 920;src:url(fonts/pretendard.woff2) format('woff2-variations')}\n"+b)
