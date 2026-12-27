@@ -7,10 +7,12 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { siteOrigin } from '../src/data/siteOrigin.js'
+import { NEWS, NEWS_ASOF } from '../src/data/newsFeed.js'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const DIST = join(ROOT, 'dist')
-const ORIGIN = (process.env.VITE_SITE_ORIGIN || 'https://aiagentlabs.co.kr').replace(/\/$/, '')
+const ORIGIN = siteOrigin(process.env.VITE_SITE_ORIGIN)
 
 const { facilities } = JSON.parse(readFileSync(join(ROOT, 'data/dc_centers.json'), 'utf8'))
 const { GLOSSARY } = await import(join(ROOT, 'src/content/glossary.js'))
@@ -61,6 +63,8 @@ function placeJsonLd(f) {
 }
 
 function prerender(relPath, title, desc, jsonLd) {
+  // undefined를 그대로 박으면 깨진 구조화 데이터가 배포된다 — 빌드를 멈춘다
+  if (!jsonLd?.['@type'] && !jsonLd?.['@graph']) throw new Error(`prerender ${relPath}: JSON-LD가 없음`)
   const head = [
     `<link rel="canonical" href="${ORIGIN}${relPath === '/' ? '' : relPath.replace(/\/index$/, '')}" />`,
     `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`,
@@ -152,7 +156,19 @@ prerender(
 )
 
 // 인사이트 프리렌더
-prerender('/news', '데이터센터 뉴스·정책 | AI InfraMap', '국내 데이터센터의 착공·준공, 투자 계획, 전력계통영향평가와 AIDC 특별법 변화를 원문으로 확인해 모은 목록입니다.')
+prerender('/news', '데이터센터 뉴스·정책 | AI InfraMap', '국내 데이터센터의 착공·준공, 투자 계획, 전력계통영향평가와 AIDC 특별법 변화를 원문으로 확인해 모은 목록입니다.', {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: '데이터센터 뉴스·정책',
+  url: `${ORIGIN}/news`,
+  inLanguage: 'ko',
+  dateModified: NEWS_ASOF,
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: NEWS.length,
+    itemListElement: NEWS.map((n, i) => ({ '@type': 'ListItem', position: i + 1, name: n.ko, url: n.url })),
+  },
+})
 prerender('/insights', '인사이트 — AI InfraMap', '데이터센터 입지·전력·민원·기상을 둘러싼 논쟁을 공개 데이터로 정리하는 AI InfraMap 인사이트.', {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',

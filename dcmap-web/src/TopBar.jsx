@@ -4,6 +4,7 @@ import { FACILITIES, STATUS_LABEL, STATUS_LABEL_EN, SIDOS, slugOf } from './data
 import { sidoT, placeT, facilityName, SIDO_EN } from './i18n/places.js'
 import { geocodeAddr } from './data/liveApi.js'
 import { useMapLang, setMapLang } from './i18n/mapLang.js'
+import { siteOrigin } from './data/siteOrigin.js'
 
 // 라우트 → GNB 섹션(색상 톤). 페이지 전체 accent가 섹션 톤을 따른다.
 const SECTION_PREFIX = [
@@ -101,7 +102,7 @@ export default function TopBar() {
 
   // SEO: SPA 내 라우트 전환 시 canonical·og:url 동기화(프리렌더 셸 값이 낡지 않게)
   useEffect(() => {
-    const origin = (import.meta.env.VITE_SITE_ORIGIN || 'https://aiagentlabs.co.kr').replace(/\/$/, '')
+    const origin = siteOrigin(import.meta.env.VITE_SITE_ORIGIN)
     const href = `${origin}${location.pathname === '/' ? '/' : location.pathname}`
     let link = document.head.querySelector('link[rel="canonical"]')
     if (!link) {
