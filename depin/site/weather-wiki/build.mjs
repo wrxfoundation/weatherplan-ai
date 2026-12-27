@@ -60,7 +60,7 @@ ${no?'<meta name="robots" content="noindex">\n':''}${md&&!HTML?`<link rel="alter
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#c6deef" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#1d3446" media="(prefers-color-scheme:dark)">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<script>(function(r,t,p){r.classList.add('js');try{t=localStorage.getItem('ww-theme');p=localStorage.getItem('ww-paper')}catch(e){}if(!t&&matchMedia('(update:slow),(monochrome)').matches)p='ink';if(p==='sepia'||p==='teal'||p==='ink'){r.dataset.paper=p;t='light'}if(t==='dark'||t==='light')r.dataset.theme=t})(document.documentElement)</script>
+<script>(function(r,t,p,b){r.classList.add('js');try{t=localStorage.getItem('ww-theme');p=localStorage.getItem('ww-paper');b=localStorage.getItem('ww-bg')}catch(e){}if(!t&&matchMedia('(update:slow),(monochrome)').matches)p='ink';if(p==='sepia'||p==='teal'||p==='ink'){r.dataset.paper=p;t='light'}if(t==='dark'||t==='light')r.dataset.theme=t;if(b==='mix'||b==='flat'||b==='paper')r.dataset.bg=b})(document.documentElement)</script>
 <link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">${HTML?`<link rel="stylesheet" href="fonts-h.css" media="print" onload="this.media='all'">`:''}
 ${ld?`<script type="application/ld+json">${json(ld)}</script>\n`:''}</head>
 <body class="${cls}" data-here="${here||''}">
