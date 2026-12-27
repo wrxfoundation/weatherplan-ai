@@ -3,8 +3,8 @@ import{ico}from'./icons.mjs';
 const seg=(k,l,o)=>`<div class="ezr"><h3 id="ez-${k}">${l}</h3><div class="sg" role="group" aria-labelledby="ez-${k}" data-k="${k}">${o.map(([v,t])=>`<button type="button" value="${v}" aria-pressed="false">${t}</button>`).join('')}</div></div>`;
 // 견본 색은 각 화면의 바탕(--paper)과 글자(--ink)
 const PAPER=[['light','기본','#fafdfd','#10263a'],['sepia','세피아','#f3ead8','#3a2e20'],['teal','청록','#d9ebe6','#12302e'],['dark','나이트','#101820','#e8f0f6'],['ink','전자책','#fff','#000']];
-// 배경 셋: 견본의 모양은 ease.css 의 .bg0
-const BG=[['mix','색 번짐'],['flat','단색'],['paper','종이 질감']];
+// 배경 넷: 견본의 모양은 ease.css 의 .bg0
+const BG=[['mix','색 번짐'],['flat','단색'],['paper','종이 질감'],['white','흰 종이']];
 const SIZE=[[-1,'작게'],[0,'보통'],[2,'크게'],[4,'아주 크게']];
 const KEYS=[['B','문서 저장'],['+ −','글자 크기'],['/','찾기'],['Esc','닫기, 처음으로']];
 export const gear=`<button class="ib" id="ezb" type="button" aria-label="보기 설정" aria-expanded="false" aria-controls="ez">${ico('gear','gr')}</button>`;
