@@ -106,7 +106,8 @@ const plate=(d,i)=>`<li class="pl" data-s="${d.slug}"><a href="${L(d.slug)}"><sp
 // 첫 화면의 기록 장면(「날씨가 남긴 숫자들」)을 보일지. 12/27 서우: 너무 화려해서 일단 숨김. 기록 쪽의 옆으로 넘기는 장면은 그대로
 const HOMERECS=false;
 const REC='<script src="rec.js"></script>',show=way=>theater({docs,L,ico,fail,vid:k=>fs.existsSync(path.join(S,'video','rec-'+k+'.mp4'))?` data-v="rec-${k}"`:''},way);
-// ── 하늘 바꿔 보기
+// ── 하늘 바꿔 보기. 12/27 서우: 첫 화면에서 뺌. true 로 바꾸면 그림과 함께 다시 나온다
+const HOMESKY=false;
 const skyb=`<section class="blk sky0" id="sky"><div class="wrap"><div class="head"><h2 class="hi">${ico('fog')}하늘을 바꿔 보세요</h2><p>바닷가 마을 하나에 여섯 가지 날씨를 입혔습니다.</p></div><div class="skyf"><img src="img/sky-clear-1600.webp" srcset="img/sky-clear-800.webp 800w, img/sky-clear-1600.webp 1600w" sizes="(max-width:1240px) 100vw, 1180px" width="1600" height="900" alt="${esc(SKIES[0][3])}" loading="lazy" decoding="async"><canvas aria-hidden="true"></canvas><small>상상도</small></div><div class="skyb" role="group" aria-label="날씨 고르기">${SKIES.map(([k,t,i,a],n)=>`<button type="button" value="${k}" data-alt="${esc(a)}" aria-pressed="${!n}">${ico(i==='snow'?'cold':i)}${t}</button>`).join('')}</div><p class="skyh"></p><div class="skyt" aria-live="polite">${SKIES.map(([k,t,,,w,l])=>`<p class="skyp" data-k="${k}"><b>${t}</b> ${esc(w)} <span>${l.filter(has).map(s=>`<a class="wl" href="${L(s)}" data-d="${s}">${esc(docs.get(s).title)}</a>`).join(' ')}</span></p>`).join('')}</div></div></section>`;
 // ── 첫 화면
 const unit=v=>esc(v).replace(/^약 /,'<small>약</small> ').replace(/(mm|km|hPa)$/,'<small>$1</small>');
@@ -127,7 +128,7 @@ ${pano}
 ${mine}
 <section class="blk maps" id="map"><div class="wrap"><div class="head"><h2 class="hi">${ico('pin')}지도에서 찾기</h2><p>점을 누르면 그곳의 이야기가 열립니다.</p></div>${mapWorld}
 <div class="mb">${mapKr}<div class="rl">${Object.entries(REGIONS).map(([k,v])=>[k,v,ALL.filter(d=>d.region===k)]).filter(x=>x[2].length).map(([k,v,l])=>`<div><h3><a href="${docsUrl('r='+k)}">${v}</a> <small>${l.length}</small></h3><p>${l.map(d=>`<a href="${L(d.slug)}">${esc(d.title)}</a>`).join(' ')}</p></div>`).join('')}</div></div></div></section>
-${skyb}
+${HOMESKY?skyb:''}
 ${years}
 <section class="blk idx"><div class="wrap"><div class="head"><h2 class="hi">${ico('grid')}갈래로 찾기</h2></div><div class="cl">${Object.entries(CATS).map(([k,v])=>{const l=ALL.filter(d=>d.cat===k);return l.length?`<div><h3 class="hi">${ico(CATICO[k])}<a href="${docsUrl('c='+k)}">${v}</a> <small>${l.length}</small></h3><p class="cn">${esc(CATNOTE[k])}</p><ul>${l.map(d=>`<li><a href="${L(d.slug)}">${esc(d.title)}</a></li>`).join('')}</ul></div>`:''}).join('')}</div></div></section>`});
 // ── 기록
@@ -216,7 +217,7 @@ pages.about=page({url:'about',here:'about',title:'만드는 방법 | 날씨위�
 // ── 쓰기
 fs.rmSync(OUT,{recursive:true,force:true});fs.mkdirSync(path.join(OUT,'fonts'),{recursive:true});
 for(const[k,h]of Object.entries(pages))fs.writeFileSync(path.join(OUT,k+'.html'),h);
-const use=new Set(['world','home','my',...SKIES.map(s=>'sky-'+s[0]),...Object.values(CMP).map(c=>c.b),'cmp-catatumbo',...ALL.map(d=>d.img)]);
+const use=new Set(['world','home','my',...(HOMESKY?SKIES.map(s=>'sky-'+s[0]):[]),...Object.values(CMP).map(c=>c.b),'cmp-catatumbo',...ALL.map(d=>d.img)]);
 fs.cpSync(path.join(S,'video'),path.join(OUT,'video'),{recursive:true,filter:f=>!OLDV.has(path.basename(f,'.mp4'))});fs.mkdirSync(path.join(OUT,'img'));fs.cpSync(path.join(S,'birth'),path.join(OUT,'birth'),{recursive:true});
 for(const f of fs.readdirSync(path.join(S,'img')))if(use.has(f.replace(/(-(1600|800|og))?\.(webp|jpg)$/,'')))fs.copyFileSync(path.join(S,'img',f),path.join(OUT,'img',f));
 for(const f of['style.css','app.js','my.js','play.js','rec.js','icon.svg'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));

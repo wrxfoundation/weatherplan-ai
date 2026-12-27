@@ -17,7 +17,7 @@
 | 화면 | `build.mjs` · `src/style.css` · `src/app.js` |
 | 장르(이야기의 맛 — 신비 · 공포 · 비극 · 긴박 · 추적 등) | `src/meta.mjs` 에 목록, 문서마다 `genre` 하나나 둘. 실제 재해는 공포가 아니라 비극 · 긴박에 둔다 |
 | 그림 도표(움직이는 원리 그림 31개) | `src/figs.mjs` · 문서에서는 `#fig` 한 줄. 숫자는 출처에 있는 것만 |
-| 기록 장면(더위 · 추위 · 비 · 번개 · 태풍 · 토네이도) | `src/scenes.mjs`(숫자와 글. 문서에 없는 숫자면 빌드가 멈춘다) · `src/rec.js`(움직임) · 배경 영상 `src/video/rec-<장면>.mp4`. 기록 쪽은 옆으로 넘긴다. 첫 화면 것은 12/27 서우가 일단 숨김(`build.mjs` 의 HOMERECS) |
+| 기록 장면(더위 · 추위 · 비 · 번개 · 태풍 · 토네이도) | `src/scenes.mjs`(숫자와 글. 문서에 없는 숫자면 빌드가 멈춘다) · `src/rec.js`(움직임) · 배경 영상 `src/video/rec-<장면>.mp4`. 기록 쪽은 옆으로 넘긴다. 첫 화면 것은 12/27 서우가 일단 숨김(`build.mjs` 의 HOMERECS). 「하늘을 바꿔 보세요」도 첫 화면에서 뺌(HOMESKY) |
 | 첫 화면 그림판 | `src/home.mjs` 의 STARTERS · 넘겨 보기(PC 는 입체, 휴대폰은 옆으로 미는 목록) · 격자로 보기. 움직임은 `src/app.js` |
 | 첫 화면 머리 영상 | `src/video/home.mp4` · `home-s.mp4` · 멈춘 그림 `src/img/home-1600.webp` · `-800`. 영상 첫 칸과 그림이 같아야 켜질 때 튀지 않는다 |
 | 만지는 요소(앞뒤 견주기 · 직접 해 보기) | `src/play.mjs` · `src/play.js` · 문서에서는 `#cmp` · `#lab`(문법은 `WRITING.md`) |
