@@ -346,6 +346,7 @@ async function transHandler(req, res) {
     const renewList = normSubst(renew?.dlt_resultList, year)
     const anySupply = supply154.length + supply23.length
     if (req.query.debug) {
+      res.setHeader('Cache-Control', 'no-store') // 진단용 — 옛 실패가 남지 않게
       res.status(200).json({ available: anySupply > 0, codeBase: { sidoCode, siggCode, emdCode }, errs, raw: { sup154, sup23, renew } })
       return
     }
