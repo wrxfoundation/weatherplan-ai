@@ -61,7 +61,7 @@ ${no?'<meta name="robots" content="noindex">\n':''}${md&&!HTML?`<link rel="alter
 <meta name="theme-color" content="#c6deef" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#1d3446" media="(prefers-color-scheme:dark)">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>(function(r,t,p){r.classList.add('js');try{t=localStorage.getItem('ww-theme');p=localStorage.getItem('ww-paper')}catch(e){}if(!t&&matchMedia('(update:slow),(monochrome)').matches)p='ink';if(p==='sepia'||p==='teal'||p==='ink'){r.dataset.paper=p;t='light'}if(t==='dark'||t==='light')r.dataset.theme=t})(document.documentElement)</script>
-<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">${HTML?`<link rel="stylesheet" href="fonts-h.css" media="print" onload="this.media='all'">`:''}
 ${ld?`<script type="application/ld+json">${json(ld)}</script>\n`:''}</head>
 <body class="${cls}" data-here="${here||''}">
 <a class="skip" href="#main">본문으로 가기</a>
@@ -295,13 +295,15 @@ fs.writeFileSync(path.join(OUT,'data.js'),'window.WW='+json({cats:CATS,regs:REGI
 fs.writeFileSync(path.join(OUT,'text.js'),'window.WWT='+json(Object.fromEntries(ALL.map(d=>[d.slug,[d.lead,...d.facts.flat(),R[d.slug].plain].join('\n')])))+';\n');
 // 글꼴: 공식 배포본의 조각 파일을 고치지 않고, 화면에 나오는 글자가 든 조각만 골라 싣는다
 const text=Object.values(pages).join('')+fs.readFileSync(path.join(OUT,'app.js'),'utf8')+fs.readFileSync(path.join(S,'my.js'),'utf8')+fs.readFileSync(path.join(S,'play.js'),'utf8')+fs.readFileSync(path.join(S,'rec.js'),'utf8')+fs.readFileSync(path.join(S,'memory.js'),'utf8')+fs.readFileSync(path.join(S,'game.js'),'utf8')+fs.readFileSync(path.join(OUT,'data.js'),'utf8')+['index.html',...fs.readdirSync(path.join(S,'sim/js'),{recursive:true}).filter(f=>f.endsWith('.js')).map(f=>'js/'+f)].map(f=>fs.readFileSync(path.join(S,'sim',f),'utf8')).join(''),cps=[...new Set([...text].map(c=>c.codePointAt(0)))];
-let css='',nf=0;
+// 아티팩트 미리보기는 파일을 512개까지만 받는다. 그래서 미리보기 판에서만 하멜릿 조각 일흔 개를 CSS 하나(fonts-h.css)에 담아 뒤늦게 붙인다
+let css='',cssH='',nf=0;
 for(const f of['pretendard','hahmlet'])for(const b of fs.readFileSync(path.join(S,'fonts',f,'source.css'),'utf8').match(/@font-face\s*{[^}]*}/g)){
  const rg=b.match(/unicode-range:\s*([^;]+);/)[1].split(',').map(r=>{const[a,z]=r.trim().slice(2).split('-');return[parseInt(a,16),parseInt(z||a,16)]});
  if(!cps.some(c=>rg.some(([a,z])=>c>=a&&c<=z)))continue;
  const file=b.match(/url\(([^)]+)\)/)[1].split('/').pop(),to=`${f}-${file.replace(/^.*?subset\.|^hahmlet-/,'')}`;
+ if(HTML&&f==='hahmlet'){nf++;cssH+=b.replace(/url\([^)]+\)/,`url(data:font/woff2;base64,${fs.readFileSync(path.join(S,'fonts',f,file)).toString('base64')})`)+'\n';continue}
  fs.copyFileSync(path.join(S,'fonts',f,file),path.join(OUT,'fonts',to));nf++;css+=b.replace(/url\([^)]+\)/,`url(fonts/${to})`)+'\n'}
-fs.writeFileSync(path.join(OUT,'fonts.css'),css);
+fs.writeFileSync(path.join(OUT,'fonts.css'),css);if(HTML)fs.writeFileSync(path.join(OUT,'fonts-h.css'),cssH);
 for(const f of['pretendard','hahmlet'])fs.copyFileSync(path.join(S,'fonts',f,'LICENSE.txt'),path.join(OUT,'fonts',`LICENSE-${f}.txt`));
 if(!HTML){
  fs.writeFileSync(path.join(OUT,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['','records','docs','calendar','my','game','sim','numbers',...ALL.map(d=>d.slug),'about'].map(u=>`<url><loc>${site}/${u}</loc><lastmod>${docs.get(u)?.checked||CHECKED}</lastmod></url>`).join('\n')}\n</urlset>\n`);
