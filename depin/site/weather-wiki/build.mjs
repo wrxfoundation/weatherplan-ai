@@ -62,7 +62,7 @@ ${ld?`<script type="application/ld+json">${json(ld)}</script>\n`:''}</head>
 <nav aria-label="주 메뉴"><a class="w" href="${HOME}#map">${ico('pin')}지도</a><a href="${L('records')}"${here==='records'?' aria-current="page"':''}>${ico('medal')}기록</a><a href="${L('calendar')}"${here==='calendar'?' aria-current="page"':''}>${ico('cal')}달력</a><a href="${L('docs')}"${here==='docs'?' aria-current="page"':''}>${ico('doc')}문서</a><a href="${L('my')}"${here==='my'?' aria-current="page"':''}>${ico('me')}나</a></nav>
 <a class="ib" href="${L('docs')}" data-find aria-label="문서 찾기">${I.q}</a><button class="ib" id="theme" type="button" aria-label="밝은 화면과 어두운 화면 바꾸기">${I.sun}${I.moon}</button></div></header>
 <main id="main">${body}</main>
-<footer><div class="wrap"><p>글은 AI의 도움으로 초안을 쓰고 출처와 대조했습니다. 그림과 영상은 생성형 AI로 만든 상상도이며 실제 현장 사진이 아닙니다.</p><p><a href="${L('about')}">만드는 방법</a>${contact?` · <a href="mailto:${esc(contact)}">정정 요청</a>`:''}</p></div></footer>
+<footer><div class="wrap"><p><a href="${L('about')}">만드는 방법</a>${contact?` · <a href="mailto:${esc(contact)}">정정 요청</a>`:''}</p></div></footer>
 <dialog class="find" aria-label="문서 찾기"><div class="fq">${I.q}<input type="search" placeholder="낱말이나 초성으로 찾기" autocomplete="off" aria-label="찾을 말"><button class="ib" type="button" data-close aria-label="닫기">${I.x}</button></div><div class="fr" aria-live="polite"></div></dialog>
 <div class="pop" hidden></div>
 <div class="toast" role="status" aria-live="polite"></div>
