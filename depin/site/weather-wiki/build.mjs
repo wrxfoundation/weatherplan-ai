@@ -66,7 +66,7 @@ ${ld?`<script type="application/ld+json">${json(ld)}</script>\n`:''}</head>
 <body class="${cls}" data-here="${here||''}">
 <a class="skip" href="#main">본문으로 가기</a>
 <header class="top"><div class="wrap"><a class="logo" href="${HOME}">날씨위키<span lang="en">Weather WIKI</span></a>
-<nav aria-label="주 메뉴"><a class="w" href="${HOME}#map">${ico('pin')}지도</a><a href="${L('records')}"${here==='records'?' aria-current="page"':''}>${ico('medal')}기록</a><a href="${L('calendar')}"${here==='calendar'?' aria-current="page"':''}>${ico('cal')}달력</a><a href="${L('game')}"${here==='game'?' aria-current="page"':''}>${ico('bars')}예측</a><a href="${SIMU()}">${ico('quake')}체험</a><a href="${L('memory')}"${here==='memory'?' aria-current="page"':''}>${ico('talk')}기억</a><a href="${L('docs')}"${here==='docs'?' aria-current="page"':''}>${ico('doc')}문서</a><a href="${L('my')}"${here==='my'?' aria-current="page"':''}>${ico('me')}나</a></nav>
+<nav aria-label="주 메뉴"><a href="${L('topics')}"${here==='topics'?' aria-current="page"':''}>${ico('grid')}갈래</a><a class="w" href="${HOME}#map">${ico('pin')}지도</a><a href="${L('records')}"${here==='records'?' aria-current="page"':''}>${ico('medal')}기록</a><a href="${L('calendar')}"${here==='calendar'?' aria-current="page"':''}>${ico('cal')}달력</a><a href="${L('game')}"${here==='game'?' aria-current="page"':''}>${ico('bars')}예측</a><a href="${SIMU()}">${ico('quake')}체험</a><a href="${L('memory')}"${here==='memory'?' aria-current="page"':''}>${ico('talk')}기억</a><a class="nm" href="${L('docs')}"${here==='docs'?' aria-current="page"':''}>${ico('doc')}문서</a><a href="${L('my')}"${here==='my'?' aria-current="page"':''}>${ico('me')}나</a></nav>
 <a class="ib" href="${L('docs')}" data-find aria-label="문서 찾기">${I.q}</a>${gear}</div></header>
 ${panel(cls==='dp'?here:'',I,L('my'))}
 <main id="main">${body}</main>
@@ -167,6 +167,12 @@ ${mine}
 ${HOMESKY?skyb:''}
 ${years}
 <section class="blk idx"><div class="wrap"><div class="head"><h2 class="hi">${ico('grid')}갈래로 찾기</h2></div>${byCat}</div></section>`});
+// ── 갈래: 나누는 법 넷(갈래 · 장르와 작품 · 지역 · 태그)을 한 쪽에 모은다
+pages.topics=page({here:'topics',url:'topics',title:'갈래로 찾기 | 날씨위키',og:'world-og.jpg',desc:`날씨위키의 문서 ${ALL.length}개를 갈래, 장르, 지역, 태그로 나누어 보여 줍니다.`,
+ body:`<section class="blk idx tpc"><div class="wrap"><div class="head"><h1>갈래로 찾기</h1><p>칸이 클수록 글이 많습니다. 누르면 그 갈래의 글이 모입니다.</p></div>${byCat}<p class="all0"><a class="btn line" href="${L('docs')}">${ico('doc')}문서 ${ALL.length}개 모두 보기</a></p></div></section>
+${shelf}
+<section class="blk maps"><div class="wrap"><div class="head"><h2 class="hi">${ico('pin')}지역으로 찾기</h2><p><a class="wl" href="${HOME}#map">지도에서 찾기</a></p></div>${treemap(Object.entries(REGIONS).map(([k,v])=>({t:v,h:docsUrl('r='+k),d:ALL.filter(d=>d.region===k)})),[1120,380],[350,640],'지역별 문서')}</div></section>
+<section class="blk"><div class="wrap"><div class="head"><h2 class="hi">${ico('list')}태그로 찾기</h2><p>종류별로 모았습니다. 누르면 그 태그가 달린 글이 모입니다.</p></div>${tagMap}</div></section>`});
 // ── 기록
 const recs=[['세계',WORLD],['한국',KOREA]].flatMap(([scope,l])=>l.filter(r=>has(r.slug)).map(r=>({scope,...r,d:docs.get(r.slug)})));
 pages.records=page({here:'records',url:'records',title:'세계와 한국의 날씨 기록 | 날씨위키',og:'world-og.jpg',desc:'가장 높은 기온과 낮은 기온, 가장 많은 비, 가장 긴 번개까지. 세계와 한국의 날씨 기록을 값, 장소, 날짜, 출처와 함께 정리했습니다.',
@@ -281,9 +287,9 @@ pages.about=page({url:'about',here:'about',title:'만드는 방법 | 날씨위�
 // ── 쓰기
 fs.rmSync(OUT,{recursive:true,force:true});fs.mkdirSync(path.join(OUT,'fonts'),{recursive:true});
 for(const[k,h]of Object.entries(pages))fs.writeFileSync(path.join(OUT,k+'.html'),h);
-const use=new Set([...GAME.imgs,'sim','world','map-world','map-world-d','map-kr','map-kr-d','map-krw','map-krw-d','hero','my',...HEROES.map(h=>'home-'+h[0]),...(HOMESKY?SKIES.map(s=>'sky-'+s[0]):[]),...Object.values(CMP).map(c=>c.b),'cmp-catatumbo',...ALL.map(d=>d.img)]);
+const use=new Set([...GAME.imgs,'bg','bg-d','sim','world','map-world','map-world-d','map-kr','map-kr-d','map-krw','map-krw-d','hero','my',...HEROES.map(h=>'home-'+h[0]),...(HOMESKY?SKIES.map(s=>'sky-'+s[0]):[]),...Object.values(CMP).map(c=>c.b),'cmp-catatumbo',...ALL.map(d=>d.img)]);
 fs.cpSync(path.join(S,'video'),path.join(OUT,'video'),{recursive:true,filter:f=>!OLDV.has(path.basename(f,'.mp4'))});fs.mkdirSync(path.join(OUT,'img'));fs.cpSync(path.join(S,'birth'),path.join(OUT,'birth'),{recursive:true});
-for(const f of fs.readdirSync(path.join(S,'img')))if(use.has(f.replace(/(-(1600|800|og))?\.(webp|jpg)$/,'')))fs.copyFileSync(path.join(S,'img',f),path.join(OUT,'img',f));
+for(const f of fs.readdirSync(path.join(S,'img')))if(use.has(f.replace(/(-(1600|800|og))?\.(webp|jpg)$/,'')))fs.copyFileSync(path.join(S,'img',f),path.join(OUT,'img',f));fs.copyFileSync(path.join(S,'img/bg-g.png'),path.join(OUT,'img/bg-g.png'));
 // 보기 설정(ease)과 휴대폰 읽기(read-m)는 따로 받지 않게 style.css 와 app.js 뒤에 이어 붙인다
 for(const[f,...g]of[['style.css','ease.css','read-m.css'],['app.js','ease.js']])fs.writeFileSync(path.join(OUT,f),[f,...g].map(x=>fs.readFileSync(path.join(S,x),'utf8')).join('\n'));
 for(const f of['my.js','play.js','rec.js','memory.js','game.js','game.css','icon.svg'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));
@@ -306,7 +312,7 @@ for(const f of['pretendard','hahmlet'])for(const b of fs.readFileSync(path.join(
 fs.writeFileSync(path.join(OUT,'fonts.css'),css);if(HTML)fs.writeFileSync(path.join(OUT,'fonts-h.css'),cssH);
 for(const f of['pretendard','hahmlet'])fs.copyFileSync(path.join(S,'fonts',f,'LICENSE.txt'),path.join(OUT,'fonts',`LICENSE-${f}.txt`));
 if(!HTML){
- fs.writeFileSync(path.join(OUT,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['','records','docs','calendar','my','game','sim','numbers',...ALL.map(d=>d.slug),'about'].map(u=>`<url><loc>${site}/${u}</loc><lastmod>${docs.get(u)?.checked||CHECKED}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+ fs.writeFileSync(path.join(OUT,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['','topics','records','docs','calendar','my','game','sim','numbers',...ALL.map(d=>d.slug),'about'].map(u=>`<url><loc>${site}/${u}</loc><lastmod>${docs.get(u)?.checked||CHECKED}</lastmod></url>`).join('\n')}\n</urlset>\n`);
  fs.writeFileSync(path.join(OUT,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
  // AI와 프로그램이 가져가는 판
  const O={docs,site,cats:CATS,regions:REGIONS,genres:GENRES},md=ALL.map(d=>[d.slug,toMd(d,O)]);for(const[k,t]of md)fs.writeFileSync(path.join(OUT,k+'.md'),t);

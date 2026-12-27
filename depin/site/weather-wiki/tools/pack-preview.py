@@ -61,6 +61,12 @@ for r,dirs,files in os.walk(out):
 for f in os.listdir(os.path.join(out,'fonts')):
     if re.fullmatch(r'pretendard-\d+\.woff2',f):os.remove(os.path.join(out,'fonts',f))
 shutil.copyfile(font,os.path.join(out,'fonts','pretendard.woff2'))
+# 쪽 바탕 그림 셋은 작으니 CSS 안으로
+css=os.path.join(out,'style.css');b=open(css,encoding='utf8').read()
+for f,t in(('bg.webp','webp'),('bg-d.webp','webp'),('bg-g.png','png')):
+    q=os.path.join(out,'img',f)
+    if os.path.exists(q):b=b.replace('url(img/'+f+')','url(data:image/'+t+';base64,'+base64.b64encode(open(q,'rb').read()).decode()+')');os.remove(q)
+open(css,'w',encoding='utf8').write(b)
 # 한두 쪽 그림은 HTML 안으로. 스크립트나 CSS 가 이름을 부르는 그림은 그대로 둔다
 top=[f for f in os.listdir(out) if f.endswith(('.html','.js','.css'))]
 txt={f:open(os.path.join(out,f),encoding='utf8').read() for f in top};was=dict(txt)
