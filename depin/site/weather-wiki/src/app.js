@@ -168,14 +168,13 @@ var mh=$('#mine h2 a');if(mh)try{var mr=JSON.parse(store.get('ww-myr')||'null');
 
 /* motion: 화면 아래에 있는 것만 감췄다가 들어올 때 한 번 움직인다. 자바스크립트가 없거나 움직임 줄이기면 처음부터 다 보인다 */
 var move=!matchMedia('(prefers-reduced-motion:reduce)').matches&&!matchMedia('(update:slow)').matches&&R.dataset.paper!=='ink'&&'IntersectionObserver'in window&&!!D.body.animate,io;
-var MO='.head,.fg,.bars,.tl,.tr,.yg,.mp,.it,.gc,.mt,.big,.tx>.sec>h2,.tx blockquote,.tx .tw,.tq,.rt tr,.cl>div,.rl>div,.cal section,.nums,.bd,.wxc,.rw h3';
-function split(h){if(h.dataset.sp||h.children.length&&!h.matches('.hi,.tq'))return;h.dataset.sp=1;var i=0;[].slice.call(h.childNodes).forEach(function(n){if(n.nodeType!==3)return;var f=D.createDocumentFragment();n.data.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){f.appendChild(D.createTextNode(' '));return}var s=el('span','wd',w);s.style.setProperty('--i',i++);f.appendChild(s)});h.replaceChild(f,n)})}
+var MO='.fg,.bars,.tl,.tr,.yg,.mp,.big,.bd'; // 값이 자라는 그림에만. 글과 사진은 그대로 있다
 function count(e){var t=e.firstChild;if(!t||t.nodeType!==3)return;var full=t.data,m=full.match(/^(\D*)([\d,]+)(\.\d+)?$/);if(!m)return;var dp=m[3]?m[3].length-1:0,v=+(m[2].replace(/,/g,'')+(m[3]||'')),t0=null;e.setAttribute('aria-label',e.textContent);
   requestAnimationFrame(function f(n){t0=t0||n;var k=Math.min(1,(n-t0)/1100),x=v*(1-Math.pow(1-k,4));if(k<1){t.data=m[1]+(m[2].indexOf(',')>0?Number(x.toFixed(dp)).toLocaleString('ko-KR'):x.toFixed(dp));requestAnimationFrame(f)}else{t.data=full;e.removeAttribute('aria-label')}})}
 function done(e){e.classList.remove('rv','in')}
 function anim(root){if(!move)return;if(!io)io=new IntersectionObserver(function(l){l.forEach(function(x){if(!x.isIntersecting)return;var e=x.target;io.unobserve(e);e.classList.add('in');if(e.matches('.big'))count(e);setTimeout(function(){done(e)},e.matches('.fg,.yg,.mp')?6500:3200)})},{rootMargin:'0px 0px -9% 0px'});
-  var fold=innerHeight*.96;$$(MO,root).forEach(function(e){if(e.getBoundingClientRect().top<fold&&root===D)return;if(e.matches('.wx'))return;var h=e.matches('.head')?$('h2',e):e.matches('.tq')?e:null;if(h)split(h);e.classList.add('rv');io.observe(e)});
-  $$('.grid,.gs',root).forEach(function(g){[].forEach.call(g.children,function(c,i){c.style.setProperty('--d',(i%5)*.07+'s')})});$$('.mp .pin,.yp',root).forEach(function(p,i){p.style.setProperty('--d',(i*.022).toFixed(2)+'s')});$$('.tl li,.bars .br',root).forEach(function(p){p.style.setProperty('--d',[].indexOf.call(p.parentNode.children,p)*.12+'s')})}
+  var fold=innerHeight*.96;$$(MO,root).forEach(function(e){if(e.getBoundingClientRect().top<fold&&root===D)return;e.classList.add('rv');io.observe(e)});
+  $$('.mp .pin,.yp',root).forEach(function(p,i){p.style.setProperty('--d',(i*.022).toFixed(2)+'s')});$$('.tl li,.bars .br',root).forEach(function(p){p.style.setProperty('--d',[].indexOf.call(p.parentNode.children,p)*.12+'s')})}
 addEventListener('beforeprint',function(){$$('.rv').forEach(done)});
 window.WWU={$:$,$$:$$,el:el,store:store,by:by,toast:toast,anim:anim,jo:function(w,a,b){var c=w.charCodeAt(w.length-1);return w+((c-0xac00)%28?a:b)}};
 anim(D);
