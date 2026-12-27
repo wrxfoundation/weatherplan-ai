@@ -120,18 +120,27 @@ var cal=$('.cal');if(cal){var sec=$('[data-m="'+M+'"]',cal);sec.classList.add('c
   var tn=$('#tonow');if(tn&&$('#now')){tn.textContent='오늘 '+M+'월 '+Dd+'일로 가기';tn.hidden=false}}
 
 // 태그 지도: 고른 태그와 가까운 태그를 선으로 잇는다. pick(태그 또는 '')은 쪽마다 할 일
-function tagMap(box,pick){var as=$$('a',box),sv=$('svg',box),cur='';
-  function draw(t){sv.textContent='';as.forEach(function(a){a.classList.remove('on','nr')});box.classList.toggle('sel',!!t);var a=as.filter(function(x){return x.dataset.t===t})[0];if(!a)return;a.classList.add('on');
-    a.dataset.n.split(' ').forEach(function(i){var b=as[i];if(!b||!b.offsetWidth)return;b.classList.add('nr');var l=D.createElementNS('http://www.w3.org/2000/svg','line'),W0=box.clientWidth,H0=box.clientHeight;l.setAttribute('x1',a.offsetLeft/W0*100);l.setAttribute('y1',a.offsetTop/H0*100);l.setAttribute('x2',b.offsetLeft/W0*100);l.setAttribute('y2',b.offsetTop/H0*100);sv.appendChild(l)})}
+function tagMap(box,pick){var as=$$('a',box),cur='';
+  function draw(t){as.forEach(function(a){a.classList.remove('on','nr')});box.classList.toggle('sel',!!t);var a=as.filter(function(x){return x.dataset.t===t})[0];if(!a)return;a.classList.add('on');a.dataset.n.split(' ').forEach(function(i){if(i&&as[i])as[i].classList.add('nr')})}
   function set(t){cur=t;as.forEach(function(a){a.dataset.t===t?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});draw(t)}
   as.forEach(function(a){a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();pick(cur===a.dataset.t?'':a.dataset.t)});
     a.addEventListener('mouseenter',function(){draw(a.dataset.t)});a.addEventListener('focus',function(){draw(a.dataset.t)})});
-  box.addEventListener('mouseleave',function(){draw(cur)});box.addEventListener('focusout',function(){draw(cur)});addEventListener('resize',function(){draw(cur)});return set}
+  box.addEventListener('mouseleave',function(){draw(cur)});box.addEventListener('focusout',function(){draw(cur)});return set}
 function tagNote(tg,t,msg,clear,more){tg.hidden=!t;tg.textContent='';if(!t)return;tg.appendChild(D.createTextNode(msg));var b=el('button','','모두 보기');b.type='button';b.onclick=clear;tg.appendChild(b);if(more){var a=el('a','',more[0]);a.href=more[1];tg.appendChild(a)}}
 
 /* calendar: topics */
 if(cal){var cset=tagMap($('.ctg .tg0'),function cpick(t){cset(t);var k=0;$$('section',cal).forEach(function(s){var m=0;$$('li[data-s]',s).forEach(function(li){var ok=!t||by[li.dataset.s].g.indexOf(t)>=0;li.hidden=!ok;if(ok)m++});$$('.nowl',s).forEach(function(x){x.parentNode.hidden=!!t});s.hidden=!!t&&!m;k+=m});
     var all=W.items.filter(function(x){return x.g.indexOf(t)>=0}).length,ln=$('.ctg [data-t="'+(window.CSS&&CSS.escape?CSS.escape(t):t)+'"]');tagNote($('.ctg .tagon'),t,k?'「'+t+'」 이야기가 있는 날 '+k+'번. ':'「'+t+'」 글에는 날짜가 적힌 이야기가 없습니다. ',function(){cpick('')},t&&ln?['문서 '+all+'편 보기',ln.href]:null)})}
+
+/* 그림 위 유리 글판: 브라우저의 뒤 흐림(backdrop-filter)은 판이 화면 끝에 걸릴 때마다 다시 셈해 색이 튄다. 판 뒤의 그림을 한 번만 흐려 바탕으로 굳혀 둔다 */
+(function(){if(R.dataset.paper||!window.ResizeObserver)return;
+  function box(im){var a=im.getBoundingClientRect(),w=im.naturalWidth,h=im.naturalHeight,k=Math.max(a.width/w,a.height/h),p=getComputedStyle(im).objectPosition.split(' ').map(function(v){return parseFloat(v)/100});return[a.left+(a.width-w*k)*p[0],a.top+(a.height-h*k)*p[1],w*k,h*k]}
+  function frost(p,im){if(!im.complete||!im.naturalWidth||!p.offsetWidth)return;var r=p.getBoundingClientRect(),b=box(im),q=14,m=2,w=Math.max(4,Math.round(r.width/q)),h=Math.max(3,Math.round(r.height/q)),c=D.createElement('canvas'),x=c.getContext('2d'),d=D.createElement('canvas'),y=d.getContext('2d'),fx=w/r.width,fy=h/r.height;
+    c.width=w+m*2;c.height=h+m*2;d.width=w*4;d.height=h*4;x.imageSmoothingQuality=y.imageSmoothingQuality='high';
+    try{x.drawImage(im,(b[0]-r.left)*fx+m,(b[1]-r.top)*fy+m,b[2]*fx,b[3]*fy);for(var i=0;i<3;i++){x.globalAlpha=.25;[[1,0],[-1,0],[0,1],[0,-1]].forEach(function(o){x.drawImage(c,o[0],o[1])})}
+      y.drawImage(c,m,m,w,h,0,0,d.width,d.height);p.style.setProperty('--fr','url('+d.toDataURL('image/jpeg',.9)+')');p.classList.add('frz')}catch(e){}}
+  var ps=$$('.cband .wrap,.kp,.gk').map(function(p){var b=p.closest('.cband,.pic,.simb a'),im=b&&$('img',b);return im?[p,im]:0}).filter(Boolean),t,ro=new ResizeObserver(function(){clearTimeout(t);t=setTimeout(function(){ps.forEach(function(a){frost(a[0],a[1])})},60)});
+  ps.forEach(function(a){ro.observe(a[0]);a[1].addEventListener('load',function(){frost(a[0],a[1])});frost(a[0],a[1])})})();
 
 /* treemap: 다 들어가지 않는 제목은 초점도 받지 않게 감춘다 */
 (function(){var us=$$('.tm0 ul');if(!us.length)return;function fit(){us.forEach(function(u){var w=u.clientWidth,h=u.clientHeight,n=0;[].forEach.call(u.children,function(l){var x=h<33||l.offsetLeft-u.offsetLeft>=w-4||l.offsetTop-u.offsetTop+l.offsetHeight>h+3;l.style.visibility=x?'hidden':'';if(!x)n++});u.classList.toggle('no',!n)})}fit();addEventListener('resize',fit);D.fonts&&D.fonts.ready.then(fit)})();

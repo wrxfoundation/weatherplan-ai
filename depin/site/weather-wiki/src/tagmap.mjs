@@ -1,7 +1,14 @@
-// 태그 지도: 글 두 편 이상에 달린 태그를 뜻이 가까운 것끼리 모아 놓는다.
-// 가까운 정도 = 같은 글에 함께 달린 횟수 + 그 태그가 달린 글들의 낱말이 닮은 정도. 자리는 빌드할 때 한 번 셈하므로 늘 같다
+// 태그 지도: 글 두 편 이상에 달린 태그를 종류별 칸으로 나누고, 뜻이 가까운 태그끼리 이어 둔다(고르면 닮은 태그에 색이 들어온다).
+// 가까운 정도 = 같은 글에 함께 달린 횟수 + 그 태그가 달린 글들의 낱말이 닮은 정도
 const ERA=/^\d+(년대|세기)$/; // 연대는 「연도로 찾기」가 맡는다
 const plain=s=>s.replace(/\[\[([^\]|]*\|)?([^\]]*)\]\]/g,'$2').replace(/\[\d+\]|[^가-힣A-Za-z0-9 ]/g,' ');
+// 칸 나누기: 위에서부터 맞춰 보고, 어디에도 없으면 「그 밖에」로 간다. 새 태그가 거기 모이면 알맞은 줄에 낱말을 더한다
+const G=[['하늘과 철',/^(비|눈|바람|구름|안개|번개|천둥|뇌우|우박|서리|이슬|얼음|무지개|오로라|노을|장마|몬순|플라스마|빛|착시|신기루|봄|여름|가을|겨울|열대야|제트기류|엘니뇨|대기광학|계절풍)$/,'cloud'],
+['재해',/태풍|허리케인|사이클론|토네이도|가뭄|폭풍|한파|폭염|호우|홍수|산불|산사태|눈사태|화산|해일|쓰나미|폭설|기근|스모그|오염|난파|재해|재난|강풍/,'warn'],
+['기록과 관측',/기온|강수|강우|풍속|기압|습도|관측|예보|기록|기상|레이더|위성|측정|발명|통계|단위/,'gauge'],
+['작품',/소설|영화|드라마|희곡|시$|노래|음악|그림|동화|신화|전설|애니|만화|특수효과|셰익스피어/,'film'],
+['곳',/^(미국|영국|일본|중국|인도|한국|서울|프랑스|독일|러시아|호주|캐나다|이탈리아|스위스|칠레|브라질|멕시코|필리핀|방글라데시|유럽|아시아|아프리카|남극|북극|제주|부산|강릉|대구|강원|런던|바다|산|강|섬|호수|사막|화성|동해|대서양|태평양|버뮤다)$|도시|바다$/,'pin'],
+['때와 삶',/고려|조선|신라|백제|고구려|강점기|세계대전|전쟁|시대|항공|비행|음식|농사|풍습|명절|축제|놀이|시장|장사|과학사|옷|집|배$/,'bowl']];
 export function tagmap(docs,max=44){
   const by=new Map();for(const d of docs)for(const t of d.tags)if(!ERA.test(t))by.set(t,[...(by.get(t)||[]),d]);
   const T=[...by].filter(x=>x[1].length>1).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0],'ko')).slice(0,max);
@@ -11,14 +18,8 @@ export function tagmap(docs,max=44){
   const n=T.length,S=T.map(()=>new Array(n).fill(0));
   for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const co=T[i][1].filter(d=>T[j][1].includes(d)).length;let dot=0;for(const[k,v]of vec[i][0])dot+=v*(vec[j][0].get(k)||0);const cos=dot/(vec[i][1]*vec[j][1]);S[i][j]=S[j][i]=co/Math.sqrt(T[i][1].length*T[j][1].length)+Math.max(0,cos-.12)*.8}
   const near=T.map((_,i)=>S[i].map((s,j)=>[s,j]).filter(x=>x[0]>.16).sort((a,b)=>b[0]-a[0]).slice(0,6).map(x=>x[1]));
-  const top=Math.max(9,T[0]?.[1].length||0),size=c=>15+13*Math.sqrt((c-2)/(top-2)),wide=(t,f)=>[...t].reduce((w,c)=>w+(/[가-힣]/.test(c)?.9:c===' '?.27:.6),0)*f;
-  // 잇는 힘으로 당기고, 글자 상자가 겹치면 밀어낸다
-  function place(W,H,k,row,f0){const m=Math.min(k,n),b=T.slice(0,m).map(([t,l])=>{const f=size(l.length)*f0;return{w:wide(t,f)+24,h:Math.max(row,f*1.5),f}}),p=b.map((_,i)=>{const a=i*2.399963,r=Math.sqrt((i+.5)/m);return[W/2+Math.cos(a)*r*W*.42,H/2+Math.sin(a)*r*H*.42]});
-    for(let s=0;s<900;s++){const c=Math.max(.02,1-s/600);for(let i=0;i<m;i++)for(let j=i+1;j<m;j++){const dx=p[j][0]-p[i][0],dy=(p[j][1]-p[i][1])*W/H,L=Math.hypot(dx,dy)||1,want=W*(.5-.44*Math.min(1,S[i][j]*1.6)),g=(L-want)/L*c*(S[i][j]>.16?.05*Math.min(1,S[i][j]*2):L<want?.012:0);p[i][0]+=dx*g;p[j][0]-=dx*g;p[i][1]+=dy*g*H/W;p[j][1]-=dy*g*H/W}
-      for(let r=0;r<6;r++)for(let i=0;i<m;i++){for(let j=i+1;j<m;j++){const ox=(b[i].w+b[j].w)/2-Math.abs(p[j][0]-p[i][0]),oy=(b[i].h+b[j].h)/2-Math.abs(p[j][1]-p[i][1]);if(ox<=0||oy<=0)continue;if(ox<oy*1.4){const q=ox/2*(p[j][0]>=p[i][0]?1:-1);p[i][0]-=q;p[j][0]+=q}else{const q=oy/2*(p[j][1]>=p[i][1]?1:-1);p[i][1]-=q;p[j][1]+=q}}p[i][0]=Math.min(W-b[i].w/2,Math.max(b[i].w/2,p[i][0]));p[i][1]=Math.min(H-b[i].h/2,Math.max(b[i].h/2,p[i][1]))}}
-    let over=0;for(let i=0;i<m;i++)for(let j=i+1;j<m;j++)if((b[i].w+b[j].w)/2-Math.abs(p[j][0]-p[i][0])>3&&(b[i].h+b[j].h)/2-Math.abs(p[j][1]-p[i][1])>3)over++;
-    return{p:p.map(([x,y])=>[+(x/W*100).toFixed(2),+(y/H*100).toFixed(2)]),over,b}}
-  // 글이 늘어 이름이 겹치면 드문 태그부터 하나씩 덜어 낸다
-  const fit=(W,H,k,row,f)=>{for(;;k--){const r=place(W,H,k,row,f);if(!r.over||k<9)return r}};
-  const w=fit(900,330,max,36,1),s=fit(350,450,24,44,.86);
-  return T.slice(0,w.p.length).map(([t,l],i)=>({t,n:l.length,f:+w.b[i].f.toFixed(1),x:w.p[i][0],y:w.p[i][1],nx:s.p[i]?.[0],ny:s.p[i]?.[1],nf:s.b[i]?+s.b[i].f.toFixed(1):0,near:near[i].filter(j=>j<w.p.length)}))}
+  const top=Math.max(9,T[0]?.[1].length||0),size=c=>15+13*Math.sqrt((c-2)/(top-2));
+  const at=t=>{const i=G.findIndex(g=>g[1].test(t));return i<0?G.length:i},L=T.map(([t,l],i)=>({t,n:l.length,f:+size(l.length).toFixed(1),near:near[i],g:at(t)}));
+  // 화면에는 칸 차례로 놓이니, 닮은 태그의 번호도 그 차례로 바꾼다
+  const o=L.map((_,i)=>i).sort((a,b)=>L[a].g-L[b].g||a-b),no=new Map(o.map((x,i)=>[x,i]));
+  return[...G,['그 밖에',0,'grid']].map(([t,,i],g)=>({t,i,l:o.filter(x=>L[x].g===g).map(x=>({...L[x],near:L[x].near.map(y=>no.get(y))}))})).filter(g=>g.l.length)}
