@@ -6,6 +6,8 @@ var U=window.WWU,$=U.$,$$=U.$$,el=U.el,store=U.store,by=U.by,toast=U.toast,fold=
 var ez=$('#ez'),gb=$('#ezb'),pop=$('.pop'),tx=$('.dp .tx');
 function J(k,d){try{var v=JSON.parse(store.get(k)||'null');return v&&typeof v==='object'?v:d}catch(e){return d}}
 function put(k,v){store.set(k,JSON.stringify(v))}
+// 휴대폰은 한 줄이 스무 자 남짓이라 줄 간격을 조금 좁힌다
+var NW=matchMedia('(max-width:820px)');
 var FS=[.88,1,1.12,1.25,1.4,1.6,1.85,2.1],set,pos=J('ww-pos',{});
 function load(){set=J('ww-read',{f:0,l:1,s:'sans',v:3})}
 
@@ -13,7 +15,7 @@ function load(){set=J('ww-read',{f:0,l:1,s:'sans',v:3})}
 var PAPERS=['sepia','teal','ink'];
 function setPaper(p){var q=PAPERS.indexOf(p)>=0?p:'';if(q)R.dataset.paper=q;else R.removeAttribute('data-paper');R.dataset.theme=p==='dark'?'dark':'light';store.set('ww-paper',q);store.set('ww-theme',R.dataset.theme);apply()}
 function size100(){return Math.round((FS[set.f+1]||1)*100)+'%'}
-function apply(){R.style.setProperty('--k',FS[set.f+1]||1);R.style.setProperty('--lh',[1.65,1.9,2.25][set.l]||1.9);R.dataset.rf=set.s;
+function apply(){R.style.setProperty('--k',FS[set.f+1]||1);R.style.setProperty('--lh',(NW.matches?[1.6,1.8,2.1]:[1.65,1.9,2.25])[set.l]||1.9);R.dataset.rf=set.s;
   $('#fsz').textContent=size100();$('[data-f="-1"]').disabled=set.f<=-1;$('[data-f="1"]').disabled=set.f>=FS.length-2;
   var c={l:String(set.l),s:set.s,p:R.dataset.paper||R.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')};
   $$('[data-k]',ez).forEach(function(g){$$('button',g).forEach(function(b){b.setAttribute('aria-pressed',b.value===c[g.dataset.k])})});
@@ -58,7 +60,7 @@ D.addEventListener('keydown',function(e){
   if(up||down){e.preventDefault();size(set.f+(up?1:-1));toast('문서 글자 크기 '+size100())}
   else if(e.code==='KeyB'&&!e.shiftKey&&!e.repeat){var b=$('.acts [data-save]');if(b)b.click();else toast('문서를 읽을 때 누르면 저장합니다')}},true);
 
-load();apply();
+load();apply();if(NW.addEventListener)NW.addEventListener('change',function(){keep(apply)});
 // 뒤로 가기로 되살아난 쪽에도 다른 쪽에서 바꾼 설정을 맞춘다
 addEventListener('pageshow',function(e){if(!e.persisted)return;open(false);load();pos=J('ww-pos',{});var p=store.get('ww-paper'),t=store.get('ww-theme');if(PAPERS.indexOf(p)>=0)R.dataset.paper=p;else R.removeAttribute('data-paper');if(t)R.dataset.theme=t;apply()});
 
@@ -103,6 +105,21 @@ if(tx){
   var go1=$('#goon'),old=pos[here];if(old&&old.p>=3&&old.p<96){go1.hidden=false;$('span',go1).textContent='이어서 읽기 '+old.p+'%';go1.addEventListener('click',function(){goTo(old)})}
   var st0;function track(){var p=pct();bar.style.transform='scaleX('+p/100+')';clearTimeout(st0);st0=setTimeout(function(){page();if(p>=3){var w=where();pos[here]={i:w.i,o:w.o,p:p,t:Date.now()};put('ww-pos',pos)}},400)}
   addEventListener('scroll',track,{passive:true});addEventListener('resize',page);
+  /* 휴대폰: 한눈에 보기 접기 · 읽는 동안 머리에 지금 대목(누르면 목차). 모양은 read-m.css */
+  var fx=$('.fx'),fr=$$('dl>div',fx);
+  if(fr.length>5){var fm=el('button','fxm','나머지 '+(fr.length-4)+'줄 더 보기');fm.type='button';fx.classList.add('cut');fx.appendChild(fm);
+    fm.addEventListener('click',function(){fx.classList.remove('cut');fm.hidden=true;fr[4].tabIndex=-1;fr[4].focus({preventScroll:true})})}
+  var tcb=el('button','tcb'),tcd=el('dialog','tcd'),tct=el('span'),tcl=el('div'),tc0=0;tcb.type='button';tcb.setAttribute('aria-haspopup','dialog');tcb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>';tcb.appendChild(tct);
+  $('.logo').after(tcb);tcd.setAttribute('aria-label','목차');tcd.innerHTML='<div><h2>목차</h2><button class="ib" type="button" aria-label="닫기">'+$('[data-ezclose]').innerHTML+'</button></div>';tcl.className='tcl';tcd.appendChild(tcl);D.body.appendChild(tcd);
+  function sec(){tc0=0;var on=NW.matches&&tx.getBoundingClientRect().top<61,a=$('.toc a.on');R.classList.toggle('dt',on);if(!on)return;
+    while(a&&a.closest('ol ol'))a=a.closest('ol ol').parentNode.firstElementChild; // 작은 제목이면 그 위의 큰 제목
+    var t=a?a.textContent.replace(/^[\d.\s]+/,''):'목차';if(tct.textContent!==t){tct.textContent=t;tcb.setAttribute('aria-label','목차 열기. 지금 읽는 대목: '+t)}}
+  function secSoon(){if(!tc0)tc0=setTimeout(sec,120)}
+  tcb.addEventListener('click',function(){stopAuto();if(!ez.hidden)open(false);hide();tcl.innerHTML=$('.toc nav').outerHTML;tcd.showModal();var o=$('a.on',tcl);if(o){o.setAttribute('aria-current','true');tcl.scrollTop=o.offsetTop-tcl.offsetTop-tcl.clientHeight/3}});
+  tcd.addEventListener('click',function(e){var a=e.target.closest('a');if(a){e.preventDefault();tcd.close();$('.toc a[href="'+a.getAttribute('href')+'"]').click()}else if(e.target===tcd||e.target.closest('button'))tcd.close()});
+  addEventListener('scroll',secSoon,{passive:true});if(NW.addEventListener)NW.addEventListener('change',secSoon);
+  $$('.tw').forEach(function(w){function e(){var r=w.scrollWidth-w.clientWidth-w.scrollLeft;w.classList.toggle('more',r>4);w.classList.toggle('less',w.scrollLeft>4)}
+    w.addEventListener('scroll',e,{passive:true});if(window.ResizeObserver){var o=new ResizeObserver(e);o.observe(w);if(w.firstElementChild)o.observe(w.firstElementChild)}else e()});
   if(set.t){set.t=false;turn(true)}
   if(location.hash==='#go'&&old)goTo(old);else{var mm=location.hash.match(/^#mark(\d+)$/);if(mm&&mk[here]&&mk[here][mm[1]])goTo(mk[here][mm[1]])}
   track()}

@@ -15,7 +15,7 @@ function toSolar(y,m,d,leap){for(var t=utc(y,1,15)+(m-1)*28*DAY,i=0;i<75;i++,t+=
 function sun(t){var n=t/DAY+2440587.5-2451545,r=Math.PI/180,g=(357.528+.9856003*n)*r,L=280.460+.9856474*n;return((L+1.915*Math.sin(g)+.020*Math.sin(2*g)-.00569)%360+360)%360}
 var TERM=['춘분','청명','곡우','입하','소만','망종','하지','소서','대서','입추','처서','백로','추분','한로','상강','입동','소설','대설','동지','소한','대한','입춘','우수','경칩'];
 /* ── 별자리: 태어난 날 해가 황도의 어디에 있었는지로 정한다. 원소와 성질의 짝은 옛 점성술을 따른다 ── */
-var SG=['양','황소','쌍둥이','게','사자','처녀','천칭','전갈','사수','염소','물병','물고기'],GI=['바람','더위','습기','메마름','추위'];
+var SG=['양','황소','쌍둥이','게','사자','처녀','천칭','전갈','사수','염소','물병','물고기'],GI=['바람','더위','습기','메마름','추위'],GA=['바람 부는','더운','축축한','메마른','추운'];
 var EL=[{n:'불',q:'뜨겁고 메마르다',v:[.3,1.1,-.7,.9,-1]},{n:'흙',q:'차갑고 메마르다',v:[-.7,-.8,-.4,1.1,.7]},{n:'공기',q:'뜨겁고 축축하다',v:[1.1,.6,.6,-.5,-.6]},{n:'물',q:'차갑고 축축하다',v:[-.4,-.7,1.1,-1,.5]}],MO=[.7,-.7,.1];
 function sign(y,m,d){var a=utc(y,m,d)-540*6e4,t=a+DAY/2,s=sun(t),k=Math.floor(s/30),i=Math.floor(sun(a)/30),j=Math.floor(sun(a+DAY)/30);return{k:k,s:s,t:t,e:k%4,m:k%3,from:i,to:j}}
 /* ── 날씨 열둘: v = 바람 · 더위 · 습기 · 메마름 · 추위, t = 바깥 · 상상 · 변덕 · 다정 ── */
@@ -39,7 +39,7 @@ var BODY={태양인:{v:[.4,-1.2,0,0,.4],g:'서늘한 기운이 맞는다는 태�
 var TR=[['E','I',['밖으로 나가고 싶어지는 날','조용히 안에 머물기 좋은 날']],['N','S',['상상이 뻗어 가는 날','눈앞이 또렷한 날']],['P','J',['예상 밖의 일이 생기는 날','하루가 계획대로 흘러가는 날']],['F','T',['마음이 말랑해지는 날','머리가 맑아지는 날']]];
 function judge(P,body,mb){var q=EL[P.e],nm=SG[P.k]+'자리';
   return K.map(function(k){var R=[],s=0;
-    k.v.forEach(function(v,i){var x=q.v[i],z=v*x*.8;s+=z;if(v&&Math.abs(x)>.45)R.push([z,x>0?(v>0?q.n+'의 별자리와 닮은 '+GI[i]+'의 날':q.n+'의 별자리가 반기는 '+U.jo(GI[i],'이','가')+' 달아난 날'):(v>0?q.n+'의 별자리와 어긋나는 '+GI[i]+'의 날':q.n+'의 별자리와 어긋나는 '+U.jo(GI[i],'이','가')+' 물러난 날')])});
+    k.v.forEach(function(v,i){var x=q.v[i],z=v*x*.8;s+=z;if(v&&Math.abs(x)>.45)R.push([z,q.n+(x>0?(v>0?'의 별자리를 닮은 '+GA[i]+' 날':'의 별자리가 반기는 '+U.jo(GI[i],'이','가')+' 적은 날'):(v>0?'의 별자리와 어긋나는 '+GA[i]+' 날':'의 별자리가 꺼리는 '+U.jo(GI[i],'이','가')+' 덜한 날'))])});
     var w=MO[P.m]*k.t[2]*.7;s+=w;if(Math.abs(w)>.3)R.push([w,P.m?(w>0?'한결같은 '+nm+'에게 맞는 잔잔한 날':'한결같은 '+nm+'에게 변덕스러운 날'):(w>0?'앞장서는 '+nm+'에게 맞는 변화 많은 날':'앞장서는 '+nm+'에게 심심한 날')]);
     if(BODY[body]){var b=0;k.v.forEach(function(v,i){b+=v*BODY[body].v[i]});b*=.7;s+=b;if(Math.abs(b)>.5)R.push([b,BODY[body][b>0?'g':'b']])}
     if(mb)TR.forEach(function(r,i){var c=mb.indexOf(r[0])>=0?1:-1,z=c*k.t[i]*.55;s+=z;if(Math.abs(z)>.4)R.push([z,z>0?r[2][k.t[i]>0?0:1]+'이라 '+mb+'에게 맞는 날':U.jo(r[2][k.t[i]>0?0:1],'은','는')+' '+mb+'에게 어쩐지 불편하다'])});
@@ -52,7 +52,7 @@ function pic(k){var c='<path class="cd" transform="translate(16 18)" d="'+CL+'"/
   fl='<path class="ln cold" d="'+[[24,51],[36,55],[46,50]].map(function(p){return[0,60,120].map(function(d){var a=d*Math.PI/180,x=3.6*Math.cos(a),y=3.6*Math.sin(a);return'M'+(p[0]-x).toFixed(1)+' '+(p[1]-y).toFixed(1)+'l'+(2*x).toFixed(1)+' '+(2*y).toFixed(1)}).join('')}).join('')+'"/>',
   wd='<path class="ln" d="M8 24h30a6 6 0 1 0-6-6M8 33h42a6 6 0 1 1-6 6M8 42h22a5 5 0 1 1-5 5"/>';
   return'<svg class="fg wx" viewBox="0 0 64 64" aria-hidden="true">'+({clear:s,sun:s+'<path class="ln warm" d="M6 58h52"/>',wind:wd,gale:wd+'<path class="ln" d="M40 10h16M44 52h14"/>',rain:c+dr([22,30,38,46],11),drizzle:c+dr([24,34,44],5),shower:'<circle class="fw" cx="45" cy="20" r="8"/>'+c+dr([26,36],9),fog:'<path class="ln" d="M12 20h36M18 28h36M10 36h38M18 44h34M14 52h30"/>',snow:c+fl,cold:'<path class="ln cold" d="M32 10v44M13 21l38 22M51 21 13 43M27 14l5 5 5-5M27 50l5-5 5 5M14 28l7-2-2-7M50 36l-7 2 2 7M50 28l-7-2 2-7M14 36l7 2-2 7"/>',cloud:'<circle class="fw" cx="42" cy="22" r="9"/>'+c,dusk:'<path class="fw" d="M18 42a14 14 0 0 1 28 0z"/><path class="ln warm" d="M6 42h52M14 49h36M22 56h20M32 16v6M13 23l4 4M51 23l-4 4"/>'}[k])+'</svg>'}
-function ring(P){var A=function(d,r){var a=(180-d)*Math.PI/180;return(110+r*Math.cos(a)).toFixed(1)+' '+(110-r*Math.sin(a)).toFixed(1)},seg=function(i){return'M'+A(i*30,102)+'A102 102 0 0 0 '+A(i*30+30,102)+'L'+A(i*30+30,70)+'A70 70 0 0 1 '+A(i*30,70)+'z'},q=A(P.s,86).split(' ');
+function ring(P){var A=function(d,r){var a=(180-d)*Math.PI/180;return(110+r*Math.cos(a)).toFixed(1)+' '+(110-r*Math.sin(a)).toFixed(1)},seg=function(i){return'M'+A(i*30,102)+'A102 102 0 0 1 '+A(i*30+30,102)+'L'+A(i*30+30,70)+'A70 70 0 0 0 '+A(i*30,70)+'z'},q=A(P.s,86).split(' ');
   return'<svg class="fg zd" viewBox="0 0 220 220" role="img" aria-label="별자리 열둘을 둥글게 늘어놓은 그림. 태어난 날 해는 '+SG[P.k]+'자리에 있고, 같은 '+EL[P.e].n+'의 별자리 셋이 세모로 이어져 있다">'+SG.map(function(n,i){var c=A(i*30+15,86).split(' ');return'<path class="zs'+(i===P.k?' on':i%4===P.e?' so':'')+'" d="'+seg(i)+'"/>'+(i===P.k?'':'<text x="'+c[0]+'" y="'+(+c[1]+4)+'" class="m">'+n+'</text>')}).join('')+'<path class="zt" d="M'+[0,4,8].map(function(d){return A((P.k+d)%12*30+15,64)}).join('L')+'z"/><circle class="fw" cx="'+q[0]+'" cy="'+q[1]+'" r="8"/><text x="110" y="106" class="m b zn">'+SG[P.k]+'자리</text><text x="110" y="126" class="m">'+EL[P.e].n+'의 별자리</text></svg>'}
 /* ── 태어난 날의 날씨 자료 ── */
 var AL='';for(var i=35;i<127&&AL.length<89;i++){var ch=String.fromCharCode(i);if(ch!=='\\'&&ch!=='<')AL+=ch}
