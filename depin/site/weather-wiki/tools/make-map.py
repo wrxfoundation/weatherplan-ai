@@ -146,7 +146,7 @@ def mat(col,far):
     ge=node(m,'NewGeometry');no,po=node(m,'SeparateXYZ'),node(m,'SeparateXYZ');l(ge.outputs['Normal'],no.inputs[0]);l(ge.outputs['Position'],po.inputs[0])
     def ramp(s,a,b_,y0,y1):n=node(m,'MapRange');[n.inputs[k].default_value.__class__ and setattr(n.inputs[k],'default_value',v) for k,v in(('From Min',a),('From Max',b_),('To Min',y0),('To Max',y1))];l(s,n.inputs[0]);return n.outputs[0]
     def mul(a,k):n=node(m,'Math',operation='MULTIPLY');l(a,n.inputs[0]);l(k,n.inputs[1]) if hasattr(k,'links') else setattr(n.inputs[1],'default_value',k);return n.outputs[0]
-    l(mul(mul(ramp(no.outputs[2],.25,.75,1,0),ramp(po.outputs[2],0,P['T']*U,1,.12)),(.5 if kr else .36) if not dk else .5*(.12 if far else 1)),b.inputs['Emission Strength'])
+    l(mul(mul(ramp(no.outputs[2],.25,.75,1,0),ramp(po.outputs[2],0,P['T']*U,1,.12)),(.5 if kr else .36) if not dk else .5*(.2 if far else 1)),b.inputs['Emission Strength'])
     b.inputs['Emission Color'].default_value=lin(col*.42+c(255,253,244)*.58) if not dk else lin(col*.8+c(170,215,225)*.3)
     # 그림자에 덩어리의 색이 비친다
     tr=node(m,'BsdfTransparent');tr.inputs[0].default_value=lin(col*1.05+10);mx=node(m,'MixShader');l(mul(node(m,'LightPath').outputs['Is Shadow Ray'],.5),mx.inputs[0]);l(b.outputs[0],mx.inputs[1]);l(tr.outputs[0],mx.inputs[2]);l(mx.outputs[0],m.node_tree.nodes['Material Output'].inputs['Surface'])
@@ -160,7 +160,7 @@ def main():
     for v,p in ps:
         far=kr and not wx and v>=100
         if v not in ms:
-            t=tot[v];k=tint(t[1]/t[0]/px,t[2]/t[0]/H,B,C);ms[v]=mat((k*.86+33 if not far else k*.28+c(176,192,202)*.72) if not dk else (k*1.1+8 if not far else k*.4+c(40,54,64)*.6),far)
+            t=tot[v];k=tint(t[1]/t[0]/px,t[2]/t[0]/H,B,C);ms[v]=mat((k*.86+33 if not far else k*.26+c(194,207,214)*.74) if not dk else (k*1.1+8 if not far else k*.4+c(40,54,64)*.6),far)
         # 떨어진 작은 섬은 낮게 둔다. 제 높이로 세우면 기둥처럼 보인다
         z=math.sqrt(p.area);T=P['T']*(1 if p.area==big[v] and z>(24 if kr else 16) else min(1,.22+z/(190 if kr else 95)))*(.45 if far else 1);bv=min(P['bv'],z*.12)*U
         cu=bpy.data.curves.new('c','CURVE');cu.dimensions='2D';cu.fill_mode='BOTH';cu.extrude=T/2*U-bv;cu.bevel_depth=bv;cu.bevel_resolution=2;cu.offset=-bv*.9
