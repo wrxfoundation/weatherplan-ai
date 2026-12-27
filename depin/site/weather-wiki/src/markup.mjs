@@ -7,7 +7,7 @@ import{cmp,lab}from'./play.mjs';
 export const barRows=l=>{const mx=Math.max(...l.map(x=>x.v)),nt=l.filter(x=>x.n),hot=nt.length===1?nt[0]:l.reduce((a,b)=>b.v>a.v?b:a);
  return l.map(x=>{const t=x.href?'a':'div';return`<${t}${x.href?` href="${x.href}"`:''} class="br${x===hot?' hot':''}" style="--v:${(x.v/mx).toFixed(4)}"><span class="bk">${x.k}</span><span class="bt"><i></i></span><span class="bv">${x.t}</span>${x.n?`<small class="bn">${x.n}</small>`:''}</${t}>`}).join('')};
 // 이름과 값이 짧으면 세운 막대(vb). 휴대폰에서도 들어갈 만큼 짧으면 그대로 세우고(vs), 아니면 눕힌다
-const plain=x=>x.replace(/\[\^[^\]]*\]/g,''),upright=(r,unit)=>{const k=Math.max(...r.map(x=>plain(x[0]).length)),v=Math.max(...r.map(x=>(x[1].toLocaleString('ko-KR')+unit).length)),n=Math.max(...r.map(x=>x[2].length)),c=r.length,w=320/c;
+const plain=x=>x.replace(/\[\^[^\]]*\]/g,''),upright=(r,unit)=>{const k=Math.max(...r.map(x=>plain(x[0]).length)),v=Math.max(...r.map(x=>(x[1].toLocaleString('ko-KR')+unit).length)),n=Math.max(...r.map(x=>plain(x[2]).length)),c=r.length,w=320/c;
  return c<=7&&k<=18&&v<=10?' vb'+(k*15<=w*1.8&&v*11<=w&&n*13.5<=w*2.6?' vs':''):''};
 export const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const HANGUL=/[가-힣A-Za-z0-9]/;
@@ -51,7 +51,7 @@ export function render(doc,ctx){
     if(l.startsWith('@ ')){const li=[];while(i<lines.length&&lines[i].trim().startsWith('@ ')){const[t,...r]=lines[i].trim().slice(2).split('::');if(!r.length)errs.push('연표 줄에 :: 없음');li.push([t.trim(),r.join('::').trim()]);i++}text.push(li.flat().join(' '));html+=`<ol class="tl">${li.map(([t,x])=>`<li><b>${esc(t)}</b><span>${inline(x)}</span></li>`).join('')}</ol>`;continue}
     if(l.startsWith('#bars ')){const[cap,unit='']=l.slice(6).split('|').map(s=>s.trim()),r=[];i++;while(i<lines.length&&lines[i].trim().startsWith('# ')){const[k,v,note='']=lines[i].trim().slice(2).split('|').map(s=>s.trim());if(!(+v>=0))errs.push('막대 값이 숫자가 아님(음수 불가): '+k);r.push([k,+v,note]);i++}
       const mx=Math.max(...r.map(x=>x[1]));text.push(cap+' '+r.flat().join(' '));
-      html+=`<figure class="bars${upright(r,unit)}" style="--n:${r.length}"><figcaption>${inline(cap)}</figcaption>${barRows(r.map(([k,v,n])=>({v,k:inline(k),t:v.toLocaleString('ko-KR')+esc(unit),n:n&&esc(n)})))}</figure>`;continue}
+      html+=`<figure class="bars${upright(r,unit)}" style="--n:${r.length}"><figcaption>${inline(cap)}</figcaption>${barRows(r.map(([k,v,n])=>({v,k:inline(k),t:v.toLocaleString('ko-KR')+esc(unit),n:n&&inline(n)})))}</figure>`;continue}
     if(l.startsWith('#cmp ')){const[k,a,b,cap='']=l.slice(5).split('|').map(s=>s.trim()),v=cap&&cmp(k,a,b,inline(cap));i++;if(!v)errs.push('비교 그림이 없거나 이름표·설명이 모자람: '+k);else{text.push(cap);html+=v}continue}
     if(l.startsWith('#lab ')){const[k,cap='']=l.slice(5).split('|').map(s=>s.trim()),v=cap&&lab(k,inline(cap),doc);i++;if(!v)errs.push('실험 이름이나 설명이 없음: '+k);else{text.push(cap);html+=v}continue}
     if(l.startsWith('#fig ')){const[k,cap='']=l.slice(5).split('|').map(s=>s.trim()),v=fig(k);i++;if(!v||!cap)errs.push('그림 이름이나 설명이 없음: '+k);else{text.push(cap);html+=`<figure class="fg"><div class="fw0">${figv(k,FIGS[k].alt,v)}</div><figcaption>${inline(cap)}${FV[k]?' <small class="fvn">영상은 상상도</small>':''}</figcaption></figure>`}continue}
