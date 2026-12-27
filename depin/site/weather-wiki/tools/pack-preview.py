@@ -5,6 +5,7 @@
 - 글 표지와 그 밖의 두 벌 그림(-1600 · -800)은 1280 한 장(img/<이름>.webp)만 둔다.
 - 예측게임 문제 그림(gq-*)은 다섯 장씩 세로로 이어 img/gqs-<번호>.webp 로 묶고, object-position 으로 제 칸만 보인다.
 - 한두 쪽에서만 쓰는 그림(견주기 cmp-*, 설명 영상의 첫 장면 fig-*, 게임 구름)은 그 쪽 HTML 안에 넣는다.
+- 영상의 작은 벌(-s)을 빼고, 도시별 태어난 날 자료를 birth/all.js 로 잇고, 한 쪽에서만 쓰는 스크립트와 CSS 는 그 쪽 안에 넣는다.
 - 프리텐다드는 조각 대신 공식 배포판의 통짜 글꼴 하나를 쓴다(pretendard 꾸러미의 dist/web/variable/woff2). 크기는 2MB.
 - 배포 묶음(www/)에는 쓰지 않는다. `node build.mjs --html` 을 다시 돌리면 처음으로 돌아간다.
 Pillow 가 있어야 한다.
@@ -88,6 +89,27 @@ if spot:
 css=os.path.join(out,'fonts.css');a=open(css,encoding='utf8').read()
 b=re.sub(r"@font-face\s*\{[^}]*fonts/pretendard-\d+\.woff2[^}]*\}\s*",'',a)
 open(css,'w',encoding='utf8').write("@font-face{font-family:'Pretendard Variable';font-style:normal;font-display:swap;font-weight:45 920;src:url(fonts/pretendard.woff2) format('woff2-variations')}\n"+b)
+
+# 영상은 큰 벌만 둔다. 도시마다 나눈 태어난 날 자료는 한 파일로 잇는다. 한 쪽에서만 부르는 스크립트와 CSS 는 그 쪽 안에 넣는다
+rd=lambda *q:open(os.path.join(out,*q),encoding='utf8').read()
+def wr(t,*q):open(os.path.join(out,*q),'w',encoding='utf8').write(t)
+for f in [f for f in os.listdir(os.path.join(out,'video')) if f.endswith('-s.mp4')]:os.remove(os.path.join(out,'video',f))
+bs=sorted(os.listdir(os.path.join(out,'birth')));al='\n'.join(rd('birth',f) for f in bs)
+for f in bs:os.remove(os.path.join(out,'birth',f))
+wr(al,'birth','all.js')
+m=rd('my.js');k="'birth/'+c+'.js'"
+if m.count(k)!=1:sys.exit('my.js 에서 도시 자료를 부르는 자리를 찾지 못함')
+wr(m.replace(k,"'birth/all.js'"),'my.js')
+pg={f:rd(f) for f in os.listdir(out) if f.endswith('.html')};o0=dict(pg)
+for f in pg:pg[f]=re.sub(r'video/([a-z0-9@-]+?)-s\.mp4',r'video/\1.mp4',pg[f])
+for j in('my.js','memory.js','game.js','rec.js','game.css'):
+    t=f'<script src="{j}"></script>' if j.endswith('.js') else f'<link rel="stylesheet" href="{j}">';by=[f for f in pg if t in pg[f]]
+    if len(by)!=1:continue
+    c=rd(j)
+    if '</script' in c or '</style' in c:continue
+    pg[by[0]]=pg[by[0]].replace(t,'<script>'+c+'</script>' if j.endswith('.js') else '<style>'+c+'</style>');os.remove(os.path.join(out,j))
+for f in pg:
+    if pg[f]!=o0[f]:wr(pg[f],f)
 
 n=sum(1 for r,_,fs in os.walk(out) for f in fs if not f.endswith('-og.jpg'))
 print('표지',len(docs),'장, og 그림을 뺀 파일',n,'개'+(' (512개를 넘음)' if n>512 else ''))
