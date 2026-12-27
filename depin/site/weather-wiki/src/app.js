@@ -202,5 +202,10 @@ function anim(root){if(!move)return;if(!io)io=new IntersectionObserver(function(
   $$('.mp .pin',root).forEach(function(p,i){p.style.setProperty('--d',(i*.022).toFixed(2)+'s')});$$('.yb',root).forEach(function(p,i){p.style.setProperty('--d',(i*.022).toFixed(2)+'s')});$$('.tl li,.bars .br',root).forEach(function(p){p.style.setProperty('--d',[].indexOf.call(p.parentNode.children,p)*.12+'s')})}
 addEventListener('beforeprint',function(){$$('.rv').forEach(done)});
 window.WWU={$:$,$$:$$,el:el,store:store,by:by,toast:toast,anim:anim,fold:fold,hide:hide,jo:function(w,a,b){var c=w.charCodeAt(w.length-1);return w+((c-0xac00)%28?a:b)}};
+// 맨 위로 단추
+(function(){var b=el('button','totop'),on=false,t=0;b.type='button';b.setAttribute('aria-label','맨 위로');b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11.500l6-6 6 6"/></svg><span aria-hidden="true">TOP</span>';D.body.appendChild(b);
+  var see=function(){t=0;var v=scrollY>innerHeight*.9;if(v!==on){on=v;b.classList.toggle('on',v)}};
+  addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(see)},{passive:true});see();
+  b.addEventListener('click',function(){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});var h=$('.top a');if(h)h.focus({preventScroll:true})})})();
 anim(D);
 })();
