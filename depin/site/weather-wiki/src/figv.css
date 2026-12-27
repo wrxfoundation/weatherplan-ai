@@ -1,0 +1,25 @@
+/* ── 원리 그림의 영상 판(src/figv.mjs · figv.js). style.css 뒤에 이어 붙는다 ── */
+.fvs{position:relative;border-radius:var(--r2);overflow:hidden;background:#8fa9ba;--c:#9ed8ff;--w:#ffb183}
+.fvs>*{position:absolute;inset:0;width:100%;height:100%}.fvs img,.fvs video{object-fit:cover}
+.fvs video{opacity:0;transition:opacity .5s}.fvs video.on{opacity:1}
+.fvs::after{content:"";position:absolute;inset:0;border:.7px solid rgba(0,0,0,.08);border-radius:inherit;pointer-events:none}
+.fvs path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.fva .bk{stroke:rgba(16,28,42,.38);stroke-width:7}.fva .ln{stroke:#fff;stroke-width:2.500}.fva .go{stroke:#fff;stroke-width:4.500;stroke-dasharray:9 24;animation:fvgo 2.4s linear infinite}
+.fva.c .ln,.fva.c .go{stroke:var(--c)}.fva.w .ln,.fva.w .go{stroke:var(--w)}.fva .ln{opacity:.85}
+.fva .hd{fill:#fff;stroke:rgba(16,28,42,.38);stroke-width:1}.fva.c .hd{fill:var(--c)}.fva.w .hd{fill:var(--w)}
+@keyframes fvgo{from{stroke-dashoffset:33}to{stroke-dashoffset:0}}
+.fvs.off .go{animation-play-state:paused}
+.fvt{position:absolute;transform:translate(-50%,-50%);padding:3px 9px;border-radius:6px;background:rgba(22,34,47,.72);color:#fff;font-size:14.500px;line-height:1.45;white-space:nowrap;letter-spacing:-.01em}
+.fvt.l{transform:translate(0,-50%)}.fvt.r{transform:translate(-100%,-50%)}
+.fvt.big{padding:0;background:none;font:400 clamp(21px,3.6vw,32px)/1.15 var(--disp);letter-spacing:-.04em;font-variant-numeric:tabular-nums;text-shadow:0 0 3px rgba(12,22,34,.55),0 1px 12px rgba(12,22,34,.75)}.fvt.big.w{color:#ffd0b0}
+/* 두 상태: 처음(a)과 나중(b). 자리는 그대로 두고 글자만 바꾼다 */
+.fvs .sa,.fvs .sb{transition:opacity .45s}.fvs:not([data-now="b"]) .sb,.fvs[data-now="b"] .sa,.fvs[data-now="m"] .sa{opacity:0}
+.fvs .vbtn{inset:10px 10px auto auto;width:40px;height:40px}.fg .fvs .vbtn .i{width:18px;height:18px}.fg .fvs .vbtn .p2,.fg .fvs .vbtn[aria-pressed="true"] .p1{display:none}.fg .fvs .vbtn[aria-pressed="true"] .p2{display:block}
+.fvb{margin-top:12px}.fvo{display:none}
+/* 바람 계급: 다섯 장면을 세로로 이은 그림 한 장(1280×3600) 위에, 고른 장면의 영상을 얹는다 */
+.bfv{aspect-ratio:16/9;background:#8fa9ba}.bfv img,.bfv video{position:absolute;left:0;top:0;width:100%}.bfv img{height:500%;transform:translateY(calc(var(--b,2)*-20%))}.bfv video{height:100%;object-fit:cover;opacity:0;transition:opacity .4s}.bfv video.on{opacity:1}
+@media (max-width:640px){.fvt{font-size:12px;padding:2px 6px}.fvt.big{font-size:20px}.fvs .vbtn{width:36px;height:36px;inset:6px 6px auto auto}.fva .bk{stroke-width:5}.fva .ln{stroke-width:1.800}.fva .go{stroke-width:3.200}}
+html:not(.js) :is(.fvs,.fvb,.fvn),:root[data-paper="ink"] :is(.fvs,.fvb,.fvn){display:none}html:not(.js) .fvo,:root[data-paper="ink"] .fvo{display:block}
+:root[data-paper="ink"] .bfv{filter:grayscale(1) contrast(1.100)}
+@media (prefers-reduced-motion:reduce){.fva .go{animation:none;stroke-dasharray:none;stroke-width:2.500}}
+@media print{.fvs,.fvb,.fvn{display:none!important}.fvo{display:block!important}.fvo *{animation:none!important}}

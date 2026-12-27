@@ -327,7 +327,7 @@ figure.fg{border:1px solid var(--line);background:var(--card);border-radius:var(
 .tm span{font-size:13px}}
 @media (max-width:640px){.tx h2{font-size:calc(23px*var(--k,1))}.tl li{grid-template-columns:1fr}.fg{padding-inline:12px}.tr .tm.d.c{transform:translateX(-100%);text-align:right;padding:0 9px 0 0}.tr .tm.d.c::before{left:auto;right:0}.wxc{grid-template-columns:64px minmax(0,1fr);gap:14px}.wx{width:64px;height:64px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media print{.rv,.rv *{opacity:1!important;transform:none!important}}
+@media print{.rv,.rv *{opacity:1!important}.rv,.rv :not([transform]){transform:none!important}.fg .pl{display:none}}
 
 /* ── 만지는 요소: 밀어서 비교 · 실험 · 하늘 바꾸기 · 표지의 점 · 머리 영상 ── */
 .btn[hidden]{display:none}
