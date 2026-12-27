@@ -20,7 +20,7 @@ npm run build      # vite build + 프리렌더/sitemap (scripts/postbuild.mjs)
 npm run geocode    # 최초 시드로 dc_centers.json을 덮어씀(--overwrite 필요, 평소 사용 금지)
 ```
 
-- `VITE_SITE_ORIGIN` — sitemap/canonical 기준 도메인 (기본 `https://dc.koreaapi.dev`)
+- `VITE_SITE_ORIGIN` — sitemap/canonical 기준 도메인 (기본 `https://aiagentlabs.co.kr`)
 - `VWORLD_KEY` — ① geocode 캐시 미스 항목의 vworld REST 조회(빌드 시) ② `/api/revgeo` 클릭 지점 지번주소(런타임, Vercel env)
 - `KWEATHER_API_KEY` — `/api/weather` 케이웨더 프록시(런타임, Vercel env). 키는 서버 측 env 전용 — **코드/리포 커밋 절대 금지**. 상세: `.env.example`
 
