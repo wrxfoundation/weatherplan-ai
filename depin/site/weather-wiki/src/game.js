@@ -24,7 +24,9 @@ function chart(el,q,o){ // o: {quiz, get()}
  function draw(){
   W=el.clientWidth;if(!W)return;H=o.quiz?(W<520?270:340):170;const gs=grid(S.lo,S.hi),big=gs[gs.length-1],lab=v=>q.d==='apr'?apr(v):v.toLocaleString('ko-KR',{maximumFractionDigits:2});
   M={l:Math.max(...gs.map(v=>lab(v).length))*7.6+12,r:18,t:o.quiz?30:14,b:30};
-  let h=`<defs><clipPath id="${id}"><rect x="0" y="-9" width="${S.done?M.l+(X(xs[ci])-M.l)+(W-X(xs[ci]))*S.p:W}" height="${H+18}"/></clipPath></defs>`;
+  let h=`<defs><clipPath id="${id}"><rect x="0" y="-9" width="${S.done?M.l+(X(xs[ci])-M.l)+(W-X(xs[ci]))*S.p:W}" height="${H+18}"/></clipPath><linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="f0"/><stop offset="1" class="f1"/></linearGradient><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="m0"/><stop offset="1" class="m1"/></linearGradient></defs>`;
+  const base=H-M.b,area=(p,l,r)=>`${p}L${r.toFixed(1)} ${base}L${l.toFixed(1)} ${base}Z`;
+  if(o.quiz&&!S.done)h+=`<rect class="zn" x="${X(xs[ci])}" y="${M.t}" width="${X(xs[ti])-X(xs[ci])}" height="${base-M.t}"/>`;
   for(const v of gs)h+=`<line class="g" x1="${M.l}" x2="${W-M.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="y" x="${M.l-8}" y="${Y(v)+4.5}">${lab(v)}</text>`;
   // 가로 눈금: 서로 붙으면 뒤의 것을 뺀다
   const tk=q.ticks.map(t=>Array.isArray(t)?t:[t,t]).map(([k,t])=>({x:X(px(k)),t:String(t),w:[...String(t)].reduce((n,c)=>n+(/[가-힣]/.test(c)?12.4:7.4),0),must:k===q.at}));
@@ -32,8 +34,10 @@ function chart(el,q,o){ // o: {quiz, get()}
   for(const t of put)h+=`<text class="x${t.must?' on':''}" x="${t.c}" y="${H-8}">${t.t}</text>`;
   const path=(i,j)=>{let d='';for(let k=i;k<=j;k++)d+=(k>i?'L':'M')+X(xs[k]).toFixed(1)+' '+Y(q.s[k][1]).toFixed(1);return d};
   if(o.quiz)h+=`<line class="at" x1="${X(xs[ti])}" x2="${X(xs[ti])}" y1="${M.t}" y2="${H-M.b}"/>`;
-  h+=`<path class="ln" clip-path="url(#${id})" d="${path(0,S.done?q.s.length-1:ci)}"/>`;
+  const last=S.done?q.s.length-1:ci,ld=path(0,last);h+=`<path class="ar" fill="url(#${id}f)" clip-path="url(#${id})" d="${area(ld,X(xs[0]),X(xs[last]))}"/>`;
+  h+=`<path class="ln" clip-path="url(#${id})" d="${ld}"/>`;
   if(o.quiz){const tx=X(xs[ti]),gy=Y(S.g),cx=X(xs[ci]),cy=Y(a);
+   if(!S.done)h+=`<path fill="url(#${id}g)" d="${area(`M${cx.toFixed(1)} ${cy.toFixed(1)}L${tx.toFixed(1)} ${gy.toFixed(1)}`,cx,tx)}"/>`;
    h+=`<line class="gs" x1="${cx}" y1="${cy}" x2="${tx}" y2="${gy}"/><circle class="dt" cx="${cx}" cy="${cy}" r="4.5"/>`;
    const b=q.s[ti][1],by=Y(b),shown=S.done&&S.p>=1,wide=q.d==='apr'?1.35:1,vw=fm(b,q.d).length*10*wide+4,pt=q.s.map((r,i)=>[X(xs[i]),Y(r[1])]);
    // 네모 안을 지나는 선의 토막 수
@@ -43,7 +47,8 @@ function chart(el,q,o){ // o: {quiz, get()}
    let ly=gy+5;
    if(shown&&Math.abs(vy-ly)<19)ly=gy>=by?vy+19:vy-19;
    if(shown)h+=`<circle class="dt a" cx="${tx}" cy="${by}" r="6"/><text class="v" x="${tx+side*13}" y="${vy}" text-anchor="${side>0?'start':'end'}">${fm(b,q.d)}</text>`;
-   h+=`<circle class="${S.done?'gd':'gh'}" cx="${tx}" cy="${gy}" r="${S.done?6:12}"/>${S.done?'':`<path class="ga" d="M${tx-3.5} ${gy-2.5}l3.5-3.500 3.500 3.500M${tx-3.5} ${gy+2.5}l3.500 3.500 3.500-3.500"/>`}`;
+   if(!S.done&&!S.hot)h+=`<circle class="pu" cx="${tx}" cy="${gy}" r="16"/>`;
+   h+=`<circle class="${S.done?'gd':'gh'}" cx="${tx}" cy="${gy}" r="${S.done?6:16}"/>${S.done?'':`<path class="ga" d="M${tx-3.5} ${gy-2.5}l3.5-3.500 3.500 3.500M${tx-3.5} ${gy+2.5}l3.500 3.500 3.500-3.500"/>`}`;
    let lx=tx+side*(S.done?13:20),an=side>0?'start':'end';
    if(shown){ // 예측 글자가 기록 선이나 실제 값 글자에 닿으면 빈자리로 옮긴다
     const w=fm(S.g,q.d).length*8*wide+32,vl=side>0?tx+6:tx-19-vw;
@@ -95,7 +100,7 @@ function setup(n){
  const q=Q[n],el=secs[n];if(C[q.id])return C[q.id];
  if(q.m)return C[q.id]=choose(n);
  const c=C[q.id]=chart($('[data-c]',el),q,{quiz:1}),S=c.S,box=$('.gct',el),r=$('input',box),now=$('.gnow',box);let drag=0;
- const put=v=>{S.g=Math.min(S.hi,Math.max(S.lo,v));r.value=Math.round((S.g-S.lo)/(S.hi-S.lo)*1000);say();c.draw()};
+ const put=v=>{if(v!==S.g)S.hot=1;S.g=Math.min(S.hi,Math.max(S.lo,v));r.value=Math.round((S.g-S.lo)/(S.hi-S.lo)*1000);{const a=Math.min(100,Math.max(0,(c.a-S.lo)/(S.hi-S.lo)*100)),b=r.value/10;r.style.setProperty('--a',Math.min(a,b)+'%');r.style.setProperty('--b',Math.max(a,b)+'%')}say();c.draw()};
  const say=()=>{const t=`${fm(S.g,q.d)}${q.unit}`;now.innerHTML=`${q.atL} 예측 <b>${t}</b> <span>${chg(c.a,S.g,q.d)}</span>`;r.setAttribute('aria-valuetext',`${t}, ${chg(c.a,S.g,q.d)}`)};
  // 끝에 닿은 채 손을 떼면 눈금을 늘려 더 멀리 갈 수 있게 한다
  const grow=()=>{if(q.d==='apr')return;const w=S.hi-S.lo;let lo=S.lo,hi=S.hi;if(S.g>=S.hi-w*.015)hi=S.lo+w*1.8;else if(S.g<=S.lo+w*.015&&S.lo>0)lo=Math.max(0,S.lo-w*.8);else return;const a=S.lo,b=S.hi;tween(320,k=>{S.lo=a+(lo-a)*ease(k);S.hi=b+(hi-b)*ease(k);put(S.g)})};
