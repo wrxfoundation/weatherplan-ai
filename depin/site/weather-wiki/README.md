@@ -27,7 +27,7 @@
 | 날씨의 기억(`memory`) 시험판 | `src/memory.js` · 예시 글과 도시는 `src/memories.mjs`. 쓴 글은 그 브라우저의 localStorage 에만 남는다. 서버를 붙일 때는 `STORE` 의 list · add · remove 만 바꾼다. 사람이 쓴 글은 textContent 로만 넣는다. 시험판이라 noindex 이고 sitemap 에 없다 |
 | 첫 화면 머리 여섯 장면 | `src/home.mjs` 의 HEROES. 들어올 때마다 하나를 무작위로 고르고 여섯을 다 볼 때까지 겹치지 않는다(`?sky=snow` 처럼 적으면 그 장면). 장면마다 `src/video/home-<이름>.mp4` · `-s.mp4` 와 멈춘 그림 `src/img/home-<이름>-1600.webp` · `-800`. 영상 첫 칸과 그림이 같아야 켜질 때 튀지 않는다 |
 | 만지는 요소(앞뒤 견주기 · 직접 해 보기) | `src/play.mjs` · `src/play.js` · 문서에서는 `#cmp` · `#lab`(문법은 `WRITING.md`) |
-| 원리 그림의 영상 판(산바람 · 엘니뇨)과 바람 계급의 영상 | `src/figv.mjs`(글자 · 화살표 자리) · `src/figv.css` · `src/figv.js`. 영상은 `src/video/fig-<이름>.mp4`, 첫 장면은 `src/img/fig-<이름>-1600.webp`. 글자와 숫자는 영상에 굽지 않고 위에 얹는다. 자바스크립트가 없거나 인쇄 · 전자책 화면이면 `figs.mjs` 의 도해가 보인다 |
+| 원리 그림의 영상 판 15개와 바람 계급의 영상 | `src/figv.mjs`(글자 · 화살표 자리) · `src/figv.css` · `src/figv.js`. 영상은 `src/video/fig-<이름>.mp4`, 첫 장면은 `src/img/fig-<이름>-1600.webp`. 글자와 숫자는 영상에 굽지 않고 위에 얹는다. 자바스크립트가 없거나 인쇄 · 전자책 화면이면 `figs.mjs` 의 도해가 보인다 |
 | 나의 날씨(`my`) | `src/my.js` · 도시 여섯 곳의 지난 날씨 `src/birth/` |
 | 아이콘(메뉴 · 갈래 · 기록 · 소제목) | `src/icons.mjs` 한 곳. 선 굵기 하나, 늘 글자 옆에. 소제목은 제목의 낱말로 저절로 고르고 2.1 같은 작은 제목에는 넣지 않는다 |
 | AI가 읽어 가는 판(문서별 `.md` · `llms.txt` · `data/*.json` · 인용 문구) | `src/open.mjs` · 까닭과 다음 순서는 `CITATION.md` |
