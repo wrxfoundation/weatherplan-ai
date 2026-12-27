@@ -1,8 +1,8 @@
 // 「날씨가 바꾼 값」: 지난 기록을 보고 다음 값을 맞혀 보는 놀이. 움직임은 game.js, 모양은 game.css, 기록은 game-data.mjs
-// 문제와 답은 모두 HTML 로 적어 둔다. 자바스크립트가 없으면 여덟 문제가 답과 함께 차례로 보인다
+// 문제와 답은 모두 HTML 로 적어 둔다. 자바스크립트가 없으면 모든 문제가 답과 함께 차례로 보인다
 // cut: 여기까지 보여 줌 / at: 맞힐 곳. 본문의 {a} {b} {x} 는 기록에서 셈해 넣는다(앞 값, 답, 몇 배). [^n] 은 src 의 n번째
-import DATA from './game-data.mjs';
-export const QUIZ=[
+import DATA from './game-data.mjs';import MAPS from './game-maps.mjs';import {MORE,CHAPS} from './game-more.mjs';
+const BASE=[
 {id:'solar',nm:'우리나라 태양광',data:'solar',i:'sun0',sky:'clear',topic:'태양광',when:'우리나라, 2016~2025년 평균',cut:'5월',at:'8월',atL:'8월',unit:'시간',d:2,lo:0,hi:8,yl:'하루 평균 발전시간',
  ticks:['1월','3월','5월','8월','10월','12월'],
  t:'가장 더운 8월, 태양광 발전은 늘어날까요',
@@ -78,35 +78,60 @@ export const QUIZ=[
  side:{data:'windde',t:'같은 때 풍력 발전',unit:'GW',d:1,p:'바람이 가장 약했던 이틀과 값이 가장 비쌌던 이틀이 겹칩니다.[^1]'},
  src:[['독일 연방네트워크청 SMARD 자료(CC BY 4.0), energy-charts.info에서 받음','https://www.energy-charts.info/charts/price_spot_market/chart.htm?l=en&c=DE'],['독일 연방네트워크청: 2024년 겨울 전기값 급등 조사 결과(2025)','https://www.smard.de/en/study-of-electricity-price-peaks-completed-218346'],['클린에너지와이어: 독일의 둥켈플라우테와 전기값(2024)','https://www.cleanenergywire.org/news/short-term-power-prices-spike-amid-new-dunkelflaute-germany-most-customers-unaffected']],
  doc:['great-smog-1952','바람이 멈춘 닷새, 런던 스모그']}];
-// 날씨가 값에 닿는 네 갈래(마지막 화면)
-const WAYS=[['쓰는 양이 바뀜','추우면 난방이 늘고, 따뜻하면 남습니다.',['texas','europe']],['나는 양이 바뀜','가뭄과 서리는 거둘 것을 줄입니다. 나무가 죽으면 몇 해를 갑니다.',['corn','coffee']],['발전량이 바뀜','해와 바람은 날씨가 곧 연료입니다.',['solar','wind','german']],['길목이 막힘','공장이 멈추면 재료는 남고 물건은 모자랍니다.',['harvey']]];
-const f=(v,d)=>v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
+export const QUIZ=CHAPS.flatMap(([,l])=>l.map(id=>{const q=[...BASE,...MORE].find(x=>x.id===id);if(!q)throw Error('game: 없는 문제 '+id);return q}));
+// 날씨가 닿는 여섯 갈래(마지막 화면)
+const WAYS=[['쓰는 양이 바뀜','추우면 난방이, 더우면 냉방이 늘어납니다. 가게에서 나가는 물건도 달라집니다.',['texas','europe','peak','icecream']],['나는 양이 바뀜','가뭄과 서리, 지나친 비는 거둘 것을 줄입니다. 나무가 죽으면 몇 해를 갑니다.',['corn','coffee','cocoa','apple']],['발전량이 바뀜','해와 바람은 날씨가 곧 연료입니다.',['solar','wind','german']],['길목이 막힘','공장과 운하, 공항이 멈추면 재료는 남고 물건은 모자랍니다.',['harvey','panama','plane','snow']],['때가 바뀜','꽃이 피는 날도, 바깥에서 일할 수 있는 시간도 날씨가 정합니다.',['kyoto','heat']],['미리 읽음','하늘과 일기도를 읽으면 하루 먼저 채비할 수 있습니다.',['clouds','coldmap','rusa']]];
+// d 가 'apr' 이면 4월 1일을 1로 센 날짜
+const f=(v,d)=>d==='apr'?(n=>n>0?`4월 ${n}일`:`3월 ${31+n}일`)(Math.round(v)):v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const times=r=>r>=1.5?(r<10?r.toFixed(1).replace(/\.0$/,''):Math.round(r))+'배':r>=1?Math.round((r-1)*100)+'% 오름':Math.round((1-r)*100)+'% 내림';
 const nameOf=k=>typeof k==='number'?`초속 ${k}m`:/^\d{4}-\d\d$/.test(k)?`${k.slice(0,4)}년 ${+k.slice(5)}월`:/^\d{4}-/.test(k)?`${+k.slice(5,7)}월 ${+k.slice(8)}일`:k;
 export function game({L,ico,esc,docs}){
  const pack=[];
+ const ART=[ // 비를 앞선 구름 넷. 색은 game.css
+  '<circle class="s" cx="60" cy="24" r="9"/><path class="k" d="M10 44c14-10 28-12 44-10M22 54c16-8 32-9 50-6M54 20c10-5 18-6 28-5M8 28c8-5 14-7 22-7"/>',
+  '<rect class="v" width="96" height="72"/><circle class="s" cx="48" cy="34" r="8"/><circle class="h" cx="48" cy="34" r="22"/>',
+  '<circle class="s d" cx="48" cy="30" r="9"/><path class="m" d="M0 18c16-5 30 3 48-1s32-3 48 1v36c-16 4-32-2-48 1s-32 2-48-1z"/>',
+  '<path class="n" d="M0 0h96v36c-8 6-16 1-24 4s-16 5-25 1-15 4-24 1-15 1-23-3z"/><path class="r" d="M14 50l-4 14M30 48l-4 14M46 52l-4 14M62 48l-4 14M78 50l-4 14"/>'];
+ const mapSvg=q=>{const m=MAPS.at[q.map],kk=600/(50*Math.cos(37*Math.PI/180)),pt=(lo,la)=>[(lo-100)*Math.cos(37*Math.PI/180)*kk,(52-la)*kk];
+  const z=q.box?q.box[2]/600:1,D=(q.dots||[['서울',126.98,37.57,1]]).map(([t,lo,la,sd,dy=0])=>[t,...pt(lo,la),sd,dy]);
+  const lb=m.labels.filter(([x,y])=>D.every(([,a,b,sd,dy])=>Math.abs(x-a-sd*26*z)>50*z||Math.abs(y-b-dy)>20*z)); // 도시 이름과 겹치는 기압 숫자는 뺀다
+  return`<svg class="gmp" style="--z:${z.toFixed(3)}" viewBox="${q.box?q.box.join(' '):`0 0 ${MAPS.w} ${MAPS.h}`}" role="img" aria-label="${esc(q.say)}"><path class="ld0" d="${MAPS.land}"/><path class="ib0" d="${m.lines.filter(l=>l[0]%20).map(l=>l[1]).join('')}"/><path class="ib1" d="${m.lines.filter(l=>!(l[0]%20)).map(l=>l[1]).join('')}"/>
+${lb.map(([x,y,v])=>`<text class="hp${v%8?' o':''}" x="${x}" y="${(y+5*z).toFixed(1)}">${v}</text>`).join('')}${D.map(([t,x,y,sd,dy])=>`<circle class="ct" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(5.5*z).toFixed(1)}"/><text class="cn" x="${(x+sd*11*z).toFixed(1)}" y="${(y+6*z+dy).toFixed(1)}" text-anchor="${sd>0?'start':'end'}">${t}</text>`).join('')}${m.marks.map(([t,x,y])=>`<text class="${t==='고'?'hi':'lw'}" x="${x}" y="${y+9*z}">${t}</text>`).join('')}
+<g class="aw"><path d="${q.arrow}" marker-end="url(#aw-${q.id})"/></g><defs><marker id="aw-${q.id}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs></svg><p class="gmn">선은 기압이 같은 곳을 이은 등압선(hPa)입니다. 간격이 좁을수록 바람이 셉니다.<span> 화살표는 ${q.air} 들어온 길입니다.</span></p>`};
  const secs=QUIZ.map((q,n)=>{
-  const s=DATA[q.data],val=k=>{const r=s.find(x=>x[0]===k);if(!r)throw Error('game: '+q.id+' 기록에 없는 자리 '+k);return r[1]},a=val(q.cut),b=val(q.at),u=v=>f(v,q.d)+q.unit;
   const ref=t=>t.replace(/((?:\[\^\d+\])+)/g,m=>`<sup>${[...m.matchAll(/\d+/g)].map(x=>{if(!q.src[x[0]-1])throw Error('game: '+q.id+' 없는 출처 '+x[0]);return`<a href="#${q.id}-s${x[0]}">${x[0]}</a>`}).join(' ')}</sup>`);
-  const fill=t=>ref(esc(t).replace('{a}',`<b>${u(a)}</b>`).replace('{x}',times(b/a)));
-  const used=JSON.stringify([q.p,q.why,q.also,q.side]);q.src.forEach((x,i)=>{if(!used.includes(`[^${i+1}]`)&&!(i===0))throw Error('game: '+q.id+' 부르지 않은 출처 '+(i+1))});
-  const doc=docs.get(q.doc[0]);
-  const tb=(rows,unit,d,cap)=>`<details class="gtb"><summary>${cap} 표로 보기</summary><div><table><tbody>${rows.map(([k,v])=>`<tr><th scope="row">${nameOf(k)}</th><td>${f(v,d)}${unit}</td></tr>`).join('')}</tbody></table></div></details>`;
-  pack.push({id:q.id,s,cut:q.cut,at:q.at,atL:q.atL,unit:q.unit,d:q.d,lo:q.lo,hi:q.hi,yl:q.yl,xu:q.xu||'',ticks:q.ticks,nm:q.nm,side:q.side&&{s:DATA[q.side.data],unit:q.side.unit,d:q.side.d,lo:q.side.lo||0,hi:q.side.hi,ticks:q.side.ticks||q.ticks,yl:q.side.t}});
-  return`<section class="gq" id="${q.id}" aria-labelledby="${q.id}-t">
+  const used=JSON.stringify([q.p,q.why,q.also,q.side]);q.src.forEach((x,i)=>{if(!used.includes(`[^${i+1}]`)&&i&&!(q.map&&i===q.src.length-1))throw Error('game: '+q.id+' 부르지 않은 출처 '+(i+1))});
+  const doc=q.doc&&docs.get(q.doc[0]);if(q.doc&&!doc)throw Error('game: '+q.id+' 없는 문서 '+q.doc[0]);
+  let fill=t=>ref(esc(t)),qb,tail='';
+  if(!q.mode){
+   const s=DATA[q.data],val=k=>{const r=s.find(x=>x[0]===k);if(!r)throw Error('game: '+q.id+' 기록에 없는 자리 '+k);return r[1]},a=val(q.cut),b=val(q.at),u=v=>f(v,q.d)+q.unit;
+   fill=t=>ref(esc(t).replace('{a}',`<b>${u(a)}</b>`).replace('{x}',times(b/a)));
+   const tb=(rows,unit,d,cap)=>`<details class="gtb"><summary>${cap} 표로 보기</summary><div><table><tbody>${rows.map(([k,v])=>`<tr><th scope="row">${nameOf(k)}</th><td>${f(v,d)}${unit}</td></tr>`).join('')}</tbody></table></div></details>`;
+   tail=tb(s,q.unit,q.d,q.yl)+(q.side?tb(DATA[q.side.data],q.side.unit,q.side.d,q.side.t):'');
+   pack.push({id:q.id,s,cut:q.cut,at:q.at,atL:q.atL,unit:q.unit,d:q.d,lo:q.lo,hi:q.hi,yl:q.yl,xu:q.xu||'',ticks:q.ticks,nm:q.nm,side:q.side&&{s:DATA[q.side.data],unit:q.side.unit,d:q.side.d,lo:q.side.lo||0,hi:q.side.hi,ticks:q.side.ticks||q.ticks,yl:q.side.t}});
+   qb=`<div class="gch" data-c></div>
+<div class="gct" hidden><p class="gnow" aria-live="polite"></p><label><span class="vh">${q.atL} 예측</span><input type="range" min="0" max="1000" step="1"></label><p class="ghint">점을 위아래로 끌거나 막대를 미세요.${q.d==='apr'?'':' 끝까지 밀면 눈금이 늘어납니다.'}</p><button class="btn go" type="button" data-ok>이 값으로 맞혀 보기</button></div>
+<div class="gvd"><p class="gab${q.d==='apr'?' sm':''}"><span><small>${nameOf(q.cut)}</small>${f(a,q.d)}</span><i aria-hidden="true"></i><span><small>${nameOf(q.at)}</small><b>${f(b,q.d)}<em>${q.unit}</em></b></span></p><p class="gme" role="status"></p></div>`;
+  }else{
+   const od=q.mode==='order',l=od?q.items:q.opts,mix=q.mix||l.map((_,i)=>i);if([...mix].sort().join()!==l.map((_,i)=>i).join())throw Error('game: '+q.id+' mix');
+   pack.push({id:q.id,m:q.mode,nm:q.nm,yl:q.yl,l:l.map(x=>x[0]),ok:q.ok});
+   qb=`${q.map?mapSvg(q):''}<${od?'ol':'ul'} class="gop${od?' od':''}${q.art?' art':''}" data-op>${mix.map(i=>`<li${!od&&i===q.ok?' class="y"':''} data-i="${i}"><button type="button" aria-pressed="false" disabled>${q.art?`<svg viewBox="0 0 96 72" aria-hidden="true">${ART[i]}</svg>`:''}${od?`<i class="gno"><span>${i+1}</span></i>`:''}<span><b>${esc(l[i][0])}</b><small>${esc(l[i][1])}</small>${od?`<em>${esc(l[i][2])}</em>`:''}</span></button></li>`).join('')}</${od?'ol':'ul'}>
+<div class="gct" hidden><p class="gnow" aria-live="polite"></p><button class="btn go" type="button" data-ok disabled>${od?'이 차례로 맞혀 보기':'이것으로 맞혀 보기'}</button></div>
+<div class="gvd">${q.res?`<p class="gab${q.res.length>1&&q.res.some(x=>x[1].length>6)?' sm':''}">${q.res.map(([t,v,un],i)=>`<span><small>${esc(t)}</small>${i===q.res.length-1?`<b>${esc(v).replace(/^-/,'−')}<em>${un}</em></b>`:esc(v).replace(/^-/,'−')+(un?`<em>${un}</em>`:'')}</span>`).join('')}</p>`:''}<p class="gme" role="status"></p></div>`;
+  }
+  return`<section class="gq${q.mode?' m-'+q.mode:''}" id="${q.id}" aria-labelledby="${q.id}-t">
 <div class="gqa"><img src="img/sky-${q.sky}-1600.webp" srcset="img/sky-${q.sky}-800.webp 800w, img/sky-${q.sky}-1600.webp 1600w" sizes="(max-width:900px) 100vw, 460px" width="1600" height="912" alt=""${n?' loading="lazy"':''} decoding="async">
 <p class="gk0">${ico(q.i)}${q.topic} · ${q.when}</p><h2 id="${q.id}-t" tabindex="-1">${q.t}</h2><p>${fill(q.p)}</p></div>
-<div class="gqb"><p class="gyl"><b>${q.yl}</b><span>${q.unit}</span></p><div class="gch" data-c></div>
-<div class="gct" hidden><p class="gnow" aria-live="polite"></p><label><span class="vh">${q.atL} 예측</span><input type="range" min="0" max="1000" step="1"></label><p class="ghint">점을 위아래로 끌거나 막대를 미세요. 끝까지 밀면 눈금이 늘어납니다.</p><button class="btn go" type="button" data-ok>이 값으로 맞혀 보기</button></div>
-<div class="gvd"><p class="gab"><span><small>${nameOf(q.cut)}</small>${f(a,q.d)}</span><i aria-hidden="true"></i><span><small>${nameOf(q.at)}</small><b>${f(b,q.d)}<em>${q.unit}</em></b></span></p><p class="gme" role="status"></p></div></div>
-<div class="gqr"><ol class="gpt" aria-label="날씨가 값에 닿은 길">${q.path.map(x=>`<li>${fill(x)}</li>`).join('')}</ol>
-<div class="gr2"><div><h3>왜 그랬을까요</h3><p>${fill(q.why)}</p>${q.side?`<h3>${q.side.t} <small>${q.side.unit}</small></h3><div class="gch sm" data-side></div><p>${ref(esc(q.side.p))}</p>`:''}</div><div><h3>날씨 말고 함께 볼 것</h3><ul>${q.also.map(x=>`<li>${ref(esc(x))}</li>`).join('')}</ul>${doc?`<p class="gdoc"><a href="${L(doc.slug)}">${esc(q.doc[1])}</a></p>`:''}</div></div>
-<div class="gsr"><h3>자료</h3><ol>${q.src.map(([t,h],i)=>`<li id="${q.id}-s${i+1}"><a href="${h}" rel="noopener">${esc(t)}</a></li>`).join('')}</ol>${tb(s,q.unit,q.d,q.yl)}${q.side?tb(DATA[q.side.data],q.side.unit,q.side.d,q.side.t):''}</div></div></section>`});
- return{here:'game',url:'game',cls:'gm0',title:'날씨가 바꾼 값 | 날씨위키',og:'world-og.jpg',desc:'한파와 천연가스, 서리와 커피, 바람과 전기. 실제 기록을 보고 다음 값을 맞혀 보며 날씨와 경제의 관계를 배웁니다.',
+<div class="gqb"><p class="gyl"><b>${q.yl}</b><span>${q.unit||''}</span></p>${qb}</div>
+<div class="gqr"><ol class="gpt" aria-label="날씨가 닿은 길">${q.path.map(x=>`<li>${fill(x)}</li>`).join('')}</ol>
+<div class="gr2"><div><h3>왜 그랬을까요</h3><p>${fill(q.why)}</p>${q.side?`<h3>${q.side.t} <small>${q.side.unit}</small></h3><div class="gch sm" data-side></div><p>${ref(esc(q.side.p))}</p>`:''}</div><div><h3>${q.mode?'':'날씨 말고 '}함께 볼 것</h3><ul>${q.also.map(x=>`<li>${ref(esc(x))}</li>`).join('')}</ul>${doc?`<p class="gdoc"><a href="${L(doc.slug)}">${esc(q.doc[1])}</a></p>`:''}</div></div>
+<div class="gsr"><h3>자료</h3><ol>${q.src.map(([t,h],i)=>`<li id="${q.id}-s${i+1}"><a href="${h}" rel="noopener">${esc(t)}</a></li>`).join('')}</ol>${tail}</div></div></section>`});
+ return{here:'game',url:'game',cls:'gm0',title:'날씨가 바꾼 값 | 날씨위키',og:'world-og.jpg',desc:'한파와 천연가스, 가뭄과 운하, 일기도와 폭설. 실제 기록을 보고 그다음을 맞혀 보며 날씨와 산업, 살림의 관계를 배웁니다.',
   js:`<script>window.WWG=${JSON.stringify(pack).replace(/</g,'\\u003c')}</script><script src="game.js"></script>`,imgs:[...new Set(QUIZ.map(q=>'sky-'+q.sky))],
-  body:`<link rel="stylesheet" href="game.css"><div class="wrap gm" id="gm"><header class="gmh"><h1>날씨가 바꾼 값</h1><p>실제로 있었던 날씨입니다. 그다음 값이 어디로 갔을지 그래프 위에 점을 찍어 보세요.</p></header>
-<nav class="gst" aria-label="문제 고르기" hidden><ol>${QUIZ.map((q,n)=>`<li><a href="#${q.id}" data-n="${n}">${ico(q.i)}<span>${q.topic}</span></a></li>`).join('')}</ol></nav>
+  body:`<link rel="stylesheet" href="game.css"><div class="wrap gm" id="gm"><header class="gmh"><h1>날씨가 바꾼 값</h1><p>실제로 있었던 날씨입니다. 그다음에 무슨 일이 있었을지 맞혀 보세요.</p></header>
+<nav class="gst" aria-label="문제 고르기" hidden><ul class="gcp">${CHAPS.map(([t,l],i)=>`<li><a href="#${l[0]}" data-p="${i}">${t}<small></small></a></li>`).join('')}</ul>
+${CHAPS.map(([t,l],i)=>`<ol data-l="${i}" aria-label="${t}">${l.map(id=>{const n=QUIZ.findIndex(x=>x.id===id),q=QUIZ[n];return`<li><a href="#${id}" data-n="${n}">${ico(q.i)}<span>${q.topic}</span></a></li>`}).join('')}</ol>`).join('')}</nav>
 ${secs.join('\n')}
 <div class="gnx" hidden><button class="btn line" type="button" data-prev>이전</button><button class="btn go" type="button" data-next>다음 문제</button></div>
-<section class="gend" id="ways" aria-labelledby="ways-t"><div class="grs" hidden></div><h2 id="ways-t" tabindex="-1">날씨가 값에 닿는 네 갈래</h2><ul class="gws">${WAYS.map(([t,p,l])=>`<li><h3>${t}</h3><p>${p}</p><p class="gwl">${l.map(id=>{const q=QUIZ.find(x=>x.id===id);return`<a href="#${id}">${ico(q.i)}${q.nm}</a>`}).join('')}</p></li>`).join('')}</ul>
+<section class="gend" id="ways" aria-labelledby="ways-t"><div class="grs" hidden></div><h2 id="ways-t" tabindex="-1">날씨가 우리에게 닿는 여섯 갈래</h2><ul class="gws">${WAYS.map(([t,p,l])=>`<li><h3>${t}</h3><p>${p}</p><p class="gwl">${l.map(id=>{const q=QUIZ.find(x=>x.id===id);return`<a href="#${id}">${ico(q.i)}${q.nm}</a>`}).join('')}</p></li>`).join('')}</ul>
 <p class="fine">같은 날씨라도 쌓아 둔 양, 전쟁, 정책, 다른 나라의 사정에 따라 값은 다르게 움직입니다. 지난 일을 배우는 놀이일 뿐, 앞으로의 값을 알려 주거나 사고팔기를 권하지 않습니다.</p><p class="gag" hidden><button class="btn line" type="button" data-again>처음부터 다시</button></p></section></div>`}}
