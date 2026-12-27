@@ -96,10 +96,10 @@ function go(n,focus){
  if(focus){const h=$('h2',n<Q.length?secs[n]:end);h.focus({preventScroll:true});scrollTo({top:Math.max(0,nav.getBoundingClientRect().top+scrollY-64),behavior:'instant'})}
 }
 const at=()=>{const h=location.hash.slice(1),i=Q.findIndex(q=>q.id===h);return h==='ways'?Q.length:i};
-const move=n=>{const h='#'+(n===Q.length?'ways':Q[n].id);if(location.hash!==h)history.pushState(null,'',h);go(n,1)};
+const move=n=>{const h='#'+(n===Q.length?'ways':Q[n].id);if(location.hash!==h)try{history.pushState(null,'',h)}catch(e){}go(n,1)};
 G.classList.add('live');nav.hidden=false;
 G.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){const h=a.getAttribute('href').slice(1),i=h==='ways'?Q.length:Q.findIndex(q=>q.id===h);if(i>=0){e.preventDefault();move(i)}return}
- const b=e.target.closest('button');if(!b)return;if('next'in b.dataset)move(cur+1);else if('prev'in b.dataset)move(cur-1);else if('again'in b.dataset){got={};save();history.replaceState(null,'',location.pathname+location.search);location.reload()}});
+ const b=e.target.closest('button');if(!b)return;if('next'in b.dataset)move(cur+1);else if('prev'in b.dataset)move(cur-1);else if('again'in b.dataset){got={};save();location.hash=Q[0].id;location.reload()}});
 addEventListener('popstate',()=>{const i=at();go(i<0?0:i,1)});
 const i=at(),first=Q.findIndex(q=>!(q.id in got));go(i>=0?i:first<0?Q.length:first);
 })();
