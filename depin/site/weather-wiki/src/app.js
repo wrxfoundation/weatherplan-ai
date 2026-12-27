@@ -101,6 +101,7 @@ var hero=$('.hero');if(hero){
   vb.addEventListener('click',function(){want=v.paused;vl(!want);want?go():v.pause()});
   if('IntersectionObserver'in window)new IntersectionObserver(function(e){if(!want)return;e[0].isIntersecting?go():v.pause()}).observe(hero);
   var mw=$('.mw'),kr=$('.pin.many');if(mw&&kr&&mw.scrollWidth>mw.clientWidth)mw.scrollLeft=kr.offsetLeft-mw.clientWidth*.62;
+  var yw=$('.yw');if(yw)yw.scrollLeft=yw.scrollWidth; // 좁은 화면에서는 요즘 쪽부터 보인다
   // the day closest to today
   var best=W.days.map(function(d){return{d:d,g:gap(d[0],d[1])}}).sort(function(a,b){return Math.abs(a.g)-Math.abs(b.g)||b.g-a.g||b.d[2]-a.d[2]})[0],d=best.d,g=best.g,T=$('.today'),it=by[d[4]];
   $('.when',T).textContent=g===0?'오늘, '+M+'월 '+Dd+'일'+(d[2]&&d[2]<n.getFullYear()?' · '+(n.getFullYear()-d[2])+'년 전':''):d[0]+'월 '+d[1]+'일 · 오늘에서 '+Math.abs(g)+'일 '+(g>0?'뒤':'전');
@@ -113,7 +114,7 @@ var hero=$('.hero');if(hero){
 }
 
 /* calendar: mark today */
-var cal=$('.cal');if(cal){var sec=$('[data-m="'+M+'"]',cal);sec.classList.add('cur');$('.mnav a[href="#m'+M+'"]').classList.add('on');
+var cal=$('.cal');if(cal){var sec=$('[data-m="'+M+'"]',cal);sec.classList.add('cur');var ma=$('.mnav a[href="#m'+M+'"]'),mb0=ma.parentNode;ma.classList.add('on');mb0.scrollLeft=ma.offsetLeft-mb0.clientWidth/2;
   var lis=$$('li',sec),mark=el('span','nowl','오늘 '+M+'월 '+Dd+'일'),after=null;lis.forEach(function(li){var k=li.dataset.md.split('-');if(+k[1]===Dd)li.classList.add('on');if(+k[1]<Dd)after=li});
   if(!lis.some(function(l){return l.classList.contains('on')})){var ml=el('li');ml.appendChild(mark);var u=$('ul',sec);if(u)u.insertBefore(ml,after?after.nextSibling:u.firstChild)}}
 
@@ -200,6 +201,8 @@ var rd=$('#reader');if(rd){
   var go1=$('#goon'),old=pos[here];if(old&&old.p>=3&&old.p<96){go1.hidden=false;$('span',go1).textContent='이어서 읽기 '+old.p+'%';go1.addEventListener('click',function(){goTo(old)})}
   var st0;function track(){var p=pct();bar.style.transform='scaleX('+p/100+')';clearTimeout(st0);st0=setTimeout(function(){page();if(p>=3){var w=where();pos[here]={i:w.i,o:w.o,p:p,t:Date.now()};put('ww-pos',pos)}},400)}
   addEventListener('scroll',track,{passive:true});addEventListener('resize',page);
+  // 정보 상자가 단추 자리에 와 있는 동안은 단추를 감춘다(글자를 가린다)
+  var fx=$('aside.fx');if(fx&&'IntersectionObserver'in window)new IntersectionObserver(function(e){rb.classList.toggle('off',e[0].isIntersecting)},{rootMargin:'-88% 0px 0px 0px'}).observe(fx);
   apply();if(set.t){set.t=false;turn(true)}
   if(location.hash==='#go'&&old)goTo(old);else{var mm=location.hash.match(/^#mark(\d+)$/);if(mm&&mk[here]&&mk[here][mm[1]])goTo(mk[here][mm[1]])}
   track()}
