@@ -81,7 +81,7 @@ button:active,.btn:active{translate:0 1px}
 .pin{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;display:grid;place-items:center;border-radius:50%}
 .pin::before{content:"";width:9px;height:9px;border-radius:50%;--c:var(--dot,var(--sky));background:color-mix(in srgb,var(--c) var(--po,50%),transparent) padding-box;border:.7px solid color-mix(in srgb,var(--c) 90%,#000);box-sizing:content-box;transition:transform .15s}
 .pin:hover,.pin:focus-visible,.pin.on{z-index:2}.pin:hover::before,.pin:focus-visible::before,.pin.on::before{transform:scale(1.45);--dot:var(--now)}
-.pin>span{position:absolute;white-space:nowrap;font-size:13px;line-height:1.5;color:var(--ink);opacity:0;pointer-events:none;text-shadow:0 0 3px var(--sea),0 0 3px var(--sea),0 0 5px var(--sea)}
+.pin>span{position:absolute;white-space:nowrap;font-size:13px;line-height:1.5;color:var(--ink);opacity:0;pointer-events:none;font-weight:500;text-shadow:0 0 2px var(--sea),0 0 2px var(--sea),0 0 3px var(--sea),0 0 4px var(--sea),0 0 6px var(--sea),0 0 8px var(--sea)}
 .pin.lb>span{opacity:1}.pin.r>span{left:22px}.pin.l>span{right:22px}.pin.t>span{bottom:21px}.pin.b>span{top:21px}
 @media (max-width:1240px){.mw .pin>span{opacity:0}}@media (max-width:1160px){.mk .pin>span{opacity:0}}
 .pin.many{width:34px;height:34px;margin:-17px 0 0 -17px;color:var(--paper);font-size:12px;font-weight:700;text-decoration:none;z-index:1;isolation:isolate}.pin.many::before{position:absolute;z-index:-1;inset:4.3px;width:auto;height:auto;--dot:var(--ink);--po:66%}
