@@ -38,3 +38,21 @@ html:not(.js) #ezb{display:none}#ezb .ic{width:22px;height:22px;color:inherit}#e
 :root[data-paper="teal"]{--paper:#d9ebe6;--card:#ecf6f3;--ink:#12302e;--ink-2:#34514e;--ink-3:#466360;--line:#b3cfc9;--mist:#c9dfd9;--sky-soft:#bcdcd6;--teal-soft:#c3e2db;--glass:rgba(240,251,248,.62);--pk:rgba(233,246,242,.55);--sh:rgba(14,56,52,.24);--air:#b9d9d2}
 /* 알림이 아래 막대의 단추를 덮지 않게 */
 :is(.turn,.au) .toast{bottom:84px}
+
+/* ── 배경 셋(보기 설정에서 고른다). 고르지 않으면 style.css 의 색 번짐 그대로다. 그림은 거기서 쓰는 bg · bg-d · bg-g 를 함께 쓴다 ──
+   --bm 색 번짐, --bn 종이 결, --bv 종이 결 위에 덮는 바탕색(짙은 바탕일수록 흰 알갱이가 튀어서 많이 덮는다), --bw 견본의 바탕, --bs 단색 */
+:root{--bm:url(img/bg.webp);--bn:url(img/bg-g.png);--bv:0%;--bw:#fafdfd;--bs:#ecf5f7}
+:root[data-paper]{--bv:50%;--bw:var(--paper);--bs:var(--paper)}
+:root[data-theme="dark"]{--bm:url(img/bg-d.webp);--bv:88%;--bw:#101820;--bs:#101820}
+@media (prefers-color-scheme:dark){:root:not([data-theme],[data-paper]){--bm:url(img/bg-d.webp);--bv:88%;--bw:#101820;--bs:#101820}}
+.ez .bgh{margin-top:14px}.bg0{grid-template-columns:repeat(3,1fr)}.bg0 button:disabled{opacity:.4;cursor:default}
+.bg0 .flat{background:var(--bs)}.bg0 .mix{background:var(--bm) 50% 40%/170px auto,var(--bw);background-blend-mode:multiply}:root[data-theme="dark"] .bg0 .mix{background-blend-mode:normal}
+.bg0 .paper{background:linear-gradient(color-mix(in srgb,var(--bw) var(--bv),transparent) 0 0),var(--bn) 0 0/130px,var(--bn) 47px 71px/130px,var(--bw)}
+/* 단색(밝은 화면)은 색 번짐을 고르게 편 색이다. 카드가 묻히지 않게 카드를 그보다 희게 한다 */
+:root[data-bg="flat"][data-theme="light"]:not([data-paper]){--paper:#ecf5f7;--card:#fbfdfe}
+@media (prefers-color-scheme:light){:root[data-bg="flat"]:not([data-theme],[data-paper]){--paper:#ecf5f7;--card:#fbfdfe}}
+:root[data-bg="flat"] body{background:var(--paper)}
+:root[data-bg="paper"] body{background:linear-gradient(color-mix(in srgb,var(--paper) var(--bv),transparent) 0 0),var(--bn) 0 0/200px,var(--bn) 71px 113px/200px,var(--paper)}
+:root[data-bg="mix"]:is([data-paper="sepia"],[data-paper="teal"]) body{background:var(--bm) 50% 0/max(100%,1200px) auto repeat-y,var(--paper);background-blend-mode:multiply}
+:root[data-paper="ink"] body{background:#fff!important}
+@media print{:root[data-bg] body{background:none}}

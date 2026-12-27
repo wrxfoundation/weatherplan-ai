@@ -1,5 +1,5 @@
 /* ══ 보기 설정: 읽기 화면 · 글자 크기 · 글꼴 · 줄 간격 · 내 책장 · 단축키. 문서에서는 저절로 내리기 · 쪽 넘기기 · 책갈피 · 읽던 자리까지.
-   빌드가 app.js 뒤에 이어 붙인다. 값은 모두 localStorage(ww-paper · ww-theme · ww-read · ww-saved · ww-pos · ww-marks)에만 남는다 ══ */
+   빌드가 app.js 뒤에 이어 붙인다. 값은 모두 localStorage(ww-paper · ww-theme · ww-bg · ww-read · ww-saved · ww-pos · ww-marks)에만 남는다 ══ */
 (function(){
 'use strict';
 var U=window.WWU,$=U.$,$$=U.$$,el=U.el,store=U.store,by=U.by,toast=U.toast,fold=U.fold,hide=U.hide,D=document,R=D.documentElement,here=D.body.dataset.here;
@@ -14,10 +14,14 @@ function load(){set=J('ww-read',{f:0,l:1,s:'sans',v:3})}
 /* 읽기 화면: 세피아 · 청록 · 전자책은 밝은 화면 위에 종이색(data-paper)을 얹는다 */
 var PAPERS=['sepia','teal','ink'];
 function setPaper(p){var q=PAPERS.indexOf(p)>=0?p:'';if(q)R.dataset.paper=q;else R.removeAttribute('data-paper');R.dataset.theme=p==='dark'?'dark':'light';store.set('ww-paper',q);store.set('ww-theme',R.dataset.theme);apply()}
+/* 배경: 색 번짐(처음 값) · 단색 · 흰 종이. 고르지 않았으면 세피아 · 청록은 단색 그대로 둔다. 전자책은 늘 흰 바탕 */
+var BGS=['mix','flat','paper'];
+function setBg(b){if(BGS.indexOf(b)>=0)R.dataset.bg=b;else R.removeAttribute('data-bg')}
 function size100(){return Math.round((FS[set.f+1]||1)*100)+'%'}
 function apply(){R.style.setProperty('--k',FS[set.f+1]||1);R.style.setProperty('--lh',(NW.matches?[1.6,1.8,2.1]:[1.65,1.9,2.25])[set.l]||1.9);R.dataset.rf=set.s;
   $('#fsz').textContent=size100();$('[data-f="-1"]').disabled=set.f<=-1;$('[data-f="1"]').disabled=set.f>=FS.length-2;
-  var c={l:String(set.l),s:set.s,p:R.dataset.paper||R.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')};
+  var ink=R.dataset.paper==='ink';$$('[data-k=b] button',ez).forEach(function(b){b.disabled=ink});
+  var c={l:String(set.l),s:set.s,b:ink?'':R.dataset.bg||(R.dataset.paper?'flat':'mix'),p:R.dataset.paper||R.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')};
   $$('[data-k]',ez).forEach(function(g){$$('button',g).forEach(function(b){b.setAttribute('aria-pressed',b.value===c[g.dataset.k])})});
   $$('.fz button',ez).forEach(function(b){b.setAttribute('aria-pressed',+b.value===set.f)})}
 var keep=function(f){f()}; // 문서에서는 읽던 문장이 그 자리에 남게 바꾼다(아래)
@@ -25,7 +29,7 @@ function change(f){keep(function(){f();apply();put('ww-read',set)})}
 function size(f){change(function(){set.f=Math.max(-1,Math.min(FS.length-2,f))})}
 $$('[data-f]',ez).forEach(function(b){b.addEventListener('click',function(){size(set.f+ +b.dataset.f)})});
 $$('.fz button',ez).forEach(function(b){b.addEventListener('click',function(){size(+b.value)})});
-$$('[data-k] button',ez).forEach(function(b){b.addEventListener('click',function(){var k=b.parentNode.dataset.k;if(k==='p')setPaper(b.value);else change(function(){set[k]=k==='l'?+b.value:b.value})})});
+$$('[data-k] button',ez).forEach(function(b){b.addEventListener('click',function(){var k=b.parentNode.dataset.k;if(k==='p')setPaper(b.value);else if(k==='b'){setBg(b.value);store.set('ww-bg',b.value);apply()}else change(function(){set[k]=k==='l'?+b.value:b.value})})});
 
 /* 내 책장: 저장한 문서와 최근 읽은 글. 읽은 기록은 문서를 3% 넘게 내려 읽은 때부터 남는다 */
 function fill(k,l,note,hash,empty){var d=$('[data-lib='+k+']',ez),box=$('div',d);$('b',d).textContent=l.length;box.textContent='';
@@ -62,7 +66,7 @@ D.addEventListener('keydown',function(e){
 
 load();apply();if(NW.addEventListener)NW.addEventListener('change',function(){keep(apply)});
 // 뒤로 가기로 되살아난 쪽에도 다른 쪽에서 바꾼 설정을 맞춘다
-addEventListener('pageshow',function(e){if(!e.persisted)return;open(false);load();pos=J('ww-pos',{});var p=store.get('ww-paper'),t=store.get('ww-theme');if(PAPERS.indexOf(p)>=0)R.dataset.paper=p;else R.removeAttribute('data-paper');if(t)R.dataset.theme=t;apply()});
+addEventListener('pageshow',function(e){if(!e.persisted)return;open(false);load();pos=J('ww-pos',{});var p=store.get('ww-paper'),t=store.get('ww-theme');if(PAPERS.indexOf(p)>=0)R.dataset.paper=p;else R.removeAttribute('data-paper');if(t)R.dataset.theme=t;setBg(store.get('ww-bg'));apply()});
 
 /* ── 문서에서만 ── */
 if(tx){
