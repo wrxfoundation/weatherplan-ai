@@ -1,0 +1,112 @@
+// 「날씨가 바꾼 값」: 지난 기록을 보고 다음 값을 맞혀 보는 놀이. 움직임은 game.js, 모양은 game.css, 기록은 game-data.mjs
+// 문제와 답은 모두 HTML 로 적어 둔다. 자바스크립트가 없으면 여덟 문제가 답과 함께 차례로 보인다
+// cut: 여기까지 보여 줌 / at: 맞힐 곳. 본문의 {a} {b} {x} 는 기록에서 셈해 넣는다(앞 값, 답, 몇 배). [^n] 은 src 의 n번째
+import DATA from './game-data.mjs';
+export const QUIZ=[
+{id:'solar',nm:'우리나라 태양광',data:'solar',i:'sun0',sky:'clear',topic:'태양광',when:'우리나라, 2016~2025년 평균',cut:'5월',at:'8월',atL:'8월',unit:'시간',d:2,lo:0,hi:8,yl:'하루 평균 발전시간',
+ ticks:['1월','3월','5월','8월','10월','12월'],
+ t:'가장 더운 8월, 태양광 발전은 늘어날까요',
+ p:'우리나라 태양광 발전소가 온 힘으로 돌았다고 치면 하루에 몇 시간이나 돈 셈인지, 달마다 재어 열 해를 평균했습니다. 해가 길어지면서 5월에는 {a}까지 늘었습니다. 햇볕이 뜨거운 8월은 어떨까요.',
+ path:['장마와 구름, 더위','빛은 가려지고 뜨거운 패널은 힘이 빠짐','발전시간이 줄어듦'],
+ why:'한 해 가운데 태양광이 가장 많이 도는 달은 한여름이 아니라 봄입니다. 여름에는 장마와 구름이 빛을 가리고, 패널은 25도를 넘어 뜨거워질수록 효율이 떨어집니다.[^2] 그래서 7월과 8월은 4월보다도 적게 돕니다.[^1]',
+ also:['해마다 다릅니다. 중부지방 장마가 54일로 가장 길었던 2020년에는 7월이 2.82시간에 그쳤습니다.[^1][^3]','가장 적은 달은 12월입니다. 겨울에는 빛 자체가 모자랍니다.[^2]','전력시장에서 거래한 전기만 셈했습니다. 지붕 위 작은 설비 가운데 많은 수는 들어 있지 않습니다.[^1]'],
+ side:{data:'windkr',t:'같은 자료로 본 풍력',unit:'시간',d:2,p:'바람은 거꾸로 겨울에 많이 돌고 여름에 쉽니다. 둘을 함께 두면 서로 모자란 철을 메워 줍니다.[^1]'},
+ src:[['전력거래소 전력통계정보시스템: 월별 전력거래량과 시장참여 설비용량','https://epsis.kpx.or.kr/epsisnew/selectEkmaPtdBftChart.do?menuId=040501'],['에너지경제신문: 계절별 발전시간, 태양광은 봄 풍력은 겨울(2021)','https://m.ekn.kr/view.php?key=20210203010000810'],['기상청: 2020년 기후분석 결과','https://www.kma.go.kr/kma/flexer/html/press/2021/01/13/ATC202101131354371_cf018576-18ac-4e0d-ac95-eaad1f26945c.hwp.files/Sections1.html']],
+ doc:['yangsan-hottest-day','우리나라가 가장 뜨거웠던 날']},
+{id:'wind',nm:'풍력발전기',data:'curve',i:'wind',sky:'clear',topic:'풍력',when:'연구용 5,000kW 풍력발전기',cut:5,at:10,atL:'초속 10m',unit:'kW',d:0,lo:0,hi:1000,yl:'바람 세기마다 내는 전기',xu:'초속 m',
+ ticks:[3,5,10,15,20,25],
+ t:'바람이 두 배로 세지면 전기도 두 배일까요',
+ p:'풍력발전기 한 대가 바람 세기에 따라 내는 전기입니다. 초속 5m 바람에서는 약 {a}를 냅니다. 바람이 두 배인 초속 10m가 되면 얼마나 낼까요.',
+ path:['바람이 두 배','바람에 실린 힘은 여덟 배','전기는 약 {x}'],
+ why:'바람에 실린 힘은 빠르기를 세 번 곱한 만큼 커집니다. 두 배면 2×2×2, 여덟 배입니다.[^2] 거꾸로 바람이 조금만 약해져도 풍력은 크게 줄어듭니다.',
+ also:['끝없이 늘지는 않습니다. 초속 11.4m를 넘으면 날개를 비틀어 바람을 흘려보내며 5,000kW를 지킵니다.[^1]','초속 25m까지만 돌도록 설계했습니다. 태풍처럼 센 바람은 전기가 되지 않습니다.[^1]','파는 기계가 아니라 연구용 기준 모형입니다. 값은 보고서의 그래프에서 읽은 어림값입니다.[^1]'],
+ src:[['미국 국립재생에너지연구소: 5MW 해상풍력 기준 모형 보고서 TP-500-38060(2009), 그림 9-1','https://www.osti.gov/servlets/purl/947422'],['아이오와주립대학교: Wind Power','https://meteor.geol.iastate.edu/windresearch/windpower.html']],
+ doc:['beaufort-scale','바람을 0부터 12까지 세는 법']},
+{id:'texas',nm:'미국 천연가스',data:'texas',i:'cold',sky:'snow',topic:'천연가스',when:'미국, 2021년 2월',cut:'2021-02-10',at:'2021-02-17',atL:'2월 17일',unit:'달러',d:2,lo:0,hi:8,yl:'천연가스 기준 가격(100만 BTU)',
+ ticks:[['2021-01-25','1월 25일'],['2021-02-10','2월 10일'],['2021-02-17','17일'],['2021-03-01','3월 1일']],
+ t:'따뜻한 텍사스에 한파가 닥쳤습니다',
+ p:'2021년 2월 중순, 텍사스의 기온이 평년보다 16도 가까이 낮아졌습니다.[^2] 텍사스는 미국에서 천연가스를 가장 많이 쓰는 주입니다.[^3] 2월 10일 미국 천연가스 기준 가격은 {a}였습니다. 이레 뒤에는 얼마였을까요.',
+ path:['영하의 추위','난방은 늘고 가스정은 얼어붙음','값이 {x}로 뜀'],
+ why:'쓸 곳은 늘었는데 나오는 길까지 얼었습니다. 가스와 함께 올라온 물이 관 입구에서 얼어 흐름을 막았습니다. 텍사스의 하루 생산량은 며칠 사이 거의 45% 줄어든 것으로 추정합니다. 추운 지방과 달리 설비에 얼지 않게 하는 채비가 덜 되어 있었습니다.[^2]',
+ also:['추위가 풀리자 값도 곧 내려왔습니다. 3월 1일에는 2.70달러였습니다.[^1]','대부분 주에서 가정의 가스 요금은 그달에 거의 그대로였습니다. 요금을 미리 정해 두는 제도 때문입니다.[^3]','이 한파로 텍사스주가 확인한 사망자는 246명입니다.[^4]'],
+ src:[['미국 에너지정보청: 천연가스 기준 가격(헨리허브) 일별','https://www.eia.gov/dnav/ng/hist/rngwhhdD.htm'],['미국 에너지정보청: 한파로 텍사스 가스 생산이 거의 절반으로(2021)','https://www.eia.gov/todayinenergy/detail.php?id=46896'],['미국 에너지정보청: 2021년 2월 한파와 천연가스(2021)','https://www.eia.gov/todayinenergy/detail.php?id=47896'],['텍사스주 보건부: 2021년 2월 겨울 폭풍 사망 보고서','https://www.dshs.texas.gov/sites/default/files/news/updates/SMOC_FebWinterStorm_MortalitySurvReport_12-30-21.pdf']],
+ doc:['jet-stream','찬 공기를 붙들고 있는 하늘의 강']},
+{id:'europe',nm:'유럽 천연가스',data:'europe',i:'hot',sky:'dusk',topic:'천연가스',when:'유럽, 2022~2023년 겨울',cut:'2022-12',at:'2023-03',atL:'2023년 3월',unit:'달러',d:2,lo:0,hi:80,yl:'유럽 천연가스 가격(100만 BTU)',
+ ticks:[['2022-01','2022년 1월'],['2022-08','8월'],['2023-03','2023년 3월'],['2023-12','12월']],
+ t:'유럽의 겨울이 유난히 따뜻했습니다',
+ p:'2022년 러시아가 유럽으로 보내는 가스를 크게 줄이자 8월의 유럽 가스값은 70.04달러까지 올랐습니다.[^1][^3] 그런데 그해 겨울은 유럽에서 기록상 두 번째로 따뜻했습니다.[^2] 12월에 {a}였던 값은 이듬해 3월 얼마가 되었을까요.',
+ path:['따뜻한 겨울','난방을 덜 해 저장고에 가스가 남음','값이 내려감'],
+ why:'겨울이 끝난 4월 1일, 유럽의 가스 저장고는 56%가 차 있었습니다. 난방철이 끝날 때로는 기록상 가장 높은 비율입니다. 난방에 쓸 가스가 그만큼 남았다는 뜻입니다.[^2]',
+ also:['날씨만은 아닙니다. 가스를 아끼는 정책이 나왔고, 2022년 유럽연합의 가스 소비는 13% 넘게 줄었습니다.[^3]','배로 실어 온 액화천연가스도 크게 늘었습니다. 2022년에는 한 해 전보다 65% 많았습니다.[^2]','아시아의 겨울도 따뜻해서 아시아로 갈 배가 유럽으로 왔습니다.[^2]'],
+ src:[['세계은행: 원자재 가격 자료(Pink Sheet) 월별','https://www.worldbank.org/en/research/commodity-markets'],['미국 에너지정보청: 유럽 가스 재고, 난방철 끝 기준 최고(2023)','https://www.eia.gov/todayinenergy/detail.php?id=56400'],['폴란드 동방연구센터: 유럽연합 가스 시장의 변화(2023)','https://www.osw.waw.pl/en/node/31560']],
+ doc:['thames-frost-fair','템스강이 얼어붙던 유럽의 겨울']},
+{id:'corn',nm:'미국 옥수수',data:'corn',i:'drop',sky:'clear',topic:'옥수수',when:'미국, 2012년 여름',cut:'2012-06',at:'2012-08',atL:'2012년 8월',unit:'달러',d:1,lo:0,hi:500,yl:'국제 옥수수 가격(1톤)',
+ ticks:[['2011-10','2011년 10월'],['2012-08','2012년 8월'],['2013-03','2013년 3월'],['2013-12','12월']],
+ t:'미국 곡창지대에 비가 오지 않습니다',
+ p:'2012년 봄, 미국은 옥수수를 일찍 심었고 출발이 좋았습니다. 그런데 6월은 몹시 메말랐고 7월은 뜨겁고 메말랐습니다.[^2] 6월에 {a}였던 국제 옥수수값은 8월에 얼마였을까요.',
+ path:['덥고 메마른 여름','옥수수가 덜 여묾','값이 {x}'],
+ why:'6월 가뭄에 1헥타르마다 약 1.2톤, 7월의 더위와 가뭄에 약 1.4톤을 잃은 것으로 추정합니다. 결국 1헥타르에서 7.7톤만 거두었습니다. 1995년 뒤로 가장 적은 양입니다.[^2]',
+ also:['미국은 옥수수를 가장 많이 수출하는 나라여서 세계 값이 함께 움직였습니다.[^3]','옥수수는 식용유와 사료, 자동차 연료로도 쓰입니다. 모자라면 여러 곳의 값이 따라 움직입니다.[^3]','오른 값이 내내 이어지지는 않았습니다. 2013년 12월에는 197.4달러였습니다.[^1]'],
+ src:[['세계은행: 원자재 가격 자료(Pink Sheet) 월별','https://www.worldbank.org/en/research/commodity-markets'],['미국 농무부 경제연구소: 2012년 가뭄과 더위가 줄인 옥수수 수확량(2013)','https://www.ers.usda.gov/data-products/charts-of-note/76883'],['크리스천 사이언스 모니터: 미국 옥수수 지대의 가뭄과 세계 식량(2012)','https://www.csmonitor.com/USA/2012/0810/Alarms-sound-over-world-food-supply-as-drought-wilts-US-Corn-Belt']],
+ doc:['black-sunday-1935','같은 평원을 덮친 1935년의 먼지 폭풍']},
+{id:'coffee',nm:'브라질 커피',data:'coffee',i:'cold',sky:'snow',topic:'커피',when:'브라질, 1975년 7월',cut:'1975-06',at:'1977-04',atL:'1977년 4월',unit:'달러',d:2,lo:0,hi:3,yl:'아라비카 커피 가격(1kg)',
+ ticks:[['1974-01','1974년'],['1975-06','1975년 6월'],['1977-04','1977년 4월'],['1978-06','1978년 6월']],
+ t:'커피밭에 하룻밤 서리가 내렸습니다',
+ p:'1975년 7월 18일 아침, 브라질 파라나주의 커피밭이 얼어붙어 있었습니다. 적어도 60%가 망가진 것으로 추정했습니다.[^2] 6월에 {a}였던 커피값은 1977년 4월에 얼마였을까요.',
+ path:['하룻밤의 서리','열매와 함께 나무까지 얼어 죽음','두 해에 걸쳐 {x}로 오름'],
+ why:'값은 곧바로 뛰지 않았습니다. 서리 다음 달인 8월에 1.84달러, 한 해 뒤에 3.03달러였습니다.[^1] 나무가 죽은 탓에 이듬해 브라질 수확이 서리 전 기대의 절반쯤일 것이라는 전망이 나왔고, 세계가 마실 커피가 모자란다는 셈이 퍼지면서 값이 계속 올랐습니다.[^3]',
+ also:['같은 때 커피를 많이 내던 앙골라에서 내전이 났고, 1976년에는 과테말라 지진이 수확철을 덮쳤습니다.[^3]','서리가 늘 이렇게 끝나지는 않습니다. 1981년 7월 서리 때는 25% 올랐다가 도로 내려왔습니다. 쌓아 둔 커피가 넉넉했기 때문입니다.[^4]','파라나주는 이 서리를 겪고 콩과 다른 곡식을 더 심는 쪽으로 돌아섰습니다.[^2]'],
+ src:[['세계은행: 원자재 가격 자료(Pink Sheet) 월별','https://www.worldbank.org/en/research/commodity-markets'],['브라질 파라나주 통신: 검은 서리 50년(2025)','https://www.parana.pr.gov.br/aen/Noticia/Ha-50-anos-geada-negra-marcava-fim-de-um-ciclo-e-diversificacao-da-economia-do-Parana'],['스프러지: 1975년 검은 서리와 커피값의 역사(2022)','https://specialprojects.sprudge.com/?p=353'],['크리스천 사이언스 모니터: 7월 서리를 견딘 브라질 커피(1981)','https://www.csmonitor.com/1981/0911/091151.html']],
+ doc:['year-without-summer','여름에 서리가 내린 해, 1816년']},
+{id:'harvey',nm:'미국 원유',data:'harvey',i:'eyew',sky:'storm',topic:'원유',when:'미국, 2017년 8월',cut:'2017-08-25',at:'2017-08-30',atL:'8월 30일',unit:'달러',d:2,lo:40,hi:56,yl:'미국 원유 가격(1배럴)',
+ ticks:[['2017-08-14','8월 14일'],['2017-08-25','25일'],['2017-08-30','30일'],['2017-09-15','9월 15일']],
+ t:'허리케인이 정유소가 모인 바닷가를 덮쳤습니다',
+ p:'2017년 8월 25일 허리케인 하비가 텍사스에 상륙했습니다. 미국 정유 시설의 절반 남짓이 이 바닷가 일대에 모여 있습니다.[^2] 큰비에 정유소가 하나둘 멈췄습니다. 25일에 {a}였던 원유값은 닷새 뒤 얼마였을까요.',
+ path:['허리케인과 큰물','원유를 사 가던 정유소가 멈춤','원유는 내리고 휘발유는 오름'],
+ why:'정유소는 원유를 사 가는 손님입니다. 손님이 문을 닫자 원유는 갈 곳을 잃고, 휘발유는 만드는 곳이 줄어 모자랐습니다. 멕시코만 연안 정유소가 처리한 원유는 한 주 만에 34% 줄었습니다.[^2] 같은 폭풍에 두 값이 반대로 움직인 까닭입니다.[^3]',
+ also:['그때는 세계에 원유가 넉넉하던 때였습니다. 모자라던 때라면 다르게 움직였을 수 있습니다.[^3]','같은 주 미국의 원유 재고는 예상보다 많이 줄었습니다. 값이 오를 만한 소식이었는데도 내렸습니다.[^3]','내린 값은 오래가지 않았습니다. 9월 15일에는 49.90달러로 허리케인 앞보다 높았습니다.[^1]'],
+ side:{data:'gasoline',t:'같은 때 휘발유 도매값',unit:'센트',d:1,lo:35,hi:60,ticks:[['2017-08-14','8월 14일'],['2017-08-31','31일'],['2017-09-15','9월 15일']],p:'멕시코만 연안 휘발유는 1리터에 43.8센트에서 엿새 만에 54.6센트로 올랐습니다.[^4]'},
+ src:[['미국 에너지정보청: 서부텍사스원유 현물 가격 일별','https://www.eia.gov/dnav/pet/hist/RWTCD.htm'],['미국 에너지정보청: 허리케인 하비와 정유소, 휘발유값(2017)','https://www.eia.gov/todayinenergy/detail.php?id=32852'],['폭스 비즈니스: 원유는 내리고 휘발유는 뛰고(2017)','https://www.foxbusiness.com/features/oil-prices-fall-but-gasoline-surges-as-harvey-forces-refinery-shutdowns'],['미국 에너지정보청: 멕시코만 연안 휘발유 현물 가격 일별','https://www.eia.gov/dnav/pet/hist/eer_epmru_pf4_rgc_dpgD.htm']],
+ doc:['katrina-2005','뉴올리언스를 덮친 허리케인 카트리나']},
+{id:'german',nm:'독일 전기',data:'german',i:'fog',sky:'fog',topic:'전기',when:'독일, 2024년 12월',cut:'2024-12-10',at:'2024-12-12',atL:'12월 12일',unit:'유로',d:1,lo:0,hi:300,yl:'전기 도매 가격(1MWh, 하루 평균)',
+ ticks:[['2024-12-02','12월 2일'],['2024-12-10','10일'],['2024-12-12','12일'],['2024-12-20','20일']],
+ t:'해가 짧은 겨울, 바람까지 멈췄습니다',
+ p:'독일은 풍력을 많이 쓰는 나라입니다. 2024년 12월, 흐린 하늘에 바람까지 잦아들었습니다. 9일 하루 평균 30.7GW이던 풍력 발전은 12일에 1.4GW가 되었습니다.[^1] 10일에 {a}였던 전기 도매값은 12일에 얼마였을까요.',
+ path:['흐리고 바람 없는 날','풍력과 태양광이 함께 쉼','값이 {x}로 뜀'],
+ why:'독일에서는 이런 날을 「둥켈플라우테」, 어두운 무풍이라고 부릅니다. 바람과 해가 쉬면 나머지 발전소를 거의 다 돌려야 합니다. 12일 오후 5시부터 한 시간은 936유로까지 올랐습니다.[^2] 바람이 돌아온 15일에는 하루 평균 46.8유로로 내려왔습니다.[^1]',
+ also:['추워서 전기를 많이 썼고, 화력발전소 11GW쯤이 그날 돌지 않고 있었습니다.[^3]','당국이 값을 일부러 올린 흔적이 있는지 조사했지만 찾지 못했습니다.[^2]','가정은 대개 값을 길게 정해 두고 써서 바로 영향을 받지 않았습니다. 그날그날 값으로 사던 제철소는 일을 멈췄습니다.[^3]'],
+ side:{data:'windde',t:'같은 때 풍력 발전',unit:'GW',d:1,p:'바람이 가장 약했던 이틀과 값이 가장 비쌌던 이틀이 겹칩니다.[^1]'},
+ src:[['독일 연방네트워크청 SMARD 자료(CC BY 4.0), energy-charts.info에서 받음','https://www.energy-charts.info/charts/price_spot_market/chart.htm?l=en&c=DE'],['독일 연방네트워크청: 2024년 겨울 전기값 급등 조사 결과(2025)','https://www.smard.de/en/study-of-electricity-price-peaks-completed-218346'],['클린에너지와이어: 독일의 둥켈플라우테와 전기값(2024)','https://www.cleanenergywire.org/news/short-term-power-prices-spike-amid-new-dunkelflaute-germany-most-customers-unaffected']],
+ doc:['great-smog-1952','바람이 멈춘 닷새, 런던 스모그']}];
+// 날씨가 값에 닿는 네 갈래(마지막 화면)
+const WAYS=[['쓰는 양이 바뀜','추우면 난방이 늘고, 따뜻하면 남습니다.',['texas','europe']],['나는 양이 바뀜','가뭄과 서리는 거둘 것을 줄입니다. 나무가 죽으면 몇 해를 갑니다.',['corn','coffee']],['발전량이 바뀜','해와 바람은 날씨가 곧 연료입니다.',['solar','wind','german']],['길목이 막힘','공장이 멈추면 재료는 남고 물건은 모자랍니다.',['harvey']]];
+const f=(v,d)=>v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const times=r=>r>=1.5?(r<10?r.toFixed(1).replace(/\.0$/,''):Math.round(r))+'배':r>=1?Math.round((r-1)*100)+'% 오름':Math.round((1-r)*100)+'% 내림';
+const nameOf=k=>typeof k==='number'?`초속 ${k}m`:/^\d{4}-\d\d$/.test(k)?`${k.slice(0,4)}년 ${+k.slice(5)}월`:/^\d{4}-/.test(k)?`${+k.slice(5,7)}월 ${+k.slice(8)}일`:k;
+export function game({L,ico,esc,docs}){
+ const pack=[];
+ const secs=QUIZ.map((q,n)=>{
+  const s=DATA[q.data],val=k=>{const r=s.find(x=>x[0]===k);if(!r)throw Error('game: '+q.id+' 기록에 없는 자리 '+k);return r[1]},a=val(q.cut),b=val(q.at),u=v=>f(v,q.d)+q.unit;
+  const ref=t=>t.replace(/((?:\[\^\d+\])+)/g,m=>`<sup>${[...m.matchAll(/\d+/g)].map(x=>{if(!q.src[x[0]-1])throw Error('game: '+q.id+' 없는 출처 '+x[0]);return`<a href="#${q.id}-s${x[0]}">${x[0]}</a>`}).join(' ')}</sup>`);
+  const fill=t=>ref(esc(t).replace('{a}',`<b>${u(a)}</b>`).replace('{x}',times(b/a)));
+  const used=JSON.stringify([q.p,q.why,q.also,q.side]);q.src.forEach((x,i)=>{if(!used.includes(`[^${i+1}]`)&&!(i===0))throw Error('game: '+q.id+' 부르지 않은 출처 '+(i+1))});
+  const doc=docs.get(q.doc[0]);
+  const tb=(rows,unit,d,cap)=>`<details class="gtb"><summary>${cap} 표로 보기</summary><div><table><tbody>${rows.map(([k,v])=>`<tr><th scope="row">${nameOf(k)}</th><td>${f(v,d)}${unit}</td></tr>`).join('')}</tbody></table></div></details>`;
+  pack.push({id:q.id,s,cut:q.cut,at:q.at,atL:q.atL,unit:q.unit,d:q.d,lo:q.lo,hi:q.hi,yl:q.yl,xu:q.xu||'',ticks:q.ticks,nm:q.nm,side:q.side&&{s:DATA[q.side.data],unit:q.side.unit,d:q.side.d,lo:q.side.lo||0,hi:q.side.hi,ticks:q.side.ticks||q.ticks,yl:q.side.t}});
+  return`<section class="gq" id="${q.id}" aria-labelledby="${q.id}-t">
+<div class="gqa"><img src="img/sky-${q.sky}-1600.webp" srcset="img/sky-${q.sky}-800.webp 800w, img/sky-${q.sky}-1600.webp 1600w" sizes="(max-width:900px) 100vw, 460px" width="1600" height="912" alt=""${n?' loading="lazy"':''} decoding="async">
+<p class="gk0">${ico(q.i)}${q.topic} · ${q.when}</p><h2 id="${q.id}-t" tabindex="-1">${q.t}</h2><p>${fill(q.p)}</p></div>
+<div class="gqb"><p class="gyl"><b>${q.yl}</b><span>${q.unit}</span></p><div class="gch" data-c></div>
+<div class="gct" hidden><p class="gnow" aria-live="polite"></p><label><span class="vh">${q.atL} 예측</span><input type="range" min="0" max="1000" step="1"></label><p class="ghint">점을 위아래로 끌거나 막대를 미세요. 끝까지 밀면 눈금이 늘어납니다.</p><button class="btn go" type="button" data-ok>이 값으로 맞혀 보기</button></div>
+<div class="gvd"><p class="gab"><span><small>${nameOf(q.cut)}</small>${f(a,q.d)}</span><i aria-hidden="true"></i><span><small>${nameOf(q.at)}</small><b>${f(b,q.d)}<em>${q.unit}</em></b></span></p><p class="gme" role="status"></p></div></div>
+<div class="gqr"><ol class="gpt" aria-label="날씨가 값에 닿은 길">${q.path.map(x=>`<li>${fill(x)}</li>`).join('')}</ol>
+<div class="gr2"><div><h3>왜 그랬을까요</h3><p>${fill(q.why)}</p>${q.side?`<h3>${q.side.t} <small>${q.side.unit}</small></h3><div class="gch sm" data-side></div><p>${ref(esc(q.side.p))}</p>`:''}</div><div><h3>날씨 말고 함께 볼 것</h3><ul>${q.also.map(x=>`<li>${ref(esc(x))}</li>`).join('')}</ul>${doc?`<p class="gdoc"><a href="${L(doc.slug)}">${esc(q.doc[1])}</a></p>`:''}</div></div>
+<div class="gsr"><h3>자료</h3><ol>${q.src.map(([t,h],i)=>`<li id="${q.id}-s${i+1}"><a href="${h}" rel="noopener">${esc(t)}</a></li>`).join('')}</ol>${tb(s,q.unit,q.d,q.yl)}${q.side?tb(DATA[q.side.data],q.side.unit,q.side.d,q.side.t):''}</div></div></section>`});
+ return{here:'game',url:'game',cls:'gm0',title:'날씨가 바꾼 값 | 날씨위키',og:'world-og.jpg',desc:'한파와 천연가스, 서리와 커피, 바람과 전기. 실제 기록을 보고 다음 값을 맞혀 보며 날씨와 경제의 관계를 배웁니다.',
+  js:`<script>window.WWG=${JSON.stringify(pack).replace(/</g,'\\u003c')}</script><script src="game.js"></script>`,imgs:[...new Set(QUIZ.map(q=>'sky-'+q.sky))],
+  body:`<link rel="stylesheet" href="game.css"><div class="wrap gm" id="gm"><header class="gmh"><h1>날씨가 바꾼 값</h1><p>실제로 있었던 날씨입니다. 그다음 값이 어디로 갔을지 그래프 위에 점을 찍어 보세요.</p></header>
+<nav class="gst" aria-label="문제 고르기" hidden><ol>${QUIZ.map((q,n)=>`<li><a href="#${q.id}" data-n="${n}">${ico(q.i)}<span>${q.topic}</span></a></li>`).join('')}</ol></nav>
+${secs.join('\n')}
+<div class="gnx" hidden><button class="btn line" type="button" data-prev>이전</button><button class="btn go" type="button" data-next>다음 문제</button></div>
+<section class="gend" id="ways" aria-labelledby="ways-t"><div class="grs" hidden></div><h2 id="ways-t" tabindex="-1">날씨가 값에 닿는 네 갈래</h2><ul class="gws">${WAYS.map(([t,p,l])=>`<li><h3>${t}</h3><p>${p}</p><p class="gwl">${l.map(id=>{const q=QUIZ.find(x=>x.id===id);return`<a href="#${id}">${ico(q.i)}${q.nm}</a>`}).join('')}</p></li>`).join('')}</ul>
+<p class="fine">같은 날씨라도 쌓아 둔 양, 전쟁, 정책, 다른 나라의 사정에 따라 값은 다르게 움직입니다. 지난 일을 배우는 놀이일 뿐, 앞으로의 값을 알려 주거나 사고팔기를 권하지 않습니다.</p><p class="gag" hidden><button class="btn line" type="button" data-again>처음부터 다시</button></p></section></div>`}}
