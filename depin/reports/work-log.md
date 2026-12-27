@@ -3137,3 +3137,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - 12/24 ICE 기상 전문가 답글 대응: 알려 준 MJO 도구를 한국에 돌려 보고(위상 3 추운 쪽 · 엘니뇨 해 위상 7~8 온난한 쪽, 신호는 약함) 답글 2안 작성. 기록 `intel/business-directions.md`.
 - 12/24 ICE 기상 전문가 세 번째 게시물(NYSE Live 성탄 날씨) 댓글 2안: 미국은 비 · 서울은 성탄 한파 예보. 기록 `intel/business-directions.md`.
 - 12/27 날씨위키를 Claude 새 프로젝트로 돌릴 준비: 서우 「날씨위키쪽 해보자」 → 만드는 순서 · 지침 · 첫 메시지 · 합치는 방법 `site/weather-wiki/PROJECT.md`. 기본 브랜치에 날씨위키가 없는 함정을 지침 첫머리에서 막음. 프로젝트 만들기는 서우가 화면에서. 배포 안 함.
+- 12/27 ARC-600DA 고객 문의(미연결 측정 · 다중 사옥 · Wi-Fi 규격) 회신 초안: 공식 설명서 · 카탈로그 · Air365 요금표로 확인, 근거 `content/arc-600da-inquiry-1227.md`. 미연결 때 저장 여부와 파일 형식은 개발팀 확인 대기.
