@@ -135,13 +135,10 @@ if(cal){var cset=tagMap($('.ctg .tg0'),function cpick(t){cset(t);var k=0;$$('sec
 /* 그림 위 유리 글판: 브라우저의 뒤 흐림(backdrop-filter)은 판이 화면 끝에 걸릴 때마다 다시 셈해 색이 튄다. 판 뒤의 그림을 한 번만 흐려 바탕으로 굳혀 둔다 */
 (function(){if(R.dataset.paper||!window.ResizeObserver)return;
   function box(im){var a=im.getBoundingClientRect(),w=im.naturalWidth,h=im.naturalHeight,k=Math.max(a.width/w,a.height/h),p=getComputedStyle(im).objectPosition.split(' ').map(function(v){return parseFloat(v)/100});return[a.left+(a.width-w*k)*p[0],a.top+(a.height-h*k)*p[1],w*k,h*k]}
-  function frost(p,im){if(!im.complete||!im.naturalWidth||!p.offsetWidth)return;var r=p.getBoundingClientRect(),b=box(im),q=2,m=2,w=Math.max(4,Math.round(r.width/q)),h=Math.max(3,Math.round(r.height/q)),c=D.createElement('canvas'),x=c.getContext('2d'),d=D.createElement('canvas'),y=d.getContext('2d'),fx=w/r.width,fy=h/r.height;
-    c.width=w+m*2;c.height=h+m*2;d.width=w;d.height=h;x.imageSmoothingQuality=y.imageSmoothingQuality='high';
-    try{x.drawImage(im,(b[0]-r.left)*fx+m,(b[1]-r.top)*fy+m,b[2]*fx,b[3]*fy);for(var i=0;i<2;i++){x.globalAlpha=.25;[[1,0],[-1,0],[0,1],[0,-1]].forEach(function(o){x.drawImage(c,o[0],o[1])})}
-      var raw=x.getImageData(0,0,c.width,c.height);
-      [['--fr',1],['--frd',0]].forEach(function(o){x.putImageData(tone(raw,o[1]),0,0);y.drawImage(c,m,m,w,h,0,0,d.width,d.height);p.style.setProperty(o[0],'url('+d.toDataURL('image/jpeg',.9)+')')});p.classList.add('frz')}catch(e){}}
-  /* 글이 읽히게 밝은 화면에서는 어두운 데만 밝히고(up), 어두운 화면에서는 밝은 데만 어둡게 한다. 나머지는 그림 그대로라 뒤가 보인다 */
-  function tone(s,up){var o=new ImageData(new Uint8ClampedArray(s.data),s.width),a=o.data;for(var i=0;i<a.length;i+=4){var l=(a[i]*.3+a[i+1]*.59+a[i+2]*.11)/255,t=up?.53+l*.38:.1+l*.34,k;if(up?l<t:l>t){k=up?(t-l)/(1-l):1-t/l;for(var j=0;j<3;j++)a[i+j]+=((up?255:0)-a[i+j])*k;l=a[i]*.3+a[i+1]*.59+a[i+2]*.11;for(j=0;j<3;j++)a[i+j]=l+(a[i+j]-l)*1.35}}return o}
+  function frost(p,im){if(!im.complete||!im.naturalWidth||!p.offsetWidth)return;var r=p.getBoundingClientRect(),b=box(im),q=14,m=2,w=Math.max(4,Math.round(r.width/q)),h=Math.max(3,Math.round(r.height/q)),c=D.createElement('canvas'),x=c.getContext('2d'),d=D.createElement('canvas'),y=d.getContext('2d'),fx=w/r.width,fy=h/r.height;
+    c.width=w+m*2;c.height=h+m*2;d.width=w*4;d.height=h*4;x.imageSmoothingQuality=y.imageSmoothingQuality='high';
+    try{x.drawImage(im,(b[0]-r.left)*fx+m,(b[1]-r.top)*fy+m,b[2]*fx,b[3]*fy);for(var i=0;i<3;i++){x.globalAlpha=.25;[[1,0],[-1,0],[0,1],[0,-1]].forEach(function(o){x.drawImage(c,o[0],o[1])})}
+      y.drawImage(c,m,m,w,h,0,0,d.width,d.height);p.style.setProperty('--fr','url('+d.toDataURL('image/jpeg',.9)+')');p.classList.add('frz')}catch(e){}}
   var ps=$$('.cband .wrap,.kp,.gk').map(function(p){var b=p.closest('.cband,.pic,.simb a'),im=b&&$('img',b);return im?[p,im]:0}).filter(Boolean),t,ro=new ResizeObserver(function(){clearTimeout(t);t=setTimeout(function(){ps.forEach(function(a){frost(a[0],a[1])})},60)});
   ps.forEach(function(a){ro.observe(a[0]);a[1].addEventListener('load',function(){frost(a[0],a[1])});frost(a[0],a[1])})})();
 
