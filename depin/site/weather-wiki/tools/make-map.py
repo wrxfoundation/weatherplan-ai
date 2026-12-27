@@ -183,7 +183,7 @@ def tops(it):# it: (도형, 높이, 빛깔, 멀리 있는 땅인지). 모든 윗
     F=np.stack([id_[1:,:-1][sq],id_[1:,1:][sq],id_[:-1,1:][sq],id_[:-1,:-1][sq]],1).astype(np.int32);me=bpy.data.meshes.new('t');n=len(F)
     me.vertices.add(len(V));me.vertices.foreach_set('co',V.ravel());me.loops.add(n*4);me.loops.foreach_set('vertex_index',F.ravel());me.polygons.add(n);me.polygons.foreach_set('loop_start',np.arange(n,dtype=np.int32)*4);me.polygons.foreach_set('use_smooth',np.ones(n,bool))
     at=me.color_attributes.new('Col','FLOAT_COLOR','POINT');at.data.foreach_set('color',np.concatenate([x[on],np.ones((len(V),1))],1).astype(np.float32).ravel());me.update();me.materials.append(topmat());return me
-def finish(im,g=1,w=.96,s=1.05):# 밝은 화면 판은 윗면과 옆면의 차이가 또렷하게 마무리한다
+def finish(im,g=2.2,w=.96,s=.82):# 밝은 화면 판은 어둡고 차분하게 마무리한다(12/28 서우 「너무 밝음」)
     x=np.clip(np.asarray(im,np.float32)/255/w,0,1)**g;l=(x@c(.3,.59,.11))[...,None];return Image.fromarray((np.clip(l+(x-l)*s,0,1)*255+.5).astype(np.uint8))
 def studio(w,bg):# 옆면에만 비치는 세로 조명. 유리 결이 생긴다
     l=w.node_tree.links.new;n=lambda k,**a:node(w,k,**a);g=n('Background');g.inputs[1].default_value=1.5 if not dk else .8;wv=n('TexWave',wave_type='BANDS',bands_direction='X');wv.inputs['Scale'].default_value=1.7;wv.inputs['Distortion'].default_value=2.5;cr=n('ValToRGB');cr.color_ramp.elements[0].position=.35;cr.color_ramp.elements[1].position=.8;cr.color_ramp.elements[0].color=(.10,.14,.17,1);l(n('TexCoord').outputs['Generated'],wv.inputs['Vector']);l(wv.outputs[0],cr.inputs[0]);l(cr.outputs[0],g.inputs[0])

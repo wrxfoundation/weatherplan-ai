@@ -1,7 +1,7 @@
 :root{
   /* 배색: 흰 종이에 색이 묻은 바탕(카드보다 밝다), 옅은 하늘 카드, 남색 글자 / 하늘(누르는 것) · 강청(면) · 옥(둘째 색, 글자로도 씀) · 민트(면) / 주황은 「지금」과 알림에만 */
   --paper:#fafdfd;--card:#eef5f8;--ink:#10263a;--ink-2:#3b5166;--ink-3:#4c6174;--line:#c5d7e5;--mist:#d9e7f1;
-  --sky:#0a5a83;--sky-soft:#cfe4f3;--steel:#5f93b8;--teal:#0f6b66;--teal-soft:#d3eee8;--mint:#7fcfbe;--jade:#3f9d8e;--now:#a84a08;--amber:#f0a03c;--sea:#eaf4fa;--land:#a2b6c0;
+  --sky:#0a5a83;--sky-soft:#cfe4f3;--steel:#5f93b8;--teal:#0f6b66;--teal-soft:#d3eee8;--mint:#7fcfbe;--jade:#3f9d8e;--now:#a84a08;--amber:#f0a03c;--sea:#c3d9e3;--land:#a2b6c0;
   --glass:rgba(255,255,255,.62);--rim:rgba(0,0,0,.08);--pk:rgba(250,252,252,.5);--sh:rgba(20,38,50,.24);--air:#c6deef;
   --serif:'Hahmlet Variable','Nanum Myeongjo',AppleMyungjo,Batang,serif;
   --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
