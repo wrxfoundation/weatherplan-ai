@@ -1,7 +1,7 @@
 :root{
   /* 배색: 흰 종이에 색이 묻은 바탕(카드보다 밝다), 옅은 하늘 카드, 남색 글자 / 하늘(누르는 것) · 강청(면) · 옥(둘째 색, 글자로도 씀) · 민트(면) / 주황은 「지금」과 알림에만 */
   --paper:#fafdfd;--card:#eef5f8;--ink:#10263a;--ink-2:#3b5166;--ink-3:#4c6174;--line:#c5d7e5;--mist:#d9e7f1;
-  --sky:#0a5a83;--sky-soft:#cfe4f3;--steel:#5f93b8;--teal:#0f6b66;--teal-soft:#d3eee8;--mint:#7fcfbe;--jade:#3f9d8e;--now:#a84a08;--amber:#f0a03c;--sea:#c3d9e3;--land:#a2b6c0;
+  --sky:#0a5a83;--sky-soft:#cfe4f3;--steel:#5f93b8;--teal:#0f6b66;--teal-soft:#d3eee8;--mint:#7fcfbe;--jade:#3f9d8e;--now:#a84a08;--amber:#f0a03c;--sea:#c3d9e3;--halo:#eaf4fa;--land:#a2b6c0;
   --glass:rgba(255,255,255,.62);--rim:rgba(0,0,0,.08);--pk:rgba(250,252,252,.5);--sh:rgba(20,38,50,.24);--air:#c6deef;
   --serif:'Hahmlet Variable','Nanum Myeongjo',AppleMyungjo,Batang,serif;
   --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
@@ -10,11 +10,11 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --paper:#101820;--card:#182430;--ink:#e8f0f6;--ink-2:#b4c4d0;--ink-3:#8fa1af;--line:#2c3d4b;--mist:#1f2d3a;
-  --sky:#86c3e3;--sky-soft:#1b3b50;--steel:#6d9dbd;--teal:#7fd3c4;--teal-soft:#173c3b;--mint:#4fa596;--jade:#4fa596;--now:#ffb066;--amber:#f0a03c;--sea:#172126;--land:#45575f;
+  --sky:#86c3e3;--sky-soft:#1b3b50;--steel:#6d9dbd;--teal:#7fd3c4;--teal-soft:#173c3b;--mint:#4fa596;--jade:#4fa596;--now:#ffb066;--amber:#f0a03c;--sea:#172126;--halo:#172126;--land:#45575f;
   --glass:rgba(30,39,44,.66);--rim:rgba(0,0,0,.08);--pk:rgba(16,22,25,.5);--pt:#fff;--ps:0 0 10px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.55);--sh:rgba(0,0,0,.5);--air:#1d3446;color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#101820;--card:#182430;--ink:#e8f0f6;--ink-2:#b4c4d0;--ink-3:#8fa1af;--line:#2c3d4b;--mist:#1f2d3a;
-  --sky:#86c3e3;--sky-soft:#1b3b50;--steel:#6d9dbd;--teal:#7fd3c4;--teal-soft:#173c3b;--mint:#4fa596;--jade:#4fa596;--now:#ffb066;--amber:#f0a03c;--sea:#172126;--land:#45575f;
+  --sky:#86c3e3;--sky-soft:#1b3b50;--steel:#6d9dbd;--teal:#7fd3c4;--teal-soft:#173c3b;--mint:#4fa596;--jade:#4fa596;--now:#ffb066;--amber:#f0a03c;--sea:#172126;--halo:#172126;--land:#45575f;
   --glass:rgba(30,39,44,.66);--rim:rgba(0,0,0,.08);--pk:rgba(16,22,25,.5);--pt:#fff;--ps:0 0 10px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.55);--sh:rgba(0,0,0,.5);--air:#1d3446;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px}
@@ -81,7 +81,7 @@ button:active,.btn:active{translate:0 1px}
 .pin{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;display:grid;place-items:center;border-radius:50%}
 .pin::before{content:"";width:9px;height:9px;border-radius:50%;--c:var(--dot,var(--sky));background:color-mix(in srgb,var(--c) var(--po,50%),transparent) padding-box;border:.7px solid color-mix(in srgb,var(--c) 90%,#000);box-sizing:content-box;transition:transform .15s}
 .pin:hover,.pin:focus-visible,.pin.on{z-index:2}.pin:hover::before,.pin:focus-visible::before,.pin.on::before{transform:scale(1.45);--dot:var(--now)}
-.pin>span{position:absolute;white-space:nowrap;font-size:13px;line-height:1.5;color:var(--ink);opacity:0;pointer-events:none;font-weight:500;text-shadow:0 0 2px var(--sea),0 0 2px var(--sea),0 0 3px var(--sea),0 0 4px var(--sea),0 0 6px var(--sea),0 0 8px var(--sea)}
+.pin>span{position:absolute;white-space:nowrap;font-size:13px;line-height:1.5;color:var(--ink);opacity:0;pointer-events:none;font-weight:500;text-shadow:0 0 2px var(--halo),0 0 2px var(--halo),0 0 3px var(--halo),0 0 4px var(--halo),0 0 6px var(--halo),0 0 8px var(--halo)}
 .pin.lb>span{opacity:1}.pin.r>span{left:22px}.pin.l>span{right:22px}.pin.t>span{bottom:21px}.pin.b>span{top:21px}
 @media (max-width:1240px){.mw .pin>span{opacity:0}}@media (max-width:1160px){.mk .pin>span{opacity:0}}
 .pin.many{width:34px;height:34px;margin:-17px 0 0 -17px;color:var(--paper);font-size:12px;font-weight:700;text-decoration:none;z-index:1;isolation:isolate}.pin.many::before{position:absolute;z-index:-1;inset:4.3px;width:auto;height:auto;--dot:var(--ink);--po:66%}
@@ -307,8 +307,8 @@ figure.fg{border:1px solid var(--line);background:var(--card);border-radius:var(
 /* ── 읽기 도구: 문서 본문. 보기 설정 패널의 모양은 ease.css ── */
 .tx p{line-height:var(--lh,1.9)}.tx{font-size:calc(17px*var(--k,1))}.tx h2{font-size:calc(25px*var(--k,1))}.tx h3{font-size:calc(20px*var(--k,1))}.tx blockquote{font-size:calc(19px*var(--k,1))}.tx .wt,.tx .bars{font-size:calc(15.5px*var(--k,1))}.tx .br{font-size:calc(15px*var(--k,1))}.tx .bars figcaption{font-size:calc(16px*var(--k,1))}.tx .notes ol{font-size:calc(15px*var(--k,1))}.ah .lead{font-size:calc(17px*var(--k,1));line-height:var(--lh,1.75)}
 .tx .ul li,.tx .tl li{line-height:var(--lh,1.8)}:root[data-rf="serif"] .tx,:root[data-rf="serif"] .ah .lead{font-family:var(--serif);letter-spacing:-.01em}
-:root[data-paper="sepia"]{--paper:#f3ead8;--card:#faf4e6;--ink:#3a2e20;--ink-2:#5f503d;--ink-3:#7c6b55;--line:#dccfb6;--mist:#e9dec7;--sky:#7a4a1c;--sky-soft:#ecdcc0;--steel:#a98256;--teal:#5d5a1e;--teal-soft:#e6dfbd;--mint:#b9ab6c;--jade:#8b7d3c;--amber:#c98a3a;--now:#a83a16;--sea:#e3dcca;--land:#c1b397}
-:root[data-paper="ink"]{--paper:#fff;--card:#fff;--ink:#000;--ink-2:#000;--ink-3:#333;--line:#777;--mist:#fff;--sky:#000;--sky-soft:#ddd;--steel:#555;--teal:#000;--teal-soft:#fff;--mint:#aaa;--jade:#777;--amber:#000;--now:#000;--sea:#fff;--land:#aaa}
+:root[data-paper="sepia"]{--paper:#f3ead8;--card:#faf4e6;--ink:#3a2e20;--ink-2:#5f503d;--ink-3:#7c6b55;--line:#dccfb6;--mist:#e9dec7;--sky:#7a4a1c;--sky-soft:#ecdcc0;--steel:#a98256;--teal:#5d5a1e;--teal-soft:#e6dfbd;--mint:#b9ab6c;--jade:#8b7d3c;--amber:#c98a3a;--now:#a83a16;--sea:#e3dcca;--halo:#f3ead8;--land:#c1b397}
+:root[data-paper="ink"]{--paper:#fff;--card:#fff;--ink:#000;--ink-2:#000;--ink-3:#333;--line:#777;--mist:#fff;--sky:#000;--sky-soft:#ddd;--steel:#555;--teal:#000;--teal-soft:#fff;--mint:#aaa;--jade:#777;--amber:#000;--now:#000;--sea:#fff;--halo:#fff;--land:#aaa}
 :root[data-paper="ink"] img{filter:grayscale(1) contrast(1.1)}:root[data-paper="ink"] *,:root[data-paper="ink"] *::before,:root[data-paper="ink"] *::after{transition:none!important;animation:none!important;box-shadow:none!important;scroll-behavior:auto!important}:root[data-paper="ink"] .hero video{display:none}:root[data-paper="ink"] .tx .wl{text-decoration-color:#000}:root[data-paper="ink"] .fg{--cold:#000;--warm:#444;--fland:#bbb;--fsea:#ddd}
 
 /* ── 움직임: .rv 는 화면 밖에 있을 때만 app.js 가 붙이고, 끝나면 뗀다 ── */
