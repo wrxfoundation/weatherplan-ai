@@ -607,7 +607,7 @@ footer{border-top:.7px solid var(--line)}
  .top nav{align-self:stretch;gap:2px;margin-right:6px}.top nav a{position:relative;gap:8px;padding:0 13px;border-radius:0;font-size:15.5px}.top nav .ic{width:19px;height:19px}
  .top nav a:hover{background:none;color:var(--now)}.top nav a[aria-current]{box-shadow:none}
  .top nav a::after{content:"";position:absolute;inset:auto 4px 0;height:2px;border-radius:2px 2px 0 0;background:var(--now);transform:scaleX(0);transition:transform .25s var(--ez)}.top nav a[aria-current]::after{transform:none}
- .mnav,.scs.v .scn{top:66px}.top0{margin-top:-66px;padding-top:66px}html{scroll-padding-top:86px}
+ .mnav,.scs.v .scn{top:52px;padding-top:12px}.top0{margin-top:-66px;padding-top:66px}html{scroll-padding-top:86px}
  html .prog{top:0}html .ez{top:74px}
 }
 @media (max-width:1180px) and (min-width:821px){.top nav{gap:0;margin-right:0}.top nav a{padding-inline:7px;gap:5px;font-size:15px}.top nav .ic{width:17px;height:17px}}
