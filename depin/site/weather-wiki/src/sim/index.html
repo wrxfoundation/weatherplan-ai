@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<base href="./">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>재난 체험: 태풍과 쓰나미 | 날씨위키</title>
+<meta name="description" content="바닷가 도시에 방조벽과 숲을 놓고 태풍이나 쓰나미를 일으켜 봅니다. 물과 바람이 어떻게 움직이고 무엇이 도시를 지키는지 조건을 바꿔 가며 견줍니다.">
+<link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="sim.css">
+<link rel="icon" href="../icon.svg" type="image/svg+xml"><meta name="theme-color" content="#f7f3e8">
+<script>window.SIM={docs:'../'}</script>
+</head>
+<body data-state="load">
+<canvas id="c" tabindex="0" aria-label="내려다본 바닷가 도시. 끌면 돌아가고, 두 손가락이나 바퀴로 가까이 봅니다"></canvas>
+<header>
+ <div class="br"><a class="logo" href="../">날씨위키</a><h1>재난 체험</h1></div>
+ <div class="tools" role="group" aria-label="화면 도구"></div>
+</header>
+<p class="cap" id="cap" role="status" aria-live="polite"></p>
+<div class="lg" id="lg" hidden><span>물 깊이</span><i style="--c:#f5db80">0.5m 아래</i><i style="--c:#f2ad57">1m</i><i style="--c:#e06b42">2m</i><i style="--c:#ad3347">5m</i><i style="--c:#611f52">5m 넘음</i></div>
+<nav class="sw" id="sw" aria-label="준비 화면"><button type="button" data-p="dis" aria-pressed="true">재난 고르기</button><button type="button" data-p="bld" aria-pressed="false">도시 지키기</button></nav>
+<section class="pn bld" id="bld" aria-label="도시 지키기"></section>
+<section class="pn dis" id="dis" aria-label="재난 고르기"></section>
+<section class="pn live" id="live" aria-label="지금 상황"></section>
+<section class="pn res" id="res" aria-label="결과" tabindex="-1"></section>
+<div class="toast" id="toast" role="status"></div>
+<dialog id="about" aria-labelledby="abt"></dialog>
+<div class="load" id="load"><p><b>도시를 세우고 있습니다</b><span id="lp">건물과 하늘을 불러오는 중</span></p></div>
+<noscript><p class="ns">이 체험은 자바스크립트를 켜야 움직입니다.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
