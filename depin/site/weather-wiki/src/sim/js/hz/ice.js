@@ -1,6 +1,6 @@
 // 눈과 얼음 묶음이 같이 쓰는 것: 고드름 · 얼음 자국 · 언(눈 덮인) 전선 · 지붕의 눈 · 쓰러지는 나무 · 미끄러지는 차
 // 여기서 만든 그림은 도시를 새로 지으면(city.build) 스스로 사라진다
-import{T,SKY,SKYU,pick}from'../mat.js';import{lerp,clamp,rng}from'../world.js';
+import{T,SKY,SKYU,pick}from'../mat.js';import{NX,NZ,DX,W,D,cx,cz,lerp,clamp,rng}from'../world.js';
 export const line=(v,p)=>{if(v<=p[0][0])return p[0][1];for(let i=1;i<p.length;i++)if(v<p[i][0])return lerp(p[i-1][1],p[i][1],(v-p[i-1][0])/(p[i][0]-p[i-1][0]));return p[p.length-1][1]};
 export const later=(E,s,f)=>(E.d.q??=[]).push([E.T+s,f]);
 export const run=(E,dt=0)=>{const q=E.d.q;if(!q)return;E.d.qt=dt?(E.d.qt||E.T)+dt:0;const t=E.d.qt||E.T;for(let i=q.length-1;i>=0;i--)if(q[i][0]<=t)q.splice(i,1)[0][1]()};
@@ -33,6 +33,13 @@ export function patches(E,cap=90,tone=.5){const g=new T.InstancedBufferGeometry(
   fragmentShader:LOOK+'varying vec3 q;uniform float tone;void main(){vec4 n=texture2D(noise,vP.xz/23.),m=texture2D(noise,vP.xz/6.);float r=length(q.xy)+(n.g-.5)*.9;float e=smoothstep(q.z,q.z-.22,r)*step(.01,q.z)*smoothstep(1.,.9,length(q.xy));if(e<.01)discard;float mk=smoothstep(.4,.8,m.g*.6+n.r*.5)*tone;vec3 k=mix(vec3(.2,.28,.33),vec3(.62,.7,.77),mk);k=mix(k,vec3(.66,.73,.8),smoothstep(q.z-.4,q.z-.08,r)*(.25+.5*tone));vec3 c=iceCol(k,normalize(vec3((m.r-.5)*.16,1.,(m.g-.5)*.16)),1.6);gl_FragColor=vec4(mix(c,hazeC,hazeF(length(cameraPosition-vP),vP.y)),e*mix(.5,.86,max(mk,tone*.7)));}'}))).renderOrder=2;
  return{L,add(x,z,r,dip){if(L.length>=cap)return null;const i=L.length,o={i,x,z,r,k:0};L.push(o);for(let v=0;v<N;v++){const X=x+p[v*3]*r,Z=z+p[v*3+2]*r;H.image.data[i*N+v]=E.city.y(X,Z)-(dip?dip(X,Z):0)}H.needsUpdate=true;A.setXYZW(i,x,z,r,0);A.needsUpdate=true;g.instanceCount=L.length;return o},
   grow(o,k){if(k<=o.k)return;o.k=k;A.setW(o.i,Math.min(.86,k));A.needsUpdate=true}}}
+
+// ── 눈을 치운 길: 길 칸마다 0~1 로 얼마나 걷혔는지 받아 젖은 아스팔트를 드러낸다. 땅은 쌓인 눈만큼 솟으므로 같이 올린다
+export function bareRoad(E,cells){const p=[],id=[],y=E.city.y.bind(E.city),h=DX/2;for(const k of cells){const x=cx(k%NX),z=cz(k/NX|0),v=p.length/3;for(const[a,b]of[[-h,-h],[h,-h],[-h,h],[h,h]])p.push(x+a,y(x+a,z+b),z+b);id.push(v,v+2,v+1,v+1,v+2,v+3)}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setIndex(id);const m=new T.DataTexture(new Uint8Array(NX*NZ),NX,NZ,T.RedFormat);m.minFilter=m.magFilter=T.LinearFilter;m.unpackAlignment=1;m.needsUpdate=true;
+ own(E,new T.Mesh(g,new T.ShaderMaterial({transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6,uniforms:{...un(E,{m:{value:m}}),snow:E.U.snow},vertexShader:'uniform float snow;varying vec3 vP,vN;void main(){vP=position;vP.y+=min(snow,.8)*.45+.07;vN=vec3(0.,1.,0.);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}',
+  fragmentShader:LOOK+`uniform sampler2D m;void main(){float k=texture2D(m,vP.xz/vec2(${W}.,${D}.)+.5).r;vec4 n=texture2D(noise,vP.xz/17.),q=texture2D(noise,vP.xz/5.);float e=smoothstep(.3,.62,k+(n.g-.5)*.35)*step(.01,k);if(e<.01)discard;float s=smoothstep(.5,.78,q.g*.7+n.r*.4)*(1.2-k)*.8;vec3 c=iceCol(mix(vec3(.045,.05,.056)*(.75+.5*q.r),vec3(.6,.64,.7),s),vec3(0.,1.,0.),.35);gl_FragColor=vec4(mix(c,hazeC,hazeF(length(cameraPosition-vP),vP.y)),e);}`}))).renderOrder=1;
+ return f=>{for(const k of cells)m.image.data[k]=f(k)*255;m.needsUpdate=true}}
 
 // ── 얼음이나 눈이 두른 전선. 전봇대가 기울면 따라 내려앉는다. thick 은 둘레에 붙은 두께(m), sag 는 더 처진 길이(m)
 export function wires(E,{col=[.6,.72,.8],spikes=1}={}){const c=E.city,P=c.poles,W=[];for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1];if(a.row===b.row&&Math.abs(a.x-b.x)<=40)for(const o of[-.35,.35])for(const h of[8.5,7.5])W.push({a,b,o,h})}

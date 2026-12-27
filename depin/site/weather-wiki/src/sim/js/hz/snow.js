@@ -1,5 +1,5 @@
 // 폭설. 눈의 깊이보다 무게가 지붕을 무너뜨린다
-import{TOOLS}from'../rules.js';import{NX,RX,RZ,LANDX,cx,cz,ix,iz,clamp,lerp,smooth}from'../world.js';import{TREE}from'../trees.js';import{line,later,run,wires,roofSnow,treeDown,powder}from'./ice.js';
+import{TOOLS}from'../rules.js';import{NX,RX,RZ,LANDX,cx,cz,ix,iz,clamp,lerp,smooth}from'../world.js';import{TREE}from'../trees.js';import{line,run,wires,roofSnow,treeDown,powder,bareRoad}from'./ice.js';
 const LEN=64,KG={1:3,0:1.5}; // 1cm 가 1㎡에 얹는 무게(kg): 습설 50cm 에 약 150kg, 건설 1m 에 약 150kg
 const PLOW=16;
 // 길의 칸과 제설차가 도는 길
@@ -22,7 +22,7 @@ export default{id:'snow',g:'cold',name:'폭설',go:'눈 내리기',water:false,t
   for(const q of d.pl){let go=PLOW*dt;while(go>0){const a=q.p[q.i],b=q.p[(q.i+1)%q.p.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(q.k+go<l){q.k+=go;go=0}else{go-=l-q.k;q.k=0;q.i=(q.i+1)%q.p.length;continue}const t=q.k/l,x=lerp(a[0],b[0],t),z=lerp(a[1],b[1],t),ux=(b[0]-a[0])/l,uz=(b[1]-a[1])/l,it=q.it;it.x=x;it.z=z;it.y=c.y(x,z)+.1;it.ry=Math.atan2(-uz,ux);it.b.place(it);
     for(const e of[-3,3])for(const g of[-3,3]){const k=iz(z+uz*g+ux*e)*NX+ix(x+ux*g-uz*e);if(d.road.has(k))d.clr.set(k,cm)}
     if(cm>2&&Math.random()<dt*14)fx.puff({x:x+ux*6,y:it.y+.8,z:z+uz*6,vx:-uz*5+ux*4,vy:2.6,vz:ux*5+uz*4,s:2.4,g:3.4,l:1.3,a:.5,c:[.92,.95,1],up:-5,dr:.4})}}
-  if((d.t=(d.t||0)+dt)>.25){d.t=0;if(d.pl.length)E.view.mark(2,k=>d.clr.has(k)?clamp(1-(cm-d.clr.get(k))/14)*88:0);
+  if((d.t=(d.t||0)+dt)>.25){d.t=0;if(d.pl.length)(d.bare??=bareRoad(E,d.road))(k=>d.clr.has(k)?clamp(1-(cm-d.clr.get(k))/14):0);
    for(const b of c.blds){if(b.st===2||load<b.cap*.72)continue;const wh=()=>powder(E,b.x,b.y+4,b.z,b.K.w*2,1.5);
     if(load>=b.cap&&(b.K.c!=='wood'||load>b.cap*1.45)){if(c.hurt(b,1,2,0,1,2,'snow'))wh()}else if(!b.lv||load>=b.cap*.86&&b.lv<2){b.lv=(b.lv||0)+1;if(c.hurt(b,b.lv>1?.4:.2,2,0,1,2,'snow')){b.roofOff=1;wh()}}}
    const P=line(load,[[40,0],[90,.05],[150,.12],[300,.34]])*(o.wet?1:.3);let n=0;for(const t of c.trees)if(!t.down&&n<7&&t.r<P*(t.k===TREE.pine?1.7:t.k===TREE.young?.7:1)){treeDown(E,t);n++}
