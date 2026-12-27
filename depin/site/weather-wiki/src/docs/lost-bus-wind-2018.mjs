@@ -61,7 +61,7 @@ export default {
 * 실제 불의 영상을 모았더니 한 화면 안에서 바람이 두 방향으로 불기도 했다. 불이 회오리처럼 도는 모습도 있었다[^6]. [*진짜를 그대로 옮기면 오히려 틀린 그림처럼 보일 수 있다.]
 * 표준기술연구소는 현장에 있던 157명을 만나고 무전과 신고 전화, 영상을 맞추어 첫 24시간을 되짚었다[^3]. 다음 마을을 지키기 위한 기록이다.
 * 영화에는 교사가 한 사람으로 나오지만, 버스에는 교사 두 사람이 탔다[^1].
-* 가뭄과 바람이 만나 하늘을 덮은 날은 [[black-sunday-1935|검은 일요일]]에에 있다. 메마른 땅이 얼마나 뜨거워지는지는 [[death-valley-1913|데스밸리 56.7도]]에, 바람이 모래를 몰고 온 영화는 [[mad-max-sandstorm|매드 맥스의 모래폭풍]]에 있다.
+* 가뭄과 바람이 만나 하늘을 덮은 날은 [[black-sunday-1935|검은 일요일]]에 있다. 메마른 땅이 얼마나 뜨거워지는지는 [[death-valley-1913|데스밸리 56.7도]]에, 바람이 모래를 몰고 온 영화는 [[mad-max-sandstorm|매드 맥스의 모래폭풍]]에 있다.
 `,
   tail: ['산을 넘은 바람은 왜 뜨겁고 메말라질까요', 'foehn'],
   src: [['People, 「로스트 버스」는 실화인가', 'https://www.aol.com/articles/lost-bus-true-story-real-120000612.html'], ['미국 국립기상청, 2018년 11월 산불 대응 평가서', 'https://www.weather.gov/media/publications/assessments/sa1162SignedReport.pdf'], ['미국 표준기술연구소, 산불 첫 24시간의 시간표', 'https://www.nist.gov/news-events/news/2021/02/new-timeline-deadliest-california-wildfire-could-guide-lifesaving-research'], ['Brewer · Clements, 2018년 산불의 내리바람 연구', 'https://www.eoas.ubc.ca/courses/atsc413/cases/camp_fire_paradise_CA/Brewer_Clements-CampFire-paper.pdf'], ['RedShark, 진짜 불로 찍은 「로스트 버스」', 'https://www.redsharknews.com/filming-real-fire-the-lost-bus-and-the-art-of-authentic-chaos?hs_amp=true'], ['「로스트 버스」 시각효과 감독 인터뷰', 'https://www.ilm.com/the-lost-bus-dave-zaretti-ilm-visual-effects-interview/']],
