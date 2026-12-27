@@ -22,9 +22,9 @@ export class Forest{
     a*=1.-smoothstep(.3,.75,bu)*tLf*step(.25,nz.g);a=clamp((a-.42)/max(fwidth(a),.002)+.5,0.,1.);if(a<.03)discard;diffuseColor.a=a;
     vec3 c=pow(d.rgb,vec3(2.2));c*=mix(vec3(1.),leaf*(vec3(.75+.5*vI.x,.86+.28*vI.x,.8+.3*fract(vI.x*7.3))),tLf);c=mix(c,mix(vec3(.17,.12,.05),vec3(.24,.17,.07),vI.x),dry*tLf*(.35+.5*fract(vI.z*5.7)));
     c=mix(c,vec3(.012,.01,.009),smoothstep(0.,.45,bu));vec2 e=n.rg*2.-1.;tN3=vec3(e,sqrt(max(.05,1.-dot(e,e))));vec3 wn=normalize(vT3*tN3.x+vB3*tN3.y+vV3*tN3.z);float up=clamp(wn.y*.8+.35,0.,1.);
-    c=mix(c,vec3(.82,.86,.92),smoothstep(.25,.6,snow*1.8*up+(nz.g-.5)*.5*step(.01,snow)));c=mix(c,vec3(.5,.56,.62),ice*.5*step(.35,nz.g));c*=1.-wet*.25;c*=mix(.5,1.,smoothstep(0.,.45,vH));diffuseColor.rgb=c;}`)
+    c=mix(c,vec3(.82,.86,.92),smoothstep(.25,.6,snow*1.8*up+(nz.g-.5)*.5*step(.01,snow)));c=mix(c,vec3(.5,.56,.62),ice*wet*.5*step(.35,nz.g));c*=1.-wet*.25;c*=mix(.5,1.,smoothstep(0.,.45,vH));diffuseColor.rgb=c;}`)
    .replace('#include <normal_fragment_begin>','vec3 normal=normalize((viewMatrix*vec4(vT3*tN3.x+vB3*tN3.y+vV3*tN3.z,0.)).xyz);vec3 nonPerturbedNormal=normal;')
-   .replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(.95,.35,ice);')
+   .replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(.95,.35,ice*wet);')
    // 잎을 비쳐 나오는 빛과, 타는 나무의 붉은 불씨
    .replace('#include <emissivemap_fragment>',`{float bk=pow(max(dot(-vV3,sunV),0.),3.)*.5+max(dot(vT3*tN3.x+vB3*tN3.y+vV3*tN3.z,-sunV),0.)*.16;totalEmissiveRadiance+=diffuseColor.rgb*sunC*bk*tLf*vec3(1.1,1.25,.5);float bu=vI.y;totalEmissiveRadiance+=vec3(3.2,.8,.1)*smoothstep(.04,.18,bu)*smoothstep(.62,.35,bu)*step(.55,texture2D(noise,vU*vec2(24.,46.)+vec2(0.,-time*.35)).g);}`)
    .replace('#include <opaque_fragment>','#include <opaque_fragment>\n'+fogOut).replace('#include <fog_fragment>','').replace('#include <tonemapping_fragment>','').replace('#include <colorspace_fragment>','')};
