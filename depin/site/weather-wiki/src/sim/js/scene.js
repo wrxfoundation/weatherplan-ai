@@ -11,8 +11,8 @@ const SKIES={
 function nature(x,z,h,slope){const a=fbm(x/46+3,z/46,3),b=fbm(x/13,z/13,2),d=coast(x)-z;let sand=0;if(h<0)sand=1;else if(d<48&&d>-10&&x>-404&&x<QUAY.x0-4&&h<4)sand=1-smooth(26,42,d+(b-.5)*12);return[sand,smooth(7,17,h+(a-.5)*8),smooth(.5,1,slope+(b-.5)*.35)]}
 
 // 부서지는 판까지 한꺼번에 읽는다. 점마다 16바이트, 부서지는 판은 24바이트
-export async function loadModels(base){
- const[man,buf]=await Promise.all([fetch(base+'models.json').then(r=>r.json()),fetch(base+'models.bin').then(r=>new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())]),out={};
+export async function loadModels(base,say=()=>{}){
+ const[man,buf]=await Promise.all([fetch(base+'models.json').then(r=>r.json()),fetch(base+'models.bin').then(r=>new Response(r.body.pipeThrough(new TransformStream({transform(c,o){say(c.length/1024);o.enqueue(c)}})).pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())]),out={};
  for(const[k,m]of Object.entries(man)){const g=new T.BufferGeometry(),S=m.x?24:16,v=new Int16Array(buf,m.v,m.nv*S/2),n8=new Int8Array(buf,m.v,m.nv*S),u8=new Uint8Array(buf,m.v,m.nv*S),N=m.nv,p=new Float32Array(N*3),n=new Int8Array(N*4),c=new Uint8Array(N*4),t=new Uint8Array(N),q=m.x?new Float32Array(N*4):null;
   for(let i=0;i<N;i++){const o=i*S;for(let a=0;a<3;a++)p[i*3+a]=v[o/2+a]*m.s;for(let a=0;a<3;a++)n[i*4+a]=n8[o+8+a];t[i]=u8[o+11];for(let a=0;a<4;a++)c[i*4+a]=u8[o+12+a];if(q)for(let a=0;a<4;a++)q[i*4+a]=v[o/2+8+a]*m.s}
   g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(n,4,true));g.setAttribute('aCol',new T.BufferAttribute(c,4,true));g.setAttribute('aMat',new T.BufferAttribute(t,1));if(q)g.setAttribute('aPiv',new T.BufferAttribute(q,4));g.setIndex(new T.BufferAttribute(m.w===4?new Uint32Array(buf,m.i,m.ni):new Uint16Array(buf,m.i,m.ni),1));g.userData=m;out[k]=g}
@@ -65,8 +65,8 @@ export class View{
   this.sun=new T.DirectionalLight(0xffffff,3);this.sun.position.set(-520,760,430);this.sun.castShadow=true;const s=this.sun.shadow;s.mapSize.set(opt.shadow,opt.shadow);Object.assign(s.camera,{left:-640,right:640,top:540,bottom:-540,near:100,far:2600});s.bias=-.0005;s.normalBias=.7;s.radius=2;this.scene.add(this.sun,this.sun.target);
   // 하늘 그림의 해(왼쪽에서 0.595)가 빛의 방향과 맞도록 돌린다
   this.U.skyAz.value=.595-(Math.atan2(-520,-430)/6.28318+.5);this.P={haze:1,dim:1,sun:1};this.night=0;this.tex={}}
- async init(base,lots,bed,say){this.base=base;const s=this.opt.tex,hi=this.opt.aniso;const raw=t=>{t.colorSpace=T.NoColorSpace;t.anisotropy=hi},L=(n,f=raw)=>loadTex(base+n,f);
-  const[d,n,td,tn,pf,fr]=await Promise.all([loadArray(base+'tex-d.webp',1,s),loadArray(base+'tex-n.webp',0,s),L('tree-d.webp'),L('tree-n.webp'),L('puff.webp'),L('fire.webp'),this.getSky('clear')]);
+ async init(base,lots,bed,say){this.base=base;const s=this.opt.tex,hi=this.opt.aniso;const raw=t=>{t.colorSpace=T.NoColorSpace;t.anisotropy=hi},L=(n,f=raw)=>loadTex(base+n,f),z=(kb,p)=>p.then(r=>(say?.(kb),r));
+  const[d,n,td,tn,pf,fr]=await Promise.all([z(607,loadArray(base+'tex-d.webp',1,s)),z(850,loadArray(base+'tex-n.webp',0,s)),z(1266,L('tree-d.webp')),z(349,L('tree-n.webp')),z(91,L('puff.webp')),z(74,L('fire.webp')),z(36,this.getSky('clear'))]);
   this.T={d,n};this.trees={d:td,n:tn};this.fxT={puff:pf,fire:fr};this.cur=this.nxt='clear';this.k=1;this.makeSky();this.makeTerrain(lots,bed);this.makeWater();this.makePost();this.sky('clear',0)}
  async getSky(n){if(this.tex[n]?.image)return this.tex[n];return this.tex[n]=await loadTex(this.base+`sky-${n}.webp`,t=>{t.colorSpace=T.NoColorSpace;t.wrapS=T.RepeatWrapping;t.wrapT=T.ClampToEdgeWrapping;t.generateMipmaps=false;t.minFilter=T.LinearFilter})}
  makeSky(){const mk=env=>new T.ShaderMaterial({side:T.BackSide,depthWrite:false,depthTest:false,uniforms:pick(this.U,SKYU),vertexShader:env?'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}':'varying vec3 d;void main(){d=position;vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.);gl_Position=p.xyww;}',
