@@ -113,6 +113,33 @@ var hero=$('.hero');if(hero){
   lm.map(function(x){return[Math.abs(gap(x[0],x[1])),x]}).sort(function(a,b){return a[0]-b[0]}).slice(0,6).map(function(x){return x[1]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}).forEach(function(x){var li=el('li'),a=el('a');a.href=by[x[4]].h;a.appendChild(el('b','',x[0]+'.'+x[1]));a.appendChild(el('span','',x[3]));a.appendChild(el('small','',x[2]||''));if(x[0]===M&&x[1]===Dd)li.className='on';li.appendChild(a);ul.appendChild(li)})
 }
 
+/* 첫 화면의 그림판: 넓은 화면에서만 입체로 세운다. 좁은 화면은 옆으로 미는 목록 그대로 */
+var sk=$('.stk');if(sk){(function(){
+  var ul=$('.stl',sk),pl=$$('.pl',sk),N=pl.length,out=$('.stc',sk),wide=matchMedia('(min-width:1000px)'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches||R.dataset.paper==='ink',p=0,to=0,raf=0,on=-1,dx=0,x0=null,p0=0,vis=true;
+  function mod(a){return((a%N)+N)%N}
+  function put(){var st=pl[0].offsetWidth*.27,near=mod(Math.round(p));
+    pl.forEach(function(e,i){var d=mod(i-p+1.5)-1.5,f=Math.max(0,Math.min(1,d)),o=d<0?1+d*1.15:d>N-3?Math.max(0,(N-2-d)):1;
+      // 맨 앞 판은 정면, 뒤로 갈수록 비스듬히 서서 오른쪽 위로 물러난다. 지나간 판은 왼쪽 아래로 빠진다
+      var x=d<0?d*st*2.2:f*st*1.75+Math.max(0,d-1)*st*1.02,y=d<0?-d*46:-d*27,z=d<0?-d*70:-d*96,r=d<0?-d*-16:f*34;
+      e.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,'+z.toFixed(1)+'px) rotateY('+r.toFixed(2)+'deg)';e.style.opacity=Math.max(0,Math.min(1,o)).toFixed(3);e.style.zIndex=Math.round(100-d*10);e.style.visibility=o<=.01?'hidden':''});
+    if(near!==on){on=near;pl.forEach(function(e,i){e.classList.toggle('on',i===on);$('a',e).tabIndex=i===on?0:-1});out.textContent=on+1+' / '+N}}
+  function tick(){raf=0;var g=to-p;p=Math.abs(g)<.002?to:p+g*.13;put();if(p!==to&&vis)raf=requestAnimationFrame(tick)}
+  function go(t){to=t;if(calm){p=to;put()}else if(!raf)raf=requestAnimationFrame(tick)}
+  function mode(){var w=wide.matches;sk.classList.toggle('d3',w);if(w){put()}else{on=-1;pl.forEach(function(e){e.style.cssText='';e.classList.remove('on');$('a',e).removeAttribute('tabindex')})}}
+  $$('[data-st]',sk).forEach(function(b){b.addEventListener('click',function(){go(Math.round(to)+ +b.dataset.st)})});
+  ul.addEventListener('pointerdown',function(e){if(!wide.matches||e.button)return;x0=e.clientX;p0=to;dx=0});
+  addEventListener('pointermove',function(e){if(x0===null)return;dx=e.clientX-x0;if(Math.abs(dx)>5){ul.classList.add('dg');to=p0-dx/130;go(to)}});
+  function up(){if(x0===null)return;x0=null;ul.classList.remove('dg');if(Math.abs(dx)>5)go(Math.round(p0-dx/130-(dx>0?.25:-.25)))}
+  addEventListener('pointerup',up);addEventListener('pointercancel',up);
+  ul.addEventListener('click',function(e){if(!wide.matches)return;var li=e.target.closest('.pl');if(!li)return;if(Math.abs(dx)>5){e.preventDefault();dx=0;return}var i=pl.indexOf(li);if(i!==on){e.preventDefault();go(Math.round(to)+mod(i-Math.round(to)))}});
+  var wl=0;ul.addEventListener('wheel',function(e){if(!wide.matches||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();var n=Date.now();if(n-wl<260||Math.abs(e.deltaX)<8)return;wl=n;go(Math.round(to)+(e.deltaX>0?1:-1))},{passive:false});
+  sk.addEventListener('keydown',function(e){if(!wide.matches||!/^Arrow(Left|Right)$/.test(e.key))return;e.preventDefault();var f=D.activeElement.closest('.pl');go(Math.round(to)+(e.key==='ArrowRight'?1:-1));if(f){var a=$('a',pl[mod(to)]);a.tabIndex=0;a.focus({preventScroll:true})}});
+  if('IntersectionObserver'in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&p!==to&&!raf)raf=requestAnimationFrame(tick)}).observe(sk);
+  wide.addEventListener?wide.addEventListener('change',mode):wide.addListener(mode);
+  if(!calm&&wide.matches){p=-2.6}mode();if(p!==to)setTimeout(function(){go(0)},120)})()}
+/* 좁은 화면의 아래 메뉴: 내려 읽는 동안 비켜 있다가 올리면 나온다 */
+(function(){var y=scrollY;addEventListener('scroll',function(){var n=scrollY;if(Math.abs(n-y)<8)return;R.classList.toggle('nd',n>y&&n>160&&innerHeight+n<R.scrollHeight-40);y=n},{passive:true})})();
+
 /* calendar: mark today */
 var cal=$('.cal');if(cal){var sec=$('[data-m="'+M+'"]',cal);sec.classList.add('cur');var ma=$('.mnav a[href="#m'+M+'"]'),mb0=ma.parentNode;ma.classList.add('on');mb0.scrollLeft=ma.offsetLeft-mb0.clientWidth/2;
   var lis=$$('li',sec),mark=el('span','nowl','오늘 '+M+'월 '+Dd+'일'),after=null;lis.forEach(function(li){var k=li.dataset.md.split('-');if(+k[1]===Dd)li.classList.add('on');if(+k[1]<Dd)after=li});
