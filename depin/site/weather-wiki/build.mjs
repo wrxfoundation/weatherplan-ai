@@ -7,7 +7,7 @@ import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} fro
 import {load,lint,autoList} from './check.mjs';import {render,esc} from './src/markup.mjs';
 import {CATS,CATNOTE,GENRES,GENRENOTE,REGIONS,CHECKED} from './src/meta.mjs';import {WORLD,KOREA,STARTERS,SPARE,TRY,HEROES,FIRST} from './src/home.mjs';
 import {project,projectKr,inKr,W as MW,H as MH,KW,KH,KR} from './src/geo.mjs';import {theater} from './src/scenes.mjs';
-import {MEMS,MCITY} from './src/memories.mjs';import {tagmap} from './src/tagmap.mjs';import {toMd,llms,overview,cite} from './src/open.mjs';
+import {gear,panel,bars} from './src/ease.mjs';import {MEMS,MCITY} from './src/memories.mjs';import {tagmap} from './src/tagmap.mjs';import {toMd,llms,overview,cite} from './src/open.mjs';
 const HERE=path.dirname(fileURLToPath(import.meta.url)),S=path.join(HERE,'src'),HTML=process.argv.includes('--html'),DRAFT=process.argv.includes('--draft'),OUT=path.join(HERE,HTML?'preview':'www');
 export const CONFIG={site:'https://weatherwiki.vercel.app',contact:''}; // contact: 정정 요청 받을 주소. 비우면 화면에 나오지 않는다
 const {site,contact}=CONFIG,L=s=>HTML?s+'.html':s,HOME=HTML?'index.html':'./';
@@ -30,7 +30,7 @@ const near=d=>{const sc=x=>(R[d.slug].links.has(x.slug)?3:0)+(R[x.slug].links.ha
 const days=ALL.flatMap(d=>d.days.map(([md,y,t])=>{const[m,dd]=md.split('-').map(Number);return{m,d:dd,y,t,s:d.slug}})).sort((a,b)=>a.m-b.m||a.d-b.d||(a.y||0)-(b.y||0));
 // ── 조각
 const sv=(p,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
-const I={bm:sv('<path d="M6.5 4h11v16l-5.5-4-5.5 4z"/>','bm'),sun:sv('<circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M18.5 5.500l-1.4 1.4M6.9 17.1l-1.4 1.4"/>','sun'),moon:sv('<path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z"/>','moon'),
+const I={bm:sv('<path d="M6.5 4h11v16l-5.5-4-5.5 4z"/>','bm'),
  left:sv('<path d="M14.5 6l-6 6 6 6"/>'),right:sv('<path d="M9.5 6l6 6-6 6"/>'),
  q:sv('<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>'),link:sv('<path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/>'),
  dice:sv('<path d="M3.500 7h3.500c5 0 5 10 10 10h3.500M3.500 17h3.500c1.700 0 2.800-1.200 3.700-2.700M13.300 9.700C14.200 8.200 15.300 7 17 7h3.500M18 4.500 20.500 7 18 9.500M18 14.500l2.500 2.500-2.500 2.500"/>'),x:sv('<path d="M6 6l12 12M18 6L6 18"/>')};
@@ -59,14 +59,15 @@ ${no?'<meta name="robots" content="noindex">\n':''}${md&&!HTML?`<link rel="alter
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#c6deef" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#1d3446" media="(prefers-color-scheme:dark)">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<script>(function(r,t,p){r.classList.add('js');try{t=localStorage.getItem('ww-theme');p=localStorage.getItem('ww-paper')}catch(e){}if(!t&&matchMedia('(update:slow),(monochrome)').matches)p='ink';if(p==='sepia'||p==='ink'){r.dataset.paper=p;t='light'}if(t==='dark'||t==='light')r.dataset.theme=t})(document.documentElement)</script>
+<script>(function(r,t,p){r.classList.add('js');try{t=localStorage.getItem('ww-theme');p=localStorage.getItem('ww-paper')}catch(e){}if(!t&&matchMedia('(update:slow),(monochrome)').matches)p='ink';if(p==='sepia'||p==='teal'||p==='ink'){r.dataset.paper=p;t='light'}if(t==='dark'||t==='light')r.dataset.theme=t})(document.documentElement)</script>
 <link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
 ${ld?`<script type="application/ld+json">${json(ld)}</script>\n`:''}</head>
 <body class="${cls}" data-here="${here||''}">
 <a class="skip" href="#main">본문으로 가기</a>
 <header class="top"><div class="wrap"><a class="logo" href="${HOME}">날씨위키<span lang="en">Weather WIKI</span></a>
 <nav aria-label="주 메뉴"><a class="w" href="${HOME}#map">${ico('pin')}지도</a><a href="${L('records')}"${here==='records'?' aria-current="page"':''}>${ico('medal')}기록</a><a href="${L('calendar')}"${here==='calendar'?' aria-current="page"':''}>${ico('cal')}달력</a><a href="${L('memory')}"${here==='memory'?' aria-current="page"':''}>${ico('talk')}기억</a><a href="${L('docs')}"${here==='docs'?' aria-current="page"':''}>${ico('doc')}문서</a><a href="${L('my')}"${here==='my'?' aria-current="page"':''}>${ico('me')}나</a></nav>
-<a class="ib" href="${L('docs')}" data-find aria-label="문서 찾기">${I.q}</a><button class="ib" id="theme" type="button" aria-label="밝은 화면과 어두운 화면 바꾸기">${I.sun}${I.moon}</button></div></header>
+<a class="ib" href="${L('docs')}" data-find aria-label="문서 찾기">${I.q}</a>${gear}</div></header>
+${panel(cls==='dp'?here:'',I,L('my'))}
 <main id="main">${body}</main>
 <footer><div class="wrap"><p class="fn0">날씨위키 <span lang="en">Weather WIKI</span></p><p><a href="${L('about')}">만드는 방법</a> · <a href="${L('numbers')}">숫자로 보는 날씨위키</a>${contact?` · <a href="mailto:${esc(contact)}">정정 요청</a>`:''}</p></div></footer>
 <dialog class="find" aria-label="문서 찾기"><div class="fq">${I.q}<input type="search" placeholder="낱말이나 초성으로 찾기" autocomplete="off" aria-label="찾을 말"><button class="ib" type="button" data-close aria-label="닫기">${I.x}</button></div><div class="fr" aria-live="polite"></div></dialog>
@@ -187,19 +188,6 @@ pages.calendar=page({here:'calendar',url:'calendar',title:'날씨 달력 | 날�
 <nav class="mnav" aria-label="달"><div class="wrap">${Array.from({length:12},(_,i)=>`<a href="#m${i+1}">${i+1}월</a>`).join('')}</div></nav>
 <section class="wrap ctg" id="topics"><div class="head"><h2>주제로 찾기</h2><p>태그를 누르면 그 이야기가 있는 날만 남습니다.</p></div>${tagMap}<p class="tagon" aria-live="polite" hidden></p></section>
 <div class="wrap cal">${Array.from({length:12},(_,i)=>{const l=days.filter(d=>d.m===i+1);return`<section id="m${i+1}" data-m="${i+1}"><h2>${i+1}월</h2>${l.length?`<ul>${l.map(d=>`<li data-md="${d.m}-${d.d}" data-s="${d.s}"><a href="${L(d.s)}"><b>${d.d}일</b><span>${esc(d.t)}</span><small>${d.y||'해마다'}</small></a></li>`).join('')}</ul>`:'<p class="none">아직 문서가 없습니다.</p>'}</section>`}).join('')}</div>`});
-// ── 읽기 도구(문서마다 같은 것)
-const seg=(n,l,o)=>`<div class="rs"><span id="r-${n}">${l}</span><div class="sg" role="group" aria-labelledby="r-${n}" data-k="${n}">${o.map(([v,t])=>`<button type="button" value="${v}" aria-pressed="false">${t}</button>`).join('')}</div></div>`;
-const READER=`<div class="prog" aria-hidden="true"><i></i></div>
-<button class="rbtn" id="rbtn" type="button" aria-expanded="false" aria-controls="reader">${ico('aa')}<span>읽기 설정</span></button>
-<section class="rp0" id="reader" aria-label="읽기 설정" hidden><div class="rh"><h2>읽기 설정</h2><button class="ib" type="button" data-rclose aria-label="닫기">${I.x}</button></div>
-<div class="rs"><span id="r-f">글자 크기</span><div class="st" role="group" aria-labelledby="r-f"><button type="button" data-f="-1" aria-label="글자 작게">가</button><output id="fsz">보통</output><button type="button" data-f="1" class="bg" aria-label="글자 크게">가</button></div></div>
-${seg('l','줄 간격',[['0','좁게'],['1','보통'],['2','넓게']])}${seg('s','글꼴',[['sans','고딕'],['serif','명조']])}${seg('p','화면',[['light','밝게'],['sepia','종이'],['dark','어둡게'],['ink','전자책']])}
-<div class="rs col"><button class="btn line" type="button" data-auto>${ico('play')}자동으로 내리기</button><p>화면을 누르면 멈추고 다시 누르면 이어집니다.</p></div>
-<div class="rs col"><button class="btn line" type="button" data-turn aria-pressed="false">${ico('book')}한 쪽씩 넘겨 보기</button><p>글만 크게 보입니다. 오른쪽을 누르면 다음 쪽, 왼쪽을 누르면 앞쪽입니다.</p></div>
-<div class="rs col"><button class="btn line" type="button" data-mark>${ico('mark')}여기에 책갈피</button><ul class="ml"></ul></div>
-<p class="rn">설정과 책갈피는 이 브라우저에만 남습니다.</p></section>
-<div class="abar" role="group" aria-label="자동으로 내리기" hidden><button type="button" data-a="slow" aria-label="느리게">−</button><button type="button" data-a="play"><span>멈춤</span></button><button type="button" data-a="fast" aria-label="빠르게">+</button><output>3</output><button type="button" data-a="off">끝내기</button></div>
-<div class="tbar" hidden><button type="button" data-t="prev">앞쪽</button><output></output><button type="button" data-t="next">다음 쪽</button><button type="button" data-t="set">설정</button><button type="button" data-t="off">나가기</button></div>`;
 // ── 문서
 const tocOf=t=>{let o='',open=0;for(const[lv,no,h]of t){if(lv===1){if(open)o+=open===2?'</ol></li>':'</li>';o+=`<li><a href="#s${no}"><i>${no}.</i>${esc(h)}</a>`;open=1}else{if(open===1){o+='<ol>';open=2}o+=`<li><a href="#s${no}"><i>${no}.</i>${esc(h)}</a></li>`}}return`<ol>${o}${open===2?'</ol></li>':open?'</li>':''}</ol>`};
 for(const d of ALL){const r=R[d.slug],nx=docs.get(d.tail[1])||ALL.find(x=>x!==d),bk=back[d.slug],toc=[...r.toc,[1,'각주','각주']];
@@ -215,7 +203,7 @@ for(const d of ALL){const r=R[d.slug],nx=docs.get(d.tail[1])||ALL.find(x=>x!==d)
 <section class="links" id="links"><h2 class="hi">${ico('link')}이어진 문서</h2>${r.links.size?`<h3>이 문서에서 가는 곳</h3><p>${[...r.links].filter(has).map(s=>`<a class="wl" href="${L(s)}" data-d="${s}">${esc(docs.get(s).title)}</a>`).join('')}</p>`:''}${bk.length?`<h3>이 문서를 가리키는 곳</h3><p>${bk.map(x=>`<a class="wl" href="${L(x.slug)}" data-d="${x.slug}">${esc(x.title)}</a>`).join('')}</p>`:''}</section>
 <p class="tags"><b>분류</b>${[...d.genre.map(g=>`<a href="${docsUrl('g='+g)}">${GENRES[g]}</a>`),`<a href="${docsUrl('c='+d.cat)}">${CATS[d.cat]}</a>`,`<a href="${docsUrl('r='+d.region)}">${REGIONS[d.region]}</a>`,...d.tags.map(t=>`<a href="${docsUrl('t='+encodeURIComponent(t))}">${esc(t)}</a>`)].join('')}</p></div></div></article>
 <section class="next"><div class="wrap"><a href="${L(nx.slug)}"><span class="pic">${pic(nx,'(max-width:820px) 100vw, 480px')}</span><span><span class="tq">${esc(d.tail[0])}</span><span class="tn">다음 이야기: ${esc(nx.title)}</span></span></a></div></section>
-<section class="blk more"><div class="wrap"><div class="head"><h2 class="hi">${ico('book')}함께 읽을 문서</h2></div><div class="grid one">${near(d).map(card).join('')}</div></div></section>${READER}`})}
+<section class="blk more"><div class="wrap"><div class="head"><h2 class="hi">${ico('book')}함께 읽을 문서</h2></div><div class="grid one">${near(d).map(card).join('')}</div></div></section>${bars}`})}
 // ── 나의 날씨
 const opt=(l)=>l.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
 const CITY=[['seoul','서울'],['busan','부산'],['daegu','대구'],['incheon','인천'],['gwangju','광주'],['daejeon','대전'],['ulsan','울산'],['suwon','수원'],['chuncheon','춘천'],['gangneung','강릉'],['cheongju','청주'],['jeonju','전주'],['changwon','창원'],['jeju','제주']].filter(([k])=>fs.existsSync(path.join(S,'birth',k+'.js')));
@@ -285,12 +273,14 @@ for(const[k,h]of Object.entries(pages))fs.writeFileSync(path.join(OUT,k+'.html')
 const use=new Set(['world','map-world','map-world-d','map-kr','map-kr-d','hero','my',...HEROES.map(h=>'home-'+h[0]),...(HOMESKY?SKIES.map(s=>'sky-'+s[0]):[]),...Object.values(CMP).map(c=>c.b),'cmp-catatumbo',...ALL.map(d=>d.img)]);
 fs.cpSync(path.join(S,'video'),path.join(OUT,'video'),{recursive:true,filter:f=>!OLDV.has(path.basename(f,'.mp4'))});fs.mkdirSync(path.join(OUT,'img'));fs.cpSync(path.join(S,'birth'),path.join(OUT,'birth'),{recursive:true});
 for(const f of fs.readdirSync(path.join(S,'img')))if(use.has(f.replace(/(-(1600|800|og))?\.(webp|jpg)$/,'')))fs.copyFileSync(path.join(S,'img',f),path.join(OUT,'img',f));
-for(const f of['style.css','app.js','my.js','play.js','rec.js','memory.js','icon.svg'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));
+// 보기 설정(ease)은 따로 받지 않게 style.css 와 app.js 뒤에 이어 붙인다
+for(const[f,g]of[['style.css','ease.css'],['app.js','ease.js']])fs.writeFileSync(path.join(OUT,f),fs.readFileSync(path.join(S,f),'utf8')+'\n'+fs.readFileSync(path.join(S,g),'utf8'));
+for(const f of['my.js','play.js','rec.js','memory.js','icon.svg'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));
 // 찾기와 미리보기에 쓰는 목록(data.js), 본문 찾기용 글(text.js, 찾기를 열 때만 받는다)
 fs.writeFileSync(path.join(OUT,'data.js'),'window.WW='+json({cats:CATS,regs:REGIONS,genres:GENRES,items:ALL.map(d=>({s:d.slug,h:L(d.slug),t:d.title,k:d.hook,i:'img/'+d.img,a:d.alt,c:d.cat,r:d.region,e:d.genre,g:d.tags,n:d.names,p:d.place||'',y:eraOf(yearOf(d)),yy:yearOf(d)||0,m:mins(d)})),days:days.map(({m,d,y,t,s})=>[m,d,y||0,t,s])})+';\n');
 fs.writeFileSync(path.join(OUT,'text.js'),'window.WWT='+json(Object.fromEntries(ALL.map(d=>[d.slug,[d.lead,...d.facts.flat(),R[d.slug].plain].join('\n')])))+';\n');
 // 글꼴: 공식 배포본의 조각 파일을 고치지 않고, 화면에 나오는 글자가 든 조각만 골라 싣는다
-const text=Object.values(pages).join('')+fs.readFileSync(path.join(S,'app.js'),'utf8')+fs.readFileSync(path.join(S,'my.js'),'utf8')+fs.readFileSync(path.join(S,'play.js'),'utf8')+fs.readFileSync(path.join(S,'rec.js'),'utf8')+fs.readFileSync(path.join(S,'memory.js'),'utf8')+fs.readFileSync(path.join(OUT,'data.js'),'utf8'),cps=[...new Set([...text].map(c=>c.codePointAt(0)))];
+const text=Object.values(pages).join('')+fs.readFileSync(path.join(OUT,'app.js'),'utf8')+fs.readFileSync(path.join(S,'my.js'),'utf8')+fs.readFileSync(path.join(S,'play.js'),'utf8')+fs.readFileSync(path.join(S,'rec.js'),'utf8')+fs.readFileSync(path.join(S,'memory.js'),'utf8')+fs.readFileSync(path.join(OUT,'data.js'),'utf8'),cps=[...new Set([...text].map(c=>c.codePointAt(0)))];
 let css='',nf=0;
 for(const f of['pretendard','hahmlet'])for(const b of fs.readFileSync(path.join(S,'fonts',f,'source.css'),'utf8').match(/@font-face\s*{[^}]*}/g)){
  const rg=b.match(/unicode-range:\s*([^;]+);/)[1].split(',').map(r=>{const[a,z]=r.trim().slice(2).split('-');return[parseInt(a,16),parseInt(z||a,16)]});
