@@ -4,11 +4,12 @@
 
 - 글 표지와 그 밖의 두 벌 그림(-1600 · -800)은 1280 한 장(img/<이름>.webp)만 둔다.
 - 예측게임 문제 그림(gq-*)은 다섯 장씩 세로로 이어 img/gqs-<번호>.webp 로 묶고, object-position 으로 제 칸만 보인다.
+- 한두 쪽에서만 쓰는 그림(견주기 cmp-*, 설명 영상의 첫 장면 fig-*, 게임 구름)은 그 쪽 HTML 안에 넣는다.
 - 프리텐다드는 조각 대신 공식 배포판의 통짜 글꼴 하나를 쓴다(pretendard 꾸러미의 dist/web/variable/woff2). 크기는 2MB.
 - 배포 묶음(www/)에는 쓰지 않는다. `node build.mjs --html` 을 다시 돌리면 처음으로 돌아간다.
 Pillow 가 있어야 한다.
 """
-import os,re,shutil,sys
+import base64,os,re,shutil,sys
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 
@@ -60,6 +61,22 @@ for r,dirs,files in os.walk(out):
 for f in os.listdir(os.path.join(out,'fonts')):
     if re.fullmatch(r'pretendard-\d+\.woff2',f):os.remove(os.path.join(out,'fonts',f))
 shutil.copyfile(font,os.path.join(out,'fonts','pretendard.woff2'))
+# 한두 쪽 그림은 HTML 안으로. 스크립트나 CSS 가 이름을 부르는 그림은 그대로 둔다
+top=[f for f in os.listdir(out) if f.endswith(('.html','.js','.css'))]
+txt={f:open(os.path.join(out,f),encoding='utf8').read() for f in top};was=dict(txt)
+for f in sorted(os.listdir(os.path.join(out,'img'))):
+    if not re.fullmatch(r'cmp-[a-z0-9-]+\.webp|fig-[a-z0-9-]+-1600\.webp|game-(?:ci|cs|as|ns)\.webp',f):continue
+    u='img/'+f;by=[k for k in top if u in txt[k]]
+    if not by or len(by)>2 or any(not k.endswith('.html') for k in by):continue
+    q=os.path.join(out,'img',f);d='data:image/webp;base64,'+base64.b64encode(open(q,'rb').read()).decode()
+    for k in by:
+        a=re.sub(r' srcset="'+re.escape(u)+r'[^"]*"','',txt[k])
+        if a.count(u)!=a.count('src="'+u+'"'):break
+        txt[k]=a.replace('src="'+u+'"','src="'+d+'"')
+    else:os.remove(q)
+for k in top:
+    if txt[k]!=was[k]:open(os.path.join(out,k),'w',encoding='utf8').write(txt[k])
+
 if spot:
     with open(os.path.join(out,'game.css'),'a',encoding='utf8') as g:g.write('\n.gqa img{object-position:0 var(--y)}@media (max-width:900px){.gqa img{object-position:0 var(--ym)}}\n')
 css=os.path.join(out,'fonts.css');a=open(css,encoding='utf8').read()
