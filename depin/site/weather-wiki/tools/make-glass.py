@@ -1,7 +1,7 @@
 # 유리 지도 만들기(한 번만). 나라 · 시도 구역을 두께가 있는 무광 유리판으로 그려 src/img/map-*.webp 를 만든다.
 #   python tools/make-glass.py <폴더> <유리 결 그림>
 # 폴더: c50m.json · c10m.json(world-atlas 2.0.2 의 나라 도형을 [{n:이름,p:다각형들}] 로 푼 것. Natural Earth, 퍼블릭 도메인)
-#       kr_svg.json(@svg-maps/south-korea 2.0.0 의 시 · 도 도형 {이름:[[x,y]…]}. CC BY 4.0) · fit.json(그 도형을 해안선에 맞춘 경위도 네 값)
+#       kr_sido.json(korea-drilldown-svg-map 0.1.0 의 시 · 도 도형을 {이름:다각형들} 로 푼 것. 2026-02-01 기준 행정동 경계, MIT. 원자료는 행정안전부 공개자료를 가공한 admdongkor)
 # 바깥 윤곽은 Natural Earth, 시 · 도 사이 금만 뒤의 자료를 쓴다. 점 자리는 src/geo.mjs 와 같은 식이라 도형을 옮기면 안 된다
 import sys,os,json,math
 import numpy as np,cv2
@@ -57,25 +57,18 @@ def world_labels(px):
         i=ids.setdefault(same.get(c['n'],c['n']),len(ids)+1);paint(L,c['p'],world,sc,i,True)
     return L,L>0
 def korea_labels(px):
-    sc=px*SS/KW;L=np.zeros((round(KH*sc),px*SS),np.int32);C=J('c10m.json');S=J('kr_svg.json');f=J('fit.json')
+    sc=px*SS/KW;L=np.zeros((round(KH*sc),px*SS),np.int32);C=J('c10m.json');S=J('kr_sido.json')
     for i,c in enumerate(x for x in C if x['n']!='South Korea'):
         a=np.concatenate([np.array(r) for p in c['p'] for r in p])
         if a[:,0].max()>KW_-1 and a[:,0].min()<KE+1 and a[:,1].max()>KS-1 and a[:,1].min()<KN+1:paint(L,c['p'],korea,sc,100+i,False)
     sk=np.zeros_like(L);paint(sk,next(x for x in C if x['n']=='South Korea')['p'],korea,sc,1,False)
     for la,lo,r in((37.5,130.87,2.2),(37.24,131.87,1.5)):# 울릉도와 독도는 작아서 조금 키운다
         x,y=korea(np.array([[lo,la]]))[0]*sc;cv2.circle(sk,(round(x),round(y)),round(r*sc),1,-1)
-    mer=lambda la:math.log(math.tan(math.pi/4+math.radians(la)/2));T=np.zeros_like(L)
-    size=lambda rs:sum(abs(np.dot(r[:,0],np.roll(r[:,1],1))-np.dot(r[:,1],np.roll(r[:,0],1))) for r in map(np.array,rs))
-    for i,(k,rs) in sorted(enumerate(S.items()),key=lambda q:-size(q[1][1])):# 큰 도부터 칠해야 그 안의 광역시가 남는다
-        for r in rs:
-            r=np.array(r);x=(r[:,0]-.384)/523.31;y=(r[:,1]-.359)/629.93
-            la=np.degrees(2*np.arctan(np.exp(mer(f[2])+(mer(f[3])-mer(f[2]))*y))-math.pi/2)
-            cv2.fillPoly(T,[np.round(korea(np.stack([f[0]+(f[1]-f[0])*x,la],1))*sc*16).astype(np.int32)],i+1,shift=4)
-    names=list(S);_,idx=cv2.distanceTransformWithLabels((T==0).astype(np.uint8),cv2.DIST_L2,5,labelType=cv2.DIST_LABEL_PIXEL)
+    # 시 · 도 자료는 해안선이 조금 달라서, 땅마다 가장 가까운 시 · 도의 번호를 준다. 광주와 전남은 2026-07-01 에 전남광주통합특별시로 합쳤다
+    T=np.zeros_like(L);same={'광주광역시':'전라남도'};names=list(S)
+    for k,ps in S.items():paint(T,ps,korea,sc,names.index(same.get(k,k))+1,False)
+    _,idx=cv2.distanceTransformWithLabels((T==0).astype(np.uint8),cv2.DIST_L2,5,labelType=cv2.DIST_LABEL_PIXEL)
     lut=np.zeros(idx.max()+1,np.int32);lut[idx[T>0]]=T[T>0];N=lut[idx]
-    g=lambda la,lo:tuple(int(v*sc) for v in korea(np.array([[lo,la]]))[0])
-    x,_=g(37,130.5);N[:,x:]=np.where(sk[:,x:]>0,names.index('north-gyeongsang')+1,N[:,x:])
-    x,y=g(37.5,125.4);N[:y,:x]=np.where(sk[:y,:x]>0,names.index('incheon')+1,N[:y,:x])
     L=np.where(sk>0,N,L);return L,(L>0)&(L<100)
 # 톱니 같은 해안선은 유리를 깎은 것처럼 보이지 않는다. 구역마다 윤곽만 살짝 둥글린다(자리는 그대로)
 def smooth(L,sg):

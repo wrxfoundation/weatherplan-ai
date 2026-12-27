@@ -70,7 +70,7 @@ function docCard(s){var x=by[s],a=el('a','pv'),im=el('img');a.href=x.h;a.tabInde
 function noteCard(k){var s=$('#n'+k+' .nt');return s&&s.cloneNode(true)}
 function nodeFor(a){return a.dataset.n?noteCard(a.dataset.n):by[a.dataset.d]&&docCard(a.dataset.d)}
 var touch=false;D.addEventListener('pointerdown',function(e){touch=e.pointerType!=='mouse';if(!pop.hidden&&!pop.contains(e.target)&&!(cur&&cur.contains(e.target)))hide()},true);
-$$('.fn a,.wl,.pin[data-d],.yp').forEach(function(a){var fn=!!a.dataset.n,pin=/^(pin|yp)\b/.test(a.className);
+$$('.fn a,.wl,.pin[data-d]').forEach(function(a){var fn=!!a.dataset.n,pin=/^pin\b/.test(a.className);
   a.addEventListener('pointerenter',function(e){if(e.pointerType!=='mouse')return;clearTimeout(ht);ht=setTimeout(function(){var c=nodeFor(a);c&&show(a,c)},pin||fn?60:320)});
   a.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')later()});
   if(pin)a.addEventListener('focus',function(){if(!touch){var c=nodeFor(a);c&&show(a,c)}});
@@ -103,7 +103,6 @@ $$('.lv').forEach(function(box){
   if('IntersectionObserver'in window)new IntersectionObserver(function(e){if(!want)return;e[0].isIntersecting?go():v.pause()}).observe(box);else if(want)go()});
 if($('.top0')){
   var mw=$('.mw'),kr=$('.pin.many');if(mw&&kr&&mw.scrollWidth>mw.clientWidth)mw.scrollLeft=kr.offsetLeft-mw.clientWidth*.62;
-  var yw=$('.yw');if(yw)yw.scrollLeft=yw.scrollWidth; // 좁은 화면에서는 요즘 쪽부터 보인다
   // the day closest to today
   var best=W.days.map(function(d){return{d:d,g:gap(d[0],d[1])}}).sort(function(a,b){return Math.abs(a.g)-Math.abs(b.g)||b.g-a.g||b.d[2]-a.d[2]})[0],d=best.d,g=best.g,T=$('.today'),it=by[d[4]];
   $('.when',T).textContent=g===0?'오늘, '+M+'월 '+Dd+'일'+(d[2]&&d[2]<n.getFullYear()?' · '+(n.getFullYear()-d[2])+'년 전':''):d[0]+'월 '+d[1]+'일 · 오늘에서 '+Math.abs(g)+'일 '+(g>0?'뒤':'전');
@@ -143,25 +142,35 @@ if(cal){var cset=tagMap($('.ctg .tg0'),function cpick(t){cset(t);var k=0;$$('sec
 /* treemap: 다 들어가지 않는 제목은 초점도 받지 않게 감춘다 */
 (function(){var us=$$('.tm0 ul');if(!us.length)return;function fit(){us.forEach(function(u){var w=u.clientWidth,h=u.clientHeight;[].forEach.call(u.children,function(l){l.style.visibility=h<26||l.offsetLeft-u.offsetLeft>=w-4||l.offsetTop-u.offsetTop+l.offsetHeight>h+3?'hidden':''})})}fit();addEventListener('resize',fit);D.fonts&&D.fonts.ready.then(fit)})();
 
+/* 연도로 찾기: 막대를 누르면 그 시기의 글을 넷까지 편다. 처음에는 글이 가장 많은 때 */
+(function(){var yo=$('.yo');if(!yo)return;var bs=$$('.yb'),gd=$('.grid',yo),h=$('h3',yo),more=$('.yh a',yo);
+  function num(b){return+$('small',b).textContent}
+  function open(b){var k=b.dataset.y,l=W.items.filter(function(x){return x.y===k}).sort(function(p,q){return p.yy-q.yy}),m=Math.min(4,l.length),nm=b.getAttribute('aria-label').split(' 문서 ')[0];
+    bs.forEach(function(x){x===b?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current')});h.textContent=nm+' '+l.length+'편';more.textContent=nm+' 글 모두 보기';more.href=b.href;more.hidden=l.length<=m;gd.textContent='';
+    for(var i=0;i<m;i++){var x=l[m<2?0:Math.round(i*(l.length-1)/(m-1))],a=el('article','it'),p=el('span','pic'),g=el('img'),t=el('h3'),u=el('a','',x.t);g.src=x.i+'-800.webp';g.alt=x.a;g.width=1600;g.height=1200;g.loading='lazy';g.decoding='async';p.appendChild(g);u.href=x.h;t.appendChild(u);a.appendChild(p);a.appendChild(el('div','k',x.yy+'년'));a.appendChild(t);a.appendChild(el('p','',x.k));gd.appendChild(a)}
+    yo.hidden=false}
+  bs.forEach(function(b){b.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();open(b)})});
+  open(bs.reduce(function(p,q){return num(q)>=num(p)?q:p}))})();
+
 /* all documents */
 var vp=$('#vpic');if(vp){
-  var cat='all',gen='',gch=$$('.gchips button'),tag='',reg=$('#reg'),qi=$('#q'),its=$$('.it',vp),lis2=$$('.abc li'),none=$('.none'),cnt=$('#cnt'),box=$('.dl'),tg=$('.tagon'),tset=null;
-  filter=function(){var w=words(qi.value),k=0,ok={};W.items.forEach(function(x){ok[x.s]=(cat==='all'||(cat==='saved'?saved.indexOf(x.s)>=0:x.c===cat))&&(!gen||x.e.indexOf(gen)>=0)&&(!reg.value||x.r===reg.value)&&(!tag||x.g.indexOf(tag)>=0)&&w.every(function(t){return score(x,t)>0});if(ok[x.s])k++});
+  var cat='all',gen='',gch=$$('.gchips button'),tag='',reg=$('#reg'),era=$('#era'),qi=$('#q'),its=$$('.it',vp),lis2=$$('.abc li'),none=$('.none'),cnt=$('#cnt'),box=$('.dl'),tg=$('.tagon'),tset=null;
+  filter=function(){var w=words(qi.value),k=0,ok={};W.items.forEach(function(x){ok[x.s]=(cat==='all'||(cat==='saved'?saved.indexOf(x.s)>=0:x.c===cat))&&(!gen||x.e.indexOf(gen)>=0)&&(!reg.value||x.r===reg.value)&&(!era.value||x.y===era.value)&&(!tag||x.g.indexOf(tag)>=0)&&w.every(function(t){return score(x,t)>0});if(ok[x.s])k++});
     its.concat(lis2).forEach(function(e){e.hidden=!ok[e.dataset.s]});$$('.abc section').forEach(function(s){s.hidden=!$$('li',s).some(function(l){return!l.hidden})});
     none.hidden=k>0;none.textContent=cat==='saved'&&!saved.length?'저장한 문서가 없습니다. 그림 위의 책갈피를 누르면 여기에 모입니다.':'찾는 문서가 없습니다. 조건을 줄이거나 다른 낱말로 찾아보세요.';cnt.textContent=k+'개';
     tagNote(tg,tag,'「'+tag+'」 태그가 달린 글입니다. ',function(){tag='';filter()});tset&&tset(tag);
     // 고른 조건을 주소에 적어 둔다. 문서를 읽고 되돌아와도, 주소를 보내도 그대로 열린다
-    var u=new URLSearchParams();if(cat!=='all')u.set('c',cat);if(gen)u.set('g',gen);if(reg.value)u.set('r',reg.value);if(tag)u.set('t',tag);if(qi.value.trim())u.set('q',qi.value.trim());u=u.toString();
+    var u=new URLSearchParams();if(cat!=='all')u.set('c',cat);if(gen)u.set('g',gen);if(reg.value)u.set('r',reg.value);if(era.value)u.set('y',era.value);if(tag)u.set('t',tag);if(qi.value.trim())u.set('q',qi.value.trim());u=u.toString();
     try{history.replaceState(null,'',location.pathname+(u?'?'+u:'')+location.hash)}catch(e){}};
   tset=tagMap($('.tgw .tg0'),function(t){tag=t;filter()});
   var chips=$$('.chips button');function pick(v2){cat=v2;chips.forEach(function(c){c.setAttribute('aria-pressed',c.value===v2)})}
   chips.forEach(function(b){b.addEventListener('click',function(){pick(b.value);filter()})});
   function pickG(g){gen=g;gch.forEach(function(c){c.setAttribute('aria-pressed',c.value===g)})}
   gch.forEach(function(b){b.addEventListener('click',function(){pickG(gen===b.value?'':b.value);filter()})});
-  reg.addEventListener('change',filter);qi.addEventListener('input',function(){filter();loadText(filter)});
+  reg.addEventListener('change',filter);era.addEventListener('change',filter);qi.addEventListener('input',function(){filter();loadText(filter)});
   var vw=$$('.view button');function view(x){box.classList.toggle('abcv',x==='abc');box.classList.toggle('tagv',x==='tag');if(tset)tset(tag);vw.forEach(function(b){b.setAttribute('aria-pressed',b.value===x)})}
   vw.forEach(function(b){b.addEventListener('click',function(){view(b.value);store.set('ww-view',b.value)})});var v0=store.get('ww-view');if(v0==='abc'||v0==='tag')view(v0);
-  var ps=new URLSearchParams(qs);if(W.cats[ps.get('c')]||ps.get('c')==='saved')pick(ps.get('c'));if(W.regs[ps.get('r')])reg.value=ps.get('r');if(W.genres[ps.get('g')]){pickG(ps.get('g'));var go0=$('.gchips [aria-pressed="true"]'),gb=go0.parentNode;gb.scrollLeft=go0.offsetLeft-gb.offsetLeft-gb.clientWidth/2+go0.offsetWidth/2}tag=ps.get('t')||'';if(ps.get('q')){qi.value=ps.get('q');loadText(filter)}
+  var ps=new URLSearchParams(qs);if(W.cats[ps.get('c')]||ps.get('c')==='saved')pick(ps.get('c'));if(W.regs[ps.get('r')])reg.value=ps.get('r');if($$('option',era).some(function(o){return o.value===ps.get('y')}))era.value=ps.get('y');if(W.genres[ps.get('g')]){pickG(ps.get('g'));var go0=$('.gchips [aria-pressed="true"]'),gb=go0.parentNode;gb.scrollLeft=go0.offsetLeft-gb.offsetLeft-gb.clientWidth/2+go0.offsetWidth/2}tag=ps.get('t')||'';if(ps.get('q')){qi.value=ps.get('q');loadText(filter)}
   filter()}
 paint();
 
@@ -176,7 +185,7 @@ function count(e){var t=e.firstChild;if(!t||t.nodeType!==3)return;var full=t.dat
 function done(e){e.classList.remove('rv','in')}
 function anim(root){if(!move)return;if(!io)io=new IntersectionObserver(function(l){l.forEach(function(x){if(!x.isIntersecting)return;var e=x.target;io.unobserve(e);e.classList.add('in');if(e.matches('.big'))count(e);setTimeout(function(){done(e)},e.matches('.fg,.yg,.mp')?6500:3200)})},{rootMargin:'0px 0px -9% 0px'});
   var fold=innerHeight*.96;$$(MO,root).forEach(function(e){if(e.getBoundingClientRect().top<fold&&root===D)return;e.classList.add('rv');io.observe(e)});
-  $$('.mp .pin,.yp',root).forEach(function(p,i){p.style.setProperty('--d',(i*.022).toFixed(2)+'s')});$$('.tl li,.bars .br',root).forEach(function(p){p.style.setProperty('--d',[].indexOf.call(p.parentNode.children,p)*.12+'s')})}
+  $$('.mp .pin',root).forEach(function(p,i){p.style.setProperty('--d',(i*.022).toFixed(2)+'s')});$$('.yb',root).forEach(function(p,i){p.style.setProperty('--d',(i*.022).toFixed(2)+'s')});$$('.tl li,.bars .br',root).forEach(function(p){p.style.setProperty('--d',[].indexOf.call(p.parentNode.children,p)*.12+'s')})}
 addEventListener('beforeprint',function(){$$('.rv').forEach(done)});
 window.WWU={$:$,$$:$$,el:el,store:store,by:by,toast:toast,anim:anim,jo:function(w,a,b){var c=w.charCodeAt(w.length-1);return w+((c-0xac00)%28?a:b)}};
 anim(D);
