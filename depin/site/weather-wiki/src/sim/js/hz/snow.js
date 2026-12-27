@@ -24,7 +24,7 @@ export default{id:'snow',g:'cold',name:'폭설',go:'눈 내리기',water:false,t
     if(cm>2&&Math.random()<dt*14)fx.puff({x:x+ux*6,y:it.y+.8,z:z+uz*6,vx:-uz*5+ux*4,vy:2.6,vz:ux*5+uz*4,s:2.4,g:3.4,l:1.3,a:.5,c:[.92,.95,1],up:-5,dr:.4})}}
   if((d.t=(d.t||0)+dt)>.25){d.t=0;if(d.pl.length)(d.bare??=bareRoad(E,d.road))(k=>d.clr.has(k)?clamp(1-(cm-d.clr.get(k))/14):0);
    for(const b of c.blds){if(b.st===2||load<b.cap*.72)continue;const wh=()=>powder(E,b.x,b.y+4,b.z,b.K.w*2,1.5);
-    if(load>=b.cap&&(b.K.c!=='wood'||load>b.cap*1.45)){if(c.hurt(b,1,2,0,1,2,'snow'))wh()}else if(!b.lv||load>=b.cap*.86&&b.lv<2){b.lv=(b.lv||0)+1;if(c.hurt(b,b.lv>1?.4:.2,2,0,1,2,'snow')){b.roofOff=1;wh()}}}
+    if(load>=b.cap&&(b.K.c!=='wood'||load>b.cap*1.45)){if(c.hurt(b,1,2,0,1,2,'snow')){wh();E.w.surface()}}else if(!b.lv||load>=b.cap*.86&&b.lv<2){b.lv=(b.lv||0)+1;if(c.hurt(b,b.lv>1?.4:.2,2,0,1,2,'snow')){b.roofOff=1;wh()}}}
    const P=line(load,[[40,0],[90,.05],[150,.12],[300,.34]])*(o.wet?1:.3);let n=0;for(const t of c.trees)if(!t.down&&n<7&&t.r<P*(t.k===TREE.pine?1.7:t.k===TREE.young?.7:1)){treeDown(E,t);n++}
    const Q=line(load,[[120,0],[300,.07]])*(o.wet?1:.2);for(const p of c.poles)if(!p.down&&p.r<Q)c.pole(p,p.seed<.5?0:Math.PI)}
   run(E);d.r.sweep();
