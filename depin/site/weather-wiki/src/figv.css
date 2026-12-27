@@ -7,10 +7,11 @@
 .fva .bk{stroke:rgba(16,28,42,.38);stroke-width:7}.fva .ln{stroke:#fff;stroke-width:2.500}.fva .go{stroke:#fff;stroke-width:4.500;stroke-dasharray:9 24;animation:fvgo 2.4s linear infinite}
 .fva.c .ln,.fva.c .go{stroke:var(--c)}.fva.w .ln,.fva.w .go{stroke:var(--w)}.fva .ln{opacity:.85}
 .fva .hd{fill:#fff;stroke:rgba(16,28,42,.38);stroke-width:1}.fva.c .hd{fill:var(--c)}.fva.w .hd{fill:var(--w)}
+.fva.thin .ln,.fva.thin .go{opacity:.6}.fva.thin .go{stroke-width:2.500}.fg .fvs .fvh{stroke:#fff;stroke-width:1.500;stroke-dasharray:5 5;opacity:.85}.fg .fvs .fvp{fill:#fff;stroke:rgba(16,28,42,.55);stroke-width:1}
 @keyframes fvgo{from{stroke-dashoffset:33}to{stroke-dashoffset:0}}
 .fvs.off .go{animation-play-state:paused}
 .fvt{position:absolute;transform:translate(-50%,-50%);padding:3px 9px;border-radius:6px;background:rgba(22,34,47,.72);color:#fff;font-size:14.500px;line-height:1.45;white-space:nowrap;letter-spacing:-.01em}
-.fvt.l{transform:translate(0,-50%)}.fvt.r{transform:translate(-100%,-50%)}
+.fvt:has(br){text-align:center;line-height:1.35}.fvt.l{transform:translate(0,-50%)}.fvt.r{transform:translate(-100%,-50%)}
 .fvt.big{padding:0;background:none;font:400 clamp(21px,3.6vw,32px)/1.15 var(--disp);letter-spacing:-.04em;font-variant-numeric:tabular-nums;text-shadow:0 0 3px rgba(12,22,34,.55),0 1px 12px rgba(12,22,34,.75)}.fvt.big.w{color:#ffd0b0}
 /* 두 상태: 처음(a)과 나중(b). 자리는 그대로 두고 글자만 바꾼다 */
 .fvs .sa,.fvs .sb{transition:opacity .45s}.fvs:not([data-now="b"]) .sb,.fvs[data-now="b"] .sa,.fvs[data-now="m"] .sa{opacity:0}
