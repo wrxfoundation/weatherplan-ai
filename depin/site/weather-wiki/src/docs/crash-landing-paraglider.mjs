@@ -60,7 +60,7 @@ export default {
 * 옛 기록에는 용이 나타났다는 말이 더러 있다. 『삼국사기』의 백제 기록만 다섯 번이고 셋은 검은 용이다. 한 과학 작가는 그것이 회오리였을지 모른다고 짐작한다. 조선 때 전라도 여산에서는 용이 지나간 뒤 집 안 물건이 모조리 하늘로 날아갔다고 했다[^8].
 * 정신을 잃고 있던 시간은 자료마다 다르다. 거의 한 시간이라는 보도[^4]와 30분쯤이라는 보도[^5]가 있다. 깨어난 높이도 6,900m[^4]와 450m쯤[^3]으로 크게 갈린다.
 * 북한에서 살았던 사람이 이 드라마를 보고 군복 색부터 다르다고 짚었다[^1]. [*날씨는 이 드라마에서 가장 덜 의심받은 대목일지도 모른다.]
-* 회오리 속을 일부러 들여다보려 한 사람들 이야기는 [[twister-1996|트위스터의 드럼통]]에 있다.
+* 회오리 속을 일부러 들여다보려 한 사람들 이야기는 [[twister-1996|트위스터의 드럼통]]에 있다. 바람을 돌로 막아 온 섬의 드라마는 [[jeju-wind-wall|폭싹 속았수다의 바람]]이다.
 `,
   tail: ['비가 갑자기 쏟아져 만난 두 사람도 있었지요', 'sonagi'],
   src: [['더팩트, 「사랑의 불시착」 현실성을 물은 인터뷰', 'https://news.tf.co.kr/read/ogmeta/1773429.htm'], ['MyDramaList, 「사랑의 불시착」 1화 따져 보기', 'https://news.mydramalist.com/article/over-analyzing-crash-landing-on-you-ep-1-part-1-011015491'], ['ABC News, 폭풍에 끌려 올라갔다 살아난 패러글라이더', 'https://abcnews.go.com/Technology/paraglider-pulled-miles-high-storm-lives/story?id=2882718'], ['NBC News, 에베레스트보다 높이 올라간 패러글라이더', 'https://www.nbcnews.com/news/amp/wbna17185299'], ['CBS News, 뇌우에서 살아 돌아온 패러글라이더', 'https://www.cbsnews.com/news/paraglider-cheats-death-in-thunderstorm'], ['김지영, 고양 용오름 현상 해설 (국가태풍센터)', 'https://koreascience.kr/article/JAKO201467352676685.pdf'], ['기상청 손에 잡히는 예보기술 25호, 용오름', 'https://www.kma.go.kr/down/e-learning/hands/hands_25.pdf'], ['내 손안에 서울, 서울에 용이 나타난다면', 'https://mediahub.seoul.go.kr/archives/2014961']],

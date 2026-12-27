@@ -55,7 +55,7 @@ export default {
 * 콘래드는 이 태풍이 자기가 겪은 것은 아니라고 밝혔다. 아시아 바다에서 일할 때 노동자를 가득 태운 배의 이야기를 뱃사람들끼리 주고받는 것을 들었다고 했다[^2]. 그때 이야깃거리는 날씨가 아니라 배 밑에서 벌어진 돈 문제였다.
 * 맥훠라는 사람을 본 적도 없다고 했다. 스무 해의 삶에서 나온 사람이라고 적었다[^2]. 다만 콘래드가 바다 시절을 돌아본 다른 책에는 이름의 첫머리만 적은 선장이 나온다. 콘래드가 처음 일등항해사가 되어 모신 사람이다. 선실에 틀어박혀 고기를 한 조각 더 달라던 사람이다[^5]. [*닮았는지는 읽는 사람 몫이다.]
 * 태풍에 이름과 숫자가 붙은 것은 훨씬 뒤의 일이다. 가장 낮은 기압은 [[typhoon-tip-1979|태풍 팁]]에서 쟀고, 이름 짓는 법은 [[typhoon-names|태풍의 이름]]에 있다.
-* 배를 지키려고 폭풍 예보를 시작한 사람은 [[fitzroy|피츠로이]]다.
+* 배를 지키려고 폭풍 예보를 시작한 사람은 [[fitzroy|피츠로이]]다. 폭풍을 겪은 작가가 쓴 다른 소설은 [[okeechobee-1928|호수가 기울던 밤]]에 있다.
 `,
   tail: ['기압계 하나로 배들을 살리려 한 사람이 있었습니다', 'fitzroy'],
   src: [['EBSCO, 조지프 콘래드의 「태풍」 해설', 'https://www.ebsco.com/research-starters/literature-and-writing/typhoon-joseph-conrad'], ['조지프 콘래드, 「태풍」 원문과 작가의 말 (프로젝트 구텐베르크)', 'https://www.gutenberg.org/files/1142/1142-h/1142-h.htm'], ['홍콩 천문대, 태풍 둘레의 바람과 물결', 'https://www.hko.gov.hk/en/wservice/tsheet/pms/files/Wind_and_wave_tropical_cyclones_final.pdf'], ['미국 국립허리케인센터, 바다에서 허리케인 피하기', 'https://www.nhc.noaa.gov/prepare/marine.php'], ['조지프 콘래드, 「바다의 거울」 원문 (프로젝트 구텐베르크)', 'https://www.gutenberg.org/files/1058/1058-0.txt']],
