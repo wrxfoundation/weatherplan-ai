@@ -1,17 +1,38 @@
 # 재난 체험 도시의 건물 · 배 · 나무를 블렌더로 빚어 src/sim/assets/models.bin · models.json 으로 내보낸다
 # 쓰는 법: pip install bpy  →  python tools/make-sim-models.py
 # 좌표는 1 = 1m. 색의 네 번째 값은 쓰임새: 0 그대로 · 1 창 · 2 벽(집마다 색을 바꿈) · 3 지붕(집마다 색을 바꾸고 바람에 벗겨짐) · 4 등불
-import bpy, bmesh, json, math, os, random, struct
+import bpy, bmesh, gzip, json, math, os, random, struct
 from mathutils import Vector, Matrix, noise
 from mathutils.bvhtree import BVHTree
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'sim', 'assets')
 R = random.Random(7)
 def hx(s): return tuple(int(s[i:i+2], 16) / 255 for i in (0, 2, 4))
-WALL, CREAM, WHITE, STONE, CONC = map(hx, ('f1e7d3', 'efe0c2', 'f6f2e8', 'b9b2a4', 'c9c5ba'))
-GLASS, DARK, WOOD, WOODL, TILE = map(hx, ('5d7f92', '3d4650', '80583c', 'b98a5c', 'c9694a'))
-GIWA, STEEL, RED, BLUE, YEL = map(hx, ('4e5a66', '8d989c', 'c8543c', '3f7ea6', 'e4b04a'))
+WALL, CREAM, WHITE, STONE, CONC = map(hx, ('e2dfd8', 'd9d2c3', 'eceae4', '9c9a94', 'a9a8a2'))
+GLASS, DARK, WOOD, WOODL, TILE = map(hx, ('5d7f92', '343a40', '6b4a33', '9c7852', 'b0593c'))
+GIWA, STEEL, RED, BLUE, YEL = map(hx, ('474e55', '8b9296', 'a8402f', '2f6690', 'c99a35'))
 GREEN, LEAF, PINE, TRUNK, TEAL = map(hx, ('5f8f62', '86a455', '4f7a55', '6d5442', '4d9a94'))
 MODELS = {}
+# 재질 번호는 src/sim/assets/tex-d.webp 의 줄 순서와 같다. 255 창 · 254 칠한 면
+PLASTER, CONCRETE, BRICK, ROOFT, ROOFG, METAL, PLANK, PAINT, WINDOW = 10, 11, 12, 13, 14, 15, 16, 254, 255
+def close(a, b): return sum(abs(x - y) for x, y in zip(a, b)) < .09
+def matid(name, c, f):
+    if f == 1: return WINDOW
+    if f == 4: return PAINT
+    if name in ('car', 'bus', 'container', 'boat', 'ship', 'crane', 'turbine', 'rotor', 'parasol', 'tank', 'gatedoor'): return PAINT
+    if name in ('warehouse', 'green'): return METAL
+    if f == 3 and name == 'house1': return ROOFT
+    if name == 'hanok' and (f == 3 or c[2] > c[0] * 1.1): return ROOFG
+    if f == 2: return PLASTER
+    if name in ('wall', 'tetra', 'gate') or close(c, CONC) or close(c, STONE): return CONCRETE
+    if c[0] > c[2] * 1.45 and c[0] < .72 and c[0] - c[1] > .08: return PLANK
+    if close(c, WALL) or close(c, CREAM) or close(c, WHITE): return PLASTER
+    return PAINT
+
+# 부서지는 건물: (덩어리 크기 x·y·z), 나무집인가, 층 [가운데 x, y, 너비, 깊이, 바닥 높이, 층 높이, 층 수]
+SHATTER = dict(house1=((2.2, 2.2, 1.7), 1, [(0, 0, 9.8, 7.4, .4, 3, 1)]), house2=((2.6, 2.6, 2.2), 0, [(0, 0, 9.3, 8.3, .3, 3.1, 2)]), hanok=((2.4, 2.2, 1.8), 1, [(0, .5, 10.8, 6.2, .7, 2.7, 1)]),
+ shop1=((3.4, 3.4, 3.1), 0, [(0, 0, 14.6, 12.6, .2, 3.3, 4)]), shop2=((4.4, 4.4, 4), 0, [(0, 0, 15.6, 13.6, .6, 3.05, 6)]), office=((6, 6, 5), 0, [(0, 0, 21.6, 17.6, 5, 3.5, 10)]), tower=((9, 9, 9), 0, [(0, 0, 22, 22, 7, 7.66, 12)]),
+ apt1=((6.4, 11, 5.8), 0, [(0, 0, 37.6, 10.6, .8, 2.9, 15)]), apt2=((6.6, 12, 5.8), 0, [(0, 0, 25.6, 11.6, .8, 2.9, 22)]), school=((4.6, 4.6, 3.6), 0, [(0, 3, 45.6, 10.6, .6, 3.7, 3)]), hospital=((6.4, 6.4, 4.6), 0, [(0, 0, 41, 25, .3, 3.8, 2), (0, 1, 31.6, 19.6, 8, 3.3, 6)]),
+ warehouse=((3.8, 3.8, 3.2), 0, []), tank=((4, 4, 4), 0, []), green=((2.2, 2, 1.6), 0, []), boat=((1.8, 1.5, 1.5), 1, []), lighthouse=((2, 2, 3), 0, []))
 
 class M:
     def __init__(s): s.p = []  # (점들, 색, 쓰임새, 부드럽게)
@@ -117,7 +138,74 @@ class M:
                     a = .42 + .58 * min(1, cache[key] * 1.25)
                 pos.append((v.x, v.z, -v.y)); nor.append((vn.x, vn.z, -vn.y)); col.append((*(min(1, ch * a) for ch in c), f))
             for k in range(1, len(poly) - 1): idx += [i0, i0 + k, i0 + k + 1]
-        MODELS[name] = (pos, nor, col, idx); print(name, len(pos), len(idx) // 3)
+        mat = []
+        for poly, (n, c, f, ns) in zip(polys, meta): mat += [matid(name, c, f)] * len(poly)
+        MODELS[name] = (pos, nor, col, idx, mat); print(name, len(pos), len(idx) // 3)
+        if name in SHATTER: s.shatter(name, *SHATTER[name])
+    def shatter(s, name, size, wood, floors):
+        """부서지는 판: 벽과 지붕에 두께를 주고, 층마다 바닥과 칸막이를 채운 뒤 덩어리로 쪼갠다. 덩어리마다 한가운데와 크기를 같이 적는다"""
+        r = random.Random(len(name) * 7 + 3); P = []; inner = WOODL if wood else CONC; cut = WOODL if wood else hx('8d8a84'); th = .16 if wood else .26
+        for pts, c, f, ns in s.p:
+            n = Vector((0, 0, 0))
+            for i in range(len(pts)): a, b = pts[i], pts[(i+1) % len(pts)]; n += a.cross(b)
+            if n.length < 1e-6: continue
+            area = n.length / 2; n.normalize(); P.append((pts, c, f, n, th if area > 9 and f == 2 else 0, matid(name, c, f)))
+        for x, y, w, d, z0, fh, nf in floors:
+            for k in range(1, nf + 1):
+                z = z0 + k * fh; q = [(x-w/2, y-d/2, z), (x+w/2, y-d/2, z), (x+w/2, y+d/2, z), (x-w/2, y+d/2, z)]; P.append(([Vector(p) for p in q], inner, 0, Vector((0, 0, 1)), .22, PLANK if wood else CONCRETE))
+            for k in range(nf):  # 칸막이벽
+                za, zb = z0 + k * fh, z0 + (k + 1) * fh; m = max(1, round(w / 9))
+                for i in range(1, m):
+                    X = x - w/2 + w * i / m; P.append(([Vector(p) for p in ((X, y-d/2, za), (X, y+d/2, za), (X, y+d/2, zb), (X, y-d/2, zb))], CREAM, 0, Vector((1, 0, 0)), .14, PLASTER))
+                P.append(([Vector(p) for p in ((x-w/2, y, za), (x+w/2, y, za), (x+w/2, y, zb), (x-w/2, y, zb))], WALL, 0, Vector((0, -1, 0)), .14, PLASTER))
+        V = [v for p in P for v in p[0]]; lo = [min(v[a] for v in V) for a in range(3)]; hi = [max(v[a] for v in V) for a in range(3)]; seeds = []
+        N = [max(1, round((hi[a] - lo[a]) / size[a])) for a in range(3)]
+        for i in range(N[0]):
+            for j in range(N[1]):
+                for k in range(N[2]): seeds.append(Vector([lo[a] + (hi[a] - lo[a]) * (t + .5 + r.uniform(-.36, .36)) / N[a] for a, t in enumerate((i, j, k))]))
+        from mathutils.kdtree import KDTree
+        kd = KDTree(len(seeds)); [kd.insert(v, i) for i, v in enumerate(seeds)]; kd.balance(); out = []
+        def split(pts, meta, depth=0):
+            cen = sum(pts, Vector()) / len(pts); ids = [kd.find(v.lerp(cen, 2e-3))[1] for v in pts]; a = kd.find(cen)[1]; o = next((i for i in ids if i != a), None)
+            if o is None or depth > 40: out.append((a, pts, meta)); return
+            A, B = seeds[a], seeds[o]; nn = (B - A).normalized(); mid = (A + B) / 2; ds = [(v - mid).dot(nn) for v in pts]; L, H = [], []
+            for i in range(len(pts)):
+                p, q, dp, dq = pts[i], pts[(i+1) % len(pts)], ds[i], ds[(i+1) % len(pts)]
+                if dp <= 0: L.append(p)
+                if dp >= 0: H.append(p)
+                if dp * dq < 0: x = p.lerp(q, dp / (dp - dq)); L.append(x); H.append(x)
+            ok = [x for x in (L, H) if len(x) > 2]
+            if len(ok) < 2 or min(len(L), len(H)) < 3: out.append((a, pts, meta)); return
+            split(L, meta, depth + 1); split(H, meta, depth + 1)
+        for pts, c, f, n, t, mt in P: split(pts, (c, f, n, t, mt))
+        cells = {}
+        for a, pts, m in out: cells.setdefault(a, []).append((pts, m))
+        full = []; faces = []
+        for a, L in cells.items():
+            vv = [v for pts, m in L for v in pts]; c0 = Vector([(min(v[i] for v in vv) + max(v[i] for v in vv)) / 2 for i in range(3)]); ext = [max(v[i] for v in vv) - min(v[i] for v in vv) for i in range(3)]; rad = min(3.2, max(.12, sorted(ext)[0] * .5 + .1)); 
+            for pts, (c, f, n, t, mt) in L:
+                ar = sum(((pts[i] - pts[0]).cross(pts[(i+1) % len(pts)] - pts[0])).length for i in range(1, len(pts) - 1)) / 2
+                if ar < .004: continue
+                faces.append((pts, c, f, n, mt, c0, rad))
+                if t:
+                    b = [p - n * t for p in pts]; faces.append((b[::-1], inner if f == 2 else tuple(x * .8 for x in c), 0, -n, PLASTER if f == 2 else mt, c0, rad))
+                    for i in range(len(pts)): p, q = pts[i], pts[(i+1) % len(pts)]; e = (q - p).cross(-n); ((q - p).length > (.5 if wood else 1.1)) and faces.append(([q, p, p - n * t, q - n * t], cut, 0, e.normalized() * -1 if (e.dot(p - sum(pts, Vector()) / len(pts)) < 0) else e.normalized(), PLANK if wood else CONCRETE, c0, rad))
+        fv = []; fp = []
+        for q in faces: fp.append(list(range(len(fv), len(fv) + len(q[0])))); fv += q[0]
+        bvh = BVHTree.FromPolygons(fv, fp, epsilon=0); reach = 5; dirs = [Vector((math.sqrt(1 - z*z) * math.cos(i * 2.4), math.sqrt(1 - z*z) * math.sin(i * 2.4), z)) for i, z in ((i, (i + .5) / 14) for i in range(14))]
+        pos, nor, col, idx, mat, piv = [], [], [], [], [], []
+        for pts, c, f, n, mt, c0, rad in faces:
+            i0 = len(pos); cen = sum(pts, Vector()) / len(pts); w = Vector((0, 0, 1)).rotation_difference(n)
+            if f == 1: c = (r.random(), r.random(), 0 if c[0] < .7 else 1); ao = 1
+            else:
+                o = cen + n * .06; hit = 0
+                for d in dirs:
+                    h = bvh.ray_cast(o, w @ d, reach)
+                    if h[0]: hit += 1 - .6 * h[3] / reach
+                ao = .45 + .55 * min(1, (1 - hit / 14) * 1.25)
+            for v in pts: pos.append((v.x, v.z, -v.y)); nor.append((n.x, n.z, -n.y)); col.append((*(min(1, x * ao) for x in c), f)); mat.append(mt); piv.append((c0.x, c0.z, -c0.y, rad))
+            for k in range(1, len(pts) - 1): idx += [i0, i0 + k, i0 + k + 1]
+        MODELS[name + '_x'] = (pos, nor, col, idx, mat, piv); print(name + '_x', sum(1 for q in faces if q[2] == 1), sum(1 for q in faces if len(q[0]) > 4), len(cells), 'chunks', len(pos), len(idx) // 3)
 
 # ── 집
 def house1():
@@ -224,6 +312,16 @@ def warehouse():
     for k in (-1, 1): q = [(k*w/2, -(d/2)*math.cos(math.pi*i/n), 7 + 3.4*math.sin(math.pi*i/n)) for i in range(n+1)]; m.poly(q if k > 0 else q[::-1], hx('cfd4cf'), 2)
     for i in range(4): m.box(-13.5 + i * 9, -d/2 - .08, 0, 5.6, .2, 5, hx('5e7f8c')); m.box(-13.5 + i * 9, -d/2 - 1, 5.2, 6.4, 2, .2, STEEL)
     m.wins(w/2, 0, 4.2, d - 3, 2.4, 5, 1, 2.4, 1.2, math.pi/2); m.done('warehouse')
+def green():  # 비닐하우스: 쇠파이프 위에 얇은 비닐
+    m = M(); L, W = 34, 7; n = 9; p = lambda i, x, k=1: (x, -(W/2 * k) * math.cos(math.pi * i / n), .6 + 2.9 * k * math.sin(math.pi * i / n) ** .8)
+    for i in range(n):
+        for j in range(8):
+            a, b = -L/2 + L * j / 8, -L/2 + L * (j + 1) / 8; m.poly([p(i, a), p(i, b), p(i+1, b), p(i+1, a)], hx('d5dcda'), 3)
+    for x in [-L/2 + L * j / 12 for j in range(13)]:
+        for i in range(n): m.beam(p(i, x, 1.012), p(i+1, x, 1.012), .09, STEEL)
+    for k in (-1, 1): q = [p(i, k*L/2) for i in range(n+1)]; m.poly(q if k > 0 else q[::-1], hx('cfd8d6'), 3); m.box(k*(L/2 + .03), 0, 0, .1, 2.2, 2.3, hx('9fb0b2'))
+    for y in (-W/2, W/2): m.box(0, y, 0, L, .1, .7, hx('b9c2c0'), 3)
+    m.done('green')
 def tank():
     m = M(); m.cyl(0, 0, 0, 9, 11, WHITE, n=28); m.cyl(0, 0, 11, 9, 1.5, hx('dfe3dd'), r2=.4, n=28); m.cyl(0, 0, 8.4, 9.06, .9, TEAL, n=28, cap=False)
     for i in range(16): a = i * .2; m.box(9.6 * math.cos(a), 9.6 * math.sin(a), .4 + i * .68, 1.2, 1.2, .14, STEEL, rot=a)
@@ -352,18 +450,19 @@ def parasol():
     m.box(1.6, -.4, 0, .7, 2, .35, hx('e8c98f')); m.done('parasol', ao=False)
 for fn in (house1, house2, hanok, shop1, shop2, office, tower): fn()
 apt('apt1', 38, 11, 15, 6, 1); apt('apt2', 26, 12, 22, 4, 2)
-for fn in (school, hospital, warehouse, tank, crane, container, lighthouse, boat, ship, car, bus): fn()
-pine('pine1', 9, 1); pine('pine2', 7, 5); tree('tree1', 8, 1, LEAF); tree('tree2', 6.5, 3, hx('6f9a58'))
-for fn in (far, pole, turbine, wall, tetra, shelter, gate, rubble, plank, parasol): fn()
-# ── 내보내기: 점마다 16바이트(자리 int16×3 · 빈칸 · 법선 int8×4 · 색 uint8×4), 그다음 삼각형 번호
+for fn in (school, hospital, warehouse, tank, green, crane, container, lighthouse, boat, ship, car, bus): fn()
+for fn in (pole, turbine, wall, tetra, shelter, gate, rubble, plank, parasol): fn()
+# ── 내보내기: 점마다 16바이트(자리 int16×3 · 빈칸 · 법선 int8×3 · 재질 uint8 · 색 uint8×4). 부서지는 판(_x)은 덩어리 한가운데와 크기 int16×4 를 더해 24바이트. 통째로 gzip 으로 묶고 화면이 푼다
 os.makedirs(OUT, exist_ok=True); buf = bytearray(); man = {}
-for k, (pos, nor, col, idx) in MODELS.items():
+for k, m in MODELS.items():
+    pos, nor, col, idx, mat = m[:5]; piv = m[5] if len(m) > 5 else None
     sc = max(max(abs(c) for c in p) for p in pos) / 32767; uniq = {}; ix = []; vb = bytearray()
     for i in idx:
-        p, n, c = pos[i], nor[i], col[i]; e = struct.pack('<4h4b4B', *(round(v / sc) for v in p), 0, *(max(-127, min(127, round(v * 127))) for v in n), 0, *(round(v * 255) for v in c[:3]), c[3])
+        p, n, c = pos[i], nor[i], col[i]; e = struct.pack('<4h3bB4B', *(round(v / sc) for v in p), 0, *(max(-127, min(127, round(v * 127))) for v in n), mat[i], *(round(v * 255) for v in c[:3]), c[3])
+        if piv: e += struct.pack('<4h', *(round(v / sc) for v in piv[i]))
         if e not in uniq: uniq[e] = len(uniq); vb += e
         ix.append(uniq[e])
-    big = len(uniq) > 65535; man[k] = dict(v=len(buf), nv=len(uniq), s=sc, ni=len(ix), w=4 if big else 2, box=[[round(min(p[a] for p in pos), 2) for a in range(3)], [round(max(p[a] for p in pos), 2) for a in range(3)]]); buf += vb; man[k]['i'] = len(buf); buf += struct.pack('<%d%s' % (len(ix), 'I' if big else 'H'), *ix)
+    big = len(uniq) > 65535; man[k] = dict(v=len(buf), nv=len(uniq), s=sc, ni=len(ix), w=4 if big else 2, x=1 if piv else 0, box=[[round(min(p[a] for p in pos), 2) for a in range(3)], [round(max(p[a] for p in pos), 2) for a in range(3)]]); buf += vb; man[k]['i'] = len(buf); buf += struct.pack('<%d%s' % (len(ix), 'I' if big else 'H'), *ix)
     while len(buf) % 4: buf.append(0)
-open(os.path.join(OUT, 'models.bin'), 'wb').write(buf); json.dump(man, open(os.path.join(OUT, 'models.json'), 'w'), separators=(',', ':'))
+open(os.path.join(OUT, 'models.bin'), 'wb').write(gzip.compress(bytes(buf), 9, mtime=0)); json.dump(man, open(os.path.join(OUT, 'models.json'), 'w'), separators=(',', ':'))
 print('models', len(man), 'bytes', len(buf))

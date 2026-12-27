@@ -1,0 +1,10 @@
+재난 체험에 쓴 소재
+
+땅 · 벽 · 지붕 무늬(tex-*.webp), 나무(tree-*.webp), 하늘(sky-clear · fair · hot · over · storm · fog · snow · night)
+ Poly Haven (https://polyhaven.com) 의 CC0 자료를 줄이고 굽고 합쳐 만들었다.
+ 무늬: leafy_grass, withered_grass, forest_leaves_02, coast_sand_01, cliff_side, asphalt_02, concrete_pavement, brown_mud_02, snow_02, mud_cracked_dry_03, painted_plaster_wall, concrete_wall_006, red_brick_03, clay_roof_tiles_02, grey_roof_tiles_02, corrugated_iron_02, wood_planks
+ 나무: pine_tree_01, fir_tree_01, island_tree_02, jacaranda_tree, tree_small_02
+ 하늘: kloofendal_48d_partly_cloudy_puresky, kloppenheim_03_puresky, kloppenheim_05_puresky, kloofendal_overcast_puresky, overcast_soil_puresky, kloofendal_misty_morning_puresky, snow_field_puresky, kloppenheim_02_puresky
+
+하늘(sky-cell · smoke · dust): 생성형 도구로 그린 상상도
+연기(puff.webp)와 불꽃(fire.webp), 건물 · 배 · 차(models.bin): 직접 셈하고 빚은 것. models.bin 은 tools/make-sim-models.py 로 다시 만든다
