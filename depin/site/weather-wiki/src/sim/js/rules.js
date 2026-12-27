@@ -26,6 +26,7 @@ export const TOOLS={
  house:{n:'집',ic:'house',c:3,how:'foot',f:[2,2],b:'house1',tip:'안전한 땅에 옮겨 지어 보세요.'},
  apt:{n:'아파트',ic:'apt',c:10,how:'foot',f:[7,3],b:'apt1',tip:'철근 콘크리트 건물은 집보다 오래 버팁니다.'},
  roof:{n:'지붕 묶기',ic:'house',c:.5,how:'bld',tip:'집과 창고를 끌어서 고릅니다. 지붕을 벽과 기초에 쇠로 이으면 더 센 바람까지 버팁니다.'},
+ prop:{n:'지붕 받치기',ic:'house',c:.5,how:'bld',tip:'비닐하우스와 창고를 누르면 안쪽에 버팀 기둥을 세웁니다. 눈의 무게를 더 버팁니다.'},
  cable:{n:'전선 땅에 묻기',ic:'cable',c:3,how:'bld',pole:1,tip:'전봇대를 누르면 그 길의 전선이 땅속으로 들어갑니다. 쓰러질 전봇대가 없어집니다.'},
  rod:{n:'피뢰침',ic:'rod',c:2,how:'bld',tip:'높은 건물을 눌러 세우세요. 번개를 받아 땅으로 흘려보냅니다.'},
  net:{n:'우박 그물',ic:'net',c:1,how:'bld',tip:'비닐하우스와 집을 눌러 그물을 씌웁니다.'},

@@ -20,7 +20,7 @@
 //  하늘: view.sky('clear fair hot over storm fog snow cell smoke dust', 초) · view.mood({haze, dim, sun}) 배수
 //  떨어지는 것: fx.fall(0 비 1 눈 2 우박 3 모래 4 재, 양 0~1, 빠르기 x, y, z, 크기) · fx.dust fx.smoke fx.flame fx.spray fx.strike(x,y,z) fx.sheet() fx.funnel(x,y,z,반지름,짙기)
 // 묶음마다 파일이 따로 있어서(g-*.js) 여러 사람이 함께 고쳐도 부딪치지 않는다
-import typhoon from'./typhoon.js';import tsunami from'./tsunami.js';import cold from'./g-cold.js';import heat from'./g-heat.js';
+import typhoon from'./typhoon.js';import tornado from'./tornado.js';import gust from'./gust.js';import flood from'./flood.js';import slide from'./slide.js';import tsunami from'./tsunami.js';import lightning from'./lightning.js';import hail from'./hail.js';import dust from'./dust.js';import fog from'./fog.js';import cold from'./g-cold.js';import heat from'./g-heat.js';
 export const GROUPS=[['wind','바람'],['water','물'],['cold','눈과 얼음'],['heat','더위와 불'],['sky','하늘과 공기']];
-export const HZ=[typhoon,tsunami,...cold,...heat];
+export const HZ=[typhoon,tornado,gust,flood,slide,tsunami,...cold,...heat,lightning,hail,dust,fog];
 export const byId=Object.fromEntries(HZ.map(h=>[h.id,h]));
