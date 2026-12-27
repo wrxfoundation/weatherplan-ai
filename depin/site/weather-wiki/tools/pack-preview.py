@@ -3,7 +3,7 @@
   python3 tools/pack-preview.py preview <PretendardVariable.woff2>
 
 - 글 표지와 그 밖의 두 벌 그림(-1600 · -800)은 1280 한 장(img/<이름>.webp)만 둔다.
-- 예측게임 문제 그림(gq-*)은 다섯 장씩 세로로 이어 img/gqs-<번호>.webp 로 묶고, object-position 으로 제 칸만 보인다.
+- 예측게임 문제 그림(gq-*)은 열 장씩 세로로 이어 img/gqs-<번호>.webp 로 묶고, object-position 으로 제 칸만 보인다.
 - 한두 쪽에서만 쓰는 그림(견주기 cmp-*, 설명 영상의 첫 장면 fig-*, 게임 구름)은 그 쪽 HTML 안에 넣는다.
 - 영상의 작은 벌(-s)을 빼고, 도시별 태어난 날 자료를 birth/all.js 로 잇고, 한 쪽에서만 쓰는 스크립트와 CSS 는 그 쪽 안에 넣는다.
 - 프리텐다드는 조각 대신 공식 배포판의 통짜 글꼴 하나를 쓴다(pretendard 꾸러미의 dist/web/variable/woff2). 크기는 2MB.
@@ -33,7 +33,7 @@ with ThreadPoolExecutor(4) as ex:list(ex.map(one,docs))
 
 names=re.compile(r'img/('+'|'.join(map(re.escape,sorted(docs,key=len,reverse=True)))+r')-(?:800|1600)\.webp')
 # 문제 그림 묶기
-N=5;gq=sorted(f for f in have if re.fullmatch(r'gq-[a-z0-9-]+\.webp',f));spot={}
+N=10;gq=sorted(f for f in have if re.fullmatch(r'gq-[a-z0-9-]+\.webp',f));spot={}
 for k in range(0,len(gq),N):
     part=gq[k:k+N];ims=[Image.open(os.path.join(out,'img',f)).convert('RGB') for f in part]
     w,h=ims[0].size;sheet=Image.new('RGB',(w,h*len(ims)))
