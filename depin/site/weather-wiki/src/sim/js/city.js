@@ -43,6 +43,8 @@ export class City{
  // 산의 숲: 아래는 넓은잎나무, 위는 소나무와 전나무
  hills(){const R=rng(21),F=this.forest,cap=this.view.opt.trees;let n=0,t=0;while(n<cap&&t<cap*16){t++;const far=R()<.3,x=(R()-.5)*(far?2900:1230),z=far?lerp(-1450,330,R()):lerp(-508,330,R());if(far&&Math.abs(x)<612&&z>-510)continue;const h=height(x,z);if(h<9||(Math.abs(x)<388&&z>-205))continue;const s=Math.hypot(height(x+4,z)-h,height(x,z+4)-h)/4;if(s>1.05||(fbm(x/60,z/60,3)<.36&&R()<.75))continue;
    const a=fbm(x/120+9,z/120,3)+(R()-.5)*.35,k=a>.56?TREE.zelk:a>.47?TREE.oak:a>.36?TREE.pine:TREE.fir;F.add({k,x,y:this.view.meshY(x,z)-(far?.8:.4),z,h:(k===TREE.oak?8:k===TREE.zelk?11:12)*(.75+R()*.6)*(far?1.35:1),ry:R(),seed:R(),tint:clamp(fbm(x/40,z/40,2)+(R()-.5)*.4),r:R(),far,wild:1});n++}this.nWild=n}
+ // 그 자리에 선 건물의 꼭대기 높이. 둘레 6m까지 본다
+ roof(x,z){let m=-99;for(const[a,c]of[[0,0],[6,0],[-6,0],[0,6],[0,-6]]){const X=x+a,Z=z+c;if(Math.abs(X)>W/2-1||Math.abs(Z)>D/2-1)continue;const o=this.occ[iz(Z)*NX+ix(X)],b=o>0?this.blds[o-1]:null;if(b&&b.st!==2)m=Math.max(m,b.y+(b.b?.box?.[1][1]||8))}return m}
  rand(a,R){return a[R()*a.length|0]}
  free(i0,j0,w,d,relax){for(let j=j0;j<j0+d;j++)for(let i=i0;i<i0+w;i++){if(i<1||j<1||i>=NX-1||j>=NZ-1)return false;const k=j*NX+i;if(this.occ[k]!==0)return false;if(!relax&&this.bed[k]<1)return false}return true}
  // 건물 하나. i0, j0 는 왼쪽 위 칸

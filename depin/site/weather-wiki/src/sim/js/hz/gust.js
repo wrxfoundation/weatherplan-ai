@@ -2,7 +2,7 @@
 import{clamp,lerp,height,smooth}from'../world.js';
 const AT={town:['마을',-250,-40],mid:['도심',110,-60],port:['항구',215,100]};
 export default{id:'gust',g:'wind',name:'돌풍',go:'돌풍 일으키기',water:false,rate:1,after:'fair',tools:['roof','cable','forest','house','clear'],
- opts:[{k:'v',n:'순간풍속',type:'range',min:20,max:60,step:2,def:44,val:v=>[v,'m/s'],note:v=>v<26?'순간풍속 20m/s부터 강풍주의보가 나옵니다.':v<45?'순간풍속 26m/s부터 강풍경보가 나옵니다.':'초속 45m가 넘는 다운버스트도 있습니다.'},{k:'at',n:'떨어지는 곳',type:'seg',def:'port',list:Object.entries(AT).map(([k,v])=>[k,v[0]])}],
+ opts:[{k:'v',n:'순간풍속',type:'range',min:20,max:60,step:2,def:54,val:v=>[v,'m/s'],note:v=>v<26?'순간풍속 20m/s부터 강풍주의보가 나옵니다.':v<45?'순간풍속 26m/s부터 강풍경보가 나옵니다.':'초속 45m가 넘는 다운버스트도 있습니다.'},{k:'at',n:'떨어지는 곳',type:'seg',def:'town',list:Object.entries(AT).map(([k,v])=>[k,v[0]])}],
  len:()=>40,gauge:{max:70,unit:'m/s',marks:[[0],[20,'주의보'],[26],[45,'크레인',1],[70]]},
  shots:o=>{const[,x,z]=AT[o.at];return[[0,[x-430,120,z+470],[x,90,z],3],[9,[x-190,42,z+240],[x,14,z],5],[20,[x-330,190,z+360],[x+20,5,z-20],6],[31,[-330,280,440],[20,10,-20],6]]},
  start(E){const[,x,z]=AT[E.o.at];Object.assign(E.d,{x,z,y:Math.max(0,height(x,z))});E.pk.wind=0;E.view.sky('storm',5)},
@@ -13,7 +13,7 @@ export default{id:'gust',g:'wind',name:'돌풍',go:'돌풍 일으키기',water:f
   // 땅에 부딪혀 바깥으로 말려 나가는 먼지 고리
   if(hit>0&&hit<17)for(let i=0;i<3;i++)if(Math.random()<dt*24){const a=Math.random()*6.28,r=f*(.86+Math.random()*.2),x=d.x+Math.cos(a)*r,z=d.z+Math.sin(a)*r,y=height(x,z);if(Math.abs(x)<590&&Math.abs(z)<480)fx.puff({x,y:Math.max(0,y)+3,z,vx:Math.cos(a)*V*.45,vy:4+Math.random()*4,vz:Math.sin(a)*V*.45,s:11+f*.03,g:8,l:3.4,a:.42*clamp(1.2-f/420),c:y>.5?[.5,.45,.37]:[.72,.76,.78],up:1.5,dr:0,gy:y-1})}
   // 처음 닿은 곳 둘레가 가장 세고, 퍼질수록 약해진다. 한가운데에서는 옆으로 부는 바람이 약하다
-  const at=(X,Z)=>{const rx=X-d.x,rz=Z-d.z,r=Math.hypot(rx,rz)+.1,go=clamp((f-r+25)/25),v=V*go*(r<34?.3+.7*r/34:Math.pow(Math.min(1,95/r),.45));return[v,rx/r,rz/r]};
+  const at=(X,Z)=>{const rx=X-d.x,rz=Z-d.z,r=Math.hypot(rx,rz)+.1,go=clamp((f-r+25)/25),v=V*go*(r<34?.3+.7*r/34:Math.pow(Math.min(1,110/r),.32));return[v,rx/r,rz/r]};
   U.wind.value.set(3,4);if(Math.random()<dt*.18&&T>2)fx.sheet(.35);
   if(T>1)E.say('소나기구름이 무거워집니다','오르는 바람이 약해지면 떠 있던 비와 우박이 한꺼번에 떨어집니다');if(hit>-.5)E.say('차가운 공기가 땅에 부딪혀 사방으로 퍼집니다','처음 닿은 곳의 바람이 가장 셉니다. 소용돌이가 아니라 한 점에서 바깥으로 붑니다');if(hit>10)E.say('몇 분 만에 끝났습니다','3분에서 7분쯤이면 지나갑니다. 짧아서 미리 알기 어렵습니다');
   // 표는 10분 평균 바람이라 순간풍속을 1.15로 나눠 넘긴다

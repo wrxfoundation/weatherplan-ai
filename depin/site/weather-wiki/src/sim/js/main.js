@@ -9,7 +9,9 @@ const mod=()=>byId[S.mode],fail=m=>{$('#load p').innerHTML='<b>이 기기에서�
 
 // ── 시점
 const CAMS=[['내려다보기',[-470,300,560],[-10,0,20]],['바닷가',[-226,7.5,82],[-186,3,190]],['골목',[-256,9,34],[-330,5,-60]],['높은 건물',[186,121,-92],[60,0,170]],['부두',[420,46,250],[190,6,110]],['하늘 위',[0,980,300],[0,0,10]]];let camI=0,fly=null;
-const goCam=(p,q,s=1.8)=>{fly={a:view.cam.position.clone(),b:new T.Vector3(...p),c:view.ctl.target.clone(),d:new T.Vector3(...q),t:0,s:calm?.01:s}};
+// 카메라가 건물 속에 들어가거나 바로 앞 건물에 가리지 않게 자리를 올린다
+const clearCam=(p,q)=>{const d=[q[0]-p[0],q[1]-p[1],q[2]-p[2]],l=Math.hypot(...d)||1;let y=p[1];for(let n=0;n<14;n++){let bad=0;for(const r of[0,9,18,30,44])if(r<l*.6&&city.roof(p[0]+d[0]*r/l,p[2]+d[2]*r/l)>y+(q[1]-y)*r/l-2)bad=1;if(!bad)break;y+=6}return[p[0],y,p[2]]};
+const goCam=(p,q,s=1.8)=>{if(city)p=clearCam(p,q);fly={a:view.cam.position.clone(),b:new T.Vector3(...p),c:view.ctl.target.clone(),d:new T.Vector3(...q),t:0,s:calm?.01:s}};
 const cam=(i,s)=>{camI=i;const[,p,q]=CAMS[i];const k=view.cam.aspect<.8&&p[1]>30?1.32:1;goCam([p[0]*k,p[1]*k,p[2]*k],q,s)};
 const off={x:0,y:0};const offset=now=>{const W0=innerWidth,H0=innerHeight,nar=W0<=860,x=nar?0:document.body.dataset.state==='ready'?46:150,y=nar?sheetH*.42:0,dx=x-off.x,dy=y-off.y;if(!now&&Math.abs(dx)+Math.abs(dy)<.3)return;const k=now?1:.07;off.x+=dx*k;off.y+=dy*k;view.cam.setViewOffset(W0,H0,off.x,off.y,W0,H0)};
 
@@ -66,7 +68,7 @@ function finish(){if(!E||E.over)return;E.over=true;const r={...city.tally(),evac
 
 // ── 한 장면
 function frame(now,force){const dt=force?(typeof force==='number'?force*.0333:.0333):Math.min(.05,(now-last)/1000||.016);last=now;t+=dt;const U=view.U;U.time.value=t;
- if(fly){fly.t+=dt/fly.s;const k=fly.t>=1?1:1-(1-fly.t)**3;view.cam.position.lerpVectors(fly.a,fly.b,k);view.ctl.target.lerpVectors(fly.c,fly.d,k);if(fly.t>=1)fly=null}
+ if(fly){fly.t+=dt/fly.s;const k=fly.t>=1?1:1-(1-fly.t)**3;view.cam.position.lerpVectors(fly.a,fly.b,k);view.ctl.target.lerpVectors(fly.c,fly.d,k);const y=city.roof(view.cam.position.x,view.cam.position.z)+3;if(view.cam.position.y<y)view.cam.position.y=y;if(fly.t>=1)fly=null}
  offset();view.ctl.update();const p=view.cam.position;p.y=Math.max(p.y,city.y(p.x,p.z)+2.4,near(clamp(p.x,-590,590),clamp(p.z,-500,500))+2.4);
  let V=REST,sdt=dt,pd=dt;
  if(E&&!E.over){if(!E.pause){const n=E.fast?3:1;pd=dt*n;for(let i=0;i<n&&!E.over;i++)V=disaster(dt);sdt=dt*n*E.rate}else sdt=pd=0;E.V=V}
