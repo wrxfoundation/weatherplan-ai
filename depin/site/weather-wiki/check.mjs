@@ -19,6 +19,7 @@ export function lint(d,docs,strict){const e=[],w=[];const need=['title','hook','
  const known=new Map(docs);if(!strict)for(const s of PLAN)if(!known.has(s))known.set(s,{slug:s,title:s});
  if(!known.has(d.tail[1])||d.tail[1]===d.slug)e.push('tail 연결 '+d.tail[1]);
  const r=render(d,{docs:known,href:s=>s,auto:autoList(docs)});e.push(...r.errs);
+ if(/\[\*[^\[\]]*\[\^/.test(d.body))e.push('사족 [*...] 안에 각주 [^n] 를 넣으면 화면에서 깨진다. 각주는 본문 문장에 단다');
  if(r.unused.length)e.push('본문에서 부르지 않은 출처 번호 '+r.unused.join(', '));
  const heads=r.toc.filter(t=>t[0]===1).map(t=>t[2]);for(const h of['개요','이야기','여담'])if(!heads.includes(h))e.push('소제목 없음: '+h);
  const all=[d.title,d.hook,d.lead,r.plain,d.tail[0],...d.facts.flat(),...r.toc.map(t=>t[2])].join('\n'),b=all.match(BAN);if(b)e.push(`쓰지 않는 말 「${b[0]}」 — ${all.slice(Math.max(0,b.index-15),b.index+15).replace(/\n/g,' ')}`);
