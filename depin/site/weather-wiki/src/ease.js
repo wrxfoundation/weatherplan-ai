@@ -14,14 +14,16 @@ function load(){set=J('ww-read',{f:0,l:1,s:'sans',v:3})}
 /* 읽기 화면: 세피아 · 청록 · 전자책은 밝은 화면 위에 종이색(data-paper)을 얹는다 */
 var PAPERS=['sepia','teal','ink'];
 function setPaper(p){var q=PAPERS.indexOf(p)>=0?p:'';if(q)R.dataset.paper=q;else R.removeAttribute('data-paper');R.dataset.theme=p==='dark'?'dark':'light';store.set('ww-paper',q);store.set('ww-theme',R.dataset.theme);apply()}
-/* 배경: 색 번짐(처음 값) · 단색 · 흰 종이. 고르지 않았으면 세피아 · 청록은 단색 그대로 둔다. 전자책은 늘 흰 바탕 */
-var BGS=['mix','flat','paper'];
+/* 배경: 색 번짐(처음 값) · 단색 · 종이 질감 · 흰 종이. 고르지 않았으면 세피아 · 청록은 단색 그대로 둔다. 전자책은 늘 흰 바탕.
+   흰 종이는 기본 화면의 것이라 다른 화면에서 고르면 기본으로 돌아온다. 흰 종이를 고른 채 화면을 바꾸면 그 색의 종이 질감이 된다 */
+var BGS=['mix','flat','paper','white'];
 function setBg(b){if(BGS.indexOf(b)>=0)R.dataset.bg=b;else R.removeAttribute('data-bg')}
 function size100(){return Math.round((FS[set.f+1]||1)*100)+'%'}
 function apply(){R.style.setProperty('--k',FS[set.f+1]||1);R.style.setProperty('--lh',(NW.matches?[1.6,1.8,2.1]:[1.65,1.9,2.25])[set.l]||1.9);R.dataset.rf=set.s;
   $('#fsz').textContent=size100();$('[data-f="-1"]').disabled=set.f<=-1;$('[data-f="1"]').disabled=set.f>=FS.length-2;
-  var ink=R.dataset.paper==='ink';$$('[data-k=b] button',ez).forEach(function(b){b.disabled=ink});
+  var ink=R.dataset.paper==='ink';$$('[data-k=b] button',ez).forEach(function(b){b.disabled=ink&&b.value!=='white'});
   var c={l:String(set.l),s:set.s,b:ink?'':R.dataset.bg||(R.dataset.paper?'flat':'mix'),p:R.dataset.paper||R.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')};
+  if(c.b==='white'&&c.p!=='light')c.b='paper';
   $$('[data-k]',ez).forEach(function(g){$$('button',g).forEach(function(b){b.setAttribute('aria-pressed',b.value===c[g.dataset.k])})});
   $$('.fz button',ez).forEach(function(b){b.setAttribute('aria-pressed',+b.value===set.f)})}
 var keep=function(f){f()}; // 문서에서는 읽던 문장이 그 자리에 남게 바꾼다(아래)
@@ -29,7 +31,7 @@ function change(f){keep(function(){f();apply();put('ww-read',set)})}
 function size(f){change(function(){set.f=Math.max(-1,Math.min(FS.length-2,f))})}
 $$('[data-f]',ez).forEach(function(b){b.addEventListener('click',function(){size(set.f+ +b.dataset.f)})});
 $$('.fz button',ez).forEach(function(b){b.addEventListener('click',function(){size(+b.value)})});
-$$('[data-k] button',ez).forEach(function(b){b.addEventListener('click',function(){var k=b.parentNode.dataset.k;if(k==='p')setPaper(b.value);else if(k==='b'){setBg(b.value);store.set('ww-bg',b.value);apply()}else change(function(){set[k]=k==='l'?+b.value:b.value})})});
+$$('[data-k] button',ez).forEach(function(b){b.addEventListener('click',function(){var k=b.parentNode.dataset.k;if(k==='p')setPaper(b.value);else if(k==='b'){setBg(b.value);store.set('ww-bg',b.value);if(b.value==='white')setPaper('light');else apply()}else change(function(){set[k]=k==='l'?+b.value:b.value})})});
 
 /* 내 책장: 저장한 문서와 최근 읽은 글. 읽은 기록은 문서를 3% 넘게 내려 읽은 때부터 남는다 */
 function fill(k,l,note,hash,empty){var d=$('[data-lib='+k+']',ez),box=$('div',d);$('b',d).textContent=l.length;box.textContent='';
