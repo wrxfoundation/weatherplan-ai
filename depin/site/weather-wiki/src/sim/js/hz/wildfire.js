@@ -1,5 +1,5 @@
 // 산불. 칸마다 탈 것이 있고, 불은 바람과 비탈을 따라 옆 칸으로 번진다. 불씨는 바람을 타고 앞질러 날아가 집과 숲에 떨어진다
-import{NX,NZ,DX,cx,cz,ix,iz,LANDX,clamp,lerp,smooth,rng}from"../world.js";import{TREE}from"../trees.js";import{one}from'../fmt.js';import{overlay}from'./heat.js';
+import{NX,NZ,DX,cx,cz,ix,iz,LANDX,clamp,lerp,smooth,rng}from"../world.js";import{TREE}from"../trees.js";import{one}from'../fmt.js';import{overlay,closeUp}from'./heat.js';
 // 바람 v(m/s)일 때 불머리가 나아가는 빠르기(분당 m). 바람이 없으면 0.57, 초속 6m 에 26배(국립산림과학원 실험).
 // 그보다 센 바람은 초속 27m 에 시속 8.2km(2025년 의성)가 되도록 이었다
 export const speed=v=>v<=0?.57:v<6?.57*Math.exp(v/6*Math.log(26)):14.82*(v/6)**1.478;
@@ -7,7 +7,7 @@ const MIN=.33,LEN=78,DIR=[.34,.94],N8=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-
 export default{id:'wildfire',g:'heat',name:'산불',go:'산불 일으키기',water:false,sub:'산 위에서 시작된 불이 마을 쪽으로 내려옵니다. 집을 지키는 것은 무엇일까요.',tools:['fbreak','house','apt','clear'],
  opts:[{k:'wind',n:'바람',type:'range',min:0,max:27,step:1,def:12,val:v=>[v,'m/s'],note:v=>v<1?'바람이 없으면 불은 아주 느리게 번집니다.':`이 바람이면 불머리가 한 시간에 약 ${one(speed(v)*.06)}km를 갑니다.`+(v>=25?' 2025년 의성 산불 때와 비슷한 세기입니다.':'')},{k:'dry',n:'낙엽',type:'seg',def:1,list:[[1,'바싹 마름'],[0,'조금 촉촉함']]},{k:'gap',n:'집 둘레 나무',type:'seg',def:0,list:[[0,'그대로'],[1,'10m 비워 둠']]}],
  len:()=>LEN,gauge:{max:30,unit:'ha',marks:[[0],[10],[20],[30]]},
- shots:[[0,[-560,165,-120],[-290,48,-390],2.2],[11,[-470,120,-60],[-270,20,-280],5],[24,[-404,40,-198],[-312,8,-238],5],[37,[-410,54,-208],[-275,6,-222],4],[50,[-415,150,20],[-215,6,-215],5],[64,[-500,250,170],[-150,0,-190],6]],
+ shots:closeUp([[0,[-560,165,-120],[-290,48,-390],2.2],[11,[-470,120,-60],[-270,20,-280],5],[24,[-404,40,-198],[-312,8,-238],5],[37,[-410,54,-208],[-275,6,-222],4],[50,[-415,150,20],[-215,6,-215],5],[64,[-500,250,170],[-150,0,-190],6]]),
  start(E){const{city,o}=E,N=NX*NZ,R=rng(57),d=E.d={F:new Float32Array(N),H:new Float32Array(N),A:new Float32Array(N),S:new Uint8Array(N),on:[],tr:new Map,ember:[],bl:[],ha:0,by:{near:0,ember:0,next:0},m:0,front:0,sm:0,char:0,ph:0};E.view.sky('fair',2);
   if(o.gap){const H=city.blds.filter(b=>b.K.home&&b.K.c!=='rc'||b.K.c==='light');for(const f of city.forest.items){if(f.far)continue;for(const b of H){const e=b.b?.box[1]||[5,5,5];if(Math.abs(f.x-b.x)<e[0]+10&&Math.abs(f.z-b.z)<e[2]+10){f.cutH??=f.h;f.h=.01;city.forest.sync(f,1);break}}}
    for(const b of H)for(const k of b.cells)for(let j=-2;j<3;j++)for(let i=-2;i<3;i++)d.S[k+j*NX+i]=9}
@@ -52,7 +52,7 @@ export default{id:'wildfire',g:'heat',name:'산불',go:'산불 일으키기',wat
  read(E,r){const d=E.d;return[d.ha,[['지난 시간',Math.floor(d.m),'분'],['불머리 빠르기',one(d.R*.06),'km/h',d.R>50?'hot':''],['불붙은 건물',d.by.near+d.by.ember+d.by.next,'채','hot'],['무너진 건물',r.gone,'채'],['바람',E.o.wind,'m/s','opt']]]},
  end(E,r){const{o,d,city}=E,n=d.by.near+d.by.ember+d.by.next,q=n||1,cut=city.user.filter(u=>u.t==='fbreak').length,why=[o.gap?'집 둘레를 비워 두면 불길이 벽에 닿기 어렵습니다. 숲 가장자리에서 10m 떨어진 나무 벽은 불길이 닿으면 탔지만, 20m와 30m 떨어진 벽은 타지 않았다는 실험이 있습니다.':'숲과 맞닿은 집부터 불이 붙었습니다. 집은 숲에서 적어도 10m 넘게 띄우라고 권합니다.'];
   why.push(cut>6?'방화선은 땅을 타고 오는 불을 늦춥니다. 그래도 불씨는 그 위를 날아 넘습니다.':d.by.ember>d.by.near?'날아온 불씨가 붙인 집이 더 많았습니다. 처마 밑과 마당에 탈 것을 쌓아 두지 않는 것이 집을 지킵니다.':'바람이 약해지면 불도 느려집니다. 바람만 바꾸어 견주어 보세요.');
-  return{label:`초속 ${o.wind}m 바람 · 낙엽 ${o.dry?'바싹 마름':'조금 촉촉함'}${o.gap?' · 집 둘레 비움':''}`,head:r.gone?undefined:n?`건물 <span class="nb">${n}채에</span> 불이 붙었습니다`:'불이 마을에 닿지 않았습니다',rows:[['탄 땅',one(d.ha),'ha'],['불이 붙은 건물',n,'채'],'gone','part','dark','pole',['불에 탄 나무',[...d.tr.values()].flat().filter(f=>f.burn>.2).length,'그루']],
+  return{label:`초속 ${o.wind}m 바람 · 낙엽 ${o.dry?'바싹 마름':'조금 촉촉함'}${o.gap?' · 집 둘레 비움':''}`,head:r.gone?undefined:n?`건물 <span class="nb">${n}채에</span> 불이 붙었습니다`:'불이 마을에 닿지 않았습니다',rows:[['탄 땅',one(d.ha),'ha'],['불이 붙은 건물',n,'채'],['무너진 건물',r.gone,'채'],'part','dark','pole',['불에 탄 나무',[...d.tr.values()].flat().filter(f=>f.burn>.2).length,'그루']],
    sum:n?'집에는 어떻게 불이 붙었을까':'불은 얼마나 빨랐을까',unit:'%',parts:n?[['맞닿은 숲에서',d.by.near/q*100],['날아온 불씨로',d.by.ember/q*100],['옆 건물에서',d.by.next/q*100]]:[],why,next:o.gap?'산자락에 방화선을 내고 다시 해 보기':'집 둘레를 비우고 다시 해 보기',tryIt:()=>{if(!o.gap)o.gap=1},tool:o.gap?'fbreak':null}},
  after:'smoke',last:[[-420,190,170],[-140,0,-180]],
  rest(E,dt){const d=E.d;d.rs=(d.rs||0)+dt;d.glow?.amt(Math.max(.25,1-d.rs*.12));if(Math.random()<dt*3&&d.on.length){const k=d.on[Math.random()*d.on.length|0];E.fx.smoke(cx(k%NX),E.city.bed[k]+3,cz(k/NX|0),1.6,.2,.4)}},
