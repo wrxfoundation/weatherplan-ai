@@ -275,7 +275,7 @@ export function psiaVerdict(r) {
   const room = Math.round((r.max - r.pass) * 10) / 10
   if (room < 15) return { tone: 'bad', label: `여지 ${room}점 — 거의 만점 필요`, labelEn: `${room} pts of room — near-perfect score needed` }
   if (room < 35) return { tone: 'warn', label: `여지 ${room}점 — 보완 필요`, labelEn: `${room} pts of room — needs work` }
-  return { tone: 'good', label: `여지 ${room}점 — 유리`, labelEn: `${room} pts of room — favorable` }
+  return { tone: 'good', label: `여지 ${room}점 — 넓음`, labelEn: `${room} pts of room — wide` }
 }
 
 /** 점수와 무관하게 미통과가 되는 사유 (제6조 ④ · 제8조 ②) */

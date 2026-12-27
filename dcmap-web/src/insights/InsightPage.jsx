@@ -173,7 +173,7 @@ const ARTICLES = {
     component: SeoulConcentration,
     sources: [
       'KEEI 김철현·김성균(2025), 「AI 시대 데이터센터 증가의 국내 에너지 소비 시사점」 — 165개소(2024)·수도권 60%·민간 평균 17.7MW',
-      'AI InfraMap 시드 v0.1 (dc_centers.json, 공개 소스 집계 80곳) — 상태·지역 분포는 맵과 동일 데이터',
+      'AI InfraMap 시드 v0.1 (dc_centers.json, 공개 소스 집계 80곳) — 발행 당시 기준이며, 지금 맵은 이후 갱신돼 시설 수가 다르다',
     ],
   },
   'land-pulse-methodology': {

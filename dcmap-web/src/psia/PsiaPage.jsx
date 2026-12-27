@@ -296,7 +296,7 @@ export default function PsiaPage() {
             <li>{en ? 'Scoring: ' : '배점: '}<a href={PSIA_RULE.url} target="_blank" rel="noreferrer">{en ? `${PSIA_RULE.nameEn} (${PSIA_RULE.noEn})` : `「${PSIA_RULE.name}」 (${PSIA_RULE.no})`}</a>{en ? ', Tables 1–16' : ' 별표 1~16'}</li>
             <li>{en ? 'Regional backwardness: ' : '지역낙후도: '}<a href={BACKWARDNESS_META.url} target="_blank" rel="noreferrer">{en ? 'KDI PIMAC index update, 24 Sep 2025' : BACKWARDNESS_META.source}</a>{en ? '. Metropolitan districts use the city-wide value.' : '. 자치구는 개별 지수가 없어 광역시 값을 적용합니다.'}</li>
             <li>{en ? 'Self-sufficiency and usage density: KEPCO 2025 statistics. We hold traded volume, while the notice uses generation, so provinces near a boundary are shown as a range.' : `전력 자립도·이용밀도: ${POWER_BALANCE_META.source}. 고시는 발전량을 쓰는데 우리가 가진 값은 전력거래량이라, 구간 경계에 있는 시도는 범위로 표시합니다.`}</li>
-            <li>{en ? 'The room labels (favorable, needs work) are our own reading of the arithmetic, not an official grade. The ministry decides the outcome, and its detailed manual is still to come.' : '유리·보완 필요 같은 표시는 여지 점수를 저희가 구분한 것으로 공식 등급이 아닙니다. 판정은 기후에너지환경부가 하며, 세부 매뉴얼은 아직 나오지 않았습니다.'}</li>
+            <li>{en ? 'The room labels (wide, needs work) are our own reading of the arithmetic, not an official grade. The ministry decides the outcome, and its detailed manual is still to come.' : '넓음·보완 필요 같은 표시는 여지 점수를 저희가 구분한 것으로 공식 등급이 아닙니다. 판정은 기후에너지환경부가 하며, 세부 매뉴얼은 아직 나오지 않았습니다.'}</li>
           </ul>
           <p className="chart-note">
             <Link to="/roadmap?view=policy">{en ? 'Policy tracker →' : '제도 트래커 →'}</Link>{' · '}
