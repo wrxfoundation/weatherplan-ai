@@ -93,7 +93,7 @@ const wp=spread(wdD.map(d=>{const[x,y]=project(...d.geo);return{d,x,y}}),17,MW,M
 const[kx,ky]=project(36.3,127.8),[ux,uy]=projectKr(37.5,130.87),[dx,dy]=projectKr(37.24,131.87);
 const VT=8,VB=516;
 label(wp,1.2,MW,VB,[[kx-16,ky-16,kx+16,ky+16]]);label(kp,1.18,KW,KH);
-// 땅 그림은 tools/make-map.py 가 만든 유리 덩어리(밝은 화면 · 어두운 화면). 점 자리와 같은 좌표라 크기만 맞춰 얹는다
+// 땅 그림은 tools/make-map.py 가 만든 유리판(밝은 화면 · 어두운 화면). 점 자리와 같은 좌표라 크기만 맞춰 얹는다
 const land=(k,w,h)=>['','-d'].map(s=>`<img class="ld${s}" src="img/map-${k}${s}.webp" width="${w}" height="${h}" alt="" loading="lazy" decoding="async">`).join('');
 const mapWorld=`<div class="mw"><div class="mp" style="aspect-ratio:${MW}/${VB-VT}">${land('world',2160,1097)}${wp.map(q=>pin({...q,y:q.y-VT},MW,VB-VT)).join('')}<a class="pin many" href="#krmap" style="left:${(kx/MW*100).toFixed(2)}%;top:${((ky-VT)/(VB-VT)*100).toFixed(2)}%" aria-label="한국 문서 ${krD.length}개, 아래 한국 지도로 가기">${krD.length}</a></div></div>`;
 const mapKr=`<div class="mk" id="krmap"><div class="mp" style="aspect-ratio:${KW}/${KH}">${land('kr',1120,1047)}${kp.map(q=>pin(q,KW,KH)).join('')}</div></div>`;
