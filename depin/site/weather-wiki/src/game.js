@@ -37,7 +37,17 @@ function chart(el,q,o){ // o: {quiz, get()}
    if(shown&&Math.abs(by-gy)<19)ly=gy>=by?by+24:by-14;
    if(shown)h+=`<circle class="dt a" cx="${tx}" cy="${by}" r="6"/><text class="v" x="${tx+side*13}" y="${by+5}" text-anchor="${side>0?'start':'end'}">${fm(b,q.d)}</text>`;
    h+=`<circle class="${S.done?'gd':'gh'}" cx="${tx}" cy="${gy}" r="${S.done?6:12}"/>${S.done?'':`<path class="ga" d="M${tx-3.5} ${gy-2.5}l3.5-3.500 3.500 3.500M${tx-3.5} ${gy+2.5}l3.500 3.500 3.500-3.500"/>`}`;
-   h+=`<text class="gv" x="${tx+side*(S.done?13:20)}" y="${ly}" text-anchor="${side>0?'start':'end'}">${S.done?'예측 ':''}${fm(S.g,q.d)}</text>`;
+   let lx=tx+side*(S.done?13:20),an=side>0?'start':'end';
+   if(shown){ // 예측 글자가 기록 선이나 실제 값 글자에 닿으면 빈자리로 옮긴다
+    const w=fm(S.g,q.d).length*8+32,vw=fm(b,q.d).length*10+16,pt=q.s.map((r,i)=>[X(xs[i]),Y(r[1])]);
+    const bad=(l,y)=>{const t=y-15,u=y+5,rr=l+w;if(l<M.l||rr>W-2||t<0||u>H-M.b-2)return 99;let n=0;
+     for(let i=1;i<pt.length;i++)for(let k=0;k<=24;k++){const x=pt[i-1][0]+(pt[i][0]-pt[i-1][0])*k/24,z=pt[i-1][1]+(pt[i][1]-pt[i-1][1])*k/24;if(x>l-3&&x<rr+3&&z>t-2&&z<u+2){n++;break}}
+     const vl=side>0?tx+6:tx-6-vw;if(l<vl+vw&&rr>vl&&t<by+9&&u>by-13)n+=9;
+     for(let k=0;k<=24;k++){const x=cx+(tx-cx)*k/24,z=cy+(gy-cy)*k/24;if(x>l&&x<rr&&z>t&&z<u){n++;break}}return n};
+    const near=[[side,ly]];for(const d of[0,20,-20,36,-36])for(const g of[side,-side])near.push([g,gy+5+d]);
+    let best=99;for(const[g,y]of near)for(const e of[13,30,48,66]){const l=g>0?tx+e:tx-e-w,n=bad(l,y);if(n<best){best=n;lx=g>0?l:l+w;an=g>0?'start':'end';ly=y}}
+   }
+   h+=`<text class="gv" x="${lx}" y="${ly}" text-anchor="${an}">${S.done?'예측 ':''}${fm(S.g,q.d)}</text>`;
    if(!S.done)h+=`<rect class="hit" x="${tx-34}" y="0" width="68" height="${H}"/>`;
   }
   if(S.hov>=0&&S.done){const k=S.hov,hx=X(xs[k]),t=`${nm(q.s[k][0])} ${fm(q.s[k][1],q.d)}${q.unit}`,w=[...t].reduce((n,c)=>n+(/[가-힣]/.test(c)?12.6:7.6),0)+18,lx=Math.min(W-w-2,Math.max(2,hx-w/2));
