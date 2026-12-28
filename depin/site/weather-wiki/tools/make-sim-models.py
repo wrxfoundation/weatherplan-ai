@@ -8,7 +8,8 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'sim
 R = random.Random(7)
 def hx(s): return tuple(int(s[i:i+2], 16) / 255 for i in (0, 2, 4))
 WALL, CREAM, WHITE, STONE, CONC = map(hx, ('e2dfd8', 'd9d2c3', 'eceae4', '9c9a94', 'a9a8a2'))
-GLASS, DARK, WOOD, WOODL, TILE = map(hx, ('5d7f92', '343a40', '6b4a33', '9c7852', 'b0593c'))
+GLASS, DARK, WOOD, WOODL, TILE = map(hx, ('5d7f92', '343a40', '6b4a33', '9c7852', 'a2604a'))
+DUCT, CREAMY, RUST = map(hx, ('b4b8b8', 'dcdad2', '8a5a44'))
 GIWA, STEEL, RED, BLUE, YEL = map(hx, ('474e55', '8b9296', 'a8402f', '2f6690', 'c99a35'))
 GREEN, LEAF, PINE, TRUNK, TEAL = map(hx, ('5f8f62', '86a455', '4f7a55', '6d5442', '4d9a94'))
 MODELS = {}
@@ -18,7 +19,7 @@ def close(a, b): return sum(abs(x - y) for x, y in zip(a, b)) < .09
 def matid(name, c, f):
     if f == 1: return WINDOW
     if f == 4: return PAINT
-    if name in ('car', 'bus', 'container', 'boat', 'ship', 'crane', 'turbine', 'rotor', 'parasol', 'tank', 'gatedoor'): return PAINT
+    if name in ('car', 'bus', 'container', 'boat', 'ship', 'crane', 'turbine', 'rotor', 'parasol', 'gatedoor'): return PAINT
     if name in ('warehouse', 'green'): return METAL
     if f == 3 and name == 'house1': return ROOFT
     if name == 'hanok' and (f == 3 or c[2] > c[0] * 1.1): return ROOFG
@@ -34,8 +35,30 @@ SHATTER = dict(house1=((2.2, 2.2, 1.7), 1, [(0, 0, 9.8, 7.4, .4, 3, 1)]), house2
  apt1=((6.4, 11, 5.8), 0, [(0, 0, 37.6, 10.6, .8, 2.9, 15)]), apt2=((6.6, 12, 5.8), 0, [(0, 0, 25.6, 11.6, .8, 2.9, 22)]), school=((4.6, 4.6, 3.6), 0, [(0, 3, 45.6, 10.6, .6, 3.7, 3)]), hospital=((6.4, 6.4, 4.6), 0, [(0, 0, 41, 25, .3, 3.8, 2), (0, 1, 31.6, 19.6, 8, 3.3, 6)]),
  warehouse=((3.8, 3.8, 3.2), 0, []), tank=((4, 4, 4), 0, []), green=((2.2, 2, 1.6), 0, []), boat=((1.8, 1.5, 1.5), 1, []), lighthouse=((2, 2, 3), 0, []))
 
+def wuv(c, v): r, o, a, b = c; return (r, *(min(1, max(0, (v - o).dot(e) / e.length_squared)) for e in (a, b)))
 class M:
     def __init__(s): s.p = []  # (점들, 색, 쓰임새, 부드럽게)
+    # ── 벽과 지붕에 붙는 살림
+    def on(s, x, y, face):
+        co, si = math.cos(face), math.sin(face)
+        def put(lx, out, z, w, d, h, c, f=0, **k): s.box(x + lx * co + out * si, y + lx * si - out * co, z, w, d, h, c, f, rot=face, **k)
+        return put
+    def ac(s, x, y, face, lx, z, bracket=True):
+        """벽에 걸린 에어컨 실외기"""
+        p = s.on(x, y, face); p(lx, .32, z, .86, .34, .62, CREAMY); p(lx - .12, .5, z + .07, .5, .02, .48, hx('6d7274')); p(lx - .12, .52, z + .29, .5, .02, .04, CREAMY)
+        if bracket: p(lx - .3, .22, z - .1, .05, .44, .1, STEEL); p(lx + .3, .22, z - .1, .05, .44, .1, STEEL)
+        p(lx + .5, .06, z + .1, .06, .08, 1.1, WHITE)
+    def rail(s, pts, z, h=1, c=STEEL, step=1.5, w=.05, mid=1):
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            n = max(1, round(math.hypot(x1 - x0, y1 - y0) / step)); s.beam((x0, y0, z + h), (x1, y1, z + h), w * 1.4, c)
+            for k in range(mid): s.beam((x0, y0, z + h * (k + 1) / (mid + 1)), (x1, y1, z + h * (k + 1) / (mid + 1)), w * .8, c)
+            for i in range(n + 1): t = i / n; s.beam((x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, z), (x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, z + h), w, c)
+    def ladder(s, x, y, z0, z1, face, c=STEEL):
+        p = s.on(x, y, face); [p(k, .16, z0, .05, .05, z1 - z0, c) for k in (-.22, .22)]; [p(0, .16, z0 + .35 * i, .44, .03, .03, c) for i in range(1, int((z1 - z0) / .35))]
+    def pipe(s, x, y, z0, z1, c=WHITE, r=.07): s.beam((x, y, z0), (x, y, z1), r * 1.7, c)
+    def fan(s, x, y, z, r, h, c=DUCT):
+        """지붕의 냉각탑 · 환풍기"""
+        s.cyl(x, y, z, r, h, c, n=12); s.cyl(x, y, z + h + .01, r * .8, .02, DARK, n=12); s.box(x, y, z + h + .03, r * 1.6, .1, .03, c)
     def poly(s, pts, c, f=0): s.p.append(([Vector(p) for p in pts], c, f, None))
     def take(s, bm, c, f=0, smooth=False, mat=None):
         if mat: bmesh.ops.transform(bm, matrix=mat, verts=bm.verts)
@@ -77,14 +100,15 @@ class M:
             n = noise.noise(v.co * 1.7 + Vector((seed * 3.1, seed, 0))) * amp
             v.co = Vector((x, y, z)) + Vector((v.co.x * r * (1 + n), v.co.y * r * (1 + n), v.co.z * r * sz * (1 + n)))
         s.take(bm, c, f, not flat)
-    def wins(s, x, y, z, w, h, nx, nz, ww, wh, face, c=GLASS, frame=None, off=.06):
+    def wins(s, x, y, z, w, h, nx, nz, ww, wh, face, c=GLASS, frame=None, off=.06, sill=None):
         """벽 한 면에 창을 줄 맞춰 붙인다. face: 보는 방향 각도(0 = 남쪽)"""
-        T = Matrix.Translation((x, y, z)) @ Matrix.Rotation(face, 4, 'Z')
+        T = Matrix.Translation((x, y, z)) @ Matrix.Rotation(face, 4, 'Z'); on = s.on(x, y, face)
         for i in range(nx):
             for j in range(nz):
                 cx = -w/2 + (i + .5) * w / nx; cz = (j + .5) * h / nz
                 q = lambda ww, wh, o: [T @ Vector(p) for p in ((cx-ww/2, -o, cz-wh/2), (cx+ww/2, -o, cz-wh/2), (cx+ww/2, -o, cz+wh/2), (cx-ww/2, -o, cz+wh/2))]
-                if frame: s.poly(q(ww + .3, wh + .3, off * .5), frame)
+                if frame: s.poly(q(ww + .2, wh + .2, off * .5), frame)
+                if sill: on(cx, .1, z + cz - wh/2 - .16, ww + .34, .22, .09, sill)
                 s.poly(q(ww, wh, off), c, 1)
     def gable(s, x, y, z, w, d, h, eave, c, f=3, th=.22, wall=WALL):
         """박공지붕. 용마루는 x 방향"""
@@ -114,6 +138,8 @@ class M:
             for i in range(len(pts)): a, b = pts[i], pts[(i+1) % len(pts)]; n += a.cross(b)
             n = n.normalized() if n.length > 1e-9 else Vector((0, 0, 1))
             i0 = len(vs); vs += pts; polys.append(list(range(i0, i0 + len(pts)))); meta.append((n, c, f, ns))
+        # 창은 색 대신 불이 켜질 차례(난수. 1 은 창호지)와 창 안의 가로 · 세로 자리를 담는다
+        s.p = [(pts, (1 if c[0] > .7 else R.random() * .97, pts[0], pts[1] - pts[0], pts[3] - pts[0]) if f == 1 else c, f, ns) for pts, c, f, ns in s.p]; meta = [(n, q[1], f, ns) for (n, _, f, ns), q in zip(meta, s.p)]
         bvh = BVHTree.FromPolygons(vs, polys, epsilon=0)
         size = max(max(v.x for v in vs) - min(v.x for v in vs), max(v.z for v in vs), 4); reach = min(size * .6, 9)
         dirs = []; N = 40
@@ -121,7 +147,6 @@ class M:
             z = (i + .5) / N; a = i * 2.399963; r = math.sqrt(1 - z*z); dirs.append(Vector((r * math.cos(a), r * math.sin(a), z)))
         pos, nor, col, idx = [], [], [], []; cache = {}
         for pi, (poly, (n, c, f, ns)) in enumerate(zip(polys, meta)):
-            if f == 1: c = (R.random(), R.random(), 0 if c[0] < .7 else 1)  # 창은 색 대신 불이 켜질 차례(난수)와 유리 · 창호지 구분을 담는다
             i0 = len(pos); cen = sum((vs[i] for i in poly), Vector()) / len(poly); q = Vector((0, 0, 1)).rotation_difference(n)
             for k, i in enumerate(poly):
                 v = vs[i]; vn = ns[k] if ns else n; a = 1
@@ -136,7 +161,7 @@ class M:
                             if h[0]: hit += 1 - .6 * h[3] / reach
                         cache[key] = 1 - hit / N
                     a = .42 + .58 * min(1, cache[key] * 1.25)
-                pos.append((v.x, v.z, -v.y)); nor.append((vn.x, vn.z, -vn.y)); col.append((*(min(1, ch * a) for ch in c), f))
+                pos.append((v.x, v.z, -v.y)); nor.append((vn.x, vn.z, -vn.y)); col.append((*(wuv(c, v) if f == 1 else (min(1, ch * a) for ch in c)), f))
             for k in range(1, len(poly) - 1): idx += [i0, i0 + k, i0 + k + 1]
         mat = []
         for poly, (n, c, f, ns) in zip(polys, meta): mat += [matid(name, c, f)] * len(poly)
@@ -149,7 +174,9 @@ class M:
             n = Vector((0, 0, 0))
             for i in range(len(pts)): a, b = pts[i], pts[(i+1) % len(pts)]; n += a.cross(b)
             if n.length < 1e-6: continue
-            area = n.length / 2; n.normalize(); P.append((pts, c, f, n, th if area > 9 and f == 2 else 0, matid(name, c, f)))
+            area = n.length / 2; n.normalize()
+            if area < .07 and f != 1: continue  # 손가락만 한 난간과 홈통은 조각에서 뺀다
+            P.append((pts, c, f, n, th if area > 9 and f == 2 else 0, matid(name, c, f)))
         for x, y, w, d, z0, fh, nf in floors:
             for k in range(1, nf + 1):
                 z = z0 + k * fh; q = [(x-w/2, y-d/2, z), (x+w/2, y-d/2, z), (x+w/2, y+d/2, z), (x-w/2, y+d/2, z)]; P.append(([Vector(p) for p in q], inner, 0, Vector((0, 0, 1)), .22, PLANK if wood else CONCRETE))
@@ -196,30 +223,44 @@ class M:
         pos, nor, col, idx, mat, piv = [], [], [], [], [], []
         for pts, c, f, n, mt, c0, rad in faces:
             i0 = len(pos); cen = sum(pts, Vector()) / len(pts); w = Vector((0, 0, 1)).rotation_difference(n)
-            if f == 1: c = (r.random(), r.random(), 0 if c[0] < .7 else 1); ao = 1
+            if f == 1: ao = 1
             else:
                 o = cen + n * .06; hit = 0
                 for d in dirs:
                     h = bvh.ray_cast(o, w @ d, reach)
                     if h[0]: hit += 1 - .6 * h[3] / reach
                 ao = .45 + .55 * min(1, (1 - hit / 14) * 1.25)
-            for v in pts: pos.append((v.x, v.z, -v.y)); nor.append((n.x, n.z, -n.y)); col.append((*(min(1, x * ao) for x in c), f)); mat.append(mt); piv.append((c0.x, c0.z, -c0.y, rad))
+            for v in pts: pos.append((v.x, v.z, -v.y)); nor.append((n.x, n.z, -n.y)); col.append((*(wuv(c, v) if f == 1 else (min(1, x * ao) for x in c)), f)); mat.append(mt); piv.append((c0.x, c0.z, -c0.y, rad))
             for k in range(1, len(pts) - 1): idx += [i0, i0 + k, i0 + k + 1]
         MODELS[name + '_x'] = (pos, nor, col, idx, mat, piv); print(name + '_x', sum(1 for q in faces if q[2] == 1), sum(1 for q in faces if len(q[0]) > 4), len(cells), 'chunks', len(pos), len(idx) // 3)
 
 # ── 집
 def house1():
     m = M(); m.box(0, 0, 0, 11, 8.6, .4, STONE); m.box(0, 0, .4, 10, 7.6, 3, WALL, 2, nz=2)
-    m.gable(0, 0, 3.4, 10, 7.6, 2.5, .8, TILE); m.wins(1.9, -3.8, .4, 5.4, 3, 2, 1, 1.7, 1.4, 0, frame=WHITE); m.wins(0, 3.8, .4, 8, 3, 3, 1, 1.2, 1.2, math.pi, frame=WHITE)
+    m.gable(0, 0, 3.4, 10, 7.6, 2.5, .8, TILE); m.wins(1.9, -3.8, .4, 5.4, 3, 2, 1, 1.7, 1.4, 0, frame=WHITE, sill=CONC); m.wins(0, 3.8, .4, 8, 3, 3, 1, 1.2, 1.2, math.pi, frame=WHITE)
     m.wins(5, 0, .4, 6, 3, 2, 1, 1.2, 1.2, math.pi/2, frame=WHITE); m.wins(-5, 0, .4, 6, 3, 2, 1, 1.2, 1.2, -math.pi/2, frame=WHITE)
-    m.box(-3, -3.86, .4, 1.3, .12, 2.3, WOOD); m.box(-3, -4.5, 2.8, 2.4, 1.6, .16, WOODL); m.box(-3.4, 1.2, 4.6, .8, .8, 2.2, RED, 3); m.done('house1')
+    m.box(-3, -3.86, .4, 1.3, .12, 2.3, WOOD); m.box(-3, -4.5, 2.8, 2.4, 1.6, .16, WOODL); m.box(-3.4, 1.2, 4.6, .8, .8, 2.2, hx('96604f')); m.box(-3.4, 1.2, 6.8, 1.05, 1.05, .14, CONC); m.cyl(-3.4, 1.2, 6.9, .2, .4, RUST, n=8)
+    for x in (-4, -2): m.beam((x, -5.1, .3), (x, -5.1, 2.8), .13, WOOD)
+    m.box(-3, -4.3, .12, 2, 1, .22, CONC); m.box(-3, -3.94, 1.2, .9, .06, .05, STEEL)
+    for y in (-1, 1): m.beam((-5.8, y * 4.66, 2.96), (5.8, y * 4.66, 2.96), .16, DUCT, 3); m.pipe(5.06, y * 3.9, .3, 3, DUCT); m.beam((5.06, y * 3.9, 2.96), (5.06, y * 4.6, 2.96), .1, DUCT)
+    m.ac(5, 0, math.pi/2, -.2, .5, False); m.box(-4.4, -3.9, 1, .42, .22, .55, CREAMY); m.pipe(-4.4, -3.9, .3, 1, hx('c9a13c'), .04); m.box(2.9, 3.9, 0, 2, .9, 1.1, hx('6f7f78')); m.cyl(3.6, -1.6, 5.1, .4, .05, WHITE, rx=1, n=10); m.beam((3.6, -1.5, 4.6), (3.6, -1.6, 5.2), .05, STEEL); m.done('house1')
 def house2():
     m = M(); m.box(0, 0, 0, 10.4, 9.4, .3, STONE); m.box(0, 0, .3, 9.6, 8.6, 6.2, WALL, 2, nz=4); m.box(0, 0, 6.5, 10.2, 9.2, .3, CONC)
-    for a, w, x, y in ((0, 9.6, 0, -4.3), (math.pi, 9.6, 0, 4.3), (math.pi/2, 8.6, 4.8, 0), (-math.pi/2, 8.6, -4.8, 0)): m.wins(x, y, .3, w - 1, 6.2, 3, 2, 1.6, 1.5, a, frame=WHITE)
+    for a, w, x, y in ((0, 9.6, 0, -4.3), (math.pi, 9.6, 0, 4.3), (math.pi/2, 8.6, 4.8, 0), (-math.pi/2, 8.6, -4.8, 0)): m.wins(x, y, .3, w - 1, 6.2, 3, 2, 1.6, 1.5, a, frame=WHITE, sill=CONC)
     for x, y, w, d in ((0, -4.5, 10.2, .2), (0, 4.5, 10.2, .2), (5, 0, .2, 9.2), (-5, 0, .2, 9.2)): m.box(x, y, 6.8, w, d, .8, WALL, 2)
     m.box(-2.6, 2.4, 6.8, 3.2, 3, 2.3, CREAM, 2); m.box(-2.6, 2.4, 9.1, 3.8, 3.6, .2, CONC, 3); m.cyl(2.4, 2.4, 7.3, 1.05, 1.7, YEL, 3); m.cyl(2.4, 2.4, 9, 1.05, .35, YEL, 3, r2=.3)
     for i in (-1, 1): m.box(2.4 + i*.7, 2.4, 6.8, .2, 1.6, .5, STEEL)
-    m.box(1.8, -5.1, 3.2, 5, 1.5, .18, CONC); m.box(1.8, -5.8, 3.38, 5, .1, .8, TEAL); m.done('house2')
+    m.box(1.8, -5.1, 3.2, 5, 1.5, .18, CONC); m.box(1.8, -5.8, 3.38, 5, .1, .8, hx('5f8f8a'))
+    for x in (-.6, 4.2): m.beam((x, -5.7, .3), (x, -5.7, 3.2), .14, STEEL)
+    m.box(-3, -4.36, .3, 1.5, .14, 2.3, hx('4a5560')); m.box(-3, -4.8, 2.75, 2, 1, .1, CONC); m.box(-3, -4.7, .1, 2, .8, .2, CONC)
+    for i in range(11): m.box(5.35, -3.6 + i * .52, .3 + i * .29, .95, .5, .12, CONC)
+    m.rail([(5.8, -3.6), (5.8, -3.6)], .4, 1); m.beam((5.8, -3.6, 1.4), (5.8, 1.7, 4.4), .06, STEEL); [m.beam((5.8, -3.6 + i * 1.06, .4 + i * .6), (5.8, -3.6 + i * 1.06, 1.4 + i * .6), .05, STEEL) for i in range(6)]
+    m.ac(-4.8, 0, -math.pi/2, 1.2, 3.7); m.ac(-4.8, 0, -math.pi/2, -1.8, .7, False); m.ac(0, 4.3, math.pi, 1.6, 3.7); m.pipe(-4.7, -4.4, .3, 7); m.pipe(4.7, 4.4, .3, 7, DUCT)
+    m.box(-1.4, .84, 6.8, 1, .1, 2, hx('5a6a70')); m.box(-2.6, 2.4, 9.3, .9, .9, .5, DUCT); m.rail([(-4.8, -4.4), (4.8, -4.4), (4.8, 4.3)], 7.6, .45)
+    for x in (-3.6, .4): m.beam((x, -2.6, 6.8), (x, -2.6, 8.6), .07, STEEL); m.beam((x - .5, -2.6, 8.5), (x + .5, -2.6, 8.5), .05, STEEL)
+    for y, c in ((-2.9, hx('d8d5cc')), (-2.6, hx('6e8aa3')), (-2.3, hx('b98a7c'))): m.box(-2.7 + (y + 2.6) * 2, y, 7.5, 1.1, .03, .95, c); m.beam((-3.6, y, 8.48), (.4, y, 8.48), .025, DARK)
+    for i in range(3): m.box(3.9 - i * 1.3, -3.3, 6.8, 1, .5, .4, hx('6b5a4a')); m.box(3.9 - i * 1.3, -3.3, 7.2, .85, .4, .35, hx('5f7a48'))
+    m.pipe(2.4, 3.3, 6.8, 7.6, STEEL); m.done('house2')
 def hanok():
     m = M(); m.box(0, 0, 0, 14, 9.6, .7, STONE, bev=.06); m.box(0, .5, .7, 11, 6.4, 2.7, WHITE)
     for i in range(6):
@@ -241,31 +282,56 @@ def hanok():
             q = [e0[j], e1[j], e1[j+1], e0[j+1]]; m.poly(q if side == 0 else q, WHITE if j > 1 else GIWA, 3)
     m.beam((-6.5, 0, 3.75 + H), (6.5, 0, 3.75 + H), .55, tuple(v * .8 for v in GIWA), 3); m.done('hanok')
 # ── 가게와 사무실
-def facade(m, w, d, z, h, nx, ny, nz, ww, wh, c=GLASS, frame=None):
-    m.wins(0, -d/2, z, w - .8, h, nx, nz, ww, wh, 0, c, frame); m.wins(0, d/2, z, w - .8, h, nx, nz, ww, wh, math.pi, c, frame)
-    m.wins(w/2, 0, z, d - .8, h, ny, nz, ww, wh, math.pi/2, c, frame); m.wins(-w/2, 0, z, d - .8, h, ny, nz, ww, wh, -math.pi/2, c, frame)
+def facade(m, w, d, z, h, nx, ny, nz, ww, wh, c=GLASS, frame=None, sill=None):
+    m.wins(0, -d/2, z, w - .8, h, nx, nz, ww, wh, 0, c, frame, sill=sill); m.wins(0, d/2, z, w - .8, h, nx, nz, ww, wh, math.pi, c, frame, sill=sill)
+    m.wins(w/2, 0, z, d - .8, h, ny, nz, ww, wh, math.pi/2, c, frame, sill=sill); m.wins(-w/2, 0, z, d - .8, h, ny, nz, ww, wh, -math.pi/2, c, frame, sill=sill)
 def roofbits(m, w, d, z, seed):
     r = random.Random(seed)
     for x, y, a, b in ((0, -d/2 + .15, w, .3), (0, d/2 - .15, w, .3), (w/2 - .15, 0, .3, d), (-w/2 + .15, 0, .3, d)): m.box(x, y, z, a, b, .9, CONC)
     m.box(-w*.2, d*.15, z, w*.3, d*.35, 2.8, WALL, 2); m.box(-w*.2, d*.15, z + 2.8, w*.33, d*.39, .25, CONC)
     for i in range(3): m.box(w*.12 + i * 2.2 - 1, -d*.18 + r.random() * d*.2, z, 1.5, 1.2, 1.2, STEEL, bev=.08)
-    m.cyl(w*.28, d*.24, z + .4, 1.1, 1.7, hx('d9d3c4'))
+    m.cyl(w*.28, d*.24, z + .4, 1.1, 1.7, hx('d9d3c4')); m.cyl(w*.28, d*.24, z + 2.1, 1.1, .3, hx('d9d3c4'), r2=.25); m.box(w*.28, d*.24, z, 1.8, 1.8, .4, STEEL)
+    for x, y, a, b in ((0, -d/2 + .15, w + .12, .46), (0, d/2 - .15, w + .12, .46), (w/2 - .15, 0, .46, d + .12), (-w/2 + .15, 0, .46, d + .12)): m.box(x, y, z + .9, a, b, .1, DUCT)
+    m.box(-w*.05 + .02, d*.15, z, .06, 1, 2.1, hx('4f5b62')); m.ladder(-w*.2, d*.15 - d*.175, z, z + 3, 0); m.box(-w*.2, d*.15, z + 3.05, 1.6, 1.2, .8, STEEL)
+    m.beam((w*.12 - 1.4, -d*.12, z + .5), (w*.12 + 5, -d*.12, z + .5), .34, DUCT); m.beam((w*.12 + 2, -d*.12, z + .5), (w*.12 + 2, d*.3, z + .5), .3, DUCT); m.beam((-w*.2, d*.15, z + 3.8), (-w*.2, d*.15, z + 7), .07, STEEL); [m.beam((-w*.2 - .6, d*.15, z + 5.4 + k * .5), (-w*.2 + .6, d*.15, z + 5.4 + k * .5), .04, STEEL) for k in range(3)]
+    for i in range(3): m.box(w*.12 + i * 2.2 - 1, -d*.18 + d*.1, z + 1.21, 1, 1, .04, DARK)
 def shop1():
-    m = M(); w, d = 15, 13; m.box(0, 0, 0, w, d, 13.2, WALL, 2, nz=5); facade(m, w, d, 4, 9, 4, 3, 3, 2.2, 1.6, frame=WHITE)
+    m = M(); w, d = 15, 13; m.box(0, 0, 0, w, d, 13.2, WALL, 2, nz=5); facade(m, w, d, 4, 9, 4, 3, 3, 2.2, 1.6, frame=WHITE, sill=CONC)
     m.wins(0, -d/2, .2, w - 1, 3.2, 3, 1, 3.9, 2.7, 0, frame=DARK); m.wins(w/2, 0, .2, d - 1, 3.2, 3, 1, 3.2, 2.5, math.pi/2, frame=DARK)
     for i, c in enumerate((RED, TEAL, YEL)):
         x = -4.7 + i * 4.7; m.box(x, -d/2 - .12, 3.35, 4.2, .3, .9, c); m.poly([(x-2, -d/2-1.7, 2.75), (x+2, -d/2-1.7, 2.75), (x+2, -d/2-.1, 3.3), (x-2, -d/2-.1, 3.3)], c); m.poly([(x-2, -d/2-.1, 3.25), (x+2, -d/2-.1, 3.25), (x+2, -d/2-1.7, 2.7), (x-2, -d/2-1.7, 2.7)], tuple(v*.6 for v in c))
-    m.box(w/2 - .9, -d/2 - .7, 5, .3, 1.2, 6.4, BLUE); m.box(0, 0, 13.2, w + .3, d + .3, .3, CONC); roofbits(m, w, d, 13.5, 1); m.done('shop1')
+    m.box(w/2 - .9, -d/2 - .7, 5, .3, 1.2, 6.4, BLUE); [m.box(w/2 - .9, -d/2 - .7, 5.35 + k * 1.55, .34, .8, .9, WHITE) for k in range(4)]
+    for i, (z, c) in enumerate(((6.72, hx('c9c6bd')), (9.72, hx('8a3b33')))): m.box(-2.6 + i * 4, -d/2 - .16, z, 5.6, .26, .62, c); m.box(-2.6 + i * 4, -d/2 - .3, z + .2, 4, .02, .24, WHITE if i else DARK)
+    for k in range(3): m.ac(-w/2, 0, -math.pi/2, 2 - k * .4, 4.3 + k * 3); m.ac(-w/2, 0, -math.pi/2, -2.2, 4.3 + k * 3); m.ac(0, d/2, math.pi, 1.9, 4.3 + k * 3)
+    m.beam((-w/2 - .3, 4.6, .3), (-w/2 - .3, 4.6, 13.6), .5, DUCT); m.beam((-w/2 - .3, 4.6, 13.8), (-w/2 + 2, 4.6, 13.8), .5, DUCT); m.pipe(w/2 + .08, d/2 - .4, .2, 13); m.box(0, d/2 + .05, .2, 1.2, .1, 2.2, hx('59646a')); m.box(3, d/2 + .3, .2, 1.4, .5, 1.6, hx('8d9390'))
+    for x in (-4.7, 0, 4.7): m.box(x + 1.2, -d/2 - .1, .2, .06, .06, 2.7, DARK); m.box(x, -d/2 - .3, .1, 4, .5, .14, CONC)
+    m.box(0, 0, 13.2, w + .3, d + .3, .3, CONC); roofbits(m, w, d, 13.5, 1); m.done('shop1')
 def shop2():
     m = M(); w, d = 16, 14; m.box(0, 0, 0, w, d, 4, STONE); m.box(0, 0, 4, w, d, 15.5, WALL, 2, nz=5); m.wins(0, -d/2, .2, w - 1, 3.4, 4, 1, 3.2, 2.7, 0, frame=DARK); m.wins(-w/2, 0, .2, d - 1, 3.4, 3, 1, 3.2, 2.7, -math.pi/2, frame=DARK)
     for j in range(5): 
         z = 4.6 + j * 3.05; facade(m, w, d, z, 2.4, 1, 1, 1, 13.4 if j % 1 == 0 else 13, 1.6); m.box(0, 0, z + 2.35, w + .5, d + .5, .3, WHITE)
-    m.box(-w/2 - .3, -d/2 + 1.4, 5, .5, 1.6, 9, RED); roofbits(m, w, d, 19.6, 2); m.done('shop2')
+    m.box(-w/2 - .3, -d/2 + 1.4, 5, .5, 1.6, 9, hx('9a4438')); [m.box(-w/2 - .3, -d/2 + 1.4, 5.5 + k * 1.7, .54, 1, 1, WHITE) for k in range(5)]
+    for j in range(5):
+        z = 4.6 + j * 3.05
+        for k in (-1, 1): m.box(k * w/2, 0, z, .5, .5, 2.4, WHITE); m.box(0, k * d/2, z, .5, .5, 2.4, WHITE)
+        if j in (0, 1, 3): m.box(-2.4 + j * 1.4, -d/2 - .33, z + 2.38, 5.4, .16, .24, (hx('3f6b8a'), hx('b98a3a'), RED, hx('4d6d58'))[j])
+        m.ac(w/2, 0, math.pi/2, 4.6, z + .1); m.ac(w/2, 0, math.pi/2, -3.6, z + .1)
+    m.box(0, -d/2 - .7, 3.7, w - 1, 1.4, .18, DUCT); [m.beam((x, -d/2 - .1, 4.5), (x, -d/2 - 1.3, 3.85), .06, STEEL) for x in (-6, -2, 2, 6)]
+    for x in (-6, 6): m.beam((x, -d/2 + 1, 19.6), (x, -d/2 + 1, 24.6), .22, STEEL); m.beam((x, -d/2 + 3.4, 19.6), (x, -d/2 + 1, 23.6), .16, STEEL)
+    m.box(0, -d/2 + .8, 21.2, 13, .2, 3.2, hx('dfe3e2')); m.box(0, -d/2 + .66, 21.5, 12.4, .06, 2.6, hx('39647f')); m.box(-2.4, -d/2 + .6, 22.4, 6, .06, .7, WHITE); [m.beam((-6.4, -d/2 + 1.1, 21.4 + k * 1.3), (6.4, -d/2 + 1.1, 21.4 + k * 1.3), .1, STEEL) for k in range(3)]
+    roofbits(m, w, d, 19.6, 2); m.done('shop2')
 def office():
     m = M(); w, d = 22, 18; H = 40; m.box(0, 0, 0, w + 2, d + 2, 5, STONE, bev=.12); m.wins(0, -d/2 - 1, .3, w, 4.2, 5, 1, 3.6, 3.4, 0, frame=DARK); m.box(0, 0, 5, w, d, H - 5, WALL, 2, nz=8)
     facade(m, w, d, 5.4, H - 6, 6, 5, 11, 2.5, 2)
     for i in range(7): m.box(-w/2 + .4 + i * (w - .8) / 6, -d/2 - .2, 5, .5, .5, H - 4.6, WHITE); m.box(-w/2 + .4 + i * (w - .8) / 6, d/2 + .2, 5, .5, .5, H - 4.6, WHITE)
-    m.box(0, 0, H, w + .4, d + .4, .4, CONC); roofbits(m, w, d, H + .4, 3); m.done('office')
+    m.box(0, 0, H, w + .4, d + .4, .4, CONC); roofbits(m, w, d, H + .4, 3)
+    for j in range(11): m.box(0, 0, 5.4 + j * 34 / 11 - .22, w + .3, d + .3, .34, hx('c9cccb'))
+    for i in range(6):
+        for k in (-1, 1): m.box(k * (w/2 + .16), -d/2 + .4 + i * (d - .8) / 5, 5, .4, .4, H - 5, WHITE)
+    m.box(0, -d/2 - 2.6, 4.2, 9, 3.4, .35, DUCT); [m.cyl(x, -d/2 - 4, 0, .22, 4.2, WHITE, n=10) for x in (-4, 4)]; m.box(0, -d/2 - 1.9, .02, 10, 2.2, .3, CONC)
+    for x in (4, 7): m.fan(x, -4.6, H + .4, 1.25, 2.2)
+    for i in range(9): m.box(1.5 + i, -7.3, H + 1.2, .7, .1, 2, DUCT)
+    m.rail([(-w/2 + .2, -d/2 + .2), (w/2 - .2, -d/2 + .2), (w/2 - .2, d/2 - .2), (-w/2 + .2, d/2 - .2), (-w/2 + .2, -d/2 + .2)], H + 1.4, .7, step=2.4); m.done('office')
 def tower():
     m = M(); w, d, H = 24, 24, 92; g2 = hx('7fa3b3'); m.box(0, 0, 0, 32, 30, 7, CREAM, bev=.15); m.wins(0, -15, .4, 30, 5.6, 7, 1, 3.8, 4.8, 0, frame=DARK); m.wins(16, 0, .4, 28, 5.6, 6, 1, 3.8, 4.8, math.pi/2, frame=DARK)
     m.box(0, 0, 7, w, d, H, hx('9db9c2'), nz=12, taper=.9)
@@ -276,33 +342,53 @@ def tower():
             for i in range(6):
                 x0 = -hw + .3 + i * (2*hw - .6) / 6; x1 = x0 + (2*hw - .6) / 6 - .28
                 m.poly([T @ Vector(p) for p in ((x0, o - .12, z + .5), (x1, o - .12, z + .5), (x1, o + .06, z + H/24 - .3), (x0, o + .06, z + H/24 - .3))], g2, 1)
-    m.box(0, 0, 7 + H, w*.9, d*.9, .6, WHITE); m.box(0, 0, 7.6 + H, w*.55, d*.55, 5, hx('9db9c2'), taper=.8); m.cyl(0, 0, 12 + H, .35, 14, WHITE, r2=.08, n=6); m.box(0, 0, 25.8 + H, .7, .7, .7, RED, 4); m.done('tower')
+    m.box(0, 0, 7 + H, w*.9, d*.9, .6, WHITE); m.box(0, 0, 7.6 + H, w*.55, d*.55, 5, hx('9db9c2'), taper=.8); m.cyl(0, 0, 12 + H, .35, 14, WHITE, r2=.08, n=6)
+    for x, y in ((-9, -9), (9, -9), (9, 9), (-9, 9)): m.fan(x * .82, y * .82, 7.6 + H, 1.3, 1.7)
+    for a in range(4):
+        T = Matrix.Rotation(a * math.pi/2, 4, 'Z')
+        for i in range(7): t = i / 6 * 2 - 1; m.beam(T @ Vector((t * (w/2 - .2), -w/2 - .16, 7)), T @ Vector((t * (w/2 - .2) * .9, -w/2 * .9 - .16, 7 + H)), .26, hx('d5dcdd'))
+        for j in range(0, 25, 2): k = 1 - .1 * j / 24; m.beam(T @ Vector((-w/2 * k, -w/2 * k - .12, 7 + H * j / 24)), T @ Vector((w/2 * k, -w/2 * k - .12, 7 + H * j / 24)), .22, hx('c3ccce'))
+    m.box(0, -17, 4.8, 14, 4, .4, DUCT); [m.cyl(x, -18.6, 0, .28, 4.8, WHITE, n=10) for x in (-6, -2, 2, 6)]; m.box(0, 0, 7, 32.4, 30.4, .3, CONC); m.rail([(-16, -15), (16, -15), (16, 15), (-16, 15), (-16, -15)], 7.3, 1, step=3); m.box(0, 0, 25.8 + H, .7, .7, .7, RED, 4); m.done('tower')
 def apt(name, w, d, fl, bays, seed):
     m = M(); H = fl * 2.9 + .8; m.box(0, 0, 0, w, d, H, WALL, 2, nz=max(4, fl // 2)); 
     for i in range(bays):
         cx = -w/2 + (i + .5) * w / bays; bw = w / bays - .9
         for j in range(fl):
             z = .9 + j * 2.9; m.poly([(cx-bw/2, -d/2-.06, z+.85), (cx+bw/2, -d/2-.06, z+.85), (cx+bw/2, -d/2-.06, z+2.5), (cx-bw/2, -d/2-.06, z+2.5)], GLASS, 1)
-            m.box(cx, -d/2 - .35, z - .1, bw + .3, .7, .95, WHITE)
+            m.box(cx, -d/2 - .35, z - .1, bw + .3, .7, .3, hx('d6d4cc')); m.box(cx, -d/2 - .62, z + .2, bw + .2, .1, .56, WHITE); m.box(cx, -d/2 - .64, z + .84, bw + .3, .1, .08, STEEL)
+            if R.random() < .5: m.box(cx + (bw/2 - .7) * R.choice((-1, 1)), -d/2 - .88, z + .1, .84, .34, .62, CREAMY)
         m.wins(cx, d/2, .8, bw, fl * 2.9, 2, fl, 1.1, 1.2, math.pi)
     for i in range(bays + 1): m.box(-w/2 + i * w / bays, -d/2 - .3, 0, .4, .7, H, hx('dcc9a6') if i % 2 else hx('b7c8c4'))
     for i in range(bays // 2): m.box(-w/2 + (2*i + 1) * w / bays, d/2 + .9, 0, 3, 1.9, H + 1.5, hx('d9cbb0'), nz=4)
+    # 옆벽: 색 띠와 동 번호
+    for k in (-1, 1):
+        on = m.on(k * w/2, 0, k * math.pi/2); on(0, .03, H * .72, d, .08, H * .28, hx('b9c9c6') if seed == 1 else hx('d8c4a0')); on(0, .05, H * .72 - .5, d, .08, .5, hx('6f8f8a') if seed == 1 else hx('a8845c')); on(d * .32, .03, 0, d * .12, .08, H * .72, hx('cfc6b4')); u = d / 11 * 1.15; z = H * .8
+        for t, x in zip('101' if seed == 1 else '110', (-2.3 * u, 0, 2.3 * u)):
+            if t == '1': on(x, .1, z, .5 * u, .08, 3.4 * u, hx('46586a'))
+            else: [on(x + e * .72 * u, .1, z, .46 * u, .08, 3.4 * u, hx('46586a')) for e in (-1, 1)]; [on(x, .1, z + e, 1.2 * u, .08, .46 * u, hx('46586a')) for e in (0, 2.94 * u)]
+    for i in range(bays // 2): x = -w/2 + (2*i + 1) * w / bays; m.box(x, d/2 + 2.6, 2.7, 3.6, 1.8, .22, DUCT); m.box(x, d/2 + 1.9, .05, 1.8, .06, 2.4, hx('50606a')); [m.box(x, d/2 + 1.88, 4.6 + j * 2.9, 1.5, .06, .9, hx('4a5a64')) for j in range(fl - 1)]
+    for i in range(bays * 2 + 1): m.pipe(-w/2 + i * w / bays / 2 + (.25 if i == 0 else -.25 if i == bays * 2 else 0), d/2 + .1, 0, H, hx('c9c7c0'))
     m.box(0, 0, H, w + .4, d + .4, .4, CONC)
     for x, y, a, b in ((0, -d/2, w, .25), (0, d/2, w, .25), (w/2, 0, .25, d), (-w/2, 0, .25, d)): m.box(x, y, H + .4, a, b, 1, WALL, 2)
-    for i in range(bays // 2): x = -w/2 + (2*i + 1) * w / bays; m.box(x, .8, H + .4, 4.4, 5.4, 3, CREAM, 2); m.box(x, .8, H + 3.4, 5, 6, .3, hx('8fa9a5'))
-    m.done(name)
+    for i in range(bays // 2): x = -w/2 + (2*i + 1) * w / bays; m.box(x, .8, H + .4, 4.4, 5.4, 3, CREAM, 2); m.box(x, .8, H + 3.4, 5, 6, .3, hx('8fa9a5')); m.fan(x - 1.2, 2, H + 3.7, .5, .7); m.box(x, -1.93, H + .4, 1, .08, 2.1, hx('5b666b')); m.beam((x + 1.6, 2, H + 3.7), (x + 1.6, 2, H + 8), .09, STEEL); m.box(x + 4.4, 1, H + .4, 1.4, 2.6, 1.1, DUCT)
+    m.rail([(-w/2, -d/2), (w/2, -d/2), (w/2, d/2), (-w/2, d/2), (-w/2, -d/2)], H + 1.4, .5, step=3); m.done(name)
 def school():
-    m = M(); w, d, H = 46, 11, 12.4; m.box(0, 3, 0, w, d, H, WALL, 2, nz=4); m.wins(0, 3 - d/2, .8, w - 9, 11, 12, 3, 2.3, 1.9, 0, frame=WHITE); m.wins(0, 3 + d/2, .8, w - 2, 11, 14, 3, 2.1, 1.6, math.pi, frame=WHITE)
+    m = M(); w, d, H = 46, 11, 12.4; m.box(0, 3, 0, w, d, H, WALL, 2, nz=4); m.wins(0, 3 - d/2, .8, w - 9, 11, 12, 3, 2.3, 1.9, 0, frame=WHITE, sill=CONC); m.wins(0, 3 + d/2, .8, w - 2, 11, 14, 3, 2.1, 1.6, math.pi, frame=WHITE, sill=CONC)
     m.box(0, -3.6, 0, 8, 3, 14.5, hx('d9a878')); m.wins(0, -5.1, 0, 7, 3.6, 2, 1, 2.4, 2.8, 0, frame=WHITE); m.cyl(0, -5.1, 11.6, 1.5, .25, WHITE, rx=math.pi/2, n=20); m.beam((0, -5.45, 11.6), (0, -5.45, 12.6), .16, DARK); m.beam((0, -5.45, 11.6), (.7, -5.45, 11.6), .16, DARK)
     m.box(0, 3, H, w + .5, d + .5, .4, CONC)
     for y in (3 - d/2, 3 + d/2): m.box(0, y, H + .4, w, .25, .9, WALL, 2)
     for i in range(3): m.box(-16 + i * 7, 4, H + .5, 5.4, 2.6, .2, hx('3e5f7d'), rot=0)
+    m.box(0, -6.4, 3.8, 9, 2.8, .3, CONC); [m.cyl(x, -7.4, 0, .2, 3.8, WHITE, n=8) for x in (-3.8, 3.8)]; m.box(0, -6, 0, 9, 2.4, .25, STONE); m.rail([(-w/2, 3 - d/2), (w/2, 3 - d/2), (w/2, 3 + d/2), (-w/2, 3 + d/2), (-w/2, 3 - d/2)], H + 1.3, .6, step=2.4)
+    for x in (-22.4, -12, -5, 5, 12, 22.4): m.pipe(x, 3 - d/2 - .1, 0, H, hx('c9c7c0'))
+    for j in range(1, 3): m.box(0, 3 - d/2 - .06, .6 + j * 3.7, w, .16, .3, hx('b9a68c'))
+    for i in range(5): m.ac(0, 3 + d/2, math.pi, -18 + i * 9, 4.2 + 3.7 * (i % 2))
+    m.box(14, 4, H + .4, 4, 4, 2.6, CREAM, 2); m.box(14, 4, H + 3, 4.6, 4.6, .2, CONC); m.fan(8, 4, H + .4, .8, 1.1)
     m.done('school')
 def hospital():
     m = M(); w, d, H = 32, 20, 28; m.box(0, 0, 0, 42, 26, 8, WHITE, bev=.12); m.wins(0, -13, .8, 40, 6.6, 12, 2, 2.4, 2, 0); m.wins(21, 0, .8, 24, 6.6, 7, 2, 2.4, 2, math.pi/2); m.wins(-21, 0, .8, 24, 6.6, 7, 2, 2.4, 2, -math.pi/2); m.wins(0, 13, .8, 40, 6.6, 12, 2, 2.4, 2, math.pi)
     m.box(0, 1, 8, w, d, H - 8, WHITE, nz=5); T = 1
     for a, ww, x, y in ((0, w, 0, 1 - d/2), (math.pi, w, 0, 1 + d/2), (math.pi/2, d, w/2, 1), (-math.pi/2, d, -w/2, 1)): m.wins(x, y, 8.4, ww - 1, H - 9, 9 if ww > 25 else 5, 6, 2.5, 1.8, a)
-    m.box(0, 1, H, w + .4, d + .4, .5, TEAL); m.cyl(5, 1, H + .5, 7, .5, STEEL, n=24, smooth=False); m.cyl(5, 1, H + .8, 5.6, .25, GREEN, n=24, smooth=False); m.box(-10, 3, H + .5, 7, 8, 3.4, WHITE)
+    m.box(0, 1, H, w + .4, d + .4, .5, TEAL); m.cyl(5, 1, H + .5, 7, .5, STEEL, n=24, smooth=False); m.cyl(5, 1, H + .8, 5.6, .25, GREEN, n=24, smooth=False); m.box(3.8, 1, H + 1.06, .7, 4.4, .02, WHITE); m.box(6.2, 1, H + 1.06, .7, 4.4, .02, WHITE); m.box(5, 1, H + 1.06, 2, .7, .02, WHITE); m.fan(-14, -5, H + .5, 1.1, 1.5); m.fan(-11, -5, H + .5, 1.1, 1.5); m.box(-10, 3, H + 3.9, 7.4, 8.4, .25, CONC); m.rail([(-16, -9), (16, -9), (16, 11), (-16, 11), (-16, -9)], H + .5, 1.1, step=2.6); m.rail([(-21, -13), (21, -13), (21, 13), (-21, 13), (-21, -13)], 8, 1, step=3); [m.fan(x, -10.8, 8, .9, 1) for x in (-17, -14, 15)]; [m.box(0, 1, 8.2 + j * 3.3, w + .24, d + .24, .22, hx('b9c4c4')) for j in range(1, 6)]; m.box(-10, 3, H + .5, 7, 8, 3.4, WHITE)
     m.box(0, 1 - d/2 - .2, H - 6.6, 1.6, .3, 5, GREEN); m.box(0, 1 - d/2 - .2, H - 4.9, 5, .3, 1.6, GREEN); m.box(0, -15, 4.2, 12, 5, .4, TEAL); [m.cyl(x, -17, 0, .22, 4.2, WHITE, n=8) for x in (-5.4, 5.4)]; m.done('hospital')
 def warehouse():
     m = M(); w, d = 36, 22; m.box(0, 0, 0, w, d, 7, hx('cfd4cf'), 2, nz=2); n = 10
@@ -310,7 +396,9 @@ def warehouse():
         a0, a1 = math.pi * i / n, math.pi * (i + 1) / n; p = lambda a, x: (x, -(d/2 + .4) * math.cos(a), 7 + 3.4 * math.sin(a))
         m.poly([p(a0, -w/2 - .5), p(a0, w/2 + .5), p(a1, w/2 + .5), p(a1, -w/2 - .5)], hx('7c9ca3') if i % 2 else hx('86a6ac'), 3)
     for k in (-1, 1): q = [(k*w/2, -(d/2)*math.cos(math.pi*i/n), 7 + 3.4*math.sin(math.pi*i/n)) for i in range(n+1)]; m.poly(q if k > 0 else q[::-1], hx('cfd4cf'), 2)
-    for i in range(4): m.box(-13.5 + i * 9, -d/2 - .08, 0, 5.6, .2, 5, hx('5e7f8c')); m.box(-13.5 + i * 9, -d/2 - 1, 5.2, 6.4, 2, .2, STEEL)
+    for i in range(4): m.box(-13.5 + i * 9, -d/2 - .08, 0, 5.6, .2, 5, hx('5e7f8c')); m.box(-13.5 + i * 9, -d/2 - 1, 5.2, 6.4, 2, .2, STEEL); [m.box(-13.5 + i * 9, -d/2 - .2, .5 + k * .62, 5.5, .05, .06, hx('4a6570')) for k in range(8)]; m.cyl(-13.5 + i * 9, 0, 10.2, .7, .8, DUCT, n=10); m.cyl(-13.5 + i * 9, 0, 11, .95, .3, DUCT, r2=.2, n=10); [m.box(-13.5 + i * 9 + e * 3.1, -d/2 - .5, 0, .2, .2, 1.1, YEL) for e in (-1, 1)]
+    for y in (-1, 1): m.beam((-w/2 - .5, y * (d/2 + .5), 7), (w/2 + .5, y * (d/2 + .5), 7), .22, DUCT); [m.pipe(x, y * (d/2 + .12), 0, 7, DUCT) for x in (-17.6, -9, 0, 9, 17.6)]
+    m.box(w/2 + .04, 6, 0, .08, 1.1, 2.2, hx('5a676d')); m.ac(w/2, 0, math.pi/2, -3, .3, False); m.ac(w/2, 0, math.pi/2, -4.3, .3, False)
     m.wins(w/2, 0, 4.2, d - 3, 2.4, 5, 1, 2.4, 1.2, math.pi/2); m.done('warehouse')
 def green():  # 비닐하우스: 쇠파이프 위에 얇은 비닐
     m = M(); L, W = 34, 7; n = 9; p = lambda i, x, k=1: (x, -(W/2 * k) * math.cos(math.pi * i / n), .6 + 2.9 * k * math.sin(math.pi * i / n) ** .8)
@@ -323,7 +411,11 @@ def green():  # 비닐하우스: 쇠파이프 위에 얇은 비닐
     for y in (-W/2, W/2): m.box(0, y, 0, L, .1, .7, hx('b9c2c0'), 3)
     m.done('green')
 def tank():
-    m = M(); m.cyl(0, 0, 0, 9, 11, WHITE, n=28); m.cyl(0, 0, 11, 9, 1.5, hx('dfe3dd'), r2=.4, n=28); m.cyl(0, 0, 8.4, 9.06, .9, TEAL, n=28, cap=False)
+    m = M(); W = hx('c9c7bf'); W2 = hx('bdbbb3')
+    for k in range(5): m.cyl(0, 0, k * 2.2, 9, 2.2, W if k % 2 else W2, n=32, cap=False); m.cyl(0, 0, k * 2.2 + 2.12, 9.07, .12, hx('a3a19a'), n=32, cap=False)
+    m.cyl(0, 0, 11, 9, 1.5, hx('b9b8b2'), r2=.4, n=32); m.cyl(0, 0, 8.9, 9.05, .8, hx('4f8580'), n=32, cap=False); m.cyl(0, 0, 0, 9.8, .35, CONC, n=32)
+    m.rail([(8.9 * math.cos(i * math.pi / 12), 8.9 * math.sin(i * math.pi / 12)) for i in range(25)], 11, 1, hx('8d9390'), step=2.4, w=.07); m.cyl(0, 0, 12.4, .5, .9, DUCT, n=10); m.cyl(3.5, 2, 11.7, .35, .8, DUCT, n=8)
+    m.beam((0, -9, .9), (0, -12, .9), .5, DUCT); m.box(0, -11.6, 0, 1.2, 1.2, .8, CONC); m.beam((1.4, -9, .9), (1.4, -12, .9), .3, hx('b98a3a')); m.rail([(10.3 * math.cos(i * .2), 10.3 * math.sin(i * .2)) for i in range(2)], .5, 1)
     for i in range(16): a = i * .2; m.box(9.6 * math.cos(a), 9.6 * math.sin(a), .4 + i * .68, 1.2, 1.2, .14, STEEL, rot=a)
     m.done('tank')
 def crane():
@@ -335,10 +427,17 @@ def crane():
     for x in (-2.4, 2.4): m.beam((x, 16, 35), (x, -44, 35), 1.1, c)
     for i in range(11): m.beam((-2.4, 14 - i * 5.6, 35), (2.4, 14 - i * 5.6, 35), .5, c)
     for x in (-3, 3): m.beam((x, 0, 34), (x * .3, -2, 52), .9, c); m.beam((x * .3, -2, 52), (x * .8, -26, 35.4), .28, WHITE); m.beam((x * .3, -2, 52), (x * .8, -42, 35.4), .28, WHITE); m.beam((x * .3, -2, 52), (x * .8, 15, 35.4), .28, WHITE)
-    m.box(0, 8, 35.6, 6, 8, 4, WHITE); m.box(0, -24, 32, 3.6, 4, 2.4, DARK); m.beam((0, -24, 32), (0, -24, 20), .16, DARK); m.box(0, -24, 19, 2.6, 7, .8, YEL); m.box(0, -2, 52, .8, .8, .8, RED, 4); m.done('crane')
+    m.box(0, 8, 35.6, 6, 8, 4, WHITE); m.box(0, -24, 32, 3.6, 4, 2.4, DARK); m.box(3.4, -20, 31, 2, 2.4, 2.2, WHITE); m.wins(3.4, -21.2, 31.4, 1.9, 1.5, 1, 1, 1.7, 1.3, 0)
+    for x in (-3, 3): m.rail([(x, 15), (x, -43)], 35.5, 1.1, hx('c9a13c'), step=3.6, w=.09)
+    for x in (-8, 8):
+        for y in (-9, 9): [m.cyl(x + e, y - .3, 0, .55, .6, hx('2b2f33'), rx=-math.pi/2, n=10) for e in (-1, 1)]
+    m.ladder(8.8, 9, 1.5, 34, math.pi/2, hx('c9a13c')); m.beam((-.5, -24, 32), (-.9, -24, 20), .08, DARK); m.beam((.5, -24, 32), (.9, -24, 20), .08, DARK); m.beam((0, -24, 32), (0, -24, 20), .16, DARK); m.box(0, -24, 19, 2.6, 7, .8, YEL); m.box(0, -2, 52, .8, .8, .8, RED, 4); m.done('crane')
 def container():
     m = M(); m.box(0, 0, 0, 12.2, 2.5, 2.6, WHITE, 2)
     for i in range(12): m.box(-5.5 + i, 0, .15, .28, 2.62, 2.3, hx('dedacf'), 2)
+    for x in (-6.02, 6.02):
+        for y in (-1.2, 1.2): m.box(x, y, 0, .2, .2, 2.62, hx('c9c5ba'), 2)
+    for y in (-.8, -.3, .3, .8): m.box(6.14, y, .1, .05, .06, 2.4, STEEL)
     m.done('container')
 def lighthouse():
     m = M(); m.cyl(0, 0, 0, 6, 1.4, STONE, r2=5.6, n=20, smooth=False)
@@ -362,24 +461,46 @@ def boat():
     m = M(); hull(m, 13, 4, 1.4, .9, WHITE, hx('7c4a3c'), WOODL); m.box(-1.8, 0, 1, 4, 2.6, 2.3, WHITE); m.wins(-1.8, -1.3, 1.9, 3.6, 1, 2, 1, 1.4, .8, 0); m.wins(-1.8, 1.3, 1.9, 3.6, 1, 2, 1, 1.4, .8, math.pi); m.wins(.2, 0, 1.9, 2.3, 1, 1, 1, 2, .8, math.pi/2)
     m.box(-1.8, 0, 3.3, 4.6, 3.1, .2, TEAL); m.beam((-1, 0, 3.4), (-1, 0, 8), .16, DARK); m.beam((3.4, 0, 1), (3.4, 0, 5.6), .16, DARK); m.beam((3.4, 0, 5.5), (-1, 0, 7.6), .05, DARK); m.beam((3.4, 0, 5.5), (7.4, 0, 2.3), .05, DARK)
     for i in range(5): m.blob(1.3 + i * 1.1, 0, 4.7 - .1 * abs(i - 2), .24, hx('ffe3a0'), 4, sub=1, amp=0)
-    m.box(-5, 0, 1, 1.4, 2.2, .8, BLUE); m.box(4.2, .6, 1, 1.2, 1, .5, RED); m.done('boat', ground=False)
+    m.box(-5, 0, 1, 1.4, 2.2, .8, BLUE); [m.cyl(x, y * 1.95 - .1, .9, .36, .2, DARK, rx=-math.pi/2, n=8) for x in (-3.6, -.6, 2) for y in (-1, 1)]; m.rail([(5.6, -1.1), (6.8, 0), (5.6, 1.1)], 1.5, .8, WHITE, step=1); m.cyl(-2.6, 0, 3.5, .5, .25, WHITE, n=10); m.cyl(-5.8, 1.2, 1, .3, .3, hx('c4703a'), n=8); m.box(4.2, .6, 1, 1.2, 1, .5, RED); m.done('boat', ground=False)
 def ship():
     m = M(); hull(m, 128, 20, 9, 4, hx('3c5f78'), hx('a4513f'), hx('8a9a93'), bow=2.4, stern=.92, n=16); cols = [RED, TEAL, YEL, BLUE, hx('d9d2c2'), hx('6f8f6a')]; r = random.Random(4)
     for i in range(7):
         for j in range(6):
             for k in range(r.choice((1, 2, 2, 3))): m.box(-24 + i * 12.8, -7.8 + j * 3.1, 9 + k * 2.65, 12.2, 2.9, 2.55, r.choice(cols))
     m.box(-46, 0, 8.6, 12, 18, 15, WHITE, bev=.15, nz=3); m.wins(-40, 0, 9.4, 17, 10, 6, 3, 1.5, 1.1, math.pi/2); m.wins(-46, -9, 9.4, 11, 10, 4, 3, 1.5, 1.1, 0); m.wins(-46, 9, 9.4, 11, 10, 4, 3, 1.5, 1.1, math.pi); m.wins(-40, 0, 20, 18, 3, 7, 1, 2.2, 1.8, math.pi/2)
-    m.box(-46, 0, 23.6, 8, 23, .6, WHITE); m.box(-55, 0, 8.6, 5, 7, 13, hx('d9714a')); m.box(-55, 0, 21.6, 5.4, 7.4, 1.4, DARK); m.beam((-45, 0, 24), (-45, 0, 34), .4, WHITE); m.done('ship', ground=False)
+    m.box(-46, 0, 23.6, 8, 23, .6, WHITE); m.rail([(-50, -11.4), (-42, -11.4), (-42, 11.4), (-50, 11.4)], 24.2, 1, WHITE, step=2, w=.08); m.box(-45, 0, 32, .3, 4, .4, WHITE); m.box(-45, 0, 29, .3, 6, .2, WHITE); [m.box(-46, y, 14, 7, 1.4, 1.6, hx('c4703a')) for y in (-9.9, 9.9)]; m.rail([(52, -5), (60, 0), (52, 5)], 10.6, 1.2, WHITE, step=2, w=.08); m.box(-55, 0, 8.6, 5, 7, 13, hx('d9714a')); m.box(-55, 0, 21.6, 5.4, 7.4, 1.4, DARK); m.beam((-45, 0, 24), (-45, 0, 34), .4, WHITE); m.done('ship', ground=False)
+def wheel(m, x, y, r, w=.2):
+    k = 1 if y > 0 else -1; m.cyl(x, y - (w if k > 0 else 0), r, r, w, hx('1f2225'), rx=-math.pi/2, n=14); q = [(x + r * .62 * math.cos(a * math.pi / 5), y + k * .012, r + r * .62 * math.sin(a * math.pi / 5)) for a in range(10)]; m.poly(q[::-1] if k > 0 else q, hx('9aa0a4'))
 def car():
-    m = M(); m.box(0, 0, .35, 4.3, 1.8, .75, WHITE, 2, bev=.14); m.box(-.2, 0, 1.08, 2.3, 1.6, .62, hx('46606e'), 0, taper=.82, top=WHITE)
-    for x in (-1.35, 1.35):
-        for y in (-.85, .85): m.cyl(x, y - .1, .33, .34, .2, DARK, rx=math.pi/2 * -1, n=8)
-    m.box(2.13, 0, .62, .06, 1.4, .18, hx('fff3c8'), 4); m.box(-2.13, 0, .62, .06, 1.4, .18, RED, 4); m.done('car')
+    m = M(); B = [(2.14, .36), (2.18, .62), (2.08, .76), (1.0, .92), (.92, .94), (-1.55, .98), (-2.06, .94), (-2.14, .66), (-2.1, .36)]; W = .88
+    y = lambda x, z: W * (1 - .09 * max(0, abs(x) - 1.5) / .65) * (1 - .1 * max(0, z - .62) / .36)  # 앞뒤와 위로 갈수록 조금 좁아진다
+    for (x0, z0), (x1, z1) in zip(B, B[1:]): m.poly([(x0, -y(x0, z0), z0), (x0, y(x0, z0), z0), (x1, y(x1, z1), z1), (x1, -y(x1, z1), z1)], WHITE, 2)
+    for k in (-1, 1):  # 옆면: 바퀴 자리를 비운다
+        X = [2.14, 1.74, 1.62, 1.35, 1.08, .96, -.96, -1.08, -1.35, -1.62, -1.74, -2.1]; lo = [.36, .36, .6, .7, .6, .3, .3, .6, .7, .6, .36, .36]
+        def top(x):
+            for (a, p), (b, q) in zip(B[1:8], B[2:8]):
+                if b <= x <= a and a > b: return p + (q - p) * (a - x) / (a - b)
+            return .66
+        for x0, x1, l0, l1 in zip(X, X[1:], lo, lo[1:]):
+            q = [(x0, k * y(x0, l0), l0), (x1, k * y(x1, l1), l1), (x1, k * y(x1, top(x1)), top(x1)), (x0, k * y(x0, top(x0)), top(x0))]; m.poly(q if k > 0 else q[::-1], WHITE, 2)
+        for x in (1.35, -1.35): wheel(m, x, k * .87, .335); m.box(x, k * .62, .3, .8, .5, .42, hx('15171a'))
+        m.box(.72, k * .95, .92, .16, .18, .12, WHITE, 2); m.box(0, k * .885, .3, 1.9, .03, .08, DARK)
+        for x in (.28, -.72): m.box(x, k * .868, .78, .16, .03, .03, hx('b9bdc0'))
+    C = [(1.0, .92, .8), (.3, 1.42, .66), (-.95, 1.46, .64), (-1.72, .97, .78)]; G = hx('1d262c')
+    for (x0, z0, y0), (x1, z1, y1) in zip(C, C[1:]): roof = z0 > 1.3 and z1 > 1.3; m.poly([(x0, -y0, z0), (x0, y0, z0), (x1, y1, z1), (x1, -y1, z1)], WHITE if roof else G, 2 if roof else 0)
+    for k in (-1, 1):
+        q = [(1.0, k*.8, .92), (.3, k*.66, 1.42), (-.95, k*.64, 1.46), (-1.72, k*.78, .97)]; m.poly(q[::-1] if k > 0 else q, G)
+        m.beam((-.32, k*.8, .94), (-.3, k*.665, 1.45), .09, WHITE, 2)
+        m.beam((1.0, k*.8, .93), (.3, k*.665, 1.43), .07, WHITE, 2); m.beam((-1.72, k*.78, .98), (-.95, k*.65, 1.46), .12, WHITE, 2); m.beam((.3, k*.665, 1.43), (-.95, k*.65, 1.47), .07, WHITE, 2)
+        m.box(2.1, k * .6, .6, .1, .36, .13, hx('fff3c8'), 4); m.box(-2.1, k * .62, .68, .08, .34, .14, RED, 4)
+    m.box(2.13, 0, .42, .1, .9, .16, hx('24282b')); m.box(-2.13, 0, .5, .06, .52, .13, hx('dfe2e0')); m.box(2.17, 0, .5, .04, .5, .11, hx('dfe2e0')); m.done('car')
 def bus():
-    m = M(); m.box(0, 0, .4, 11, 2.5, 2.7, hx('4f8fb5'), 2, bev=.15); m.wins(0, -1.25, 1.5, 10, 1.4, 7, 1, 1.25, 1.05, 0); m.wins(0, 1.25, 1.5, 10, 1.4, 7, 1, 1.25, 1.05, math.pi); m.wins(5.5, 0, 1.3, 2.4, 1.6, 1, 1, 2.1, 1.3, math.pi/2); m.box(0, 0, 3.1, 8, 1.9, .25, WHITE)
+    m = M(); m.box(0, 0, .4, 11, 2.5, 2.7, hx('4f8fb5'), 2, bev=.15); m.wins(0, -1.25, 1.5, 10, 1.4, 7, 1, 1.25, 1.05, 0, frame=DARK); m.wins(0, 1.25, 1.5, 10, 1.4, 7, 1, 1.25, 1.05, math.pi, frame=DARK); m.wins(5.5, 0, 1.3, 2.4, 1.6, 1, 1, 2.1, 1.3, math.pi/2); m.box(0, 0, 3.1, 8, 1.9, .25, WHITE); m.box(-2, 0, 3.35, 2.6, 1.7, .22, DUCT)
     for x in (-3.4, 3.6):
-        for y in (-1.2, 1.2): m.cyl(x, y - .1, .5, .5, .25, DARK, rx=-math.pi/2, n=10)
-    m.done('bus')
+        for y in (-1.27, 1.27): wheel(m, x, y, .5, .3); m.box(x, y * .985, .5, 1.3, .03, .62, hx('1a1d20'))
+    for y in (-.9, .9): m.box(5.5, y, .72, .08, .42, .2, hx('fff3c8'), 4); m.box(-5.5, y, .9, .08, .3, .4, RED, 4); m.box(5.6, y * 1.5, 2, .12, .16, .5, DARK)
+    for x in (4.4, -.6): m.box(x, -1.27, .5, 1.05, .04, 2.2, hx('2c3840'))
+    m.box(0, 0, .85, 11.04, 2.54, .14, WHITE); m.box(5.52, 0, 2.62, .06, 1.7, .3, hx('ffb56a'), 4); m.done('bus')
 # ── 나무와 거리
 def pine(name, h, seed):
     m = M(); r = random.Random(seed); m.beam((0, 0, 0), (.3, .1, h * .8), .34, TRUNK)
@@ -393,7 +514,7 @@ def tree(name, h, seed, c):
 def far():  # 먼 산을 덮는 숲: 나무 한 그루를 아주 가볍게
     m = M(); m.blob(0, 0, 2.6, 3.4, PINE, 2, sz=1.05, sub=2, amp=.7, seed=2); m.done('bush')
 def pole():
-    m = M(); m.cyl(0, 0, 0, .2, 9.4, hx('a9a59b'), r2=.14, n=6); m.box(0, 0, 8.4, 2.4, .16, .16, WOOD); m.box(0, 0, 7.4, 1.8, .16, .16, WOOD); m.cyl(.45, 0, 6, .32, 1, STEEL, n=8); m.beam((0, 0, 6.6), (0, -1.7, 7.1), .1, STEEL); m.box(0, -1.8, 7, .4, .7, .14, hx('ffe9b8'), 4); m.done('pole')
+    m = M(); m.cyl(0, 0, 0, .2, 9.4, hx('a9a59b'), r2=.14, n=6); m.box(0, 0, 8.4, 2.4, .16, .16, WOOD); m.box(0, 0, 7.4, 1.8, .16, .16, WOOD); m.cyl(.45, 0, 6, .32, 1, STEEL, n=8); m.beam((0, 0, 6.6), (0, -1.7, 7.1), .1, STEEL); [m.cyl(x, 0, z, .05, .2, hx('6b4a3e'), n=6) for x, z in ((-1.1, 8.56), (-.35, 8.56), (.35, 8.56), (1.1, 8.56), (-.8, 7.56), (.8, 7.56))]; m.box(0, .2, 1.4, .34, .22, .6, hx('b8bcb8')); [m.beam((-.2, 0, z), (.2, 0, z), .04, STEEL) for z in (2, 2.5, 3, 3.5, 4, 4.5)]; m.box(0, 0, .9, .44, .44, .06, hx('d1a93a')); m.box(0, -1.8, 7, .4, .7, .14, hx('ffe9b8'), 4); m.done('pole')
 def turbine():
     m = M(); m.cyl(0, 0, 0, 1.9, 58, WHITE, r2=1.05, n=16); m.box(0, .8, 57.6, 2.8, 8, 3, WHITE, bev=.4); m.box(0, 3, 60.6, .5, .5, .5, RED, 4); m.done('turbine')
     m = M(); m.cyl(0, 0, 0, 1.5, 2.2, WHITE, r2=.5, rx=math.pi/2, n=12)
@@ -435,15 +556,16 @@ def gate():  # 강어귀 수문: 문짝은 따로 오르내린다
     m.box(0, -.6, 10, 28, 3, .6, CONC); m.box(0, -2.1, 10.6, 28, .12, 1, TEAL); m.box(0, .9, 10.6, 28, .12, 1, TEAL); m.done('gate')
     m = M(); [m.box(x, 0, 0, 11, .7, 7, BLUE) for x in (-7, 7)]; [m.box(x, -.45, 1 + 2 * i, 11, .3, .4, hx('356b8d')) for x in (-7, 7) for i in range(3)]; m.done('gatedoor', ground=False)
 def rubble():
-    m = M(); r = random.Random(9); cs = [WALL, WOODL, WOOD, TILE, CONC, hx('8fa2a8')]
+    m = M(); r = random.Random(9); cs = [hx('a39a8c'), hx('86694c'), hx('5e4632'), hx('8a5442'), hx('8f8c85'), hx('7f8c90')]
     for i in range(34):
         a, d = r.uniform(0, 6.28), r.uniform(0, 5); x, y = d * math.cos(a), d * math.sin(a) * .85; L = r.uniform(1, 4.4); p = Vector((x, y, r.uniform(0, max(.2, 1.7 - d * .3)))); q = p + Vector((r.uniform(-1, 1), r.uniform(-1, 1), r.uniform(-.1, .45))).normalized() * L; q.z = max(.1, q.z); m.beam(p, q, r.uniform(.18, .4), r.choice(cs))
     for i in range(12): a, d = r.uniform(0, 6.28), r.uniform(0, 4); m.box(d * math.cos(a), d * math.sin(a), 0, r.uniform(.8, 2.6), r.uniform(.8, 2), r.uniform(.3, 1.1), r.choice(cs), rot=r.uniform(0, 3))
     m.done('rubble')
 def plank():
-    m = M(); r = random.Random(3)
-    for i in range(7): m.beam((r.uniform(-1.4, 0), r.uniform(-1, 1), r.uniform(0, .2)), (r.uniform(.4, 2), r.uniform(-1, 1), r.uniform(0, .3)), r.uniform(.15, .3), r.choice((WOODL, WOOD, WALL)))
-    m.done('plank', ao=False)
+    m = M(); r = random.Random(3); cs = [hx(v) for v in ('6f5a45', '574534', '8a7359', '77706a', '4d4a46')]
+    for i in range(9): m.beam((r.uniform(-1.5, .2), r.uniform(-1, 1), r.uniform(0, .16)), (r.uniform(.2, 1.9), r.uniform(-1, 1), r.uniform(0, .26)), r.uniform(.05, .13), r.choice(cs))
+    for i in range(4): m.box(r.uniform(-1, 1), r.uniform(-.8, .8), r.uniform(0, .15), r.uniform(.7, 1.7), r.uniform(.16, .5), .05, r.choice(cs), rot=r.uniform(0, 3))
+    m.box(.4, .3, .12, 1.3, .9, .04, hx('7d8688'), rot=.6); m.box(-.6, -.5, .05, .6, .45, .3, hx('8d7f6c'), rot=1.1); m.done('plank', ao=False)
 def parasol():
     m = M(); m.beam((0, 0, 0), (0, 0, 2.5), .09, WHITE)
     for i in range(8): a, b = i * math.pi / 4, (i + 1) * math.pi / 4; q = [(1.7*math.cos(a), 1.7*math.sin(a), 2.05), (1.7*math.cos(b), 1.7*math.sin(b), 2.05), (0, 0, 2.6)]; m.poly(q, WHITE if i % 2 else RED, 0 if i % 2 else 2); m.poly(q[::-1], hx('b9b2a4'))
