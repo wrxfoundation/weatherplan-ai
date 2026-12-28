@@ -8,7 +8,7 @@ export default {
   region: 'asia',
   place: '중국 내몽골 고비 사막 가장자리', geo: [40.9, 107.1],
   names: ['중미합작소', '밀턴 마일스', '논두렁 해군'],
-  img: 'saco-gobi-weather', alt: '',
+  img: 'saco-gobi-weather', alt: '누런 사막에 둥근 천막 두 채와 나무 백엽상이 서 있고, 그 위로 상자를 매단 흰 풍선이 떠오르는 모습',
   key: ['70', '곳'], keyLabel: '중국 곳곳에 둔 기상 관측소',
   facts: [['조직', '중미합작소(SACO)'], ['이끈 사람', '미국 해군 밀턴 마일스와 중국 정보기관의 다이리'], ['시작', '1942년 4월 마일스를 중국에 보냄'], ['인원', '전쟁이 끝날 때까지 미국인 2,500명쯤'], ['관측소', '70곳 · 두세 명씩 하루 세 번 보고'], ['가장 외진 곳', '고비 가장자리의 제4캠프 · 열두 명'], ['별명', '논두렁 해군']],
   days: [],
@@ -45,7 +45,7 @@ export default {
 === 숫자가 함대에 닿다
 이 자료는 어디에 쓰였을까요? 해군 발표문은 대만과 일본 본토 가까이에서 항공모함이 움직일 때 중국의 날씨 보고를 한껏 썼다고 밝힙니다[^2]. 레이테만과 이오섬, 오키나와에서도 쓰였습니다[^1].
 
-그렇다고 날씨가 늘 손안에 있었던 것은 아닙니다. 1944년 12월 태평양 함대는 태풍 속으로 들어가 큰 피해를 봤습니다. 대륙의 관측소는 서쪽에서 오는 날씨에는 강했지만, 먼바다에서 생겨나는 태풍까지 보여 주지는 못했으니까요.
+그렇다고 날씨가 늘 손안에 있었던 것은 아닙니다. 1944년 12월 필리핀 동쪽의 미국 함대는 태풍 속으로 들어가 구축함 세 척과 790명을 잃었습니다. 그 바다에서 들어온 자료가 드물어, 태풍을 실제보다 훨씬 동쪽에 있다고 보았던 겁니다[^5]. 대륙의 관측소가 **먼바다**까지 보여 주지는 못했으니까요.
 
 == 대륙이 바다의 앞날을 보여 준다
 중위도에서는 날씨가 대체로 서쪽에서 동쪽으로 움직인다. 높은 하늘의 센 서풍, 곧 [[jet-stream|제트기류]]가 큰 흐름을 이끈다. 유럽에서는 대서양이, 동아시아에서는 대륙이 앞날을 먼저 보여 주는 셈이다.
@@ -69,6 +69,7 @@ export default {
     ['미국 해군역사유산사령부: SACO 1945년 9월 발표문', 'https://history.navy.mil/research/library/online-reading-room/title-list-alphabetically/s/saco.html'],
     ['학술지 History of Meteorology: 옌안의 미국 기상대와 공산당의 협력', 'https://journal.meteohistory.org/index.php/hom/article/download/103/82/195'],
     ['미국 해군연구소 네이벌 히스토리(1989): Going Back to Camp One', 'https://www.usni.org/magazines/naval-history/1989/september/going-back-camp-one'],
+    ['미국 해양대기청 대서양 연구소: 태풍 코브라와 함대', 'https://www.aoml.noaa.gov/hurricane_blog/70th-anniversary-of-halseys-encounter-with-typhoon-cobra'],
   ],
   checked: '2026-12-28',
 };
