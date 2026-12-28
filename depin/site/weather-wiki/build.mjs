@@ -103,7 +103,7 @@ function label(p,px,w,h,ob=[]){const f=13/px,H2=f*.75,box=[...ob,...p.map(q=>[q.
   for(const k in o){const b=o[k];if(b[0]<4||b[1]<4||b[2]>w-4||b[3]>h-4||box.some(c=>b[0]<c[2]&&b[2]>c[0]&&b[1]<c[3]&&b[3]>c[1]&&!(c[0]===q.x-9&&c[1]===q.y-9)))continue;q.lb=k;box.push(b);break}}return p}
 const most=l=>{const n={};for(const d of l)n[d.region]=(n[d.region]||0)+1;return Object.keys(n).sort((a,b)=>n[b]-n[a])[0]};
 const pin=(q,w,h)=>q.l.length>1?`<a class="pin cl" href="${docsUrl('r='+most(q.l))}" data-m="${q.l.map(d=>d.slug).join(' ')}" aria-label="${REGIONS[most(q.l)]} 이야기 ${q.l.length}편 펼치기" style="left:${(q.x/w*100).toFixed(2)}%;top:${(q.y/h*100).toFixed(2)}%;--s:${Math.round(19+Math.min(15,Math.sqrt(q.l.length)*3))}px">${q.l.length}</a>`:`<a class="pin c-${q.d.cat}${q.lb?' lb '+q.lb:''}" href="${L(q.d.slug)}" data-d="${q.d.slug}" style="left:${(q.x/w*100).toFixed(2)}%;top:${(q.y/h*100).toFixed(2)}%"><span>${esc(q.d.title)}</span></a>`;
-const wp=gather(wdD.map(d=>{const[x,y]=project(...d.geo);return{d,x,y}}),25),kp=gather(krD.map(d=>{const[x,y]=projectKr(...d.geo);return{d,x,y}}),27);
+const wp=gather(wdD.map(d=>{const[x,y]=project(...d.geo);return{d,x,y}}),21),kp=gather(krD.map(d=>{const[x,y]=projectKr(...d.geo);return{d,x,y}}),27);
 const[kx,ky]=project(36.3,127.8),[ux,uy]=projectKr(37.5,130.87),[dx,dy]=projectKr(37.24,131.87);
 const VT=8,VB=516;
 const one=p=>p.filter(q=>q.l.length<2),box=p=>p.filter(q=>q.l.length>1).map(q=>[q.x-15,q.y-15,q.x+15,q.y+15]);label(one(wp),1.2,MW,VB,[[kx-16,ky-16,kx+16,ky+16],...box(wp)]);label(one(kp),1.18,KW,KH,box(kp));

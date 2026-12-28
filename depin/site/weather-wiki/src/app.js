@@ -218,7 +218,6 @@ window.WWU={$:$,$$:$$,el:el,store:store,by:by,toast:toast,anim:anim,fold:fold,hi
   addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(see)},{passive:true});see();
   b.addEventListener('click',function(){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});var h=$('.top a');if(h)h.focus({preventScroll:true})})})();
 anim(D);
-})();
 
 /* 지도에서 가까이 모인 글: 숫자를 누르면 지도 아래에 펼친다. 다시 누르거나 닫으면 접힌다 */
 $$('.pin.cl').forEach(function(a){a.setAttribute('role','button');a.setAttribute('aria-expanded','false');
@@ -228,4 +227,5 @@ $$('.pin.cl').forEach(function(a){a.setAttribute('role','button');a.setAttribute
   a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();var was=a.classList.contains('on');shut();if(was)return;
     a.classList.add('on');a.setAttribute('aria-expanded','true');box.textContent='';var h=el('div','mh'),b=el('button','btn line','닫기'),u=el('ul');b.type='button';b.addEventListener('click',function(){shut();a.focus({preventScroll:true})});h.appendChild(el('h3','',a.getAttribute('aria-label').replace(' 펼치기','')));h.appendChild(b);
     a.dataset.m.split(' ').forEach(function(s){var x=W.items.filter(function(i){return i.s===s})[0];if(!x)return;var li=el('li'),t=el('a','',x.t);t.href=x.h;li.appendChild(t);li.appendChild(el('span','',x.p||W.regs[x.r]));u.appendChild(li)});
-    box.appendChild(h);box.appendChild(u);box.hidden=false;box.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})});
+    box.appendChild(h);box.appendChild(u);box.hidden=false;box.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})})});
+})();
