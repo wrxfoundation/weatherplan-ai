@@ -1,12 +1,16 @@
 // 원리를 보여 주는 그림(SVG). 본문에서 `#fig 이름 | 설명[^출처]` 로 부른다
 // 숫자는 그 문서 본문에 출처가 달린 값만 쓴다. 칸 너비는 400 하나, 색은 style.css 의 .fg 묶음에서만 정한다
 // d 는 나타나는 차례(초). 선은 그려지고(dr) 나머지는 떠오른다(pp)
-const D=d=>d?` style="--d:${d}s"`:'';
+// 넓은 면은 색으로 메우지 않고 가는 눈금으로 채운다. 금의 색과 굵기는 style.css 의 .hl-*, 사이는 여기서 정한다. 작은 조각(8 미만)은 그대로 메운다
+const HT={fl:3.4,fs:2.6,fh:2.4,fh2:2.4,fc2:2.4,fc:2.4,fw:2.4,q1:4,q2:3,q3:2.2,b1:4.4,b2:3.2,b3:2.4};
+const htc=c=>c.split(' ').find(x=>HT[x]);
+const D=(d,c='')=>d||c?` style="${d?`--d:${d}s`:''}${d&&c?';':''}${c?`fill:url(#~${c})`:''}"`:'';
+const defs=(k,b)=>{const u=[...new Set([...b.matchAll(/url\(#~(\w+)\)/g)].map(m=>m[1]))];return u.length?`<defs>${u.map(c=>{const g=HT[c],h=+(g*10).toFixed(1);return`<pattern id="${k}-${c}" class="ht ht-${c}" width="40" height="${h}" patternUnits="userSpaceOnUse"${c==='fl'?' patternTransform="rotate(-45)"':''}><rect width="40" height="${h}"/><path d="${Array.from({length:10},(_,i)=>`M0 ${(g*(i+.5)).toFixed(2)}h40`).join('')}"/></pattern>`}).join('')}</defs>`+b.replaceAll('url(#~',`url(#${k}-`):b};
 const T=(x,y,s,c='',d=0)=>[].concat(s).map((v,i)=>`<text x="${x}" y="${y+i*17}" class="pp ${c}"${D(d)}>${v}</text>`).join('');
-const P=(p,c='',d=0)=>`<path d="${p}" class="pp ${c}"${D(d)}/>`;
-const R=(x,y,w,h,c='',d=0,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}"${r?` rx="${r}"`:''} class="pp ${c}"${D(d)}/>`;
+const P=(p,c='',d=0)=>`<path d="${p}" class="pp ${c}"${D(d,/^f[cw]$/.test(c)?'':htc(c))}/>`;
+const R=(x,y,w,h,c='',d=0,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}"${r?` rx="${r}"`:''} class="pp ${c}"${D(d,w<8||h<8?'':htc(c))}/>`;
 const C=(x,y,r,c='',d=0)=>`<circle cx="${x}" cy="${y}" r="${r}" class="pp ${c}"${D(d)}/>`;
-const G=(x,y,w,h,c='',d=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="gy ${c}"${D(d)}/>`; // 아래에서 자라는 기둥
+const G=(x,y,w,h,c='',d=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="gy ${c}"${D(d,w<8?'':htc(c))}/>${htc(c)&&w>=8?`<path d="M${x} ${y}h${w}" class="pp gc ${c}"${D(d+.4)}/>`:''}`; // 아래에서 자라는 기둥
 const N=(p,c='',d=0)=>`<path d="${p}" pathLength="1" class="dr ${c}"${D(d)}/>`; // 그려지는 선
 // 화살표: 마지막 두 점으로 머리 방향을 잡는다
 function A(p,c='',d=0){const k=p.match(/-?\d+(\.\d+)?/g).map(Number),[a,b,x,y]=k.slice(-4),t=Math.atan2(y-b,x-a),q=(r,o)=>`${(x+r*Math.cos(t+o)).toFixed(1)} ${(y+r*Math.sin(t+o)).toFixed(1)}`;
@@ -163,11 +167,11 @@ add('dry-months',214,'네모 172칸이 비 없는 달을 나타내고 마지막 
  (()=>{let o='';for(let i=0;i<172;i++)o+=`<rect x="${10+(i%22)*17.4}" y="${34+Math.floor(i/22)*17.4}" width="13.500" height="13.500" rx="2" class="pp ts"${D(+(i*.008).toFixed(2))}/>`;return T(10,20,'네모 하나가 비 없는 한 달','b')+o+T(10,196,'1903년 10월부터')+T(390,196,'1918년 1월까지 172개월','e b',1.4)})());
 
 add('names-grid',210,'열네 회원이 열 개씩 낸 이름 140칸 가운데 남한과 북한이 낸 스무 칸을 칠한 그림',
- (()=>{let o='';for(let c=0;c<14;c++)for(let r=0;r<10;r++)o+=`<rect x="${12+c*27}" y="${34+r*14}" width="23" height="10" rx="2" class="pp ${c===2?'fc':c===9?'fw':'fl'}"${D(+(c*.04+r*.03).toFixed(2))}/>`;return T(12,20,'회원 14곳이 10개씩, 모두 140개','b')+o+C(18,194,5,'fc',.8)+T(30,199,'남한 10개','',.8)+C(128,194,5,'fw',.8)+T(140,199,'북한 10개','',.8)+T(388,199,'한 바퀴에 4~5년','e',1)})());
+ (()=>{let o='';for(let c=0;c<14;c++)for(let r=0;r<10;r++){const k=c===2?'cold':c===9?'warm':'',X=12+c*27,Y=34+r*14,t=+(c*.04+r*.03).toFixed(2);o+=P([0,2.4,4.8,7.2].map(q=>`M${X} ${(Y+q).toFixed(1)}h23`).join(''),'hr '+k,t)+(k?P(`M${X} ${Y+9.2}h23`,'hr hb '+k,t):'')}return T(12,20,'회원 14곳이 10개씩, 모두 140개','b')+o+C(18,194,5,'fc',.8)+T(30,199,'남한 10개','',.8)+C(128,194,5,'fw',.8)+T(140,199,'북한 10개','',.8)+T(388,199,'한 바퀴에 4~5년','e',1)})());
 
 add('dust-wall',216,'북쪽에서 내려온 찬 공기가 땅을 훑으며 마른 흙을 말아 올려 높이 약 2,400m의 벽이 굴러오는 그림',
  R(0,188,400,28,'fl')+P('M0 188V96C70 92 150 96 196 128C214 142 222 168 224 188z','fc2',.2)+P('M150 188C140 150 132 92 170 58C196 34 240 40 250 66C276 68 284 96 268 112C290 126 286 160 264 188z','dust',.7)+A('M16 120L120 128','cold',.3)+A('M16 156L126 160','cold',.4)+T(10,82,['찬 공기가','파고든다'],'b',.4)+N('M232 164C262 150 254 108 218 104C196 104 190 124 206 130','ln',1.1)+
  dim(312,42,188,1)+T(320,110,'약 2,400m','b',1.1)+P('M362 188v-12h16v12M358 177l12-9 12 9','ln',.5)+A('M276 172L302 172','',1.4)+T(200,207,'풀이 사라지고 가뭄에 마른 밭','m b'));
 
 export const FIGS=F;
-export function fig(k){const f=F[k];return f&&`<svg viewBox="0 0 400 ${f.h}" role="img" aria-label="${f.alt}">${f.body}</svg>`}
+export function fig(k){const f=F[k];return f&&`<svg viewBox="0 0 400 ${f.h}" role="img" aria-label="${f.alt}">${defs(k,f.body)}</svg>`}
