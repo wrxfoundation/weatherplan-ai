@@ -11,7 +11,7 @@ export const SPACEICO={met:'cloud',out:'sun0',in:'house'};
 export const ROOMS=[
  ['heat','온도','hot','덥히고 식혀 온 방법',['ondol','first-air-conditioner-1902','fan-death']],
  ['damp','습기','drop','물기를 다스린 집, 구름을 만든 방',['condensation-mold','janggyeong-panjeon','vab-indoor-cloud']],
- ['air','공기와 환기','wind','사람이 내쉰 숨이 남기는 것',['pettenkofer-air','lascaux-cave-air']],
+ ['air','공기와 환기','wind','사람이 내쉰 숨이 남기는 것',['pettenkofer-air','lascaux-cave-air','mine-canary']],
  ['unseen','보이지 않는 것','loupe','냄새도 색도 없는 위험',['radon-house-1984','legionnaires-1976']],
 ];
 // 갈래는 역사 · 인물 · 기록 · 문화 · 작품이지만 하늘과 관측이 가운데인 글
@@ -19,6 +19,7 @@ const MET=`bergen-fronts cheugugi cloud-seeding-1946 franklin-kite-1752 gwansang
  celsius-1742 fitzroy fujita glaisher-1862 keeling-curve milankovitch wilson-bentley
  death-valley-1913 el-azizia-1922 korea-century-warming megaflash mount-washington-1934 reunion-rain spearfish-1943 typhoon-tip-1979 vostok-1983 yangpyeong-coldest-day yangsan-hottest-day
  groundhog-day scream-sky
+ hair-hygrometer punggidae radiosonde stevenson-screen sunshine-recorder weather-radar
  blue-moment-2024 daehongsu-2025 day-after-tomorrow dune-arrakis frozen-snow martian-storm orbital-typhoon project-hail-mary-sun snowpiercer-cw7 three-body-chaotic-era twister-1996 twisters-2024 westeros-long-winter`;
 // 갈래는 현상 · 예보지만 바깥에 있던 사람과 땅이 가운데인 글
 const OUT='dzud erebus-1979 fine-dust reindeer-lightning-2016 sailing-stones thunderstorm-asthma-2016 typhoon-cobra-1944';
