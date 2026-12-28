@@ -338,7 +338,7 @@ fs.cpSync(path.join(S,'video'),path.join(OUT,'video'),{recursive:true,filter:f=>
 for(const f of fs.readdirSync(path.join(S,'img')))if(use.has(f.replace(/(-(1600|800|og))?\.(webp|jpg)$/,'')))fs.copyFileSync(path.join(S,'img',f),path.join(OUT,'img',f));fs.copyFileSync(path.join(S,'img/bg-g.png'),path.join(OUT,'img/bg-g.png'));
 // 보기 설정(ease)과 휴대폰 읽기(read-m)는 따로 받지 않게 style.css 와 app.js 뒤에 이어 붙인다
 for(const[f,...g]of[['style.css','ease.css','read-m.css'],['app.js','ease.js']])fs.writeFileSync(path.join(OUT,f),[f,...g].map(x=>fs.readFileSync(path.join(S,x),'utf8')).join('\n'));
-if(LIVE)for(const f of['live.js','live.css'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));if(fs.existsSync(path.join(S,'live-pic')))fs.cpSync(path.join(S,'live-pic'),path.join(OUT,'live-pic'),{recursive:true});
+if(LIVE)for(const f of['live.js','live.css'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));for(const f of['live-pic','live-loop'])if(fs.existsSync(path.join(S,f)))fs.cpSync(path.join(S,f),path.join(OUT,f),{recursive:true});
 for(const f of['my.js','play.js','rec.js','memory.js','game.js','game.css','icon.svg'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));
 // 재난 체험: 폴더째 복사하고, 주소 끝에 / 가 없어도 열리게 base 만 맞춘다
 fs.cpSync(path.join(S,'sim'),path.join(OUT,'sim'),{recursive:true});
