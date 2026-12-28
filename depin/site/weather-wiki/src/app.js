@@ -175,6 +175,13 @@ var vp=$('#vpic');if(vp){
     // 고른 조건을 주소에 적어 둔다. 문서를 읽고 되돌아와도, 주소를 보내도 그대로 열린다
     var u=new URLSearchParams();if(cat!=='all')u.set('c',cat);if(gen)u.set('g',gen);if(wk)u.set('w',wk);if(sp)u.set('p',sp);if(reg.value)u.set('r',reg.value);if(era.value)u.set('y',era.value);if(tag)u.set('t',tag);if(qi.value.trim())u.set('q',qi.value.trim());u=u.toString();
     try{history.replaceState(null,'',location.pathname+(u?'?'+u:'')+location.hash)}catch(e){}};
+  // 그림 보기는 스물네 편씩 끊어 보여 준다. 글을 읽고 되돌아오면 펼쳐 둔 만큼 그대로 연다. 자바스크립트가 없으면 모두 보인다
+  var STEP=24,lim=STEP,key='',dm=$('.dmore'),db=$('button',dm),all0=filter;
+  function cut(){var i=0;its.forEach(function(e){if(!e.hidden)i++;e.classList.toggle('cut',!e.hidden&&i>lim)});dm.hidden=i<=lim;db.textContent=Math.min(STEP,i-lim)+'편 더 보기 (남은 글 '+(i-lim)+'편)'}
+  function now(){return $$('.tools [aria-pressed="true"]').filter(function(b){return!b.closest('.view')}).map(function(b){return b.value}).concat(reg.value,era.value,tag,qi.value.trim()).join('|')}
+  filter=function(){all0();var k=now();if(key&&k!==key)lim=STEP;else if(!key&&kd&&kd[0]===k)lim=kd[1];key=k;cut()};
+  db.addEventListener('click',function(){var n=its.filter(function(e){return!e.hidden})[lim];lim+=STEP;cut();var a=n&&$('a',n);if(a)a.focus({preventScroll:true});try{sessionStorage.setItem('ww-dl',JSON.stringify([key,lim]))}catch(e){}});
+  var kd=null;try{var nt=performance.getEntriesByType('navigation')[0];if(nt&&nt.type!=='navigate')kd=JSON.parse(sessionStorage.getItem('ww-dl'))}catch(e){}
   tset=tagMap($('.tgw .tg0'),function(t){tag=t;filter()});
   var chips=$$('.chips button');function pick(v2){cat=v2;chips.forEach(function(c){c.setAttribute('aria-pressed',c.value===v2)})}
   chips.forEach(function(b){b.addEventListener('click',function(){pick(b.value);filter()})});
