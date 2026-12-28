@@ -212,7 +212,11 @@ var MO='.fg,.bars,.tl,.tr,.yg,.mp,.big,.bd'; // 값이 자라는 그림에만. �
 function count(e){var t=e.firstChild;if(!t||t.nodeType!==3)return;var full=t.data,m=full.match(/^(\D*)([\d,]+)(\.\d+)?$/);if(!m)return;var dp=m[3]?m[3].length-1:0,v=+(m[2].replace(/,/g,'')+(m[3]||'')),t0=null;e.setAttribute('aria-label',e.textContent);
   requestAnimationFrame(function f(n){t0=t0||n;var k=Math.min(1,(n-t0)/1100),x=v*(1-Math.pow(1-k,4));if(k<1){t.data=m[1]+(m[2].indexOf(',')>0?Number(x.toFixed(dp)).toLocaleString('ko-KR'):x.toFixed(dp));requestAnimationFrame(f)}else{t.data=full;e.removeAttribute('aria-label')}})}
 function done(e){e.classList.remove('rv','in')}
-function anim(root){if(!move)return;if(!io)io=new IntersectionObserver(function(l){l.forEach(function(x){if(!x.isIntersecting)return;var e=x.target;io.unobserve(e);e.classList.add('in');if(e.matches('.big'))count(e);setTimeout(function(){done(e)},e.matches('.fg,.yg,.mp')?6500:3200)})},{rootMargin:'0px 0px -9% 0px'});
+// 설명 도형의 가는 금 사이를 화면 점의 배수로 맞춘다. 어긋나면 얼룩무늬가 생긴다
+function comb(root){$$('.fg svg',root).forEach(function(v){var k=v.getBoundingClientRect().width/v.viewBox.baseVal.width*(window.devicePixelRatio||1);if(!k)return;
+  $$('pattern',v).forEach(function(p){var g=p.dataset.g*k,z=Math.max(2,Math.round(g))/g;p.setAttribute('patternTransform',(/ht-fl/.test(p.getAttribute('class'))?'rotate(-45) ':'')+'scale('+z.toFixed(5)+')')})})}
+var combT;addEventListener('resize',function(){clearTimeout(combT);combT=setTimeout(function(){comb(D)},200)});
+function anim(root){comb(root);if(!move)return;if(!io)io=new IntersectionObserver(function(l){l.forEach(function(x){if(!x.isIntersecting)return;var e=x.target;io.unobserve(e);e.classList.add('in');if(e.matches('.big'))count(e);setTimeout(function(){done(e)},e.matches('.fg,.yg,.mp')?6500:3200)})},{rootMargin:'0px 0px -9% 0px'});
   var fold=innerHeight*.96;$$(MO,root).forEach(function(e){if(e.getBoundingClientRect().top<fold&&root===D)return;e.classList.add('rv');io.observe(e)});
   $$('.mp .pin',root).forEach(function(p,i){p.style.setProperty('--d',(i*.022).toFixed(2)+'s')});$$('.yb',root).forEach(function(p,i){p.style.setProperty('--d',(i*.022).toFixed(2)+'s')});$$('.tl li,.bars .br',root).forEach(function(p){p.style.setProperty('--d',[].indexOf.call(p.parentNode.children,p)*.12+'s')})}
 addEventListener('beforeprint',function(){$$('.rv').forEach(done)});
