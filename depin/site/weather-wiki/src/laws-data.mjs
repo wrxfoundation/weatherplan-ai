@@ -2,7 +2,7 @@
 // 확인한 날. check-laws 가 모두 통과한 날로만 바꾼다
 export const READ='2026-12-28';
 // 갈래: 실내 · 실외는 다른 글과 같은 이름(in · out)을 쓰고, 기상 기관과 예보의 법만 met
-export const KINDS={met:['기상','하늘을 재고 알리는 일','gauge'],in:['실내','건물 안의 공기와 온도','quake'],out:['실외','바깥의 더위, 눈비, 먼지와 재난','wind']};
+export const KINDS={met:['기상','하늘을 재고 알리는 일','gauge'],in:['실내','건물 안의 공기와 온도','house'],out:['실외','바깥의 더위, 눈비, 먼지와 재난','wind']};
 export const LANDS={kr:'한국',jp:'일본',cn:'중국',tw:'대만',us:'미국',uk:'영국',eu:'유럽연합',ie:'아일랜드',es:'스페인',fi:'핀란드',au:'호주',za:'남아프리카공화국',un:'국제협약'};
 // 우리나라 법령: 이름 → [시행일, 공포 번호]. 국가법령정보센터의 현행 판과 다르면 check-laws 가 알린다
 export const KRV={
