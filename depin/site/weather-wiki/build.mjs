@@ -5,7 +5,7 @@ import{ico,CATICO,GENREICO,WORKICO}from'./src/icons.mjs';
 import{SKIES,CMP}from'./src/play.mjs';
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
 import {load,lint,autoList} from './check.mjs';import {render,esc,barRows} from './src/markup.mjs';
-import {CATS,CATNOTE,GENRES,GENRENOTE,WORKS,WORKOF,REGIONS,CHECKED} from './src/meta.mjs';import {WORLD,KOREA,STARTERS,SPARE,TRY,HEROES,FIRST} from './src/home.mjs';
+import {CATS,CATNOTE,GENRES,GENRENOTE,WORKS,WORKOF,REGIONS,CHECKED} from './src/meta.mjs';import {WORLD,KOREA,STARTERS,SPARE,TRY,HEROES,COPY,FIRST} from './src/home.mjs';
 import {project,projectKr,inKr,W as MW,H as MH,KW,KH,KRW,KWW,KR} from './src/geo.mjs';import {theater} from './src/scenes.mjs';
 import {tybirth} from './src/tybirth.mjs';
 import {labPage} from './src/lab.mjs';
@@ -106,6 +106,16 @@ function squarify(l,W,H){const T=l.reduce((n,x)=>n+x.v,0),out=[];let x=0,y=0,w=W
 function treemap(l,[W,H],[w,h],name){l=l.filter(x=>x.d.length).map(x=>({...x,v:x.d.length+2.5})).sort((a,b)=>b.v-a.v);const fit=(w,h)=>[.86,.9,.94,1,1.06,1.12,1.18].map(k=>Math.round(h*k)).map(k=>[k,Math.min(...squarify(l,w,k).map(q=>Math.min(q[3],q[4]*1.4)))]).sort((a,b)=>b[1]-a[1])[0][0];H=fit(W,H);h=fit(w,h);/* 가장 작은 칸이 제일 넉넉한 높이를 고른다 */const pc=(v,t)=>+(v/t*100).toFixed(2),N=new Map(squarify(l,w,h).map(q=>[q[0],q])),mx=l[0].d.length;
   return`<ul class="tm0" style="--th:${H}px;--tn:${h}px" aria-label="${name}">${squarify(l,W,H).map(([o,x,y,a,b],i)=>{const n=N.get(o);return`<li class="h-${HUE[i%4]}${b<84?' lo':''}${n[4]<84?' nlo':''}" style="--x:${pc(x,W)}%;--y:${pc(y,H)}%;--w:${pc(a,W)}%;--h:${pc(b,H)}%;--nx:${pc(n[1],w)}%;--ny:${pc(n[2],h)}%;--nw:${pc(n[3],w)}%;--nh:${pc(n[4],h)}%;--t:${Math.round(10+o.d.length/mx*26)}%"><div><h3><a href="${o.h}">${o.i?ico(o.i):''}<span>${o.t}</span> <small>${o.d.length}</small></a></h3>${o.n?`<p>${esc(o.n)}</p>`:''}<ul>${o.d.slice(0,24).map(d=>`<li><a href="${L(d.slug)}">${esc(d.title)}</a></li>`).join('')}</ul></div></li>`}).join('')}</ul>`}
 const byRegion=treemap(Object.entries(REGIONS).map(([k,v])=>({t:v,h:docsUrl('r='+k),d:ALL.filter(d=>d.region===k)})),[640,448],[350,640],'지역별 문서'),byCat=treemap(Object.entries(CATS).map(([k,v])=>({t:v,i:CATICO[k],n:CATNOTE[k],h:docsUrl('c='+k),d:ALL.filter(d=>d.cat===k)})),[1120,520],[350,860],'갈래별 문서');
+// ── 갈래 표: 갈래 쪽은 트리맵 대신 제목 · 소제목 · 주제 세 칸의 표로 보여 준다(12/28 14:59 서우). 넓은 화면은 열두 편, 휴대폰은 여섯 편까지 적고 나머지는 숫자로 잇는다
+const cap=(o,h2)=>`<th scope="row"><a href="${o.h}">${o.i?ico(o.i):''}<span>${o.t}</span></a>${o.d?`<small>${o.d.length}편</small>`:''}</th>`+(h2?`<td class="cn">${esc(o.n||'')}</td>`:'');
+function catTable(l,name,more=''){l=l.filter(x=>x.d.length).sort((a,b)=>b.d.length-a.d.length).map(x=>({...x,n:x.n||CATNOTE[Object.keys(CATS).find(k=>CATS[k]===x.t)]}));const h2=l.some(x=>x.n);
+  return`<table class="ct${h2?'':' c2'}"><caption>${name}</caption><thead><tr><th scope="col">제목</th>${h2?'<th scope="col">소제목</th>':''}<th scope="col">주제</th></tr></thead><tbody>${l.map(o=>`<tr>${cap(o,h2)}<td><ul>${o.d.slice(0,12).map(d=>`<li><a href="${L(d.slug)}">${esc(d.title)}</a></li>`).join('')}</ul>${o.d.length>6?`<a class="cm${o.d.length>12?'':' cs'}" href="${o.h}">${o.t} ${o.d.length}편 모두 보기</a>`:''}</td></tr>`).join('')}${more}</tbody></table>`}
+// 갈래 칸 아래에 같은 높이로 놓는 새 쪽 칸. 쪽을 만드는 파일이 있을 때만 나온다: [파일, 주소, 아이콘, 이름, 한 줄]
+const LIFE=[['indoor','indoor','house','기상 · 실외 · 실내','하늘의 일, 바깥에서 겪은 날씨, 방 안의 공기로 나누어 봅니다.'],['industry','industry','gauge','날씨로 일하는 산업','바람이 몇 m면 크레인이 멈추고, 몇 도면 일을 쉴까요.'],['laws','laws','scale','날씨 법령','몇 도면 일을 멈추고 교실은 몇 도여야 하는지 찾아봅니다.'],['money','money','bars','날씨와 돈','추위를 사고팔고, 기후 위험을 적어 내고, 탄소에 값을 매깁니다.']].filter(x=>fs.existsSync(path.join(S,x[0]+'.mjs')));
+// 표에서 새 쪽의 주제 칸에 적는 대목: [이름, 그 쪽 안의 자리]
+const LIFESUB={indoor:[['기상','r-met'],['실외','r-out'],['실내','r-in'],['해 보기','r-do']],industry:[['무엇이 먼저 멈출까','gate'],['산업마다 보는 날씨','work']],laws:[['나라마다 다른 숫자','compare'],['우리나라 특보','warn'],['법령 찾기','find']],money:[['추위에 값을 매기는 시장','finance'],['기후 위험 공시','disclosure'],['탄소를 내뿜을 권리','carbon']]};
+const lifeRows=LIFE.map(([k,u,i,t,n])=>`<tr>${cap({h:L(u),i,t,n},1)}<td><ul>${(LIFESUB[k]||[]).map(([a,b])=>`<li><a href="${L(u)}#${b}">${a}</a></li>`).join('')||`<li><a href="${L(u)}">${t} 보기</a></li>`}</ul></td></tr>`).join('');
+const life=LIFE.length?`<ul class="tm0 lf">${LIFE.map(([,u,i,t,n],k)=>`<li class="h-${HUE[(k+1)%4]}"><div><h3><a href="${L(u)}">${ico(i)}<span>${t}</span></a></h3><p>${n}</p></div></li>`).join('')}</ul>`:'';
 // ── 태그 지도(문서 쪽의 「태그」 보기와 달력)
 const tagMap=`<div class="tg0" role="group" aria-label="태그 지도">${tagmap(ALL).map((g,i)=>`<section class="h-${HUE[i%4]}"><h3>${ico(g.i)}${g.t}</h3><p>${g.l.map(q=>`<a href="${docsUrl('t='+encodeURIComponent(q.t))}" data-t="${esc(q.t)}" data-n="${q.near.join(' ')}" style="--f:${q.f}px">${esc(q.t)}<small>${q.n}</small></a>`).join('')}</p></section>`).join('')}</div>`;
 const workOf=d=>d.work||WORKOF[d.slug]||'',byWork=k=>ALL.filter(d=>workOf(d)===k),WCOVER={drama:'first-snow',film:'singin-in-the-rain',novel:'sonagi',poem:'yun-dongju-snow-map'};
@@ -144,6 +154,7 @@ const skyb=`<section class="blk sky0" id="sky"><div class="wrap"><div class="hea
 const heroOf=(k,alt,pos)=>`<picture><source media="(max-width:640px)" srcset="img/home-${k}-800.webp"><img src="img/home-${k}-1600.webp" width="1600" height="900" alt="${alt}" style="--px:${pos}" fetchpriority="high" decoding="async"></picture><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" style="--px:${pos}" data-l="video/home-${k}.mp4" data-s="video/home-${k}-s.mp4"></video>`;
 for(const[k]of HEROES)for(const f of[`img/home-${k}-1600.webp`,`img/home-${k}-800.webp`,`video/home-${k}.mp4`,`video/home-${k}-s.mp4`])if(!fs.existsSync(path.join(S,f)))fail('첫 화면 장면에 '+f+' 이 없다');
 const heroes=`<noscript>${heroOf(...HEROES[0])}</noscript><script>(function(H,s,q,l,h){try{s=JSON.parse(localStorage.getItem('ww-hero')||'[]')}catch(e){}if(!Array.isArray(s))s=[];l=H.filter(function(x){return s.indexOf(x[0])<0});if(!l.length){q=s[s.length-1];s=[];l=H.filter(function(x){return x[0]!==q})}q=(location.search.match(/[?&]sky=(\\w+)/)||[])[1];h=H.filter(function(x){return x[0]===q})[0]||l[Math.floor(Math.random()*l.length)];if(s.indexOf(h[0])<0)s.push(h[0]);try{localStorage.setItem('ww-hero',JSON.stringify(s))}catch(e){}document.currentScript.insertAdjacentHTML('afterend',${json(heroOf('@k','@a','@p'))}.replace(/@k/g,h[0]).replace('@a',h[1]).replace(/@p/g,h[2]))})(${json(HEROES)},[])</script>`;
+const COPYS=COPY.filter(c=>c[3].every(has)),copy=`<h1><span>${COPYS[0][0]}</span> <span>${COPYS[0][1]}</span></h1><p><span>${COPYS[0][2]}</span> 이야기로 읽고 출처로 확인하는 세계 날씨 백과사전입니다.</p><script>(function(C,s,l,i,e){try{s=JSON.parse(localStorage.getItem('ww-copy')||'[]')}catch(x){}if(!Array.isArray(s))s=[];l=C.map(function(_,n){return n}).filter(function(n){return s.indexOf(n)<0});if(!l.length){i=s[s.length-1];s=[];l=C.map(function(_,n){return n}).filter(function(n){return n!==i})}i=l[Math.floor(Math.random()*l.length)];s.push(i);try{localStorage.setItem('ww-copy',JSON.stringify(s))}catch(x){}e=document.currentScript.parentNode.querySelectorAll('h1 span,p span');for(l=0;l<3;l++)e[l].textContent=C[i][l]})(${json(COPYS.map(c=>c.slice(0,3)))})</script>`;
 // ── 첫 화면
 const simBand=`<section class="blk simb"><div class="wrap"><div class="head"><h2 class="hi">${ico('quake')}재난 체험</h2><p>방조벽과 숲을 놓고 태풍을 일으켜, 무엇이 도시를 지키는지 봅니다. 재난은 열여섯 가지입니다.</p><p class="sk">${[['typhoon','태풍'],['tornado','토네이도'],['flood','홍수'],['tsunami','쓰나미'],['cold','한파'],['heat','폭염'],['lightning','번개'],['fog','짙은 안개']].map(([k,t])=>`<a href="${SIMU(k)}">${t}</a>`).join('')}</p></div><a href="${SIMU('typhoon')}"><img src="img/sim-1600.webp" srcset="img/sim-800.webp 800w, img/sim-1600.webp 1600w" sizes="(max-width:1240px) 100vw, 1200px" width="1600" height="720" alt="바닷가 도시를 비스듬히 내려다본 화면. 모래밭 뒤로 아파트와 집, 항구의 빨간 기중기, 등대가 선 방파제가 보인다" loading="lazy" decoding="async"><span class="cap"><b>도시로 들어가기</b><span>3D로 만든 도시라 처음 여는 데 시간이 조금 걸립니다.</span></span></a><p class="sk" style="margin-top:14px"><a href="${L('lab')}">날씨 실험실: 천둥 기다리기, 눈송이 기르기</a></p></div></section>`;
 const unit=v=>esc(v).replace(/^약 /,'<small>약</small> ').replace(/(mm|km|hPa)$/,'<small>$1</small>');
@@ -152,7 +163,7 @@ const rtab=(cap,l)=>`<table class="rt"><caption>${cap}</caption><thead><tr><th s
 pages.index=page({home:1,here:'home',url:'',title:'날씨위키',og:'world-og.jpg',js:PLAY+(HOMERECS?REC:''),desc:'가장 뜨거웠던 하루부터 이름을 잃은 태풍까지. 출처를 밝힌 세계 날씨 백과사전입니다.',
  ld:{'@context':'https://schema.org','@type':'WebSite','@id':site+'/#site',name:'날씨위키',alternateName:'Weather WIKI',description:'출처를 밝힌 세계 날씨 백과사전',url:site+'/',inLanguage:'ko'},
  body:`
-<section class="top0 lv">${heroes}<div class="wrap"><div class="gt"><h1><span>그날 하늘에서는</span> <span>무슨 일이 있었을까요</span></h1><p>가장 뜨거웠던 하루부터 이름을 잃은 태풍까지. 이야기로 읽고 출처로 확인하는 세계 날씨 백과사전입니다.</p>
+<section class="top0 lv">${heroes}<div class="wrap"><div class="gt">${copy}
 <a class="sbox" href="${L('docs')}" data-find>${I.q}<span>문서 ${ALL.length}개에서 찾기</span></a>
 <p class="try">${TRY.filter(([s])=>has(s)).map(([s,t])=>`<a href="${L(s)}">${esc(t)}</a>`).join('')}<a href="${L(T0.slug)}" data-random>${I.dice}아무 문서</a></p></div></div>${PAUSE}</section>
 ${simBand}
@@ -168,12 +179,12 @@ ${mine}
 <div class="mb">${mapKr}${byRegion}</div></div></section>
 ${HOMESKY?skyb:''}
 ${years}
-<section class="blk idx"><div class="wrap"><div class="head"><h2 class="hi">${ico('grid')}갈래로 찾기</h2></div>${byCat}</div></section>`});
+<section class="blk idx"><div class="wrap"><div class="head"><h2 class="hi">${ico('grid')}갈래로 찾기</h2></div>${byCat}${life}</div></section>`});
 // ── 갈래: 나누는 법 넷(갈래 · 장르와 작품 · 지역 · 태그)을 한 쪽에 모은다
 pages.topics=page({here:'topics',url:'topics',title:'갈래로 찾기 | 날씨위키',og:'world-og.jpg',desc:`날씨위키의 문서 ${ALL.length}개를 갈래, 장르, 지역, 태그로 나누어 보여 줍니다.`,
- body:`<section class="blk idx tpc"><div class="wrap"><div class="head"><h1>갈래로 찾기</h1><p>칸이 클수록 글이 많습니다. 누르면 그 갈래의 글이 모입니다.</p></div>${byCat}<p class="all0"><a class="btn line" href="${L('docs')}">${ico('doc')}문서 ${ALL.length}개 모두 보기</a></p></div></section>
+ body:`<section class="blk idx tpc"><div class="wrap"><div class="head"><h1>갈래로 찾기</h1><p>글이 많은 갈래부터 적었습니다. 제목을 누르면 그 갈래의 글이 모입니다.</p></div>${catTable(Object.entries(CATS).map(([k,v])=>({t:v,i:CATICO[k],n:CATNOTE[k],h:docsUrl('c='+k),d:ALL.filter(d=>d.cat===k)})),'갈래별 문서',lifeRows)}<p class="all0"><a class="btn line" href="${L('docs')}">${ico('doc')}문서 ${ALL.length}개 모두 보기</a></p></div></section>
 ${shelf}
-<section class="blk maps"><div class="wrap"><div class="head"><h2 class="hi">${ico('pin')}지역으로 찾기</h2><p><a class="wl" href="${HOME}#map">지도에서 찾기</a></p></div>${treemap(Object.entries(REGIONS).map(([k,v])=>({t:v,h:docsUrl('r='+k),d:ALL.filter(d=>d.region===k)})),[1120,380],[350,640],'지역별 문서')}</div></section>
+<section class="blk maps"><div class="wrap"><div class="head"><h2 class="hi">${ico('pin')}지역으로 찾기</h2><p><a class="wl" href="${HOME}#map">지도에서 찾기</a></p></div>${catTable(Object.entries(REGIONS).map(([k,v])=>({t:v,h:docsUrl('r='+k),d:ALL.filter(d=>d.region===k)})),'지역별 문서')}</div></section>
 <section class="blk"><div class="wrap"><div class="head"><h2 class="hi">${ico('list')}태그로 찾기</h2><p>종류별로 모았습니다. 누르면 그 태그가 달린 글이 모입니다.</p></div>${tagMap}</div></section>`});
 // ── 기록
 const recs=[['세계',WORLD],['한국',KOREA]].flatMap(([scope,l])=>l.filter(r=>has(r.slug)).map(r=>({scope,...r,d:docs.get(r.slug)})));

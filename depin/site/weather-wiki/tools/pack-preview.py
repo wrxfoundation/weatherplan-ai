@@ -5,7 +5,7 @@
 - 글 표지와 그 밖의 두 벌 그림(-1600 · -800)은 1280 한 장(img/<이름>.webp)만 둔다.
 - 예측게임 문제 그림(gq-*)은 열 장씩 세로로 이어 img/gqs-<번호>.webp 로 묶고, object-position 으로 제 칸만 보인다.
 - 한두 쪽에서만 쓰는 그림(견주기 cmp-*, 설명 영상의 첫 장면 fig-*, 게임 구름)은 그 쪽 HTML 안에 넣는다.
-- 영상의 작은 벌(-s)을 빼고, 도시별 태어난 날 자료를 birth/all.js 로 잇고, 한 쪽에서만 쓰는 스크립트와 CSS 는 그 쪽 안에 넣는다.
+- 영상의 작은 벌(-s)을 빼고, 도시별 태어난 날 자료를 birth/all.js 로 잇고, 한 쪽에서만 쓰는 스크립트와 CSS 는 그 쪽 안에 넣는다(newpages.css 는 두 쪽 모두에).
 - 프리텐다드는 조각 대신 공식 배포판의 통짜 글꼴 하나를 쓴다(pretendard 꾸러미의 dist/web/variable/woff2). 크기는 2MB.
 - 배포 묶음(www/)에는 쓰지 않는다. `node build.mjs --html` 을 다시 돌리면 처음으로 돌아간다.
 Pillow 가 있어야 한다.
@@ -102,12 +102,13 @@ if m.count(k)!=1:sys.exit('my.js 에서 도시 자료를 부르는 자리를 찾
 wr(m.replace(k,"'birth/all.js'"),'my.js')
 pg={f:rd(f) for f in os.listdir(out) if f.endswith('.html')};o0=dict(pg)
 for f in pg:pg[f]=re.sub(r'video/([a-z0-9@-]+?)-s\.mp4',r'video/\1.mp4',pg[f])
-for j in('my.js','memory.js','game.js','rec.js','game.css'):
+for j in('my.js','memory.js','game.js','rec.js','tybirth.js','tybirth-data.js','industry.js','laws.js','indoor.js','money.js','game.css','industry.css','laws.css','indoor.css','money.css','newpages.css'):
     t=f'<script src="{j}"></script>' if j.endswith('.js') else f'<link rel="stylesheet" href="{j}">';by=[f for f in pg if t in pg[f]]
-    if len(by)!=1:continue
+    if len(by)!=1 and not(by and j=='newpages.css'):continue
     c=rd(j)
     if '</script' in c or '</style' in c:continue
-    pg[by[0]]=pg[by[0]].replace(t,'<script>'+c+'</script>' if j.endswith('.js') else '<style>'+c+'</style>');os.remove(os.path.join(out,j))
+    for f in by:pg[f]=pg[f].replace(t,'<script>'+c+'</script>' if j.endswith('.js') else '<style>'+c+'</style>')
+    os.remove(os.path.join(out,j))
 for f in pg:
     if pg[f]!=o0[f]:wr(pg[f],f)
 
