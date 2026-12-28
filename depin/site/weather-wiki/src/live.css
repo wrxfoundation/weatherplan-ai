@@ -11,6 +11,8 @@
 .lv-p{display:block;width:100%;height:auto;aspect-ratio:3/2;mix-blend-mode:multiply}
 :root[data-theme="dark"] .lv-p{mix-blend-mode:normal;filter:brightness(.88)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lv-p{mix-blend-mode:normal;filter:brightness(.88)}}
+.lvh .lv-re{min-height:0;margin:-12px 0 -12px 8px;padding:12px 4px}
+.lv-m{position:relative;aspect-ratio:640/424}.lv-m img,.lv-m canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.lv-m.go img{opacity:0}
 .lv-no [data-out],.lv-no.lv-v [data-out]{font-size:17px;color:var(--ink-3);letter-spacing:0}.lv-no small:not([data-lvat]){display:none}
 .lv-no .lv-v small{display:none}
 /* 비유 한 줄: 숫자 다음으로 먼저 읽히게 본문보다 조금 크고 진하게 */

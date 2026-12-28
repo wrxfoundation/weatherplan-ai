@@ -69,9 +69,12 @@ const windV=`<p class="lv-v" data-lvget="wind" aria-live="off">${wait}<small>km/
 const EST='<span class="lv-t">추정</span>',GOT='<span class="lv-t on">받아 온 값</span>';
 const NOJS='<noscript><style>[data-lvget] small,[data-lvneedle]{display:none}.lv-v b[data-out]{font-size:0!important}.lv-v b[data-out]::after{content:"자바스크립트를 켜면 받아 옵니다";font-size:15px;color:var(--ink-3)}</style></noscript>';
 // ── 첫 화면 조각
+// 첫 화면의 되풀이 영상: src/live-loop/<이름>.mp4(위 절반은 색, 아래 절반은 비치는 정도)와 멈춘 그림 <이름>.webp. 얹는 일은 live.js
+const LOOP={bolt:'먹구름 아래로 번개가 친다',rain:'구름 왼쪽에서는 비가, 오른쪽에서는 눈이 내린다',glac:'빙하 덩어리 아래로 녹은 물이 떨어진다',wind:'해에서 나온 빛줄기가 지구를 비켜 흐른다'};
+const loop=k=>`<div class="lv-m" data-lvloop="live-loop/${k}.mp4"><img src="live-loop/${k}.webp" alt="${LOOP[k]}" width="640" height="424" loading="lazy" decoding="async"></div>`;
 export function liveHome({L,ico}){
- const cell=(i,t,k,v,s,tag)=>`<div class="lv-c">${pic(k)}<h3>${ico(i)}${t}</h3>${v}<p class="lv-s">${tag} ${s}</p></div>`;
- return`<section class="blk lvh" id="live"><div class="wrap"><div class="head"><h2 class="hi">${ico('clock')}지금 이 순간의 날씨</h2><p>평균 속도로 셈한 오늘의 추정 셋과 방금 받아 온 값 하나입니다. <a href="${L('live')}">라이브 날씨 모두 보기</a></p></div><div class="lv-g4">
+ const cell=(i,t,k,v,s,tag)=>`<div class="lv-c">${loop(k)}<h3>${ico(i)}${t}</h3>${v}<p class="lv-s">${tag} ${s}</p></div>`;
+ return`<section class="blk lvh" id="live"><div class="wrap"><div class="head"><h2 class="hi">${ico('clock')}지금 이 순간의 날씨</h2><p>추정 셋과 방금 받아 온 값 하나입니다. <a href="${L('live')}">라이브 날씨 모두 보기</a> <button type="button" class="lv-re" data-lvstop hidden>그림 멈추기</button></p></div><div class="lv-g4">
 ${cell('bolt','오늘 친 번개','bolt',num('bolt'),'맥박 한 번에 서른 번쯤',EST)}
 ${cell('rain','오늘 내린 비와 눈','rain',num('rain'),`${nf(SOY/sec('rain')/60)}분에 소양호 하나`,EST)}
 ${cell('cold','오늘 녹아 없어진 빙하','glac',num('glac'),`나흘에 소양호 하나`,EST)}

@@ -48,12 +48,34 @@ var JOB={
 var got={},busy={};
 function run(k,id,force){var key=k+(id||''),J=JOB[k];if(busy[key]||(!force&&got[key]&&Date.now()-got[key]<J[0]*6e4))return;busy[key]=1;
  var boxes=$$('[data-lvget="'+k+'"]').filter(function(b){return!id||b.dataset.id===id});
- J[1](boxes[0]).then(function(r){got[key]=Date.now();boxes.forEach(function(b){b.classList.remove('lv-no');put($('[data-out]',b),r.v);J[2](r,b)});at(k,boxes,r.at)},function(){
+ J[1](boxes[0]).then(function(r){got[key]=Date.now();boxes.forEach(function(b){b.classList.remove('lv-no');tag(b,1);put($('[data-out]',b),r.v);J[2](r,b)});at(k,boxes,r.at)},function(){
   // 먼저 받아 둔 값이 있으면 그대로 두고, 없으면 못 받았다고 적는다
-  if(got[key])return;boxes.forEach(function(b){b.classList.add('lv-no');put($('[data-out]',b),'받지 못했습니다')});at(k,boxes,'잠시 뒤에 다시 받아 봅니다')}).finally(function(){busy[key]=0})}
+  if(got[key])return;boxes.forEach(function(b){if(k==='wind'&&b.closest('.lvh'))return usual(b);b.classList.add('lv-no');put($('[data-out]',b),'받지 못했습니다')});at(k,boxes,boxes[0].closest('.lvh')?'지금 값은 받지 못했습니다':'잠시 뒤에 다시 받아 봅니다')}).finally(function(){busy[key]=0})}
+// 첫 화면의 태양풍은 못 받았을 때 빈자리 대신 흔한 속도를 보여 주고, 지금 값이 아니라고 적는다
+function tag(b,on){var t=b.closest('.lvh')&&$('.lv-t',b.parentNode);if(t&&b.dataset.lvget==='wind'){t.classList.toggle('on',!!on);put(t,on?'받아 온 값':'흔한 값')}}
+function usual(b){put($('[data-out]',b),'400쯤');tag(b,0)}
 function at(k,boxes,t){$$('[data-lvat="'+k+'"]').forEach(function(e){if(k!=='t'||boxes.some(function(b){return b.contains(e)}))put(e,t)})}
 function fetchIn(p,force){var l=$$('[data-lvget]',p);l.forEach(function(b){run(b.dataset.lvget,b.dataset.id,force)})}
 function again(force){(seen.length?seen:[]).forEach(function(p){fetchIn(p,force)})}
 setInterval(function(){if(!document.hidden)again(0)},60000);
+// ── 첫 화면의 되풀이 영상. 위 절반의 색에 아래 절반의 비침을 입혀 바탕 없이 그린다. 보일 때만 틀고, 움직임 줄이기 · 데이터 아끼기 · 전자책 화면에서는 멈춘 그림 그대로 둔다
+(function(){var M=$$('[data-lvloop]'),sb=$('[data-lvstop]');if(!M.length||calm||!('IntersectionObserver'in window)||(navigator.connection&&navigator.connection.saveData))return;
+ var W=640,H=424,gc=document.createElement('canvas'),g=gc.getContext('webgl',{alpha:true,premultipliedAlpha:true,preserveDrawingBuffer:true});if(!g)return;gc.width=W;gc.height=H;g.viewport(0,0,W,H);
+ var P=g.createProgram();[[g.VERTEX_SHADER,'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'],[g.FRAGMENT_SHADER,'precision mediump float;varying vec2 u;uniform sampler2D t;void main(){float a=smoothstep(.015,.985,texture2D(t,vec2(u.x,.502+u.y*.496)).r);vec3 c=texture2D(t,vec2(u.x,.002+u.y*.496)).rgb;gl_FragColor=vec4(min(c,vec3(a)),a);}']].forEach(function(x){var s=g.createShader(x[0]);g.shaderSource(s,x[1]);g.compileShader(s);g.attachShader(P,s)});
+ g.bindAttribLocation(P,0,'p');g.linkProgram(P);if(!g.getProgramParameter(P,g.LINK_STATUS))return;g.useProgram(P);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
+ g.bindTexture(g.TEXTURE_2D,g.createTexture());[g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T].forEach(function(w){g.texParameteri(g.TEXTURE_2D,w,g.CLAMP_TO_EDGE)});g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);
+ var stop=false,raf=0;try{stop=localStorage.getItem('ww-lvstop')==='1'}catch(e){}
+ var L=M.map(function(m){return{m:m,on:false,t:-1}});
+ function start(o){if(!o.v){var v=o.v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';v.src=o.m.dataset.lvloop;o.c=document.createElement('canvas');o.c.width=W;o.c.height=H;o.c.setAttribute('aria-hidden','true');o.x=o.c.getContext('2d')}
+  var p=o.v.play();if(p)p.then(wakeUp,function(){})}
+ function wakeUp(){if(!raf)raf=requestAnimationFrame(tick)}
+ function sync(){L.forEach(function(o){if(o.on&&!stop&&!document.hidden)start(o);else if(o.v)o.v.pause()})}
+ function tick(){raf=0;var live=0;L.forEach(function(o){var v=o.v;if(!v||v.paused)return;live=1;if(v.readyState<2||v.currentTime===o.t)return;o.t=v.currentTime;
+   g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,v);g.drawArrays(g.TRIANGLES,0,3);o.x.clearRect(0,0,W,H);o.x.drawImage(gc,0,0);if(!o.c.parentNode){o.m.appendChild(o.c);o.m.classList.add('go')}});
+  if(live)wakeUp()}
+ var io=new IntersectionObserver(function(l){l.forEach(function(x){L.forEach(function(o){if(o.m===x.target)o.on=x.isIntersecting})});sync()},{rootMargin:'60px'});M.forEach(function(m){io.observe(m)});
+ document.addEventListener('visibilitychange',sync);
+ if(sb){var lab=function(){put(sb,stop?'그림 움직이기':'그림 멈추기')};lab();sb.hidden=false;sb.addEventListener('click',function(){stop=!stop;try{localStorage.setItem('ww-lvstop',stop?'1':'0')}catch(e){}lab();sync()})}
+})();
 var re=$('[data-lvre]');if(re){re.hidden=false;re.addEventListener('click',function(){$$('.lvp .lv-got,.lvp .lv-blk').forEach(function(p){fetchIn(p,1)})})}
 })();
