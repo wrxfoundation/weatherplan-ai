@@ -66,7 +66,7 @@ export default {
 * 기압을 재는 [[barometer|기압계]]는 산에서 두 가지 일을 한다. 날씨를 미리 알려 주고, 지금 얼마나 높이 올라왔는지도 알려 준다.
 * 1959년 우랄산맥에서 사라진 [[dyatlov-1959|댜틀로프 일행]]의 사건도 60년 뒤에 눈과 바람을 다시 계산하며 새 설명을 얻었다.
 `,
-  tail: ['기압이 떨어지면 산 위에서는 숨이 가빠집니다. 그럼 아래에 사는 우리는 어떨까요. 비가 오려나, 무릎이 쑤시네. 2,400년 전부터 사람들이 믿어 온 이 말을, 만 명이 넘는 사람이 휴대폰으로 확인해 보기로 했습니다.', 'arthritis-weather'],
+  tail: ['기압이 떨어지면 산 위에서는 숨이 가빠집니다. 그럼 아래에 사는 우리는 어떨까요. 비가 오려나, 무릎이 쑤시네. 2,400년 전부터 사람들이 믿어 온 이 말을, 만 명이 넘는 사람이 휴대폰으로 확인해 보기로 했습니다.', 'pain-weather-uk-2019'],
   src: [
     ['유레칼러트(와일리): Did extreme weather cause their disappearance?', 'https://www.eurekalert.org/news-releases/647815'],
     ['라이브 사이언스: Mysterious 1924 Everest Deaths Linked to Storm', 'https://www.livescience.com/8465-mysterious-1924-everest-deaths-linked-storm.html'],
