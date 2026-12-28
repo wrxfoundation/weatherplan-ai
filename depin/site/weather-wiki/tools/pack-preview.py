@@ -102,7 +102,7 @@ if m.count(k)!=1:sys.exit('my.js 에서 도시 자료를 부르는 자리를 찾
 wr(m.replace(k,"'birth/all.js'"),'my.js')
 pg={f:rd(f) for f in os.listdir(out) if f.endswith('.html')};o0=dict(pg)
 for f in pg:pg[f]=re.sub(r'video/([a-z0-9@-]+?)-s\.mp4',r'video/\1.mp4',pg[f])
-for j in('my.js','memory.js','game.js','rec.js','tybirth.js','tybirth-data.js','game.css','newpages.css'):
+for j in('my.js','memory.js','game.js','rec.js','tybirth.js','tybirth-data.js','industry.js','laws.js','indoor.js','game.css','industry.css','laws.css','indoor.css','newpages.css'):
     t=f'<script src="{j}"></script>' if j.endswith('.js') else f'<link rel="stylesheet" href="{j}">';by=[f for f in pg if t in pg[f]]
     if len(by)!=1 and not(by and j=='newpages.css'):continue
     c=rd(j)
