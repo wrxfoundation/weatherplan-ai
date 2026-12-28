@@ -279,6 +279,7 @@ pages.memory=page({here:'memory',url:'memory',no:1,title:'날씨의 기억 | 날
 <section class="mal"><h2>지도에 있는 기억</h2><div id="mml"></div></section></div></div>`})}
 const GAME=game({L,ico,esc,docs});pages.game=page(GAME);
 const TY=tybirth({L,esc,docs,LAND:land});pages['birthday-typhoon']=page(TY);pages.lab=page(labPage({L,ico,esc,docs,js:PLAY}));
+pages.industry=page(industry({L,ico,esc,docs,has:f=>fs.existsSync(path.join(S,f))}));
 pages.about=page({url:'about',here:'about',title:'만드는 방법 | 날씨위키',og:'world-og.jpg',desc:'날씨위키의 글과 그림을 만드는 방법, 출처를 다루는 원칙입니다.',
  body:`<div class="wrap"><div class="doc tx"><h1>만드는 방법</h1>
 <p>날씨위키는 세계의 날씨를 이야기로 풀어 쓴 백과사전입니다. 문서마다 목차와 각주를 달고, 확인한 날을 적습니다.</p>
@@ -299,6 +300,7 @@ for(const f of fs.readdirSync(path.join(S,'img')))if(use.has(f.replace(/(-(1600|
 // 보기 설정(ease)과 휴대폰 읽기(read-m)는 따로 받지 않게 style.css 와 app.js 뒤에 이어 붙인다
 for(const[f,...g]of[['style.css','figv.css','ease.css','read-m.css'],['app.js','ease.js','figv.js']])fs.writeFileSync(path.join(OUT,f),[f,...g].map(x=>fs.readFileSync(path.join(S,x),'utf8')).join('\n'));
 for(const f of['my.js','play.js','rec.js','memory.js','game.js','game.css','tybirth.js','tybirth-data.js','newpages.css','icon.svg'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));
+for(const f of['industry.js','industry.css','img/industry-1600.webp','img/industry-800.webp','img/industry-og.jpg'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));
 // 재난 체험: 폴더째 복사하고, 주소 끝에 / 가 없어도 열리게 base 만 맞춘다
 fs.cpSync(path.join(S,'sim'),path.join(OUT,'sim'),{recursive:true});
 {const f=path.join(OUT,'sim/index.html');let h=fs.readFileSync(f,'utf8');const n=h.length;h=HTML?h.replace("docs:'../'","docs:'../',ext:'.html'").replace('class="logo" href="../"','class="logo" href="../index.html"'):h.replace('<base href="./">','<base href="/sim/">').replace('</head>',`<link rel="canonical" href="${site}/sim"><meta name="robots" content="max-image-preview:large"><meta property="og:type" content="website"><meta property="og:site_name" content="${NAME}"><meta property="og:title" content="재난 체험 | ${NAME}"><meta property="og:description" content="바닷가 도시에 태풍, 쓰나미, 산불 같은 날씨 재난을 일으켜 봅니다."><meta property="og:url" content="${site}/sim"><meta property="og:image" content="${site}/img/sim-og.jpg"><meta name="twitter:card" content="summary_large_image">\n${COUNT}</head>`);if(h.length===n)fail('sim/index.html 의 이음 자리가 바뀌었다');fs.writeFileSync(f,h)}
@@ -318,7 +320,7 @@ for(const f of['pretendard','hahmlet'])for(const b of fs.readFileSync(path.join(
 fs.writeFileSync(path.join(OUT,'fonts.css'),css);if(HTML)fs.writeFileSync(path.join(OUT,'fonts-h.css'),cssH);
 for(const f of['pretendard','hahmlet'])fs.copyFileSync(path.join(S,'fonts',f,'LICENSE.txt'),path.join(OUT,'fonts',`LICENSE-${f}.txt`));
 if(!HTML){
- fs.writeFileSync(path.join(OUT,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['','topics','records','docs','calendar','my','birthday-typhoon','game','sim','lab','numbers',...ALL.map(d=>d.slug),'about'].map(u=>`<url><loc>${site}/${u}</loc><lastmod>${docs.get(u)?.checked||CHECKED}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+ fs.writeFileSync(path.join(OUT,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['','topics','records','docs','calendar','my','birthday-typhoon','game','sim','lab','industry','laws','indoor','numbers',...ALL.map(d=>d.slug),'about'].map(u=>`<url><loc>${site}/${u}</loc><lastmod>${docs.get(u)?.checked||CHECKED}</lastmod></url>`).join('\n')}\n</urlset>\n`);
  fs.writeFileSync(path.join(OUT,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
  fs.writeFileSync(path.join(OUT,'rss.xml'),rss({all:ALL,first:FIRST,site,name:NAME,cats:CATS}));
  {const k=keyFile(process.env.INDEXNOW_KEY);if(k)fs.writeFileSync(path.join(OUT,k[0]),k[1])}
