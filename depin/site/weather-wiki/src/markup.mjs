@@ -5,12 +5,13 @@ import{cmp,lab}from'./play.mjs';
 // 막대는 색면 대신 가는 눈금으로 채운다. 금 하나가 뜻하는 값(step)은 가장 긴 막대에 금이 from~from*1.5개 들도록 고른다
 // 세운 막대는 금 사이가 3px, 눕힌 막대는 너비에 따라 달라진다(열 금마다 길게). 색을 살리는 것은 하나뿐(덧말이 하나에만 붙었으면 그것, 아니면 가장 큰 값)
 export const step=(mx,from)=>{if(!(mx>0))return 1;const e=10**Math.floor(Math.log10(mx/from));let r=e;for(const k of[1,1.5,2,2.5,3,4,5,6,8,10])if(mx/(k*e)>=from)r=k*e;return+r.toPrecision(3)};
-const SV=50,SH=110;
-export const barRows=l=>{const mx=Math.max(...l.map(x=>x.v)),nt=l.filter(x=>x.n),hot=nt.length===1?nt[0]:l.reduce((a,b)=>b.v>a.v?b:a),N=(mx/step(mx,SV)).toFixed(2),h=step(mx,SH);
- return l.map(x=>{const t=x.href?'a':'div';return`<${t}${x.href?` href="${x.href}"`:''} class="br${x===hot?' hot':''}" style="--v:${(x.v/mx).toFixed(4)};--N:${N};--p:${x.v?(h/x.v*100).toFixed(3):100}%"><span class="bk">${x.k}</span><span class="bt"><i></i></span><span class="bv">${x.t}</span>${x.n?`<small class="bn">${x.n}</small>`:''}</${t}>`}).join('')};
+// 세로 막대 · 가로 막대(고밀도 화면) · 가로 막대(보통 화면)의 가장 긴 막대에 들어가는 금의 최소 수
+const SV=100,SH=170,SL=110;
+export const barRows=l=>{const mx=Math.max(...l.map(x=>x.v)),nt=l.filter(x=>x.n),hot=nt.length===1?nt[0]:l.reduce((a,b)=>b.v>a.v?b:a),q=f=>(mx/step(mx,f)).toFixed(2),N=`--N:${q(SV)};--H:${q(SH)};--L:${q(SL)}`;
+ return l.map(x=>{const t=x.href?'a':'div';return`<${t}${x.href?` href="${x.href}"`:''} class="br${x===hot?' hot':''}" style="--v:${(x.v/mx).toFixed(4)};${N}"><span class="bk">${x.k}</span><span class="bt"><i></i></span><span class="bv">${x.t}</span>${x.n?`<small class="bn">${x.n}</small>`:''}</${t}>`}).join('')};
 // 「한 금 2mm」. 세는 값(정수)인데 금이 1보다 잘면 뜻이 없으니 적지 않는다
 const grain=(r,unit,up)=>{const v=r.map(x=>x[1]),mx=Math.max(...v),ok=s=>s>=1||v.some(x=>x%1),o=(s,c)=>ok(s)?`<span class="${c}">한 금 ${esc(withUnit(s,unit))}</span>`:'';
- const h=up===' vb vs'?'':o(step(mx,SH),'gh'),u=up?o(step(mx,SV),'gv'):'';return h||u?` <small class="gu">${u}${h}</small>`:''};
+ const h=up===' vb vs'?'':o(step(mx,SH),'gh')+o(step(mx,SL),'gl'),u=up?o(step(mx,SV),'gv'):'';return h||u?` <small class="gu">${u}${h}</small>`:''};
 // 이름과 값이 짧으면 세운 막대(vb). 휴대폰에서도 들어갈 만큼 짧으면 그대로 세우고(vs), 아니면 눕힌다
 // 「초속 m」처럼 값이 사이에 드는 단위는 「초속 80m」로 적는다
 export const withUnit=(v,u)=>{const m=/^([초분시]속) (.+)$/.exec(u),n=v.toLocaleString('ko-KR');return m?m[1]+' '+n+m[2]:n+u};
