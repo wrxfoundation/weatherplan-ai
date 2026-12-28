@@ -180,7 +180,7 @@ ${years}
 <section class="blk idx"><div class="wrap"><div class="head"><h2 class="hi">${ico('grid')}갈래로 찾기</h2></div>${byCat}${life}</div></section>`});
 // ── 갈래: 나누는 법 넷(갈래 · 장르와 작품 · 지역 · 태그)을 한 쪽에 모은다
 pages.topics=page({here:'topics',url:'topics',title:'갈래로 찾기 | 날씨위키',og:'world-og.jpg',desc:`날씨위키의 문서 ${ALL.length}개를 갈래, 장르, 지역, 태그로 나누어 보여 줍니다.`,
- body:`<section class="blk idx tpc"><div class="wrap"><div class="head"><h1>갈래로 찾기</h1><p>글이 많은 갈래부터 적었습니다. 제목을 누르면 그 갈래의 글이 모입니다.</p></div>${catTable(Object.entries(CATS).map(([k,v])=>({t:v,i:CATICO[k],n:CATNOTE[k],h:docsUrl('c='+k),d:ALL.filter(d=>d.cat===k)})),'갈래별 문서',lifeRows)}<p class="all0"><a class="btn line" href="${L('docs')}">${ico('doc')}문서 ${ALL.length}개 모두 보기</a></p></div></section>
+ body:`<section class="blk idx tpc"><div class="wrap"><div class="head"><h1>갈래로 찾기</h1><p>글이 많은 갈래부터 적었습니다. 제목을 누르면 그 갈래의 글이 모입니다.</p></div>${catTable(Object.entries(CATS).map(([k,v])=>({t:v,i:CATICO[k],n:CATNOTE[k],h:docsUrl('c='+k),d:ALL.filter(d=>d.cat===k)})),'갈래별 문서',lifeRows)}<p class="all0"><a class="btn line" href="${L('docs')}">${ico('doc')}문서 ${ALL.length}개 모두 보기</a>${fs.existsSync(path.join(S,'ask.mjs'))?` <a class="btn line" href="${L('ask')}">${ico('talk')}자주 묻는 것</a>`:''}</p></div></section>
 ${shelf}
 <section class="blk maps"><div class="wrap"><div class="head"><h2 class="hi">${ico('pin')}지역으로 찾기</h2><p><a class="wl" href="${HOME}#map">지도에서 찾기</a></p></div>${catTable(Object.entries(REGIONS).map(([k,v])=>({t:v,h:docsUrl('r='+k),d:ALL.filter(d=>d.region===k)})),'지역별 문서')}</div></section>
 <section class="blk"><div class="wrap"><div class="head"><h2 class="hi">${ico('list')}태그로 찾기</h2><p>종류별로 모았습니다. 누르면 그 태그가 달린 글이 모입니다.</p></div>${tagMap}</div></section>`});
