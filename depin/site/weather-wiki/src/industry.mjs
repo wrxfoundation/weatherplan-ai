@@ -80,6 +80,8 @@ const REST=[ // 비 · 눈 · 안개 · 번개: 값이 몇 개뿐이라 표로 �
  ['bolt','번개',[['약 19km 안','미국의 유인 로켓은 30분을 기다린다','nasa']]]];
 // id 는 다른 쪽에서 industry#build 처럼 부른다(법령 쪽과 맞춤). sp: in 실내 · out 실외 · both 안팎(src/space.mjs 와 같은 뜻)
 const SP={in:'실내',out:'실외',both:'안팎'};
+// 법령 쪽(src/laws.mjs)이 있을 때만 칸에 붙는 연결: 산업 id → [laws 의 앵커, 보일 말]
+const LAWTO={build:[['kr-steel','철골작업 규칙'],['kr-crane','타워크레인 규칙'],['kr-heat-rest','더위 휴식 규칙']],road:[['kr-road','비와 안개의 감속 규칙']],sea:[['kr-ship','여객선이 묶이는 값']],inside:[['kr-aircon','냉난방 온도 규칙']],biz:[['kr-business','기상사업 등록']]};
 export const WORK=[
  {id:'power',nm:'전기',ic:'bolt',sp:'both',see:'기온, 구름, 바람',h:'구름 한 장이 전기를 부른다',p:['날씨가 하루 치 전기를 정합니다. 2018년 여름 신문은 기온이 1도 달라질 때 전력수요가 예년에는 70만~80만kW, 그즈음에는 150만~200만kW까지 움직인다고 전했습니다.{p18}','요즘은 구름도 봅니다. 태양광으로 버티던 건물과 공장이 흐린 날에는 전력망의 전기를 쓰기 때문입니다.{p26} 2026년 여름 전기를 가장 많이 쓴 때는 8월 7일 저녁 7시, 95.3GW였습니다.{p26b}'],doc:['summer-1994','heatwave-2018'],game:[['peak','무더운 하루의 차례'],['solar','태양광이 가장 많이 나는 달'],['wind','바람이 두 배면 전기는']]},
  {id:'build',nm:'건설',ic:'gear',sp:'out',see:'바람, 비, 눈, 기온',h:'가랑비에도 멈추는 일',p:['철골을 짜는 일은 바람 초속 10m, 비 시간당 1mm, 눈 시간당 1cm 가운데 하나만 닿아도 멈춰야 합니다.{osh}','콘크리트는 굳는 동안의 날씨를 탑니다. 비 오는 날은 붓지 않는 것이 원칙이고, 추운 날에는 모자랄 강도를 미리 더해 배합합니다.{conc}'],doc:['beaufort-scale','typhoon-maemi-2003'],game:[['heat','더위와 일터']]},
@@ -109,13 +111,13 @@ export function industry({L,ico,esc,docs,has}){
 <div class="idr">${GATES.map((g,n)=>`<div data-l="${g.id}"><h3>${g.nm}</h3><ol>${rows(g)}</ol></div>`).join('')}</div></div>
 <p class="fine">값마다 재는 법이 다릅니다. 순간풍속은 잠깐의 가장 센 바람이고, 풍속은 보통 10분 평균이라 같은 날에도 순간풍속이 더 큽니다. 체감온도, 레일, 바닷물의 온도도 기온과 다릅니다. 여기서는 숫자의 크기만 나란히 놓았습니다. 현장에서는 이 표가 아니라 지금의 규정과 특보를 따르세요.</p>
 <div class="idx">${REST.map(([i,n,l])=>`<div><h3>${ico(i)}${n}</h3><dl>${l.map(([v,t,s])=>`<div><dt>${esc(v)}</dt><dd>${esc(t)}${ref(s)}</dd></div>`).join('')}</dl></div>`).join('')}</div></section>`;
- const laws=has('laws.mjs'),card=w=>{for(const[g]of w.game)if(!GAMES.has(g))throw Error('industry: 없는 게임 문제 '+g);
-  const go=[...w.doc.filter(s=>docs.has(s)).map(s=>[L(s),docs.get(s).title,'doc']),...w.game.map(([g,t])=>[L('game')+'#'+g,t,'bars'])];
-  return`<article id="${w.id}" data-p="${w.sp}"><header>${ico(w.ic)}<h3>${esc(w.nm)}</h3><span>${SP[w.sp]}</span></header><p class="h">${esc(w.h)}</p>${w.p.map(t=>`<p>${tx(t)}</p>`).join('')}<p class="s"><b>보는 날씨</b>${esc(w.see)}</p>${go.length?`<p class="g">${go.map(([u,t,i])=>`<a href="${u}">${ico(i)}${esc(t)}</a>`).join('')}</p>`:''}</article>`};
+ const laws=has('laws.mjs'),lawOf=id=>laws?(LAWTO[id]||[]).map(([a,t])=>[L('laws')+'#'+a,t,'scale']):[],links=go=>go.length?`<p class="g">${go.map(([u,t,i])=>`<a href="${u}">${ico(i)}${esc(t)}</a>`).join('')}</p>`:'',card=w=>{for(const[g]of w.game)if(!GAMES.has(g))throw Error('industry: 없는 게임 문제 '+g);
+  const go=[...w.doc.filter(s=>docs.has(s)).map(s=>[L(s),docs.get(s).title,'doc']),...w.game.map(([g,t])=>[L('game')+'#'+g,t,'bars']),...lawOf(w.id)];
+  return`<article id="${w.id}" data-p="${w.sp}"><header>${ico(w.ic)}<h3>${esc(w.nm)}</h3><span>${SP[w.sp]}</span></header><p class="h">${esc(w.h)}</p>${w.p.map(t=>`<p>${tx(t)}</p>`).join('')}<p class="s"><b>보는 날씨</b>${esc(w.see)}</p>${links(go)}</article>`};
  const cards=WORK.map(card).join('');
  const Y=[['2022년','9,785억 원',9785],['2023년','1조 1,364억 원',11364],['2024년','1조 2,911억 원',12911]];
  const biz=`<article class="idz" id="biz" data-p="both"><header>${ico('cloud')}<h3>기상산업</h3><span>${SP.both}</span></header><p class="h">날씨 자체를 파는 사람들</p><p>관측 장비를 만들고, 예보를 다듬어 팔고, 날씨로 위험을 셈하는 회사들도 있습니다. 2024년 말 우리나라의 기상산업 사업체는 1,527곳, 일하는 사람은 6,619명이었습니다. 매출은 한 해 사이 13.6% 늘었습니다.${ref('year')}</p><p>더 나은 예보의 값은 이 산업 밖에서 더 큽니다. 세계은행과 세계기상기구의 보고서는 지금의 과학으로 닿을 수 있는 만큼 예보가 좋아지면 농업, 에너지, 교통, 건설과 재해 대비에서 한 해 1,600억 달러가 넘는 이익이 생길 수 있다고 셈했습니다.${ref('wmo')}</p>
-<figure><figcaption>기상산업 매출${ref('year')}</figcaption>${Y.map(([k,t,v],i)=>`<div${i===2?' class="on"':''}><span>${k}</span><i style="width:${(v/12911*100).toFixed(1)}%"></i><b>${t}</b></div>`).join('')}</figure></article>`;
+<figure><figcaption>기상산업 매출${ref('year')}</figcaption>${Y.map(([k,t,v],i)=>`<div${i===2?' class="on"':''}><span>${k}</span><i style="width:${(v/12911*100).toFixed(1)}%"></i><b>${t}</b></div>`).join('')}</figure>${links(lawOf('biz'))}</article>`;
  const work=`<section class="idw" id="work"><div class="idh"><div><h2>산업마다 보는 날씨가 다릅니다</h2><p>같은 비를 두고도 누구는 양을, 누구는 시각을, 누구는 온도를 봅니다.${laws?` 규정의 자세한 풀이는 <a href="${L('laws')}">날씨 법령</a>에 있습니다.`:''}</p></div><div class="idf" role="group" aria-label="실내 · 실외로 거르기" hidden>${[['','전체'],['out','실외'],['both','안팎'],['in','실내']].map(([k,t])=>`<button type="button" data-f="${k}" aria-pressed="${!k}">${t}</button>`).join('')}</div></div><div class="ida">${cards}${biz}</div></section>`;
  const unused=Object.keys(SRC).filter(k=>!no.includes(k));if(unused.length)throw Error('industry: 부르지 않은 출처 '+unused.join(' '));
  return{here:'topics',url:'industry',title:'날씨로 일하는 산업 | 날씨위키',og:'industry-og.jpg',js:'<script src="industry.js" defer></script>',desc:'바람이 초속 몇 m면 크레인이 멈추고, 몇 도면 일을 쉬고, 몇 도에서 사과꽃이 죽을까. 열네 산업이 보는 날씨와 기준값을 모았습니다.',
