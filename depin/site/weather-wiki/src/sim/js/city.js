@@ -3,7 +3,7 @@ import{T,C,solid,solidDepth,SKY,SKYU,pick}from'./mat.js';
 import{Forest,TREE}from'./trees.js';
 import{NX,NZ,DX,W,D,cx,cz,ix,iz,height,coast,isRiver,riverX,QUAY,RX,RZ,BRIDGE,LANDX,fbm,clamp,lerp,smooth,rng}from'./world.js';
 import{KIND,TOOLS,FLOOD,roofP,fallP,treeP,poleP,craneP,glassP}from'./rules.js';
-const WALLS=['#f3f1ec','#e9e4d8','#dcd6ca','#cfccc4','#e6dccb','#c9b9a4','#b9aa9a','#d9dcdb'].map(C),APTW=['#f4f3ef','#ece9e1','#e4e7e8','#efe6d8'].map(C),ROOFS=['#ffffff','#8a6b5c','#6f7f8c','#7c8a72','#a08a78','#5c646c'].map(C),SEAL=['#b8452f','#2f6b8f','#c98f2c','#4d7f66','#c9c6bd','#5a6473'].map(C),CARS=['#f2f2f0','#dcdcda','#23272c','#51565c','#8f959a','#8a2f27','#27465f'].map(C);
+const WALLS=['#f3f1ec','#e9e4d8','#dcd6ca','#cfccc4','#e6dccb','#c9b9a4','#b9aa9a','#d9dcdb'].map(C),APTW=['#f4f3ef','#ece9e1','#e4e7e8','#efe6d8'].map(C),ROOFS=['#d3c8c1','#94796c','#7d8890','#808a78','#b09a88','#6a7076'].map(C),SEAL=['#b8452f','#2f6b8f','#c98f2c','#4d7f66','#c9c6bd','#5a6473'].map(C),CARS=['#f2f2f0','#dcdcda','#23272c','#51565c','#8f959a','#8a2f27','#27465f'].map(C);
 const M4=new T.Matrix4(),Q=new T.Quaternion(),EU=new T.Euler(),P3=new T.Vector3(),S3=new T.Vector3();
 class Batch{
  constructor(city,name,cap,shadow=1,fx){this.n=0;this.cap=cap;this.fx=fx;const src=city.models[name],g=new T.BufferGeometry();for(const k in src.attributes)g.setAttribute(k,src.attributes[k]);g.setIndex(src.index);this.box=src.userData.box;const a=k=>{const t=new T.InstancedBufferAttribute(new Float32Array(cap*4),4);t.setUsage(T.DynamicDrawUsage);g.setAttribute(k,t);return t};this.iW=a('iW');this.iR=a('iR');this.iS=a('iS');let mat=city.mat;
@@ -50,7 +50,7 @@ export class City{
  // 건물 하나. i0, j0 는 왼쪽 위 칸
  put(type,i0,j0,rot,R,o={}){const K=KIND[type],odd=rot&1,w=odd?K.d:K.w,d=odd?K.w:K.d;let y=1e9,ym=-1e9;const cells=[];for(let j=j0;j<j0+d;j++)for(let i=i0;i<i0+w;i++){const k=j*NX+i;cells.push(k);y=Math.min(y,this.bed[k]);ym=Math.max(ym,this.bed[k])}
   const x=(i0+w/2)*DX-W/2,z=(j0+d/2)*DX-D/2,big=type==='tank'||type==='crane'||type==='turbine',b={type,K,x,z,y:lerp(y,ym,.35)-.05,ry:rot*Math.PI/2,cells,seed:R(),r2:R(),r3:R(),wall:this.rand(type.startsWith('apt')?APTW:WALLS,R),roof:this.rand(ROOFS,R),power:1,mud:0,burn:0,glass:0,st:0,maxD:0,...o};
-  if(type==='tank'||type==='warehouse'||type==='green')b.wall=WHITE;if(type==='house1')b.roof=this.rand([ROOFS[0],ROOFS[0],ROOFS[4],ROOFS[1],ROOFS[2]],R);if(['hanok','green','house2'].includes(type))b.roof=WHITE;const id=this.blds.push(b);for(const k of cells)this.occ[k]=id;this.B[type].add(b);return b}
+  if(type==='tank'||type==='warehouse'||type==='green')b.wall=WHITE;if(type==='house1')b.roof=this.rand([ROOFS[0],ROOFS[4],ROOFS[4],ROOFS[1],ROOFS[2]],R);if(['hanok','green','house2'].includes(type))b.roof=WHITE;const id=this.blds.push(b);for(const k of cells)this.occ[k]=id;this.B[type].add(b);return b}
  build(){for(const k in this.B)this.B[k].clear();for(const k in this.X)this.X[k].clear();this.forest.cut(this.nWild);for(const f of this.forest.items)if(f.burn||f.lean){f.burn=f.lean=0;f.down=0;this.forest.sync(f)}this.view.fx?.clear();this.blds=[];this.trees=[];this.cars=[];this.boats=[];this.poles=[];this.drift=[];this.bits=[];this.rubs=[];const o=this.occ;o.fill(0);const R=rng(77),B=this.B;
   for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const x=cx(i),z=cz(j),k=j*NX+i,b=this.bed[k];let v=0;if(isRiver(x,z)||b<.8)v=-2;for(const r of RZ)if(Math.abs(z-r)<6.1&&x>LANDX[0]-4&&x<LANDX[1]+4)v=-1;for(const r of RX)if(Math.abs(x-r)<6.1&&z<RZ[0]+6&&z>RZ[4]-7)v=-1;o[k]=v}
   // 구획 채우기

@@ -50,6 +50,6 @@ export class Water{
  // 마른 칸에도 옆 칸의 물 높이를 이어 두면 물가가 매끈하게 그려진다
  surface(){const{b,h,top,land}=this;for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const k=j*NX+i;if(h[k]>(land[k]?.06:.03)){top[k]=b[k]+h[k];continue}
    let s=0,c=0,lo=1e9;for(let y=-1;y<2;y++)for(let x=-1;x<2;x++){const a=i+x,d=j+y;if(a<0||d<0||a>=NX||d>=NZ)continue;const l=d*NX+a;if(h[l]>(land[l]?.06:.03)){const e=b[l]+h[l];s+=e;c++;if(e<lo)lo=e}}
-   top[k]=c?Math.min(s/c,b[k]+.02):b[k]-1.2}}
+   top[k]=c?Math.min(s/c,b[k]+.02):b[k]-(this.block[k]?46.2:1.2)}}
  at(x,z){const i=Math.min(NX-1,Math.max(0,Math.floor(x/DX+NX/2))),j=Math.min(NZ-1,Math.max(0,Math.floor(z/DX+NZ/2)));return j*NX+i}
 }

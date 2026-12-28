@@ -2,7 +2,7 @@
 import{View,loadModels,T}from'./scene.js';import{City,lots}from'./city.js';import{Water}from'./water.js';import{FX}from'./fx.js';import{UI,$}from'./ui.js';import{Sound}from'./audio.js';
 import{NX,NZ,DX,W,D,cx,cz,ix,iz,makeBed,isRiver,riverX,clamp,lerp}from'./world.js';import{HZ,byId}from'./hz/index.js';import{TOOLS,BUDGET}from'./rules.js';
 const Q=new URLSearchParams(location.search),small=matchMedia('(max-width:860px)').matches,low=Q.has('low')||(navigator.hardwareConcurrency||8)<4,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const opt={small,low,dpr:small?1.6:1.75,msaa:low?0:4,shadow:small||low?2048:4096,ground:small?1.7:3,tex:small||low?256:512,aniso:small?2:4,rain:low?2600:small?4200:9000,puffs:low?240:small?420:900,trees:low?1400:small?2300:4600,...(Q.has('dpr')&&{dpr:+Q.get('dpr')})};
+const opt={small,low,dpr:small?1.6:1.75,msaa:low?0:4,shadow:small||low?1536:2560,near:low?1536:small?2048:4096,ao:!low,ground:small?1.7:3,tex:small||low?256:512,aniso:small?2:4,rain:low?2600:small?4200:9000,puffs:low?240:small?420:900,trees:low?1400:small?2300:4600,...(Q.has('dpr')&&{dpr:+Q.get('dpr')})};
 const S={mode:byId[Q.get('m')]?Q.get('m'):'typhoon',tide:0,night:0,o:Object.fromEntries(HZ.map(h=>[h.id,Object.fromEntries(h.opts.map(o=>[o.k,o.def]))]))};const DT=.17,TIDE=1;
 const canvas=$('#c'),snd=new Sound;let view,city,w,fx,bed,river,ui,E=null,tool=null,used=0,prev=null,t=0,last=0,shT=0,undo=[],hold=false,ghost,sheetH=0;const REST={wind:4,dir:[3,-2]};
 const mod=()=>byId[S.mode],fail=(t='이 기기에서는 입체 화면을 열 수 없습니다',m='다른 브라우저나 컴퓨터에서 열어 주세요.')=>{$('#lt').textContent=t;$('#lp').textContent=m;$('#lb').hidden=true};
@@ -17,7 +17,7 @@ const off={x:0,y:0};const offset=now=>{const W0=innerWidth,H0=innerHeight,nar=W0
 
 // ── 준비
 // 진행 막대: 받은 파일의 크기만큼 찬다. 뒤의 한 칸은 도시를 짓는 몫
-let got=0;const say=kb=>{got+=kb;const p=Math.min(.9,got/6300*.9);$('#lb').style.setProperty('--p',Math.max(.03,p));$('#lb').setAttribute('aria-valuenow',Math.round(p*100))};
+let got=0;const say=kb=>{got+=kb;const p=Math.min(.9,got/7340*.9);$('#lb').style.setProperty('--p',Math.max(.03,p));$('#lb').setAttribute('aria-valuenow',Math.round(p*100))};
 async function boot(){
  try{view=new View(canvas,opt)}catch(e){console.error(e);return fail()}
  bed=makeBed();river=bed.map((_,k)=>isRiver(cx(k%NX),cz(k/NX|0))&&bed[k]<20?1:0);const[models]=await Promise.all([loadModels('assets/',say),new Promise(r=>setTimeout(r,20)).then(()=>view.init('assets/',lots,bed,say))]);$('#lp').textContent='집과 나무를 놓는 중. 거의 다 됐습니다';$('#lb').style.setProperty('--p',.97);$('#lb').setAttribute('aria-valuenow',97);await new Promise(r=>setTimeout(r,20));
@@ -77,11 +77,11 @@ function frame(now,force){const dt=force?(typeof force==='number'?force*.0333:.0
  else{if(E?.over){V={...E.V,wind:Math.max(3,(E.V?.wind||0)*.98),at:null,rain:0};E.V=V;if(!E.eased){E.eased=1;view.sky(E.H.after||'over',6)}view.mood({haze:lerp(view.P.haze,1,dt*.5),dim:lerp(view.P.dim,1,dt*.5),sun:lerp(view.P.sun,1,dt*.5)});E.H.rest?.(E,dt);fx.rain.amt.value*=.98;fx.tw.amt.value*=.95;if(fx.tw.amt.value<.02)fx.tm.visible=false;U.ws.value*=.985;w.inc*=.95;w.rain=0;w.sea=lerp(w.sea,S.tide*TIDE,dt*.1)}
   else{U.ws.value=5;U.wind.value.set(3,-2);U.wave.value=lerp(U.wave.value,.25,dt)}
   if(!E||E.H.water!==false){sdt=dt*2;for(let i=0;i<Math.ceil(sdt/DT);i++)w.step(Math.min(DT,sdt/Math.ceil(sdt/DT)));w.post(sdt,0)}}
- U.ft.value+=pd;if(pd>0){const m=city.tick(pd,Math.min(sdt,1.2),t,V);shT-=dt;if(m&&shT<=0){view.shadows();shT=small?.5:.22}const l=Math.hypot(...(V.dir||[0,1]))||1,k=V.wind*.55/l;fx.step(pd,{x:(V.dir?.[0]||0)*k,y:(V.dir?.[1]||0)*k});fx.fallStep(pd,p,view.ctl.target)}
+ U.ft.value+=pd;if(pd>0){const m=city.tick(pd,Math.min(sdt,1.2),t,V);shT-=dt;if(m&&shT<=0){view.shadows(1);shT=small?.5:.22}const l=Math.hypot(...(V.dir||[0,1]))||1,k=V.wind*.55/l;fx.step(pd,{x:(V.dir?.[0]||0)*k,y:(V.dir?.[1]||0)*k});fx.fallStep(pd,p,view.ctl.target)}
  view.skyStep(dt);U.sea.value=w.sea;view.pushWater(w);if(city.boom){snd.boom?.(city.boom);if(E)E.shake=Math.max(E.shake,city.boom*.25);city.boom=0}
  snd.set(V.wind,V.rain||0,V.surf||0,t);let sh=0;if(E&&E.shake>.01&&!calm){sh=E.shake;E.shake*=Math.exp(-dt*4);p.x+=Math.sin(t*61)*sh*.4;p.y+=Math.sin(t*53)*sh*.4}view.cam.updateMatrixWorld();view.render();if(sh){p.x-=Math.sin(t*61)*sh*.4;p.y-=Math.sin(t*53)*sh*.4}}
 let fps=0,fn=0;function loop(now){requestAnimationFrame(loop);if(document.hidden)return;const d=now-last;frame(now);
  // 느린 기기에서는 해상도를 낮춰 움직임을 지킨다
- if(d<200){fps+=d;if(++fn===50){const a=fps/fn;fps=fn=0;if(a>34&&opt.dpr>.75){opt.dpr=Math.max(.75,Math.min(devicePixelRatio,opt.dpr)*.8);size()}}}}
+ if(d<200){fps+=d;if(++fn===50){const a=fps/fn;fps=fn=0;if(a>34&&opt.ao&&opt.dpr<1.3){opt.ao=false;view.comp.uniforms.aoK.value=0}else if(a>34&&opt.dpr>.75){opt.dpr=Math.max(.75,Math.min(devicePixelRatio,opt.dpr)*.8);size()}}}}
 window.__hold=v=>hold=v;
 boot().catch(e=>{console.error(e);fail('불러오지 못했습니다','새로 고침을 눌러 주세요.')});
