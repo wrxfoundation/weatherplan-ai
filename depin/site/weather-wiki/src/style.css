@@ -409,6 +409,11 @@ section.blk{padding-block:clamp(36px,4.6vw,68px)}section.blk.more{padding-bottom
 .gk{position:absolute;left:0;right:0;bottom:-1px;padding:12px 14px 13px;background:var(--pk);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 0 0 .7px var(--rim)}
 .gc b{display:flex;align-items:center;gap:7px;font-size:19px;font-weight:600;line-height:1.4;letter-spacing:-.03em;color:var(--ink)}.gc b .ic{width:1em;height:1em;color:var(--sky)}.gc b small{margin-left:auto;font-size:13.5px;font-weight:400;letter-spacing:0;color:var(--ink-2)}.gn{display:block;font-size:14px;line-height:1.5;color:var(--ink);margin-top:7px;padding-top:6px;border-top:1px solid color-mix(in srgb,currentColor 26%,transparent);min-height:calc(3em + 7px);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.gc{container-type:inline-size}@container (min-width:220px){.gn{min-height:0;white-space:nowrap}}
 .gs{gap:18px}
+/* 황당한 실화는 두 칸을 차지해, 열한 장르가 여섯 칸 두 줄에 꼭 맞는다 */
+.gc.od{grid-column:span 2}.gc.od .pic{aspect-ratio:auto;height:100%}
+@media (min-width:1001px){.gs:not(.wk){grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (min-width:761px) and (max-width:1000px){.gs:not(.wk){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:760px){.gc.od .pic{aspect-ratio:2/1}}
 @media (max-width:1000px){.gs{gap:14px}.gn{display:none}}
 /* 작품 줄: 장르와 따로, 드라마 · 영화 · 소설에서 바로 찾는다. 글이 있는 종류만 나온다 */
 .wks{margin-top:52px}.wks h3{margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:24px;letter-spacing:-.03em}.wks h3 .ic{width:.92em;height:.92em;color:var(--sky)}.gs.wk{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.wk .gc .pic{aspect-ratio:4/3}.wk .gc b{white-space:nowrap}@container (min-width:220px){.wk .gn{display:block;text-overflow:ellipsis}}
