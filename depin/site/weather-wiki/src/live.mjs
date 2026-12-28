@@ -80,9 +80,11 @@ ${cell('wind','지금 부는 태양풍','wind',windV,'<span data-lvtrip></span><
 </div>${NOJS}</div></section>`}
 // ── 물의 흐름: 왼쪽은 오른 물, 오른쪽은 내린 물. 굵기는 한 해 몫
 function water(){const H=300,k=(H-24)/520.1,sea=449.5*k,land=70.6*k,sr=403.5*k,lr=116.5*k,x=(449.5-403.5)*k,y2=sr+24,ly=sea+24;
- const rib=(a,b,h,c)=>`<path class="${c}" d="M0 ${a.toFixed(1)}C200 ${a.toFixed(1)} 200 ${b.toFixed(1)} 400 ${b.toFixed(1)}v${h.toFixed(1)}C200 ${(b+h).toFixed(1)} 200 ${(a+h).toFixed(1)} 0 ${(a+h).toFixed(1)}z"/>`,mid=(a,b,h)=>`<path class="d" d="M0 ${(a+h/2).toFixed(1)}C200 ${(a+h/2).toFixed(1)} 200 ${(b+h/2).toFixed(1)} 400 ${(b+h/2).toFixed(1)}"/>`;
+ // 면은 가는 금으로 채운다. SVG 는 늘어나 금이 어긋나므로 면만 CSS 배경으로 깔고 띠 모양(점의 S 곡선과 같은 식)으로 오려 낸다
+ const cv=t=>[400*(1.5*t*(1-t)+t*t*t),t*t*(3-2*t)],T=Array.from({length:25},(_,i)=>i/24),pt=(t,a,b)=>{const[x,k]=cv(t);return`${(x/4).toFixed(2)}% ${((a+(b-a)*k)/H*100).toFixed(2)}%`};
+ const rib=(a,b,h,c)=>`<i class="${c}" style="clip-path:polygon(${[...T.map(t=>pt(t,a,b)),...[...T].reverse().map(t=>pt(t,a+h,b+h))].join()})"></i>`,mid=(a,b,h,c)=>`<path class="d ${c}" d="M0 ${(a+h/2).toFixed(1)}C200 ${(a+h/2).toFixed(1)} 200 ${(b+h/2).toFixed(1)} 400 ${(b+h/2).toFixed(1)}"/>`;
  const lab=(top,h,t,k2)=>`<div style="top:${((top+h/2)/H*100).toFixed(1)}%"><h4>${t}</h4>${num(k2)}</div>`;
- return`<figure class="lv-w"><div class="lv-wl">${lab(0,sea,'바다에서 오른 물','seaup')}${lab(ly,land,'땅에서 오른 물','landup')}</div><svg viewBox="0 0 400 ${H}" preserveAspectRatio="none" role="img" aria-label="바다에서 오른 물은 대부분 바다에 다시 내리고, 일부가 땅으로 건너간다. 땅에서 오른 물은 땅에 내린다">${rib(0,0,sr,'s')}${rib(sr,y2,x,'x')}${rib(ly,y2+x,land,'l')}${mid(0,0,sr*.5)}${mid(sr*.5,sr*.5,sr*.5)}${mid(sr,y2,x)}${mid(ly,y2+x,land)}</svg><div class="lv-wl r">${lab(0,sr,'바다에 내린 비와 눈','searain')}${lab(y2,lr,'땅에 내린 비와 눈','landrain')}</div></figure>`}
+ return`<figure class="lv-w"><div class="lv-wl">${lab(0,sea,'바다에서 오른 물','seaup')}${lab(ly,land,'땅에서 오른 물','landup')}</div><div class="lv-wf">${rib(0,0,sr,'s')}${rib(sr,y2,x,'x')}${rib(ly,y2+x,land,'l')}<svg viewBox="0 0 400 ${H}" preserveAspectRatio="none" role="img" aria-label="바다에서 오른 물은 대부분 바다에 다시 내리고, 일부가 땅으로 건너간다. 땅에서 오른 물은 땅에 내린다">${mid(0,0,sr*.5,'s')}${mid(sr*.5,sr*.5,sr*.5,'s')}${mid(sr,y2,x,'x')}${mid(ly,y2+x,land,'l')}</svg></div><div class="lv-wl r">${lab(0,sr,'바다에 내린 비와 눈','searain')}${lab(y2,lr,'땅에 내린 비와 눈','landrain')}</div></figure>`}
 const link=(L,docs,esc,l)=>{const a=l.filter(s=>docs.has(s));return a.length?`<p class="lv-l">${a.map(s=>`<a class="wl" href="${L(s)}">${esc(docs.get(s).title)}</a>`).join('')}</p>`:''};
 export function livePage({L,ico,esc,docs}){
  const go=l=>link(L,docs,esc,l);
