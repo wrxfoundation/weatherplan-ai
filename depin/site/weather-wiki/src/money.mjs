@@ -80,7 +80,7 @@ export function money({L,ico,esc,docs,has}){
 <p class="mo-mbig"><b data-o="p">3만 2,000</b>원<small>배출권 1톤의 값</small></p><dl class="mo-mcs"><div><dt>똑같이 줄이면</dt><dd data-o="e">100만 원</dd></div><div><dt>사고팔면</dt><dd data-o="t">64만 원</dd></div></dl><p class="mo-say" aria-live="polite">뚜껑이 160톤이면 새 공장이 32톤, 낡은 공장이 8톤을 줄입니다. 새 공장은 남은 배출권 12톤을 낡은 공장에 팝니다. 줄어든 양은 같은데 드는 돈은 덜합니다.</p></div></div>
 <p class="fine">셈을 보이려고 꾸민 공장입니다. 새 공장은 1톤을 더 줄일 때마다 드는 돈이 1천 원씩, 낡은 공장은 4천 원씩 오른다고 놓았습니다. 뚜껑을 덜 조이면 배출권 값은 거의 0원이 되고, 줄일 까닭도 사라집니다.</p></div>`;
  const flow=`<h3 class="mo-mh3">우리나라 배출권 값은 한 해 반 사이 세 배 넘게 뛰었습니다</h3><ol class="mo-mfl">${KPRICE.map(([y,v,p,s])=>`<li><span>${y}</span><b>${v}</b><p>${p}${ref(s)}</p></li>`).join('')}</ol>`;
- const ind=has('industry.mjs'),law=has('laws.mjs');
+ const ind=has('industry.mjs'),law=has('laws.mjs'),co=has('companies.mjs');
  const body=num(`<link rel="stylesheet" href="money.css"><div class="wrap mny"><header class="mo-mq"><div><h1>날씨와 돈</h1><p>추위를 사고팔고, 기후 위험을 적어 내고, 탄소에 값을 매깁니다. 하늘이 장부에 적히는 세 가지 방법을 모았습니다.</p><nav class="mo-mnv" aria-label="이 쪽의 세 부분"><a href="#finance">${ico('scale')}<b>날씨 금융</b><small>추위와 비에 값을 매기는 법</small></a><a href="#disclosure">${ico('list')}<b>기후공시</b><small>기후 위험을 적어 내는 나라들</small></a><a href="#carbon">${ico('cloud')}<b>탄소배출권</b><small>내뿜을 권리를 사고파는 시장</small></a></nav></div><figure>${pic('money','(max-width:900px) 100vw, 560px','돌담 위에 놓인 놋쇠 저울. 왼쪽 접시 위에는 비를 뿌리는 작은 구름이, 오른쪽 접시에는 금화가 놓였다. 뒤로 눈 덮인 마을과 푸른 밭, 굴뚝 두 개가 솟은 공장이 보인다','fetchpriority="high" ')}</figure></header>
 <section class="mo-mse" id="finance"><h2>날씨에 값을 매기는 시장</h2><p class="mo-ld">비가 오면 소풍 장사가, 따뜻하면 난로 장사가 울상입니다. 날씨는 막을 수 없지만 손해는 나눌 수 있습니다. 정한 날씨가 오면 정한 돈을 주고받기로 미리 약속하는 것입니다.${ref('wbwd')}</p>
 ${winter}
@@ -100,7 +100,7 @@ ${trade}
 ${flow}
 <p class="mo-mnt">우리나라에서는 아직 개인이 배출권을 바로 살 수 없습니다.${ref('kp')} 정부는 값이 정한 선을 벗어나면 배출권을 더 풀거나 거두는 장치를 준비하고 있습니다.${ref('kp12')}</p>
 ${story('acid-rain')}</section>
-<div class="mo-mgo">${ind?link(L('industry')+'#money','날씨로 일하는 산업','gauge'):''}${law?link(L('laws'),'날씨 법령','scale'):''}${link(L('game'),'날씨와 경제 예측게임','bars')}</div>
+<div class="mo-mgo">${ind?link(L('industry')+'#money','날씨로 일하는 산업','gauge'):''}${law?link(L('laws'),'날씨 법령','scale'):''}${co?link(L('companies')+'#bear','세계의 날씨기업','pin'):''}${link(L('game'),'날씨와 경제 예측게임','bars')}</div>
 <p class="mo-mwa">${ico('info')}<span>이 쪽은 제도와 구조를 풀이한 글입니다. 어떤 상품이나 내기도 권하지 않습니다.</span></p>
 `);
  const unused=Object.keys(SRC).filter(k=>!no.includes(k));if(unused.length)throw Error('money: 부르지 않은 출처 '+unused.join(' '));
