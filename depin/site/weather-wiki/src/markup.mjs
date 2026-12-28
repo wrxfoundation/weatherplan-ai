@@ -3,9 +3,15 @@ import{ico,secIco}from'./icons.mjs';
 import{fig,FIGS}from'./figs.mjs';
 import{figv,FV}from'./figv.mjs';
 import{cmp,lab}from'./play.mjs';
-// 막대: 색면은 바닥으로 갈수록 옅고 끝선만 진하다. 색을 살리는 것은 하나뿐(덧말이 하나에만 붙었으면 그것, 아니면 가장 큰 값)
-export const barRows=l=>{const mx=Math.max(...l.map(x=>x.v)),nt=l.filter(x=>x.n),hot=nt.length===1?nt[0]:l.reduce((a,b)=>b.v>a.v?b:a);
- return l.map(x=>{const t=x.href?'a':'div';return`<${t}${x.href?` href="${x.href}"`:''} class="br${x===hot?' hot':''}" style="--v:${(x.v/mx).toFixed(4)}"><span class="bk">${x.k}</span><span class="bt"><i></i></span><span class="bv">${x.t}</span>${x.n?`<small class="bn">${x.n}</small>`:''}</${t}>`}).join('')};
+// 막대는 색면 대신 가는 눈금으로 채운다. 금 하나가 뜻하는 값(step)은 가장 긴 막대에 금이 from~from*1.5개 들도록 고른다
+// 세운 막대는 금 사이가 3px, 눕힌 막대는 너비에 따라 달라진다(열 금마다 길게). 색을 살리는 것은 하나뿐(덧말이 하나에만 붙었으면 그것, 아니면 가장 큰 값)
+export const step=(mx,from)=>{if(!(mx>0))return 1;const e=10**Math.floor(Math.log10(mx/from));let r=e;for(const k of[1,1.5,2,2.5,3,4,5,6,8,10])if(mx/(k*e)>=from)r=k*e;return+r.toPrecision(3)};
+const SV=50,SH=110;
+export const barRows=l=>{const mx=Math.max(...l.map(x=>x.v)),nt=l.filter(x=>x.n),hot=nt.length===1?nt[0]:l.reduce((a,b)=>b.v>a.v?b:a),N=(mx/step(mx,SV)).toFixed(2),h=step(mx,SH);
+ return l.map(x=>{const t=x.href?'a':'div';return`<${t}${x.href?` href="${x.href}"`:''} class="br${x===hot?' hot':''}" style="--v:${(x.v/mx).toFixed(4)};--N:${N};--p:${x.v?(h/x.v*100).toFixed(3):100}%"><span class="bk">${x.k}</span><span class="bt"><i></i></span><span class="bv">${x.t}</span>${x.n?`<small class="bn">${x.n}</small>`:''}</${t}>`}).join('')};
+// 「한 금 2mm」. 세는 값(정수)인데 금이 1보다 잘면 뜻이 없으니 적지 않는다
+const grain=(r,unit,up)=>{const v=r.map(x=>x[1]),mx=Math.max(...v),ok=s=>s>=1||v.some(x=>x%1),o=(s,c)=>ok(s)?`<span class="${c}">한 금 ${esc(withUnit(s,unit))}</span>`:'';
+ const h=up===' vb vs'?'':o(step(mx,SH),'gh'),u=up?o(step(mx,SV),'gv'):'';return h||u?` <small class="gu">${u}${h}</small>`:''};
 // 이름과 값이 짧으면 세운 막대(vb). 휴대폰에서도 들어갈 만큼 짧으면 그대로 세우고(vs), 아니면 눕힌다
 // 「초속 m」처럼 값이 사이에 드는 단위는 「초속 80m」로 적는다
 export const withUnit=(v,u)=>{const m=/^([초분시]속) (.+)$/.exec(u),n=v.toLocaleString('ko-KR');return m?m[1]+' '+n+m[2]:n+u};
@@ -53,7 +59,7 @@ export function render(doc,ctx){
     if(l.startsWith('@ ')){const li=[];while(i<lines.length&&lines[i].trim().startsWith('@ ')){const[t,...r]=lines[i].trim().slice(2).split('::');if(!r.length)errs.push('연표 줄에 :: 없음');li.push([t.trim(),r.join('::').trim()]);i++}text.push(li.flat().join(' '));html+=`<ol class="tl">${li.map(([t,x])=>`<li><b>${esc(t)}</b><span>${inline(x)}</span></li>`).join('')}</ol>`;continue}
     if(l.startsWith('#bars ')){const[cap,unit='']=l.slice(6).split('|').map(s=>s.trim()),r=[];i++;while(i<lines.length&&lines[i].trim().startsWith('# ')){const[k,v,note='']=lines[i].trim().slice(2).split('|').map(s=>s.trim());if(!(+v>=0))errs.push('막대 값이 숫자가 아님(음수 불가): '+k);r.push([k,+v,note]);i++}
       const mx=Math.max(...r.map(x=>x[1]));text.push(cap+' '+r.flat().join(' '));
-      html+=`<figure class="bars${upright(r,unit)}" style="--n:${r.length}"><figcaption>${inline(cap)}</figcaption>${barRows(r.map(([k,v,n])=>({v,k:inline(k),t:esc(withUnit(v,unit)),n:n&&inline(n)})))}</figure>`;continue}
+      const up=upright(r,unit);html+=`<figure class="bars${up}" style="--n:${r.length}"><figcaption>${inline(cap)}${grain(r,unit,up)}</figcaption>${barRows(r.map(([k,v,n])=>({v,k:inline(k),t:esc(withUnit(v,unit)),n:n&&inline(n)})))}</figure>`;continue}
     if(l.startsWith('#cmp ')){const[k,a,b,cap='']=l.slice(5).split('|').map(s=>s.trim()),v=cap&&cmp(k,a,b,inline(cap));i++;if(!v)errs.push('비교 그림이 없거나 이름표·설명이 모자람: '+k);else{text.push(cap);html+=v}continue}
     if(l.startsWith('#lab ')){const[k,cap='']=l.slice(5).split('|').map(s=>s.trim()),v=cap&&lab(k,inline(cap),doc);i++;if(!v)errs.push('실험 이름이나 설명이 없음: '+k);else{text.push(cap);html+=v}continue}
     if(l.startsWith('#fig ')){const[k,cap='']=l.slice(5).split('|').map(s=>s.trim()),v=fig(k);i++;if(!v||!cap)errs.push('그림 이름이나 설명이 없음: '+k);else{text.push(cap);html+=`<figure class="fg"><div class="fw0">${figv(k,FIGS[k].alt,v)}</div><figcaption>${inline(cap)}${FV[k]?' <small class="fvn">영상은 상상도</small>':''}</figcaption></figure>`}continue}
