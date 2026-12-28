@@ -61,7 +61,7 @@ export default {
   tail: ['소나기는 금방 그치지만 어떤 소나기는 한 사람의 평생에 남습니다. 황순원의 소년이 만난 비는 얼마나 오래 내렸을까요?', 'sonagi'],
   src: [
     ['아메리칸 시네마토그래퍼(1998): The Truman Show 촬영', 'https://theasc.com/articles/the-truman-show-cinematography'],
-    ['영문 백과의 줄거리 정리: The Truman Show', 'https://en.wikipedia.org/wiki/The_Truman_Show'],
+    ['그레이드세이버: The Truman Show Summary', 'https://www.gradesaver.com/the-truman-show/study-guide/summary'],
     ['WUSF(2026): Why it rains on your neighbor but not you', 'https://www.wusf.org/weather/2026-08-29/why-it-rains-on-your-neighbor-but-not-you'],
     ['터너 클래식 무비(2021): The Truman Show', 'https://www.tcm.com/articles/021191/the-truman-show-1998'],
     ['영국 기상청(2025): Rain or showers? What’s the difference?', 'https://www.metoffice.gov.uk/blog/2025/rain-or-showers-whats-the-difference'],
