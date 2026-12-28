@@ -20,7 +20,7 @@ export default {
 
 == 이야기
 === 날짜가 안 맞는 전설
-1962년 10월 22일, 케네디 대통령이 쿠바에 소련 미사일이 있다고 발표했습니다. 세계가 숨을 죽였지요. 이듬해 나온 딜런의 음반 해설에는 이 노래가 그 두려움에서 나온 것처럼 적혀 있었습니다. 살날이 모자랄 것 같아서 쓰고 싶던 노래를 **한 곡에 다 밀어 넣었다**는 말과 함께요[^1][^3].
+1962년 10월 22일, 케네디 대통령이 쿠바에 소련 미사일이 있다고 발표했습니다[^10]. 세계가 숨을 죽였지요. 이듬해 나온 딜런의 음반 해설에는 이 노래가 그 두려움에서 나온 것처럼 적혀 있었습니다. 살날이 모자랄 것 같아서 쓰고 싶던 노래를 **한 곡에 다 밀어 넣었다**는 말과 함께요[^1][^3].
 
 멋진 이야기지만 순서가 어긋납니다. 딜런이 카네기홀에서 이 노래를 부른 것은 **9월 22일**이었어요. 케네디의 발표보다 꼭 한 달 앞선 날입니다. 그날은 한 사람이 10분씩만 노래하기로 되어 있었는데, 이 노래 하나가 7분을 넘겼습니다[^3][^4].
 
@@ -52,7 +52,7 @@ export default {
 @ 1953년 4월 26일 :: 트로이의 계수기가 치솟음[^6][^8]
 @ 1962년 여름 :: 딜런이 노래를 씀[^1]
 @ 1962년 9월 22일 :: 카네기홀에서 부름[^1]
-@ 1962년 10월 22일 :: 쿠바 위기 발표[^1]
+@ 1962년 10월 22일 :: 쿠바 위기 발표[^10]
 @ 1963년 봄 :: 터클의 라디오에서 뜻을 말함[^5]
 
 == 여담
@@ -61,6 +61,6 @@ export default {
 * 세상을 덮는 재앙을 다룬 날씨 이야기로는 화산재가 햇빛을 가린 [[year-without-summer|여름이 없던 해]]가 있다.
 `,
   tail: ['2001년 인도에는 피처럼 붉은 비가 내렸습니다. 외계에서 왔다는 주장까지 나왔는데, 정체는 무엇이었을까요?', 'kerala-red-rain'],
-  src: [['The Pop History Dig: Dylan’s Hard Rain', 'https://pophistorydig.com/topics/tag/bob-dylan-1963/'], ['Far Out: What did Bob Dylan mean by hard rain?', 'https://faroutmagazine.co.uk/what-did-bob-dylan-mean-by-hard-rain/'], ['Rolling Stone: Inside The Freewheelin’ Bob Dylan', 'https://www.rollingstone.com/music/music-news/the-freewheelin-bob-dylan-inside-his-first-classic-165313/'], ['Long and Wasted Year: Hard Rain', 'https://longandwastedyear.com/tag/hard-rain/'], ['Songfacts: A Hard Rain’s A-Gonna Fall(터클 인터뷰 인용)', 'https://www.songfacts.com/facts/bob-dylan/a-hard-rains-a-gonna-fall'], ['Verdot: Fallout(1953년 트로이)', 'https://pvt26.substack.com/p/fallout'], ['ERA5 재분석 자료: 1953년 4월 24~28일 트로이 부근', 'https://archive-api.open-meteo.com/v1/archive?latitude=42.73&longitude=-73.68&start_date=1953-04-24&end_date=1953-04-28&timezone=America/New_York&models=era5&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max'], ['Bell: Sanitary engineering aspects of long-range fallout(하버드대학교 논문, 1955)', 'https://www.osti.gov/servlets/purl/4373764'], ['미국 환경보호청: Radioactive Fallout From Nuclear Weapons Testing', 'https://www.epa.gov/node/214505']],
+  src: [['The Pop History Dig: Dylan’s Hard Rain', 'https://pophistorydig.com/topics/tag/bob-dylan-1963/'], ['Far Out: What did Bob Dylan mean by hard rain?', 'https://faroutmagazine.co.uk/what-did-bob-dylan-mean-by-hard-rain/'], ['Rolling Stone: Inside The Freewheelin’ Bob Dylan', 'https://www.rollingstone.com/music/music-news/the-freewheelin-bob-dylan-inside-his-first-classic-165313/'], ['Long and Wasted Year: Hard Rain', 'https://longandwastedyear.com/tag/hard-rain/'], ['Songfacts: A Hard Rain’s A-Gonna Fall(터클 인터뷰 인용)', 'https://www.songfacts.com/facts/bob-dylan/a-hard-rains-a-gonna-fall'], ['Verdot: Fallout(1953년 트로이)', 'https://pvt26.substack.com/p/fallout'], ['ERA5 재분석 자료: 1953년 4월 24~28일 트로이 부근', 'https://archive-api.open-meteo.com/v1/archive?latitude=42.73&longitude=-73.68&start_date=1953-04-24&end_date=1953-04-28&timezone=America/New_York&models=era5&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max'], ['Bell: Sanitary engineering aspects of long-range fallout(하버드대학교 논문, 1955)', 'https://www.osti.gov/servlets/purl/4373764'], ['미국 환경보호청: Radioactive Fallout From Nuclear Weapons Testing', 'https://www.epa.gov/node/214505'], ['미국 국립기록보관소: Aerial Photograph of Missiles in Cuba', 'https://www.archives.gov/milestone-documents/aerial-photograph-of-missiles-in-cuba']],
   checked: '2026-12-28',
 };
