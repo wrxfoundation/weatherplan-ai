@@ -3,8 +3,9 @@ export const CHECKED='2026-12-22';
 export const CATS={record:'기록',disaster:'재해',phenomenon:'현상',forecast:'관측과 예보',history:'역사',people:'인물',culture:'문화',story:'작품 속 날씨'};
 export const CATNOTE={record:'가장 덥고, 춥고, 많이 내린 곳',disaster:'하늘이 바꿔 놓은 하루',phenomenon:'왜 그런 일이 생길까',forecast:'내일 날씨를 알아내려던 사람들의 도구',history:'전쟁과 흉년을 가른 날씨',people:'하늘을 들여다본 사람들',culture:'날씨가 남긴 음식과 노래와 풍습',story:'영화와 드라마와 소설을 움직인 비와 눈과 바람'};
 // 장르: 갈래(무엇에 관한 글)와 따로, 어떤 맛으로 읽히는지. 문서마다 genre:[첫 장르, 곁 장르] 하나나 둘
-export const GENRES={mystery:'추리',wonder:'신비',horror:'공포',suspense:'긴박',tragedy:'비극',war:'전쟁',adventure:'모험',people:'인생',discovery:'발견',folk:'풍속'};
-export const GENRENOTE={mystery:'남은 단서로 그날을 되짚는다',wonder:'눈으로 보고도 믿기 어려운 하늘',horror:'등 뒤가 서늘해지는 날씨',suspense:'시간이 얼마 남지 않았다',tragedy:'막을 수 있었을까 묻게 되는 이야기',war:'날씨가 갈라놓은 싸움',adventure:'날씨를 재러 끝까지 간 사람들',people:'하늘에 한평생을 건 사람',discovery:'처음으로 까닭을 알아낸 순간',folk:'날씨가 만든 장터와 밥상과 놀이'};
+// odd 는 글에 적지 않는다: 「황당한 실화」 태그가 달린 글에 build.mjs 가 곁 장르로 붙인다
+export const GENRES={odd:'황당한 실화',mystery:'추리',wonder:'신비',horror:'공포',suspense:'긴박',tragedy:'비극',war:'전쟁',adventure:'모험',people:'인생',discovery:'발견',folk:'풍속'};
+export const GENRENOTE={odd:'지어낸 것 같지만 정말 있었던 일',mystery:'남은 단서로 그날을 되짚는다',wonder:'눈으로 보고도 믿기 어려운 하늘',horror:'등 뒤가 서늘해지는 날씨',suspense:'시간이 얼마 남지 않았다',tragedy:'막을 수 있었을까 묻게 되는 이야기',war:'날씨가 갈라놓은 싸움',adventure:'날씨를 재러 끝까지 간 사람들',people:'하늘에 한평생을 건 사람',discovery:'처음으로 까닭을 알아낸 순간',folk:'날씨가 만든 장터와 밥상과 놀이'};
 // 작품 종류: 드라마 · 영화 · 소설 · 시와 희곡. 새 글은 문서에 work:'drama' 처럼 하나를 적는다. 그 칸이 없던 때의 글은 여기에 적어 둔다
 export const WORKS={drama:'드라마',film:'영화',novel:'소설',poem:'시와 희곡'};
 export const WORKOF={'first-snow':'drama','day-after-tomorrow':'film','parasite-rain':'film','rashomon-rain':'film','singin-in-the-rain':'film','martian-storm':'novel','mujin-fog':'novel','oz-tornado':'novel','snow-country':'novel',sonagi:'novel','wuthering-heights':'novel','tempest-1609':'poem','yun-dongju-snow-map':'poem'};

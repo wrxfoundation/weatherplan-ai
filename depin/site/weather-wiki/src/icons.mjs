@@ -25,6 +25,7 @@ const P={
  play:'<path d="M12 4.500v11M7.500 11l4.500 4.500L16.500 11M6 19.500h12"/>',
  mark:'<path d="M6.500 4h11v16l-5.500-4-5.500 4z"/>',
  spark:'<path d="M12 3.500c.8 5 3 7.700 8.500 8.500-5.500.8-7.700 3.500-8.500 8.500-.8-5-3-7.700-8.500-8.500 5.500-.8 7.700-3.500 8.500-8.500z"/>',
+ wow:'<path d="M12 3.500l1.900 3.300 3.600-1.300-.6 3.800 3.600 1.500-3 2.500 1.700 3.500-3.900.1-.8 3.800L12 18.100l-2.500 2.600-.8-3.800-3.900-.1 1.700-3.500-3-2.500 3.600-1.500-.6-3.800 3.600 1.300zM12 9v3.500M12 14.900v.1"/>',
  eye:'<path d="M2.800 12c2.300-4 5.400-6 9.200-6s6.900 2 9.200 6c-2.300 4-5.400 6-9.200 6s-6.900-2-9.200-6z"/><circle cx="12" cy="12" r="2.700"/>',
  loupe:'<circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5 5M8 10.500h5M10.500 8v5"/>',
  drop:'<path d="M12 3.500c3.700 4.500 5.700 7.700 5.700 10.700a5.700 5.700 0 0 1-11.400 0c0-3 2-6.200 5.700-10.700zM9.300 14.500a2.700 2.700 0 0 0 2.700 2.700"/>',
@@ -52,7 +53,7 @@ const P={
 export const ico=(k,c='')=>`<svg class="i ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[k]}</svg>`;
 export const CATICO={record:'medal',disaster:'warn',phenomenon:'storm',forecast:'gauge',history:'glass',people:'man',culture:'bowl',story:'film'};
 export const WORKICO={drama:'tv',film:'film',novel:'book',poem:'quote'};
-export const GENREICO={mystery:'loupe',wonder:'spark',horror:'eye',suspense:'clock',tragedy:'drop',war:'sword',adventure:'boat',people:'man',discovery:'bulb',folk:'bowl'};
+export const GENREICO={odd:'wow',mystery:'loupe',wonder:'spark',horror:'eye',suspense:'clock',tragedy:'drop',war:'sword',adventure:'boat',people:'man',discovery:'bulb',folk:'bowl'};
 // 문서 소제목: 제목의 낱말로 고르고, 없으면 그 절에 든 것(연표 · 막대나 표)으로 고른다
 export const secIco=(t,body='')=>({개요:'info',이야기:'book',여담:'talk',논란:'scale','숫자로 보기':'bars',연표:'clock'})[t]
  ||(/왜|원리|까닭|이유|어떻게|방법|겹쳤다/.test(t)?'bulb':/^그 뒤|다시 온다면/.test(t)?'next':/인가|까$|까,|정말|다른 숫자|견주면|풀이/.test(t)?'scale':/까지$|역사|바뀐|되다|된 바람|시간/.test(t)?'clock':/^@ /m.test(body)?'clock':/^(\|\||#bars )/m.test(body)?'bars':'doc');
