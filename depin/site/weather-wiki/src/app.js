@@ -277,6 +277,6 @@ $$('.pin.cl').forEach(function(a){a.setAttribute('role','button');a.setAttribute
 (function(){var S=[].slice.call(D.querySelectorAll('.chs')),B=[].slice.call(D.querySelectorAll('.chh .view button'));if(!B.length)return;
   function show(id){S.forEach(function(x){x.classList.toggle('on',x.id===id)});B.forEach(function(b){b.setAttribute('aria-pressed',b.value===id)});dispatchEvent(new Event('resize'))}
   B.forEach(function(b){b.addEventListener('click',function(){show(b.value);history.replaceState(null,'',location.pathname+location.search+'#'+b.value)})});
-  function hash(){var e=D.getElementById(decodeURIComponent(location.hash.slice(1))),s=e&&e.closest('.chs');if(!s)return;if(!s.classList.contains('on'))show(s.id);(e===s?D.querySelector('.chh'):e).scrollIntoView()}
+  function hash(){var e=D.getElementById(decodeURIComponent(location.hash.slice(1))),s=e&&e.closest('.chs');if(!s)return;if(!s.classList.contains('on'))show(s.id);(e===s?D.querySelector('.chh'):e).scrollIntoView({behavior:'instant'})}
   addEventListener('hashchange',hash);if(location.hash)hash()})();
 })();
