@@ -296,7 +296,7 @@ pages.memory=page({here:'memory',url:'memory',no:1,title:'날씨의 기억 | 날
 <section class="mal"><h2>지도에 있는 기억</h2><div id="mml"></div></section></div></div>`})}
 const GAME=game({L,ico,esc,docs});pages.game=page(GAME);
 const TY=tybirth({L,esc,docs,LAND:land});pages['birthday-typhoon']=page(TY);pages.lab=page(labPage({L,ico,esc,docs,js:PLAY}));
-pages.industry=page(industry({L,ico,esc,docs,has:f=>fs.existsSync(path.join(S,f))}));
+pages.industry=page(industry({L,ico,esc,docs,card,has:f=>fs.existsSync(path.join(S,f))}));
 pages.laws=page(laws({L,ico,esc,docs}));
 pages.money=page(money({L,ico,esc,docs,has:f=>fs.existsSync(path.join(S,f))}));
 pages.about=page({url:'about',here:'about',title:'만드는 방법 | 날씨위키',og:'world-og.jpg',desc:'날씨위키의 글과 그림을 만드는 방법, 출처를 다루는 원칙입니다.',
