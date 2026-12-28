@@ -2,10 +2,11 @@
 .gm{--rec:var(--sky);--me:var(--now);padding-block:clamp(26px,3.4vw,44px) 72px}
 .gmh h1{font-size:clamp(30px,3.6vw,46px)}.gmh p{margin-top:8px;color:var(--ink-2);max-width:40em}
 .gst{margin-top:22px;border-bottom:1px solid var(--line)}.gst[hidden]{display:none}.gst ol{display:flex}.gst ol[hidden]{display:none}.gst ol li{flex:1 1 0;min-width:0}
-.gcp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:4px;margin-bottom:8px;background:var(--mist);border-radius:var(--r2)}
-.gst .gcp a{min-height:46px;border:0;margin:0;gap:6px;font-size:16px;color:var(--ink-2);border-radius:calc(var(--r2) - 4px)}.gst .gcp small{font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums}.gst .gcp [aria-current]{background:var(--card);color:var(--ink);box-shadow:0 0 0 .7px var(--line)}
-.gst a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:0 4px;text-decoration:none;font-size:15px;color:var(--ink-3);white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
-.gst a:hover{color:var(--ink)}.gst .ok{color:var(--sky)}.gst .ok .ic{color:inherit}.gst [aria-current]{color:var(--ink);font-weight:600;border-color:var(--ink)}
+.gcp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+/* 갈래는 다른 쪽의 고르는 단추와, 문제는 메뉴 막대와 같은 색을 쓴다. 안 고른 것도 글자는 또렷하게 */
+.gst .gcp a{min-height:48px;margin:0;gap:7px;font-size:16px;font-weight:500;color:var(--ink);background:var(--ctl,var(--card));background-clip:padding-box;border:1px solid var(--ctb,var(--line));border-radius:var(--r0)}.gst .gcp small{font-size:14px;font-weight:400;color:var(--ink-2);font-variant-numeric:tabular-nums}.gst .gcp a:hover{background-color:var(--card)}.gst .gcp [aria-current]{background:var(--cta,var(--ink));color:var(--paper);border-color:transparent}.gst .gcp [aria-current] small{color:inherit}
+.gst a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:0 4px;text-decoration:none;font-size:16px;color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
+.gst a .ic{color:inherit}.gst ol a:hover{color:var(--now)}.gst .ok{color:var(--sky)}.gst ol [aria-current]{color:var(--now);font-weight:600;border-color:var(--now)}
 .gq,.gend{scroll-margin-top:130px}
 .gq{margin-top:clamp(22px,2.8vw,36px);display:grid;gap:clamp(20px,3vw,48px);grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}
 .live .gq:not(.on),.live .gend:not(.on),.live .gq:not(.done) :is(.gqr,.gvd){display:none}
