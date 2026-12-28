@@ -8,7 +8,7 @@ export default {
   region: 'na',
   place: '미국 뉴욕주 버펄로', geo: [42.89, -78.88],
   names: ['준 베이컨버시', '베이컨버시'],
-  img: 'june-bacon-bercey', alt: 'TODO',
+  img: 'june-bacon-bercey', alt: '밀밭 울타리 위에 놋쇠 트럼펫과 공책과 연필이 놓여 있고, 흰 공 모양 레이더 탑 너머 멀리 뇌우와 가는 토네이도가 보이는 수채화',
   key: ['64,000', '달러'], keyLabel: '1977년 퀴즈 대회에서 받아 장학금의 밑돈이 된 상금',
   facts: [['태어난 날', '1928년 10월 23일, 미국 위치토'], ['공부', '캘리포니아대 로스앤젤레스 기상학, 1954년 졸업'], ['일한 곳', '기상 당국, 원자력위원회, 방송국'], ['도장을 받은 때', '1972년 12월, 텔레비전 부문 96번째'], ['남긴 것', '대기과학을 공부하는 여성을 위한 장학금'], ['세상을 떠난 날', '2019년 7월 3일, 90세']],
   days: [['10-23', 1928, '기상학자 준 베이컨버시가 태어나다']],
@@ -65,7 +65,6 @@ export default {
     ['미국지구물리학회 이오스: 선구적인 기상학자이자 과학의 후원자', 'https://eos.org/features/june-bacon-bercey-pioneering-meteorologist-and-passionate-supporter-of-science'],
     ['스미스소니언 매거진: 준 베이컨버시를 기억하며(2020)', 'https://www.smithsonianmag.com/smart-news/remembering-june-bacon-bercey-pioneering-african-american-meteorologist-180973933/'],
     ['사이언티픽 아메리칸: 6만 4천 달러짜리 문제를 맞힌 날씨 전문가', 'https://www.scientificamerican.com/article/the-weather-expert-who-answered-the-usd64-000-question/'],
-    ['피직스 투데이: 준 베이컨버시', 'https://physicstoday.aip.org/news/june-bacon-bercey'],
   ],
   checked: '2026-12-28',
 };
