@@ -165,11 +165,13 @@ var sk=$('#sky');if(sk){(function(){
 })()}
 
 /* 표지 그림 위의 점: 그림이 잘리는 만큼 자리를 다시 셈하고, 글과 겹치면 감춘다 */
-var hero=$('.hero'),hs=$$('.hs');if(hero&&hs.length){(function(){var pic=$('img',hero),IW=1760,IH=762;
-  var place=function(){var b=hero.getBoundingClientRect(),s=Math.max(b.width/IW,b.height/IH),op=getComputedStyle(pic).objectPosition.split(' ').map(parseFloat),ox=(b.width-IW*s)*op[0]/100,oy=(b.height-IH*s)*op[1]/100;
-    var no=$$('.hero h1,.hero .wrap>p,.hero .sbox,.vbtn').map(function(e){return e.getBoundingClientRect()});
+$$('.hero').forEach(function(hero){var hs=$$('.hs',hero),pic=$('img',hero),IW=1760,IH=762;if(!hs.length)return;
+  var place=function(){var b=hero.getBoundingClientRect();if(!b.width)return;var s=Math.max(b.width/IW,b.height/IH),op=getComputedStyle(pic).objectPosition.split(' ').map(parseFloat),ox=(b.width-IW*s)*op[0]/100,oy=(b.height-IH*s)*op[1]/100;
+    var no=$$('.vbtn',hero).map(function(e){return e.getBoundingClientRect()});
     hs.forEach(function(a){var x=ox+a.dataset.x*IW*s,y=oy+a.dataset.y*IH*s;a.style.left=x+'px';a.style.top=y+'px';a.hidden=false;var r=a.getBoundingClientRect(),out=r.left<b.left+8||r.right>b.right-8||r.top<b.top+8||r.bottom>b.bottom-8;a.hidden=out||no.some(function(q){return r.left<q.right+10&&r.right>q.left-10&&r.top<q.bottom+10&&r.bottom>q.top-10});if(!a.hidden)no.push(r)})};
-  place();addEventListener('resize',place);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place)})()}
+  place();addEventListener('resize',place);hero.addEventListener('ww-show',place);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place)});
+/* 한 폭 그림 셋 가운데 하나를 고른다. JS 가 없으면 셋이 차례로 보인다 */
+$$('.pano .view button').forEach(function(b,i,l){b.addEventListener('click',function(){l.forEach(function(x){x.setAttribute('aria-pressed',x===b)});$$('.pano .hsc').forEach(function(h){var on=h.dataset.k===b.value;h.classList.toggle('on',on);if(on)$('.hero',h).dispatchEvent(new Event('ww-show'))})})});
 
 /* 문서 머리 그림을 천천히 움직이는 영상으로. 데이터 아끼기나 움직임 줄이기면 그림 그대로 */
 var vp=$('.ah .pic[data-v]');if(vp&&!(navigator.connection&&navigator.connection.saveData)&&R.dataset.paper!=='ink'){(function(){

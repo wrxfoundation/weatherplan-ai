@@ -262,7 +262,7 @@ figure.fg{border:1px solid var(--line);background:var(--card);border-radius:var(
 
 /* ── 장르 책장 ── */
 .gs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:34px 22px}
-.gchips{display:flex;flex-wrap:wrap;gap:0 4px;width:100%}.gchips button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 10px;border:0;border-radius:var(--r0);background:none;font-size:15px;color:var(--ink-2)}.gchips button:hover{background:var(--mist)}.gchips [aria-pressed="true"]{background:var(--sky-soft);color:var(--sky);font-weight:600}.gchips [aria-pressed="true"] .ic{color:inherit}
+.gchips{display:flex;flex-wrap:wrap;gap:8px;width:100%}.gchips button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 10px;border:0;box-shadow:0 0 0 .7px var(--rim);border-radius:var(--r0);background:none;font-size:15px;color:var(--ink-2)}.gchips button:hover{background:var(--mist)}.gchips [aria-pressed="true"]{background:var(--sky-soft);color:var(--sky);font-weight:600}.gchips [aria-pressed="true"] .ic{color:inherit}
 /* ── 나의 날씨로 가는 자리 ── */
 .mine .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,60px);align-items:center}.mine .pic{display:block;aspect-ratio:16/9;border-radius:var(--r2);overflow:hidden;background:var(--mist)}.mine img{width:100%;height:100%;object-fit:cover}
 .mine h2 a{text-decoration:none}.mine h2 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}.mine .mp0{color:var(--ink-2);margin:12px 0 20px}
@@ -410,7 +410,7 @@ section.blk{padding-block:clamp(36px,4.6vw,68px)}section.blk.more{padding-bottom
 .gc b{display:flex;align-items:center;gap:7px;font-size:19px;font-weight:600;line-height:1.4;letter-spacing:-.03em;color:var(--ink)}.gc b .ic{width:1em;height:1em;color:var(--sky)}.gc b small{margin-left:auto;font-size:13.5px;font-weight:400;letter-spacing:0;color:var(--ink-2)}.gn{display:block;font-size:14px;line-height:1.5;color:var(--ink);margin-top:7px;padding-top:6px;border-top:1px solid color-mix(in srgb,currentColor 26%,transparent);min-height:calc(3em + 7px);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.gc{container-type:inline-size}@container (min-width:220px){.gn{min-height:0;white-space:nowrap}}
 .gs{gap:18px}
 /* 황당한 실화는 두 칸을 차지해, 열한 장르가 여섯 칸 두 줄에 꼭 맞는다 */
-.gc.od{grid-column:span 2}.gc.od .pic{aspect-ratio:auto;height:100%}
+.gc.od{grid-column:span 2}.gc.od .pic{aspect-ratio:auto;height:100%}.gc.od img{position:absolute;inset:0}
 @media (min-width:1001px){.gs:not(.wk){grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media (min-width:761px) and (max-width:1000px){.gs:not(.wk){grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:760px){.gc.od .pic{aspect-ratio:2/1}}
@@ -666,3 +666,11 @@ footer{border-top:.7px solid var(--line)}
 @media (max-width:560px){.ixo .mls ul{grid-template-columns:1fr}.ixb .q,.ixb .view{flex:1 1 100%;width:100%;margin:0}.ixb .view button{flex:1}}
 .mls ul+button{margin-top:16px}
 @container (max-width:100px){.tm0 h3{font-size:14px;letter-spacing:-.03em;word-break:keep-all}.tm0>li>div{padding-left:9px;padding-right:7px}}
+/* 한 폭에 담은 날씨: 하늘 · 재난 · 자연현상 가운데 하나를 고른다 */
+.pano .view{display:none;margin:0 0 16px}.js .pano .view{display:flex}.js .pano .hsc:not(.on){display:none}.pano .hsc+.hsc{margin-top:16px}.js .pano .hsc+.hsc{margin-top:0}
+/* 이 글 추천 */
+.lk0{margin-top:40px!important}.lk0 .ic{width:1.15em;height:1.15em}.lk0 [aria-pressed="true"]{color:var(--sky)}.lk0 [aria-pressed="true"] .ic path{fill:color-mix(in srgb,currentColor 22%,transparent)}
+/* 글을 열 때 가운데 뜨는 기상현상(app.js). 뜨는 동안 글은 옅게 물러나 있다가 제자리로 온다 */
+.opn{position:fixed;inset:0;z-index:70;display:grid;place-items:center;pointer-events:none}.opn canvas{width:min(76vw,460px);height:auto;opacity:0;transform:scale(.94)}.opn.go canvas{opacity:1;transform:none;transition:opacity .28s,transform .9s cubic-bezier(.2,.7,.2,1)}.opn.out canvas{opacity:0;transition:opacity .25s}
+@keyframes opb{0%,58%{opacity:.1}to{opacity:1}}.op .ah,.op .ab{animation:opb 2s ease-out both}
+@media print{.opn{display:none}.op .ah,.op .ab{animation:none}}
