@@ -7,6 +7,7 @@ import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} fro
 import {load,lint,autoList} from './check.mjs';import {render,esc,barRows} from './src/markup.mjs';
 import {CATS,CATNOTE,GENRES,GENRENOTE,WORKS,WORKOF,REGIONS,CHECKED} from './src/meta.mjs';import {WORLD,KOREA,STARTERS,SPARE,TRY,HEROES,FIRST} from './src/home.mjs';
 import {project,projectKr,inKr,W as MW,H as MH,KW,KH,KRW,KWW,KR} from './src/geo.mjs';import {theater} from './src/scenes.mjs';
+import {industry} from './src/industry.mjs';
 import {tybirth} from './src/tybirth.mjs';
 import {labPage} from './src/lab.mjs';
 import {gear,panel,bars} from './src/ease.mjs';import {MEMS,MCITY} from './src/memories.mjs';import {tagmap} from './src/tagmap.mjs';import {game} from './src/game.mjs';import {FV} from './src/figv.mjs';import {toMd,llms,overview,cite} from './src/open.mjs';import {COUNT,verify,rss,keyFile} from './src/pub.mjs';
