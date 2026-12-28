@@ -8,7 +8,7 @@ export default {
   region: 'kr',
   place: '충청남도 강경 · 호남선', geo: [36.16, 127.01],
   names: ['비 내리는 호남선', '비 나리는 호남선'],
-  img: 'honam-line-rain-1956', alt: '',
+  img: 'honam-line-rain-1956', alt: '비 내리는 시골 역으로 증기기관차가 들어온다. 처마 끝에 등불이 걸려 있고 철길 옆 논에는 어린 모가 줄지어 서 있다',
   key: ['3', '개월'], keyLabel: '노래가 만들어지고 신익희가 숨질 때까지의 시간',
   facts: [['무엇', '손인호가 부른 1956년 대중가요'], ['만든 사람', '손로원 작사, 박춘석 작곡'], ['그날', '1956년 5월 5일 새벽, 호남선 제33열차'], ['숨진 사람', '민주당 대통령 후보 신익희, 63세'], ['퍼진 소문', '부인이 노랫말을 썼다는 말'], ['밝혀진 순서', '노래가 사건보다 석 달 먼저'], ['그날의 비', '재분석 자료로는 새벽에 흐리고 저녁 무렵 비']],
   days: [['05-05', 1956, '호남선 열차의 신익희']],
@@ -67,6 +67,7 @@ export default {
 * 그는 텔레비전에 나오지 않아 얼굴 없는 가수로 불렸다. 처음 모습을 보인 것은 2001년이었다[^2].
 * 박춘석의 본명은 박의병이며, 피아노 연주자로 음악을 시작했다[^1].
 * 비가 이야기의 방향을 바꾼 우리 작품으로는 [[sonagi|소나기]]가, 비 오는 날의 먹을거리로는 [[rain-and-jeon|전]]이 따로 문서로 있다.
+* 노랫말의 날씨가 두고두고 이야기된 다른 노래는 [[dokdo-song|독도는 우리 땅]]이다.
 `,
   tail: ['소나기 한 번이 두 아이의 여름을 바꾼 소설도 있습니다. 그 비는 이야기 속에서 무슨 일을 했을까요?', 'sonagi'],
   src: [['한국민족문화대백과사전: 박춘석', 'https://encykorea.aks.ac.kr/Article/E0072227'], ['서울신문: 가수 손인호 별세(2016)', 'https://m.seoul.co.kr/news/life/culture-news/2016/07/16/20160716800037'], ['오마이뉴스: 63세, 호남선 열차에서 눈을 감다', 'https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0002778115'], ['서울신문: 얼굴 없는 가수 손인호(2006)', 'https://m.seoul.co.kr/news/magazine/we/fine/2006/04/27/20060427326001'], ['ERA5 재분석 자료: 1956년 5월 4~5일 이리 부근 시간별 값', 'https://archive-api.open-meteo.com/v1/archive?latitude=35.95&longitude=126.95&start_date=1956-05-04&end_date=1956-05-05&timezone=Asia/Seoul&models=era5&hourly=precipitation,temperature_2m,cloud_cover'], ['Brown 외: Is there a rhythm of the rain?(Weather, 2015)', 'https://centaur.reading.ac.uk/40739/1/revised2.pdf']],

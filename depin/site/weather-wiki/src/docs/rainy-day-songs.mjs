@@ -8,7 +8,7 @@ export default {
   region: 'kr',
   place: '서울', geo: [37.55, 126.99],
   names: ['비가 오는 날엔', '비도 오고 그래서'],
-  img: 'rainy-day-songs', alt: '',
+  img: 'rainy-day-songs', alt: '빗방울이 흘러내리는 창가에 김이 오르는 머그잔과 나무 라디오가 놓여 있다. 창밖으로 푸르스름한 지붕들이 보인다',
   key: ['23,859', '곡'], keyLabel: '날씨와 견주어 본 영국 순위 곡의 수',
   facts: [['무엇', '비가 오면 다시 듣는 우리 노래와 그 까닭'], ['비가 오는 날엔', '비스트, 2011년. 비 오는 날 녹음'], ['비도 오고 그래서', '헤이즈, 2017년. 큰비 주말에 순위 상승'], ['영국 연구', '1953~2019년 순위에 든 23,859곡'], ['밝은 노래', '해가 길고 따뜻한 달에 더 많음'], ['느리고 슬픈 노래', '날씨와 뚜렷한 관계를 찾지 못함'], ['미국 연구', '글 35억 건, 비 오는 날 덜 밝아짐']],
   days: [['07-03', 2017, '비도 오고 그래서']],
@@ -64,6 +64,7 @@ export default {
 * 비를 맞으며 춤추는 [[singin-in-the-rain|영화의 한 장면]]처럼, 비가 기쁨이 되는 노래도 있다.
 * 비 한 번에 이야기의 방향이 바뀌는 우리 소설로는 [[sonagi|소나기]]가 있다.
 * 우리나라에서 [[hourly-rain-record|한 시간에 가장 많은 비]]가 온 날에는 노래를 들을 겨를이 없었다.
+* 비가 그치기를 비는 노래로는 일본의 [[teru-teru-bozu|데루테루보즈]]가 있다.
 `,
   tail: ['비가 오면 왜 하필 전이 먹고 싶을까요? 빗소리와 기름 소리가 닮았다는 말은 사실일까요?', 'rain-and-jeon'],
   src: [['텐아시아: 비 오는 날 추천 노래(2016)', 'https://www.tenasia.co.kr/article/2016071694604'], ['톱스타뉴스: 비만 오면 돌아오는 노래(2015)', 'https://www.topstarnews.net/news/articleView.html?idxno=123137'], ['Anglada-Tort 외: 영국 순위 음악과 날씨(Royal Society Open Science, 2023)', 'https://researchonline.jcu.edu.au/78664/1/78664.pdf'], ['노컷뉴스: 비도 오고 그래서 순위(2017)', 'https://www.nocutnews.co.kr/news/4808822'], ['Baylis 외: Weather impacts expressed sentiment(PLOS ONE, 2018)', 'https://arxiv.org/pdf/1709.00071'], ['Brown 외: Is there a rhythm of the rain?(Weather, 2015)', 'https://centaur.reading.ac.uk/40739/1/revised2.pdf'], ['엑스포츠뉴스: 장마철에 떠오르는 노래', 'https://www.xportsnews.com/article/992771']],

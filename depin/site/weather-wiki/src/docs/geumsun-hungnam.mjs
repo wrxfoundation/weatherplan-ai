@@ -8,7 +8,7 @@ export default {
   region: 'kr',
   place: '함경남도 흥남', geo: [39.83, 127.62],
   names: ['굳세어라 금순아', '흥남철수'],
-  img: 'geumsun-hungnam', alt: '',
+  img: 'geumsun-hungnam', alt: '눈보라 치는 항구 먼바다에 화물선 한 척이 떠 있다. 눈 덮인 부두의 쇠말뚝 옆에 끈으로 묶은 보따리 하나가 놓여 있다',
   key: ['14,000', '명'], keyLabel: '메러디스 빅토리호 한 척에 탄 피란민',
   facts: [['무엇', '흥남철수로 헤어진 남매를 그린 대중가요'], ['나온 해', '1953년'], ['만든 사람', '강사랑 작사, 박시춘 작곡, 현인 노래'], ['흥남철수', '1950년 12월 15~24일'], ['배를 탄 피란민', '약 9만 1천~10만 명(자료마다 다름)'], ['부두의 추위', '재분석 자료로 12월 18일 최저 영하 14도 안팎'], ['노래의 두 번째 무대', '부산 국제시장과 영도다리']],
   days: [['12-23', 1950, '메러디스 빅토리호 출항']],
@@ -64,6 +64,7 @@ export default {
 * 메러디스 빅토리호의 라루 선장은 뒤에 수도사가 되었다[^5].
 * 눈 내리는 날의 이별은 우리 대중문화에서 되풀이되는 장면이다. [[first-snow|첫눈]] 문서에서 그 반대편, 만남의 눈을 볼 수 있다.
 * 한 대중음악 연구자는 이 노래의 구체적인 이야기 짜임이 장편소설이나 영화 같다고 평했다[^1].
+* 눈과 기다림을 다룬 요즘 노래는 [[andong-station-first-snow|안동역에서]]다.
 `,
   tail: ['같은 한반도의 겨울, 1981년 1월 양평의 온도계는 이보다 훨씬 아래로 내려갔습니다. 그날 아침 무슨 일이 있었을까요?', 'yangpyeong-coldest-day'],
   src: [['데일리안: 굳세어라 금순아와 국제시장', 'https://dailian.co.kr/news/view/486951/'], ['세계일보: 굳세어라 금순아와 흥남철수(2025)', 'https://www.segye.com/newsView/20250708509860'], ['한국민족문화대백과사전: 흥남철수', 'https://encykorea.aks.ac.kr/Article/E0065977'], ['ERA5 재분석 자료: 1950년 12월 흥남 부근', 'https://archive-api.open-meteo.com/v1/archive?latitude=39.83&longitude=127.62&start_date=1950-12-13&end_date=1950-12-25&timezone=Asia/Seoul&models=era5&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max,snowfall_sum'], ['NOAA Mariners Weather Log: Merchant mariners rescue 14,000 Korean refugees', 'https://vos.noaa.gov/MWL/spring_03/voyage.shtml'], ['한국민족문화대백과사전: 현인', 'https://encykorea.aks.ac.kr/Article/E0067445']],

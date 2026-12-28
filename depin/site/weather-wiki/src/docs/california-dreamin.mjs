@@ -8,7 +8,7 @@ export default {
   region: 'na',
   place: '미국 뉴욕 · 로스앤젤레스', geo: [40.78, -73.97],
   names: ['캘리포니아 드리밍', "California Dreamin'"],
-  img: 'california-dreamin', alt: '',
+  img: 'california-dreamin', alt: '눈이 조금 쌓인 겨울 거리와 돌 교회가 창밖으로 보인다. 창턱에는 야자수 해변이 그려진 엽서와 털장갑이 놓여 있다',
   key: ['19', '도'], keyLabel: '1963년 12월 뉴욕과 로스앤젤레스의 낮 기온 차이',
   facts: [['무엇', '마마스 앤 파파스의 1965년 노래'], ['쓴 사람', '존 필립스와 미셸 필립스 부부'], ['쓴 때', '1963년 겨울, 뉴욕'], ['나온 날', '1965년 12월 8일'], ['둘째 절의 무대', '뉴욕 세인트 패트릭 성당'], ['뉴욕 12월 낮', '평균 최고 2.2℃'], ['로스앤젤레스 12월 낮', '평균 최고 21.5℃']],
   days: [['12-08', 1965, '캘리포니아 드리밍이 나온 날']],
@@ -63,6 +63,7 @@ export default {
 * 이 노래를 가장 먼저 녹음한 사람은 그룹의 친구 배리 맥과이어였다. 마마스 앤 파파스는 그 뒤에서 화음을 넣었고, 간주는 플루트가 아니라 하모니카였다[^3].
 * 노래가 그리워하는 도시에도 비는 온다. 왜 비가 겨울에만 몰리는지는 [[never-rains-california|캘리포니아에는 비가 오지 않아]]에서 다룬다.
 * 뉴욕 같은 추위도 견줄 데가 있다. 지구에서 가장 낮은 기온은 [[vostok-1983|보스토크]]에서, 우리나라의 추위 기록은 [[yangpyeong-coldest-day|양평의 가장 추운 날]]에서 볼 수 있다.
+* 따뜻한 캘리포니아에서 거꾸로 눈을 그리워한 노래는 [[white-christmas|화이트 크리스마스]]다.
 `,
   tail: ['우리나라에서 가장 추웠던 날의 기온은 몇 도였을까요? 그날 양평에서는 이상한 일이 벌어졌습니다.', 'yangpyeong-coldest-day'],
   src: [['Far Out: How the most Californian song ever written was born in a New York tenement', 'https://faroutmagazine.co.uk/how-the-most-californian-song-ever-written-was-born-in-a-new-york-tenement/'], ['uDiscover Music: California Dreamin’', 'https://www.udiscovermusic.com/stories/mamas-and-the-papas-california-dreamin-song/'], ['Songfacts: California Dreamin’(미셸 필립스 2002년 인터뷰 인용)', 'https://www.songfacts.com/facts/the-mamas-the-papas/california-dreamin'], ['Den of Geek: Michelle Phillips Looks Back', 'https://www.denofgeek.com/culture/laurel-canyon-michelle-phillips-california-dreamin/'], ['미국 지역기후센터(ACIS): 뉴욕 센트럴파크 일별 기온과 눈', 'https://data.rcc-acis.org/StnData?sid=305801&sdate=1962-12-01&edate=1964-03-31&elems=maxt,mint,snow&output=csv'], ['미국 지역기후센터(ACIS): 로스앤젤레스 시내 일별 기온', 'https://data.rcc-acis.org/StnData?sid=CQT&sdate=1962-12-01&edate=1964-03-31&elems=maxt,mint,pcpn,snow&output=csv']],

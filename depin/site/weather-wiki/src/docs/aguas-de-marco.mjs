@@ -8,7 +8,7 @@ export default {
   region: 'sa',
   place: '브라질 리우데자네이루주 산악 지대', geo: [-22.2, -43.0],
   names: ['3월의 물', 'Águas de Março'],
-  img: 'aguas-de-marco', alt: '',
+  img: 'aguas-de-marco', alt: '비에 젖은 붉은 흙길과 불어난 개울. 앞쪽 물가에 나뭇가지와 돌, 붉은 꽃, 달팽이가 있고 뒤로 벽돌집과 푸른 산이 보인다',
   key: ['175', 'mm'], keyLabel: '리우데자네이루의 3월 평년 강수량',
   facts: [['무엇', '톰 조빙이 1972년에 쓴 노래'], ['뜻', '3월의 물, 여름 끝의 비'], ['쓴 곳', '리우 산골 포수 푼두의 농장'], ['쓴 종이', '빵을 싸던 종이, 연필'], ['처음 나온 곳', '신문에 끼워 준 작은 음반'], ['널리 알려진 녹음', '1974년, 엘리스 헤지나와 함께'], ['말이 된 노래', '늦여름 큰비를 가리키는 말로 굳어짐']],
   days: [['03-01', 1972, '3월의 물이 태어난 늦여름']],
@@ -64,6 +64,7 @@ export default {
 * 조빙은 시쿠 부아르키가 1971년에 낸 노래에서 자극을 받았다고 한다. 낱말을 벽돌처럼 쌓아 올리는 방식이 닮았다[^2].
 * 「3월의 물」은 영어, 스페인어, 일본어, 이탈리아어, 독일어로도 불렸다[^1].
 * 비와 진흙이 사람을 가두는 이야기로는 [[mawsynram|마우신람]]이 있고, 비 내리는 아마존의 번개는 [[catatumbo|카타툼보]]에서 볼 수 있다. 같은 남미에서 바닷물이 데워지자 사막에 비가 쏟아진 해는 [[peru-1925|페루 1925]]다.
+* 비를 기다리는 대륙을 노래한 곡은 [[africa-toto|아프리카]]다.
 `,
   tail: ['사막에 몇 달 동안 비가 쏟아지자 이상한 일이 벌어졌습니다. 1925년 페루에서는 무슨 일이 있었을까요?', 'peru-1925'],
   src: [['NSC Total: O que são as Águas de Março', 'https://www.nsctotal.com.br/entretenimento/o-que-sao-as-aguas-de-marco-da-musica-de-elis-e-tom'], ['CartaCapital: Livro reúne ensaios sobre Águas de Março', 'https://www.cartacapital.com.br/blogs/augusto-diniz/livro-reune-ensaios-sobre-aguas-de-marco-magistral-composicao-de-tom-jobim/'], ['Rolling Stone Brasil: Águas de Março', 'https://rollingstone.com.br/artigo/noticia-3940/'], ['Nestrovski: O samba mais bonito do mundo(Teresa, 상파울루대학교, 2004)', 'https://revistas.usp.br/teresa/article/view/116372'], ['Le Petit Journal: Une chanson, une histoire, Águas de Março', 'https://lepetitjournal.com/sao-paulo/actualites/une-chanson-une-histoire-aguas-de-marco-41978'], ['ERA5 재분석 자료: 1972년 리우 산악 지대 하루 강수량', 'https://archive-api.open-meteo.com/v1/archive?latitude=-22.15&longitude=-43.0&start_date=1972-01-01&end_date=1972-04-15&timezone=America/Sao_Paulo&models=era5&daily=precipitation_sum'], ['Climatempo: 리우데자네이루 기후 평년값', 'https://www.climatempo.com.br/climatologia/321/rio-de-janeiro-rj']],

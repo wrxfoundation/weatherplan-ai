@@ -8,7 +8,7 @@ export default {
   region: 'na',
   place: '미국 로스앤젤레스 베벌리힐스', geo: [34.07, -118.4],
   names: ['화이트 크리스마스', 'White Christmas'],
-  img: 'white-christmas', alt: '',
+  img: 'white-christmas', alt: '야자수와 오렌지나무가 있는 햇볕 좋은 수영장 옆 탁자에 유리공이 놓여 있다. 유리공 안에는 눈 내리는 마을이 들어 있다',
   key: ['10', '% 미만'], keyLabel: '미국 서해안에서 성탄절에 눈이 쌓여 있을 확률',
   facts: [['무엇', '어빙 벌린이 쓴 성탄절 노래'], ['가장 오래된 악보', '1940년 1월 8일'], ['첫 방송', '1941년 12월 25일, 빙 크로스비'], ['영화', '1942년, 아카데미 주제가상'], ['사라진 머리말', '베벌리힐스의 햇볕과 야자수'], ['로스앤젤레스의 눈', '1932년 1월 15일 5cm가 가장 큰 기록'], ['기상 기관의 기준', '12월 25일에 눈이 1인치(2.5cm) 이상 쌓임']],
   days: [['12-25', 1941, '화이트 크리스마스 첫 방송']],
@@ -61,6 +61,7 @@ export default {
 * 그는 이 노래를 두고 자기가 쓴 가장 좋은 노래일 뿐 아니라 누가 쓴 노래보다도 좋다고 비서에게 말했다고 한다[^4].
 * 벌린은 러시아에서 태어난 유대인으로, 다섯 살에 박해를 피해 미국으로 건너왔다[^2].
 * 더운 날에 쓴 눈 노래는 또 있다. [[let-it-snow|렛 잇 스노]]는 같은 도시의 7월에 나왔다. 눈 속의 기차 여행은 [[snow-country|설국]]에서 이어진다.
+* 눈 덮인 마을에서 정말로 태어난 성탄 노래는 [[silent-night|고요한 밤]]이다.
 `,
   tail: ['7월의 로스앤젤레스에서 쓴 눈 노래도 있습니다. 그날은 정말 기록적으로 더웠을까요?', 'let-it-snow'],
   src: [['미국 의회도서관: Trending, A White Christmas(2014)', 'https://blogs.loc.gov/loc/2014/11/trending-a-white-christmas'], ['Smithsonian Magazine: Tragedy Struck Composer Irving Berlin on Christmas Day', 'https://www.smithsonianmag.com/arts-culture/tragedy-struck-composer-irving-berlin-on-christmas-day-years-later-he-would-write-one-of-the-all-time-holiday-classics-180987920/'], ['Sunset Magazine: White Christmas Was Actually About Beverly Hills', 'https://sunset.com/lifestyle/white-christmas-is-actually-about-beverly-hills'], ['CBS News: The Story Of White Christmas', 'https://www.cbsnews.com/news/the-story-of-white-christmas/'], ['미국 지역기후센터(ACIS): 로스앤젤레스 시내 일별 최고기온', 'https://data.rcc-acis.org/StnData?sid=CQT&sdate=1940-12-01&edate=2020-12-31&elems=maxt&output=csv'], ['미국 지역기후센터(ACIS): 로스앤젤레스 시내 일별 눈', 'https://data.rcc-acis.org/StnData?sid=CQT&sdate=1921-07-01&edate=2025-12-31&elems=snow&output=csv'], ['미국 해양대기청: Are you dreaming of a white Christmas?', 'https://www.climate.gov/news-features/understanding-climate/interactive-map-are-you-dreaming-white-christmas']],

@@ -8,7 +8,7 @@ export default {
   region: 'na',
   place: '미국 로스앤젤레스 할리우드', geo: [34.1, -118.33],
   names: ['렛 잇 스노', 'Let It Snow'],
-  img: 'let-it-snow', alt: '',
+  img: 'let-it-snow', alt: '한여름의 방에 뚜껑 열린 피아노와 선풍기, 얼음물 한 잔이 있다. 피아노에서 눈송이가 바람처럼 흘러나오고 창밖에는 야자수가 서 있다',
   key: ['31.7', '℃'], keyLabel: '1945년 7월 로스앤젤레스 시내의 가장 높은 기온',
   facts: [['무엇', '새미 칸 노랫말, 줄 스타인 곡의 겨울 노래'], ['쓴 때', '1945년 7월, 할리우드'], ['첫 녹음', '1945년 10월, 본 먼로'], ['성탄절 언급', '없음'], ['회상 속 그날', '역사상 손꼽히게 더운 날'], ['시내 관측', '7월 최고 31.7℃(22일)'], ['골짜기 쪽 관측', '버뱅크 35.6℃(21일)']],
   days: [['07-22', 1945, '렛 잇 스노의 달, 시내 최고기온']],
@@ -58,6 +58,7 @@ export default {
 * 지금 가장 자주 들리는 것은 딘 마틴이 1966년에 부른 것이다. 이 녹음은 50년이 넘게 지난 2018년에야 미국 순위 백 위 안에 들어갔다[^1].
 * 두 사람은 뒤에 거꾸로 된 노래도 썼다. 겨울에 지난여름의 즐거운 기억을 꺼내 보는 노래다[^1].
 * 기억 속 더위와 기록이 어긋나는 예로는 58도로 알려졌다가 지워진 [[el-azizia-1922|엘아지지아]]가 있다. 진짜로 높은 값은 [[death-valley-1913|데스밸리 1913]]에서, 우리나라의 더위 기록은 [[yangsan-hottest-day|양산의 가장 더운 날]]에서 볼 수 있다.
+* 성탄절이 나오지 않는 또 다른 겨울 노래는 [[jingle-bells|징글벨]]이다.
 `,
   tail: ['세계에서 가장 더운 곳으로 90년 동안 교과서에 실렸던 기록이 지워졌습니다. 무엇이 잘못됐던 걸까요?', 'el-azizia-1922'],
   src: [['Mental Floss: 8 Surprising Facts About Let It Snow', 'https://www.mentalfloss.com/holidays/christmas/let-it-snow-song-facts'], ['WNYC: Snow in July', 'https://www.wnyc.org/story/snow-july/'], ['미국 지역기후센터(ACIS): 로스앤젤레스 시내 일별 최고기온', 'https://data.rcc-acis.org/StnData?sid=CQT&sdate=1921-07-01&edate=2025-07-31&elems=maxt&output=csv'], ['CBS Los Angeles: The Christmas Song Was Inspired By Hot July Day', 'https://www.cbsnews.com/losangeles/news/nat-king-coles-the-christmas-song-was-inspired-by-hot-july-day-in-toluca-lake/'], ['미국 가톨릭대학교 도서관: The American Christmas Songbook, Let it Snow(2017)', 'https://lib.cua.edu/wordpress/newsevents/9697/'], ['미국 지역기후센터(ACIS): 버뱅크 비행장 1945년 7월', 'https://data.rcc-acis.org/StnData?sid=BUR&sdate=1945-07-01&edate=1945-07-31&elems=maxt&output=csv']],

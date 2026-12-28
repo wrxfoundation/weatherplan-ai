@@ -8,7 +8,7 @@ export default {
   region: 'na',
   place: '미국 테네시주 내슈빌', geo: [36.16, -86.78],
   names: ['Back-Water Blues', '베시 스미스'],
-  img: 'backwater-blues', alt: '',
+  img: 'backwater-blues', alt: '비 내리는 강이 넘쳐 나무집 계단까지 물이 찼다. 현관 옆 말뚝에 빈 나룻배가 묶여 있고 멀리 철교가 보인다',
   key: ['56.2', '피트'], keyLabel: '1927년 1월 1일 내슈빌에서 잰 컴벌랜드강 수위(약 17.1m)',
   facts: [['무엇', '베시 스미스가 쓰고 부른 블루스'], ['녹음', '1927년 2월 17일, 뉴욕'], ['나온 날', '1927년 3월 20일'], ['흔한 오해', '1927년 봄 미시시피 대홍수를 노래했다는 설명'], ['실제 배경', '1926년 성탄절 무렵 내슈빌 홍수로 봄'], ['집을 잃은 사람', '약 1만 명'], ['밝힌 사람', '음악학자 데이비드 에번스']],
   days: [['01-01', 1927, '내슈빌 컴벌랜드강 최고 수위']],
@@ -64,6 +64,7 @@ export default {
 * 스미스는 1920년대에 가장 많은 돈을 받던 블루스 가수였고 블루스의 여제로 불렸다. 남긴 녹음은 160곡이다[^2].
 * 내슈빌 홍수 때 유명한 공연장 라이먼 강당이 피난처로 쓰였다[^5].
 * 물난리가 도시의 모습을 바꾼 우리 이야기로는 [[great-flood-1925|을축년 대홍수]]가 있다. 태풍과 만조가 겹쳐 물이 되밀린 일은 [[katrina-2005|카트리나]]에서, 하루에 쏟아진 비의 기록은 [[rusa-gangneung-870mm|강릉 870mm]]에서 볼 수 있다.
+* 허리케인을 웃음으로 바꾼 노래는 [[wild-gilbert|와일드 길버트]]다.
 `,
   tail: ['1925년 여름, 한강도 물길을 바꿀 만큼 넘쳤습니다. 그 홍수는 땅속에서 무엇을 드러냈을까요?', 'great-flood-1925'],
   src: [['Vanderbilt University: Nashville flood the origin of Bessie Smith hit(2004)', 'https://news.vanderbilt.edu/2004/02/13/nashville-flood-the-origin-of-bessie-smith-hit-scholar-reveals-david-evans-makes-revelation-during-blues-class-at-vanderbilt-59762/'], ['JSTOR Daily: The Flood Behind Bessie Smith’s Back-Water Blues', 'https://daily.jstor.org/the-flood-behind-bessie-smiths-back-water-blues/'], ['Eos(미국지구물리학연합): Reimagining a Fatal Flood', 'https://eos.org/research-spotlights/reimagining-a-fatal-flood'], ['미국 기상청 내슈빌: February 2019 vs December 1926', 'https://www.weather.gov/ohx/February2019vsDecember1926'], ['미국 기상청 내슈빌: 날짜별 기상 기록', 'https://www.weather.gov/ohx/calendar']],

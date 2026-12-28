@@ -8,7 +8,7 @@ export default {
   region: 'na',
   place: '미국 로스앤젤레스', geo: [34.05, -118.24],
   names: ['It Never Rains in Southern California', '앨버트 해먼드'],
-  img: 'never-rains-california', alt: '',
+  img: 'never-rains-california', alt: '야자수가 늘어선 거리에 비가 쏟아져 길이 물에 비친다. 물이 떨어지는 차양 아래 낡은 가죽 가방 하나가 놓여 있다',
   key: ['34', '일'], keyLabel: '로스앤젤레스 시내에 한 해 동안 비가 오는 날(평년)',
   facts: [['무엇', '앨버트 해먼드의 1972년 노래'], ['함께 쓴 사람', '마이크 헤이즐우드'], ['쓴 곳', '런던'], ['진짜 무대', '스페인의 기차역'], ['평년 강수', '한 해 362mm'], ['7월과 8월', '두 달 합쳐 1mm가 안 됨'], ['노래가 나온 겨울', '한 해 540mm, 앞 해의 세 배']],
   days: [['02-11', 1973, '노래가 퍼지던 겨울, 로스앤젤레스 큰비']],
@@ -62,6 +62,7 @@ export default {
 * 해먼드의 아들은 록 밴드의 기타 연주자가 되었다[^2].
 * 비가 정말로 오지 않는 곳은 따로 있다. 칠레의 [[atacama|아타카마]]에서는 몇 해를 이어 비가 오지 않기도 한다. 반대로 비가 그치지 않는 곳은 [[mawsynram|마우신람]]이다.
 * 뉴욕의 추위 속에서 캘리포니아의 겨울 해를 그리워한 노래는 [[california-dreamin|캘리포니아 드리밍]]에 있다.
+* 비가 여름을 닫는 남반구의 노래는 [[aguas-de-marco|3월의 물]]이다.
 `,
   tail: ['정말로 비가 오지 않는 땅이 있습니다. 그곳의 생물은 물을 어디서 얻을까요?', 'atacama'],
   src: [['American Songwriter: The (Mostly) Real-Life Story Behind It Never Rains in Southern California', 'https://americansongwriter.com/the-mostly-real-life-story-behind-it-never-rains-in-southern-california-by-albert-hammond/'], ['Songfacts: It Never Rains In Southern California(해먼드 인터뷰)', 'https://www.songfacts.com/facts/albert-hammond/it-never-rains-in-southern-california'], ['미국 지역기후센터(ACIS): 로스앤젤레스 시내 일별 강수량', 'https://data.rcc-acis.org/StnData?sid=CQT&sdate=1877-07-01&edate=2026-06-30&elems=pcpn&output=csv'], ['Spectrum News: Why doesn’t it rain in California during the summer?(2020)', 'https://spectrumnews1.com/ca/la-west/weather/2020/10/13/why-doesn-t-it-rain-in-california-during-the-summer-']],

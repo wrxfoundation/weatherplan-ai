@@ -8,7 +8,7 @@ export default {
   region: 'eu',
   place: '영국 · 아일랜드', geo: [52.11, -2.08],
   names: ['엄브렐라', 'Umbrella', '리한나의 저주'],
-  img: 'umbrella-2007', alt: '',
+  img: 'umbrella-2007', alt: '물에 잠긴 영국 풀밭에 검은 우산이 뒤집힌 채 떠 있다. 빗방울이 동그라미를 그리고 뒤로 돌 교회와 벽돌집이 보인다',
   key: ['387.6', 'mm'], keyLabel: '2007년 5~7월 잉글랜드와 웨일스에 온 비(7월 하순 잠정값)',
   facts: [['무엇', '리한나의 2007년 노래와 그해 여름의 비'], ['영국 순위', '열 주 동안 꼭대기'], ['잉글랜드 · 웨일스 강수', '5~7월 387.6mm, 1766년 관측 이래 가장 많음'], ['하루 폭우', '7월 20일 퍼쇼어 120.8mm'], ['더블린', '33일 내리 비 온 날'], ['진짜 까닭', '남쪽으로 내려온 제트기류'], ['같은 때 남유럽', '덥고 메말라 산불']],
   days: [['07-20', 2007, '엄브렐라의 여름, 잉글랜드 폭우']],
@@ -65,6 +65,7 @@ export default {
 * 노래는 뉴질랜드와 루마니아에서도 궂은 날씨와 겹쳤다고 전한다. 뉴질랜드에서는 홍수와 회오리바람이, 루마니아에서는 가뭄 끝의 큰비가 노래 탓이 되었다[^3].
 * 영국 연구진이 순위에 오른 노래들을 살핀 결과는 거꾸로다. 노래가 날씨를 바꾸는 것이 아니라 날씨가 듣는 노래를 바꾼다. 자세한 것은 [[rainy-day-songs|비 오는 날 듣는 노래]]에 있다.
 * 우연을 묶어 까닭을 찾는 마음은 오래된 버릇이다. 마멋이 봄을 점치는 [[groundhog-day|그라운드호그 데이]]도 그렇고, 배가 사라진 바다를 둘러싼 [[bermuda-triangle|버뮤다 삼각지대]]도 그렇다.
+* 같은 해에 비를 맞으며 부른 무대는 [[purple-rain-2007|보랏빛 비]]에서 다룬다.
 `,
   tail: ['비가 오면 정말 비 노래를 더 들을까요? 수십 해치 순위와 날씨를 맞대 본 연구가 있습니다.', 'rainy-day-songs'],
   src: [['NME: Umbrella, longest-running Number One in a decade(2007)', 'https://www.nme.com/news/music/rihanna-339-1399879'], ['The Daily Edge: Remember when it rained for the entire summer(2017)', 'https://www.dailyedge.ie/rihanna-umbrella-summer-ireland-3494349-Jul2017/'], ['PAPER: Rihanna and the Umbrella Curse', 'https://www.papermag.com/rihanna-umbrella-curse'], ['University of Reading: What happened to the summer of 2007?', 'https://archive.reading.ac.uk/news-events/2007/July/pr6880.html'], ['4NI: May, June and July wettest months on record(영국 기상청 발표, 2007)', 'https://4ni.co.uk/uk-national-news/63698/may-june-and-july-wettest-months-on-record'], ['영국 정부: The costs of the summer 2007 floods in England', 'https://www.gov.uk/flood-and-coastal-erosion-risk-management-research-reports/the-costs-of-the-summer-2007-floods-in-england']],

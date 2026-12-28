@@ -8,7 +8,7 @@ export default {
   region: 'eu',
   place: '스위스 쥐라산맥 기슭', geo: [46.6, 6.3],
   names: ['미스터 블루 스카이', 'Mr. Blue Sky'],
-  img: 'mr-blue-sky', alt: '',
+  img: 'mr-blue-sky', alt: '창문 너머로 산장과 안개 바다, 눈 덮인 알프스가 파란 하늘 아래 펼쳐진다. 창가 피아노 위에서 빈 악보가 바람에 날린다',
   key: ['9', '일'], keyLabel: '재분석 자료에서 해가 거의 나지 않은 1977년 봄의 날들',
   facts: [['무엇', 'ELO의 노래, 제프 린이 씀'], ['쓴 곳', '제네바호 가까운 쥐라산맥의 산장'], ['쓴 때', '1977년 4월 무렵부터'], ['본인의 기억 하나', '두 주 동안 어둡고 안개'], ['본인의 기억 둘', '처음 나흘쯤 안개'], ['해가 난 뒤', '두 주 동안 열네 곡쯤'], ['끝에 나오는 기계 목소리', '판을 뒤집어 달라는 부탁']],
   days: [['05-02', 1977, '쥐라 산장 부근의 하늘이 갠 날']],
@@ -62,6 +62,7 @@ export default {
 * 뒤에서 또각또각 울리는 소리는 드럼 연주자가 소화기를 두드린 것이다[^1].
 * 린은 뒤에 비틀스의 마지막 신곡들을 함께 만들었다[^3]. 비틀스의 해 노래는 [[here-comes-the-sun|히어 컴즈 더 선]]이다.
 * 안개 위로 올라서면 다른 세상이 있다. 구름바다 위에 자기 그림자가 거인처럼 비치는 [[brocken-spectre|브로켄의 요괴]]도 산과 안개가 함께 만드는 일이다.
+* 구름을 위에서 내려다보고 쓴 노래는 [[both-sides-now|구름의 양쪽]]에 있다.
 `,
   tail: ['산을 넘은 바람이 하루아침에 눈을 녹인다고 합니다. 바람은 왜 산을 넘으면 뜨거워질까요?', 'foehn'],
   src: [['MusicRadar: How ELO’s Jeff Lynne created Mr. Blue Sky', 'https://www.musicradar.com/artists/it-was-dark-and-misty-for-two-weeks-and-i-didnt-come-up-with-a-thing-suddenly-the-sun-shone-and-it-was-wow-how-elos-jeff-lynne-created-his-masterpiece-mr-blue-sky'], ['Rolling Stone: ELO’s Jeff Lynne, My Life in 15 Songs', 'https://www.rollingstone.com/music/music-lists/elos-jeff-lynne-my-life-in-15-songs-29250/'], ['Gold Radio: The making of Mr Blue Sky', 'https://www.goldradio.com/features/song-facts/mr-blue-sky-elo-lyrics-meaning/'], ['ERA5 재분석 자료: 1977년 4~5월 쥐라산맥 기슭', 'https://archive-api.open-meteo.com/v1/archive?latitude=46.6&longitude=6.3&start_date=1977-04-01&end_date=1977-05-31&timezone=Europe/Zurich&models=era5&daily=sunshine_duration,cloud_cover_mean,precipitation_sum,temperature_2m_max'], ['스위스 기상청: 스위스 고원의 안개', 'https://www.meteoswiss.admin.ch/weather/weather-and-climate-from-a-to-z/fog/swiss-plateau-fog-hole.html'], ['스위스 기상청: 안개', 'https://www.meteoswiss.admin.ch/weather/weather-and-climate-from-a-to-z/fog.html']],

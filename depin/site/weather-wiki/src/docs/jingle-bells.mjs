@@ -8,7 +8,7 @@ export default {
   region: 'na',
   place: '미국 보스턴 · 서배너', geo: [42.36, -71.06],
   names: ['징글벨', 'Jingle Bells'],
-  img: 'jingle-bells', alt: '',
+  img: 'jingle-bells', alt: '눈 쌓인 마을 길을 갈색 말 한 마리가 빈 썰매를 끌고 달린다. 앞쪽 울타리 기둥에 놋쇠 방울이 달린 가죽끈이 걸려 있다',
   key: ['16', '일'], keyLabel: '1950~2025년 서배너 공항에서 눈이 잰 만큼 온 날',
   facts: [['무엇', '제임스 피어폰트가 쓴 썰매 노래'], ['처음 불린 날', '1857년 9월 15일, 보스턴'], ['처음 제목', '말 한 마리가 끄는 지붕 없는 썰매'], ['지금 제목', '1859년 다시 낼 때부터'], ['다투는 도시', '매사추세츠 메드퍼드, 조지아 서배너'], ['성탄절과의 관계', '노랫말에 성탄절이 나오지 않음'], ['우주에서', '1965년 12월 우주선 안에서 연주']],
   days: [['09-15', 1857, '징글벨이 처음 무대에 오른 날']],
@@ -61,6 +61,7 @@ export default {
 * 이 노래는 우주에서도 울렸다. 1965년 12월 우주비행사 두 사람이 수상한 물체가 보인다고 땅을 놀라게 한 뒤, 챙겨 간 하모니카와 썰매 방울로 연주했다[^1].
 * 남쪽 도시에 눈이 오면 왜 큰일이 되는지는 [[first-snow|첫눈]] 문서와 견주어 보면 좋다. 강이 얼어 썰매가 달리던 런던은 [[thames-frost-fair|템스강 얼음 축제]]에 있다.
 * 눈송이를 사진으로 남긴 버몬트의 농부는 [[wilson-bentley|윌슨 벤틀리]]다.
+* 눈길이 아니라 안개가 산타를 막아선 이야기는 [[rudolph-fog|루돌프와 안개]]에서 다룬다.
 `,
   tail: ['런던 한복판의 강이 얼어 그 위에 장이 섰던 때가 있습니다. 얼음은 얼마나 두꺼웠을까요?', 'thames-frost-fair'],
   src: [['History.com: 8 Things You Might Not Know About Jingle Bells', 'https://www.history.com/articles/8-things-you-may-not-know-about-jingle-bells'], ['Boston University: Jingle Bells history(2016)', 'https://www.bu.edu/articles/2016/jingle-bells-history/'], ['Kyna Hamill: “The story I must tell”(Theatre Survey, 2017)', 'https://www.cambridge.org/core/journals/theatre-survey/article/story-i-must-tell-jingle-bells-in-the-minstrel-repertoire/D42C78950A58BDB88290954F73B195B2'], ['미국 지역기후센터(ACIS): 서배너 공항 일별 눈', 'https://data.rcc-acis.org/StnData?sid=SAV&sdate=1950-01-01&edate=2025-12-31&elems=snow&output=csv']],

@@ -8,7 +8,7 @@ export default {
   region: 'na',
   place: '미국 텍사스주 팜파', geo: [35.54, -100.96],
   names: ["So Long, It's Been Good to Know Yuh", 'Dusty Old Dust', '우디 거스리'],
-  img: 'dusty-old-dust', alt: '',
+  img: 'dusty-old-dust', alt: '거대한 갈색 먼지벽이 들판의 작은 마을로 다가온다. 앞쪽 철조망 기둥에 낡은 기타와 붓이 꽂힌 양동이가 기대어 있다',
   key: ['97', 'km/h'], keyLabel: '검은 일요일 텍사스 북부의 바람(시속 60마일)',
   facts: [['무엇', '우디 거스리가 먼지폭풍을 겪고 쓴 노래'], ['처음 제목', '먼지투성이 묵은 먼지'], ['무대', '텍사스주 팜파, 그레이 카운티'], ['그날', '1935년 4월 14일, 검은 일요일'], ['애머릴로에 닿은 시각', '저녁 7시 20분'], ['거스리가 산 때', '1929년 무렵부터 1937년까지'], ['녹음', '1940년']],
   days: [['04-14', 1935, '잘 있어요, 반가웠어요가 태어난 먼지폭풍']],
@@ -59,6 +59,7 @@ export default {
 * 팜파에는 거스리가 일하던 약국 건물이 기념관으로 남아 있다. 마을이 그를 기리기까지는 오랜 다툼이 있었다. 1990년대에도 회의장에서 그를 헐뜯는 사람이 있었다고 한다[^3].
 * 공원에는 그의 다른 노래를 악보 모양으로 만든 43m짜리 쇠 조각이 있다[^3].
 * 비 대신 [[parasite-rain|재난을 부르는 비]]를 다룬 작품이나, 홍수를 노래한 [[backwater-blues|백워터 블루스]]와 견주어 들으면 날씨가 가난한 사람에게 먼저 닿는다는 것이 보인다.
+* 그를 영웅으로 여긴 딜런의 비 노래는 [[hard-rain|하드 레인]]이다.
 `,
   tail: ['1935년 4월 14일, 맑은 일요일에 하늘이 무너진 것처럼 어두워졌습니다. 그 흙은 어디서 왔을까요?', 'black-sunday-1935'],
   src: [['미국 기상청 노먼: The Black Sunday Dust Storm of April 14, 1935', 'https://www.weather.gov/oun/events-19350414'], ['오클라호마 역사협회: Guthrie, Woodrow Wilson', 'https://www.okhistory.org/publications/enc/entry?entry=GU006'], ['Texas Highways: Pampa is the Land of Woody Guthrie', 'https://texashighways.com/culture/arts-entertainment/pampa-is-the-land-of-woody-guthrie/'], ['Woody Guthrie Publications: Biography', 'https://www.woodyguthrie.org/biography/biography2.htm']],

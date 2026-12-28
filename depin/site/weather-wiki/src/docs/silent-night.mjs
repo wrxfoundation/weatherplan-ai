@@ -8,7 +8,7 @@ export default {
   region: 'eu',
   place: '오스트리아 오베른도르프', geo: [47.94, 12.94],
   names: ['고요한 밤 거룩한 밤', '슈틸레 나흐트'],
-  img: 'silent-night', alt: '',
+  img: 'silent-night', alt: '별이 뜬 겨울밤 눈 덮인 강가의 작은 교회 창에 불이 켜져 있다. 앞쪽 나무 의자에 기타와 등불이 놓여 있다',
   key: ['1899', '년'], keyLabel: '노래가 처음 불린 성당을 끝내 못 쓰게 만든 홍수',
   facts: [['무엇', '1818년에 처음 불린 성탄 노래'], ['노랫말', '요제프 모어, 1816년에 시로 씀'], ['곡', '프란츠 크사버 그루버'], ['첫 노래', '1818년 12월 24일, 성 니콜라 성당'], ['악기', '기타'], ['쥐 이야기', '1954년에야 등장'], ['성당의 끝', '1897년과 1899년 홍수 뒤 1906년부터 철거']],
   days: [['12-24', 1818, '고요한 밤이 처음 불린 밤']],
@@ -67,6 +67,7 @@ export default {
 * 한 음악학자는 그루버의 가락이 물결을 흉내 내는 이탈리아식 노래 틀을 따른다고 본다. 그날 밤 성당에 앉은 사람이 대부분 강에서 일하는 이들이었기 때문이라는 추측이며, 증명할 수는 없다고 스스로 덧붙였다[^2].
 * 모어는 자기 모습을 그림으로 남기기를 늘 마다했다. 그래서 훗날 조각가는 무덤을 찾아가 얼굴을 짐작해야 했다[^1].
 * 추위가 유럽의 강을 얼리던 시절은 [[thames-frost-fair|템스강 얼음 축제]]에, 화산이 하늘빛을 바꾼 일은 [[krakatoa-1883|크라카타우]]에 있다.
+* 폭풍 속 바다에서 시작된 찬송가 이야기는 [[amazing-grace|어메이징 그레이스]]에 있다.
 `,
   tail: ['1816년, 유럽과 북미에서 여름이 사라졌습니다. 화산 하나가 어떻게 지구 반대편의 농사를 망쳤을까요?', 'year-without-summer'],
   src: [['Smithsonian Magazine: 고요한 밤 200년(2018)', 'https://www.smithsonianmag.com/smart-news/silent-night-celebrates-its-bicentennial-180971044/'], ['Anchorage Daily News: Silent Night, born of war and disaster(2018)', 'https://www.adn.com/arts/music/2018/12/23/silent-night-how-a-beloved-christmas-carol-was-born-of-war-and-disaster-200-years-ago/'], ['SalzburgerLand: Oberndorf', 'https://www.salzburgerland.com/en/oberndorf-2/'], ['Stille-Nacht-Gesellschaft: Oberndorf', 'https://www.stillenacht.at/en/sites/oberndorf'], ['SalzburgerLand: Myths and legends', 'https://www.salzburgerland.com/en/myths-and-legends/']],

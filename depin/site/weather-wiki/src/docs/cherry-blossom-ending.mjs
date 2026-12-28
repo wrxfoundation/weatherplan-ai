@@ -8,7 +8,7 @@ export default {
   region: 'kr',
   place: '충청남도 천안', geo: [36.83, 127.18],
   names: ['벚꽃 엔딩'],
-  img: 'cherry-blossom-ending', alt: '',
+  img: 'cherry-blossom-ending', alt: '가로등이 켜진 강가의 벚꽃길에 꽃잎이 바람을 타고 휘돌아 날린다. 돌담 옆에 자전거 한 대가 서 있다',
   key: ['3월 24일', ''], keyLabel: '1922년 관측을 시작한 뒤 서울에서 벚꽃이 가장 일찍 핀 날(2021년)',
   facts: [['무엇', '2012년에 나온 밴드 버스커버스커의 봄 노래'], ['만든 사람', '장범준'], ['만든 까닭', '연인만 보이는 벚꽃이 빨리 졌으면 해서'], ['노래의 무대로 꼽히는 곳', '천안의 한 고등학교 벚꽃길'], ['서울 개화 평년값', '4월 8일(1991~2020년)'], ['가장 이른 개화', '2021년 3월 24일'], ['개화의 기준', '한 가지에 세 송이 이상 활짝 핀 때']],
   days: [['03-24', 2021, '가장 이른 서울 벚꽃']],
@@ -65,6 +65,7 @@ export default {
 * 서울기상관측소는 [[first-snow|첫눈]]을 정하는 곳이기도 하다. 봄의 첫 꽃과 겨울의 첫눈이 같은 언덕에서 정해진다.
 * 계절을 동물에게 묻는 나라도 있다. [[groundhog-day|그라운드호그 데이]]에는 마멋이 봄이 오는 때를 점친다.
 * 여름이 한 해 동안 사라진 적도 있다. [[year-without-summer|1816년]]의 이야기다.
+* 봄이 아니라 가을 하루를 기다리는 노래로는 [[october-fine-day|10월의 어느 멋진 날에]]가 있다.
 `,
   tail: ['봄의 끝에 벚꽃이 있다면 겨울의 처음에는 첫눈이 있습니다. 첫눈은 누가, 어디서 보아야 첫눈이 될까요?', 'first-snow'],
   src: [['보그 코리아: 벚꽃 엔딩을 만든 까닭(2019)', 'https://www.vogue.co.kr/2019/03/21/%ec%9e%a5%eb%b2%94%ec%a4%80%ec%9d%b4-%eb%b0%9d%ed%9e%8c-%eb%b2%9a%ea%bd%83%ec%97%94%eb%94%a9-%ec%a0%80%ec%9e%91%ea%b6%8c%eb%a3%8c%ec%9d%98-%ec%a7%84%ec%8b%a4/'], ['기상청 보도자료: 2023년 서울 벚꽃 개화', 'https://www.kma.go.kr/kma/flexer/html/press/2023/03/25/ATC202303251459032_bda3c608-6554-4e62-8720-2428bdc5dc76.hwp.files/Sections1.html'], ['기상청 보도자료: 2021년 서울 벚꽃 개화', 'https://www.kma.go.kr/kma/flexer/html/press/2021/03/25/ATC202103250959131_b25f3aed-6764-4570-85bf-5430eaee9912.hwp.files/Sections1.html'], ['수도권기상청 보도자료: 2026년 서울 벚꽃 개화', 'https://www.weather.go.kr/kma/flexer/html/press/2026/03/29/ATC202603291603412_b86c30ac-d966-46d4-94a2-02c312fb8a7f.hwp.files/Sections1.html'], ['브라보 마이 라이프: 천안 벚꽃 명소', 'https://bravo.etoday.co.kr/view/atc_view/1871'], ['음악 자료 분석 뉴스레터: 벚꽃 개화기간이 짧으면(2021)', 'https://maily.so/musicdata/posts/0101fe']],

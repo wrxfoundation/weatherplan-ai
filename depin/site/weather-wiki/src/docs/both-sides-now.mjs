@@ -8,7 +8,7 @@ export default {
   region: 'na',
   place: '비행기 안, 북아메리카', geo: null,
   names: ['보스 사이즈 나우', 'Both Sides Now'],
-  img: 'both-sides-now', alt: '',
+  img: 'both-sides-now', alt: '비행기 창밖으로 구름을 내려다본 모습. 구름 위 비행기 그림자를 둥근 무지개 고리가 두르고 창가 탁자에 책이 펼쳐져 있다',
   key: ['50만', 'kg'], keyLabel: '가로세로 높이 1km인 뭉게구름 한 덩이에 든 물방울의 무게',
   facts: [['무엇', '조니 미첼이 쓴 노래'], ['쓴 곳', '비행기 안에서 떠올림'], ['읽던 책', '솔 벨로의 『비의 왕 헨더슨』'], ['먼저 부른 사람', '주디 콜린스, 1967년 9월 28일 녹음'], ['본인의 녹음', '1969년과 2000년'], ['구름의 물', '1세제곱미터에 0.5g쯤'], ['위에서만 보이는 것', '비행기 그림자를 두른 무지개 고리']],
   days: [['09-28', 1967, '보스 사이즈 나우 첫 녹음']],
@@ -58,6 +58,7 @@ export default {
 * 이 노래는 미첼의 노래 가운데 다른 가수가 가장 많이 부른 곡으로 꼽힌다[^3].
 * 미첼은 캐나다의 넓은 들판 서스캐처원에서 자랐다[^1]. 하늘이 땅보다 넓어 보이는 곳이다.
 * 구름을 처음 갈래로 나누고 이름을 붙인 이야기는 [[ten-clouds|열 가지 구름]]에 있다. 구름 속에서 얼음이 어떻게 여섯 모로 자라는지는 [[snow-crystals|눈 결정]]에서 볼 수 있다.
+* 무지개 저쪽을 그린 노래는 [[over-the-rainbow|오버 더 레인보]]다.
 `,
   tail: ['산꼭대기에서 구름을 내려다보면 무지개를 두른 거인이 서 있을 때가 있습니다. 거인은 왜 나를 따라 움직일까요?', 'brocken-spectre'],
   src: [['Joni Mitchell Library: How Joni Mitchell Began To See Life From All Sides Now(Dig!, 2022)', 'https://jonimitchell.com/library/view.cfm?id=5585'], ['Literary Hub: How Both Sides Now Made Joni Mitchell a Superstar(2025)', 'https://lithub.com/i-immediately-began-to-weep-how-both-sides-now-made-joni-mitchell-a-superstar/'], ['Joni Mitchell Library: Both Sides, Now(The Globe and Mail, 2013)', 'https://jonimitchell.com/library/view.cfm?id=2633'], ['미국 지질조사국: How Much Does a Cloud Weigh?', 'https://www.usgs.gov/water-science-school/science/how-much-does-a-cloud-weigh'], ['호주 기상청: Ask BOM, how do rainbows form?', 'https://media.bom.gov.au/social/blog/899/ask-bom-how-do-rainbows-form/']],

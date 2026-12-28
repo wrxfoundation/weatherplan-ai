@@ -8,7 +8,7 @@ export default {
   region: 'kr',
   place: '서울 중구 장충단공원', geo: [37.558, 127.005],
   names: ['안개 낀 장충단공원', '장충단공원', '배호'],
-  img: 'jangchungdan-fog', alt: '',
+  img: 'jangchungdan-fog', alt: '노랗게 물든 나무들 사이로 옅은 안개가 낀 공원. 개울 위에 오래된 돌다리가 놓여 있고 둥근 가로등이 켜져 있다',
   key: ['29', '세'], keyLabel: '배호가 세상을 떠난 나이',
   facts: [['무엇', '배호가 부른 1967년 대중가요'], ['발표', '1967년 7월 14일'], ['작곡', '배상태'], ['연습한 곳', '신장염으로 입원한 병실'], ['배호의 활동 기간', '1963년부터 1971년까지 8년'], ['서울의 안개', '1960~2007년 사이 안개 낀 날이 줄어듦'], ['안개의 기준', '볼 수 있는 거리가 1km에 못 미칠 때']],
   days: [['07-14', 1967, '안개 낀 장충단공원']],
@@ -61,6 +61,7 @@ export default {
 * 노래 「돌아가는 삼각지」의 입체교차로는 1967년 12월에 생겨 1994년 11월에 헐렸다[^7]. 삼각지도 안개처럼 노래에만 남았다.
 * 볕이 드는 산 위에서 안개를 내려다보면 자기 그림자가 거인처럼 비치기도 한다. [[brocken-spectre|브로켄의 요괴]]다.
 * 안개가 마을 전체의 성격이 된 소설로는 [[mujin-fog|무진기행]]이 있다. 안개에 연기가 섞이면 [[great-smog-1952|런던의 닷새]]처럼 목숨을 앗아 가기도 한다.
+* 비 때문에 오해를 산 옛 노래는 [[honam-line-rain-1956|비 내리는 호남선]]이다.
 `,
   tail: ['안개로만 이루어진 마을 이야기가 있습니다. 지도에 없는 그 마을의 안개는 어디서 왔을까요?', 'mujin-fog'],
   src: [['한국민족문화대백과사전: 배호', 'https://encykorea.aks.ac.kr/Article/E0072203'], ['서울신문: 배호(2006)', 'https://m.seoul.co.kr/news/magazine/we/fine/2006/02/16/20060216326001'], ['웨더아이: 기상청 「서울의 기후변화」 요약(2009)', 'https://weatheri.co.kr/board/board03_read.php?id=144'], ['한국의 안개 발생 빈도와 지속시간 변화에 관한 연구', 'https://db.koreascholar.com/Article/Detail/43742'], ['경향신문: 배호 30주기(2001)', 'https://www.khan.co.kr/article/200111041648351'], ['스위스 기상청: Fog', 'https://www.meteoswiss.admin.ch/weather/weather-and-climate-from-a-to-z/fog.html'], ['서울시 내 손안에 서울: 1960년대 서울을 노래한 가요', 'https://mediahub.seoul.go.kr/archives/2013007']],
