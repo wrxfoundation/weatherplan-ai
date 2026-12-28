@@ -27,7 +27,9 @@ else{seen=parts;parts.forEach(fetchIn);wake()}
 document.addEventListener('visibilitychange',function(){wake();if(!document.hidden)again(0)});
 var sw=$('.lv-sw');if(sw){sw.hidden=false;sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;mode=b.value;$$('button',sw).forEach(function(x){x.setAttribute('aria-pressed',x===b)});labels();root.forEach(draw)})}
 // ── 받아 오는 값
-function get(u,text){var c=new AbortController(),t=setTimeout(function(){c.abort()},15000);return fetch(u,{signal:c.signal,credentials:'omit',referrerPolicy:'no-referrer'}).then(function(r){if(!r.ok)throw 0;return text?r.text():r.json()}).finally(function(){clearTimeout(t)})}
+// 바깥 연결이 막힌 곳(아티팩트 미리보기)에서는 tools/live-snap.mjs 가 미리 받아 둔 값(window.WWLIVE)을 쓰고, 받아 둔 값이라고 적는다
+var kept={},asking='';
+function get(u,text){var q=asking,c=new AbortController(),t=setTimeout(function(){c.abort()},15000);return fetch(u,{signal:c.signal,credentials:'omit',referrerPolicy:'no-referrer'}).then(function(r){if(!r.ok)throw 0;return text?r.text():r.json()}).then(function(j){delete kept[q];return j},function(e){var s=window.WWLIVE&&WWLIVE[u];if(s===undefined)throw e;kept[q]=1;return s}).finally(function(){clearTimeout(t)})}
 function when(s){if(!/Z$|[+-]\d\d:?\d\d$/.test(s))s+='Z';return new Date(s)}
 function hm(d){var n=new Date(),day=d.toDateString()===n.toDateString()?'':(d.getMonth()+1)+'월 '+d.getDate()+'일 ',old=(n-d)/36e5;return day+d.toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})+' 관측'+(old>3?' (오래된 값)':'')}
 function num(v){return typeof v==='number'&&isFinite(v)}
@@ -41,25 +43,25 @@ var JOB={
   function(r,b){$$('.lv-kp i',b).forEach(function(e,i){e.style.setProperty('--f',Math.min(1,Math.max(0,r.n-i)).toFixed(2))})}],
  alert:[5,function(){return get(NW+'alerts/active/count').then(function(j){if(!num(j.total)||!num(j.land)||!num(j.marine))throw 0;return{v:fmt(j.total,0),at:'땅 '+fmt(j.land,0)+'건, 바다 '+fmt(j.marine,0)+'건 · '+hm(new Date()).replace('관측','받음'),l:j.land,m:j.marine}})},
   function(r,b){var a=$$('.lv-al i',b);a[0].style.flexGrow=r.l;a[1].style.flexGrow=r.m;a[0].classList.add('lv-ok');a[1].classList.add('lv-ok')}],
- t:[15,function(b){return get(NW+'stations/'+b.dataset.id+'/observations/latest').then(function(j){var p=j.properties,v=p&&p.temperature&&p.temperature.value;if(!num(v))throw 0;return{v:fmt(v,1).replace('-','−'),at:hm(when(p.timestamp)),n:v}})},
+ t:[15,function(b){return get(NW+'stations/'+b.dataset.id+'/observations?limit=6').then(function(j){/* 마지막 관측에 기온이 빠질 때가 있어 여섯 번 안에서 기온이 있는 가장 새것을 쓴다 */var p=(j.features||[]).map(function(f){return f.properties}).filter(function(p){return p&&p.temperature&&num(p.temperature.value)})[0];if(!p)throw 0;var v=p.temperature.value;return{v:fmt(v,1).replace('-','−'),at:hm(when(p.timestamp)),n:v}})},
   function(r,b){$('em',b).style.left=Math.min(100,Math.max(0,r.n+50))+'%';deg[b.dataset.id]=r.n;var k=Object.keys(deg),g=$('[data-lvgap]');if(g&&k.length===4){var v=k.map(function(x){return deg[x]});put(g,'가장 더운 곳과 가장 추운 곳의 차이가 '+fmt(Math.max.apply(0,v)-Math.min.apply(0,v),1)+'도입니다.')}}],
  co2:[720,function(){return get('https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_trend_gl.txt',1).then(function(t){var l=t.split('\n').filter(function(x){return x&&x[0]!=='#'}).map(function(x){return x.trim().split(/\s+/).map(Number)}).filter(function(x){return x.length>=5&&x[3]>300&&x[3]<700});var z=l[l.length-1],y=l.filter(function(x){return x[0]===z[0]-1&&x[1]===z[1]&&x[2]===z[2]})[0];if(!z)throw 0;return{v:fmt(z[3],1),at:z[0]+'년 '+z[1]+'월 '+z[2]+'일의 세계 평균'+(y?'. 한 해 전 같은 날보다 '+fmt(Math.abs(z[3]-y[3]),1)+'ppm '+(z[3]<y[3]?'적습니다':'많습니다'):''),l:l}})},
   function(r,b){var l=r.l,a=l.map(function(x){return x[3]}),lo=Math.min.apply(0,a),hi=Math.max.apply(0,a),p='';for(var i=0;i<l.length;i+=7)p+=(p?'L':'M')+(i/(l.length-1)*480).toFixed(1)+' '+(112-(a[i]-lo)/(hi-lo)*100).toFixed(1);$('svg',b).innerHTML='<path d="'+p+'"/>';var c=$('.lv-cx',b);if(!c){c=document.createElement('p');c.className='lv-cx';$('svg',b).after(c)}c.innerHTML='<span>'+l[0][0]+'년 '+fmt(a[0],0)+'</span><span>'+l[l.length-1][0]+'년 '+fmt(a[a.length-1],0)+'</span>'}]};
 var got={},busy={};
 function run(k,id,force){var key=k+(id||''),J=JOB[k];if(busy[key]||(!force&&got[key]&&Date.now()-got[key]<J[0]*6e4))return;busy[key]=1;
  var boxes=$$('[data-lvget="'+k+'"]').filter(function(b){return!id||b.dataset.id===id});
- J[1](boxes[0]).then(function(r){got[key]=Date.now();boxes.forEach(function(b){b.classList.remove('lv-no');tag(b,1);put($('[data-out]',b),r.v);J[2](r,b)});at(k,boxes,r.at)},function(){
+ asking=key;J[1](boxes[0]).then(function(r){got[key]=Date.now();boxes.forEach(function(b){b.classList.remove('lv-no');tag(b,kept[key]?2:1);put($('[data-out]',b),r.v);J[2](r,b)});at(k,boxes,r.at,kept[key])},function(){
   // 먼저 받아 둔 값이 있으면 그대로 두고, 없으면 못 받았다고 적는다
   if(got[key])return;boxes.forEach(function(b){if(k==='wind'&&b.closest('.lvh'))return usual(b);b.classList.add('lv-no');put($('[data-out]',b),'받지 못했습니다')});at(k,boxes,boxes[0].closest('.lvh')?'지금 값은 받지 못했습니다':'잠시 뒤에 다시 받아 봅니다')}).finally(function(){busy[key]=0})}
 // 첫 화면의 태양풍은 못 받았을 때 빈자리 대신 흔한 속도를 보여 주고, 지금 값이 아니라고 적는다
-function tag(b,on){var t=b.closest('.lvh')&&$('.lv-t',b.parentNode);if(t&&b.dataset.lvget==='wind'){t.classList.toggle('on',!!on);put(t,on?'받아 온 값':'흔한 값')}}
+function tag(b,on){var t=b.closest('.lvh')&&$('.lv-t',b.parentNode);if(t&&b.dataset.lvget==='wind'){t.classList.toggle('on',!!on);put(t,on===2?'받아 둔 값':on?'받아 온 값':'흔한 값')}}
 function usual(b){put($('[data-out]',b),'400쯤');tag(b,0)}
-function at(k,boxes,t){$$('[data-lvat="'+k+'"]').forEach(function(e){if(k!=='t'||boxes.some(function(b){return b.contains(e)}))put(e,t)})}
+function at(k,boxes,t,old){$$('[data-lvat="'+k+'"]').forEach(function(e){if(k!=='t'||boxes.some(function(b){return b.contains(e)}))put(e,t+(old&&!e.closest('.lvh')?' · 미리 받아 둔 값':''))})}
 function fetchIn(p,force){var l=$$('[data-lvget]',p);l.forEach(function(b){run(b.dataset.lvget,b.dataset.id,force)})}
 function again(force){(seen.length?seen:[]).forEach(function(p){fetchIn(p,force)})}
 setInterval(function(){if(!document.hidden)again(0)},60000);
-// ── 첫 화면의 되풀이 영상. 위 절반의 색에 아래 절반의 비침을 입혀 바탕 없이 그린다. 보일 때만 틀고, 움직임 줄이기 · 데이터 아끼기 · 전자책 화면에서는 멈춘 그림 그대로 둔다
-(function(){var M=$$('[data-lvloop]'),sb=$('[data-lvstop]');if(!M.length||calm||!('IntersectionObserver'in window)||(navigator.connection&&navigator.connection.saveData))return;
+// ── 되풀이 영상. 위 절반의 색에 아래 절반의 비침을 입혀 바탕 없이 그린다. 보일 때만 틀고, 움직임 줄이기 · 데이터 아끼기 · 전자책 화면에서는 멈춘 그림 그대로 둔다
+(function(){var M=$$('[data-lvloop]'),sb=$$('[data-lvstop]');if(!M.length||calm||!('IntersectionObserver'in window)||(navigator.connection&&navigator.connection.saveData))return;
  var W=640,H=424,gc=document.createElement('canvas'),g=gc.getContext('webgl',{alpha:true,premultipliedAlpha:true,preserveDrawingBuffer:true});if(!g)return;gc.width=W;gc.height=H;g.viewport(0,0,W,H);
  var P=g.createProgram();[[g.VERTEX_SHADER,'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'],[g.FRAGMENT_SHADER,'precision mediump float;varying vec2 u;uniform sampler2D t;void main(){float a=smoothstep(.015,.985,texture2D(t,vec2(u.x,.502+u.y*.496)).r);vec3 c=texture2D(t,vec2(u.x,.002+u.y*.496)).rgb;gl_FragColor=vec4(min(c,vec3(a)),a);}']].forEach(function(x){var s=g.createShader(x[0]);g.shaderSource(s,x[1]);g.compileShader(s);g.attachShader(P,s)});
  g.bindAttribLocation(P,0,'p');g.linkProgram(P);if(!g.getProgramParameter(P,g.LINK_STATUS))return;g.useProgram(P);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
@@ -75,7 +77,7 @@ setInterval(function(){if(!document.hidden)again(0)},60000);
   if(live)wakeUp()}
  var io=new IntersectionObserver(function(l){l.forEach(function(x){L.forEach(function(o){if(o.m===x.target)o.on=x.isIntersecting})});sync()},{rootMargin:'60px'});M.forEach(function(m){io.observe(m)});
  document.addEventListener('visibilitychange',sync);
- if(sb){var lab=function(){put(sb,stop?'그림 움직이기':'그림 멈추기')};lab();sb.hidden=false;sb.addEventListener('click',function(){stop=!stop;try{localStorage.setItem('ww-lvstop',stop?'1':'0')}catch(e){}lab();sync()})}
+ var lab=function(){sb.forEach(function(b){put(b,stop?'그림 움직이기':'그림 멈추기')})};lab();sb.forEach(function(b){b.hidden=false;b.addEventListener('click',function(){stop=!stop;try{localStorage.setItem('ww-lvstop',stop?'1':'0')}catch(e){}lab();sync()})})
 })();
 var re=$('[data-lvre]');if(re){re.hidden=false;re.addEventListener('click',function(){$$('.lvp .lv-got,.lvp .lv-blk').forEach(function(p){fetchIn(p,1)})})}
 })();

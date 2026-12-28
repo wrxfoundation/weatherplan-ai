@@ -52,12 +52,13 @@ const day=k=>{const[y,q,u,d]=RATE[k];return nf(y/D/q,d)+u};
 const num=(k,c='')=>{const[y,q,u,d]=RATE[k];return`<p class="lv-v ${c}"><span class="vh">하루 평균 ${day(k)}</span><b aria-hidden="true" data-lv="${y/D/86400/q}" data-d="${d}">${nf(y/D/q,d)}</b><small aria-hidden="true">${u}</small></p>`};
 const per='<span data-lvp>하루 평균</span>',ref=k=>`<a class="lv-r" href="#how" aria-label="셈법과 출처">${RATE[k][4].join(' ')}</a>`;
 // ── 그림
-// 유리 상자 그림(src/live-pic). 상자의 크기와 각도가 모두 같아서 나란히 놓아도 줄이 맞는다. 움직이는 것은 숫자와 눈금뿐이다
-const ALT={bolt:'투명한 유리 상자 안에서 먹구름이 바다로 번개를 내리친다',rain:'투명한 유리 상자 안의 구름에서 왼쪽에는 비가, 오른쪽에는 눈이 내린다',glac:'투명한 유리 상자 안에서 빙하의 끝이 부서져 청록빛 물에 떠다닌다',wind:'투명한 유리 상자 안에서 해가 내뿜은 빛줄기가 지구를 비켜 흐른다',
- storm:'투명한 유리 상자 안의 바다 위로 버섯처럼 솟은 구름 여럿이 떠 있다',green:'투명한 유리 상자 안에서 하얀 얼음이 바위산 사이로 흘러 바다에 닿는다',antar:'투명한 유리 상자 안에서 얼음 절벽 앞으로 윗면이 평평한 빙산이 떠 있다',
- sahara:'투명한 유리 상자 안에서 모래언덕의 먼지가 바다를 건너 숲 쪽으로 날린다',space:'투명한 유리 상자 안에서 반짝이는 알갱이가 눈밭 위로 떨어진다',sun:'투명한 유리 상자 안의 풀밭에 태양광 판이 줄지어 햇빛을 받는다',mill:'투명한 유리 상자 안의 바다에 풍력 발전기 세 대가 서 있다',
- co2:'투명한 유리 상자 안에서 굴뚝 세 개가 뿜은 연기가 뚜껑 아래에 고여 있다',kp:'투명한 유리 상자 안의 눈 덮인 숲과 호수 위로 초록빛 오로라가 드리운다',alert:'투명한 유리 상자 안의 들판 위로 짙은 먹구름이 크게 부풀어 있다'};
-const pic=k=>`<img class="lv-p" src="live-pic/${k}.webp" alt="${ALT[k]}" width="900" height="600" loading="lazy" decoding="async">`;
+// 바탕 없이 떠 있는 되풀이 영상: src/live-loop/<이름>.mp4(위 절반은 색, 아래 절반은 비치는 정도)와 멈춘 그림 <이름>.webp. 얹는 일은 live.js
+const ALT={bolt:'먹구름 아래로 번개가 친다',rain:'구름 왼쪽에서는 비가, 오른쪽에서는 눈이 내린다',glac:'빙하 덩어리 아래로 녹은 물이 떨어진다',wind:'해에서 나온 빛줄기가 지구를 비켜 흐른다',
+ storm:'높이가 다른 뭉게구름 여럿이 한데 솟아 있다',green:'하얀 얼음판 위로 푸른 물길이 굽이쳐 끝에서 떨어진다',antar:'윗면이 평평한 빙산에서 눈가루가 바람에 날린다',
+ sahara:'모래언덕 마루에서 먼지가 바람에 길게 날린다',space:'잔 알갱이가 엉겨 붙은 우주 먼지 하나가 떠 있다',sun:'태양광 판 위로 햇빛이 훑고 지나간다',mill:'풍력 발전기 세 대가 돌아간다',
+ co2:'굴뚝 두 개에서 잿빛 연기가 피어오른다',kp:'초록빛과 보랏빛 오로라가 커튼처럼 일렁인다',alert:'접시를 겹친 듯한 짙은 먹구름이 돌며 비를 쏟는다'};
+const pic=k=>`<div class="lv-m" data-lvloop="live-loop/${k}.mp4"><img src="live-loop/${k}.webp" alt="${ALT[k]}" width="640" height="424" loading="lazy" decoding="async"></div>`;
+const STOP='<button type="button" class="lv-re" data-lvstop hidden>그림 멈추기</button>';
 const DEP=520e3/(4*Math.PI*6371**2)*1e6/D;// 지구 겉면에 고르게 폈을 때의 하루 깊이(mm)
 // 녹은 물을 담을 정육면체 상자의 한 변. 1톤을 물 1세제곱미터로 쳤다
 const side=k=>`녹은 물을 상자 하나에 담으면 <span data-lvside="${RATE[k][0]/D/86400}">한 변 ${nf((RATE[k][0]/D)**(1/3))}m</span>`;
@@ -69,12 +70,9 @@ const windV=`<p class="lv-v" data-lvget="wind" aria-live="off">${wait}<small>km/
 const EST='<span class="lv-t">추정</span>',GOT='<span class="lv-t on">받아 온 값</span>';
 const NOJS='<noscript><style>[data-lvget] small,[data-lvneedle]{display:none}.lv-v b[data-out]{font-size:0!important}.lv-v b[data-out]::after{content:"자바스크립트를 켜면 받아 옵니다";font-size:15px;color:var(--ink-3)}</style></noscript>';
 // ── 첫 화면 조각
-// 첫 화면의 되풀이 영상: src/live-loop/<이름>.mp4(위 절반은 색, 아래 절반은 비치는 정도)와 멈춘 그림 <이름>.webp. 얹는 일은 live.js
-const LOOP={bolt:'먹구름 아래로 번개가 친다',rain:'구름 왼쪽에서는 비가, 오른쪽에서는 눈이 내린다',glac:'빙하 덩어리 아래로 녹은 물이 떨어진다',wind:'해에서 나온 빛줄기가 지구를 비켜 흐른다'};
-const loop=k=>`<div class="lv-m" data-lvloop="live-loop/${k}.mp4"><img src="live-loop/${k}.webp" alt="${LOOP[k]}" width="640" height="424" loading="lazy" decoding="async"></div>`;
 export function liveHome({L,ico}){
- const cell=(i,t,k,v,s,tag)=>`<div class="lv-c">${loop(k)}<h3>${ico(i)}${t}</h3>${v}<p class="lv-s">${tag} ${s}</p></div>`;
- return`<section class="blk lvh" id="live"><div class="wrap"><div class="head"><h2 class="hi">${ico('clock')}지금 이 순간의 날씨</h2><p>추정 셋과 방금 받아 온 값 하나입니다. <a href="${L('live')}">라이브 날씨 모두 보기</a> <button type="button" class="lv-re" data-lvstop hidden>그림 멈추기</button></p></div><div class="lv-g4">
+ const cell=(i,t,k,v,s,tag)=>`<div class="lv-c">${pic(k)}<h3>${ico(i)}${t}</h3>${v}<p class="lv-s">${tag} ${s}</p></div>`;
+ return`<section class="blk lvh" id="live"><div class="wrap"><div class="head"><h2 class="hi">${ico('clock')}지금 이 순간의 날씨</h2><p>추정 셋과 방금 받아 온 값 하나입니다. <a href="${L('live')}">라이브 날씨 모두 보기</a> ${STOP}</p></div><div class="lv-g4">
 ${cell('bolt','오늘 친 번개','bolt',num('bolt'),'맥박 한 번에 서른 번쯤',EST)}
 ${cell('rain','오늘 내린 비와 눈','rain',num('rain'),`${nf(SOY/sec('rain')/60)}분에 소양호 하나`,EST)}
 ${cell('cold','오늘 녹아 없어진 빙하','glac',num('glac'),`나흘에 소양호 하나`,EST)}
@@ -94,7 +92,7 @@ export function livePage({L,ico,esc,docs}){
  body:`<link rel="stylesheet" href="live.css"><div class="wrap lvp">
 <header class="lv-h"><h1>라이브 날씨</h1><p>지구의 하늘이 지금 얼마나 바쁜지 세어 봅니다. 위쪽 숫자는 여러 해의 평균 속도로 셈한 추정이고, 아래쪽은 관측 기관에서 지금 받아 온 값입니다.</p>
 <div class="lv-sw" role="group" aria-label="어디서부터 셀까요" hidden><button type="button" value="day" aria-pressed="true">오늘 0시부터</button><button type="button" value="year" aria-pressed="false">올해 1월 1일부터</button><button type="button" value="open" aria-pressed="false">이 쪽을 연 뒤로</button></div></header>
-<section class="lv-sec" aria-labelledby="lv-a"><div class="lv-sh"><h2 id="lv-a">세고 있는 숫자</h2><p>${EST} 실제로 하나씩 센 값이 아닙니다. 평균 속도에 흐른 시간을 곱했습니다.</p></div>
+<section class="lv-sec" aria-labelledby="lv-a"><div class="lv-sh"><h2 id="lv-a">세고 있는 숫자</h2><p>${EST} 실제로 하나씩 센 값이 아닙니다. 평균 속도에 흐른 시간을 곱했습니다. ${STOP}</p></div>
 <div class="lv-lead"><div><h3>${ico('bolt')}지구에 친 번개</h3>${num('bolt','big')}<p class="lv-s">${per} · 1초에 44번쯤, 구름 속 번개까지 ${ref('bolt')}</p>${say('bolt')}${go(['catatumbo','thunder'])}</div>${pic('bolt')}</div>
 <div class="lv-lead two">${pic('storm')}<div><h3>${ico('storm')}새로 생긴 뇌우</h3>${num('storm')}<p class="lv-s">${per} · 2초에 하나꼴 ${ref('storm')}</p>${say('storm')}<p class="lv-x">어느 순간에나 지구에는 뇌우 2,000개쯤이 떠 있습니다.</p></div></div>
 <div class="lv-blk"><div class="lv-wh"><div><h3>${ico('drop')}하늘을 오르내린 물</h3><p class="lv-s">${per} · 1초에 1,649만 톤이 내립니다 ${ref('rain')}</p>${say('rain')}<p class="lv-x">바다에서 오른 물 열에 하나는 바람을 타고 땅으로 건너와 비가 되고, 강을 따라 바다로 돌아갑니다. 하루에 내리는 비와 눈을 지구에 고르게 펴면 깊이가 ${nf(DEP,1)}mm입니다.</p></div>${pic('rain')}</div>${water()}${go(['mawsynram','monsoon','monsoon-malabar'])}</div>
