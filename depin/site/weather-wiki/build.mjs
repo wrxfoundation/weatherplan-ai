@@ -14,6 +14,7 @@ import {gear,panel,bars} from './src/ease.mjs';import {MEMS,MCITY} from './src/m
 import {SPACES,SPACEICO,spaceOf,spaceCheck} from './src/space.mjs';import {indoorPage} from './src/indoor.mjs';
 import {laws} from './src/laws.mjs';
 import {money} from './src/money.mjs';
+import {extremes} from './src/extremes.mjs';
 import {instruments} from './src/instruments.mjs';
 const HERE=path.dirname(fileURLToPath(import.meta.url)),S=path.join(HERE,'src'),HTML=process.argv.includes('--html'),DRAFT=process.argv.includes('--draft'),OUT=path.join(HERE,HTML?'preview':'www');
 export const CONFIG={site:'https://weatherwiki.vercel.app',contact:'',verify:{google:'',naver:''}}; // contact: 정정 요청 받을 주소. verify: 검색 도구가 주는 소유 확인 값. 비우면 나오지 않는다
@@ -214,7 +215,7 @@ ${shelf}
 const recs=[['세계',WORLD],['한국',KOREA]].flatMap(([scope,l])=>l.filter(r=>has(r.slug)).map(r=>({scope,...r,d:docs.get(r.slug)})));
 pages.records=page({here:'records',url:'records',title:'세계와 한국의 날씨 기록 | 날씨위키',og:'world-og.jpg',desc:'가장 높은 기온과 낮은 기온, 가장 많은 비, 가장 긴 번개까지. 세계와 한국의 날씨 기록을 값, 장소, 날짜, 출처와 함께 정리했습니다.',
  ld:{'@context':'https://schema.org','@type':'Dataset',name:'세계와 한국의 날씨 기록',description:'기온, 비, 기압, 번개, 토네이도의 최고와 최저 기록. 값마다 장소, 날짜, 출처를 적었다.',url:site+'/records',inLanguage:'ko',dateModified:CHECKED,isAccessibleForFree:true,isPartOf:{'@id':site+'/#site'},creator:{'@type':'Organization',name:'날씨위키',alternateName:'Weather WIKI',url:site+'/'},variableMeasured:recs.map(r=>`${r.scope} ${r.what}`),distribution:{'@type':'DataDownload',encodingFormat:'application/json',contentUrl:site+'/data/records.json'}},
- js:REC,body:`<section class="recs"><div class="wrap sch"><h1>세계와 한국의 날씨 기록</h1><p>값마다 장소와 날짜를 적고, 자세한 사정과 출처는 문서로 이었습니다.</p></div>${show('h')}</section>
+ js:REC,body:`<section class="recs"><div class="wrap sch"><h1>세계와 한국의 날씨 기록</h1><p>값마다 장소와 날짜를 적고, 자세한 사정과 출처는 문서로 이었습니다. <a href="${L('extremes')}">별난 것까지 모은 특출난 기록</a></p></div>${show('h')}</section>
 <section class="blk rec rp"><div class="wrap">${ruler}${rtab('세계',WORLD)}${rtab('한국',KOREA)}
 <p class="fine">각 문서의 출처를 따랐고, ${CHECKED.replace(/-/g,'.')}에 확인했습니다. 어느 기관이 어떤 기준으로 인정했는지에 따라 순위가 달라질 수 있습니다.</p>
 <div class="rw"><h2 class="hi">${ico('list')}한 줄로 읽기</h2>${recs.map(r=>`<h3>${r.scope}에서 ${esc(r.what)}: ${esc(r.v)}</h3><p>${esc(overview(r.d))} <a href="${L(r.slug)}">${esc(r.d.title)} 문서</a></p>`).join('')}</div></div></section>`});
@@ -314,7 +315,7 @@ pages.memory=page({here:'memory',url:'memory',no:1,title:'날씨의 기억 | 날
 <p id="mme" role="alert"></p><p><button class="btn go" type="submit">기억 남기기</button></p></div></form>
 <section class="mgd"><h2>글쓰기 가이드</h2><ul><li>이름, 전화번호, 집 주소처럼 누구인지 알 수 있는 것은 적지 마세요.</li><li>욕설, 차별, 특정한 사람이나 집단을 깎아내리는 말은 쓰지 마세요.</li><li>지도에서 고른 자리는 0.1도(약 10km) 단위로 줄여 남깁니다.</li></ul></section></div>
 <section class="mal"><h2>지도에 있는 기억</h2><div id="mml"></div></section></div></div>`})}
-const GAME=game({L,ico,esc,docs});pages.game=page(GAME);
+const GAME=game({L,ico,esc,docs});pages.game=page(GAME);pages.extremes=page(extremes({L,ico,esc,docs}));
 const TY=tybirth({L,esc,docs,LAND:land});pages['birthday-typhoon']=page(TY);pages.lab=page(labPage({L,ico,esc,docs,js:PLAY}));
 pages.industry=page(industry({L,ico,esc,docs,card,has:f=>fs.existsSync(path.join(S,f))}));
 pages.laws=page(laws({L,ico,esc,docs}));
@@ -343,7 +344,7 @@ fs.cpSync(path.join(S,'video'),path.join(OUT,'video'),{recursive:true,filter:f=>
 for(const f of fs.readdirSync(path.join(S,'img')))if(use.has(f.replace(/(-(1600|800|og))?\.(webp|jpg)$/,'')))fs.copyFileSync(path.join(S,'img',f),path.join(OUT,'img',f));fs.copyFileSync(path.join(S,'img/bg-g.png'),path.join(OUT,'img/bg-g.png'));
 // 보기 설정(ease)과 휴대폰 읽기(read-m)는 따로 받지 않게 style.css 와 app.js 뒤에 이어 붙인다
 for(const[f,...g]of[['style.css','figv.css','ease.css','read-m.css'],['app.js','ease.js','figv.js']])fs.writeFileSync(path.join(OUT,f),[f,...g].map(x=>fs.readFileSync(path.join(S,x),'utf8')).join('\n'));
-for(const f of['my.js','play.js','rec.js','memory.js','game.js','game.css','tybirth.js','tybirth-data.js','newpages.css','icon.svg',...OGS.map(f=>'img/'+f),...(HTML?[]:['icon.png'])])fs.copyFileSync(path.join(S,f),path.join(OUT,f));
+for(const f of['extremes.js','extremes.css','my.js','play.js','rec.js','memory.js','game.js','game.css','tybirth.js','tybirth-data.js','newpages.css','icon.svg',...OGS.map(f=>'img/'+f),...(HTML?[]:['icon.png'])])fs.copyFileSync(path.join(S,f),path.join(OUT,f));
 for(const f of['industry.js','industry.css','img/industry-1600.webp','img/industry-800.webp','img/industry-og.jpg'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));
 fs.appendFileSync(path.join(OUT,'style.css'),fs.readFileSync(path.join(S,'indoor.css'),'utf8'));
 for(const f of['laws.js','laws.css'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));
