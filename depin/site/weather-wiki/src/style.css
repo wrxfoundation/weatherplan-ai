@@ -1,7 +1,7 @@
 :root{
   /* 배색: 흰 종이에 색이 묻은 바탕(카드보다 밝다), 옅은 하늘 카드, 남색 글자 / 하늘(누르는 것) · 강청(면) · 옥(둘째 색, 글자로도 씀) · 민트(면) / 주황은 「지금」과 알림에만 */
   --paper:#fafdfd;--card:#eef5f8;--ink:#10263a;--ink-2:#3b5166;--ink-3:#4c6174;--line:#c5d7e5;--mist:#d9e7f1;
-  --sky:#0a5a83;--sky-soft:#cfe4f3;--steel:#5f93b8;--teal:#0f6b66;--teal-soft:#d3eee8;--mint:#7fcfbe;--jade:#3f9d8e;--now:#a84a08;--amber:#f0a03c;--sea:#b4c7d1;--land:#a2b6c0;
+  --sky:#0a5a83;--sky-soft:#cfe4f3;--steel:#5f93b8;--teal:#0f6b66;--teal-soft:#d3eee8;--mint:#7fcfbe;--jade:#3f9d8e;--now:#a84a08;--amber:#f0a03c;--sea:#c6d5dd;--land:#a2b6c0;
   --glass:rgba(255,255,255,.62);--rim:rgba(0,0,0,.08);--pk:rgba(250,252,252,.5);--sh:rgba(20,38,50,.24);--air:#c6deef;
   --serif:'Hahmlet Variable','Nanum Myeongjo',AppleMyungjo,Batang,serif;
   --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
@@ -10,11 +10,11 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --paper:#101820;--card:#182430;--ink:#e8f0f6;--ink-2:#b4c4d0;--ink-3:#8fa1af;--line:#2c3d4b;--mist:#1f2d3a;
-  --sky:#86c3e3;--sky-soft:#1b3b50;--steel:#6d9dbd;--teal:#7fd3c4;--teal-soft:#173c3b;--mint:#4fa596;--jade:#4fa596;--now:#ffb066;--amber:#f0a03c;--sea:#333f49;--land:#45575f;
+  --sky:#86c3e3;--sky-soft:#1b3b50;--steel:#6d9dbd;--teal:#7fd3c4;--teal-soft:#173c3b;--mint:#4fa596;--jade:#4fa596;--now:#ffb066;--amber:#f0a03c;--sea:#3c4f5b;--land:#45575f;
   --glass:rgba(30,39,44,.66);--rim:rgba(0,0,0,.08);--pk:rgba(16,22,25,.5);--pt:#fff;--ps:0 0 10px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.55);--sh:rgba(0,0,0,.5);--air:#1d3446;color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#101820;--card:#182430;--ink:#e8f0f6;--ink-2:#b4c4d0;--ink-3:#8fa1af;--line:#2c3d4b;--mist:#1f2d3a;
-  --sky:#86c3e3;--sky-soft:#1b3b50;--steel:#6d9dbd;--teal:#7fd3c4;--teal-soft:#173c3b;--mint:#4fa596;--jade:#4fa596;--now:#ffb066;--amber:#f0a03c;--sea:#333f49;--land:#45575f;
+  --sky:#86c3e3;--sky-soft:#1b3b50;--steel:#6d9dbd;--teal:#7fd3c4;--teal-soft:#173c3b;--mint:#4fa596;--jade:#4fa596;--now:#ffb066;--amber:#f0a03c;--sea:#3c4f5b;--land:#45575f;
   --glass:rgba(30,39,44,.66);--rim:rgba(0,0,0,.08);--pk:rgba(16,22,25,.5);--pt:#fff;--ps:0 0 10px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.55);--sh:rgba(0,0,0,.5);--air:#1d3446;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px}
@@ -570,7 +570,7 @@ footer{border-top:.7px solid var(--line)}
 .simb a{position:relative;display:block;border-radius:var(--r2);overflow:hidden;text-decoration:none;color:var(--ink)}.simb img{display:block;width:100%;height:auto;aspect-ratio:20/9;object-fit:cover}.simb a::after{content:"";position:absolute;inset:0;border:.7px solid rgba(0,0,0,.1);border-radius:inherit;pointer-events:none}.simb .cap{background:var(--card);padding:14px 22px 16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;font-size:16px;line-height:1.55}.simb .cap b{font-size:18px;letter-spacing:-.02em}.simb a:hover b{color:var(--sky)}
 @media (max-width:760px){.simb img{aspect-ratio:4/3}.simb .cap{padding:12px 14px 14px;font-size:15px}.simb .cap b{font-size:17px}}
 .siml{margin-block:18px 6px}.siml a{display:grid;grid-template-columns:224px minmax(0,1fr) auto;align-items:center;gap:22px;overflow:hidden;border-radius:var(--r2);background:var(--teal-soft);color:var(--ink);text-decoration:none;box-shadow:inset 0 0 0 .7px var(--rim)}.siml img{display:block;width:100%;height:104px;object-fit:cover;object-position:50% 60%}.siml b{display:block;font:600 22px/1.4 var(--disp);letter-spacing:-.03em}.siml small{display:block;font-size:15.5px;color:var(--ink-2)}
-.siml .sg{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-right:22px;padding:0 18px;border-radius:var(--r0);background:var(--cta);color:var(--paper);font-size:16px;font-weight:600;white-space:nowrap}.siml .sg .ic{width:18px;height:18px}.siml a:hover .sg{background:var(--sky)}
+.siml .sg{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-right:22px;padding:0 18px;border-radius:var(--r0);background:var(--cta);color:var(--paper);font-size:16px;font-weight:600;white-space:nowrap}.siml .sg .ic{width:18px;height:18px;color:inherit}.siml a:hover .sg{background:var(--sky)}
 @media (max-width:760px){.siml{margin-block:18px 4px}.siml a{grid-template-columns:104px minmax(0,1fr);gap:14px;padding-right:14px}.siml img{height:100%;min-height:112px}.siml b{font-size:18px}.siml small{font-size:14.5px;line-height:1.5}.siml .sg{display:none}}
 .simb .sk{display:flex;flex-wrap:wrap;gap:0 18px;font-size:16px}.simb .sk a{display:inline;padding:6px 0;color:var(--sky);text-decoration:none;border-radius:0;overflow:visible}.simb .sk a::after{content:none}.simb .sk a:hover{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:820px){.top nav .nm{display:none}}
@@ -618,3 +618,25 @@ footer{border-top:.7px solid var(--line)}
 /* 짙은 단색 지도 위의 점과 이름표: 점은 밝게, 이름표는 뿌연 종이 조각에 얹는다(12/28) */
 :root{--pin:#f2fafc;--pinb:color-mix(in srgb,var(--ink) 62%,transparent);--tag:rgba(248,252,253,.74)}:root[data-theme="dark"]{--pin:#a9dbe8;--pinb:rgba(6,14,19,.6);--tag:rgba(16,26,33,.7)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pin:#a9dbe8;--pinb:rgba(6,14,19,.6);--tag:rgba(16,26,33,.7)}}
 .pin:not(.many){--dot:var(--pin);--po:72%}.pin:not(.many)::before{border-color:var(--pinb)}.pin:not(.many):is(:hover,:focus-visible,.on)::before{--dot:var(--now);--po:90%}
+/* 갈래 칸 아래의 새 쪽 칸(실내 · 산업 · 법령): 높이가 늘 같다 */
+.tm0.lf{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:auto;margin-top:2px}.tm0.lf>li{position:relative;left:auto;top:auto;width:auto;height:auto;--t:16%}.tm0.lf>li>div{padding:18px 20px 20px}.tm0.lf p{margin-top:5px;font-size:15.5px;line-height:1.55;display:block}
+@media (max-width:1100px){.tm0.lf:has(>:nth-child(4)){grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){.tm0.lf,.tm0.lf:has(>:nth-child(4)){grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}.tm0.lf>li>div{padding:14px 16px 15px}}
+/* ── 갈래 쪽의 표: 제목 · 소제목 · 주제. 뒤에 판을 깔지 않고 가는 선으로만 나눈다(12/28 14:59 서우) */
+.btn.go .ic,.cta .ic{color:inherit}:root[data-paper="ink"] .ids .on i{color:var(--paper)}
+.ct{width:100%;border-collapse:collapse;table-layout:fixed;border-top:2px solid var(--ink)}
+.ct caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ct thead th{padding:11px 16px 11px 0;font-size:14.5px;font-weight:500;color:var(--ink-2);text-align:left}
+.ct thead th:first-child{width:208px}.ct:not(.c2) thead th:nth-child(2){width:226px}
+.ct tbody tr{border-top:1px solid var(--line)}.ct tbody tr:last-child{border-bottom:1px solid var(--line)}
+.ct tbody :is(th,td){padding:20px 24px 20px 0;vertical-align:top;text-align:left}.ct tbody td:last-child{padding-right:0}
+.ct tbody th a{display:inline-flex;align-items:center;gap:9px;min-height:28px;font-size:19px;font-weight:600;line-height:28px;letter-spacing:-.03em;color:var(--ink);text-decoration:none}
+.ct tbody th .ic{width:20px;height:20px;color:var(--sky);flex:none}.ct tbody th small{display:block;margin-top:2px;font-size:14.5px;font-weight:400;color:var(--ink-3)}.ct tbody th a:has(.ic)+small{padding-left:29px}
+.ct .cn{font-size:16px;line-height:28px;color:var(--ink-2)}
+.ct ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 24px;margin:0;padding:0;list-style:none}
+.ct li a{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:16px;line-height:28px;color:var(--ink);text-decoration:none}
+.ct .cm{display:inline-block;margin-top:10px;font-size:15px;line-height:28px;color:var(--sky);text-underline-offset:4px;text-decoration-thickness:1px}.ct .cm.cs{display:none}
+.ct :is(th,li) a:hover{color:var(--sky);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+@media (max-width:1100px){.ct ul{grid-template-columns:repeat(2,minmax(0,1fr))}.ct thead th:first-child{width:180px}.ct:not(.c2) thead th:nth-child(2){width:180px}}
+@media (max-width:820px){.ct,.ct tbody{display:block}.ct thead{display:none}.ct tbody tr{display:block;padding:18px 0 16px}.ct tbody :is(th,td){display:block;padding:0}.ct tbody th{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.ct tbody th a{min-height:36px}.ct tbody th small{margin:0}
+ .ct .cn{line-height:1.6!important;font-size:15.5px;margin-bottom:8px}.ct .cn:empty{display:none}.ct ul{gap:0 16px}.ct li a{padding:9px 0;white-space:normal;line-height:1.4}.ct li:nth-child(n+7){display:none}.ct .cm,.ct .cm.cs{display:inline-block;margin-top:4px;line-height:40px}}

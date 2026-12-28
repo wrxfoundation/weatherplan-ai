@@ -121,7 +121,7 @@ def chaikin(a,n):
     for _ in range(n):b=np.roll(a,-1,0);a=np.stack([a*.75+b*.25,a*.25+b*.75],1).reshape(-1,2)
     return a
 def lin(v):x=np.clip(np.array(v,float),0,255)/255;return(*np.where(x<=.04045,x/12.92,((x+.055)/1.055)**2.4).tolist(),1)
-INK=(c(74,128,144) if not wx else c(112,160,172)) if not dk else c(38,80,93) # 지도는 짙은 청록 한 색이다(12/28 서우 「단색화」). 일기도는 선이 보이게 한 단 밝다
+INK=(c(98,152,167) if not wx else c(122,170,182)) if not dk else c(68,122,138) # 지도는 짙은 청록 한 색이다(12/28 서우 「단색화」). 일기도는 선이 보이게 한 단 밝다
 def node(m,k,**kw):
     n=m.node_tree.nodes.new('ShaderNode'+k)
     for a,b in kw.items():setattr(n,a,b)
@@ -162,7 +162,7 @@ def tops(it):# it: (도형, 높이, 빛깔, 멀리 있는 땅인지). 모든 윗
     F=np.stack([id_[1:,:-1][sq],id_[1:,1:][sq],id_[:-1,1:][sq],id_[:-1,:-1][sq]],1).astype(np.int32);me=bpy.data.meshes.new('t');n=len(F)
     me.vertices.add(len(V));me.vertices.foreach_set('co',V.ravel());me.loops.add(n*4);me.loops.foreach_set('vertex_index',F.ravel());me.polygons.add(n);me.polygons.foreach_set('loop_start',np.arange(n,dtype=np.int32)*4);me.polygons.foreach_set('use_smooth',np.ones(n,bool))
     at=me.color_attributes.new('Col','FLOAT_COLOR','POINT');at.data.foreach_set('color',np.concatenate([x[on],np.ones((len(V),1))],1).astype(np.float32).ravel());me.update();me.materials.append(topmat());return me
-def finish(im,g=1.5,w=.96,s=.9):# 밝은 화면 판은 어둡고 차분하게 마무리한다(12/28 서우 「너무 밝음」)
+def finish(im,g=1.1,w=.96,s=.9):# 밝은 화면 판의 마무리. g 가 클수록 땅과 바다가 함께 어두워진다(12/28 서우 「너무 밝음」 1.5, 14:58 「좀더 밝게 바다 포함」 1.1)
     x=np.clip(np.asarray(im,np.float32)/255/w,0,1)**g;l=(x@c(.3,.59,.11))[...,None];return Image.fromarray((np.clip(l+(x-l)*s,0,1)*255+.5).astype(np.uint8))
 def studio(w,bg):# 옆면에만 비치는 세로 조명. 유리 결이 생긴다
     l=w.node_tree.links.new;n=lambda k,**a:node(w,k,**a);g=n('Background');g.inputs[1].default_value=1.5 if not dk else .8;wv=n('TexWave',wave_type='BANDS',bands_direction='X');wv.inputs['Scale'].default_value=1.7;wv.inputs['Distortion'].default_value=2.5;cr=n('ValToRGB');cr.color_ramp.elements[0].position=.35;cr.color_ramp.elements[1].position=.8;cr.color_ramp.elements[0].color=(.10,.14,.17,1);l(n('TexCoord').outputs['Generated'],wv.inputs['Vector']);l(wv.outputs[0],cr.inputs[0]);l(cr.outputs[0],g.inputs[0])
@@ -182,7 +182,7 @@ def main():
             a=chaikin(r.coords,2 if kr and not wx else 1);s=cu.splines.new('POLY');s.points.add(len(a)-1);s.points.foreach_set('co',np.stack([(a[:,0]-px/2)*U,(H/2-a[:,1])*U*cs,0*a[:,0],0*a[:,0]+1],1).astype(np.float32).ravel());s.use_cyclic_u=True
         cu.materials.append(sd.setdefault((far,round(T)),None) or sd.__setitem__((far,round(T)),side(k,far,T)) or sd[(far,round(T))]);put('c',cu).location=(0,-T*U*math.tan(TH),T/2*U)
     put('t',tops(it))
-    me=bpy.data.meshes.new('f');me.from_pydata([(-60,-60,0),(60,-60,0),(60,60,0),(-60,60,0)],[],[(0,1,2,3)]);put('f',me);m=bpy.data.materials.new('s');m.use_nodes=True;b=m.node_tree.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=lin((200,214,223) if not dk else (36,52,61));b.inputs['Roughness'].default_value=.8;me.materials.append(m)
+    me=bpy.data.meshes.new('f');me.from_pydata([(-60,-60,0),(60,-60,0),(60,60,0),(-60,60,0)],[],[(0,1,2,3)]);put('f',me);m=bpy.data.materials.new('s');m.use_nodes=True;b=m.node_tree.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=lin((200,214,223) if not dk else (56,76,87));b.inputs['Roughness'].default_value=.8;me.materials.append(m)
     ca=bpy.data.cameras.new('c');ca.type='ORTHO';ca.ortho_scale=px*U;ca.clip_end=500;co=put('c',ca);sc.camera=co;co.rotation_euler=(TH,0,0);co.location=(0,-40*math.sin(TH),40*math.cos(TH))
     # 왼쪽 위에서 드는 창가의 햇빛
     su=bpy.data.lights.new('s','SUN');su.energy=2.6 if not dk else 2.3;su.angle=math.radians(11);su.color=(1,.955,.88) if not dk else (.80,.92,1);put('s',su).rotation_euler=Vector((.62,-.42,-.72)).to_track_quat('-Z','Y').to_euler()
