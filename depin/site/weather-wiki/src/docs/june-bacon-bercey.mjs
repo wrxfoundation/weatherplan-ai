@@ -57,9 +57,10 @@ export default {
 * 첫 장학생은 대기가 위성 신호에 주는 영향을 연구하는 과학자가 됐다. 장학금은 서른 해쯤 쉬었다가 2021년에 다시 시작한다고 발표됐다[^1].
 * 1976년에는 기상학회 회원들이 학교 과학 경진대회의 심사를 맡는 일을 꾸렸다. 첫해에만 190곳에 심사위원이 갔다[^1].
 * 나이가 든 뒤에는 샌프란시스코 근처에서 과학을 가르치는 대체 교사로 일했다[^3].
-* 여성이라는 까닭으로 박사 대신 기구를 만들던 사람도 있다. 인도의 [[anna-mani|안나 마니]]다.
+* 토네이도의 세기를 가르는 자는 [[fujita|후지타]]가 만들었다.
+* 나라마다 날씨를 전하는 사람이 어떻게 다른지는 [[weather-presenters-compare|날씨를 말해 주는 사람]]에 모았다.
 `,
-  tail: ['여덟 살 생일에 귀걸이 대신 백과사전을 달라고 한 소녀가 있었습니다. 훗날 그는 인도의 하늘을 재는 기구를 만듭니다.', 'anna-mani'],
+  tail: ['그가 받은 도장은 왜 생겼을까요? 텔레비전 날씨에 잠옷과 면도 거품이 나오던 시절로 돌아가 봅니다.', 'weathercast-seal-1957'],
   src: [
     ['미국지구물리학회 이오스: 선구적인 기상학자이자 과학의 후원자', 'https://eos.org/features/june-bacon-bercey-pioneering-meteorologist-and-passionate-supporter-of-science'],
     ['스미스소니언 매거진: 준 베이컨버시를 기억하며(2020)', 'https://www.smithsonianmag.com/smart-news/remembering-june-bacon-bercey-pioneering-african-american-meteorologist-180973933/'],
