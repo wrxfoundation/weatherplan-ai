@@ -124,6 +124,7 @@ def chaikin(a,n):
     return a
 def lin(v):x=np.clip(np.array(v,float),0,255)/255;return(*np.where(x<=.04045,x/12.92,((x+.055)/1.055)**2.4).tolist(),1)
 INK=(c(98,152,167) if NAME!='wx' else c(122,170,182)) if not dk else c(50,97,111) # 지도는 짙은 청록 한 색이다(12/28 서우 「단색화」). 일기도는 선이 보이게 한 단 밝다
+if NAME=='wp' and dk:INK=c(64,116,131) # 태풍 지도는 바다도 육지도 한 단 밝게(12/28 10:21 서우). 밝은 화면은 finish 의 g 로 올린다
 def node(m,k,**kw):
     n=m.node_tree.nodes.new('ShaderNode'+k)
     for a,b in kw.items():setattr(n,a,b)
@@ -184,14 +185,14 @@ def main():
             a=chaikin(r.coords,2 if kr and not wx else 1);s=cu.splines.new('POLY');s.points.add(len(a)-1);s.points.foreach_set('co',np.stack([(a[:,0]-px/2)*U,(H/2-a[:,1])*U*cs,0*a[:,0],0*a[:,0]+1],1).astype(np.float32).ravel());s.use_cyclic_u=True
         cu.materials.append(sd.setdefault((far,round(T)),None) or sd.__setitem__((far,round(T)),side(k,far,T)) or sd[(far,round(T))]);put('c',cu).location=(0,-T*U*math.tan(TH),T/2*U)
     put('t',tops(it))
-    me=bpy.data.meshes.new('f');me.from_pydata([(-60,-60,0),(60,-60,0),(60,60,0),(-60,60,0)],[],[(0,1,2,3)]);put('f',me);m=bpy.data.materials.new('s');m.use_nodes=True;b=m.node_tree.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=lin((200,214,223) if not dk else (36,52,61));b.inputs['Roughness'].default_value=.8;me.materials.append(m)
+    me=bpy.data.meshes.new('f');me.from_pydata([(-60,-60,0),(60,-60,0),(60,60,0),(-60,60,0)],[],[(0,1,2,3)]);put('f',me);m=bpy.data.materials.new('s');m.use_nodes=True;b=m.node_tree.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=lin((200,214,223) if not dk else (36,52,61) if NAME!='wp' else (50,69,79));b.inputs['Roughness'].default_value=.8;me.materials.append(m)
     ca=bpy.data.cameras.new('c');ca.type='ORTHO';ca.ortho_scale=px*U;ca.clip_end=500;co=put('c',ca);sc.camera=co;co.rotation_euler=(TH,0,0);co.location=(0,-40*math.sin(TH),40*math.cos(TH))
     # 왼쪽 위에서 드는 창가의 햇빛
     su=bpy.data.lights.new('s','SUN');su.energy=2.6 if not dk else 2.3;su.angle=math.radians(11);su.color=(1,.955,.88) if not dk else (.80,.92,1);put('s',su).rotation_euler=Vector((.62,-.42,-.72)).to_track_quat('-Z','Y').to_euler()
     w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;bg=w.node_tree.nodes['Background'];bg.inputs[0].default_value=lin((222,234,244));studio(w,bg);bg.inputs[1].default_value=.44 if not dk else .34
     r=sc.render;r.engine='CYCLES';cy=sc.cycles;cy.device='CPU';cy.samples=SMP;cy.use_denoising=True;cy.use_adaptive_sampling=True;cy.adaptive_threshold=.05;cy.max_bounces=6
     r.resolution_x,r.resolution_y=round(px*Q),round(H*Q);sc.view_settings.view_transform='Standard';sc.view_settings.look='None';r.image_settings.file_format='PNG';f=os.path.join(OUT,f'_{NAME}-{MODE}.png');r.filepath=f;bpy.ops.render.render(write_still=True)
-    im=Image.open(f).convert('RGB') if dk else finish(Image.open(f).convert('RGB'));os.remove(f);sx='-d' if dk else ''
+    im=Image.open(f).convert('RGB') if dk else finish(Image.open(f).convert('RGB'),1.22 if NAME=='wp' else 1.5);os.remove(f);sx='-d' if dk else ''
     def save(a,n):g=os.path.join(OUT,f'{n}{sx}.webp');a.save(g,quality=88,method=5);print(g,a.size,os.path.getsize(g)//1024,'KB')
     save(im,'game-map' if NAME=='wx' else 'map-'+NAME)
     if NAME=='krw':W,h=im.size;d=W*(1-1/WIDE)/2;save(im.resize((1120,round(1120*KH/(KW/WIDE))),Image.LANCZOS,(d,0,W-d,h)),'map-kr')
