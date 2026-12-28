@@ -50,7 +50,7 @@
 .grs{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px clamp(24px,5vw,72px);align-items:start;margin:20px 0 40px}.grs[hidden]{display:none}
 .gsc span{display:block;margin-top:10px;font-size:16px;line-height:1.55}.grs h2{grid-column:1/-1;margin:0}.gsc b{display:block;font-size:clamp(72px,9vw,120px);font-weight:200;line-height:.95;letter-spacing:-.05em}.gsc span{color:var(--ink-2)}
 .grs table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.grs :is(th,td){text-align:left;font-weight:400;padding:9px 12px 9px 0;border-top:1px solid var(--line);vertical-align:top;line-height:1.45}.grs thead th{border-top:0;font-size:14px;color:var(--ink-3)}.grs small{display:block;font-size:14px;color:var(--ink-2)}
-.gag{margin-top:18px}
+.gag{margin-top:18px}.gsh{margin-top:20px}
 /* 고르기와 차례 맞히기 */
 .gop{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:14px}.gop.od,.m-map .gop{grid-template-columns:minmax(0,1fr)}.gop.art{grid-template-columns:repeat(2,minmax(0,1fr))}
 .gop button{display:flex;align-items:center;gap:14px;width:100%;height:100%;min-height:64px;padding:16px 18px;text-align:left;font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:var(--r2);cursor:pointer}
@@ -78,4 +78,4 @@
 @media (max-width:900px){.gq{grid-template-columns:minmax(0,1fr);gap:18px}.gst{margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut)}.gst ol a{gap:0}.gst ol a .ic{width:23px;height:23px}.gst .gcp a{font-size:15px;flex-direction:column;gap:0;line-height:1.35;padding:6px 2px}.gst ol span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  .gqa img{aspect-ratio:16/5.4}.gk0{margin-top:14px}.gws{grid-template-columns:repeat(2,minmax(0,1fr))}.grs{grid-template-columns:minmax(0,1fr)}.gqb{margin-inline:calc(var(--gut)*-.4);padding:14px}}
 @media (max-width:640px){.grs table{table-layout:fixed;font-size:16px}.grs :is(th,td){word-break:keep-all;overflow-wrap:anywhere;padding-right:8px}.grs tr>:first-child{width:31%}.gpt{grid-template-columns:minmax(0,1fr)}.gpt li{padding:12px 0}.gpt li+li{padding:20px 0 12px}.gpt li+li::before{left:3px;top:0;transform:rotate(135deg)}.gr2,.gws{grid-template-columns:minmax(0,1fr)}.gct .btn,.gnx .btn{flex:1;justify-content:center}.gct .btn{width:100%}.gop:not(.art,.od){grid-template-columns:minmax(0,1fr)}.gop button{padding:13px 14px}.gmp .hp{font-size:calc(21*var(--u))}.gmp .hp.o{display:none}.gmp .hi,.gmp .lw{font-size:calc(38*var(--u))}.gmp .cn{font-size:calc(27*var(--u))}.gmp .ib0{stroke-width:calc(1.6*var(--u))}.gmp .ib1{stroke-width:calc(3.2*var(--u))}.gmp .aw{stroke-width:calc(10*var(--u))}.gws li+li{border-top:1px solid var(--line)}}
-@media print{.gct,.gnx,.gst{display:none}.live .gq:not(.on),.live .gend:not(.on){display:grid}}
+@media print{.gct,.gsh,.gnx,.gst{display:none}.live .gq:not(.on),.live .gend:not(.on){display:grid}}
