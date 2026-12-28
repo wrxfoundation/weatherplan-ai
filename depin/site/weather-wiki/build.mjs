@@ -104,6 +104,9 @@ function squarify(l,W,H){const T=l.reduce((n,x)=>n+x.v,0),out=[];let x=0,y=0,w=W
 function treemap(l,[W,H],[w,h],name){l=l.filter(x=>x.d.length).map(x=>({...x,v:x.d.length+2.5})).sort((a,b)=>b.v-a.v);const fit=(w,h)=>[.86,.9,.94,1,1.06,1.12,1.18].map(k=>Math.round(h*k)).map(k=>[k,Math.min(...squarify(l,w,k).map(q=>Math.min(q[3],q[4]*1.4)))]).sort((a,b)=>b[1]-a[1])[0][0];H=fit(W,H);h=fit(w,h);/* 가장 작은 칸이 제일 넉넉한 높이를 고른다 */const pc=(v,t)=>+(v/t*100).toFixed(2),N=new Map(squarify(l,w,h).map(q=>[q[0],q])),mx=l[0].d.length;
   return`<ul class="tm0" style="--th:${H}px;--tn:${h}px" aria-label="${name}">${squarify(l,W,H).map(([o,x,y,a,b],i)=>{const n=N.get(o);return`<li class="h-${HUE[i%4]}${b<84?' lo':''}${n[4]<84?' nlo':''}" style="--x:${pc(x,W)}%;--y:${pc(y,H)}%;--w:${pc(a,W)}%;--h:${pc(b,H)}%;--nx:${pc(n[1],w)}%;--ny:${pc(n[2],h)}%;--nw:${pc(n[3],w)}%;--nh:${pc(n[4],h)}%;--t:${Math.round(10+o.d.length/mx*26)}%"><div><h3><a href="${o.h}">${o.i?ico(o.i):''}<span>${o.t}</span> <small>${o.d.length}</small></a></h3>${o.n?`<p>${esc(o.n)}</p>`:''}<ul>${o.d.slice(0,24).map(d=>`<li><a href="${L(d.slug)}">${esc(d.title)}</a></li>`).join('')}</ul></div></li>`}).join('')}</ul>`}
 const byRegion=treemap(Object.entries(REGIONS).map(([k,v])=>({t:v,h:docsUrl('r='+k),d:ALL.filter(d=>d.region===k)})),[640,448],[350,640],'지역별 문서'),byCat=treemap(Object.entries(CATS).map(([k,v])=>({t:v,i:CATICO[k],n:CATNOTE[k],h:docsUrl('c='+k),d:ALL.filter(d=>d.cat===k)})),[1120,520],[350,860],'갈래별 문서');
+// 갈래 칸 아래에 같은 높이로 놓는 새 쪽 칸. 쪽을 만드는 파일이 있을 때만 나온다: [파일, 주소, 아이콘, 이름, 한 줄]
+const LIFE=[['indoor','indoor','house','실내 날씨','방 안의 온도와 습도, 공기와 물기에도 날씨가 있습니다.'],['industry','industry','gauge','날씨로 일하는 산업','바람이 몇 m면 크레인이 멈추고, 몇 도면 일을 쉴까요.'],['laws','laws','scale','날씨 법령','더위와 추위, 공기의 기준을 나라마다 법에서 찾아 놓았습니다.']].filter(x=>fs.existsSync(path.join(S,x[0]+'.mjs')));
+const life=LIFE.length?`<ul class="tm0 lf">${LIFE.map(([,u,i,t,n],k)=>`<li class="h-${HUE[(k+1)%4]}"><div><h3><a href="${L(u)}">${ico(i)}<span>${t}</span></a></h3><p>${n}</p></div></li>`).join('')}</ul>`:'';
 // ── 태그 지도(문서 쪽의 「태그」 보기와 달력)
 const tagMap=`<div class="tg0" role="group" aria-label="태그 지도">${tagmap(ALL).map((g,i)=>`<section class="h-${HUE[i%4]}"><h3>${ico(g.i)}${g.t}</h3><p>${g.l.map(q=>`<a href="${docsUrl('t='+encodeURIComponent(q.t))}" data-t="${esc(q.t)}" data-n="${q.near.join(' ')}" style="--f:${q.f}px">${esc(q.t)}<small>${q.n}</small></a>`).join('')}</p></section>`).join('')}</div>`;
 const workOf=d=>d.work||WORKOF[d.slug]||'',byWork=k=>ALL.filter(d=>workOf(d)===k),WCOVER={drama:'first-snow',film:'singin-in-the-rain',novel:'sonagi',poem:'yun-dongju-snow-map'};
@@ -166,10 +169,10 @@ ${mine}
 <div class="mb">${mapKr}${byRegion}</div></div></section>
 ${HOMESKY?skyb:''}
 ${years}
-<section class="blk idx"><div class="wrap"><div class="head"><h2 class="hi">${ico('grid')}갈래로 찾기</h2></div>${byCat}</div></section>`});
+<section class="blk idx"><div class="wrap"><div class="head"><h2 class="hi">${ico('grid')}갈래로 찾기</h2></div>${byCat}${life}</div></section>`});
 // ── 갈래: 나누는 법 넷(갈래 · 장르와 작품 · 지역 · 태그)을 한 쪽에 모은다
 pages.topics=page({here:'topics',url:'topics',title:'갈래로 찾기 | 날씨위키',og:'world-og.jpg',desc:`날씨위키의 문서 ${ALL.length}개를 갈래, 장르, 지역, 태그로 나누어 보여 줍니다.`,
- body:`<section class="blk idx tpc"><div class="wrap"><div class="head"><h1>갈래로 찾기</h1><p>칸이 클수록 글이 많습니다. 누르면 그 갈래의 글이 모입니다.</p></div>${byCat}<p class="all0"><a class="btn line" href="${L('docs')}">${ico('doc')}문서 ${ALL.length}개 모두 보기</a></p></div></section>
+ body:`<section class="blk idx tpc"><div class="wrap"><div class="head"><h1>갈래로 찾기</h1><p>칸이 클수록 글이 많습니다. 누르면 그 갈래의 글이 모입니다.</p></div>${byCat}${life}<p class="all0"><a class="btn line" href="${L('docs')}">${ico('doc')}문서 ${ALL.length}개 모두 보기</a></p></div></section>
 ${shelf}
 <section class="blk maps"><div class="wrap"><div class="head"><h2 class="hi">${ico('pin')}지역으로 찾기</h2><p><a class="wl" href="${HOME}#map">지도에서 찾기</a></p></div>${treemap(Object.entries(REGIONS).map(([k,v])=>({t:v,h:docsUrl('r='+k),d:ALL.filter(d=>d.region===k)})),[1120,380],[350,640],'지역별 문서')}</div></section>
 <section class="blk"><div class="wrap"><div class="head"><h2 class="hi">${ico('list')}태그로 찾기</h2><p>종류별로 모았습니다. 누르면 그 태그가 달린 글이 모입니다.</p></div>${tagMap}</div></section>`});
