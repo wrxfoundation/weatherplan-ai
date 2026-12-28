@@ -197,9 +197,9 @@ const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',PLAINC={�
 const groups={};for(const d of ALL)(groups[ini(d.title)]??=[]).push(d);
 pages.docs=page({here:'docs',url:'docs',title:'모든 문서 | 날씨위키',og:'world-og.jpg',desc:`날씨위키의 문서 ${ALL.length}개를 갈래, 장르, 지역, 가나다순으로 찾습니다.`,
  body:`<section class="blk dl"><div class="wrap"><h1>모든 문서 <span id="cnt" aria-live="polite">${ALL.length}개</span></h1>
-<div class="tools"><div class="chips" role="group" aria-label="갈래">${[['all','전체'],...Object.entries(CATS)].map(([k,v])=>`<button type="button" value="${k}" aria-pressed="${k==='all'}">${CATICO[k]?ico(CATICO[k]):''}${v}</button>`).join('')}<button type="button" value="saved" aria-pressed="false">${I.bm}저장한 문서<span id="nsaved"></span></button></div>
-<div class="gchips" role="group" aria-label="장르">${Object.entries(GENRES).filter(([k])=>byGenre(k).length).map(([k,v])=>`<button type="button" value="${k}" aria-pressed="false">${ico(GENREICO[k])}${v}</button>`).join('')}</div>
-<div class="gchips wchips" role="group" aria-label="작품">${Object.entries(WORKS).filter(([k])=>byWork(k).length).map(([k,v])=>`<button type="button" value="${k}" aria-pressed="false">${ico(WORKICO[k])}${v}</button>`).join('')}</div>
+<div class="tools"><div class="chips" role="group" aria-label="갈래">${[['all','전체'],...Object.entries(CATS)].map(([k,v])=>`<button type="button" value="${k}" aria-pressed="${k==='all'}">${CATICO[k]?ico(CATICO[k]):''}${v}${CATS[k]?`<small>${ALL.filter(d=>d.cat===k).length}</small>`:''}</button>`).join('')}<button type="button" value="saved" aria-pressed="false">${I.bm}저장한 문서<span id="nsaved"></span></button></div>
+<div class="gchips" role="group" aria-label="장르">${Object.entries(GENRES).filter(([k])=>byGenre(k).length).map(([k,v])=>`<button type="button" value="${k}" aria-pressed="false">${ico(GENREICO[k])}${v}<small>${byGenre(k).length}</small></button>`).join('')}</div>
+<div class="gchips wchips" role="group" aria-label="작품">${Object.entries(WORKS).filter(([k])=>byWork(k).length).map(([k,v])=>`<button type="button" value="${k}" aria-pressed="false">${ico(WORKICO[k])}${v}<small>${byWork(k).length}</small></button>`).join('')}</div>
 <div class="t2"><label class="sel"><span class="vh">지역</span><select id="reg"><option value="">모든 지역</option>${Object.entries(REGIONS).filter(([k])=>ALL.some(d=>d.region===k)).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
 <label class="sel"><span class="vh">시기</span><select id="era"><option value="">모든 시기</option>${ERAS.map(k=>`<option value="${k}">${eraName(k)}</option>`).join('')}</select></label>
 <label class="q">${I.q}<span class="vh">문서 찾기</span><input id="q" type="search" placeholder="태풍, 런던, 1816" autocomplete="off"></label>
@@ -207,6 +207,7 @@ pages.docs=page({here:'docs',url:'docs',title:'모든 문서 | 날씨위키',og:
 <div class="tgw"><p class="tgh">종류별로 모았습니다. 하나를 누르면 그 글만 아래에 남고, 닮은 태그에 색이 들어옵니다.</p>${tagMap}</div>
 <p class="tagon" aria-live="polite" hidden></p>
 <div class="grid" id="vpic">${ALL.map(card).join('\n')}</div>
+<p class="dmore" hidden><button type="button" class="btn line"></button></p>
 <div class="abc" id="vabc">${Object.entries(groups).map(([k,l])=>`<section><h2>${k}</h2><ul>${l.map(d=>`<li data-s="${d.slug}"><a href="${L(d.slug)}">${esc(d.title)}</a><span>${esc(d.hook)}</span><small>${kind(d)}</small></li>`).join('')}</ul></section>`).join('')}</div>
 <p class="none" hidden></p></div></section>`});
 // ── 달력
