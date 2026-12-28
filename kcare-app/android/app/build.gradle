@@ -159,7 +159,7 @@ android {
         // 시험용 — 스토어 앱과 패키지가 달라 같은 폰에 같이 깔린다. 웹은 hc=test 로 이 앱의 연결 화면을 연다
         debug {
             applicationIdSuffix '.test'
-            versionNameSuffix '-시험'
+            versionNameSuffix '-시험2'
             resValue "string", "appName", "K-CARE 시험"
             resValue "string", "launcherName", "K-CARE 시험"
             resValue "string", "launchUrl", "https://" + twaManifest.hostName + "/start?app=android&hc=test"

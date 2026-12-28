@@ -13,17 +13,20 @@ import androidx.work.WorkerParameters
 import kotlinx.coroutines.CancellationException
 import java.util.concurrent.TimeUnit
 
-// 1시간마다 읽어 올린다 (폰 절전 때문에 더 늦어질 수 있다 — 화면은 '마지막으로 받은 때'를 같이 보인다).
+// 15분마다 읽어 올린다 — 안드로이드가 주기 작업에 허락하는 가장 짧은 간격이다 (2026-12-28 회사 결정, 전에는 1시간).
+// 폰 절전 때문에 더 늦어질 수 있다 — 화면은 '마지막으로 받은 때'를 같이 보인다.
 object HealthSync {
     enum class Outcome { DONE, RETRY, ENDED }
     private const val NAME = "kcare-health"
     private const val DAY = 24 * 3600_000L
+    const val EVERY_MIN = 15L
 
     fun schedule(c: Context) {
-        val req = PeriodicWorkRequestBuilder<HealthSyncWorker>(1, TimeUnit.HOURS)
+        val req = PeriodicWorkRequestBuilder<HealthSyncWorker>(EVERY_MIN, TimeUnit.MINUTES)
             .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
-            .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 5, TimeUnit.MINUTES).build()
+            .setBackoffCriteria(BackoffPolicy.LINEAR, 5, TimeUnit.MINUTES).build()
         WorkManager.getInstance(c).enqueueUniquePeriodicWork(NAME, ExistingPeriodicWorkPolicy.UPDATE, req)
+        HealthStore.setEvery(c, EVERY_MIN)
     }
 
     fun stop(c: Context) {
@@ -61,9 +64,12 @@ object HealthSync {
 
 class HealthSyncWorker(c: Context, p: WorkerParameters) : CoroutineWorker(c, p) {
     override suspend fun doWork(): Result = when (HealthSync.run(applicationContext, foreground = false)) {
-        HealthSync.Outcome.DONE -> Result.success()
+        // 다른 간격으로 예약해 둔 앞 판 위에 새 판이 깔렸으면 예약을 고친다 — 예약은 앱을 업데이트해도 그대로 남는다
+        HealthSync.Outcome.DONE -> Result.success().also {
+            if (HealthStore.every(applicationContext) != HealthSync.EVERY_MIN) HealthSync.schedule(applicationContext)
+        }
         // 연결이 끊겼다(어르신 · 보호자 · 관제가 끊음 · 탈퇴) — 토큰을 지우고 다시는 읽지 않는다
         HealthSync.Outcome.ENDED -> Result.success().also { HealthSync.stop(applicationContext) }
-        HealthSync.Outcome.RETRY -> if (runAttemptCount < 3) Result.retry() else Result.success() // 다음 한 시간 뒤에 다시
+        HealthSync.Outcome.RETRY -> if (runAttemptCount < 1) Result.retry() else Result.success() // 5분 뒤 한 번만 더 — 그다음은 15분 뒤 차례에
     }
 }

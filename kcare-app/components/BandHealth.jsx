@@ -207,7 +207,7 @@ export function LiveWatch({ elders }) {
       </Card>
       <BandSource link={e.link} />
       <Card tone="stone" shadow={false} pad={16} className="ds-r text-[14px] leading-[1.7]" style={{ "--d": "180ms", ...dim }}>
-        낙상 감지 · 위치 · 착용 여부 · 배터리는 이 경로로 오지 않습니다. 밴드 기록은 한 시간쯤 늦게 올 수 있어 응급 상황을 알려 드리지 못합니다 — 급할 때는 SOS나 119를 눌러 주세요.
+        낙상 감지 · 위치 · 착용 여부 · 배터리는 이 경로로 오지 않습니다. 밴드 기록은 15분마다 확인하지만 더 늦게 올 수 있어 응급 상황을 알려 드리지 못합니다 — 급할 때는 SOS나 119를 눌러 주세요.
       </Card>
     </>
   );

@@ -22,7 +22,7 @@
 | 파일 | 하는 일 |
 |---|---|
 | `HealthLinkActivity` | 웹(`/band`)의 '동의하고 연결하기'가 `kcare://health-link?code=…` 로 연다. 이름 확인 → 권한 → 기기 토큰 → 첫 기록 |
-| `HealthSync` | 1시간마다 읽어 `/api/health/ingest` 로 올림 (WorkManager). 서버가 '연결 끊김'이라고 하면 토큰을 지우고 멈춘다 |
+| `HealthSync` | 15분마다 읽어 `/api/health/ingest` 로 올림 (WorkManager). 서버가 '연결 끊김'이라고 하면 토큰을 지우고 멈춘다 |
 | `HealthReader` · `SleepMath` | 시간별 · 날짜별 요약 만들기. 수면 묶기는 단위 시험이 있다 |
 | `HealthStore` | 기기 토큰을 안드로이드 키 저장소로 잠가 둔다 |
 | `HealthRationaleActivity` | 헬스 커넥트가 요구하는 '데이터를 이렇게 씁니다' 화면 |

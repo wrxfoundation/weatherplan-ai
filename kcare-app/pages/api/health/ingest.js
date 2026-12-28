@@ -1,4 +1,4 @@
-// 밴드 요약 올리기 (2026-12-22) — K-CARE 안드로이드 앱이 1시간마다 부른다. 기기 토큰(Authorization: Bearer kh_…)으로만.
+// 밴드 요약 올리기 (2026-12-22) — K-CARE 안드로이드 앱이 15분마다 부른다. 기기 토큰(Authorization: Bearer kh_…)으로만.
 //   POST { status, sources, lastDataAt, appVersion, days: [...], hours: [...] } → { ok }
 //   401 link-ended  연결이 끊겼다 (어르신 · 보호자 · 관제가 끊음 · 탈퇴 · 가족 옮김) — 앱은 토큰을 지우고 멈춘다
 // 토큰으로는 읽을 수 없다. 말이 안 되는 값은 lib/health.js cleanIngest 가 그 칸만 버린다.

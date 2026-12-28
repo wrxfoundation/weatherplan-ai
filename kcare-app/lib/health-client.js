@@ -4,6 +4,8 @@ import { useCallback, useEffect, useState } from "react";
 import { withFamily } from "./scope";
 import { useAuth } from "./auth";
 
+const AGAIN_MS = 5 * 60e3; // 켜 둔 화면(관제)이 다시 읽는 간격 — 앱은 15분마다 올린다
+
 export function useHealth({ on = true } = {}) {
   const user = useAuth().user;
   const live = !!user?.household && on;
@@ -26,8 +28,12 @@ export function useHealth({ on = true } = {}) {
     // 앱의 연결 화면에서 돌아왔을 때 · 화면을 다시 켰을 때 새로 읽는다
     const again = () => document.visibilityState === "visible" && load();
     document.addEventListener("visibilitychange", again);
-    return () => document.removeEventListener("visibilitychange", again);
-  }, [load]);
+    const t = live ? setInterval(again, AGAIN_MS) : null;
+    return () => {
+      document.removeEventListener("visibilitychange", again);
+      clearInterval(t);
+    };
+  }, [load, live]);
   return { ...s, loading: s.seen !== live, live, reload: load };
 }
 

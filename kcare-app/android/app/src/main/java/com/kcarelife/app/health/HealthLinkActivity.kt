@@ -12,7 +12,7 @@ import kotlinx.coroutines.launch
 import org.json.JSONObject
 
 // 밴드 연결 — 웹(/band)에서 동의하고 받은 1회용 코드를 들고 열린다.
-//   누구 것인지 확인 → 헬스 커넥트 권한 → 코드를 기기 토큰으로 바꿈 → 첫 기록을 바로 올림 → 1시간마다 읽기 시작
+//   누구 것인지 확인 → 헬스 커넥트 권한 → 코드를 기기 토큰으로 바꿈 → 첫 기록을 바로 올림 → 15분마다 읽기 시작
 class HealthLinkActivity : ComponentActivity() {
     private lateinit var ui: HealthUi
     private var code = ""
@@ -91,7 +91,7 @@ class HealthLinkActivity : ComponentActivity() {
         ui.show(
             "연결됐습니다",
             (if (first == HealthSync.Outcome.DONE) "지금까지의 기록을 보냈습니다." else "첫 기록은 잠시 뒤에 보냅니다.") +
-                " 앞으로 1시간쯤마다 자동으로 이어집니다.\n\n밴드 앱(Mi Fitness · 삼성헬스)과 K-CARE 앱을 지우지 마세요.",
+                " 앞으로 15분쯤마다 자동으로 이어집니다.\n\n밴드 앱(Mi Fitness · 삼성헬스)과 K-CARE 앱을 지우지 마세요.",
             "K-CARE로 돌아가기" to { finish() },
         )
     }

@@ -49,4 +49,8 @@ object HealthStore {
     // 하루에 한 번은 지난 30일을 통째로 다시 올린다 — 밴드가 며칠 떨어져 있다 뒤늦게 넘어온 기록을 놓치지 않게
     fun lastFull(c: Context): Long = prefs(c).getLong("full", 0)
     fun setLastFull(c: Context, at: Long) = prefs(c).edit().putLong("full", at).apply()
+
+    // 지금 예약된 읽기 간격(분) — 0 이면 간격을 적지 않던 판이 예약한 것
+    fun every(c: Context): Long = prefs(c).getLong("every", 0)
+    fun setEvery(c: Context, min: Long) = prefs(c).edit().putLong("every", min).apply()
 }
