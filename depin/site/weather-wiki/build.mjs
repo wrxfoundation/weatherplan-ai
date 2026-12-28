@@ -199,7 +199,7 @@ pages.docs=page({here:'docs',url:'docs',title:'모든 문서 | 날씨위키',og:
 <div class="tools"><div class="chips" role="group" aria-label="갈래">${[['all','전체'],...Object.entries(CATS)].map(([k,v])=>`<button type="button" value="${k}" aria-pressed="${k==='all'}">${CATICO[k]?ico(CATICO[k]):''}${v}</button>`).join('')}<button type="button" value="saved" aria-pressed="false">${I.bm}저장한 문서<span id="nsaved"></span></button></div>
 <div class="gchips" role="group" aria-label="장르">${Object.entries(GENRES).filter(([k])=>byGenre(k).length).map(([k,v])=>`<button type="button" value="${k}" aria-pressed="false">${ico(GENREICO[k])}${v}</button>`).join('')}</div>
 <div class="gchips wchips" role="group" aria-label="작품">${Object.entries(WORKS).filter(([k])=>byWork(k).length).map(([k,v])=>`<button type="button" value="${k}" aria-pressed="false">${ico(WORKICO[k])}${v}</button>`).join('')}</div>
-<div class="schips" role="group" aria-label="실내와 실외">${Object.entries(SPACES).map(([k,v])=>[k,v,ALL.filter(d=>spaceOf(d)===k).length]).filter(x=>x[2]).map(([k,v,c])=>`<button type="button" value="${k}" aria-pressed="false">${ico(SPACEICO[k])}${v}<small>${c}</small></button>`).join('')}</div>
+<div class="schips" role="group" aria-label="기상, 실외, 실내">${Object.entries(SPACES).map(([k,v])=>[k,v,ALL.filter(d=>spaceOf(d)===k).length]).filter(x=>x[2]).map(([k,v,c])=>`<button type="button" value="${k}" aria-pressed="false">${ico(SPACEICO[k])}${v}<small>${c}</small></button>`).join('')}</div>
 <div class="t2"><label class="sel"><span class="vh">지역</span><select id="reg"><option value="">모든 지역</option>${Object.entries(REGIONS).filter(([k])=>ALL.some(d=>d.region===k)).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
 <label class="sel"><span class="vh">시기</span><select id="era"><option value="">모든 시기</option>${ERAS.map(k=>`<option value="${k}">${eraName(k)}</option>`).join('')}</select></label>
 <label class="q">${I.q}<span class="vh">문서 찾기</span><input id="q" type="search" placeholder="태풍, 런던, 1816" autocomplete="off"></label>
@@ -301,7 +301,7 @@ pages.about=page({url:'about',here:'about',title:'만드는 방법 | 날씨위�
 <h2>방문 수 세기</h2><p>어떤 글이 읽히는지 알려고 쪽마다 방문 수를 셉니다. 본 쪽의 주소와 시각, 어느 사이트에서 왔는지, 대략의 지역, 기기와 브라우저 종류를 모아 봅니다. 쿠키는 쓰지 않습니다. 같은 사람인지는 접속 정보로 만든 임시 값으로 가리고, 이 값은 24시간 뒤에 버려집니다. 세는 일은 이 사이트를 올려 둔 <a href="https://vercel.com/docs/analytics/privacy-policy" rel="noopener">호스팅 서비스의 방문 집계</a>가 맡습니다.</p>${contact?`<h2>틀린 곳을 찾으셨다면</h2><p><a href="mailto:${esc(contact)}">${esc(contact)}</a></p>`:''}
 <h2>인용과 자료 받기</h2><p>문서 이름과 주소, 확인한 날을 적어 인용해 주세요. 문서마다 아래쪽에 인용 문구가 있습니다.${HTML?'':' 문서 주소 끝에 .md를 붙이면 글만 받을 수 있고, 값은 <a href="data/records.json">기록</a>, <a href="data/docs.json">문서</a>, <a href="data/days.json">날짜</a> 파일로 받을 수 있습니다.'}</p>
 <h2>글꼴</h2><p>Hahmlet과 Pretendard를 SIL 오픈 폰트 라이선스에 따라 썼습니다.</p></div></div>`});
-// ── 실내와 실외: 다른 쪽이 다 만들어진 뒤에 만든다(「해 보기」 칸은 있는 쪽만 잇는다)
+// ── 기상 · 실외 · 실내: 다른 쪽이 다 만들어진 뒤에 만든다(「해 보기」 칸은 있는 쪽만 잇는다)
 pages.indoor=page(indoorPage({all:ALL,cats:CATS,catico:CATICO,L,ico,card,docsUrl,treemap,simu:SIMU,ready:k=>k==='sim'||!!pages[k]}));
 {const l=spaceCheck(ALL);if(l.length)console.warn('살필 것: 실내 이야기가 많은데 실내 표(space.mjs)에 없음',l.join(' '))}
 // ── 쓰기

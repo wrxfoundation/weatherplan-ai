@@ -166,7 +166,7 @@ function mini(x,k){var a=el('article','it'),p=el('span','pic'),g=el('img'),t=el(
 
 /* all documents */
 var vp=$('#vpic');if(vp){
-  var sp='',sch=$$('.schips button'); // 실내 · 안팎 · 실외
+  var sp='',sch=$$('.schips button'); // 기상 · 실외 · 실내
   var cat='all',gen='',wk='',gch=$$('.gchips:not(.wchips) button'),wch=$$('.wchips button'),tag='',reg=$('#reg'),era=$('#era'),qi=$('#q'),its=$$('.it',vp),lis2=$$('.abc li'),none=$('.none'),cnt=$('#cnt'),box=$('.dl'),tg=$('.tagon'),tset=null;
   filter=function(){var w=words(qi.value),k=0,ok={};W.items.forEach(function(x){ok[x.s]=(cat==='all'||(cat==='saved'?saved.indexOf(x.s)>=0:x.c===cat))&&(!gen||x.e.indexOf(gen)>=0)&&(!wk||x.w===wk)&&(!sp||x.o===sp)&&(!reg.value||x.r===reg.value)&&(!era.value||x.y===era.value)&&(!tag||x.g.indexOf(tag)>=0)&&w.every(function(t){return score(x,t)>0});if(ok[x.s])k++});
     its.concat(lis2).forEach(function(e){e.hidden=!ok[e.dataset.s]});$$('.abc section').forEach(function(s){s.hidden=!$$('li',s).some(function(l){return!l.hidden})});

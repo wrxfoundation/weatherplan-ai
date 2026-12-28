@@ -1,9 +1,9 @@
 
-/* ── 실내와 실외: 묶음 쪽(indoor.mjs)과 「모든 문서」의 나눔 단추. 빌드할 때 style.css 뒤에 이어 붙인다 ── */
+/* ── 기상 · 실외 · 실내: 묶음 쪽(indoor.mjs)과 「모든 문서」의 나눔 단추. 빌드할 때 style.css 뒤에 이어 붙인다 ── */
 .ind+.blk{padding-top:clamp(20px,3vw,36px)}
 .ig{gap:32px 24px}
 .duo{display:grid;gap:clamp(40px,6vw,64px) 48px}
-@media (min-width:1000px){.duo{grid-template-columns:1fr 1fr}.duo .ig{grid-template-columns:1fr 1fr}.ig3,.ig6{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1000px){.duo{grid-template-columns:1fr 1fr}.duo .ig{grid-template-columns:1fr 1fr}.ig3{grid-template-columns:repeat(3,1fr)}}
 .schips{display:flex;flex-wrap:wrap;gap:0 4px;width:100%}
 .schips button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 10px;border:0;border-radius:var(--r0);background:none;font-size:15px;color:var(--ink-2)}
 .schips button:hover{background:var(--mist)}
