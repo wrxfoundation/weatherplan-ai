@@ -9,7 +9,7 @@ export const SPACENOTE={met:'하늘에서 일어나는 일과 그것을 재고 �
 export const SPACEICO={met:'cloud',out:'sun0',in:'house'};
 // 실내 글은 다시 넷으로 묶는다. 한 글은 한 묶음에만
 export const ROOMS=[
- ['heat','온도','hot','덥히고 식혀 온 방법',['ondol','first-air-conditioner-1902','fan-death']],
+ ['heat','온도','hot','덥히고 식혀 온 방법',['ondol','first-air-conditioner-1902','fan-death','dummy-thermostat']],
  ['damp','습기','drop','물기를 다스린 집, 구름을 만든 방',['condensation-mold','janggyeong-panjeon','vab-indoor-cloud']],
  ['air','공기와 환기','wind','사람이 내쉰 숨이 남기는 것',['pettenkofer-air','lascaux-cave-air','mine-canary']],
  ['unseen','보이지 않는 것','loupe','냄새도 색도 없는 위험',['radon-house-1984','legionnaires-1976']],
