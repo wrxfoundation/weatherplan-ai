@@ -651,3 +651,4 @@ footer{border-top:.7px solid var(--line)}
 .mls{padding:20px 0 6px}.mls .mh{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px}.mls h3{font-size:19px}.mls .mh button{min-height:40px;padding:0 14px}
 .mls ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));column-gap:32px}.mls li{padding:11px 0;border-bottom:1px solid var(--line)}.mls li a{font-weight:600}.mls li span{display:block;color:var(--ink-2);font-size:14.5px;margin-top:2px}
 .mb+.mls{margin-top:6px}
+@container (max-width:100px){.tm0 h3{font-size:14px;letter-spacing:-.03em;word-break:keep-all}.tm0>li>div{padding-left:9px;padding-right:7px}}
