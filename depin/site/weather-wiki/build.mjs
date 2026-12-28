@@ -364,7 +364,7 @@ for(const f of fs.readdirSync(path.join(S,'img')))if(use.has(f.replace(/(-(1600|
 // 보기 설정(ease)과 휴대폰 읽기(read-m)는 따로 받지 않게 style.css 와 app.js 뒤에 이어 붙인다
 for(const[f,...g]of[['style.css','figv.css','ease.css','read-m.css'],['app.js','ease.js','figv.js']])fs.writeFileSync(path.join(OUT,f),[f,...g].map(x=>fs.readFileSync(path.join(S,x),'utf8')).join('\n'));
 for(const f of['companies.js','companies.css','img/companies-1600.webp','img/companies-800.webp','img/companies-og.jpg'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));
-if(LIVE)for(const f of['live.js','live.css'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));if(fs.existsSync(path.join(S,'live-pic')))fs.cpSync(path.join(S,'live-pic'),path.join(OUT,'live-pic'),{recursive:true});
+if(LIVE)for(const f of['live.js','live.css'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));for(const f of['live-pic','live-loop'])if(fs.existsSync(path.join(S,f)))fs.cpSync(path.join(S,f),path.join(OUT,f),{recursive:true});
 for(const f of['extremes.js','extremes.css','my.js','play.js','rec.js','memory.js','game.js','game.css','emoji.js','emoji.css','tybirth.js','tybirth-data.js','newpages.css','icon.svg',...OGS.map(f=>'img/'+f),...(HTML?[]:['icon.png'])])fs.copyFileSync(path.join(S,f),path.join(OUT,f));
 for(const f of['industry.js','industry.css','img/industry-1600.webp','img/industry-800.webp','img/industry-og.jpg'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));
 fs.appendFileSync(path.join(OUT,'style.css'),fs.readFileSync(path.join(S,'indoor.css'),'utf8'));
