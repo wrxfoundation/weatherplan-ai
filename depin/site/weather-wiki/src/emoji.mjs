@@ -2,8 +2,8 @@
 // 그림 만들기는 tools/make-emoji.py. 목록에 있어도 그림이 없으면 나오지 않는다. 모양은 emoji.css, 저장과 복사는 emoji.js
 import fs from 'node:fs';import path from 'node:path';import {crc32} from 'node:zlib';import {fileURLToPath} from 'node:url';
 const DIR=path.join(path.dirname(fileURLToPath(import.meta.url)),'emo');
-// 이용 허락 문구. 서우가 정한 뒤에 적는다. 비어 있으면 화면에 나오지 않는다
-const USE='';
+// 이용 허락 문구(12/28 서우: 출처를 적으면 자유롭게)
+const USE='출처를 「날씨위키」로 적으면 개인이 쓰는 것은 물론 일에도 자유롭게 쓸 수 있습니다.';
 // 묶음: [이름, [[그림 이름, 이름, 화면 낭독기가 읽는 모습, 이어지는 글(앞에서부터 있는 것 하나)]]]
 export const EMO=[
  ['맑은 하늘',[
