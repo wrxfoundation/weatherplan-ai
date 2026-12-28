@@ -25,5 +25,18 @@ export const HEROES=[
  ['city','해 질 녘 옥상에서 본 도시. 높은 건물 뒤로 큰 소나기구름이 서고 멀리 번개가 치는 그림','74%'],
  ['aurora','눈 덮인 피오르의 빨간 오두막 위로 초록빛 오로라가 일렁이고 물에 비치는 그림','74%'],
  ['dew','안개 낀 아침 풀숲에서 이슬이 맺힌 거미줄과 토끼풀을 가까이 들여다본 그림','74%']];
+// 첫 화면 문구. 열 때마다 하나씩, 다 돌 때까지 겹치지 않게 나온다(12/28 서우). 첫 줄은 스크립트가 없을 때 보이는 문구
+// [윗줄, 아랫줄, 설명 앞머리, 앞머리에 나온 문서들]. 문서에 적힌 것만 쓰고, 문서가 없으면 그 문구는 빠진다
+export const COPY=[
+ ['그날 하늘에서는','무슨 일이 있었을까요','가장 뜨거웠던 하루부터 이름을 잃은 태풍까지.',[]],
+ ['첫눈이 온 날은','누가 정할까요','첫눈을 지켜보는 관측소부터 눈송이 5천 장을 남긴 농부까지.',['first-snow','wilson-bentley']],
+ ['비는 그쳐도','이야기는 남습니다','빗물을 재던 측우기부터 여름이 없던 해까지.',['cheugugi','year-without-summer']],
+ ['바람은 산을 넘으며','무엇을 얻었을까요','2분 만에 영상으로 오른 아침부터 하늘 10km 높이를 달리는 바람까지.',['foehn','jet-stream']],
+ ['물고기가 비처럼','내린 마을이 있습니다','사막 마을에 떨어진 물고기부터 아무도 못 본 사이 움직인 돌까지.',['fish-rain','sailing-stones']],
+ ['밤마다 번개가 치는','호수가 있습니다','뱃사람의 등대가 된 번개부터 창문으로 들어온 불덩이까지.',['catatumbo','ball-lightning']],
+ ['하늘 때문에','하루를 미뤘습니다','상륙 날짜를 바꾼 일기예보부터 얼어붙은 템스강의 장터까지.',['d-day-forecast','thames-frost-fair']],
+ ['그 땅은 지도에만','있었습니다','북극에 떠오른 신기루부터 고려의 밤하늘에 뜬 붉은 기운까지.',['fata-morgana','aurora']],
+ ['눈송이 하나에','하늘이 적혀 있습니다','눈 모양으로 읽는 구름의 온도부터 드라마 속 첫눈까지.',['snow-crystals','first-snow']],
+ ['오늘의 하늘도','이야기가 됩니다','비를 기다리는 아타카마 사막부터 뜨거운 골짜기 데스밸리까지.',['atacama','death-valley-1913']]];
 // 처음부터 있던 예순여섯 편. 여기에 없는 문서가 「새로 올라온 글」이 된다(문서를 고칠 때 확인한 날이 바뀌어도 새 글로 보이지 않게)
 export const FIRST=new Set('atacama aurora ball-lightning barometer beaufort-scale bermuda-triangle bhola-1970 black-sunday-1935 brocken-spectre butterfly-effect catatumbo cheugugi d-day-forecast day-after-tomorrow death-valley-1913 dongji-patjuk el-azizia-1922 el-nino fata-morgana first-snow fish-rain fitzroy foehn fujita great-flood-1925 great-smog-1952 groundhog-day hourly-rain-record jet-stream kamikaze katrina-2005 kerala-red-rain krakatoa-1883 martian-storm mawsynram megaflash mujin-fog napoleon-1812 oz-tornado parasite-rain rain-and-jeon rashomon-rain rusa-gangneung-870mm sailing-stones singin-in-the-rain snow-country snow-crystals sonagi st-elmos-fire summer-1994 tempest-1609 ten-clouds thames-frost-fair tri-state-tornado-1925 typhoon-hinnamnor-2022 typhoon-maemi-2003 typhoon-names typhoon-sarah-1959 typhoon-tip-1979 vostok-1983 wilson-bentley wuthering-heights yangpyeong-coldest-day yangsan-hottest-day year-without-summer yun-dongju-snow-map'.split(' '));
