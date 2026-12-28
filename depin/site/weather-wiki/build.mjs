@@ -7,9 +7,9 @@ import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} fro
 import {load,lint,autoList} from './check.mjs';import {render,esc,barRows} from './src/markup.mjs';
 import {CATS,CATNOTE,GENRES,GENRENOTE,WORKS,WORKOF,REGIONS,CHECKED} from './src/meta.mjs';import {WORLD,KOREA,STARTERS,SPARE,TRY,HEROES,FIRST} from './src/home.mjs';
 import {project,projectKr,inKr,W as MW,H as MH,KW,KH,KRW,KWW,KR} from './src/geo.mjs';import {theater} from './src/scenes.mjs';
-import {gear,panel,bars} from './src/ease.mjs';import {MEMS,MCITY} from './src/memories.mjs';import {tagmap} from './src/tagmap.mjs';import {game} from './src/game.mjs';import {toMd,llms,overview,cite} from './src/open.mjs';
+import {gear,panel,bars} from './src/ease.mjs';import {MEMS,MCITY} from './src/memories.mjs';import {tagmap} from './src/tagmap.mjs';import {game} from './src/game.mjs';import {toMd,llms,overview,cite} from './src/open.mjs';import {COUNT,verify,rss,keyFile} from './src/pub.mjs';
 const HERE=path.dirname(fileURLToPath(import.meta.url)),S=path.join(HERE,'src'),HTML=process.argv.includes('--html'),DRAFT=process.argv.includes('--draft'),OUT=path.join(HERE,HTML?'preview':'www');
-export const CONFIG={site:'https://weatherwiki.vercel.app',contact:''}; // contact: 정정 요청 받을 주소. 비우면 화면에 나오지 않는다
+export const CONFIG={site:'https://weatherwiki.vercel.app',contact:'',verify:{google:'',naver:''}}; // contact: 정정 요청 받을 주소. verify: 검색 도구가 주는 소유 확인 값. 비우면 나오지 않는다
 const {site,contact}=CONFIG,L=s=>HTML?s+'.html':s,HOME=HTML?'index.html':'./';
 const fail=m=>{console.error('빌드 멈춤: '+m);process.exit(1)};
 // ── 점검
@@ -55,14 +55,15 @@ return `<!doctype html>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${site}/${url}">
-${no?'<meta name="robots" content="noindex">\n':''}${md&&!HTML?`<link rel="alternate" type="text/markdown" href="${site}/${url}.md">\n`:''}<meta property="og:type" content="${home?'website':'article'}"><meta property="og:site_name" content="${NAME}"><meta property="og:locale" content="ko_KR">
+<meta name="robots" content="${no?'noindex':'max-image-preview:large'}">
+${HTML?'':(home?verify(CONFIG.verify):'')+`<link rel="alternate" type="application/rss+xml" title="${NAME}" href="${site}/rss.xml">\n`}${md&&!HTML?`<link rel="alternate" type="text/markdown" href="${site}/${url}.md">\n`:''}<meta property="og:type" content="${home?'website':'article'}"><meta property="og:site_name" content="${NAME}"><meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${site}/${url}"><meta property="og:image" content="${site}/img/${og}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#c6deef" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#1d3446" media="(prefers-color-scheme:dark)">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>(function(r,t,p,b){r.classList.add('js');try{t=localStorage.getItem('ww-theme');p=localStorage.getItem('ww-paper');b=localStorage.getItem('ww-bg')}catch(e){}if(!t&&matchMedia('(update:slow),(monochrome)').matches)p='ink';if(p==='sepia'||p==='teal'||p==='ink'){r.dataset.paper=p;t='light'}if(t==='dark'||t==='light')r.dataset.theme=t;if(b==='mix'||b==='flat'||b==='paper'||b==='white')r.dataset.bg=b})(document.documentElement)</script>
 <link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">${HTML?`<link rel="stylesheet" href="fonts-h.css" media="print" onload="this.media='all'">`:''}
-${ld?`<script type="application/ld+json">${json(ld)}</script>\n`:''}</head>
+${ld?`<script type="application/ld+json">${json(ld)}</script>\n`:''}${HTML?'':COUNT}</head>
 <body class="${cls}" data-here="${here||''}">
 <a class="skip" href="#main">본문으로 가기</a>
 <header class="top"><div class="wrap"><a class="logo" href="${HOME}">날씨위키<span lang="en">Weather WIKI</span></a>
@@ -281,7 +282,8 @@ pages.about=page({url:'about',here:'about',title:'만드는 방법 | 날씨위�
 <h2>읽는 법</h2><p>본문의 작은 숫자를 누르면 그 문장의 출처가 열립니다. 파란 낱말은 다른 문서로 가는 길입니다. 소제목 옆 단추로 긴 문단을 접을 수 있습니다.</p>
 <h2>직접 해 보기</h2><p>몇몇 문서에는 밀어서 견주는 그림과 손으로 해 보는 실험이 있습니다. 실험은 문서에 적은 값과 식으로 브라우저 안에서 셈합니다. 움직임과 소리는 이해를 돕는 흉내입니다.</p><h2>그림과 영상</h2><p>모두 생성형 AI로 만든 상상도입니다. 실제 재난 현장이나 특정 장소를 찍은 사진이 아닙니다. 지도의 해안선과 나라 경계는 퍼블릭 도메인 자료인 Natural Earth를, 우리나라 시 · 도 경계는 행정안전부 공개 자료를 가공한 <a href="https://github.com/vuski/admdongkor" rel="noopener">행정동 경계 자료</a>(MIT, 2026년 2월 기준)를 썼고, 2026년 7월에 합친 전남광주통합특별시를 반영했습니다. 경계는 알아보기 쉽게 다듬은 것이라 법적 경계를 나타내지 않습니다.</p>
 <h2>기록이 바뀌면</h2><p>날씨 기록은 새로 쓰이고, 옛 기록이 취소되기도 합니다. 여기 적힌 값은 확인한 날 기준입니다. 지금의 예보나 특보는 다루지 않으니 필요할 때는 기상청 자료를 확인해 주세요.</p>
-<h2>저장한 문서</h2><p>책갈피로 저장한 목록은 쓰고 있는 브라우저에만 남습니다. 회원 가입이나 방문 기록 수집은 없습니다. 읽던 자리와 책갈피, 나의 날씨에 넣은 생년월일, 날씨의 기억에 남긴 글도 마찬가지입니다.</p>${contact?`<h2>틀린 곳을 찾으셨다면</h2><p><a href="mailto:${esc(contact)}">${esc(contact)}</a></p>`:''}
+<h2>저장한 문서</h2><p>책갈피로 저장한 목록은 쓰고 있는 브라우저에만 남습니다. 회원 가입은 없습니다. 읽던 자리와 책갈피, 나의 날씨에 넣은 생년월일, 날씨의 기억에 남긴 글도 마찬가지입니다.</p>
+<h2>방문 수 세기</h2><p>어떤 글이 읽히는지 알려고 쪽마다 방문 수를 셉니다. 본 쪽의 주소와 시각, 어느 사이트에서 왔는지, 대략의 지역, 기기와 브라우저 종류를 모아 봅니다. 쿠키는 쓰지 않습니다. 같은 사람인지는 접속 정보로 만든 임시 값으로 가리고, 이 값은 24시간 뒤에 버려집니다. 세는 일은 이 사이트를 올려 둔 <a href="https://vercel.com/docs/analytics/privacy-policy" rel="noopener">호스팅 서비스의 방문 집계</a>가 맡습니다.</p>${contact?`<h2>틀린 곳을 찾으셨다면</h2><p><a href="mailto:${esc(contact)}">${esc(contact)}</a></p>`:''}
 <h2>인용과 자료 받기</h2><p>문서 이름과 주소, 확인한 날을 적어 인용해 주세요. 문서마다 아래쪽에 인용 문구가 있습니다.${HTML?'':' 문서 주소 끝에 .md를 붙이면 글만 받을 수 있고, 값은 <a href="data/records.json">기록</a>, <a href="data/docs.json">문서</a>, <a href="data/days.json">날짜</a> 파일로 받을 수 있습니다.'}</p>
 <h2>글꼴</h2><p>Hahmlet과 Pretendard를 SIL 오픈 폰트 라이선스에 따라 썼습니다.</p></div></div>`});
 // ── 쓰기
@@ -295,7 +297,7 @@ for(const[f,...g]of[['style.css','ease.css','read-m.css'],['app.js','ease.js']])
 for(const f of['my.js','play.js','rec.js','memory.js','game.js','game.css','icon.svg'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));
 // 재난 체험: 폴더째 복사하고, 주소 끝에 / 가 없어도 열리게 base 만 맞춘다
 fs.cpSync(path.join(S,'sim'),path.join(OUT,'sim'),{recursive:true});
-{const f=path.join(OUT,'sim/index.html');let h=fs.readFileSync(f,'utf8');const n=h.length;h=HTML?h.replace("docs:'../'","docs:'../',ext:'.html'").replace('class="logo" href="../"','class="logo" href="../index.html"'):h.replace('<base href="./">','<base href="/sim/">');if(h.length===n)fail('sim/index.html 의 이음 자리가 바뀌었다');fs.writeFileSync(f,h)}
+{const f=path.join(OUT,'sim/index.html');let h=fs.readFileSync(f,'utf8');const n=h.length;h=HTML?h.replace("docs:'../'","docs:'../',ext:'.html'").replace('class="logo" href="../"','class="logo" href="../index.html"'):h.replace('<base href="./">','<base href="/sim/">').replace('</head>',`<link rel="canonical" href="${site}/sim"><meta name="robots" content="max-image-preview:large"><meta property="og:type" content="website"><meta property="og:site_name" content="${NAME}"><meta property="og:title" content="재난 체험 | ${NAME}"><meta property="og:description" content="바닷가 도시에 태풍, 쓰나미, 산불 같은 날씨 재난을 일으켜 봅니다."><meta property="og:url" content="${site}/sim"><meta property="og:image" content="${site}/img/sim-og.jpg"><meta name="twitter:card" content="summary_large_image">\n${COUNT}</head>`);if(h.length===n)fail('sim/index.html 의 이음 자리가 바뀌었다');fs.writeFileSync(f,h)}
 // 찾기와 미리보기에 쓰는 목록(data.js), 본문 찾기용 글(text.js, 찾기를 열 때만 받는다)
 fs.writeFileSync(path.join(OUT,'data.js'),'window.WW='+json({cats:CATS,regs:REGIONS,genres:GENRES,works:WORKS,items:ALL.map(d=>({s:d.slug,h:L(d.slug),t:d.title,k:d.hook,i:'img/'+d.img,a:d.alt,c:d.cat,r:d.region,e:d.genre,w:workOf(d),g:d.tags,n:d.names,p:d.place||'',y:eraOf(yearOf(d)),yy:yearOf(d)||0,m:mins(d)})),days:days.map(({m,d,y,t,s})=>[m,d,y||0,t,s])})+';\n');
 fs.writeFileSync(path.join(OUT,'text.js'),'window.WWT='+json(Object.fromEntries(ALL.map(d=>[d.slug,[d.lead,...d.facts.flat(),R[d.slug].plain].join('\n')])))+';\n');
@@ -314,6 +316,8 @@ for(const f of['pretendard','hahmlet'])fs.copyFileSync(path.join(S,'fonts',f,'LI
 if(!HTML){
  fs.writeFileSync(path.join(OUT,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['','topics','records','docs','calendar','my','game','sim','numbers',...ALL.map(d=>d.slug),'about'].map(u=>`<url><loc>${site}/${u}</loc><lastmod>${docs.get(u)?.checked||CHECKED}</lastmod></url>`).join('\n')}\n</urlset>\n`);
  fs.writeFileSync(path.join(OUT,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
+ fs.writeFileSync(path.join(OUT,'rss.xml'),rss({all:ALL,first:FIRST,site,name:NAME,cats:CATS}));
+ {const k=keyFile(process.env.INDEXNOW_KEY);if(k)fs.writeFileSync(path.join(OUT,k[0]),k[1])}
  // AI와 프로그램이 가져가는 판
  const O={docs,site,cats:CATS,regions:REGIONS,genres:GENRES},md=ALL.map(d=>[d.slug,toMd(d,O)]);for(const[k,t]of md)fs.writeFileSync(path.join(OUT,k+'.md'),t);
  fs.writeFileSync(path.join(OUT,'llms.txt'),llms({all:ALL,cats:CATS,site,n:ALL.length}));fs.writeFileSync(path.join(OUT,'llms-full.txt'),md.map(x=>x[1]).join('\n---\n\n'));

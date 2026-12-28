@@ -134,7 +134,13 @@ function result(){
  const v=(q,k)=>q.s.find(r=>r[0]===k)[1],hit=q=>q.m==='order'?got[q.id].every((x,i)=>x===i):q.m?got[q.id]===q.ok:dir(v(q,q.cut),v(q,q.at),q.d)===dir(v(q,q.cut),got[q.id],q.d),ok=l.filter(hit);
  const row=q=>{const g=got[q.id];if(q.m==='order')return[`${g.filter((x,i)=>x===i).length}자리 맞힘<small>${g.map(i=>q.l[i]).join(', ')}</small>`,`네 자리<small>${q.l.join(', ')}</small>`];if(q.m)return[q.l[g],q.l[q.ok]];
   const a=v(q,q.cut),b=v(q,q.at);return[`${fm(g,q.d)}${q.unit}<small>${chg(a,g,q.d)}</small>`,`${fm(b,q.d)}${q.unit}<small>${chg(a,b,q.d)}</small>`]};
- box.innerHTML=`<h2 tabindex="-1">내 예측과 실제</h2><p class="gsc"><b>${ok.length}</b><span>${l.length}문제 가운데 맞힌 문제. 그래프 문제는 오르내린 방향이 맞으면 맞힌 것으로 셉니다.</span></p><table><thead><tr><th scope="col">문제</th><th scope="col">내 예측</th><th scope="col">실제</th></tr></thead><tbody>${l.map(q=>{const[x,y]=row(q);return`<tr${ok.includes(q)?' class="y"':''}><th scope="row"><a href="#${q.id}">${q.nm}</a></th><td>${x}</td><td>${y}</td></tr>`}).join('')}</tbody></table>`;
+ box.innerHTML=`<h2 tabindex="-1">내 예측과 실제</h2><p class="gsc"><b>${ok.length}</b><span>${l.length}문제 가운데 맞힌 문제. 그래프 문제는 오르내린 방향이 맞으면 맞힌 것으로 셉니다.</span><button class="btn go gsh" type="button" data-share="${ok.length}/${l.length}">결과 나누기</button></p><table><thead><tr><th scope="col">문제</th><th scope="col">내 예측</th><th scope="col">실제</th></tr></thead><tbody>${l.map(q=>{const[x,y]=row(q);return`<tr${ok.includes(q)?' class="y"':''}><th scope="row"><a href="#${q.id}">${q.nm}</a></th><td>${x}</td><td>${y}</td></tr>`}).join('')}</tbody></table>`;
+}
+// 결과 나누기: 맞힌 수와 주소만 보낸다. 휴대폰에서는 나누기 창, PC 에서는 복사
+function share(b){
+ const[k,n]=b.dataset.share.split('/'),url=location.href.split(/[?#]/)[0],text=`날씨가 바꾼 값 ${n}문제 가운데 ${k}문제를 맞혔습니다.`,say=t=>window.WWU&&WWU.toast(t);
+ if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:'날씨가 바꾼 값',text,url}).catch(()=>{});return}
+ (navigator.clipboard?navigator.clipboard.writeText(text+' '+url):Promise.reject()).then(()=>say('결과와 주소를 복사했습니다'),()=>say('복사하지 못했습니다. 주소창에서 복사해 주세요'))
 }
 function go(n,focus){
  cur=n;secs.forEach((s,i)=>s.classList.toggle('on',i===n));end.classList.toggle('on',n===Q.length);
@@ -145,7 +151,7 @@ const at=()=>{const h=location.hash.slice(1),i=Q.findIndex(q=>q.id===h);return h
 const move=n=>{const h='#'+(n===Q.length?'ways':Q[n].id);if(location.hash!==h)try{history.pushState(null,'',h)}catch(e){}go(n,1)};
 G.classList.add('live');nav.hidden=false;
 G.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){const h=a.getAttribute('href').slice(1),i=h==='ways'?Q.length:Q.findIndex(q=>q.id===h);if(i>=0){e.preventDefault();move(i)}return}
- const b=e.target.closest('button');if(!b)return;if('next'in b.dataset)move(cur+1);else if('prev'in b.dataset)move(cur-1);else if('again'in b.dataset){got={};save();location.hash=Q[0].id;location.reload()}});
+ const b=e.target.closest('button');if(!b)return;if('share'in b.dataset)share(b);else if('next'in b.dataset)move(cur+1);else if('prev'in b.dataset)move(cur-1);else if('again'in b.dataset){got={};save();location.hash=Q[0].id;location.reload()}});
 addEventListener('popstate',()=>{const i=at();go(i<0?0:i,1)});
 const i=at(),first=Q.findIndex(q=>!(q.id in got));go(i>=0?i:first<0?Q.length:first);
 })();
