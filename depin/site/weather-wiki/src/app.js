@@ -216,13 +216,31 @@ window.WWU={$:$,$$:$$,el:el,store:store,by:by,toast:toast,anim:anim,fold:fold,hi
   b.addEventListener('click',function(){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});var h=$('.top a');if(h)h.focus({preventScroll:true})})})();
 anim(D);
 
+/* 글 묶음 판: 지도의 숫자, 색인의 하위 소재가 함께 쓴다. 열두 편까지 펴고 나머지는 단추로 */
+function sheet(box,title,items,close,sub){box.textContent='';var h=el('div','mh'),u=el('ul');h.appendChild(el('h3','',title));if(close){var b=el('button','btn line','닫기');b.type='button';b.addEventListener('click',close);h.appendChild(b)}
+  items.forEach(function(x,i){var li=el('li'),t=el('a','',x.t);t.href=x.h;li.appendChild(t);li.appendChild(el('span','',sub(x)));li.hidden=items.length>14&&i>11;u.appendChild(li)});box.appendChild(h);box.appendChild(u);
+  var hid=$$('li[hidden]',u);if(hid.length){var mb=el('button','btn line',hid.length+'편 더 보기');mb.type='button';mb.addEventListener('click',function(){hid.forEach(function(x){x.hidden=false});mb.remove();$('a',hid[0]).focus({preventScroll:true})});box.appendChild(mb)}}
+function pickSlugs(m){return m.split(' ').map(function(s){return by[s]}).filter(Boolean)}
+var calm=matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth';
+
 /* 지도에서 가까이 모인 글: 숫자를 누르면 지도 아래에 펼친다. 다시 누르거나 닫으면 접힌다 */
 $$('.pin.cl').forEach(function(a){a.setAttribute('role','button');a.setAttribute('aria-expanded','false');
   var sec=a.closest('.maps'),box=$$('.mls',sec)[a.closest('.mk')?1:0];
   function shut(){$$('.pin.cl.on',sec).forEach(function(x){x.classList.remove('on');x.setAttribute('aria-expanded','false')});$$('.mls',sec).forEach(function(m){m.hidden=true})}
   a.addEventListener('keydown',function(e){if(e.key===' '){e.preventDefault();a.click()}});
   a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();var was=a.classList.contains('on');shut();if(was)return;
-    a.classList.add('on');a.setAttribute('aria-expanded','true');box.textContent='';var h=el('div','mh'),b=el('button','btn line','닫기'),u=el('ul');b.type='button';b.addEventListener('click',function(){shut();a.focus({preventScroll:true})});h.appendChild(el('h3','',a.getAttribute('aria-label').replace(' 펼치기','')));h.appendChild(b);
-    a.dataset.m.split(' ').forEach(function(s,i,l){var x=W.items.filter(function(i){return i.s===s})[0];if(!x)return;var li=el('li'),t=el('a','',x.t);t.href=x.h;li.appendChild(t);li.appendChild(el('span','',x.p||W.regs[x.r]));li.hidden=l.length>14&&i>11;u.appendChild(li)});
-    box.appendChild(h);box.appendChild(u);var hid=$$('li[hidden]',u);if(hid.length){var mb=el('button','btn line',hid.length+'편 더 보기');mb.type='button';mb.addEventListener('click',function(){hid.forEach(function(x){x.hidden=false});mb.remove();$('a',hid[0]).focus({preventScroll:true})});box.appendChild(mb)}box.hidden=false;box.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})})});
+    a.classList.add('on');a.setAttribute('aria-expanded','true');sheet(box,a.getAttribute('aria-label').replace(' 펼치기',''),pickSlugs(a.dataset.m),function(){shut();a.focus({preventScroll:true})},function(x){return x.p||W.regs[x.r]});box.hidden=false;box.scrollIntoView({block:'nearest',behavior:calm})})});
+
+/* 색인: 하위 소재를 누르면 그 줄 바로 아래에 글이 펼쳐진다. 한 번에 하나만 연다 */
+(function(){var as=$$('.ix td a[data-m]');if(!as.length)return;var row=null,cur=null;
+  function shut(){if(row)row.remove();if(cur){cur.setAttribute('aria-expanded','false')}row=cur=null}
+  as.forEach(function(a){a.setAttribute('role','button');a.setAttribute('aria-expanded','false');
+    a.addEventListener('keydown',function(e){if(e.key===' '){e.preventDefault();a.click()}});
+    a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();var was=cur===a;shut();if(was)return;
+      cur=a;a.setAttribute('aria-expanded','true');var tr=a.closest('tr'),td=el('td'),d=el('div','mls'),l=pickSlugs(a.dataset.m);row=el('tr','ixo');td.colSpan=tr.children.length;td.appendChild(d);row.appendChild(td);
+      sheet(d,tr.dataset.t+' · '+$('span',a).textContent+' '+l.length+'편',l,function(){var c=cur;shut();c.focus({preventScroll:true})},function(x){return x.k});tr.after(row);row.scrollIntoView({block:'nearest',behavior:calm})})});
+  var bar=$('.ixb');if(!bar)return;var vs=$$('.view button',bar),ts=$$('[data-ix]'),qx=$('input',bar),out=$('.ixr'),mode=store.get('ww-ix')==='sub'?'sub':'cat';$('.view',bar).hidden=$('.q',bar).hidden=false;
+  function show(){var ws=words(qx.value);shut();vs.forEach(function(b){b.setAttribute('aria-pressed',b.value===mode)});ts.forEach(function(t){t.hidden=ws.length>0||t.dataset.ix!==mode});out.hidden=!ws.length;
+    if(ws.length){var l=search(ws).filter(function(r){return r.s>=30*ws.length}).map(function(r){return r.x});if(l.length)sheet(out,'「'+qx.value.trim()+'」 '+l.length+'편',l,null,function(x){return x.k});else{out.textContent='';out.appendChild(el('p','','찾는 글이 없습니다. 다른 낱말이나 초성으로 찾아보세요.'))}}}
+  vs.forEach(function(b){b.addEventListener('click',function(){mode=b.value;store.set('ww-ix',mode);qx.value='';show()})});qx.addEventListener('input',show);show()})();
 })();

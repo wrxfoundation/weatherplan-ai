@@ -655,5 +655,14 @@ footer{border-top:.7px solid var(--line)}
 .pin.cl:is(:hover,:focus-visible,.on){color:var(--paper);z-index:3}.pin.cl:is(:hover,:focus-visible,.on)::before{transform:none;--dot:var(--ink);--po:88%}
 .mls{padding:20px 0 6px}.mls .mh{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px}.mls h3{font-size:19px}.mls .mh button{min-height:40px;padding:0 14px}
 .mls ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));column-gap:32px}.mls li{padding:11px 0;border-bottom:1px solid var(--line)}.mls li a{font-weight:600}.mls li span{display:block;color:var(--ink-2);font-size:14.5px;margin-top:2px}
-.mb+.mls{margin-top:6px}.mls ul+button{margin-top:16px}
+.mb+.mls{margin-top:6px}
+/* 색인: 셋째 칸이 하위 소재와 편수. 펼친 글은 그 줄 바로 아래에 */
+.ixb{margin:0 0 18px}.ixb .q[hidden],.ixb .view[hidden]{display:none}.ixb .q{margin-left:auto}
+.ix ul{gap:0 24px}.ix li a{display:flex;align-items:baseline;gap:7px;padding:4px 0}.ix li a span{overflow:hidden;text-overflow:ellipsis}.ix li small{font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.ix [aria-expanded=true]{color:var(--sky);font-weight:600}.ix [aria-expanded=true] span{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.ct tbody tr.ixo{border-top:0}.ct .ixo td{padding:0 0 22px!important}.ixo .mls{padding:0}.ixo .mls ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}.ixo .mls li a{display:block;padding:0;white-space:normal;font-size:16.5px;line-height:1.45}.mls.ixr{padding-top:0}.mls.ixr li span,.ixo .mls li span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+@media (max-width:1100px){.ixo .mls ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){.ix td>ul>li:nth-child(n){display:block}.ix li a{padding:9px 0}.ct .ixo td{padding:0 0 6px!important}.ixo .mls li:nth-child(n+7):not([hidden]){display:block}}
+@media (max-width:560px){.ixo .mls ul{grid-template-columns:1fr}.ixb .q,.ixb .view{flex:1 1 100%;width:100%;margin:0}.ixb .view button{flex:1}}
+.mls ul+button{margin-top:16px}
 @container (max-width:100px){.tm0 h3{font-size:14px;letter-spacing:-.03em;word-break:keep-all}.tm0>li>div{padding-left:9px;padding-right:7px}}

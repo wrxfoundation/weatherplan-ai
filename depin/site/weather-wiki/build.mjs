@@ -1,7 +1,7 @@
 // node build.mjs           → www/      (Vercel, 주소에 .html 없음)
 // node build.mjs --html    → preview/  (파일로 열거나 미리보기에 올릴 때, .html 링크)
 // node build.mjs --draft   점검에 걸린 문서와 아직 없는 문서를 빼고 만든다(작업 중에만)
-import{ico,CATICO,GENREICO,WORKICO}from'./src/icons.mjs';
+import{SUBS,subOf,nationOf}from'./src/subs.mjs';import{ico,CATICO,GENREICO,WORKICO}from'./src/icons.mjs';
 import{SKIES,CMP}from'./src/play.mjs';
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
 import {load,lint,autoList} from './check.mjs';import {render,esc,barRows} from './src/markup.mjs';
@@ -113,6 +113,13 @@ const byRegion=treemap(Object.entries(REGIONS).map(([k,v])=>({t:v,h:docsUrl('r='
 const cap=(o,h2)=>`<th scope="row"><a href="${o.h}">${o.i?ico(o.i):''}<span>${o.t}</span></a>${o.d?`<small>${o.d.length}편</small>`:''}</th>`+(h2?`<td class="cn">${esc(o.n||'')}</td>`:'');
 function catTable(l,name,more=''){l=l.filter(x=>x.d.length).sort((a,b)=>b.d.length-a.d.length);l=l.map(x=>({...x,n:x.n||CATNOTE[Object.keys(CATS).find(k=>CATS[k]===x.t)]}));const h2=l.some(x=>x.n);
   return`<table class="ct${h2?'':' c2'}"><caption>${name}</caption><thead><tr><th scope="col">제목</th>${h2?'<th scope="col">소제목</th>':''}<th scope="col">주제</th></tr></thead><tbody>${l.map(o=>`<tr>${cap(o,h2)}<td><ul>${o.d.slice(0,12).map(d=>`<li><a href="${L(d.slug)}">${esc(d.title)}</a></li>`).join('')}</ul>${o.d.length>6?`<a class="cm${o.d.length>12?'':' cs'}" href="${o.h}">${o.t} ${o.d.length}편 모두 보기</a>`:''}</td></tr>`).join('')}${more}</tbody></table>`}
+// ── 색인 표: 셋째 칸에 글 이름 대신 하위 소재와 편수를 적는다. 누르면 그 줄 바로 아래에 글이 펼쳐진다(app.js). 자바스크립트가 없으면 모든 문서 쪽으로 간다
+const subName=d=>SUBS[subOf(d)][0],placeName=d=>['kr','world','polar'].includes(d.region)?subName(d):nationOf(d);
+function idxTable(l,name,h1,g,more=''){const h2=l.some(x=>x.n);
+  return`<table class="ct ix${h2?'':' c2'}"><caption>${name}</caption><thead><tr><th scope="col">${h1}</th>${h2?'<th scope="col">어떤 이야기인가</th>':''}<th scope="col">${l[0].hs||'하위 소재'}</th></tr></thead><tbody>${l.filter(x=>x.d.length).sort((a,b)=>b.d.length-a.d.length).map(o=>{const G={};for(const d of o.d)(G[g(d,o)]??=[]).push(d);
+    let e=Object.entries(G).sort((a,b)=>b[1].length-a[1].length);const few=o.fold?e.filter(x=>x[1].length<2||!x[0]):[];if(few.length>2)e=e.filter(x=>!few.includes(x)).concat([['그 밖의 곳',few.flatMap(x=>x[1])]]);
+    return`<tr data-t="${o.t}">${cap(o,h2)}<td><ul>${e.map(([k,v])=>`<li><a href="${o.h}${k==='그 밖의 곳'?'':'&amp;t='+encodeURIComponent(k)}" data-m="${v.map(d=>d.slug).join(' ')}"><span>${k}</span> <small>${v.length}</small></a></li>`).join('')}</ul></td></tr>`}).join('')}${more}</tbody></table>`}
+const NOTE={storm:'이름이 붙은 바람과 바다의 회오리',twist:'땅에 닿은 회오리와 갑자기 내리꽂힌 바람',bolt:'하늘에서 떨어진 불과 얼음',rain:'한 방울의 모양부터 도시를 삼킨 물까지',snow:'결정 하나부터 도시를 멈춘 폭설까지',cold:'얼마나 추우면 무슨 일이 생기나',hot:'가장 뜨거웠던 날과 말라 버린 땅',wind:'배와 다리와 풍선을 움직인 바람',cloud:'앞이 안 보이던 날과 구름의 이름',light:'무지개와 오로라, 하늘이 부린 눈속임',sea:'파도와 해류와 바다에서 길 잃은 사람들',dust:'모래와 재가 해를 가린 날',air:'집과 굴과 공장 안의 공기',space:'다른 별의 비와 태양이 보낸 바람',life:'날씨에 휘말린 동물과 꽃',watch:'재고 맞히고 틀린 사람들'};
 // 갈래 칸 아래에 같은 높이로 놓는 새 쪽 칸. 쪽을 만드는 파일이 있을 때만 나온다: [파일, 주소, 아이콘, 이름, 한 줄]
 const LIFE=[['indoor','indoor','house','기상 · 실외 · 실내','하늘의 일, 바깥에서 겪은 날씨, 방 안의 공기로 나누어 봅니다.'],['industry','industry','gauge','날씨로 일하는 산업','바람이 몇 m면 크레인이 멈추고, 몇 도면 일을 쉴까요.'],['laws','laws','scale','날씨 법령','몇 도면 일을 멈추고 교실은 몇 도여야 하는지 찾아봅니다.'],['money','money','bars','날씨와 돈','추위를 사고팔고, 기후 위험을 적어 내고, 탄소에 값을 매깁니다.'],['instruments','instruments','loupe','날씨를 재는 기구','땅속부터 우주까지, 무엇으로 어디에 놓고 재는지 봅니다.']].filter(x=>fs.existsSync(path.join(S,x[0]+'.mjs')));
 // 표에서 새 쪽의 주제 칸에 적는 대목: [이름, 그 쪽 안의 자리]
@@ -186,9 +193,12 @@ ${years}
 <section class="blk idx"><div class="wrap"><div class="head"><h2 class="hi">${ico('grid')}갈래로 찾기</h2></div>${byCat}${life}</div></section>`});
 // ── 갈래: 나누는 법 넷(갈래 · 장르와 작품 · 지역 · 태그)을 한 쪽에 모은다
 pages.topics=page({here:'topics',url:'topics',title:'갈래로 찾기 | 날씨위키',og:'world-og.jpg',desc:`날씨위키의 문서 ${ALL.length}개를 갈래, 장르, 지역, 태그로 나누어 보여 줍니다.`,
- body:`<section class="blk idx tpc"><div class="wrap"><div class="head"><h1>갈래로 찾기</h1><p>글이 많은 갈래부터 적었습니다. 제목을 누르면 그 갈래의 글이 모입니다.</p></div>${catTable(Object.entries(CATS).map(([k,v])=>({t:v,i:CATICO[k],n:CATNOTE[k],h:docsUrl('c='+k),d:ALL.filter(d=>d.cat===k)})),'갈래별 문서',lifeRows)}<p class="all0"><a class="btn line" href="${L('docs')}">${ico('doc')}문서 ${ALL.length}개 모두 보기</a>${fs.existsSync(path.join(S,'ask.mjs'))?` <a class="btn line" href="${L('ask')}">${ico('talk')}자주 묻는 것</a>`:''}</p></div></section>
+ body:`<section class="blk idx tpc"><div class="wrap"><div class="head"><h1>갈래로 찾기</h1><p>하위 소재를 누르면 그 자리에서 글이 펼쳐집니다.</p></div><div class="mbar ixb"><div class="view" role="group" aria-label="색인 보기" hidden><button type="button" value="cat" aria-pressed="true">갈래부터</button><button type="button" value="sub" aria-pressed="false">소재부터</button></div><label class="q" hidden>${I.q}<span class="vh">색인에서 찾기</span><input type="search" placeholder="번개, 런던, 조선, 축구" autocomplete="off"></label></div>
+<div class="mls ixr" hidden aria-live="polite"></div>
+<div data-ix="cat">${idxTable(Object.entries(CATS).map(([k,v])=>({t:v,i:CATICO[k],n:CATNOTE[k],h:docsUrl('c='+k),d:ALL.filter(d=>d.cat===k)})),'갈래별 문서','갈래',subName,lifeRows)}</div>
+<div data-ix="sub">${idxTable(Object.entries(SUBS).map(([k,v])=>({t:v[0],n:NOTE[k],hs:'갈래',h:docsUrl('t='+encodeURIComponent(v[0])),d:ALL.filter(d=>subOf(d)===k)})),'소재별 문서','소재',d=>CATS[d.cat])}</div><p class="all0"><a class="btn line" href="${L('docs')}">${ico('doc')}문서 ${ALL.length}개 모두 보기</a>${fs.existsSync(path.join(S,'ask.mjs'))?` <a class="btn line" href="${L('ask')}">${ico('talk')}자주 묻는 것</a>`:''}</p></div></section>
 ${shelf}
-<section class="blk maps"><div class="wrap"><div class="head"><h2 class="hi">${ico('pin')}지역으로 찾기</h2><p><a class="wl" href="${HOME}#map">지도에서 찾기</a></p></div>${catTable(Object.entries(REGIONS).map(([k,v])=>({t:v,h:docsUrl('r='+k),d:ALL.filter(d=>d.region===k)})),'지역별 문서')}</div></section>
+<section class="blk maps"><div class="wrap"><div class="head"><h2 class="hi">${ico('pin')}지역으로 찾기</h2><p><a class="wl" href="${HOME}#map">지도에서 찾기</a></p></div>${idxTable(Object.entries(REGIONS).map(([k,v])=>({t:v,hs:'나라 · 하위 소재',fold:!['kr','world','polar'].includes(k),h:docsUrl('r='+k),d:ALL.filter(d=>d.region===k)})),'지역별 문서','지역',placeName)}</div></section>
 <section class="blk"><div class="wrap"><div class="head"><h2 class="hi">${ico('list')}태그로 찾기</h2><p>종류별로 모았습니다. 누르면 그 태그가 달린 글이 모입니다.</p></div>${tagMap}</div></section>`});
 // ── 기록
 const recs=[['세계',WORLD],['한국',KOREA]].flatMap(([scope,l])=>l.filter(r=>has(r.slug)).map(r=>({scope,...r,d:docs.get(r.slug)})));
@@ -316,6 +326,8 @@ fs.cpSync(path.join(S,'sim'),path.join(OUT,'sim'),{recursive:true});
 {const f=path.join(OUT,'sim/index.html');let h=fs.readFileSync(f,'utf8');const n=h.length;h=HTML?h.replace("docs:'../'","docs:'../',ext:'.html'").replace('class="logo" href="../"','class="logo" href="../index.html"'):h.replace('<base href="./">','<base href="/sim/">');if(h.length===n)fail('sim/index.html 의 이음 자리가 바뀌었다');fs.writeFileSync(f,h)}
 // 찾기와 미리보기에 쓰는 목록(data.js), 본문 찾기용 글(text.js, 찾기를 열 때만 받는다)
 fs.writeFileSync(path.join(OUT,'data.js'),'window.WW='+json({cats:CATS,regs:REGIONS,genres:GENRES,works:WORKS,items:ALL.map(d=>({s:d.slug,h:L(d.slug),t:d.title,k:d.hook,i:'img/'+d.img,a:d.alt,c:d.cat,r:d.region,e:d.genre,w:workOf(d),g:d.tags,n:d.names,p:d.place||'',y:eraOf(yearOf(d)),yy:yearOf(d)||0,m:mins(d)})),days:days.map(({m,d,y,t,s})=>[m,d,y||0,t,s])})+';\n');
+// 하위 소재와 나라도 태그처럼 찾히게 붙인다(색인에서 「모든 문서」로 이어 주는 주소가 t= 를 쓴다)
+fs.appendFileSync(path.join(OUT,'data.js'),`WW.sub=${json(ALL.map(d=>[...new Set([subName(d),['kr','world','polar'].includes(d.region)?'':nationOf(d)])].filter(x=>x&&!d.tags.includes(x))))};WW.items.forEach(function(x,i){x.g=x.g.concat(WW.sub[i])});\n`);
 fs.writeFileSync(path.join(OUT,'text.js'),'window.WWT='+json(Object.fromEntries(ALL.map(d=>[d.slug,[d.lead,...d.facts.flat(),R[d.slug].plain].join('\n')])))+';\n');
 // 글꼴: 공식 배포본의 조각 파일을 고치지 않고, 화면에 나오는 글자가 든 조각만 골라 싣는다
 const text=Object.values(pages).join('')+fs.readFileSync(path.join(OUT,'app.js'),'utf8')+fs.readFileSync(path.join(S,'my.js'),'utf8')+fs.readFileSync(path.join(S,'play.js'),'utf8')+fs.readFileSync(path.join(S,'rec.js'),'utf8')+fs.readFileSync(path.join(S,'memory.js'),'utf8')+fs.readFileSync(path.join(S,'game.js'),'utf8')+fs.readFileSync(path.join(OUT,'data.js'),'utf8')+['index.html',...fs.readdirSync(path.join(S,'sim/js'),{recursive:true}).filter(f=>f.endsWith('.js')).map(f=>'js/'+f)].map(f=>fs.readFileSync(path.join(S,'sim',f),'utf8')).join(''),cps=[...new Set([...text].map(c=>c.codePointAt(0)))];
