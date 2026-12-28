@@ -10,9 +10,11 @@ import {project,projectKr,inKr,W as MW,H as MH,KW,KH,KRW,KWW,KR} from './src/geo
 import {gear,panel,bars} from './src/ease.mjs';import {MEMS,MCITY} from './src/memories.mjs';import {tagmap} from './src/tagmap.mjs';import {game} from './src/game.mjs';import {toMd,llms,overview,cite} from './src/open.mjs';
 const HERE=path.dirname(fileURLToPath(import.meta.url)),S=path.join(HERE,'src'),HTML=process.argv.includes('--html'),DRAFT=process.argv.includes('--draft'),OUT=path.join(HERE,HTML?'preview':'www');
 // 라이브 날씨(src/live.mjs)는 파일이 있을 때만 첫 화면과 쪽에 잇는다
-const LIVE=fs.existsSync(path.join(S,'live.mjs'))?await import('./src/live.mjs'):null;
+const LIVE=fs.existsSync(path.join(S,'live.mjs'))?await import('./src/live.mjs'):null,EXT=fs.existsSync(path.join(S,'extremes.mjs'))?await import('./src/extremes.mjs'):null;
+// 라이브 날씨 · 특출난 기록 · 세계와 한국의 기록은 「기록」 한 쪽(records)에 함께 산다. L('live') 와 L('extremes') 는 그 안의 자리로 이어진다
+const CHAP={...(LIVE&&{live:'#now'}),...(EXT&&{extremes:'#best'})};
 export const CONFIG={site:'https://weatherwiki.vercel.app',contact:''}; // contact: 정정 요청 받을 주소. 비우면 화면에 나오지 않는다
-const {site,contact}=CONFIG,L=s=>HTML?s+'.html':s,HOME=HTML?'index.html':'./';
+const {site,contact}=CONFIG,L=s=>(CHAP[s]?'records':s)+(HTML?'.html':'')+(CHAP[s]||''),HOME=HTML?'index.html':'./';
 const fail=m=>{console.error('빌드 멈춤: '+m);process.exit(1)};
 // ── 점검
 const docs=await load();if(process.exitCode)fail('읽지 못한 문서가 있음');
@@ -123,9 +125,9 @@ function idxTable(l,name,h1,g,more=''){const h2=l.some(x=>x.n);
     return`<tr data-t="${o.t}">${cap(o,h2)}<td><ul>${e.map(([k,v])=>`<li><a href="${o.h}${k==='그 밖의 곳'?'':'&amp;t='+encodeURIComponent(k)}" data-m="${v.map(d=>d.slug).join(' ')}"><span>${k}</span> <small>${v.length}</small></a></li>`).join('')}</ul></td></tr>`}).join('')}${more}</tbody></table>`}
 const NOTE={storm:'이름이 붙은 바람과 바다의 회오리',twist:'땅에 닿은 회오리와 갑자기 내리꽂힌 바람',bolt:'하늘에서 떨어진 불과 얼음',rain:'한 방울의 모양부터 도시를 삼킨 물까지',snow:'결정 하나부터 도시를 멈춘 폭설까지',cold:'얼마나 추우면 무슨 일이 생기나',hot:'가장 뜨거웠던 날과 말라 버린 땅',wind:'배와 다리와 풍선을 움직인 바람',cloud:'앞이 안 보이던 날과 구름의 이름',light:'무지개와 오로라, 하늘이 부린 눈속임',sea:'파도와 해류와 바다에서 길 잃은 사람들',dust:'모래와 재가 해를 가린 날',air:'집과 굴과 공장 안의 공기',space:'다른 별의 비와 태양이 보낸 바람',life:'날씨에 휘말린 동물과 꽃',watch:'재고 맞히고 틀린 사람들'};
 // 갈래 칸 아래에 같은 높이로 놓는 새 쪽 칸. 쪽을 만드는 파일이 있을 때만 나온다: [파일, 주소, 아이콘, 이름, 한 줄]
-const LIFE=[['indoor','indoor','house','기상 · 실외 · 실내','하늘의 일, 바깥에서 겪은 날씨, 방 안의 공기로 나누어 봅니다.'],['industry','industry','gauge','날씨로 일하는 산업','바람이 몇 m면 크레인이 멈추고, 몇 도면 일을 쉴까요.'],['laws','laws','scale','날씨 법령','몇 도면 일을 멈추고 교실은 몇 도여야 하는지 찾아봅니다.'],['money','money','bars','날씨와 돈','추위를 사고팔고, 기후 위험을 적어 내고, 탄소에 값을 매깁니다.'],['instruments','instruments','loupe','날씨를 재는 기구','땅속부터 우주까지, 무엇으로 어디에 놓고 재는지 봅니다.'],['extremes','extremes','medal','특출난 날씨 기록','가장 큰 우박부터 별난 기록까지, 자리와 날짜와 출처를 달아 모았습니다.'],['live','live','clock','라이브 날씨','오늘 친 번개와 내린 비를 세고, 태양풍은 지금 값을 받아 옵니다.'],['companies','companies','list','세계의 날씨기업','날씨를 재고, 내다보고, 위험을 떠안는 회사와 블록체인 쪽.']].filter(x=>fs.existsSync(path.join(S,x[0]+'.mjs')));
+const LIFE=[['indoor','indoor','house','기상 · 실외 · 실내','하늘의 일, 바깥에서 겪은 날씨, 방 안의 공기로 나누어 봅니다.'],['industry','industry','gauge','날씨로 일하는 산업','바람이 몇 m면 크레인이 멈추고, 몇 도면 일을 쉴까요.'],['laws','laws','scale','날씨 법령','몇 도면 일을 멈추고 교실은 몇 도여야 하는지 찾아봅니다.'],['money','money','bars','날씨와 돈','추위를 사고팔고, 기후 위험을 적어 내고, 탄소에 값을 매깁니다.'],['instruments','instruments','loupe','날씨를 재는 기구','땅속부터 우주까지, 무엇으로 어디에 놓고 재는지 봅니다.'],['live','records','medal','라이브 날씨와 기록','오늘 친 번개를 지금 세어 보고, 가장 크고 별난 날씨 기록과 견줍니다.'],['companies','companies','list','세계의 날씨기업','날씨를 재고, 내다보고, 위험을 떠안는 회사와 블록체인 쪽.']].filter(x=>fs.existsSync(path.join(S,x[0]+'.mjs')));
 // 표에서 새 쪽의 주제 칸에 적는 대목: [이름, 그 쪽 안의 자리]
-const LIFESUB={indoor:[['기상','r-met'],['실외','r-out'],['실내','r-in'],['해 보기','r-do']],industry:[['무엇이 먼저 멈출까','gate'],['산업마다 보는 날씨','work']],laws:[['나라마다 다른 숫자','compare'],['우리나라 특보','warn'],['법령 찾기','find']],money:[['추위에 값을 매기는 시장','finance'],['기후 위험 공시','disclosure'],['탄소를 내뿜을 권리','carbon']],instruments:[['재는 높이','height'],['젖은 온도계','wetdry'],['집에서 재기','home'],['기구 이야기','story']],companies:[['태어난 이야기','born'],['회사 표','list'],['바뀐 주인','owner'],['블록체인 날씨','chain']],live:[['세고 있는 숫자','lv-a'],['지금 받아 온 값','lv-b'],['이렇게 셌습니다','how']]};
+const LIFESUB={indoor:[['기상','r-met'],['실외','r-out'],['실내','r-in'],['해 보기','r-do']],industry:[['무엇이 먼저 멈출까','gate'],['산업마다 보는 날씨','work']],laws:[['나라마다 다른 숫자','compare'],['우리나라 특보','warn'],['법령 찾기','find']],money:[['추위에 값을 매기는 시장','finance'],['기후 위험 공시','disclosure'],['탄소를 내뿜을 권리','carbon']],instruments:[['재는 높이','height'],['젖은 온도계','wetdry'],['집에서 재기','home'],['기구 이야기','story']],companies:[['태어난 이야기','born'],['회사 표','list'],['바뀐 주인','owner'],['블록체인 날씨','chain']],live:[['지금 이 순간','now'],['특출난 기록','best'],['세계와 한국의 기록','wk']]};
 const lifeRows=LIFE.map(([k,u,i,t,n])=>`<tr>${cap({h:L(u),i,t,n},1)}<td><ul>${(LIFESUB[k]||[]).map(([a,b])=>`<li><a href="${L(u)}#${b}">${a}</a></li>`).join('')||`<li><a href="${L(u)}">${t} 보기</a></li>`}</ul></td></tr>`).join('');
 const life=LIFE.length?`<ul class="tm0 lf">${LIFE.map(([,u,i,t,n],k)=>`<li class="h-${HUE[(k+1)%4]}"><div><h3><a href="${L(u)}">${ico(i)}<span>${t}</span></a></h3><p>${n}</p></div></li>`).join('')}</ul>`:'';
 // ── 태그 지도(문서 쪽의 「태그」 보기와 달력)
@@ -208,12 +210,17 @@ ${shelf}
 <section class="blk"><div class="wrap"><div class="head"><h2 class="hi">${ico('list')}태그로 찾기</h2><p>종류별로 모았습니다. 누르면 그 태그가 달린 글이 모입니다.</p></div>${tagMap}</div></section>`});
 // ── 기록
 const recs=[['세계',WORLD],['한국',KOREA]].flatMap(([scope,l])=>l.filter(r=>has(r.slug)).map(r=>({scope,...r,d:docs.get(r.slug)})));
-pages.records=page({here:'records',url:'records',title:'세계와 한국의 날씨 기록 | 날씨위키',og:'world-og.jpg',desc:'가장 높은 기온과 낮은 기온, 가장 많은 비, 가장 긴 번개까지. 세계와 한국의 날씨 기록을 값, 장소, 날짜, 출처와 함께 정리했습니다.',
- ld:{'@context':'https://schema.org','@type':'Dataset',name:'세계와 한국의 날씨 기록',description:'기온, 비, 기압, 번개, 토네이도의 최고와 최저 기록. 값마다 장소, 날짜, 출처를 적었다.',url:site+'/records',inLanguage:'ko',dateModified:CHECKED,isAccessibleForFree:true,isPartOf:{'@id':site+'/#site'},creator:{'@type':'Organization',name:'날씨위키',alternateName:'Weather WIKI',url:site+'/'},variableMeasured:recs.map(r=>`${r.scope} ${r.what}`),distribution:{'@type':'DataDownload',encodingFormat:'application/json',contentUrl:site+'/data/records.json'}},
- js:REC,body:`<section class="recs"><div class="wrap sch"><h1>세계와 한국의 날씨 기록</h1><p>값마다 장소와 날짜를 적고, 자세한 사정과 출처는 문서로 이었습니다.</p></div>${show('h')}</section>
+const wkb=`<div class="recs"><div class="wrap sch"><h2 class="ch">세계와 한국의 기록</h2><p>값마다 장소와 날짜를 적고, 자세한 사정과 출처는 문서로 이었습니다.</p></div>${show('h')}</div>
 <section class="blk rec rp"><div class="wrap">${ruler}${rtab('세계',WORLD)}${rtab('한국',KOREA)}
 <p class="fine">각 문서의 출처를 따랐고, ${CHECKED.replace(/-/g,'.')}에 확인했습니다. 어느 기관이 어떤 기준으로 인정했는지에 따라 순위가 달라질 수 있습니다.</p>
-<div class="rw"><h2 class="hi">${ico('list')}한 줄로 읽기</h2>${recs.map(r=>`<h3>${r.scope}에서 ${esc(r.what)}: ${esc(r.v)}</h3><p>${esc(overview(r.d))} <a href="${L(r.slug)}">${esc(r.d.title)} 문서</a></p>`).join('')}</div></div></section>`});
+<div class="rw"><h2 class="hi">${ico('list')}한 줄로 읽기</h2>${recs.map(r=>`<h3>${r.scope}에서 ${esc(r.what)}: ${esc(r.v)}</h3><p>${esc(overview(r.d))} <a href="${L(r.slug)}">${esc(r.d.title)} 문서</a></p>`).join('')}</div></div></section>`;
+// 한 챕터 세 칸: 자바스크립트가 없으면 위에서 아래로 모두 보인다. 칸 바꾸기는 app.js
+const Lr=s=>s==='records'?L(s)+'#wk':L(s),part=(id,t,b)=>b&&{id,t,b:b.replace(/<h1>([\s\S]*?)<\/h1>/,'<h2 class="ch">$1</h2>')},CH=[part('now','지금 이 순간',LIVE&&LIVE.livePage({L:Lr,ico,esc,docs}).body),part('best','특출난 기록',EXT&&EXT.extremes({L:Lr,ico,esc,docs}).body),part('wk','세계와 한국',wkb)].filter(Boolean);
+pages.records=page({here:'records',url:'records',title:'라이브 날씨와 기록 | 날씨위키',og:'world-og.jpg',desc:'오늘 지구에 친 번개와 내린 비를 지금 세어 보고, 가장 높은 기온부터 가장 긴 번개까지 세계와 한국의 날씨 기록을 값, 장소, 날짜, 출처와 함께 견줍니다.',
+ ld:{'@context':'https://schema.org','@type':'Dataset',name:'세계와 한국의 날씨 기록',description:'기온, 비, 기압, 번개, 토네이도의 최고와 최저 기록. 값마다 장소, 날짜, 출처를 적었다.',url:site+'/records',inLanguage:'ko',dateModified:CHECKED,isAccessibleForFree:true,isPartOf:{'@id':site+'/#site'},creator:{'@type':'Organization',name:'날씨위키',alternateName:'Weather WIKI',url:site+'/'},variableMeasured:recs.map(r=>`${r.scope} ${r.what}`),distribution:{'@type':'DataDownload',encodingFormat:'application/json',contentUrl:site+'/data/records.json'}},
+ js:REC+(LIVE?'<script src="live.js"></script>':'')+(EXT?'<script src="extremes.js" defer></script>':''),body:`<div class="chp"><section class="wrap chh"><h1>${LIVE?'라이브 날씨와 기록':'날씨 기록'}</h1><p>${LIVE?'지구의 하늘이 지금 얼마나 바쁜지 세어 보고, 이제까지의 기록과 견줍니다.':'이제까지의 날씨 기록을 견줍니다.'}</p>${CH.length>1?`<div class="view" role="group" aria-label="무엇을 볼까요">${CH.map((c,i)=>`<button type="button" value="${c.id}" aria-pressed="${!i}">${c.t}</button>`).join('')}</div>`:''}</section>
+${CH.map((c,i)=>`<section class="chs${i?'':' on'}" id="${c.id}" aria-label="${c.t}">${c.b}</section>`).join('\n')}</div>
+<script>(function(h){var e=h&&document.getElementById(h),s=e&&e.closest('.chs');if(s){document.querySelectorAll('.chs').forEach(function(x){x.classList.toggle('on',x===s)});document.querySelectorAll('.chh .view button').forEach(function(b){b.setAttribute('aria-pressed',b.value===s.id)})}})(decodeURIComponent(location.hash.slice(1)))</script>`});
 // ── 모든 문서
 const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',PLAINC={ㄲ:'ㄱ',ㄸ:'ㄷ',ㅃ:'ㅂ',ㅆ:'ㅅ',ㅉ:'ㅈ'},ini=t=>{const c=t.charCodeAt(0);if(c>=0xac00&&c<=0xd7a3){const k=CHO[Math.floor((c-0xac00)/588)];return PLAINC[k]||k}return /[0-9]/.test(t[0])?'0-9':'A-Z'};
 const groups={};for(const d of ALL)(groups[ini(d.title)]??=[]).push(d);
@@ -308,7 +315,7 @@ pages.memory=page({here:'memory',url:'memory',no:1,title:'날씨의 기억 | 날
 <p id="mme" role="alert"></p><p><button class="btn go" type="submit">기억 남기기</button></p></div></form>
 <section class="mgd"><h2>글쓰기 가이드</h2><ul><li>이름, 전화번호, 집 주소처럼 누구인지 알 수 있는 것은 적지 마세요.</li><li>욕설, 차별, 특정한 사람이나 집단을 깎아내리는 말은 쓰지 마세요.</li><li>지도에서 고른 자리는 0.1도(약 10km) 단위로 줄여 남깁니다.</li></ul></section></div>
 <section class="mal"><h2>지도에 있는 기억</h2><div id="mml"></div></section></div></div>`})}
-if(LIVE)pages.live=page(LIVE.livePage({L,ico,esc,docs}));
+
 const GAME=game({L,ico,esc,docs});pages.game=page(GAME);
 pages.about=page({url:'about',here:'about',title:'만드는 방법 | 날씨위키',og:'world-og.jpg',desc:'날씨위키의 글과 그림을 만드는 방법, 출처를 다루는 원칙입니다.',
  body:`<div class="wrap"><div class="doc tx"><h1>만드는 방법</h1>
@@ -351,7 +358,7 @@ for(const f of['pretendard','hahmlet'])for(const b of fs.readFileSync(path.join(
 fs.writeFileSync(path.join(OUT,'fonts.css'),css);if(HTML)fs.writeFileSync(path.join(OUT,'fonts-h.css'),cssH);
 for(const f of['pretendard','hahmlet'])fs.copyFileSync(path.join(S,'fonts',f,'LICENSE.txt'),path.join(OUT,'fonts',`LICENSE-${f}.txt`));
 if(!HTML){
- fs.writeFileSync(path.join(OUT,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['','topics','records','docs','calendar','my',...(LIVE?['live']:[]),'game','sim','numbers',...ALL.map(d=>d.slug),'about'].map(u=>`<url><loc>${site}/${u}</loc><lastmod>${docs.get(u)?.checked||CHECKED}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+ fs.writeFileSync(path.join(OUT,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['','topics','records','docs','calendar','my','game','sim','numbers',...ALL.map(d=>d.slug),'about'].map(u=>`<url><loc>${site}/${u}</loc><lastmod>${docs.get(u)?.checked||CHECKED}</lastmod></url>`).join('\n')}\n</urlset>\n`);
  fs.writeFileSync(path.join(OUT,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
  // AI와 프로그램이 가져가는 판
  const O={docs,site,cats:CATS,regions:REGIONS,genres:GENRES},md=ALL.map(d=>[d.slug,toMd(d,O)]);for(const[k,t]of md)fs.writeFileSync(path.join(OUT,k+'.md'),t);

@@ -270,4 +270,10 @@ $$('.pin.cl').forEach(function(a){a.setAttribute('role','button');a.setAttribute
   v.addEventListener('timeupdate',function(){if(v.currentTime>1.75)end()});late=setTimeout(end,1500);
   stop.forEach(function(e){addEventListener(e,end,{passive:true})});
   box.appendChild(c);D.body.appendChild(box);v.src='video/op-'+k+'.mp4';var pl=v.play();pl&&pl.catch(end)})();
+// ── 기록 챕터: 지금 이 순간 · 특출난 기록 · 세계와 한국을 한 쪽에서 바꿔 본다. 칸 안의 자리(#lv-a 따위)로 들어와도 그 칸이 열린다
+(function(){var S=[].slice.call(D.querySelectorAll('.chs')),B=[].slice.call(D.querySelectorAll('.chh .view button'));if(!B.length)return;
+  function show(id){S.forEach(function(x){x.classList.toggle('on',x.id===id)});B.forEach(function(b){b.setAttribute('aria-pressed',b.value===id)});dispatchEvent(new Event('resize'))}
+  B.forEach(function(b){b.addEventListener('click',function(){show(b.value);history.replaceState(null,'',location.pathname+location.search+'#'+b.value)})});
+  function hash(){var e=D.getElementById(decodeURIComponent(location.hash.slice(1))),s=e&&e.closest('.chs');if(!s)return;if(!s.classList.contains('on'))show(s.id);(e===s?D.querySelector('.chh'):e).scrollIntoView()}
+  addEventListener('hashchange',hash);if(location.hash)hash()})();
 })();
