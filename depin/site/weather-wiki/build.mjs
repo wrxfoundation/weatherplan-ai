@@ -14,6 +14,7 @@ import {gear,panel,bars} from './src/ease.mjs';import {MEMS,MCITY} from './src/m
 import {SPACES,SPACEICO,spaceOf,spaceCheck} from './src/space.mjs';import {indoorPage} from './src/indoor.mjs';
 import {laws} from './src/laws.mjs';
 import {money} from './src/money.mjs';
+import {companies} from './src/companies.mjs';
 import {extremes} from './src/extremes.mjs';
 import {instruments} from './src/instruments.mjs';
 const HERE=path.dirname(fileURLToPath(import.meta.url)),S=path.join(HERE,'src'),HTML=process.argv.includes('--html'),DRAFT=process.argv.includes('--draft'),OUT=path.join(HERE,HTML?'preview':'www');
@@ -315,7 +316,7 @@ pages.memory=page({here:'memory',url:'memory',no:1,title:'날씨의 기억 | 날
 <p id="mme" role="alert"></p><p><button class="btn go" type="submit">기억 남기기</button></p></div></form>
 <section class="mgd"><h2>글쓰기 가이드</h2><ul><li>이름, 전화번호, 집 주소처럼 누구인지 알 수 있는 것은 적지 마세요.</li><li>욕설, 차별, 특정한 사람이나 집단을 깎아내리는 말은 쓰지 마세요.</li><li>지도에서 고른 자리는 0.1도(약 10km) 단위로 줄여 남깁니다.</li></ul></section></div>
 <section class="mal"><h2>지도에 있는 기억</h2><div id="mml"></div></section></div></div>`})}
-const GAME=game({L,ico,esc,docs});pages.game=page(GAME);pages.extremes=page(extremes({L,ico,esc,docs}));
+const GAME=game({L,ico,esc,docs});pages.game=page(GAME);pages.companies=page(companies({L,ico,esc,docs,has:f=>fs.existsSync(path.join(S,f))}));pages.extremes=page(extremes({L,ico,esc,docs}));
 const TY=tybirth({L,esc,docs,LAND:land});pages['birthday-typhoon']=page(TY);pages.lab=page(labPage({L,ico,esc,docs,js:PLAY}));
 pages.industry=page(industry({L,ico,esc,docs,card,has:f=>fs.existsSync(path.join(S,f))}));
 pages.laws=page(laws({L,ico,esc,docs}));
@@ -344,6 +345,7 @@ fs.cpSync(path.join(S,'video'),path.join(OUT,'video'),{recursive:true,filter:f=>
 for(const f of fs.readdirSync(path.join(S,'img')))if(use.has(f.replace(/(-(1600|800|og))?\.(webp|jpg)$/,'')))fs.copyFileSync(path.join(S,'img',f),path.join(OUT,'img',f));fs.copyFileSync(path.join(S,'img/bg-g.png'),path.join(OUT,'img/bg-g.png'));
 // 보기 설정(ease)과 휴대폰 읽기(read-m)는 따로 받지 않게 style.css 와 app.js 뒤에 이어 붙인다
 for(const[f,...g]of[['style.css','figv.css','ease.css','read-m.css'],['app.js','ease.js','figv.js']])fs.writeFileSync(path.join(OUT,f),[f,...g].map(x=>fs.readFileSync(path.join(S,x),'utf8')).join('\n'));
+for(const f of['companies.js','companies.css','img/companies-1600.webp','img/companies-800.webp','img/companies-og.jpg'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));
 for(const f of['extremes.js','extremes.css','my.js','play.js','rec.js','memory.js','game.js','game.css','tybirth.js','tybirth-data.js','newpages.css','icon.svg',...OGS.map(f=>'img/'+f),...(HTML?[]:['icon.png'])])fs.copyFileSync(path.join(S,f),path.join(OUT,f));
 for(const f of['industry.js','industry.css','img/industry-1600.webp','img/industry-800.webp','img/industry-og.jpg'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));
 fs.appendFileSync(path.join(OUT,'style.css'),fs.readFileSync(path.join(S,'indoor.css'),'utf8'));
