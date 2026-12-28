@@ -111,7 +111,7 @@ function catTable(l,name,more=''){l=l.filter(x=>x.d.length).sort((a,b)=>b.d.leng
 // 갈래 칸 아래에 같은 높이로 놓는 새 쪽 칸. 쪽을 만드는 파일이 있을 때만 나온다: [파일, 주소, 아이콘, 이름, 한 줄]
 const LIFE=[['indoor','indoor','house','기상 · 실외 · 실내','하늘의 일, 바깥에서 겪은 날씨, 방 안의 공기로 나누어 봅니다.'],['industry','industry','gauge','날씨로 일하는 산업','바람이 몇 m면 크레인이 멈추고, 몇 도면 일을 쉴까요.'],['laws','laws','scale','날씨 법령','몇 도면 일을 멈추고 교실은 몇 도여야 하는지 찾아봅니다.'],['money','money','bars','날씨와 돈','추위를 사고팔고, 기후 위험을 적어 내고, 탄소에 값을 매깁니다.']].filter(x=>fs.existsSync(path.join(S,x[0]+'.mjs')));
 // 표에서 새 쪽의 주제 칸에 적는 대목: [이름, 그 쪽 안의 자리]
-const LIFESUB={indoor:[['기상','r-met'],['실외','r-out'],['실내','r-in'],['해 보기','r-do']],industry:[['무엇이 먼저 멈출까','gate'],['산업마다 보는 날씨','work']],laws:[['나라마다 다른 숫자','compare'],['우리나라 특보','warn'],['법령 찾기','find']]};
+const LIFESUB={indoor:[['기상','r-met'],['실외','r-out'],['실내','r-in'],['해 보기','r-do']],industry:[['무엇이 먼저 멈출까','gate'],['산업마다 보는 날씨','work']],laws:[['나라마다 다른 숫자','compare'],['우리나라 특보','warn'],['법령 찾기','find']],money:[['추위에 값을 매기는 시장','finance'],['기후 위험 공시','disclosure'],['탄소를 내뿜을 권리','carbon']]};
 const lifeRows=LIFE.map(([k,u,i,t,n])=>`<tr>${cap({h:L(u),i,t,n},1)}<td><ul>${(LIFESUB[k]||[]).map(([a,b])=>`<li><a href="${L(u)}#${b}">${a}</a></li>`).join('')||`<li><a href="${L(u)}">${t} 보기</a></li>`}</ul></td></tr>`).join('');
 const life=LIFE.length?`<ul class="tm0 lf">${LIFE.map(([,u,i,t,n],k)=>`<li class="h-${HUE[(k+1)%4]}"><div><h3><a href="${L(u)}">${ico(i)}<span>${t}</span></a></h3><p>${n}</p></div></li>`).join('')}</ul>`:'';
 // ── 태그 지도(문서 쪽의 「태그」 보기와 달력)
