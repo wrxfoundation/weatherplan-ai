@@ -121,7 +121,7 @@ def chaikin(a,n):
     for _ in range(n):b=np.roll(a,-1,0);a=np.stack([a*.75+b*.25,a*.25+b*.75],1).reshape(-1,2)
     return a
 def lin(v):x=np.clip(np.array(v,float),0,255)/255;return(*np.where(x<=.04045,x/12.92,((x+.055)/1.055)**2.4).tolist(),1)
-INK=(c(74,128,144) if not wx else c(112,160,172)) if not dk else c(38,80,93) # 지도는 짙은 청록 한 색이다(12/28 서우 「단색화」). 일기도는 선이 보이게 한 단 밝다
+INK=(c(98,152,167) if not wx else c(122,170,182)) if not dk else c(50,97,111) # 지도는 짙은 청록 한 색이다(12/28 서우 「단색화」). 일기도는 선이 보이게 한 단 밝다
 def node(m,k,**kw):
     n=m.node_tree.nodes.new('ShaderNode'+k)
     for a,b in kw.items():setattr(n,a,b)
