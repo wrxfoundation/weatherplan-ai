@@ -3139,3 +3139,4 @@ Thanks Odelia — writing to you at that address today. Mine is support@wellbian
 - 12/27 날씨위키를 Claude 새 프로젝트로 돌릴 준비: 서우 「날씨위키쪽 해보자」 → 만드는 순서 · 지침 · 첫 메시지 · 합치는 방법 `site/weather-wiki/PROJECT.md`. 기본 브랜치에 날씨위키가 없는 함정을 지침 첫머리에서 막음. 프로젝트 만들기는 서우가 화면에서. 배포 안 함.
 - 12/27 ARC-600DA 고객 문의(미연결 측정 · 다중 사옥 · Wi-Fi 규격) 회신 초안: 공식 설명서 · 카탈로그 · Air365 요금표로 확인, 근거 `content/arc-600da-inquiry-1227.md`. 미연결 때 저장 여부와 파일 형식은 개발팀 확인 대기.
 - 12/28 주간 생태계 스캔(예약 작업): 동종 공기질 네트워크 Ambios 종료 발표 · 실내공기질 관리법 1/8 시행 · 카카오페이 × 코인베이스. 수정안 표수와 RLUSD 는 원자료로 직접 확인. `intel/ecosystem-log.md` · `business-directions.md` · `playbook.md` 갱신.
+- 12/28 실내공기질 관리법 한 장 정리(서우 「한장 보고서 형태로 이해하기쉽게 jpg로」): `reports/iaq-law-1228/`. 제출 의무 대상 · 과태료 · 비대상 · 영업 문구. 업무시설 · 복합건물 · 공연장/체육시설은 측정 면제(시행령 제10조 3호)라 제출 대상도 아닌 것으로 봄(추정). 시행령 개정본 원문 · 제출 기한은 미확인.
