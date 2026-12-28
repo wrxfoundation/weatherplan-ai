@@ -669,8 +669,11 @@ footer{border-top:.7px solid var(--line)}
 /* 한 폭에 담은 날씨: 하늘 · 재난 · 자연현상 가운데 하나를 고른다 */
 .pano .view{display:none;margin:0 0 16px}.js .pano .view{display:flex}.js .pano .hsc:not(.on){display:none}.pano .hsc+.hsc{margin-top:16px}.js .pano .hsc+.hsc{margin-top:0}
 /* 이 글 추천 */
-.lk0{margin-top:40px!important}.lk0 .ic{width:1.15em;height:1.15em}.lk0 [aria-pressed="true"]{color:var(--sky)}.lk0 [aria-pressed="true"] .ic path{fill:color-mix(in srgb,currentColor 22%,transparent)}
+.lk0{margin-top:40px!important;break-inside:avoid}.lk0 .ic{width:1.15em;height:1.15em}.lk0 [aria-pressed="true"]{color:var(--sky)}.lk0 [aria-pressed="true"] .ic path{fill:color-mix(in srgb,currentColor 22%,transparent)}
 /* 글을 열 때 가운데 뜨는 기상현상(app.js). 뜨는 동안 글은 옅게 물러나 있다가 제자리로 온다 */
 .opn{position:fixed;inset:0;z-index:70;display:grid;place-items:center;pointer-events:none}.opn canvas{width:min(76vw,460px);height:auto;opacity:0;transform:scale(.94)}.opn.go canvas{opacity:1;transform:none;transition:opacity .28s,transform .9s cubic-bezier(.2,.7,.2,1)}.opn.out canvas{opacity:0;transition:opacity .25s}
 @keyframes opb{0%,58%{opacity:.1}to{opacity:1}}.op .ah,.op .ab{animation:opb 2s ease-out both}
 @media print{.opn{display:none}.op .ah,.op .ab{animation:none}}
+/* 새 쪽 칸이 여섯을 넘으면 넷씩 두 줄로 놓는다. 기상 · 실외 · 실내 단추도 장르 단추와 같은 테두리 */
+@media (min-width:1101px){.tm0.lf:has(>:nth-child(6)){grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}}
+.gchips.wchips,.tools .schips{gap:8px}.tools .schips button{box-shadow:0 0 0 .7px var(--rim)}
