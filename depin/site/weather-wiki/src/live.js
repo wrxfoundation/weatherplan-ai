@@ -9,15 +9,12 @@ function since(){var n=new Date();return mode==='open'?opened:mode==='year'?+new
 function secs(){return Math.max(0,(Date.now()-since())/1000)}
 var F={};function fmt(v,d){return(F[d]||(F[d]=new Intl.NumberFormat('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d}))).format(v)}
 function put(e,t){if(e.textContent!==t)e.textContent=t}
-function cap(){return mode==='day'?86400:mode==='year'?31536000:Math.max(600,secs())}
 // ── 세는 숫자
 function draw(box){var s=secs();
  $$('[data-lv]',box).forEach(function(e){var d=+e.dataset.d,v=e.dataset.lv*s,k=Math.pow(10,d);put(e,fmt(Math.floor(v*k)/k,d))});
  $$('[data-lvside]',box).forEach(function(e){put(e,'한 변 '+fmt(Math.cbrt(e.dataset.lvside*s),1)+'m')});
- $$('[data-lvcube]',box).forEach(function(e){e.style.transform='scale('+Math.cbrt(s/cap()).toFixed(4)+')'});
- $$('[data-lvtube]',box).forEach(function(e){$('.f',e).style.transform='translateY('+(-e.dataset.lvtube*s/86400*34).toFixed(2)+'px)'});
- $$('[data-lvdep]',box).forEach(function(e){put(e,'지구 전체에 '+fmt(e.dataset.lvdep*s/86400,2)+'mm')})}
-function labels(){$$('[data-lvp]').forEach(function(e){put(e,LAB[mode])});$$('[data-lvcap]').forEach(function(e){put(e,mode==='day'?'하루':mode==='year'?'한 해':'10분')})}
+ $$('[data-lvsoy]',box).forEach(function(e){e.hidden=false;put(e,' 이 쪽을 연 뒤로 소양호 '+fmt(e.dataset.lvsoy*(Date.now()-opened)/1000,2)+'개만큼 내렸습니다.')})}
+function labels(){$$('[data-lvp]').forEach(function(e){put(e,LAB[mode])});}
 var seen=[],timer=0,last=0;
 function loop(t){timer=0;if(document.hidden||!seen.length)return;if(t-last>80){last=t;seen.forEach(draw)}timer=requestAnimationFrame(loop)}
 function wake(){if(calm||timer||document.hidden||!seen.length)return;timer=requestAnimationFrame(loop)}
@@ -36,15 +33,16 @@ function hm(d){var n=new Date(),day=d.toDateString()===n.toDateString()?'':(d.ge
 function num(v){return typeof v==='number'&&isFinite(v)}
 var SW='https://services.swpc.noaa.gov/',NW='https://api.weather.gov/';
 // 이름: [다시 묻는 간격(분), 묻기, 그리기]
+var deg={};
 var JOB={
  wind:[1,function(){return get(SW+'products/summary/solar-wind-speed.json').then(function(j){var x=Array.isArray(j)?j[0]:j,v=x&&x.proton_speed;if(!num(v)||v<=0)throw 0;return{v:fmt(v,0),at:hm(when(x.time_tag)),n:v}})},
-  function(r){$$('[data-lvneedle]').forEach(function(e){e.classList.add('lv-ok');e.style.transform='rotate('+((Math.min(820,Math.max(180,r.n))-200)/600*180-90).toFixed(1)+'deg)'})}],
+  function(r){$$('[data-lvtrip]').forEach(function(e){var t=fmt(325/r.n,1);put(e,e.dataset.lvtrip?'이 바람을 타면 서울에서 부산까지 '+t+'초입니다. 해를 떠나 지구에 닿는 데는 '+fmt(149.6e6/r.n/86400,0)+'일쯤 걸립니다.':'서울~부산 '+t+'초 · ')});$$('[data-lvneedle]').forEach(function(e){e.classList.add('lv-ok');e.style.left=(Math.min(800,Math.max(200,r.n))-200)/6+'%'})}],
  kp:[5,function(){return get(SW+'json/planetary_k_index_1m.json').then(function(j){var x=j[j.length-1];if(!x||!num(x.estimated_kp))throw 0;return{v:fmt(x.estimated_kp,1),at:hm(when(x.time_tag)).replace(' 관측',' 추정값'),n:x.estimated_kp}})},
   function(r,b){$$('.lv-kp i',b).forEach(function(e,i){e.style.setProperty('--f',Math.min(1,Math.max(0,r.n-i)).toFixed(2))})}],
  alert:[5,function(){return get(NW+'alerts/active/count').then(function(j){if(!num(j.total)||!num(j.land)||!num(j.marine))throw 0;return{v:fmt(j.total,0),at:'땅 '+fmt(j.land,0)+'건, 바다 '+fmt(j.marine,0)+'건 · '+hm(new Date()).replace('관측','받음'),l:j.land,m:j.marine}})},
   function(r,b){var a=$$('.lv-al i',b);a[0].style.flexGrow=r.l;a[1].style.flexGrow=r.m;a[0].classList.add('lv-ok');a[1].classList.add('lv-ok')}],
  t:[15,function(b){return get(NW+'stations/'+b.dataset.id+'/observations/latest').then(function(j){var p=j.properties,v=p&&p.temperature&&p.temperature.value;if(!num(v))throw 0;return{v:fmt(v,1).replace('-','−'),at:hm(when(p.timestamp)),n:v}})},
-  function(r,b){$('em',b).style.left=Math.min(100,Math.max(0,r.n+50))+'%'}],
+  function(r,b){$('em',b).style.left=Math.min(100,Math.max(0,r.n+50))+'%';deg[b.dataset.id]=r.n;var k=Object.keys(deg),g=$('[data-lvgap]');if(g&&k.length===4){var v=k.map(function(x){return deg[x]});put(g,'가장 더운 곳과 가장 추운 곳의 차이가 '+fmt(Math.max.apply(0,v)-Math.min.apply(0,v),1)+'도입니다.')}}],
  co2:[720,function(){return get('https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_trend_gl.txt',1).then(function(t){var l=t.split('\n').filter(function(x){return x&&x[0]!=='#'}).map(function(x){return x.trim().split(/\s+/).map(Number)}).filter(function(x){return x.length>=5&&x[3]>300&&x[3]<700});var z=l[l.length-1],y=l.filter(function(x){return x[0]===z[0]-1&&x[1]===z[1]&&x[2]===z[2]})[0];if(!z)throw 0;return{v:fmt(z[3],1),at:z[0]+'년 '+z[1]+'월 '+z[2]+'일의 세계 평균'+(y?'. 한 해 전 같은 날보다 '+fmt(Math.abs(z[3]-y[3]),1)+'ppm '+(z[3]<y[3]?'적습니다':'많습니다'):''),l:l}})},
   function(r,b){var l=r.l,a=l.map(function(x){return x[3]}),lo=Math.min.apply(0,a),hi=Math.max.apply(0,a),p='';for(var i=0;i<l.length;i+=7)p+=(p?'L':'M')+(i/(l.length-1)*480).toFixed(1)+' '+(112-(a[i]-lo)/(hi-lo)*100).toFixed(1);$('svg',b).innerHTML='<path d="'+p+'"/>';var c=$('.lv-cx',b);if(!c){c=document.createElement('p');c.className='lv-cx';$('svg',b).after(c)}c.innerHTML='<span>'+l[0][0]+'년 '+fmt(a[0],0)+'</span><span>'+l[l.length-1][0]+'년 '+fmt(a[a.length-1],0)+'</span>'}]};
 var got={},busy={};
