@@ -51,12 +51,12 @@ const P={
  bolt:'<path d="M13 3.500 6 13.500h5l-1 7 7.500-10.500h-5z"/>',
  twist:'<path d="M4 5h16M6 9h11.500M8.500 13H16M10 17h4M11.500 20.500H13"/>',
  note:'<path d="M9 17.500V6l10-2v11.500"/><circle cx="6.500" cy="17.500" r="2.500"/><circle cx="16.500" cy="15.500" r="2.500"/>',
- thumb:'<path d="M4 11h3.500v9H4zM7.500 11.500 11.500 4c1.500 0 2.400 1.100 2.200 2.500L13 10h5.200a1.800 1.800 0 0 1 1.800 2.200l-1.300 6A2.200 2.200 0 0 1 16.500 20h-9"/>',
+ heart:'<path d="M12 20C7 16 3.8 12.900 3.800 9.200A4.300 4.300 0 0 1 12 7.500A4.300 4.300 0 0 1 20.200 9.200C20.200 12.900 17 16 12 20z"/>',thumb:'<path d="M4 11h3.500v9H4zM7.500 11.500 11.500 4c1.500 0 2.400 1.100 2.200 2.500L13 10h5.200a1.800 1.800 0 0 1 1.800 2.200l-1.300 6A2.200 2.200 0 0 1 16.500 20h-9"/>',
  link:'<path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/>'};
 export const ico=(k,c='')=>`<svg class="i ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[k]}</svg>`;
 export const CATICO={record:'medal',disaster:'warn',phenomenon:'storm',forecast:'gauge',history:'glass',people:'man',culture:'bowl',story:'film'};
 export const WORKICO={drama:'tv',film:'film',novel:'book',poem:'quote',song:'note'};
-export const GENREICO={odd:'wow',mystery:'loupe',wonder:'spark',horror:'eye',suspense:'clock',tragedy:'drop',war:'sword',adventure:'boat',people:'man',discovery:'bulb',folk:'bowl'};
+export const GENREICO={odd:'wow',mystery:'loupe',wonder:'spark',horror:'eye',suspense:'clock',tragedy:'drop',war:'sword',adventure:'boat',people:'man',discovery:'bulb',folk:'bowl',crime:'scale',love:'heart'};
 // 문서 소제목: 제목의 낱말로 고르고, 없으면 그 절에 든 것(연표 · 막대나 표)으로 고른다
 export const secIco=(t,body='')=>({개요:'info',이야기:'book',여담:'talk',논란:'scale','숫자로 보기':'bars',연표:'clock'})[t]
  ||(/왜|원리|까닭|이유|어떻게|방법|겹쳤다/.test(t)?'bulb':/^그 뒤|다시 온다면/.test(t)?'next':/인가|까$|까,|정말|다른 숫자|견주면|풀이/.test(t)?'scale':/까지$|역사|바뀐|되다|된 바람|시간/.test(t)?'clock':/^@ /m.test(body)?'clock':/^(\|\||#bars )/m.test(body)?'bars':'doc');

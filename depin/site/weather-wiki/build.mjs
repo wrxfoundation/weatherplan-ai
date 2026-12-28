@@ -19,7 +19,8 @@ const fail=m=>{console.error('빌드 멈춤: '+m);process.exit(1)};
 // ── 점검
 const docs=await load();if(process.exitCode)fail('읽지 못한 문서가 있음');
 for(const s of ODDDOCS){const d=docs.get(s);if(d&&!d.tags.includes(ODD))d.tags=[...d.tags,ODD]}
-for(const d of docs.values())if(d.tags.includes(ODD)&&!d.genre.includes('odd'))d.genre=[...d.genre,'odd'];
+// 태그로 저절로 모이는 장르. 글이 열 편이 안 되면 장르 칸을 만들지 않는다
+for(const[k,...t]of[['odd',ODD],['crime','범죄','범죄와 재판'],['love','사랑']]){const l=[...docs.values()].filter(d=>d.tags.some(x=>t.includes(x)));if(l.length<10&&k!=='odd'){delete GENRES[k];continue}for(const d of l)if(!d.genre.includes(k))d.genre=[...d.genre,k]}
 const imgOk=d=>['-1600.webp','-800.webp','-og.jpg'].every(f=>fs.existsSync(path.join(S,'img',d.img+f)));
 for(const d of[...docs.values()]){const{e}=lint(d,docs,!DRAFT);if(!imgOk(d))e.push('그림 없음 '+d.img);if(!e.length)continue;if(DRAFT){docs.delete(d.slug);console.warn('뺌',d.slug,e.join(' / '))}else fail(d.slug+': '+e.join(' / '))}
 const ko=new Intl.Collator('ko'),ALL=[...docs.values()].sort((a,b)=>ko.compare(a.title,b.title)),has=s=>docs.has(s);
