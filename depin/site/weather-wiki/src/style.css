@@ -644,3 +644,10 @@ footer{border-top:.7px solid var(--line)}
 .chips button small{margin-left:6px;font-size:13.5px;font-weight:400;opacity:.8}.gchips small{font-size:13.5px;opacity:.8}
 .it.cut{display:none}.dmore{margin:40px 0 0;text-align:center}.dmore[hidden],.abcv .dmore{display:none}
 @media print{.it.cut{display:block}.dmore{display:none}}
+/* 지도에서 가까이 모인 글: 숫자를 누르면 지도 아래에 그곳의 글이 펼쳐진다 */
+.pin.cl{width:max(26px,var(--s));height:max(26px,var(--s));margin:calc(max(26px,var(--s))/-2) 0 0 calc(max(26px,var(--s))/-2);color:var(--ink);font-size:11.5px;font-weight:700;line-height:1;text-decoration:none;isolation:isolate;font-variant-numeric:tabular-nums}
+.pin.cl::before{position:absolute;z-index:-1;inset:calc(50% - var(--s)/2);width:auto;height:auto;--po:82%}
+.pin.cl:is(:hover,:focus-visible,.on){color:var(--paper);z-index:3}.pin.cl:is(:hover,:focus-visible,.on)::before{transform:none;--dot:var(--ink);--po:88%}
+.mls{padding:20px 0 6px}.mls .mh{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px}.mls h3{font-size:19px}.mls .mh button{min-height:40px;padding:0 14px}
+.mls ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));column-gap:32px}.mls li{padding:11px 0;border-bottom:1px solid var(--line)}.mls li a{font-weight:600}.mls li span{display:block;color:var(--ink-2);font-size:14.5px;margin-top:2px}
+.mb+.mls{margin-top:6px}

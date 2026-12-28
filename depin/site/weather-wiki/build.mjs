@@ -93,20 +93,23 @@ ${panel(cls==='dp'?here:'',I,L('my'))}
 const SIMOF={typhoon:['태풍','typhoon-hinnamnor-2022','typhoon-maemi-2003','typhoon-sarah-1959','typhoon-tip-1979','typhoon-names','rusa-gangneung-870mm','bhola-1970','katrina-2005','kamikaze','conrad-typhoon','orbital-typhoon','typhoon-cobra-1944','mahina-1899','hurricane-hunters-1943'],tornado:['토네이도','tri-state-tornado-1925','oz-tornado','fujita','twister-1996','twisters-2024'],flood:['홍수','great-flood-1925','hourly-rain-record','parasite-rain','mawsynram','daehongsu-2025','cheonggyecheon-1760','reunion-rain'],tsunami:['쓰나미','krakatoa-1883'],cold:['한파','yangpyeong-coldest-day','vostok-1983','napoleon-1812','to-build-a-fire','great-frost-1709','oymyakon'],heat:['폭염','summer-1994','yangsan-hottest-day','death-valley-1913','el-azizia-1922','marble-bar-1923'],dust:['황사','black-sunday-1935','martian-storm','mad-max-sandstorm','dune-arrakis','hwangsa'],lightning:['번개','megaflash','catatumbo','roy-sullivan','franklin-kite-1752'],fog:['짙은 안개','mujin-fog','great-smog-1952'],wildfire:['산불','yangganjipung'],snow:['폭설','blizzard-1888']};
 const simOf=slug=>Object.entries(SIMOF).find(([,l])=>l.indexOf(slug)>0);
 const simLine=d=>{const m=simOf(d.slug);if(!m)return'';const t=m[1][0],c=t.charCodeAt(t.length-1),j=(c-0xac00)%28?'을':'를';return`<div class="wrap siml"><a href="${SIMU(m[0])}"><img src="img/sim-800.webp" width="800" height="360" alt="" decoding="async"><span class="st"><b>${t}${j} 직접 일으켜 보기</b><small>바닷가 도시에서 무엇이 버티고 무엇이 무너지는지 봅니다</small></span><span class="sg">${ico('quake')}체험하기</span></a></div>`};
-// ── 지도: 겹치는 점은 조금씩 밀어 떼어 놓는다
-function spread(p,min,w,h){for(let k=0;k<200;k++){let mv=0;for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++){let dx=p[j].x-p[i].x,dy=p[j].y-p[i].y,L=Math.hypot(dx,dy);if(L>=min)continue;if(L<.01){dx=Math.cos(i+j);dy=Math.sin(i+j);L=1}const s=(min-L)/2/L;p[i].x-=dx*s;p[i].y-=dy*s;p[j].x+=dx*s;p[j].y+=dy*s;mv=1}for(const q of p){q.x=Math.min(w-min/2,Math.max(min/2,q.x));q.y=Math.min(h-min/2,Math.max(min/2,q.y))}if(!mv)break}return p}
+// ── 지도: 가까운 글은 숫자 하나로 묶는다. 점을 밀어 떼어 놓으면 글이 늘수록 제자리를 벗어난다
+function gather(p,min){const c=p.map(q=>({x:q.x,y:q.y,l:[q]}));for(;;){let m=min,a=-1,b;for(let i=0;i<c.length;i++)for(let j=i+1;j<c.length;j++){const L=Math.hypot(c[i].x-c[j].x,c[i].y-c[j].y);if(L<m){m=L;a=i;b=j}}if(a<0)break;const A=c[a],B=c[b],n=A.l.length,k=B.l.length;A.x=(A.x*n+B.x*k)/(n+k);A.y=(A.y*n+B.y*k)/(n+k);A.l.push(...B.l);c.splice(b,1)}
+ // 묶음은 가운데와 가장 가까운 글의 자리에 놓는다(한가운데는 바다일 수 있다)
+ return c.map(g=>{const o=g.l.reduce((p,q)=>Math.hypot(q.x-g.x,q.y-g.y)<Math.hypot(p.x-g.x,p.y-g.y)?q:p);return{d:o.d,x:o.x,y:o.y,l:g.l.map(q=>q.d)}})}
 const geoD=ALL.filter(d=>d.geo),krD=geoD.filter(d=>inKr(...d.geo)),wdD=geoD.filter(d=>!inKr(...d.geo));
 // 이름표: 점의 오른쪽, 왼쪽, 위, 아래 순으로 빈자리를 찾고 없으면 붙이지 않는다(점을 가리키면 이름이 나온다)
 function label(p,px,w,h,ob=[]){const f=13/px,H2=f*.75,box=[...ob,...p.map(q=>[q.x-9,q.y-9,q.x+9,q.y+9])];for(const q of[...p].sort((a,b)=>a.d.title.length-b.d.title.length)){const L=[...q.d.title].reduce((n,c)=>n+(/[가-힣]/.test(c)?.9:c===' '?.26:.58),0)*f+2,o={r:[q.x+10,q.y-H2,q.x+12+L,q.y+H2],l:[q.x-12-L,q.y-H2,q.x-10,q.y+H2],t:[q.x-L/2,q.y-10-H2*2,q.x+L/2,q.y-9.5],b:[q.x-L/2,q.y+9.5,q.x+L/2,q.y+10+H2*2]};
   for(const k in o){const b=o[k];if(b[0]<4||b[1]<4||b[2]>w-4||b[3]>h-4||box.some(c=>b[0]<c[2]&&b[2]>c[0]&&b[1]<c[3]&&b[3]>c[1]&&!(c[0]===q.x-9&&c[1]===q.y-9)))continue;q.lb=k;box.push(b);break}}return p}
-const pin=(q,w,h)=>`<a class="pin c-${q.d.cat}${q.lb?' lb '+q.lb:''}" href="${L(q.d.slug)}" data-d="${q.d.slug}" style="left:${(q.x/w*100).toFixed(2)}%;top:${(q.y/h*100).toFixed(2)}%"><span>${esc(q.d.title)}</span></a>`;
-const wp=spread(wdD.map(d=>{const[x,y]=project(...d.geo);return{d,x,y}}),17,MW,MH),kp=spread(krD.map(d=>{const[x,y]=projectKr(...d.geo);return{d,x,y}}),25,KW,KH);
+const most=l=>{const n={};for(const d of l)n[d.region]=(n[d.region]||0)+1;return Object.keys(n).sort((a,b)=>n[b]-n[a])[0]};
+const pin=(q,w,h)=>q.l.length>1?`<a class="pin cl" href="${docsUrl('r='+most(q.l))}" data-m="${q.l.map(d=>d.slug).join(' ')}" aria-label="${REGIONS[most(q.l)]} 이야기 ${q.l.length}편 펼치기" style="left:${(q.x/w*100).toFixed(2)}%;top:${(q.y/h*100).toFixed(2)}%;--s:${Math.round(19+Math.min(15,Math.sqrt(q.l.length)*3))}px">${q.l.length}</a>`:`<a class="pin c-${q.d.cat}${q.lb?' lb '+q.lb:''}" href="${L(q.d.slug)}" data-d="${q.d.slug}" style="left:${(q.x/w*100).toFixed(2)}%;top:${(q.y/h*100).toFixed(2)}%"><span>${esc(q.d.title)}</span></a>`;
+const wp=gather(wdD.map(d=>{const[x,y]=project(...d.geo);return{d,x,y}}),25),kp=gather(krD.map(d=>{const[x,y]=projectKr(...d.geo);return{d,x,y}}),27);
 const[kx,ky]=project(36.3,127.8),[ux,uy]=projectKr(37.5,130.87),[dx,dy]=projectKr(37.24,131.87);
 const VT=8,VB=516;
-label(wp,1.2,MW,VB,[[kx-16,ky-16,kx+16,ky+16]]);label(kp,1.18,KW,KH);
+const one=p=>p.filter(q=>q.l.length<2),box=p=>p.filter(q=>q.l.length>1).map(q=>[q.x-15,q.y-15,q.x+15,q.y+15]);label(one(wp),1.2,MW,VB,[[kx-16,ky-16,kx+16,ky+16],...box(wp)]);label(one(kp),1.18,KW,KH,box(kp));
 // 땅 그림은 tools/make-map.py 가 만든 유리판(밝은 화면 · 어두운 화면). 점 자리와 같은 좌표라 크기만 맞춰 얹는다
 const land=(k,w,h)=>['','-d'].map(s=>`<img class="ld${s}" src="img/map-${k}${s}.webp" width="${w}" height="${h}" alt="" loading="lazy" decoding="async">`).join('');
-const mapWorld=`<div class="mw"><div class="mp" style="aspect-ratio:${MW}/${VB-VT}">${land('world',2160,1097)}${wp.map(q=>pin({...q,y:q.y-VT},MW,VB-VT)).join('')}<a class="pin many" href="#krmap" style="left:${(kx/MW*100).toFixed(2)}%;top:${((ky-VT)/(VB-VT)*100).toFixed(2)}%" aria-label="한국 문서 ${krD.length}개, 아래 한국 지도로 가기">${krD.length}</a></div></div>`;
+const mapWorld=`<div class="mw"><div class="mp" style="aspect-ratio:${MW}/${VB-VT}">${land('world',2160,1097)}${wp.map(q=>pin({...q,y:q.y-VT},MW,VB-VT)).join('')}<a class="pin many" href="#krmap" style="left:${(kx/MW*100).toFixed(2)}%;top:${((ky-VT)/(VB-VT)*100).toFixed(2)}%" aria-label="한국 문서 ${krD.length}개, 아래 한국 지도로 가기">${krD.length}</a></div></div><div class="mls" hidden></div>`;
 const mapKr=`<div class="mk" id="krmap"><div class="mp" style="aspect-ratio:${KW}/${KH}">${land('kr',1120,1047)}${kp.map(q=>pin(q,KW,KH)).join('')}</div></div>`;
 // ── 트리맵: 글 수만큼 칸이 커진다. 넓은 화면과 좁은 화면의 자리를 따로 셈해 둔다. 칸에 다 못 들어가는 제목은 app.js 가 통째로 감춘다
 function squarify(l,W,H){const T=l.reduce((n,x)=>n+x.v,0),out=[];let x=0,y=0,w=W,h=H,rest=l.map(o=>({o,a:o.v/T*W*H}));
@@ -185,8 +188,8 @@ ${pick}
 ${shelf}
 ${pano}
 ${mine}
-<section class="blk maps" id="map"><div class="wrap"><div class="head"><h2 class="hi">${ico('pin')}지도에서 찾기</h2><p>점을 누르면 그곳의 이야기가 열립니다.</p></div>${mapWorld}
-<div class="mb">${mapKr}${byRegion}</div></div></section>
+<section class="blk maps" id="map"><div class="wrap"><div class="head"><h2 class="hi">${ico('pin')}지도에서 찾기</h2><p>점을 누르면 그곳의 이야기가 열립니다. 숫자는 가까이 모인 글의 수입니다.</p></div>${mapWorld}
+<div class="mb">${mapKr}${byRegion}</div><div class="mls" hidden></div></div></section>
 ${HOMESKY?skyb:''}
 ${years}
 <section class="blk idx"><div class="wrap"><div class="head"><h2 class="hi">${ico('grid')}갈래로 찾기</h2></div>${byCat}${life}</div></section>`});
