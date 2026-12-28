@@ -1,0 +1,39 @@
+/* 내 생일의 태풍 · 날씨 실험실. 색은 style.css 의 변수만 쓴다 */
+.np{padding-block:clamp(26px,3.4vw,44px) 72px}.nph h1{font-size:clamp(30px,3.6vw,46px)}.nph p{margin-top:8px;color:var(--ink-2);max-width:40em}.np>noscript p{margin-top:18px}
+/* ── 내 생일의 태풍 ── */
+.tyg{display:grid;grid-template-columns:minmax(0,372px) minmax(0,1fr);grid-template-areas:"f h" "p w" "y w";grid-template-rows:auto auto 1fr;gap:28px clamp(28px,4vw,56px);margin-top:28px;align-items:start}
+#tf{grid-area:f}.tyh{grid-area:h;align-self:end}.tyw{grid-area:w;margin:0}.typ{grid-area:p}.tyy{grid-area:y}.tyg [hidden]{display:none}
+.tyf{display:grid;grid-template-columns:1fr 1fr 1.7fr;gap:10px;margin-bottom:12px}.tyf label{display:grid;gap:4px;font-size:15px;color:var(--ink-2)}
+.tyf input{width:100%;min-height:50px;padding:0 14px;border:1px solid var(--ctb);border-radius:var(--r0);background:var(--ctl);background-clip:padding-box;font-size:18px;color:var(--ink)}.tyf ::placeholder{color:var(--ink-3);opacity:.75}
+#tf .btn{width:100%;justify-content:center}#tm:not(:empty){margin-top:10px;font-weight:500;color:var(--now)}#tf .fine{margin-top:10px;font-size:14px;line-height:1.6;color:var(--ink-3)}
+.tyh h2{font-size:clamp(24px,2.7vw,34px);outline:0}.tyh p{margin-top:6px;color:var(--ink-2)}
+.tyq,.tyo{display:flex;flex-wrap:wrap;gap:8px}.tyq{margin-top:14px}.tyq button,.tyo button{min-height:44px;padding:6px 15px;border:1px solid var(--ctb);border-radius:var(--r0);background:var(--ctl);background-clip:padding-box;font-size:16px}
+.tyq [aria-pressed="true"],.tyo [aria-pressed="true"]{background:var(--cta);color:var(--paper);border-color:transparent}
+.tyb{position:relative;aspect-ratio:640/498;overflow:hidden;border-radius:var(--r1);background:var(--sea)}.tyb img,.tyb svg{position:absolute;inset:0;width:100%;height:100%}.tyb svg{cursor:pointer}
+.tyb::after{content:"";position:absolute;inset:0;border:.7px solid var(--rim);border-radius:inherit;pointer-events:none}
+.tyb path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.to .u{stroke:var(--pinb);stroke-width:4;opacity:.42}.to .v{stroke:var(--pin);stroke-width:2.2}
+.tt .k{stroke:#0c1e2c;opacity:.55}.tt .s{stroke:var(--amber)}.tt .y{stroke:#0c1e2c;opacity:.6;stroke-width:5.4}.tt .z{stroke:var(--amber);stroke-dasharray:.1 6}
+.tp .a{stroke:#fff;stroke-width:17}.tp .b{stroke:var(--now);stroke-width:10}:root[data-theme="dark"] .tp .b{stroke:#c2560c}
+.tyl{position:absolute;transform:translate(16px,-50%);padding:3px 11px;border-radius:var(--r2);background:var(--tag);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-weight:600;font-size:16px;line-height:1.5;white-space:nowrap;pointer-events:none}.tyl.l{transform:translate(calc(-100% - 16px),-50%)}.tyl.d{margin-top:18px}
+.tys{display:grid;grid-template-columns:auto minmax(0,1fr) 12.5em;gap:14px;align-items:center;margin-top:12px}.tys .btn{min-height:44px;width:8em;justify-content:center;padding-inline:8px}.tys input{width:100%;height:44px;margin:0;accent-color:var(--sky);touch-action:pan-y}.tys output{text-align:right;font-weight:600;font-size:16px;font-variant-numeric:tabular-nums}
+.tyw figcaption{margin-top:8px;font-size:14.5px;line-height:1.65;color:var(--ink-3)}
+.tyk{color:var(--ink-2);font-size:16px}.typ h2{font-size:clamp(34px,4vw,50px);line-height:1.2}.typ h2 small{font:400 17px/1 var(--sans);letter-spacing:.02em;color:var(--ink-3)}.tyt{margin-top:8px}
+.typ .nums{grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px 16px;margin:18px 0 0}.typ .nums dd{font-size:24px}.typ .nums dt{font-size:14px}.tya{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tya .btn.go{width:100%;justify-content:center;min-height:48px}.tya .btn.line{flex:1;justify-content:center}
+.tyy h2{font-size:20px;margin-bottom:10px}.tyc{display:grid;gap:3px}.tyd{display:grid;grid-template-columns:3.900em repeat(10,minmax(0,1fr));gap:3px;align-items:center}.tyd span{font-size:14px;color:var(--ink-3);white-space:nowrap}
+.tyd button{min-height:36px;padding:0;border:0;border-radius:4px;background:none;font-size:14px;font-variant-numeric:tabular-nums;color:var(--ink-3)}.tyd button:disabled{cursor:default;opacity:.62}
+.tyd .n1,.tyx .n1{background:color-mix(in srgb,var(--sky) 16%,transparent);color:var(--ink)}.tyd .n2,.tyx .n2{background:color-mix(in srgb,var(--sky) 36%,transparent);color:var(--ink)}.tyd .n3,.tyx .n3{background:color-mix(in srgb,var(--sky) 58%,transparent);color:var(--ink)}
+.tyd .me,.tyx .me{box-shadow:inset 0 0 0 1.500px var(--ink-2)}.tyd button.me:disabled{opacity:1}.tyd [aria-pressed="true"]{background:var(--amber);color:#141a2e;font-weight:600}
+.tyo{padding:6px 0 8px}.tyo button{font-size:15px;padding:4px 12px}.tyx{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:10px;font-size:14px;color:var(--ink-3)}.tyx i{width:14px;height:14px;border-radius:3px;margin-left:8px}.tyx i:first-child{margin-left:0}.tyx span{display:inline-flex;align-items:center;gap:6px}
+.np .src{border-top:1px solid var(--line);padding-top:22px;margin-top:48px;font-size:15.5px;color:var(--ink-2);max-width:none}.np .src h2{font:600 16px/1.6 var(--sans);letter-spacing:0;color:var(--ink)}.np .src p{max-width:62em}.np .src p+p{margin-top:8px}
+@media (max-width:900px){.tyg{grid-template-columns:minmax(0,1fr);grid-template-areas:"f" "h" "w" "p" "y";grid-template-rows:none;gap:26px;margin-top:20px}.tyh,.tyw{scroll-margin-top:72px}}
+@media (max-width:640px){.tyb{margin-inline:calc(var(--gut)*-1);border-radius:0}.tyb::after{border-width:.7px 0;border-radius:0}.tys{grid-template-columns:auto minmax(0,1fr);gap:2px 12px}.tys input{grid-column:1/-1;grid-row:1}.tys output{grid-row:2}.tys .btn{grid-row:2}.tyl{font-size:15px;padding:2px 9px}.tyd button{min-height:40px}.tyq button{font-size:15px;padding-inline:11px}}
+/* ── 날씨 실험실 ── */
+.lbn{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:4px;margin-top:22px;background:var(--mist);border-radius:var(--r2)}
+.lbn a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;text-decoration:none;font-size:16px;border-radius:calc(var(--r2) - 4px)}.lbn a:hover{background:var(--card)}
+.lbr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(28px,5vw,72px);align-items:start;padding-block:clamp(32px,4.4vw,60px);scroll-margin-top:60px}.lbr+.lbr{border-top:1px solid var(--line)}
+@media (min-width:821px){.lbr>div{padding-top:18px}}
+.lbr h2,.lbp h2{font-size:clamp(24px,2.7vw,34px)}.lbr>div>p,.lbp>p{margin-top:10px;color:var(--ink-2)}.lbr .play{margin:0;min-width:0}
+.lbl{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--sky);text-underline-offset:4px}
+.lbp{border-top:1px solid var(--line);padding-top:clamp(32px,4.4vw,60px);scroll-margin-top:60px}.lbp>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(20px,3vw,36px);margin-top:22px}.lbp .play{margin:0}.lbp .lbl{margin-top:4px}
+@media (max-width:820px){.lbn{grid-template-columns:repeat(3,minmax(0,1fr))}.lbr{grid-template-columns:minmax(0,1fr)}.lbp>div{grid-template-columns:minmax(0,1fr)}}
