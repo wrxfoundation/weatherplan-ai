@@ -305,7 +305,7 @@ pages.about=page({url:'about',here:'about',title:'만드는 방법 | 날씨위�
 // ── 쓰기
 fs.rmSync(OUT,{recursive:true,force:true});fs.mkdirSync(path.join(OUT,'fonts'),{recursive:true});
 for(const[k,h]of Object.entries(pages))fs.writeFileSync(path.join(OUT,k+'.html'),h);
-const use=new Set([...GAME.imgs,'bg','bg-d','sim','world','map-world','map-world-d','map-kr','map-kr-d','map-krw','map-krw-d','hero','my',...HEROES.map(h=>'home-'+h[0]),...(HOMESKY?SKIES.map(s=>'sky-'+s[0]):[]),...Object.values(CMP).map(c=>c.b),'cmp-catatumbo',...ALL.map(d=>d.img)]);
+const use=new Set([...GAME.imgs,'extremes-tall','extremes-man','bg','bg-d','sim','world','map-world','map-world-d','map-kr','map-kr-d','map-krw','map-krw-d','hero','my',...HEROES.map(h=>'home-'+h[0]),...(HOMESKY?SKIES.map(s=>'sky-'+s[0]):[]),...Object.values(CMP).map(c=>c.b),'cmp-catatumbo',...ALL.map(d=>d.img)]);
 fs.cpSync(path.join(S,'video'),path.join(OUT,'video'),{recursive:true,filter:f=>!OLDV.has(path.basename(f,'.mp4'))});fs.mkdirSync(path.join(OUT,'img'));fs.cpSync(path.join(S,'birth'),path.join(OUT,'birth'),{recursive:true});
 for(const f of fs.readdirSync(path.join(S,'img')))if(use.has(f.replace(/(-(1600|800|og))?\.(webp|jpg)$/,'')))fs.copyFileSync(path.join(S,'img',f),path.join(OUT,'img',f));fs.copyFileSync(path.join(S,'img/bg-g.png'),path.join(OUT,'img/bg-g.png'));
 // 보기 설정(ease)과 휴대폰 읽기(read-m)는 따로 받지 않게 style.css 와 app.js 뒤에 이어 붙인다
