@@ -257,7 +257,7 @@ figure.fg{border:1px solid var(--line);background:var(--card);border-radius:var(
 .fg .b1{fill:color-mix(in srgb,var(--cold) 9%,var(--card))}.fg .b2{fill:color-mix(in srgb,var(--cold) 16%,var(--card))}.fg .b3{fill:color-mix(in srgb,var(--cold) 24%,var(--card))}
 .fg .cd{fill:var(--card);stroke:var(--ink-3);stroke-width:1.5}.fg .dk{fill:color-mix(in srgb,var(--ink-3) 34%,var(--card))}
 .fg .dots{fill:none;stroke:var(--ink-3);stroke-width:5}.fg .ring{fill:var(--card);stroke:var(--cold);stroke-width:2}.fg .dust{fill:color-mix(in srgb,#9a6b3c 60%,var(--card))}.fg .wall{fill:var(--ink-2)}
-.fg text{paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round}.fg text.wh{stroke:none}
+.fg text{paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}.fg text.wh{stroke:none}
 /* 면을 채우는 눈금(figs.mjs 의 HT). 바탕은 거의 비치게, 금만 또렷하게 */
 .ht rect{fill:var(--hc);opacity:.07}.ht path{stroke:var(--hc);stroke-width:var(--hw,.7);stroke-linecap:butt;fill:none}.ht{--hc:var(--cold)}.ht-fl{--hc:var(--ink-3);--hw:.55}.ht-fs{--hw:.6}.ht-fh{--hc:var(--warm)}.ht-fw,.ht-fh2{--hc:var(--warm);--hw:1}.ht-fc,.ht-q3{--hw:1}.ht-au1{--hc:var(--warm);--hw:1}.ht-au2{--hc:#3f9d8e;--hw:1}.ht-fk{--hc:var(--ink);--hw:1.1}.fg .au1,.fg .au2{opacity:1}
 .fg .gc{stroke:var(--ink-3);stroke-width:2.2;fill:none;stroke-linecap:butt}.fg .gc.fc{stroke:var(--cold);stroke-width:3}.fg .gc.fw{stroke:var(--warm);stroke-width:3}.fg .hr{stroke:var(--steel);stroke-width:.7;fill:none;stroke-linecap:butt}.fg .hr.cold,.fg .hr.warm{stroke-width:.95}.fg .hr.pale{stroke:var(--ink-3);stroke-width:.5;opacity:.4}.fg .hr.cold{stroke:var(--cold)}.fg .hr.warm{stroke:var(--warm)}.fg .hb{stroke-width:2.4!important}
