@@ -8,7 +8,7 @@ export default {
   region: 'na',
   place: '미국 매사추세츠 케이프코드 앞바다', geo: [41.89, -69.94],
   names: ['위다 갤리호 난파', '폭풍이 끝낸 해적선'],
-  img: 'whydah-1717', alt: '',
+  img: 'whydah-1717', alt: '달밤의 거친 바다에서 돛대 세 개짜리 범선이 해안으로 밀려온다. 앞쪽 모래밭에는 초록 녹이 슨 종과 은화, 해초가 있다',
   key: ['2', '명'], keyLabel: '146명 가운데 배에서 살아남은 사람',
   facts: [['언제', '1717년 4월 26일 밤'], ['어디', '매사추세츠 케이프코드 앞 모래톱'], ['배', '노예선으로 지은 약 300톤의 갤리선'], ['바람', '시속 113km의 돌풍, 9m의 파도'], ['실은 것', '금은 자루 180개라는 증언'], ['재판', '1717년 10월, 보스턴'], ['판결', '여섯 명 처형, 목수 등은 무죄']],
   days: [['04-26', 1717, '해적선 위다호가 케이프코드의 폭풍에 난파하다'], ['11-15', 1717, '위다호의 해적 여섯 명이 보스턴에서 처형되다']],
@@ -74,7 +74,7 @@ export default {
 * 폭풍에 휩쓸려 섬에 닿은 사람들의 이야기가 희곡이 된 적도 있다. [[tempest-1609|템페스트와 1609년 허리케인]]다.
 * 노예선의 물과 비를 둘러싼 재판은 [[zong-1781|종호 재판]]에, 노예선에서 풀려난 사람들의 이야기는 [[enterprise-1835|폭풍이 데려간 자유]]에 있다.
 `,
-  tail: ['폭풍이 배를 낯선 바닷가로 밀어붙인 밤이 또 있습니다. 이번에는 그 바람이 일흔여덟 사람을 풀어 주었습니다.', 'enterprise-1835'],
+  tail: ['폭풍이 배를 낯선 바닷가로 밀어붙인 밤이 또 있습니다. 이번에는 그 바람이 일흔두 사람을 풀어 주었습니다.', 'enterprise-1835'],
   src: [
     ['내셔널 지오그래픽(2025): Whydah Gally pirate shipwreck', 'https://www.nationalgeographic.com/history/article/whydah-gally-pirate-ship'],
     ['매사추세츠 역사학회(2017): Pirates hanged in Boston 300 years ago', 'https://masshist.org/beehiveblog/2017/11/the-end-of-piracy-pirates-hanged-in-boston-300-years-ago'],
