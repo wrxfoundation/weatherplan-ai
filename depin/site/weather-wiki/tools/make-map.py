@@ -1,6 +1,6 @@
 # 입체 지도 만들기. 나라 · 시도마다 두툼한 유리판을 세워 비스듬히 내려다본 그림을 src/img/map-*.webp 로 만든다.
-#   python tools/make-map.py <폴더> <world|krw|wx> <light|dark>     (pip install bpy shapely opencv-python-headless numpy pillow, 한 장에 2~4분)
-# krw 를 만들면 가운데를 잘라 kr 도 함께 만든다. wx 는 예측게임 일기도의 바탕(game-map).  시험할 때는 Q=.5 SMP=12 OUT=/tmp/x 를 앞에 붙인다
+#   python tools/make-map.py <폴더> <world|krw|wx|wp> <light|dark>     (pip install bpy shapely opencv-python-headless numpy pillow, 한 장에 2~4분)
+# krw 를 만들면 가운데를 잘라 kr 도 함께 만든다. wx 는 예측게임 일기도의 바탕(game-map), wp 는 「내 생일의 태풍」의 북서태평양(map-wp).  시험할 때는 Q=.5 SMP=12 OUT=/tmp/x 를 앞에 붙인다
 # 폴더: c50m.json · c10m.json(world-atlas 2.0.2 의 나라 도형을 [{n:이름,p:다각형들}] 로 푼 것. Natural Earth, 퍼블릭 도메인)
 #       kr_sido.json(korea-drilldown-svg-map 0.1.0 의 시 · 도 도형을 {이름:다각형들} 로 푼 것. 2026-02-01 기준 행정동 경계, MIT. 원자료는 행정안전부 공개자료를 가공한 admdongkor)
 # 바깥 윤곽은 Natural Earth, 시 · 도 사이 금만 뒤의 자료를 쓴다.
@@ -23,7 +23,8 @@ def world(ll):
     k=W0/(2*math.pi*.8707);return np.stack([W0/2+x*k,H0/2-y*k-VT],1)
 kk=KW/((KE-KW_)*math.cos(math.radians(36)));KH=round((KN-KS)*kk)
 if NAME=='wx':KW_,KE,KN,KS,KW=100,150,52,22,600;kk=600/(50*math.cos(math.radians(37)));KH=451 # 예측게임 일기도 바탕. tools/make-game-maps.py 의 범위와 같다
-LC=math.cos(math.radians(37 if NAME=='wx' else 36))
+if NAME=='wp':KW_,KE,KN,KS,KW=100,180,55,0,640;kk=640/(80*math.cos(math.radians(28)));KH=round(55*kk) # 북서태평양. src/tybirth.mjs 의 범위와 같다
+LC=math.cos(math.radians({'wx':37,'wp':28}.get(NAME,36)))
 korea=lambda ll:np.stack([(ll[:,0]-KW_)*LC*kk,(KN-ll[:,1])*kk],1)
 def unwrap(r):# 날짜변경선을 넘는 고리는 경도를 이어 편다. 남극은 극점까지 닫는다
     r=np.array(r,float);d=np.diff(r[:,0]);r[1:,0]-=360*np.cumsum(np.round(d/360))
@@ -92,10 +93,11 @@ def smooth(L,sg):
         m=cv2.GaussianBlur((L[y0:y1,x0:x1]==v[a]).astype(np.float32),(0,0),sg,borderType=cv2.BORDER_REPLICATE)
         B=best[y0:y1,x0:x1];w=m>B;B[w]=m[w];out[y0:y1,x0:x1][w]=v[a]
     return out
-kr=NAME!='world';wx=NAME=='wx';px=1800 if wx else 2160;H=round(KH*px/KW) if kr else round((VB-VT)*px/W0)
+kr=NAME!='world';wx=NAME in('wx','wp');px=1800 if wx else 2160;H=round(KH*px/KW) if kr else round((VB-VT)*px/W0)
 # 크기는 화면 px. sg 윤곽을 고르는 정도, gap 틈, rd 모서리 둥글기, T 두께, bv 윗모서리 깎기, mn 이보다 작은 섬은 뺀다
 # a 테두리의 짙은 선, b 그 안쪽 밝은 선
 P=dict(sg=1.0,gap=.7,rd=.5,T=36,bv=.9,mn=7,a=1.5,b=1.5) if not kr else dict(sg=1.6,gap=.8,rd=1,T=44,bv=1.2,mn=20,a=1.8,b=1.8) if wx else dict(sg=2.6,gap=1.5,rd=1.4,T=76,bv=2.6,mn=50,a=3.2,b=2.6)
+if NAME=='wp':P['T']=17 # 멀리서 본 바다라 섬이 많다. 판이 두꺼우면 뒤의 섬(시코쿠)이 앞의 옆면에 가린다
 TH,U=math.radians(38),.01
 c=lambda *v:np.array(v,np.float32)
 def pieces():
@@ -121,7 +123,7 @@ def chaikin(a,n):
     for _ in range(n):b=np.roll(a,-1,0);a=np.stack([a*.75+b*.25,a*.25+b*.75],1).reshape(-1,2)
     return a
 def lin(v):x=np.clip(np.array(v,float),0,255)/255;return(*np.where(x<=.04045,x/12.92,((x+.055)/1.055)**2.4).tolist(),1)
-INK=(c(98,152,167) if not wx else c(122,170,182)) if not dk else c(50,97,111) # 지도는 짙은 청록 한 색이다(12/28 서우 「단색화」). 일기도는 선이 보이게 한 단 밝다
+INK=(c(98,152,167) if NAME!='wx' else c(122,170,182)) if not dk else c(50,97,111) # 지도는 짙은 청록 한 색이다(12/28 서우 「단색화」). 일기도는 선이 보이게 한 단 밝다
 def node(m,k,**kw):
     n=m.node_tree.nodes.new('ShaderNode'+k)
     for a,b in kw.items():setattr(n,a,b)
@@ -176,7 +178,7 @@ def main():
         far=kr and not wx and v>=100
         k=INK if not far else INK*.45+(c(176,196,206) if not dk else c(44,60,70))*.55
         # 떨어진 작은 섬은 낮게 둔다. 제 높이로 세우면 기둥처럼 보인다
-        z=math.sqrt(p.area);T=P['T']*(1 if p.area>(.12 if kr else .5)*big[v] and z>(24 if kr else 16) else min(1,.22+z/(190 if kr else 95)))*(.45 if far else 1);bv=min(P['bv'],z*.12)*U;it.append((p,T,k,far))
+        z=math.sqrt(p.area);T=P['T']*(1 if p.area>(.003 if NAME=='wp' else .12 if kr else .5)*big[v] and z>(24 if kr else 16) else min(1,.22+z/(190 if kr else 95)))*(.45 if far else 1);bv=min(P['bv'],z*.12)*U;it.append((p,T,k,far))
         cu=bpy.data.curves.new('c','CURVE');cu.dimensions='2D';cu.fill_mode='BOTH';cu.extrude=T/2*U-bv;cu.bevel_depth=bv;cu.bevel_resolution=2;cu.offset=-bv*.9
         for r in[p.exterior,*p.interiors]:
             a=chaikin(r.coords,2 if kr and not wx else 1);s=cu.splines.new('POLY');s.points.add(len(a)-1);s.points.foreach_set('co',np.stack([(a[:,0]-px/2)*U,(H/2-a[:,1])*U*cs,0*a[:,0],0*a[:,0]+1],1).astype(np.float32).ravel());s.use_cyclic_u=True
@@ -191,7 +193,7 @@ def main():
     r.resolution_x,r.resolution_y=round(px*Q),round(H*Q);sc.view_settings.view_transform='Standard';sc.view_settings.look='None';r.image_settings.file_format='PNG';f=os.path.join(OUT,f'_{NAME}-{MODE}.png');r.filepath=f;bpy.ops.render.render(write_still=True)
     im=Image.open(f).convert('RGB') if dk else finish(Image.open(f).convert('RGB'));os.remove(f);sx='-d' if dk else ''
     def save(a,n):g=os.path.join(OUT,f'{n}{sx}.webp');a.save(g,quality=88,method=5);print(g,a.size,os.path.getsize(g)//1024,'KB')
-    save(im,'game-map' if wx else 'map-'+NAME)
+    save(im,'game-map' if NAME=='wx' else 'map-'+NAME)
     if NAME=='krw':W,h=im.size;d=W*(1-1/WIDE)/2;save(im.resize((1120,round(1120*KH/(KW/WIDE))),Image.LANCZOS,(d,0,W-d,h)),'map-kr')
     print(round(time.time()-t0),'초')
 if __name__=='__main__':main()
