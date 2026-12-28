@@ -8,7 +8,7 @@ export default {
   region: 'na',
   place: '미국 미시간주 덱스터', geo: [42.34, -83.89],
   names: ['늪의 가스 소동', '앨런 하이넥'],
-  img: 'swamp-gas-1966', alt: '',
+  img: 'swamp-gas-1966', alt: '겨울 끝 밤의 늪. 물 위에 붉고 노랗고 푸른 불빛이 떠 있고, 쓰러진 통나무 위에 손전등이 놓여 있다',
   key: ['40', '명 넘게'], keyLabel: '3월 20일 밤 늪을 함께 뒤진 경찰',
   facts: [['언제', '1966년 3월 14일~4월'], ['어디', '미시간주 덱스터와 힐스데일'], ['조사한 사람', '천문학자 앨런 하이넥, 공군 자문'], ['내놓은 답', '일부는 달과 별, 늪의 빛은 늪 가스'], ['반응', '비웃음과 은폐 의혹, 의회 조사 요구'], ['나선 정치인', '뒷날 대통령이 되는 제럴드 포드']],
   days: [['03-25', 1966, '하이넥이 늪 가스라고 발표']],
@@ -40,6 +40,8 @@ export default {
 
 목격자들은 모욕당했다고 느꼈습니다. 만화가들은 신이 났고, 정부가 무언가 숨긴다는 말이 돌았습니다. 미시간의 하원의원 제럴드 포드는 의회가 조사해야 한다고 나섰습니다[^1][^3].
 
+포드는 하원의 두 위원회에 편지를 보냈습니다. 늪 가스 설명은 **경솔하다**고 했고, 비행물체를 보았다는 사람들을 불러 증언을 듣자고 했어요. 그의 사무실에는 조사를 바라는 전보와 편지가 쌓였습니다[^4].
+
 === 수화기 너머의 목소리
 보안관 더글러스 하비는 뒷날 이런 이야기를 했습니다. 늪을 함께 둘러본 하이넥이 처음에는 모르겠다고 했다고요. 그런데 워싱턴에서 온 전화를 받고 나오더니 늪 가스라고 하더라는 겁니다[^1][^3].
 
@@ -61,13 +63,14 @@ export default {
 * 미시간에서는 오늘날에도 이 늪 가스 이야기를 한다. 사건 30년 뒤 보안관은 사람들이 무언가를 본 것만은 죽는 날까지 믿겠다고 했다[^3].
 * 소동은 4월에 들어 잦아들었다. 의회의 본격적인 조사는 끝내 이루어지지 않았다는 자료가 있다[^1].
 * 수백 년 전부터 사람들은 늪의 빛에 이름을 붙였다. [[will-o-wisp|도깨비불]]에서 실험실에 빛을 가두려 한 이야기를 볼 수 있다.
-* 호주에는 사람을 따라온다는 [[min-min-light|민민 불빛]]이, 태국에는 강에서 솟는 [[naga-fireballs|나가의 불덩이]]가 있다.
+* 호주에는 사람을 따라온다는 [[min-min-light|민민 라이트]]가, 태국에는 강에서 솟는 [[naga-fireballs|나가의 불덩이]]가 있다.
 `,
   tail: ['늪의 빛은 손에 잡히지 않았습니다. 1954년 피렌체 축구장에서는 손에 잡히는 증거가 하늘에서 내렸어요. 하얀 실이었습니다. 만지면 녹아 버리는.', 'angel-hair-1954'],
   src: [
     ['미시간 공영라디오: Aliens or swamp gas?', 'https://www.michiganpublic.org/environment-science/2017-03-28/aliens-or-swamp-gas-the-mystery-of-michigans-most-famous-ufo-sighting-lives-on'],
     ['더 히스토리 리더: Swamp Gas, UFOs and the Ford Administration', 'https://www.thehistoryreader.com/us-history/swamp-gas/'],
     ['디트로이트 WDIV: A look back at the Michigan UFO craze of 1966', 'https://clickondetroit.com/all-about-ann-arbor/2017/03/15/the-michigan-ufo-craze-of-1966'],
+    ['포드 대통령 도서관: 1966년 미확인 비행물체 보도자료와 편지', 'https://www.fordlibrarymuseum.gov/library/document/0054/4525586.pdf'],
   ],
   checked: '2026-12-28',
 };
