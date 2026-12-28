@@ -1,0 +1,21 @@
+/* 날씨 이모티콘(emoji.mjs). 그림이 곧 칸이라 상자를 두르지 않는다 */
+.emp{padding-top:clamp(36px,5vw,64px);padding-bottom:72px}
+.emp h1{font-size:clamp(28px,3vw,40px);margin-bottom:12px}
+.emp .head{align-items:end;margin-bottom:8px}.emp .head p{max-width:38em}
+.emp section{padding-top:40px}
+.emp h2{font-size:clamp(21px,2vw,26px);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.em{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:34px 20px;padding-top:26px}
+.em li{text-align:center;min-width:0}
+.em img{width:min(100%,168px);height:auto;margin-inline:auto;transition:transform .5s var(--ez)}
+.em li:hover img{transform:translateY(-5px) rotate(-3deg) scale(1.05)}
+.em h3{font:600 17px/1.4 var(--sans);letter-spacing:-.02em;margin-top:8px}
+.em-b{display:flex;justify-content:center;gap:2px}
+.em-b a,.em-b button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:var(--r0);background:none;color:var(--ink-2)}
+.em-b button[hidden]{display:none}
+.em-b a:hover,.em-b button:hover{background:var(--mist);color:var(--sky)}
+.em-d{font-size:14.5px;line-height:1.45}
+.em-d a{display:inline-block;padding:3px 0;color:var(--sky);text-underline-offset:4px;text-decoration-thickness:1px;text-wrap:balance}
+.emp .fine{margin-top:44px}
+@media (max-width:1000px){.em{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:640px){.em{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 10px}.em h3{font-size:16px}.em-d{font-size:14px}.emp section{padding-top:30px}}
+@media (prefers-reduced-motion:reduce){.em img{transition:none}.em li:hover img{transform:none}}
