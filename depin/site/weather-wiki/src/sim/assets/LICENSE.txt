@@ -5,6 +5,7 @@
  무늬: leafy_grass, withered_grass, forest_leaves_02, coast_sand_01, cliff_side, asphalt_02, concrete_pavement, brown_mud_02, snow_02, mud_cracked_dry_03, painted_plaster_wall, concrete_wall_006, red_brick_03, clay_roof_tiles_02, grey_roof_tiles_02, corrugated_iron_02, wood_planks
  나무: pine_tree_01, fir_tree_01, island_tree_02, jacaranda_tree, tree_small_02
  하늘: kloofendal_48d_partly_cloudy_puresky, kloppenheim_03_puresky, kloppenheim_05_puresky, kloofendal_overcast_puresky, overcast_soil_puresky, kloofendal_misty_morning_puresky, snow_field_puresky, kloppenheim_02_puresky
+ 길가의 물건(props.bin · prop-*.webp, tools/make-sim-props.py): exterior_aircon_unit, utility_box_01, utility_box_02, concrete_road_barrier, concrete_road_barrier_02, fire_hydrant, metal_trash_can, trashbag, cardboard_box_01, plastic_crate_02, covered_car, old_tyre, plastic_monobloc_chair_01, outdoor_table_chair_set_01, wooden_picnic_table, planter_box_02, barrel_03, ocean_buoy, rock_07, boulder_01, namaqualand_boulder_05
 
 하늘(sky-cell · smoke · dust): 생성형 도구로 그린 상상도
 연기(puff.webp)와 불꽃(fire.webp), 건물 · 배 · 차(models.bin): 직접 셈하고 빚은 것. models.bin 은 tools/make-sim-models.py 로 다시 만든다

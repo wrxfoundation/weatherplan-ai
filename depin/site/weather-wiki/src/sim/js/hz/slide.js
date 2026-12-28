@@ -23,8 +23,11 @@ export default{id:'slide',g:'water',name:'산사태',go:'비 퍼붓기',water:fa
     p.x=nx;p.z=nz;if(p.t>1.2&&v2<.9&&Math.hypot(sx,sz)<.3||p.t>34){p.on=0;p.k=pile(k)}}
   // 움직이는 흙의 두께를 칸에 펴서 땅을 부풀린다
   for(const p of d.P)if(p.on){const i=ix(p.x),j=iz(p.z);for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){const k=(j+a)*NX+i+b;if(k>0&&k<NX*NZ){mov[k]+=a||b?.09:.3;const m=a||b?.5:.95;if(d.scar[k]<m)d.scar[k]=Math.min(m,d.scar[k]+dt*(a||b?.5:2))}}if(Math.random()<dt*.16){const y=height(p.x,p.z);fx.dust(p.x,y+1,p.z,1,1.5,[.27,.22,.17],.5)}
+    if(p.r>.12&&p.r<.3&&!p.rock&&city.props)p.rock=city.props.add(p.r<.18?'rock1':p.r<.24?'rock2':'rock3',p.x,p.z,p.r*90,{s:(p.r<.18?7:1.1)*(1+(p.r*77%1)*1.5),y:height(p.x,p.z)});
     if(p.r<.12&&!p.log){p.log=city.B.plank.add({x:p.x,y:height(p.x,p.z)+1,z:p.z,ry:p.r*50,s:1.5+p.r*8,seed:p.r})}}
   for(const p of d.P)if(p.log?.b){const y=height(p.x,p.z)+d.dep[iz(p.z)*NX+ix(p.x)];p.log.x=p.x;p.log.z=p.z;p.log.y=y+.7;if(p.on)p.log.ry+=dt*p.r*8;p.log.b.place(p.log);if(!p.on)p.log=null}
+  // 흙에 섞여 구르는 바위
+  for(const p of d.P)if(p.rock&&!p.still){const q=p.rock,y=height(p.x,p.z)+d.dep[iz(p.z)*NX+ix(p.x)];q.x=p.x;q.z=p.z;q.y=y+.1;if(p.on)q.rx+=dt*(1.2+p.r*6);else p.still=1;city.props.move=1}
   if(live||d.dirty){d.dirty=live;const f=k=>Math.min(7,d.dep[k])+Math.min(3.2,mov[k])-d.scar[k]*1.3,S=k=>{if(!d.dep[k]&&!mov[k]&&!d.scar[k])return 0;return Math.min(255,(d.dep[k]*180+mov[k]*200+d.scar[k]*230))};d.tick=(d.tick||0)+1;if(d.tick%2===0||!live){view.lift(k=>f(k));view.mark(2,S)}
    for(const t of city.trees)if(!t.down){const k=iz(t.z)*NX+ix(t.x);if(mov[k]>.5||d.dep[k]>1){let vx=0,vz=1;const p=d.P.find(p=>p.on&&Math.abs(p.x-t.x)<7&&Math.abs(p.z-t.z)<7);if(p){vx=p.vx;vz=p.vz}city.fell(t,Math.atan2(vx,vz))}}
    if(d.tick%6===0)for(const f of city.forest.items){if(!f.wild||f.far||f.down)continue;const k=iz(f.z)*NX+ix(f.x);if(mov[k]>.4||d.scar[k]>.3||d.dep[k]>1){city.fell(f,Math.atan2(0,1));city.trees.includes(f)||(d.wild??=[]).push(f)}}

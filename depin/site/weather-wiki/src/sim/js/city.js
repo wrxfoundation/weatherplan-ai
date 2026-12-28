@@ -97,7 +97,7 @@ export class City{
   this.view.lift(this.dug.size?k=>-(this.dug.get(k)||0):null);
   for(const[k,h]of this.wallCells){const i=k%NX,j=k/NX|0,y=this.bed[k];let any=0;for(const[di,dj]of[[1,0],[0,1]]){const l=k+di+dj*NX;if(this.wallCells.has(l)){this.seg(i,j,di,dj,h,this.wallCells.get(l));any=1}}if(!any&&![k-1,k-NX].some(l=>this.wallCells.has(l)))this.seg(i,j,0,0,h,h)}
   const gx=riverX(96);B.gate.clear();B.gatedoor.clear();if(this.gate){B.gate.add({x:gx,y:-1,z:96,sx:1.62,s:1,seed:0});this.door=B.gatedoor.add({x:gx,y:6.5,z:96,sx:1.62,s:1,seed:0});this.doorY=6.5}else this.door=null;
-  this.wires();this.shade();this.view.shadows()}
+  this.props?.place();this.wires();this.shade();this.view.shadows()}
  // 건물 둘레 땅에 옅은 그늘을 깐다
  shade(){const a=new Float32Array(NX*NZ),b=new Float32Array(NX*NZ);for(const q of this.blds)if(q.K.c!=='open'&&q.st!==2)for(const k of q.cells)a[k]=1;for(let p=0;p<2;p++){for(let k=NX+1;k<NX*(NZ-1)-1;k++)b[k]=(a[k]*2+a[k-1]+a[k+1]+a[k-NX]+a[k+NX])/6;a.set(b)}this.view.mark(3,k=>Math.min(255,a[k]*330))}
  key(t,i,j,r,R){const id=t+i+'_'+j;const K=KIND[t],w=r&1?K.d:K.w,d=r&1?K.w:K.d;if(this.removed.has(id)||!this.free(i,j,w,d)){R();R();R();R();R();return null}return this.put(t,i,j,r,R,{id})}
@@ -135,6 +135,7 @@ export class City{
   for(const o of this.trees)if(o.down&&o.lean<1){o.lean=Math.min(1,o.lean+dt*(o.lean*2.2+.12));this.forest.sync(o);moved=1}
   for(const o of this.poles)if(o.down&&o.lean<1){o.lean=Math.min(1,o.lean+dt*(o.lean*2.4+.15));o.ry=o.fd;o.rx=o.lean*1.35;o.b.place(o);moved=1}
   for(const o of this.blds)if(o.K.crane&&o.st&&o.lean<1){o.lean=Math.min(1,o.lean+dt*(o.lean*1.5+.08));o.rx=-o.lean*.62;o.rz=o.lean*.35;o.y=o.y0-o.lean*3;o.b.place(o);moved=1;if(o.lean>=1)this.view.fx.dust(o.x,o.y+3,o.z,12,2.2)}
+  if(this.props?.tick(dt,sdt,t,V))moved=1;
   const now=this.view.U.ft.value;for(const k in this.X)for(const o of this.X[k].items)if(o.D&&now-Math.max(o.D[0],o.D[2])<7){moved=1;break}
   const sp=V.wind<3?0:V.wind>25?.05:Math.min(1.9,.35+V.wind*.09);for(const r of B.rotor.items){r.spin=lerp(r.spin,sp,Math.min(1,dt*.6));r.rz-=r.spin*dt;B.rotor.place(r)}
   if(this.door){const y=this.gateOn?-3.4:6.5;this.doorY+=clamp(y-this.doorY,-dt*3,dt*3);this.door.y=this.doorY;B.gatedoor.place(this.door)}
@@ -159,6 +160,7 @@ export class City{
   for(const t of this.trees){if(t.down)continue;const k=w.at(t.x,t.z),H=V.water===false?0:w.h[k],[u,dx,dz]=at(t.x,t.z);if(t.r<treeP(u)*(t.grove?.45:1)||(H>FLOOD.tree[0]&&(H>FLOOD.tree[1]||t.r<.4)&&Math.hypot(w.u[k],w.v[k])>.8)){this.fell(t,H>1?Math.atan2(w.u[k],w.v[k]):Math.atan2(dx,dz));if(t.grove)w.n[k]=.08}}
   for(const p of this.poles){if(p.down)continue;const k=w.at(p.x,p.z),H=V.water===false?0:w.h[k],[u,dx,dz]=at(p.x,p.z);if(p.r<poleP(u)||(H>2&&p.r<.5&&Math.hypot(w.u[k],w.v[k])>1.2))this.pole(p,H>1?Math.atan2(w.u[k],w.v[k]):Math.atan2(dx,dz))}
   for(const p of this.B.parasol.items){if(p.loose)continue;const[u,dx,dz]=at(p.x,p.z),k=w.at(p.x,p.z);if(u>15+p.seed*8||V.water!==false&&w.h[k]>.4){p.loose=1;p.vx=dx*u*.45;p.vz=dz*u*.45;p.vy=u>15?5+p.seed*4:0;p.air=u>15;p.up=5;this.bits.push(p)}}
+  this.props?.judge(V,at);
   if(this.pw){this.pw=0;this.dark()}
   const lvl=w.gauge??0;if(lvl>FLOOD.boat[0]&&V.mode==='tsunami'){const P=lvl<4?lerp(.08,.5,(lvl-2)/2):lvl<8?lerp(.5,1,(lvl-4)/4):1;for(const o of this.boats)if(o.type==='boat'&&o.b&&!o.sunk&&o.seed<P&&!o.hold){const k=w.at(o.x,o.z);if(w.h[k]>1.5&&Math.hypot(w.u[k],w.v[k])>2){o.sunk=1;o.rx=0}}}
   return ch}
