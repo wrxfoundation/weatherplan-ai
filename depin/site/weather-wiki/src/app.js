@@ -19,6 +19,11 @@ $$('[data-save]').forEach(function(b){b.addEventListener('click',function(){var 
   if(i<0){saved.push(s);toast('이 브라우저에 저장했습니다')}else{saved.splice(i,1);toast('저장을 지웠습니다')}
   store.set('ww-saved',JSON.stringify(saved));paint();filter&&filter()})});
 
+/* 이 글 추천: 서버가 없는 동안은 누른 표시만 이 브라우저에 남는다. 세는 자료가 없으니 숫자는 보이지 않는다 */
+var liked=[];try{liked=JSON.parse(store.get('ww-liked')||'[]')}catch(e){}if(!Array.isArray(liked))liked=[];
+$$('[data-like]').forEach(function(b){var s=b.dataset.like,show=function(){var on=liked.indexOf(s)>=0;b.setAttribute('aria-pressed',on);$('.t',b).textContent=on?'추천함':'이 글 추천'};show();
+  b.addEventListener('click',function(){var i=liked.indexOf(s);i<0?liked.push(s):liked.splice(i,1);store.set('ww-liked',JSON.stringify(liked));show();toast(i<0?'이 글을 추천했습니다':'추천을 거뒀습니다')})});
+
 $$('[data-random]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var l=W.items.filter(function(x){return x.s!==here});location.href=l[Math.floor(Math.random()*l.length)].h})});
 var sh=$('#share');sh&&sh.addEventListener('click',function(){var u=location.href.split(/[?#]/)[0];
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:D.title,url:u}).catch(function(){});return}
@@ -246,4 +251,26 @@ $$('.pin.cl').forEach(function(a){a.setAttribute('role','button');a.setAttribute
   function show(){var ws=words(qx.value);shut();vs.forEach(function(b){b.setAttribute('aria-pressed',b.value===mode)});ts.forEach(function(t){t.hidden=ws.length>0||t.dataset.ix!==mode});out.hidden=!ws.length;
     if(ws.length){var l=search(ws).filter(function(r){return r.s>=30*ws.length}).map(function(r){return r.x});if(l.length)sheet(out,'「'+qx.value.trim()+'」 '+l.length+'편',l,null,function(x){return x.k});else{out.textContent='';out.appendChild(el('p','','찾는 글이 없습니다. 다른 낱말이나 초성으로 찾아보세요.'))}}}
   vs.forEach(function(b){b.addEventListener('click',function(){mode=b.value;store.set('ww-ix',mode);qx.value='';show()})});qx.addEventListener('input',show);show()})();
+
+/* 글을 열 때 기상현상 하나가 가운데에 잠깐 떴다 사라진다. video/op-*.mp4 는 위 절반이 색, 아래 절반이 비치는 정도라 배경이 없다.
+   다음에 띄울 것을 미리 골라 받아 두고, 누르거나 굴리면 바로 물러난다. 움직임 줄이기 · 데이터 아끼기 · 전자책 화면에서는 나오지 않는다 */
+(function(){var O=['sun','rain','snow','bolt','wind','twist','moon','hail'],k=store.get('ww-op'),off=function(){R.classList.remove('op')};
+  if(calm==='instant'||(navigator.connection&&navigator.connection.saveData)||R.dataset.paper==='ink')return off();
+  function next(){var l=O.filter(function(x){return x!==k}),n=l[Math.floor(Math.random()*l.length)];fetch('video/op-'+n+'.mp4').then(function(r){if(r.ok)return r.blob()}).then(function(b){if(b)store.set('ww-op',n)}).catch(function(){})}
+  function later(){setTimeout(next,600)}
+  if(!D.body.classList.contains('dp')||location.hash){off();if(O.indexOf(k)<0)later();return}
+  if(O.indexOf(k)<0)k=O[Math.floor(Math.random()*O.length)];
+  var box=el('div','opn'),c=el('canvas'),v=el('video'),g=c.getContext('webgl',{alpha:true,premultipliedAlpha:true}),on=true,late,stop=['pointerdown','keydown','wheel','touchmove'];c.width=c.height=448;box.setAttribute('aria-hidden','true');g&&g.viewport(0,0,448,448);
+  function end(){if(!on)return;on=false;clearTimeout(late);off();box.classList.add('out');v.pause();setTimeout(function(){box.remove();v.removeAttribute('src')},260);stop.forEach(function(e){removeEventListener(e,end)});later()}
+  if(!g)return end();
+  var P=g.createProgram();function sh(t,x){var s=g.createShader(t);g.shaderSource(s,x);g.compileShader(s);g.attachShader(P,s)}
+  sh(g.VERTEX_SHADER,'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}');
+  sh(g.FRAGMENT_SHADER,'precision mediump float;varying vec2 u;uniform sampler2D t;void main(){float a=smoothstep(.03,.97,texture2D(t,vec2(u.x,.502+u.y*.496)).r);vec3 c=texture2D(t,vec2(u.x,.002+u.y*.496)).rgb;gl_FragColor=vec4(min(c,vec3(a)),a);}');
+  g.bindAttribLocation(P,0,'p');g.linkProgram(P);g.useProgram(P);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
+  g.bindTexture(g.TEXTURE_2D,g.createTexture());[g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T].forEach(function(w){g.texParameteri(g.TEXTURE_2D,w,g.CLAMP_TO_EDGE)});g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);
+  function draw(){if(!on)return;if(v.readyState>1){g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,v);g.drawArrays(g.TRIANGLES,0,3);box.classList.add('go')}requestAnimationFrame(draw)}
+  v.muted=true;v.playsInline=true;v.addEventListener('playing',function(){clearTimeout(late);draw()});v.addEventListener('ended',end);v.addEventListener('error',end);
+  v.addEventListener('timeupdate',function(){if(v.currentTime>1.75)end()});late=setTimeout(end,1500);
+  stop.forEach(function(e){addEventListener(e,end,{passive:true})});
+  box.appendChild(c);D.body.appendChild(box);v.src='video/op-'+k+'.mp4';var pl=v.play();pl&&pl.catch(end)})();
 })();
