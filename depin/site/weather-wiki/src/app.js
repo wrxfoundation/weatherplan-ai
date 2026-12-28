@@ -140,7 +140,7 @@ if(cal){var cset=tagMap($('.ctg .tg0'),function cpick(t){cset(t);var k=0;$$('sec
 /* 그림 위 유리 글판: 브라우저의 뒤 흐림(backdrop-filter)은 판이 화면 끝에 걸릴 때마다 다시 셈해 색이 튄다. 판 뒤의 그림을 한 번만 흐려 바탕으로 굳혀 둔다 */
 (function(){if(R.dataset.paper||!window.ResizeObserver)return;
   function box(im){var a=im.getBoundingClientRect(),w=im.naturalWidth,h=im.naturalHeight,k=Math.max(a.width/w,a.height/h),p=getComputedStyle(im).objectPosition.split(' ').map(function(v){return parseFloat(v)/100});return[a.left+(a.width-w*k)*p[0],a.top+(a.height-h*k)*p[1],w*k,h*k]}
-  function frost(p,im){if(!im.complete||!im.naturalWidth||!p.offsetWidth)return;var r=p.getBoundingClientRect(),b=box(im),q=14,m=2,w=Math.max(4,Math.round(r.width/q)),h=Math.max(3,Math.round(r.height/q)),c=D.createElement('canvas'),x=c.getContext('2d'),d=D.createElement('canvas'),y=d.getContext('2d'),fx=w/r.width,fy=h/r.height;
+  function frost(p,im){if(!im.complete||im.naturalWidth<8||!p.offsetWidth)return;var r=p.getBoundingClientRect(),b=box(im),q=14,m=2,w=Math.max(4,Math.round(r.width/q)),h=Math.max(3,Math.round(r.height/q)),c=D.createElement('canvas'),x=c.getContext('2d'),d=D.createElement('canvas'),y=d.getContext('2d'),fx=w/r.width,fy=h/r.height;
     c.width=w+m*2;c.height=h+m*2;d.width=w*4;d.height=h*4;x.imageSmoothingQuality=y.imageSmoothingQuality='high';
     try{x.drawImage(im,(b[0]-r.left)*fx+m,(b[1]-r.top)*fy+m,b[2]*fx,b[3]*fy);for(var i=0;i<3;i++){x.globalAlpha=.25;[[1,0],[-1,0],[0,1],[0,-1]].forEach(function(o){x.drawImage(c,o[0],o[1])})}
       y.drawImage(c,m,m,w,h,0,0,d.width,d.height);p.style.setProperty('--fr','url('+d.toDataURL('image/jpeg',.9)+')');p.classList.add('frz')}catch(e){}}
