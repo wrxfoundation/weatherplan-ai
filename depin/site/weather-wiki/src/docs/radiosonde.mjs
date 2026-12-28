@@ -5,7 +5,7 @@ export default {
   cat: 'record',
   genre: ['discovery', 'adventure'],
   tags: ['관측 기구', '고층 기상', '풍선', '전파'],
-  region: 'eu',
+  space: 'met', region: 'eu',
   place: '프랑스 트라프', geo: [48.77, 2.0],
   names: ['라디오존데', '레윈존데'],
   img: 'radiosonde', alt: '남색 하늘과 뭉게구름 사이로 떠오르는 흰 풍선. 주황색 낙하산과 코일이 든 나무 상자가 줄에 매달려 있고 아래로 들판이 보인다',

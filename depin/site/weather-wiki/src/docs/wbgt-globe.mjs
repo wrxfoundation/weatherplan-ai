@@ -5,7 +5,7 @@ export default {
   cat: 'record',
   genre: ['tragedy', 'discovery'],
   tags: ['관측 기구', '폭염', '열사병', '미국'],
-  region: 'na',
+  space: 'out', region: 'na',
   place: '미국 사우스캐롤라이나 패리스아일랜드', geo: [32.33, -80.69],
   names: ['흑구온도계', '습구흑구온도', '흑구온도'],
   img: 'wbgt-globe', alt: '모래땅에 세운 나무 삼각대에 검은 공 온도계와 물에 적신 온도계, 흰 가리개를 쓴 온도계가 걸려 있고, 뒤로 초록 깃발과 야자나무가 보인다',

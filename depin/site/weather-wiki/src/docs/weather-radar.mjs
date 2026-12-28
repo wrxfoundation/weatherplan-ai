@@ -5,7 +5,7 @@ export default {
   cat: 'record',
   genre: ['discovery', 'war'],
   tags: ['관측 기구', '레이더', '비', '제2차 세계대전'],
-  region: 'eu',
+  space: 'met', region: 'eu',
   place: '영국 스와니지', geo: [50.61, -1.96],
   names: ['기상 레이더', '기상레이더'],
   img: 'weather-radar', alt: '흰 절벽 위 나무 오두막 지붕에 접시 안테나가 바다를 보고 있고, 바다 위 큰 구름에서 비와 번개가 내린다',

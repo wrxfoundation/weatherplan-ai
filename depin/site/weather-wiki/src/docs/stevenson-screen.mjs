@@ -5,7 +5,7 @@ export default {
   cat: 'record',
   genre: ['discovery', 'people'],
   tags: ['관측 기구', '기온', '백엽상', '영국'],
-  region: 'eu',
+  space: 'met', region: 'eu',
   place: '영국 에든버러', geo: [55.95, -3.19],
   names: ['백엽상'],
   img: 'stevenson-screen', alt: '돌담이 있는 바닷가 풀밭에 선 하얀 나무 상자. 문이 열려 안에 온도계 두 개가 보이고, 먼바다 바위 위에 등대가 서 있다',

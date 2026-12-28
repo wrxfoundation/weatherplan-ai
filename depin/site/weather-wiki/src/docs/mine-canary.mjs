@@ -5,7 +5,7 @@ export default {
   cat: 'history',
   genre: ['discovery', 'people'],
   tags: ['관측 기구', '공기', '일산화탄소', '탄광'],
-  region: 'eu',
+  space: 'in', region: 'eu',
   place: '영국 웨일스 타일러스타운', geo: [51.64, -3.43],
   names: ['탄광의 카나리아'],
   img: 'mine-canary', alt: '갱도 입구의 나무 탁자 위, 산소통이 달린 쇠 새장 안에서 노란 카나리아가 노래하고 곁에 놋쇠 안전등과 양철 컵이 놓여 있다',
