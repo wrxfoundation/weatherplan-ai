@@ -149,10 +149,10 @@ if(cal){var cset=tagMap($('.ctg .tg0'),function cpick(t){cset(t);var k=0;$$('sec
 function mini(x,k){var a=el('article','it'),p=el('span','pic'),g=el('img'),t=el('h3'),u=el('a','',x.t),kk=el('div','k');g.src=x.i+'-800.webp';g.alt=x.a;g.width=1600;g.height=1200;g.loading='lazy';g.decoding='async';p.appendChild(g);u.href=x.h;t.appendChild(u);a.appendChild(p);var ks=el('span'),kp=k.split(' · ');if(kp[1]){ks.appendChild(el('span','g0',kp[0]));ks.appendChild(D.createTextNode(' · '+kp.slice(1).join(' · ')))}else ks.textContent=k;kk.appendChild(ks);kk.appendChild(D.createTextNode(' '));kk.appendChild(el('span','',x.m+'분 읽기'));a.appendChild(kk);a.appendChild(t);a.appendChild(el('p','',x.k));return a}
 
 /* 골라 보기: 넷을 무작위로. 바로 위의 「처음 오셨다면」과 방금 나온 것은 뺀다 */
-(function(){var s=$('.pick');if(!s)return;var g=$('[data-p=any]',s),nw=$('[data-p=new]',s),ag=$('[data-again]',s),seen=$$('#stories .it').map(function(e){return e.dataset.s}),last=[];
-  function deal(){var l=W.items.filter(function(x){return seen.indexOf(x.s)<0&&last.indexOf(x.s)<0});last=[];g.textContent='';while(last.length<4&&l.length){var x=l.splice(Math.floor(Math.random()*l.length),1)[0];last.push(x.s);g.appendChild(mini(x,W.genres[x.e[0]]+' · '+W.regs[x.r]))}}
+(function(){var s=$('.pick');if(!s)return;var g=$('[data-p=any]',s),nw=$('[data-p=new]',s),ag=$('[data-again]',s),seen=$$('#stories .it').map(function(e){return e.dataset.s}),last=[],odd=false;
+  function deal(){var l=W.items.filter(function(x){return(odd?x.g.indexOf('황당한 실화')>=0:seen.indexOf(x.s)<0)&&last.indexOf(x.s)<0});last=[];g.textContent='';while(last.length<4&&l.length){var x=l.splice(Math.floor(Math.random()*l.length),1)[0];last.push(x.s);g.appendChild(mini(x,W.genres[x.e[0]]+' · '+W.regs[x.r]))}}
   ag.hidden=false;ag.addEventListener('click',deal);deal();
-  $$('.view button',s).forEach(function(b){b.addEventListener('click',function(){var n=b.value==='new';$$('.view button',s).forEach(function(q){q.setAttribute('aria-pressed',q===b)});g.hidden=n;nw.hidden=!n;ag.hidden=n})})})();
+  $$('.view button',s).forEach(function(b){b.addEventListener('click',function(){var n=b.value==='new',o=b.value==='odd',ch=!n&&o!==odd;$$('.view button',s).forEach(function(q){q.setAttribute('aria-pressed',q===b)});g.hidden=n;nw.hidden=!n;ag.hidden=n;if(ch){odd=o;deal()}})})})();
 
 /* 연도로 찾기: 막대를 누르면 그 시기의 글을 넷까지 편다. 처음에는 글이 가장 많은 때 */
 (function(){var yo=$('.yo');if(!yo)return;var bs=$$('.yb'),gd=$('.grid',yo),h=$('h3',yo),more=$('.yh a',yo);
