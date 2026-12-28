@@ -7,6 +7,7 @@ import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} fro
 import {load,lint,autoList} from './check.mjs';import {render,esc,barRows} from './src/markup.mjs';
 import {CATS,CATNOTE,GENRES,GENRENOTE,WORKS,WORKOF,REGIONS,CHECKED} from './src/meta.mjs';import {WORLD,KOREA,STARTERS,SPARE,TRY,HEROES,FIRST} from './src/home.mjs';
 import {project,projectKr,inKr,W as MW,H as MH,KW,KH,KRW,KWW,KR} from './src/geo.mjs';import {theater} from './src/scenes.mjs';
+import {industry} from './src/industry.mjs';
 import {gear,panel,bars} from './src/ease.mjs';import {MEMS,MCITY} from './src/memories.mjs';import {tagmap} from './src/tagmap.mjs';import {game} from './src/game.mjs';import {toMd,llms,overview,cite} from './src/open.mjs';
 const HERE=path.dirname(fileURLToPath(import.meta.url)),S=path.join(HERE,'src'),HTML=process.argv.includes('--html'),DRAFT=process.argv.includes('--draft'),OUT=path.join(HERE,HTML?'preview':'www');
 export const CONFIG={site:'https://weatherwiki.vercel.app',contact:''}; // contact: 정정 요청 받을 주소. 비우면 화면에 나오지 않는다
@@ -274,6 +275,7 @@ pages.memory=page({here:'memory',url:'memory',no:1,title:'날씨의 기억 | 날
 <section class="mgd"><h2>글쓰기 가이드</h2><ul><li>이름, 전화번호, 집 주소처럼 누구인지 알 수 있는 것은 적지 마세요.</li><li>욕설, 차별, 특정한 사람이나 집단을 깎아내리는 말은 쓰지 마세요.</li><li>지도에서 고른 자리는 0.1도(약 10km) 단위로 줄여 남깁니다.</li></ul></section></div>
 <section class="mal"><h2>지도에 있는 기억</h2><div id="mml"></div></section></div></div>`})}
 const GAME=game({L,ico,esc,docs});pages.game=page(GAME);
+pages.industry=page(industry({L,ico,esc,docs,has:f=>fs.existsSync(path.join(S,f))}));
 pages.about=page({url:'about',here:'about',title:'만드는 방법 | 날씨위키',og:'world-og.jpg',desc:'날씨위키의 글과 그림을 만드는 방법, 출처를 다루는 원칙입니다.',
  body:`<div class="wrap"><div class="doc tx"><h1>만드는 방법</h1>
 <p>날씨위키는 세계의 날씨를 이야기로 풀어 쓴 백과사전입니다. 문서마다 목차와 각주를 달고, 확인한 날을 적습니다.</p>
@@ -293,6 +295,7 @@ for(const f of fs.readdirSync(path.join(S,'img')))if(use.has(f.replace(/(-(1600|
 // 보기 설정(ease)과 휴대폰 읽기(read-m)는 따로 받지 않게 style.css 와 app.js 뒤에 이어 붙인다
 for(const[f,...g]of[['style.css','ease.css','read-m.css'],['app.js','ease.js']])fs.writeFileSync(path.join(OUT,f),[f,...g].map(x=>fs.readFileSync(path.join(S,x),'utf8')).join('\n'));
 for(const f of['my.js','play.js','rec.js','memory.js','game.js','game.css','icon.svg'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));
+for(const f of['industry.js','industry.css','img/industry-1600.webp','img/industry-800.webp','img/industry-og.jpg'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));
 // 재난 체험: 폴더째 복사하고, 주소 끝에 / 가 없어도 열리게 base 만 맞춘다
 fs.cpSync(path.join(S,'sim'),path.join(OUT,'sim'),{recursive:true});
 {const f=path.join(OUT,'sim/index.html');let h=fs.readFileSync(f,'utf8');const n=h.length;h=HTML?h.replace("docs:'../'","docs:'../',ext:'.html'").replace('class="logo" href="../"','class="logo" href="../index.html"'):h.replace('<base href="./">','<base href="/sim/">');if(h.length===n)fail('sim/index.html 의 이음 자리가 바뀌었다');fs.writeFileSync(f,h)}
@@ -312,7 +315,7 @@ for(const f of['pretendard','hahmlet'])for(const b of fs.readFileSync(path.join(
 fs.writeFileSync(path.join(OUT,'fonts.css'),css);if(HTML)fs.writeFileSync(path.join(OUT,'fonts-h.css'),cssH);
 for(const f of['pretendard','hahmlet'])fs.copyFileSync(path.join(S,'fonts',f,'LICENSE.txt'),path.join(OUT,'fonts',`LICENSE-${f}.txt`));
 if(!HTML){
- fs.writeFileSync(path.join(OUT,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['','topics','records','docs','calendar','my','game','sim','numbers',...ALL.map(d=>d.slug),'about'].map(u=>`<url><loc>${site}/${u}</loc><lastmod>${docs.get(u)?.checked||CHECKED}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+ fs.writeFileSync(path.join(OUT,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['','topics','records','docs','calendar','my','game','sim','industry','numbers',...ALL.map(d=>d.slug),'about'].map(u=>`<url><loc>${site}/${u}</loc><lastmod>${docs.get(u)?.checked||CHECKED}</lastmod></url>`).join('\n')}\n</urlset>\n`);
  fs.writeFileSync(path.join(OUT,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
  // AI와 프로그램이 가져가는 판
  const O={docs,site,cats:CATS,regions:REGIONS,genres:GENRES},md=ALL.map(d=>[d.slug,toMd(d,O)]);for(const[k,t]of md)fs.writeFileSync(path.join(OUT,k+'.md'),t);
