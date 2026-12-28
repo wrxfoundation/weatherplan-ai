@@ -14,6 +14,7 @@ import {gear,panel,bars} from './src/ease.mjs';import {MEMS,MCITY} from './src/m
 import {SPACES,SPACEICO,spaceOf,spaceCheck} from './src/space.mjs';import {indoorPage} from './src/indoor.mjs';
 import {laws} from './src/laws.mjs';
 import {money} from './src/money.mjs';
+import {instruments} from './src/instruments.mjs';
 const HERE=path.dirname(fileURLToPath(import.meta.url)),S=path.join(HERE,'src'),HTML=process.argv.includes('--html'),DRAFT=process.argv.includes('--draft'),OUT=path.join(HERE,HTML?'preview':'www');
 export const CONFIG={site:'https://weatherwiki.vercel.app',contact:'',verify:{google:'',naver:''}}; // contact: 정정 요청 받을 주소. verify: 검색 도구가 주는 소유 확인 값. 비우면 나오지 않는다
 const {site,contact}=CONFIG,L=s=>HTML?s+'.html':s,HOME=HTML?'index.html':'./';
@@ -304,6 +305,7 @@ const TY=tybirth({L,esc,docs,LAND:land});pages['birthday-typhoon']=page(TY);page
 pages.industry=page(industry({L,ico,esc,docs,card,has:f=>fs.existsSync(path.join(S,f))}));
 pages.laws=page(laws({L,ico,esc,docs}));
 pages.money=page(money({L,ico,esc,docs,has:f=>fs.existsSync(path.join(S,f))}));
+pages.instruments=page(instruments({L,ico,esc,docs,has:f=>fs.existsSync(path.join(S,f))}));
 pages.ask=page(ask({L,esc,docs,pic,fail,site,css:fs.readFileSync(path.join(S,'ask.css'),'utf8').replace(/\/\*.*?\*\/\n?/g,'').trim()}));if(!HTML)pages['404']=page(lost({L,cards:ALL.filter(d=>STARTERS.includes(d.slug)).slice(0,3).map(card).join('')})).replace('<head>','<head>\n<base href="/">').replace('<a class="skip" href="#main">본문으로 가기</a>\n','');
 pages.about=page({url:'about',here:'about',title:'만드는 방법 | 날씨위키',og:'world-og.jpg',desc:'날씨위키가 출처를 고르고 확인하는 원칙, 글과 상상도를 만드는 방법, 인용하는 법과 방문 수를 세는 방식을 적었습니다.',
  body:`<div class="wrap"><div class="doc tx"><h1>만드는 방법</h1>
@@ -332,6 +334,7 @@ for(const f of['industry.js','industry.css','img/industry-1600.webp','img/indust
 fs.appendFileSync(path.join(OUT,'style.css'),fs.readFileSync(path.join(S,'indoor.css'),'utf8'));
 for(const f of['laws.js','laws.css'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));
 for(const f of['money.js','money.css','img/money-1600.webp','img/money-800.webp','img/money-og.jpg'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));
+for(const f of['instruments.js','instruments.css','img/instruments-1600.webp','img/instruments-800.webp','img/instruments-og.jpg'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));
 // 재난 체험: 폴더째 복사하고, 주소 끝에 / 가 없어도 열리게 base 만 맞춘다
 fs.cpSync(path.join(S,'sim'),path.join(OUT,'sim'),{recursive:true});
 {const f=path.join(OUT,'sim/index.html');let h=fs.readFileSync(f,'utf8');const n=h.length;h=HTML?h.replace("docs:'../'","docs:'../',ext:'.html'").replace('class="logo" href="../"','class="logo" href="../index.html"'):h.replace('<base href="./">','<base href="/sim/">').replace('</head>',`<link rel="canonical" href="${site}/sim"><meta name="robots" content="max-image-preview:large"><meta property="og:type" content="website"><meta property="og:site_name" content="${NAME}"><meta property="og:title" content="재난 체험 | ${NAME}"><meta property="og:description" content="바닷가 도시에 태풍, 쓰나미, 산불 같은 날씨 재난을 일으켜 봅니다."><meta property="og:url" content="${site}/sim"><meta property="og:image" content="${site}/img/sim-og.jpg"><meta name="twitter:card" content="summary_large_image">\n<script type="application/ld+json">${json(graph({url:'sim',title:'재난 체험',desc:h.match(/name="description" content="([^"]*)/)[1],og:'sim-og.jpg',site,checked:NEWEST}))}</script>\n${COUNT}</head>`);if(h.length===n)fail('sim/index.html 의 이음 자리가 바뀌었다');fs.writeFileSync(f,h)}
