@@ -258,6 +258,7 @@ figure.fg{border:1px solid var(--line);background:var(--card);border-radius:var(
 .fg .cd{fill:var(--card);stroke:var(--ink-3);stroke-width:1.5}.fg .dk{fill:color-mix(in srgb,var(--ink-3) 34%,var(--card))}
 .fg .dots{fill:none;stroke:var(--ink-3);stroke-width:5}.fg .ring{fill:var(--card);stroke:var(--cold);stroke-width:2}.fg .dust{fill:color-mix(in srgb,#9a6b3c 60%,var(--card))}.fg .wall{fill:var(--ink-2)}
 .fg .ts{fill:color-mix(in srgb,var(--ink-3) 32%,var(--card))}.fg .ts2{fill:var(--cold)}
+.fg .gb-cold{--b:var(--cold)}.fg .gb-warm{--b:var(--warm)}.fg .gb-pale{--b:color-mix(in srgb,var(--cold) 52%,var(--ink-3))}.fg stop{stop-color:var(--b)}.fg .gb-pale stop{stop-color:color-mix(in srgb,var(--b) 66%,var(--card))}.fg .gt{fill:none;stroke:var(--b);stroke-width:2;stroke-linecap:butt}
 .gy{transform-box:fill-box;transform-origin:50% 100%}.wipe{transform-box:fill-box;transform-origin:0 50%}.wipe.r{transform-origin:100% 50%}
 
 /* ── 장르 책장 ── */
