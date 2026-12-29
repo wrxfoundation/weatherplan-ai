@@ -62,7 +62,7 @@ export function liveElder(e, state) {
     onboarded: !!ob,
     // 테스트 가구에는 워치 · 센서가 없다 — 예시 기기의 '정상 수신 · 착용 중'과 건강 수치를 실제처럼 보이면 안 된다
     watch: NO_DEVICE_WATCH,
-    devices: { watch: { model: "워치 없음 — 베타는 휴대폰 앱으로 테스트", id: "—", feed: "none", at: "—", battery: "—", worn: "—", threshold: "기본값 적용" }, sensors: [] },
+    devices: { watch: { model: "실시간 워치 없음 — 휴대폰 앱 사용", id: "—", feed: "none", at: "—", battery: "—", worn: "—", threshold: "기본값 적용" }, sensors: [] },
     trend: [],
     appliedName: ob?.elderName && ob.elderName !== e.name ? ob.elderName : null,
     requests: liveRequests(state),

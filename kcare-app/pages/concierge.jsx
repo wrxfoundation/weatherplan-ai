@@ -68,12 +68,14 @@ import { josa } from "../lib/tracks";
 import { eventsFor, useAppState, visitLock } from "../lib/state";
 import { useToast } from "../components/ds";
 import { HomeTextCards, MeetForm, ModePicker, ReportPreview, SendRow } from "../components/ConciergeReport";
-import { ApptCard, AsksCard, BriefingCard, ClientHead, ClientList, HealthCard, PrefCard, SharedScheduleCard, clientSub } from "../components/ClientDetail";
+import { ApptCard, AsksCard, BandCard, BriefingCard, ClientHead, ClientList, HealthCard, PrefCard, SharedScheduleCard, clientSub } from "../components/ClientDetail";
 import { askLines, asksOf, isOpenAsk } from "../lib/elder-asks";
 import { partnerHospitals } from "../lib/hospitals";
 import { ReqNowCard } from "../components/ReqNowCard";
 import { videoConsentOf } from "../lib/consent";
 import { useAuth } from "../lib/auth";
+import { bandWeek } from "../lib/health";
+import { useHealth } from "../lib/health-client";
 import { healthOf, supplementSlotNote } from "../lib/meds";
 import { HealthEditor } from "../components/HealthInfo";
 import Splash from "../components/Splash";
@@ -113,6 +115,7 @@ function ConciergePage() {
   const { state, dispatch } = useAppState();
   const authUser = useAuth().user;
   const live = !!authUser?.household; // 테스트 계정 — 가구 기록에 실제로 남는다
+  const bandHealth = useHealth(); // 지금 보는 가족의 밴드 기록 — 고객 상세 · 미팅 리포트 몸 신호 (2026-12-29)
   const [tab, setTab] = useState("today");
   // 탭을 바꾸면 맨 위부터 — 전에는 앞 탭의 스크롤 위치에 머물러 새 탭의 중간이 보였다 (2026-10-19 점검 C-14).
   // 이 화면은 본문이 아니라 문서 전체가 스크롤된다
@@ -516,10 +519,11 @@ function ConciergePage() {
     .sort((a, b) => a.at - b.at);
   const sharedCancelled = (state.eventsRemoved || []).filter((x) => x.removed?.mode === "cancel" && x.removed.at > Date.now() - 14 * 86400000).slice(0, 5);
   // 미팅 리포트 · 발행 전 미리보기 — 지금 가구 기록 그대로 (설계서 v3 §3-4 · 3-5).
-  // 센서 · 워치 예시 값은 데모 화면에서만 — 테스트 가구 · 센터는 기기 기록이 아직 연결되지 않았다 (값을 지어 넣지 않는다)
+  // 센서 · 워치 예시 값은 데모 화면에서만 — 로그인한 가구는 연결한 밴드의 실제 기록만 (값을 지어 넣지 않는다)
   const demoSensors = !live && !center ? MEET_DEMO : null;
   const gpsAt = (v.audit || []).find((e) => e.kind === "gps")?.at || Number(state.visitPlan?.gpsAt) || null;
   const meetSpan = meetPeriod(gpsAt, (state.reports || [])[0]?.at);
+  const meetBand = bandWeek(bandHealth, (state.reports || [])[0]?.at || gpsAt);
   const reportView = preview ? visitReportOf(state, { demo: !!demoSensors }) : null;
   const nextVisitAt = preview
     ? eventsFor(state.events, "elder")
@@ -1202,6 +1206,8 @@ function ConciergePage() {
                         />
                       }
                     />
+                    {/* 이 가족 어르신의 상세에만 — 예시 고객에게 다른 분의 건강 기록이 붙으면 안 된다 */}
+                    {clientOpen.name === myElder && <BandCard health={bandHealth} />}
                     <ApptCard appts={clientAppts} />
                     {/* '나갈 일' 표시는 일정 달력과 같은 기준(안심방문 · 동행) — 데모 씨앗 일정도 여기서는 같은 기준으로 단다 */}
                     <SharedScheduleCard events={sharedEvents} cancelled={sharedCancelled} isWork={workKind} />
@@ -1767,7 +1773,7 @@ function ConciergePage() {
                   {/* 보호자께 부탁드려요 · 어르신께 남길 말 · 내부 메모 (자택 · 요양병원) / 미팅 양식 (설계서 v3 §3-3 · 3-4) */}
                   <div className="mt-3.5 flex flex-col gap-3">
                     {meetMode ? (
-                      <MeetForm visit={v} dispatch={dispatch} lock={lock} sensors={demoSensors} period={meetSpan} />
+                      <MeetForm visit={v} dispatch={dispatch} lock={lock} sensors={demoSensors} period={meetSpan} band={meetBand} />
                     ) : (
                       <HomeTextCards visit={v} dispatch={dispatch} lock={lock} />
                     )}
@@ -2932,6 +2938,7 @@ function ConciergePage() {
               <ReportPreview
                 r={reportView}
                 period={meetSpan}
+                band={meetBand}
                 headline={headlineFor(careLoc, elderNameOf(state.onboarding))}
                 stage={sendStage}
                 returned={!!returned}

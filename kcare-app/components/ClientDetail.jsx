@@ -7,6 +7,7 @@ import { AudChips } from "./ReportParts";
 import { askDoneText, isOpenAsk } from "../lib/elder-asks";
 import { EVENT_SHORT } from "../lib/mock";
 import { eventOwner } from "../lib/event-rights";
+import { LINK_STATUS, atText, clock, daySeries, vitals24 } from "../lib/health";
 
 const LOC_CHIP = { 자택: { bg: "#EEEDEA", fg: "#5E5A52" }, 요양병원: { bg: "#E8EBF7", fg: "#33468E" } };
 const KST = 9 * 3600 * 1000;
@@ -198,6 +199,52 @@ export function BriefingCard({ confirmed, unconfirmed, empty }) {
 }
 
 // 3. 건강 정보 — 질환 칩 · 복용약(아침 · 점심 · 저녁 · 자기 전) · 수정 기록 줄. 고치면 어르신 복약 · 보호자 · 관제가 같은 값을 본다
+// 밴드 기록 — 방문 때 참고 (2026-12-29). 어르신이 동의한 안내문에 담당 컨시어지도 본다고 적혀 있는데 볼 자리가 없었다.
+// 읽기만 한다. 이상 여부를 판정하지 않고, 어르신이 연결을 끊으면 이 카드도 사라진다. 연결한 분이 없으면 그리지 않는다
+export function BandCard({ health }) {
+  if (health.failed && !health.elders.length)
+    return (
+      <Card className="p-[18px]">
+        <Head title="밴드 기록" aud={["sen", "gua"]} />
+        <p className="m-0 mt-2 text-[13px] text-muted">밴드 기록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>
+      </Card>
+    );
+  if (!health.elders.length) return null;
+  return (
+    <Card className="p-[18px]">
+      <Head title="밴드 기록" aud={["sen", "gua"]} />
+      {health.elders.map((e) => {
+        const [y, t] = daySeries(e.days, 2);
+        const v = vitals24(e.hours);
+        const steps = (d) => (d.steps === null ? "없음" : d.steps.toLocaleString("ko-KR"));
+        const rows = [
+          ["걸음", `오늘 ${steps(t)} · 어제 ${steps(y)}`],
+          ["어젯밤 수면", t.row?.sleep_min ? `${t.sleep}시간 · ${clock(t.row.sleep_start)}–${clock(t.row.sleep_end)}` : "기록 없음"],
+          ["심박 (24시간)", v.hr ? `평균 ${v.hr.avg} · ${v.hr.min}–${v.hr.max}` : "기록 없음"],
+          ["산소포화도 (24시간)", v.o2 ? `평균 ${v.o2.avg}% · 최저 ${v.o2.min}%` : "기록 없음"],
+        ];
+        return (
+          <div key={e.elderId} className="mt-3">
+            {health.elders.length > 1 && <b className="block text-[13.5px] text-navy">{e.name || "어르신"} 님</b>}
+            <div className="divide-y divide-[#EFEDE8] border-y border-[#EFEDE8]">
+              {rows.map(([k, val]) => (
+                <div key={k} className="flex items-baseline justify-between gap-3 py-2 text-[13.5px]">
+                  <span className="flex-none text-muted">{k}</span>
+                  <b className="font-num text-right text-ink">{val}</b>
+                </div>
+              ))}
+            </div>
+            <p className="m-0 mt-2 text-[12px] leading-[1.6] text-muted">
+              {e.link.status !== "ok" ? `${LINK_STATUS[e.link.status]?.label || "연결 확인 필요"} — 어르신 휴대폰의 K-CARE 앱 › 마이 › 밴드 연결을 봐 주세요. ` : ""}
+              마지막 측정 {atText(e.link.lastDataAt)} · 실시간이 아니에요. 진단에 쓰지 않아요.
+            </p>
+          </div>
+        );
+      })}
+    </Card>
+  );
+}
+
 export function HealthCard({ health, editing, onEdit, editor }) {
   return (
     <Card className="p-[18px]">

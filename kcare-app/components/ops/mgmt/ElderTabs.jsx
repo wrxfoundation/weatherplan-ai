@@ -195,12 +195,13 @@ export default function ElderTabs({ e, tab, onChange }) {
         <div>
           {/* 이 가족이 연결한 밴드의 실제 기록 (2026-12-22) — 예시 어르신에게는 붙이지 않는다 */}
           {(e.live || centerNow()) && <OpsBand />}
-          <Sec title="워치" right={<FeedPill feed={w.feed} />}>
+          {/* 실제 가구에는 관제가 등록한 실시간 워치가 없다 — 바로 위 밴드 기록과 '워치 없음'이 같이 보이던 것을 뺐다 (2026-12-29) */}
+          {!(e.live || centerNow()) && <Sec title="워치" right={<FeedPill feed={w.feed} />}>
             <KV k="기기" v={`${w.model} · ${w.id}`} />
             <KV k="마지막 수신" v={<Stamp at={w.at} />} />
             <KV k="배터리 · 착용" v={`${w.battery} · ${w.worn}`} />
             <KV k="경보 임계값" v={w.threshold} tone={w.threshold.startsWith("개별") ? "info" : undefined} />
-          </Sec>
+          </Sec>}
           <Sec title="센서">
             <Table
               dense
@@ -224,7 +225,7 @@ export default function ElderTabs({ e, tab, onChange }) {
               cols={[{ k: "m", label: "항목" }, { k: "v", label: RANGES[range], render: (r) => <span className="font-num font-bold text-navy">{r.vals[range]}</span> }, { k: "s", label: "수신", render: () => <Stamp at={e.devices.watch.at} /> }]}
               rows={e.trend.map((t) => ({ m: t[0], vals: t.slice(1) }))}
               rowKey={(r) => r.m}
-              empty="워치 · 센서 수신이 없어 건강 변화 기록이 없습니다."
+              empty={e.live || centerNow() ? "실시간 워치 · 센서가 없습니다. 연결한 밴드의 걸음 · 수면 · 심박은 워치·센서 탭에서 봅니다." : "워치 · 센서 수신이 없어 건강 변화 기록이 없습니다."}
             />
           </div>
           <div className="mt-2"><Note>변화 그래프 연동 대기 — 최근 1시간 · 오늘 · 최근 7일 · 최근 30일 단위. 값은 참고자료이며 의료진의 진단을 대신하지 않습니다.</Note></div>

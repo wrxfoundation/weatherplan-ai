@@ -10,6 +10,9 @@ import { SERVICE_MENU } from "../../../lib/requests";
 import { VISIT_STATE, VISIT_STEPS, requiredFor, visitPill, stampNow } from "../../../lib/ops-mgmt";
 import { LIVE_TAG } from "../../../lib/live-household";
 import { MEET_PLACE, meetLevel, visitText } from "../../../lib/checkup";
+import { bandWeek, bandWeekText } from "../../../lib/health";
+import { useHealth } from "../../../lib/health-client";
+import { useAppState } from "../../../lib/state";
 
 const AXIS_TONE = { green: "ok", gold: "gold", navy: "navy" };
 const REVIEW_TONE = { "검수 완료": "ok", "검수 대기": "warn", "수행 중": "info" };
@@ -45,6 +48,9 @@ function LiveTexts({ v, meet }) {
 
 // 미팅 리포트 검수 — 21가지 점검 대신 대화 기록 · 생활 반응 · 몸 신호 · 종합
 function MeetReview({ v }) {
+  // 보호자 리포트와 같은 기간 · 같은 값 — 검수하는 사람도 무엇이 나가는지 봐야 한다. 실제 줄에만 (예시 방문에 이 가족 값을 붙이지 않는다)
+  const { state } = useAppState();
+  const band = bandWeek(useHealth({ on: !!v.live }), (state.reports || [])[0]?.at);
   const t = (k) => visitText(v, k);
   const box = "rounded-xl bg-navy/[.04] p-3";
   const line = (label, text) =>
@@ -82,7 +88,15 @@ function MeetReview({ v }) {
         </div>
         <div className={box}>
           <div className="text-[13px] font-bold text-navy">몸 신호</div>
-          <div className="mt-1.5 text-[12px] text-muted">갤럭시핏 · 자동 — 착용 기록이 아직 연결되지 않았습니다.</div>
+          <div className="mt-1.5 text-[12px] text-muted">밴드 · 자동 — {bandWeekText(band)}</div>
+          {band?.people.map((p) =>
+            p.days.map((d) => (
+              <div key={p.id + d.day} className="mt-1 flex flex-wrap justify-between gap-x-2 text-[12px]">
+                <span className="text-muted">{band.people.length > 1 ? `${p.name} · ` : ""}{d.md} {d.label}</span>
+                <span className="whitespace-nowrap font-num text-ink">{d.sleep === null ? "수면 없음" : `${d.sleep}시간`} · {d.steps === null ? "걸음 없음" : `${d.steps.toLocaleString("ko-KR")}걸음`}</span>
+              </div>
+            ))
+          )}
           {line("컨시어지가 챙길 것", t("care"))}
         </div>
       </div>

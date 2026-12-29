@@ -7,7 +7,9 @@ import { Clay, Line } from "../../components/clay";
 import { Card, EvenGrid, TONE } from "../../components/ds";
 import { RESULT_TONE, STATE_ORDER, VISIT_REPORT, meetPeriod } from "../../lib/visit-report";
 import { MEET_PLACE } from "../../lib/checkup";
-import { BodyBody, LifeBody, textLines, wornDays } from "../../components/ReportParts";
+import { BodyBody, LifeBody, bodyChip, bodySource, textLines, wornDays } from "../../components/ReportParts";
+import { bandWeek } from "../../lib/health";
+import { useHealth } from "../../lib/health-client";
 import { STAGE_LABEL, sentReportState, visitReportOf } from "../../lib/live-household";
 import { FIT3_INFO } from "../../lib/mock";
 import { fitMonth } from "../../lib/demo-health";
@@ -83,6 +85,7 @@ function Bullets({ text }) {
 function MeetReport({ r }) {
   const m = r.meet || {};
   const p = meetPeriod(r.visitedTs, r.reportTs);
+  const band = bandWeek(useHealth({ on: !m.sensors }), r.reportTs || r.visitedTs); // 몸 신호 — 연결한 밴드의 실제 기록 (2026-12-29)
   const head = (title, right) => (
     <div className="flex items-center gap-2.5 border-b-2 pb-2" style={{ borderColor: "#1B2340" }}>
       <h2 className="m-0 flex-1 text-[19px] font-extrabold">{title}</h2>
@@ -118,7 +121,7 @@ function MeetReport({ r }) {
           <StateChip state={m.talk} label="만나서 나눈 이야기" />
           {m.sensors && <StateChip state={m.life} label="생활 반응" />}
           <span className="inline-flex items-center rounded-full px-2.5 py-1 text-[13px] font-extrabold" style={{ background: "#EEEDEA", color: "#5E5A52" }}>
-            몸 신호 · {m.sensors ? `7일 중 ${wornDays(m.sensors)}일 착용` : "기록 연결 전"}
+            몸 신호 · {bodyChip(m.sensors, band)}
           </span>
         </div>
       </Card>
@@ -164,9 +167,9 @@ function MeetReport({ r }) {
           ) : null
         )}
         <div className="text-[13px]" style={{ color: "#5E6270" }}>
-          갤럭시핏 · 착용하신 날만 기록됩니다
+          {bodySource(m.sensors)}
         </div>
-        <BodyBody sensors={m.sensors} />
+        <BodyBody sensors={m.sensors} band={band} />
         {m.care && (
           <div className="mt-1 flex flex-col gap-0.5 rounded-[16px] px-3.5 py-2.5 text-[15px] leading-[1.55]" style={{ background: "#F3F1EC" }}>
             <SubLabel>컨시어지가 챙길 것</SubLabel>
@@ -178,7 +181,7 @@ function MeetReport({ r }) {
       <AskBlock text={r.ask} d="240ms" />
       <PdfButton />
       <p className="px-1 text-[13px] leading-[1.6]" style={{ color: "#5E6270" }}>
-        집 안 21가지 점검 없이 · 만남 · 센서 · 갤럭시핏 기록으로 만든 리포트입니다 · 컨시어지 기록 → 관제 검수 → 보호자 발송 · 관찰 기록이며 진단 · 판단이 아닙니다
+        집 안 21가지 점검 없이 · 만남 · 센서 · 밴드 기록으로 만든 리포트입니다 · 컨시어지 기록 → 관제 검수 → 보호자 발송 · 관찰 기록이며 진단 · 판단이 아닙니다
       </p>
     </>
   );

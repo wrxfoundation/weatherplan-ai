@@ -165,7 +165,7 @@ function liveCustomerBase(name, onboarding, health) {
 // 테스트 가구(김순자)의 건강 신호 — 워치 · 센서가 없다. 예시 심박 132 · 위치 '대치동 자택 (실시간)'을 SOS 센터와
 // 119 신고 정보에 그대로 쓰면 지어낸 값이 신고된다 (2026-10-02 QA "SOS 위치 불일치"). 받지 않는다고 적고,
 // 위치는 가입 상담 주소를 '자택으로 추정'으로만 쓴다.
-const NONE = { v: "수신 안 함 (베타)", agoSec: null, feed: "none" };
+const NONE = { v: "실시간 수신 안 함", agoSec: null, feed: "none" };
 export function liveHealth(name, onboarding, live) {
   if (!live || name !== LIVE_ELDER) return getHealth(name);
   const address = String(onboarding?.address || "").trim();
@@ -173,7 +173,7 @@ export function liveHealth(name, onboarding, live) {
     hr: { ...NONE, unit: "" }, restHr: { ...NONE, unit: "" }, spo2: { ...NONE, unit: "" }, stress: NONE, activity: NONE, steps: NONE, sleep: NONE,
     fall: NONE, sosBtn: { v: "어르신 앱 SOS 버튼", agoSec: null, feed: "none" },
     location: { v: address ? `자택으로 추정 — ${address} (위치 수신 안 함 · 베타)` : "위치 수신 안 함 (베타) — 자택 주소는 가입 상담 전", agoSec: null, feed: "none" },
-    worn: NONE, battery: NONE, comm: { v: "워치 없음 — 휴대폰 앱만", agoSec: null, feed: "none" }, lastRx: { agoSec: null, feed: "none" },
+    worn: NONE, battery: NONE, comm: { v: "실시간 신호 없음 — 휴대폰 앱만", agoSec: null, feed: "none" }, lastRx: { agoSec: null, feed: "none" },
     base: { hr: null, spo2: null, steps: null },
     noDevice: true,
   };

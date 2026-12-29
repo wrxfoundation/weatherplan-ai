@@ -1,28 +1,34 @@
 // 밴드 건강 기록 — 화면 쪽 (2026-12-22). 서버는 pages/api/health/*, 규칙은 lib/health.js.
 // 표를 아직 만들지 않았거나(ready: false) 연결한 어르신이 없으면 elders 가 비고, 화면은 예전처럼 '연결하지 않았어요'를 보인다.
-import { useCallback, useEffect, useState } from "react";
-import { withFamily } from "./scope";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { currentHousehold, withFamily } from "./scope";
 import { useAuth } from "./auth";
 
+const EMPTY = { ready: false, elders: [], askedAt: null, failed: false };
 const AGAIN_MS = 5 * 60e3; // 켜 둔 화면(관제)이 다시 읽는 간격 — 앱은 15분마다 올린다
 
 export function useHealth({ on = true } = {}) {
   const user = useAuth().user;
   const live = !!user?.household && on;
-  // seen — 지금 조건(live)으로 한 번이라도 읽었는지. 로그인 확인이 늦게 끝날 때 '연결 안 함'이 잠깐 비치지 않게
-  const [s, setS] = useState({ seen: null, ready: false, elders: [], askedAt: null, failed: false });
+  // seen — 지금 조건(보는 가족)으로 한 번이라도 읽었는지. 로그인 확인이 늦게 끝날 때 '연결 안 함'이 잠깐 비치지 않게,
+  // 그리고 관제 · 컨시어지가 가족을 바꿨을 때 앞 가족의 건강 기록이 남아 보이지 않게 (2026-12-29)
+  const key = live ? `on:${currentHousehold() || ""}` : "off";
+  const now = useRef(key);
+  now.current = key;
+  const [s, setS] = useState({ seen: null, ...EMPTY });
   const load = useCallback(async () => {
-    if (!live) return setS({ seen: live, ready: false, elders: [], askedAt: null, failed: false });
+    if (key === "off") return setS({ seen: key, ...EMPTY });
     try {
       const r = await fetch(withFamily("/api/health"), { cache: "no-store" });
       const j = await r.json().catch(() => ({}));
+      if (now.current !== key) return undefined; // 읽는 사이 다른 가족으로 바꿨다
       // 못 읽은 것을 '연결 안 함'으로 보이면 안 된다 — 이미 받은 값은 두고 실패만 적는다
-      setS((p) => (r.ok ? { seen: live, ready: !!j.ready, elders: Array.isArray(j.elders) ? j.elders : [], askedAt: j.askedAt || null, failed: false } : { ...p, seen: live, failed: true }));
+      setS((p) => (r.ok ? { seen: key, ready: !!j.ready, elders: Array.isArray(j.elders) ? j.elders : [], askedAt: j.askedAt || null, failed: false } : { ...(p.seen === key ? p : EMPTY), seen: key, failed: true }));
     } catch (_) {
-      setS((p) => ({ ...p, seen: live, failed: true }));
+      if (now.current === key) setS((p) => ({ ...(p.seen === key ? p : EMPTY), seen: key, failed: true }));
     }
     return undefined;
-  }, [live]);
+  }, [key]);
   useEffect(() => {
     load();
     // 앱의 연결 화면에서 돌아왔을 때 · 화면을 다시 켰을 때 새로 읽는다
@@ -34,7 +40,7 @@ export function useHealth({ on = true } = {}) {
       clearInterval(t);
     };
   }, [load, live]);
-  return { ...s, loading: s.seen !== live, live, reload: load };
+  return { ...(s.seen === key ? s : EMPTY), loading: s.seen !== key, live, reload: load };
 }
 
 async function send(url, method, body) {

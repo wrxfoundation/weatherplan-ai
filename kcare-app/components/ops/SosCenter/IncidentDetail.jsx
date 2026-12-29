@@ -172,7 +172,7 @@ export default function IncidentDetail({ inc, now, api, role, onClosePopup }) {
   });
 
   const stamp = (f) => (now && f?.agoSec != null ? fmtTime(now - f.agoSec * 1000) : "—");
-  const lastNormal = h.noDevice ? "워치 없음 — 받은 건강 데이터 없음" : inc.customer === "박말순" ? "걸음 감지 · 심박 84 bpm" : inc.customer === "김순자" ? "심박 96 bpm · 혈중산소 96%" : `심박 ${h.restHr.v} bpm · 혈중산소 ${h.spo2.v}%`;
+  const lastNormal = h.noDevice ? "실시간으로 받는 건강 데이터 없음" : inc.customer === "박말순" ? "걸음 감지 · 심박 84 bpm" : inc.customer === "김순자" ? "심박 96 bpm · 혈중산소 96%" : `심박 ${h.restHr.v} bpm · 혈중산소 ${h.spo2.v}%`;
 
   return (
     <Panel style={{ boxShadow: closed ? undefined : `inset 0 0 0 1.5px ${TONE[sevTone].bar}66` }}>

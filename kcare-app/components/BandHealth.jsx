@@ -1,6 +1,7 @@
 // 밴드 건강 기록 화면 조각 (2026-12-22 · 헬스 커넥트 연동) — 보호자 활동 · 수면 · 워치, 관제 어르신 상세가 같이 쓴다.
 // 정직 표기: '실시간'이라 하지 않고 마지막 측정 · 받은 시각을 늘 같이 보인다. 양호 · 주의 같은 판정을 붙이지 않는다 (진단이 아니다).
 // 기록이 없는 날은 '없음' — 0 으로 채우면 '안 걸으셨다 · 안 주무셨다'로 읽힌다.
+import Link from "next/link";
 import { useState } from "react";
 import { Card, Tog, TONE } from "./ds";
 import { MonthBars, WeekBars } from "./GuardianCharts";
@@ -19,8 +20,8 @@ export function useElderPick(elders) {
   return [cur, picker];
 }
 
-// 어디서 언제 온 값인지 — 권한이 꺼졌거나 오래됐으면 그것부터 말한다
-export function BandSource({ link }) {
+// 어디서 언제 온 값인지 — 권한이 꺼졌거나 오래됐으면 그것부터 말한다. name — 두 분 이상 연결한 가구의 홈에서 누구 것인지
+export function BandSource({ link, name = "" }) {
   const from = [...new Set((link.sources || []).map(sourceName))].join(" · ");
   const warn =
     link.status !== "ok"
@@ -34,11 +35,11 @@ export function BandSource({ link }) {
     <div className="ds-r flex flex-col gap-1.5" style={{ "--d": "160ms" }}>
       {warn && (
         <p className="rounded-[14px] px-3.5 py-2.5 text-[14px] font-bold leading-[1.6]" style={{ background: TONE.gold.bg, color: TONE.gold.fg }}>
-          {warn}
+          {name ? `${name} 님 — ` : ""}{warn}
         </p>
       )}
       <p className="ds-src">
-        마지막 측정 {atText(link.lastDataAt)} · 받은 때 {atText(link.lastSeenAt)}
+        {name ? `${name} 님 · ` : ""}마지막 측정 {atText(link.lastDataAt)} · 받은 때 {atText(link.lastSeenAt)}
         {from ? ` · ${from}` : ""} · 실시간이 아니며 생활 참고용입니다
       </p>
     </div>
@@ -175,6 +176,42 @@ export function LiveSleep({ elders }) {
       )}
       <Period days={days} k="sleep" unit="시간" tone="blue" note="수면" text={(v) => v.toFixed(1)} />
       <BandSource link={e.link} />
+    </>
+  );
+}
+
+// 어르신 건강 화면 — 본인 밴드가 잰 것 (2026-12-29). 오늘은 아직 끝나지 않은 날이라 '어제보다 줄었다'고 하지 않고 어제 값만 나란히 둔다
+export function ElderBand({ e }) {
+  const [y, t] = daySeries(e.days, 2);
+  const v = vitals24(e.hours);
+  const n = (x) => x.toLocaleString("ko-KR");
+  const cells = [
+    ["오늘 걸음", t.steps === null ? "—" : n(t.steps), y.steps === null ? "어제 기록 없음" : `어제 ${n(y.steps)}`],
+    ["어젯밤 잠", t.sleep === null ? "—" : `${t.sleep}시간`, y.sleep === null ? "전날 기록 없음" : `전날 ${y.sleep}시간`],
+    ["맥박 평균", v.hr ? v.hr.avg : "—", v.hr ? "지난 하루" : "기록 없음"],
+  ];
+  const fix = e.link.status !== "ok";
+  return (
+    <>
+      <div className="grid grid-cols-3 gap-2">
+        {cells.map(([k, big, small]) => (
+          <div key={k} className="rounded-[20px] bg-white px-1.5 py-3 text-center">
+            <div className="text-[15px] font-extrabold" style={{ color: TONE.blue.sub }}>
+              {k}
+            </div>
+            <div className="ds-num text-[22px] font-black">{big}</div>
+            <div className="text-[14px] font-bold" style={dim}>
+              {small}
+            </div>
+          </div>
+        ))}
+      </div>
+      <p className="text-[16px] font-bold leading-[1.5]" style={dim}>
+        {fix ? "밴드 연결을 확인해 주세요. 새 기록이 오지 않고 있어요." : e.link.lastDataAt ? `밴드가 ${atText(e.link.lastDataAt)}에 잰 것까지예요.` : "연결됐어요. 첫 기록을 기다리고 있어요."}
+      </p>
+      <Link href="/band" className="flex min-h-[54px] items-center justify-center rounded-[18px] bg-white text-[17px] font-extrabold" style={{ boxShadow: `0 3px 0 ${TONE.blue.sh}`, color: TONE.blue.fg }}>
+        {fix ? "밴드 연결 확인하기" : "밴드 연결 보기"}
+      </Link>
     </>
   );
 }

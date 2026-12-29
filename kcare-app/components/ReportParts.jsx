@@ -1,5 +1,6 @@
 // 방문 리포트 조각 — 컨시어지 작성 화면 · 발행 전 미리보기 · 보호자 리포트가 같은 모양을 쓴다 (2026-10-24 컨시어지 화면설계서 v3).
 // 어느 화면의 디자인 부품(ds · ui)에도 기대지 않는다 — 컨시어지 앱 안 미리보기와 보호자 앱에 그대로 놓인다.
+import { bandWeekText } from "../lib/health";
 import { MEET_PLACE, VISIT_LEVELS } from "../lib/checkup";
 import { WEEK_DAYS, meetMinutesText } from "../lib/visit-report";
 
@@ -149,9 +150,40 @@ export function LifeBody({ sensors }) {
   );
 }
 
-// 몸 신호 — 갤럭시핏(자동). 착용한 날만 기록된다
-export function BodyBody({ sensors }) {
-  if (!sensors) return <p className="m-0 py-1 text-[13px] leading-[1.6] text-[#7A7F8E]">갤럭시핏 기록이 아직 연결되지 않았어요 — 연결되면 착용한 날의 수면 · 걸음 · 심박이 자동으로 들어와요.</p>;
+// 몸 신호 — 데모는 갤럭시핏 예시(sensors), 로그인한 가구는 연결한 밴드의 실제 기록(band · lib/health.js bandWeek · 2026-12-29).
+// band 값은 리포트에 복사하지 않는다 — 볼 때 읽어, 어르신이 연결을 끊으면 지난 리포트에서도 사라진다.
+const bodyNote = "m-0 py-1 text-[13px] leading-[1.6] text-[#7A7F8E]";
+export const bodySource = (sensors) => (sensors ? "갤럭시핏 · 착용하신 날만 기록됩니다" : "밴드 · 자동 · 기록이 있는 날만");
+export const bodyChip = (sensors, band) => (sensors ? `7일 중 ${wornDays(sensors)}일 착용` : bandWeekText(band));
+export function BodyBody({ sensors, band = null }) {
+  if (!sensors && band?.people?.length)
+    return (
+      <>
+        {band.people.map((p) => (
+          <div key={p.id}>
+            {band.people.length > 1 && <div className="pt-1 text-[13px] font-extrabold">{p.name} 님</div>}
+            {p.days.map((d) => (
+              <div key={d.day} className={ROW}>
+                <span className="whitespace-nowrap font-bold">
+                  {d.md} {d.label}
+                </span>
+                <b className="font-num text-right text-[13px]">
+                  수면 {d.sleep === null ? "없음" : `${d.sleep}시간`} · 걸음 {d.steps === null ? "없음" : d.steps.toLocaleString("ko-KR")}
+                </b>
+              </div>
+            ))}
+            {p.days.length === 0 && <p className={bodyNote}>이 기간에는 밴드 기록이 없어요. (지난 30일까지 볼 수 있어요)</p>}
+          </div>
+        ))}
+        <p className={bodyNote}>밴드가 잰 그대로이고, 볼 때마다 새로 읽어요. 어르신이 연결을 끊으면 여기서도 지워져요.</p>
+      </>
+    );
+  if (!sensors)
+    return (
+      <p className={bodyNote}>
+        {band?.loading ? "밴드 기록을 확인하고 있어요." : band?.failed ? "밴드 기록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요." : "밴드를 아직 연결하지 않았어요 — 연결하면 기록이 있는 날의 수면 · 걸음이 자동으로 들어와요."}
+      </p>
+    );
   const B = sensors.body;
   return (
     <>
@@ -193,7 +225,7 @@ const Bul = ({ text }) =>
 
 // 보호자에게 가는 미팅 리포트 본문 — 보호자 리포트 · 컨시어지 발행 전 미리보기 (내부 메모는 넣지 않는다)
 // lead — 머리 줄(기간 · 장소)을 이 안에 둘지. A4 인쇄본은 문서 머리에 기간이 있어 뺀다
-export function MeetGuardianBody({ r, period, lead = true }) {
+export function MeetGuardianBody({ r, period, lead = true, band = null }) {
   const m = r.meet || {};
   const card = "flex flex-col gap-1.5 rounded-[14px] border border-[#E5E3DE] bg-white p-3.5";
   return (
@@ -208,7 +240,7 @@ export function MeetGuardianBody({ r, period, lead = true }) {
           <LevelChip level={m.talk} prefix="만나서 나눈 이야기 · " />
           {m.sensors && <LevelChip level={m.life} prefix="생활 반응 · " />}
           <span className="inline-flex h-[22px] items-center rounded-[6px] border border-dashed border-[#9A9690] px-2 text-[11px] font-bold text-[#5E6676]">
-            몸 신호 · {m.sensors ? `7일 중 ${wornDays(m.sensors)}일 착용` : "기록 연결 전"}
+            몸 신호 · {bodyChip(m.sensors, band)}
           </span>
         </div>
       </section>
@@ -266,8 +298,8 @@ export function MeetGuardianBody({ r, period, lead = true }) {
           <b className="text-[16px]">몸 신호</b>
           {m.sensors && <span className="text-[12px] font-bold text-[#5E6676]">7일 중 {wornDays(m.sensors)}일</span>}
         </div>
-        <span className="text-[12px] font-bold text-[#7A7F8E]">갤럭시핏 · 착용하신 날만 기록됩니다</span>
-        <BodyBody sensors={m.sensors} />
+        <span className="text-[12px] font-bold text-[#7A7F8E]">{bodySource(m.sensors)}</span>
+        <BodyBody sensors={m.sensors} band={band} />
         {wornDays(m.sensors) > 0 && wornDays(m.sensors) < 4 && <p className="m-0 text-[12px] text-[#7A7F8E]">{dayWord(wornDays(m.sensors))} 기록으로는 평균을 내거나 평소와 비교하지 않습니다.</p>}
         {m.care && (
           <div className="mt-1 flex flex-col gap-0.5 rounded-[10px] bg-[#F3F1EC] px-3 py-2 text-[14px] leading-[1.55]">
@@ -278,7 +310,7 @@ export function MeetGuardianBody({ r, period, lead = true }) {
       </section>
       <AskList text={r.ask} dark />
       <p className="m-0 border-t-[1.5px] border-dashed border-[#8A909C] pt-2 text-[12px] leading-[1.6] text-[#5E6676]">
-        집 안 21가지 점검 없이 · 만남 · 센서 · 갤럭시핏 기록으로 만든 리포트입니다. 관찰 기록이며 진단 · 판단이 아닙니다.
+        집 안 21가지 점검 없이 · 만남 · 센서 · 밴드 기록으로 만든 리포트입니다. 관찰 기록이며 진단 · 판단이 아닙니다.
       </p>
     </div>
   );
@@ -374,7 +406,7 @@ function HomeA4({ r, headline }) {
   );
 }
 
-function MeetA4({ r, m }) {
+function MeetA4({ r, m, band }) {
   return (
     <>
       <section className={A4_BOX}>
@@ -385,7 +417,7 @@ function MeetA4({ r, m }) {
           <LevelChip level={m.talk} prefix="만나서 나눈 이야기 · " />
           {m.sensors && <LevelChip level={m.life} prefix="생활 반응 · " />}
           <span className="inline-flex h-[22px] items-center rounded-[6px] border border-dashed border-[#9A9690] px-2 text-[11px] font-bold text-[#5E6676]">
-            몸 신호 · {m.sensors ? `7일 중 ${wornDays(m.sensors)}일 착용` : "기록 연결 전"}
+            몸 신호 · {bodyChip(m.sensors, band)}
           </span>
         </div>
       </section>
@@ -424,8 +456,8 @@ function MeetA4({ r, m }) {
         </section>
         <section className={A4_COL}>
           <b className="border-b-2 border-[#1E2B4A] pb-1 text-[15px]">몸 신호</b>
-          <span className="text-[12px] text-[#7A7F8E]">갤럭시핏 · 착용하신 날만 기록됩니다</span>
-          <BodyBody sensors={m.sensors} />
+          <span className="text-[12px] text-[#7A7F8E]">{bodySource(m.sensors)}</span>
+          <BodyBody sensors={m.sensors} band={band} />
           <div className="flex-1" />
           {m.care && (
             <div className="flex flex-col gap-0.5 rounded-[10px] bg-[#F3F1EC] px-3 py-2 text-[13px] leading-[1.5]">
@@ -439,7 +471,7 @@ function MeetA4({ r, m }) {
   );
 }
 
-export function GuardianA4({ r, period, headline }) {
+export function GuardianA4({ r, period, headline, band = null }) {
   const meet = r.mode === "meet";
   const m = r.meet || {};
   const pri = r.concierge?.pri || "";
@@ -466,10 +498,10 @@ export function GuardianA4({ r, period, headline }) {
           </div>
         )}
       </div>
-      {meet ? <MeetA4 r={r} m={m} /> : <HomeA4 r={r} headline={headline} />}
+      {meet ? <MeetA4 r={r} m={m} band={band} /> : <HomeA4 r={r} headline={headline} />}
       <A4Ask text={r.ask} />
       <div className="flex items-center justify-between gap-3 border-t-[1.5px] border-dashed border-[#8A909C] pt-2 text-[12px] text-[#5E6676]">
-        <span>{meet ? "집 안 21가지 점검 없이 · 만남 · 센서 · 갤럭시핏 기록으로 만든 리포트입니다." : `관제 검수 후 발송 · 사진 ${r.photos}장 첨부`}</span>
+        <span>{meet ? "집 안 21가지 점검 없이 · 만남 · 센서 · 밴드 기록으로 만든 리포트입니다." : `관제 검수 후 발송 · 사진 ${r.photos}장 첨부`}</span>
         <span className="whitespace-nowrap">K-CARE · 담당 {pri}</span>
       </div>
     </div>

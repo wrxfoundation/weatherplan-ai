@@ -10,7 +10,8 @@ import { useGuardianRole } from "../../lib/guardian-role";
 import { useAuth } from "../../lib/auth";
 import { CONSENT_WITHDRAW } from "../../lib/lifecycle";
 import { meOf } from "../../lib/membership";
-import { consentOn } from "../../lib/consent";
+import { BAND_CONSENT, consentOn } from "../../lib/consent";
+import BandConsent from "../../components/BandConsent";
 
 // 동의 철회 (2026-10-18) — '언제든 바꿀 수 있어요'라고 적어 두고 무를 화면이 없었다. 규칙은 lib/lifecycle.js CONSENT_WITHDRAW 그대로:
 // 접수 즉시 효력 · 못 하게 되는 것을 먼저 알리고 다시 묻는다 · 지난 기록 파기는 따로 고른다 · 재동의를 조르지 않는다.
@@ -68,6 +69,7 @@ export default function ConsentPage() {
           </h2>
           <ul className="m-0 list-none p-0">
             {CONSENTS.map((c) => {
+              if (live && c.k === BAND_CONSENT) return <BandConsent key={c.k} canCut={isPrimary} />;
               const m = c.k.match(/^(.*?)\s*\(([^)]*)\)\s*$/);
               const title = m ? m[1] : c.k;
               const sub = m ? m[2] : "";

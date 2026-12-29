@@ -40,6 +40,7 @@ export default function WatchPage() {
               <p className="text-[15px] leading-[1.7]">연결을 확인하고 화면을 다시 열어 주세요.</p>
             ) : (
               <ol className="m-0 flex list-decimal flex-col gap-1.5 pl-5 text-[15px] leading-[1.7]" style={{ color: "#3A3F50" }}>
+                <li>안드로이드 9 이상 휴대폰이 필요합니다. 아이폰은 아직 지원하지 않습니다.</li>
                 <li>어르신 휴대폰에 밴드 앱(Mi Fitness · 삼성헬스)을 연결하고, 그 앱에서 헬스 커넥트 공유를 켭니다.</li>
                 <li>같은 휴대폰의 K-CARE 앱에 어르신 아이디로 로그인합니다. 앱은 최신 버전이어야 합니다.</li>
                 <li>마이 › 밴드 연결에서 어르신이 안내를 읽고 동의한 뒤 권한을 허용합니다.</li>

@@ -2,6 +2,9 @@
 // 없으면 가입 상담 값(방문 영상), 그것도 없으면 화면의 기본값. 컨시어지 바디캠 · 보호자 방문 영상 · 멤버십이 같은 값을 본다.
 
 export const VIDEO_CONSENT = "방문기록 영상 (요약 30초)";
+// 밴드 건강 기록 — 로그인한 가구에서는 이 칸 대신 실제 연결을 보여 준다 (components/BandConsent.jsx · 2026-12-29).
+// 동의는 어르신이 앱에서 하고 기록은 연결과 함께 서버에 있다 — 이 목록의 값만 바꾸면 수집이 멈추지 않는다.
+export const BAND_CONSENT = "건강 신호 (워치)";
 
 // fallback — 그 동의를 따로 정한 적이 없을 때 (예시 동의 목록의 값)
 export function consentOn(state, k, fallback = true) {

@@ -6,6 +6,8 @@ import { DevicesTab, FaultsTab, RealtimeTab, SwapsTab, TimelineTab } from "./Dev
 import { CAUSES, DEVICES, DEVICE_STATE, DEVICE_TYPES, FLEET, PLACES, sortDevices } from "../../lib/ops-devices";
 import { fmtDate, fmtTime, MIN, useNow } from "../../lib/ops-time";
 import { useAuth } from "../../lib/auth";
+import { LINK_STATUS, atText } from "../../lib/health";
+import { useHealth } from "../../lib/health-client";
 import { useAppState } from "../../lib/state";
 import { LIVE_TAG } from "../../lib/live-household";
 import { LIVE_ELDER } from "../../lib/ops-health";
@@ -30,12 +32,18 @@ function issueSource(r) {
 function LiveDevicePanel() {
   const { state } = useAppState();
   const last = useLastActivity("elder");
+  const band = useHealth(); // 어르신이 연결한 밴드 (2026-12-29)
+  const link = band.elders[0]?.link;
   const taken = medTakenToday(state.elder); // 오늘 날짜의 체크만
   const slots = Object.keys(taken).filter((k) => taken[k]);
   const played = Object.keys(state.elder?.msgPlayed || {}).length;
   const sosAt = state.demo?.sos && state.demo.sosAt ? new Date(state.demo.sosAt).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false }) : null;
   const cells = [
-    ["워치 (갤럭시 Fit)", "연결 안 함 · 베타", "muted"],
+    [
+      `밴드 (헬스 커넥트)${band.elders.length > 1 ? ` · ${band.elders.length}명` : ""}`,
+      link ? `${LINK_STATUS[link.status]?.label || "확인 필요"} · 마지막 측정 ${atText(link.lastDataAt)}` : band.loading ? "확인 중" : band.failed ? "불러오지 못함" : "연결 안 함",
+      link ? LINK_STATUS[link.status]?.tone || "warn" : "muted",
+    ],
     ["센서 (mmWave · 도어)", "설치 안 함 · 베타", "muted"],
     ["어르신 앱 마지막 사용", lastText(last), last.status === "ok" ? "ok" : "muted"],
     ["SOS 버튼 (앱)", state.demo?.sos ? `발신 중${sosAt ? ` · ${sosAt}` : ""}` : "대기", state.demo?.sos ? "danger" : "ok"],
@@ -46,7 +54,7 @@ function LiveDevicePanel() {
     <Panel>
       <PanelHead
         title={<span className="flex flex-wrap items-center gap-2">{LIVE_ELDER} 님 <Pill tone="gold">{LIVE_TAG}</Pill></span>}
-        sub="워치 · 센서 없이 휴대폰 앱으로 테스트합니다 — 기기 신호 대신 어르신 앱이 실제로 남긴 기록입니다. 아래 장비 명부와 수치는 예시입니다."
+        sub="실시간 워치 · 센서 없이 휴대폰 앱으로 씁니다 — 기기 신호 대신 어르신 앱이 실제로 남긴 기록입니다. 아래 장비 명부와 수치는 예시입니다."
       />
       <div className="mt-3 grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-6">
         {cells.map(([k, v, tone]) => (
@@ -110,7 +118,7 @@ export default function Devices() {
       {liveOn && <LiveDevicePanel />}
       {/* 관제 센터 공간 — 예시 장비 명부는 다른 가구의 것이라 보이지 않는다 (2026-10-06) */}
       {centerNow() ? (
-        <Note>이 센터에는 연결된 워치 · 센서가 없습니다 (베타는 휴대폰 앱으로 테스트). 예시 장비 명부는 보이지 않습니다.</Note>
+        <Note>이 센터에는 실시간으로 연결된 워치 · 센서가 없습니다. 어르신이 연결한 밴드는 왼쪽 메뉴의 밴드 연결에서 봅니다. 예시 장비 명부는 보이지 않습니다.</Note>
       ) : (
       <>
 

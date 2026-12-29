@@ -162,7 +162,7 @@ export default function HealthDrawer({ name, row, open, onClose, onStartSos }) {
         </div>
         <Tabs className="mt-2" value={range} onChange={setRange} tabs={RANGES.map(([k, label]) => [k, label])} />
         {h.noDevice ? (
-          <div className="mt-3"><Note>워치 · 센서를 연결하지 않은 가구라(베타) 변화 그래프가 없습니다.</Note></div>
+          <div className="mt-3"><Note>실시간으로 받는 워치 · 센서가 없어 변화 그래프가 없습니다. 밴드를 연결한 분의 기록은 어르신 관리 › 워치·센서에 있습니다 — 늦게 오는 기록이라 응급 판단에 쓰지 마세요.</Note></div>
         ) : (
         <div className="card-glass mt-3 rounded-xl p-3">
           <div className="flex items-baseline justify-between text-[12px] text-muted">

@@ -96,6 +96,28 @@ export function daySeries(rows, n = 30, now = new Date()) {
     };
   });
 }
+// 방문 리포트 '몸 신호' — 리포트 끝나는 날까지 7일 가운데 기록이 있는 날만 (2026-12-29).
+// 값을 리포트에 복사하지 않고 볼 때마다 읽는다: 어르신이 연결을 끊으면 지난 리포트에서도 같이 사라져야 한다.
+// h 는 useHealth() — 로그인한 가구가 아니면(데모) null
+export function bandWeek(h, endTs) {
+  if (!h?.live) return null;
+  const end = new Date(Number(endTs) || Date.now());
+  return {
+    loading: h.loading, failed: h.failed && !h.elders.length,
+    people: h.elders.map((e) => ({
+      id: e.elderId, name: e.name || "어르신",
+      days: daySeries(e.days, 7, end).filter((d) => d.steps !== null || d.sleep !== null).map((d) => ({ ...d, label: DOW[new Date(`${d.day}T00:00:00`).getDay()] })),
+    })),
+  };
+}
+// 한 줄 요약 — '7일 중 5일 기록'. 착용 여부는 이 경로로 오지 않아 '착용'이라 쓰지 않는다
+export function bandWeekText(b) {
+  if (!b) return "기록 연결 전";
+  if (b.loading) return "확인 중";
+  if (b.failed) return "불러오지 못함";
+  if (!b.people.length) return "밴드 연결 전";
+  return b.people.map((p) => `${b.people.length > 1 ? `${p.name} 님 ` : ""}7일 중 ${p.days.length}일 기록`).join(" · ");
+}
 export const avgOf = (days, key) => {
   const v = days.map((d) => d[key]).filter((x) => x !== null && x !== undefined);
   return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null;

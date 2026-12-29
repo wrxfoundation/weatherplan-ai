@@ -15,7 +15,8 @@ import { LEGAL, POLICIES, policyOf } from "../lib/policies";
 import { FEE, PLAN_PENDING_NOTE, planFor, planPrice, won } from "../lib/plans";
 import { PROVIDER_LABEL, logout, useAuth } from "../lib/auth";
 import { useAppState, useSync } from "../lib/state";
-import { consentOn } from "../lib/consent";
+import { BAND_CONSENT, consentOn } from "../lib/consent";
+import BandConsent from "./BandConsent";
 import { payGroup } from "../lib/membership";
 import { hcMode } from "../lib/app-mode";
 import { useHealth } from "../lib/health-client";
@@ -92,6 +93,7 @@ export default function ElderMy({ elderName, right }) {
           </h2>
           <ul className="m-0 list-none p-0">
             {CONSENTS.map((c) => {
+              if (auth.user?.role === "elder" && live && c.k === BAND_CONSENT) return <BandConsent key={c.k} elderId={auth.user.id} />;
               const m = c.k.match(/^(.*?)\s*\(([^)]*)\)\s*$/);
               const title = m ? m[1] : c.k;
               const sub = m ? m[2] : "";
@@ -171,7 +173,7 @@ export default function ElderMy({ elderName, right }) {
           ))}
         </div>
         <p className="ds-r m-0 text-center text-[15px] font-bold leading-[1.6]" style={{ "--d": "130ms", color: "#5E6270" }}>
-          언제든 바꿀 수 있어요 · 철회해도 기본 케어는 그대로 · 동의 철회는 주 보호자 화면에서 해요
+          언제든 바꿀 수 있어요 · 철회해도 기본 케어는 그대로 · {live ? "밴드는 여기서 바로 끊고, 다른 동의 철회는" : "동의 철회는"} 주 보호자 화면에서 해요
         </p>
       </>
     );

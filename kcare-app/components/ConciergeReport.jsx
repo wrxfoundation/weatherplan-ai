@@ -2,7 +2,7 @@
 // 방식 고르기 · 글 칸(보호자께 부탁드려요 · 어르신께 남길 말 · 내부 메모) · 미팅 양식 · 제출 줄 · 발행 전 미리보기
 // (보호자 리포트 · 어르신 앱 · 관제). 자택 · 요양병원의 21가지 점검표 · 총평 · 사진은 pages/concierge.jsx 에 그대로 있다.
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { AudChip, AudChips, BodyBody, GuardianA4, LEVEL_TONE, LevelToggle, LifeBody, MeetLead, wornDays } from "./ReportParts";
+import { AudChip, AudChips, BodyBody, GuardianA4, LEVEL_TONE, LevelToggle, LifeBody, MeetLead, bodyChip } from "./ReportParts";
 import { VISIT_LEVELS, VISIT_MODES, meetLevel, visitText } from "../lib/checkup";
 import { givenName } from "../lib/people";
 
@@ -105,8 +105,8 @@ function BoxHead({ title, sub, children }) {
 }
 
 // 미팅 리포트 양식 (설계서 3-4) — 대화 · 생활 반응 · 몸 신호 · 종합 · 내부 메모. 21가지 점검 · 사진이 없다.
-// 센서 · 워치 값은 자동이라 고치는 칸이 없다 (sensors 가 없으면 '기록 연결 전'). 총평은 자택 리포트와 같은 칸(visit.memo)
-export function MeetForm({ visit, dispatch, lock, sensors, period }) {
+// 센서 · 밴드 값은 자동이라 고치는 칸이 없다 (sensors 는 데모 예시 · band 는 연결한 밴드의 실제 기록). 총평은 자택 리포트와 같은 칸(visit.memo)
+export function MeetForm({ visit, dispatch, lock, sensors, period, band = null }) {
   const ro = !!lock;
   const t = (k) => visitText(visit, k);
   const save = (key) => (text) => dispatch({ type: "visitText", key, text });
@@ -140,12 +140,12 @@ export function MeetForm({ visit, dispatch, lock, sensors, period }) {
         </div>
       </section>
       <section className={RCARD} aria-label="몸 신호">
-        <BoxHead title="몸 신호" sub="갤럭시핏 · 자동">
+        <BoxHead title="몸 신호" sub={sensors ? "갤럭시핏 · 자동" : "밴드 · 자동"}>
           <AudChip k="gua" />
-          {sensors && <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[#EEEDEA] px-2 text-[11px] font-bold text-[#5E5A52]">7일 중 {wornDays(sensors)}일</span>}
+          {(sensors || band?.people?.length === 1) && <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[#EEEDEA] px-2 text-[11px] font-bold text-[#5E5A52]">{bodyChip(sensors, band)}</span>}
         </BoxHead>
         <div className="mt-2">
-          <BodyBody sensors={sensors} />
+          <BodyBody sensors={sensors} band={band} />
         </div>
         <div className="mt-3">
           <ReportText label="컨시어지가 챙길 것" value={t("care")} onSave={save("care")} readOnly={ro} rows={2} placeholder="다음 만남까지 챙길 것" />
@@ -266,7 +266,7 @@ const TABS = [
 ];
 
 // 발행 전 미리보기 — 시트 위 탭 3개 (설계서 3-5). r = visitReportOf(지금 가구 기록) — 아직 내지 않은 것도 그대로 보인다
-export function ReportPreview({ r, period, headline, stage, returned, checkinAt, crew, inner, nextVisitAt }) {
+export function ReportPreview({ r, period, band = null, headline, stage, returned, checkinAt, crew, inner, nextVisitAt }) {
   const [tab, setTab] = useState("gua");
   const [zoom, setZoom] = useState(false);
   const meet = r.mode === "meet";
@@ -313,7 +313,7 @@ export function ReportPreview({ r, period, headline, stage, returned, checkinAt,
             </button>
           </div>
           <A4Fit zoom={zoom}>
-            <GuardianA4 r={r} period={period} headline={headline} />
+            <GuardianA4 r={r} period={period} headline={headline} band={band} />
           </A4Fit>
           <span className="flex items-center gap-1.5 text-[12px] text-[#7A7F8E]">
             <AudChip k="in" />

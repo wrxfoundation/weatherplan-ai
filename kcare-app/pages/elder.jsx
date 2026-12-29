@@ -48,6 +48,7 @@ import ElderHealthReport from "../components/ElderHealthReport";
 import RoleGate from "../components/RoleGate";
 import { useAuth } from "../lib/auth";
 import { useHealth } from "../lib/health-client";
+import { ElderBand } from "../components/BandHealth";
 import { Art, Clay, ClayDefs, Line } from "../components/clay";
 import { BackHead, Btn, Card, DBlock, EvenGrid, Face, Pill, R, Screen, Sheet, SheetTitle, Star, TONE, Wave, WhiteBtn, eventTone, soft, solid, useToast } from "../components/ds";
 
@@ -259,7 +260,9 @@ function ElderHome() {
   const { state, dispatch } = useAppState();
   const authUser = useAuth().user;
   const liveHH = !!authUser?.household; // 테스트 가구 — 워치가 없다
-  const bandAsked = useHealth({ on: authUser?.role === "elder" }).askedAt; // 관제가 보낸 밴드 연결 요청 — 연결하면 사라진다 (2026-12-29)
+  const band = useHealth({ on: authUser?.role === "elder" });
+  const myBand = band.elders.find((x) => x.elderId === authUser?.id); // 본인 밴드 — 건강 화면 (2026-12-29)
+  const bandAsked = band.askedAt; // 관제가 보낸 밴드 연결 요청 — 연결하면 사라진다 (2026-12-29)
   const [tab, setTabRaw] = useState("home"); // elderTab — 기본 '홈' (사분면 허브)
   const [toastEl, toast] = useToast();
   // 화면은 언마운트하지 않지만, 탭 전환 시 스크롤은 맨 위로 — 화면 머리가 잘려 보이지 않게
@@ -1589,7 +1592,7 @@ function ElderHome() {
             <R d={40} className="flex flex-col gap-3 rounded-[26px] p-[18px]" style={{ background: TONE.blue.bg }}>
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[16px] font-extrabold" style={{ color: TONE.blue.title }}>
-                  어제와 비교
+                  {myBand ? "밴드가 잰 것" : "어제와 비교"}
                 </span>
                 {!liveHH && (
                   <Pill fg={TONE.blue.title} className="text-[14px]">
@@ -1597,10 +1600,20 @@ function ElderHome() {
                   </Pill>
                 )}
               </div>
-              {/* 테스트 가구 — 워치가 없어 걸음 · 잠은 지어낸 숫자가 된다. 그렇다고 말한다 (2026-10-02 UX 점검) */}
+              {/* 로그인한 가구 — 밴드를 연결했으면 그 값, 아니면 지어낸 숫자 대신 그렇다고 말한다 (2026-10-02 UX 점검 · 2026-12-29 밴드) */}
               {liveHH ? (
                 <>
-                  <div className="text-[19px] font-extrabold leading-[1.45]">워치를 연결하지 않아 걸음 · 잠 · 맥박이 나오지 않습니다.</div>
+                  {myBand ? (
+                    <ElderBand e={myBand} />
+                  ) : (
+                    <div className="text-[19px] font-extrabold leading-[1.45]">
+                      {band.loading
+                        ? "밴드 기록을 확인하고 있어요."
+                        : band.failed
+                          ? "밴드 기록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요."
+                          : `${band.ready ? "밴드를" : "워치를"} 연결하지 않아 걸음 · 잠 · 맥박이 나오지 않습니다.`}
+                    </div>
+                  )}
                   <div className="rounded-[20px] bg-white px-4 py-3 text-[17px] font-bold">
                     오늘 약 {med.done} / {med.total}번 드셨어요
                   </div>

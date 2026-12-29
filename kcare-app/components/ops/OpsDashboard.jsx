@@ -16,7 +16,7 @@ const stepTitle = (k) => STEP_ORDER.find((s) => s.k === k)?.title || "—";
 
 function tileSub(k, n, ctx, center = false, total = TOTAL_ELDERS) {
   switch (k) {
-    case "all": return center ? "워치 수신 안 함 (베타)" : `워치 연결 ${WATCH_LINKED}명`;
+    case "all": return center ? "실시간 워치 신호 없음" : `워치 연결 ${WATCH_LINKED}명`;
     case "ok": return total ? `전체의 ${((n / total) * 100).toFixed(1)}%` : "—";
     case "warn": return "확인 필요";
     case "danger": return `SEV1 ${ctx.sev1}명 · 위험 ${n - ctx.sev1}명`;
@@ -145,7 +145,7 @@ export default function OpsDashboard({ onStartSos, onOpenSos, onMenu, mapSlot, o
             right={tile !== "all" && <Btn ghost small tone="muted" onClick={() => setTile("all")}>필터 해제</Btn>}
           />
           {center && filtered.length === 0 ? (
-            <div className="mt-3"><Empty>이상징후가 올라온 어르신이 없습니다 — 베타는 워치 · 센서를 받지 않아 SOS · 도와줘요만 여기와 '진행 중 SOS'에 올라옵니다.</Empty></div>
+            <div className="mt-3"><Empty>이상징후가 올라온 어르신이 없습니다 — 워치 · 센서의 실시간 신호를 받지 않아 SOS · 도와줘요만 여기와 '진행 중 SOS'에 올라옵니다. 밴드 기록은 알림을 만들지 않습니다.</Empty></div>
           ) : tile === "ok" ? (
             <div className="mt-3"><Empty>정상 상태 어르신은 아래 “정상 {normalCount}명 — 명단 보기”에서 확인합니다. 이상징후가 있는 고객만 이 목록에 올라옵니다.</Empty></div>
           ) : filtered.length === 0 ? (

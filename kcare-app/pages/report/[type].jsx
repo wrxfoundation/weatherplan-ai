@@ -10,6 +10,8 @@ import { useAuth } from "../../lib/auth";
 import { LIVE_TAG, STAGE_LABEL, sentEscortOf, sentReportState, visitReportOf } from "../../lib/live-household";
 import { AskList, MeetGuardianBody } from "../../components/ReportParts";
 import { meetPeriod } from "../../lib/visit-report";
+import { bandWeek } from "../../lib/health";
+import { useHealth } from "../../lib/health-client";
 import { MEET_PLACE } from "../../lib/checkup";
 import { LIVE_ELDER } from "../../lib/ops-health";
 import {
@@ -486,6 +488,7 @@ function LiveVisitReport() {
   const { query } = useRouter();
   const fromFamily = query.from === "family";
   const viewed = r.viewed;
+  const band = bandWeek(useHealth({ on: r.mode === "meet" }), r.reportTs || r.visitedTs); // 몸 신호 — 연결한 밴드 (2026-12-29)
   // '보호자 열람'은 보호자 계정이 열었을 때만 — 컨시어지 · 관제가 같은 주소를 열어도 열람으로 치지 않는다 (2026-10-02 코드 점검)
   const asGuardian = useAuth().user?.role === "guardian";
   useEffect(() => {
@@ -532,7 +535,7 @@ function LiveVisitReport() {
           </div>
         </div>
         <div className="mt-3">
-          <MeetGuardianBody r={r} period={p} lead={false} />
+          <MeetGuardianBody r={r} period={p} lead={false} band={band} />
         </div>
       </DocShell>
     );
