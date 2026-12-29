@@ -694,3 +694,4 @@ footer{border-top:.7px solid var(--line)}
 @media (min-width:761px){.plg:has(li:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}.plg:has(li:nth-child(5):last-child) li{grid-column:span 2}.plg:has(li:nth-child(5):last-child) li:nth-child(-n+2){grid-column:span 3}.plg:has(li:nth-child(5):last-child) li:nth-child(-n+2) img{aspect-ratio:2/1}}
 @media (max-width:760px){.plg{grid-template-columns:1fr;gap:16px}.plg a{display:grid;grid-template-columns:132px minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 14px;align-items:start}.plg img{grid-row:1/3;aspect-ratio:4/3;margin:0}.plg b{font-size:18px;align-self:end;margin-top:4px}.plg span{font-size:14.5px;line-height:1.5}}
 @media print{.plays{display:none}}
+.chh .view .ic{width:1em;height:1em;margin-right:.36em;vertical-align:-.13em;display:inline-block;color:currentColor}
