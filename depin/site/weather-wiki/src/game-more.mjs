@@ -117,5 +117,3 @@ export const MORE=[
  also:['870.5mm는 우리나라에서 하루에 내린 비로 가장 많은 기록입니다.[^1]','이 태풍으로 246명이 숨지거나 실종되었고, 재산 피해는 5조 1,479억 원이었습니다.[^2]','그해 남해의 물이 평년보다 2~3도 따뜻해 태풍이 힘을 잃지 않고 올라왔습니다.[^3]'],
  src:[['기상청: 태풍별 강수 특성(2010)','https://www.kma.go.kr/kma/flexer/html/press2/2010/08/12/ATC201008121839562_1409d524-9bdb-4cab-a7bc-c5ea6089b4bd.hwp.files/Sections1.html'],['서울신문: 역대 태풍의 피해(2022)','https://www.seoul.co.kr/news/life/2022/09/05/20220905500037'],['기상청: 태풍백서(2025)','https://www.kma.go.kr/download_01/typhoon/typwhitebook_2025.pdf'],['김문현 외: 지형을 고려한 강릉지역 태풍 루사 연구(2006)','https://koreascience.or.kr/article/CFKO200610912727563.pdf'],['미국 해양대기청 물리과학연구소: NCEP/NCAR 재분석 해면기압(일기도)','https://psl.noaa.gov/data/gridded/data.ncep.reanalysis.html']],
  doc:['rusa-gangneung-870mm','그날 강릉에서 있었던 일']}];
-// 네 갈래와 그 안의 차례
-export const CHAPS=[['에너지',['solar','wind','texas','europe','harvey','german','peak']],['먹거리',['corn','coffee','cocoa','apple','icecream']],['길과 일',['panama','plane','kyoto','heat']],['하늘 읽기',['clouds','snow','coldmap','rusa']]];
