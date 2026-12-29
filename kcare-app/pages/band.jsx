@@ -7,7 +7,7 @@ import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import AreaShell, { ShellLinks } from "../components/AreaShell";
 import { useAuth } from "../lib/auth";
-import { hcMode, linkAppUrl } from "../lib/app-mode";
+import { HC_IN_STORE, hcMode, linkAppUrl } from "../lib/app-mode";
 import { HEALTH_CONSENT, LINK_STATUS, atText, daySeries, sourceName } from "../lib/health";
 import { askLinkCode, unlinkHealth, useHealth } from "../lib/health-client";
 import { ROLE_HOME } from "../lib/roles";
@@ -26,6 +26,13 @@ const big = "flex min-h-[58px] w-full items-center justify-center rounded-2xl px
 const P = ({ children }) => <p className="mt-2 text-[17px] leading-[1.7] text-ink">{children}</p>;
 
 function Update() {
+  if (!HC_IN_STORE)
+    return (
+      <>
+        <h2 className="text-[20px] font-black text-navy">지금 쓰시는 앱에서는 아직 연결할 수 없습니다</h2>
+        <P>밴드 연결은 K-CARE 앱 1.1.0부터 됩니다. 새 앱은 아직 Play 스토어에 나오지 않았습니다. 나오면 알려 드리겠습니다. 지금 하실 일은 없습니다.</P>
+      </>
+    );
   return (
     <>
       <h2 className="text-[20px] font-black text-navy">휴대폰의 K-CARE 앱에서 연결합니다</h2>

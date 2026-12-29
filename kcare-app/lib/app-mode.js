@@ -15,6 +15,9 @@ export const APP_ANDROID = "android";
 
 // 밴드 연결을 할 줄 아는 앱인지 (2026-12-22 · 앱 1.1.0 부터) — 시작 주소가 /start?app=android&hc=1 이다.
 //   1.0.0 앱(표시 없음)에서는 '밴드 연결'을 보이지 않는다 — 눌러도 열 화면이 없다. 시험용 앱은 hc=test (패키지가 다르다).
+// 1.1.0 이 Play 스토어(프로덕션)에 나왔는지. 나오기 전에 '업데이트하세요'라고 하면 스토어에 업데이트가 없어 막다른 길이 된다 (2026-12-29 시험에서 확인).
+//   1.1.0 이 출시되면 true 로 바꿔 웹을 배포한다 — 어르신 안내(/band · 정보 동의)와 관제 › 밴드 연결 문구가 같이 바뀐다.
+export const HC_IN_STORE = false;
 const HC_KEY = "kcare-app-hc";
 export const HC_PARAM = "hc";
 const HC_PACKAGE = { 1: "com.kcarelife.app", test: "com.kcarelife.app.test" };

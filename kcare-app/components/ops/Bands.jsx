@@ -7,6 +7,7 @@
 import { useEffect, useState } from "react";
 import { Btn, Drawer, Empty, KV, Note, Panel, PanelHead, Pill, Stat, Steps, Table } from "./ui";
 import { ASK_DAYS, CHECK_ITEMS, CHECK_RESULT, STALE_HOURS, atText, checkText, cleanCheck, clock, daySeries, linkStage, resultText, sourceName } from "../../lib/health";
+import { HC_IN_STORE } from "../../lib/app-mode";
 import { askBand, readBand, saveBandCheck, useBandCenter } from "../../lib/health-client";
 
 const ERR = {
@@ -173,7 +174,7 @@ function Detail({ row, stage, reload }) {
       <p className="mt-2 text-[13px] font-medium leading-[1.7] text-ink">{NEXT[stage.key]}</p>
       <div className="mt-3 flex flex-wrap gap-2">
         {!l && <Btn small disabled={busy} onClick={ask}>{row.askedAt ? "연결 요청 다시 보내기" : "연결 요청 보내기"}</Btn>}
-        <Btn small ghost onClick={copy}>안내 문구 복사</Btn>
+        {HC_IN_STORE && <Btn small ghost onClick={copy}>안내 문구 복사</Btn>}
       </div>
       {msg && <p role="status" className={`mt-2 text-[12px] font-bold ${msg.bad ? "text-amber" : "text-navy"}`}>{msg.t}</p>}
       {msg?.show && <pre className="mt-2 whitespace-pre-wrap rounded-xl bg-navy/[.04] p-3 text-[12px] leading-[1.7] text-ink">{guideText}</pre>}
@@ -219,6 +220,11 @@ export default function Bands() {
       {c.status === "off" && <div className="mt-3"><Note tone="info">밴드 연결은 아직 켜지 않았습니다. Supabase 에서 supabase/health.sql 을 Run 하면 켜집니다.</Note></div>}
       {c.status === "ready" && (
         <>
+          {!HC_IN_STORE && (
+            <div className="mt-3">
+              <Note tone="warn">밴드 연결이 되는 K-CARE 앱 1.1.0이 아직 스토어에 없습니다. 지금은 'K-CARE 시험' 앱을 깐 휴대폰만 연결됩니다. 고객에게는 1.1.0이 나온 뒤에 연결 요청을 보내 주세요.</Note>
+            </div>
+          )}
           <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {groups.map(([k, label, fn, tone]) => {
               const n = rows.filter(fn).length;

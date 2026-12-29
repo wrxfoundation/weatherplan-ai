@@ -3,8 +3,9 @@
 // 이제 실제 연결을 보여 주고, 철회는 연결을 끊는 것이다 — 받은 기록도 그 자리에서 지운다 (처리방침 '지체 없이 파기').
 // 동의는 어르신만 한다: 다시 켜는 단추는 여기 없고 어르신 휴대폰의 밴드 연결(/band)에서 한다.
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Btn, TONE, WhiteBtn } from "./ds";
+import { HC_IN_STORE, hcMode } from "../lib/app-mode";
 import { LINK_STATUS } from "../lib/health";
 import { unlinkHealth, useHealth } from "../lib/health-client";
 
@@ -18,6 +19,9 @@ export default function BandConsent({ elderId = null, canCut = false }) {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
   const big = !!elderId;
+  // 연결할 줄 아는 앱(1.1.0 ~ · 시험 앱)인지 — 스토어의 1.0 앱에서는 이유 없이 '연결 안 함'만 보여 고장으로 읽혔다 (2026-12-29 시험)
+  const [canLink, setCanLink] = useState(false);
+  useEffect(() => setCanLink(!!hcMode()), []);
   const t = big ? { b: "!text-[19px]", s: "!text-[16px]", v: "text-[16px]" } : { b: "", s: "", v: "text-[14px]" };
   const mine = elderId ? h.elders.filter((e) => e.elderId === elderId) : h.elders;
   const none = h.loading ? "확인 중" : h.failed ? "확인하지 못했습니다" : h.ready ? "연결 안 함" : "받지 않음";
@@ -41,9 +45,19 @@ export default function BandConsent({ elderId = null, canCut = false }) {
       {more}
     </li>
   );
+  const howTo =
+    !big || !h.ready || h.loading || h.failed ? null : canLink ? (
+      <Link href="/band" className="flex min-h-[48px] basis-full items-center justify-end text-[17px] font-extrabold underline underline-offset-2" style={{ color: TONE.blue.fg }}>
+        밴드 연결하기
+      </Link>
+    ) : (
+      <p className="m-0 basis-full pt-1 text-[16px] font-bold leading-[1.5]" style={dim}>
+        K-CARE 앱 1.1.0부터 연결할 수 있어요.{HC_IN_STORE ? " Play 스토어에서 업데이트해 주세요." : " 아직 스토어에 나오지 않았어요."}
+      </p>
+    );
   return (
     <>
-      {mine.length === 0 && row("none", big ? "걸음 · 수면 · 심박 · 산소포화도" : "걸음 · 수면 · 심박 · 산소포화도 · 어르신이 앱에서 직접 동의", none)}
+      {mine.length === 0 && row("none", big ? "걸음 · 수면 · 심박 · 산소포화도" : "걸음 · 수면 · 심박 · 산소포화도 · 어르신이 앱에서 직접 동의", none, howTo)}
       {mine.map((e) =>
         row(
           e.elderId,
