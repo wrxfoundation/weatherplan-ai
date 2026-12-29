@@ -24,11 +24,8 @@ function chart(el,q,o){ // o: {quiz, get()}
  function draw(){
   W=el.clientWidth;if(!W)return;H=o.quiz?(W<520?270:340):170;const gs=grid(S.lo,S.hi),big=gs[gs.length-1],lab=v=>q.d==='apr'?apr(v):v.toLocaleString('ko-KR',{maximumFractionDigits:2});
   M={l:Math.max(...gs.map(v=>lab(v).length))*7.6+12,r:18,t:o.quiz?30:14,b:30};
-  let h=`<defs><clipPath id="${id}"><rect x="0" y="-9" width="${S.done?M.l+(X(xs[ci])-M.l)+(W-X(xs[ci]))*S.p:W}" height="${H+18}"/></clipPath></defs>`;
+  let h=`<defs><clipPath id="${id}"><rect x="0" y="-9" width="${S.done?M.l+(X(xs[ci])-M.l)+(W-X(xs[ci]))*S.p:W}" height="${H+18}"/></clipPath><linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="f0"/><stop offset="1" class="f1"/></linearGradient><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="m0"/><stop offset="1" class="m1"/></linearGradient></defs>`;
   const base=H-M.b,area=(p,l,r)=>`${p}L${r.toFixed(1)} ${base}L${l.toFixed(1)} ${base}Z`;
-  // 면은 가는 금으로 채운다. 금 사이와 금의 자리를 화면 점의 배수로 맞춰야 얼룩무늬가 안 생긴다
-  const dp=window.devicePixelRatio||1,cg=(dp<1.5?2:dp<2.5?3:5)/dp,cw=(dp<2.5?1:2)/dp,c0=Math.round(base*dp)/dp;
-  const comb=(k,d,l,r)=>{let s='';for(let y=c0-cw/2;y>M.t-9;y-=cg)s+=`M${l.toFixed(1)} ${y.toFixed(3)}H${r.toFixed(1)}`;return`<clipPath id="${id+k}"><path d="${d}"/></clipPath><path class="cb ${k}" shape-rendering="crispEdges" clip-path="url(#${id+k})" stroke-width="${cw}" d="${s}"/>`};
   if(o.quiz&&!S.done)h+=`<rect class="zn" x="${X(xs[ci])}" y="${M.t}" width="${X(xs[ti])-X(xs[ci])}" height="${base-M.t}"/>`;
   for(const v of gs)h+=`<line class="g" x1="${M.l}" x2="${W-M.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="y" x="${M.l-8}" y="${Y(v)+4.5}">${lab(v)}</text>`;
   // 가로 눈금: 서로 붙으면 뒤의 것을 뺀다
@@ -37,10 +34,10 @@ function chart(el,q,o){ // o: {quiz, get()}
   for(const t of put)h+=`<text class="x${t.must?' on':''}" x="${t.c}" y="${H-8}">${t.t}</text>`;
   const path=(i,j)=>{let d='';for(let k=i;k<=j;k++)d+=(k>i?'L':'M')+X(xs[k]).toFixed(1)+' '+Y(q.s[k][1]).toFixed(1);return d};
   if(o.quiz)h+=`<line class="at" x1="${X(xs[ti])}" x2="${X(xs[ti])}" y1="${M.t}" y2="${H-M.b}"/>`;
-  const last=S.done?q.s.length-1:ci,ld=path(0,last);h+=`<g clip-path="url(#${id})">${comb('cf',area(ld,X(xs[0]),X(xs[last])),X(xs[0]),X(xs[last]))}</g>`;
+  const last=S.done?q.s.length-1:ci,ld=path(0,last);h+=`<path class="ar" fill="url(#${id}f)" clip-path="url(#${id})" d="${area(ld,X(xs[0]),X(xs[last]))}"/>`;
   h+=`<path class="ln" clip-path="url(#${id})" d="${ld}"/>`;
   if(o.quiz){const tx=X(xs[ti]),gy=Y(S.g),cx=X(xs[ci]),cy=Y(a);
-   if(!S.done)h+=comb('cm',area(`M${cx.toFixed(1)} ${cy.toFixed(1)}L${tx.toFixed(1)} ${gy.toFixed(1)}`,cx,tx),cx,tx);
+   if(!S.done)h+=`<path fill="url(#${id}g)" d="${area(`M${cx.toFixed(1)} ${cy.toFixed(1)}L${tx.toFixed(1)} ${gy.toFixed(1)}`,cx,tx)}"/>`;
    h+=`<line class="gs" x1="${cx}" y1="${cy}" x2="${tx}" y2="${gy}"/><circle class="dt" cx="${cx}" cy="${cy}" r="4.5"/>`;
    const b=q.s[ti][1],by=Y(b),shown=S.done&&S.p>=1,wide=q.d==='apr'?1.35:1,vw=fm(b,q.d).length*10*wide+4,pt=q.s.map((r,i)=>[X(xs[i]),Y(r[1])]);
    // 네모 안을 지나는 선의 토막 수
