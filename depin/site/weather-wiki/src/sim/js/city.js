@@ -68,8 +68,8 @@ export class City{
   for(const x of[84,168,252])this.put('crane',ix(x)-1,iz(QUAY.z-16)-1,0,R);
   const C0=(x,z,n,m)=>{for(let a=0;a<n;a++)for(let b=0;b<m;b++){const h=1+(R()*3|0);for(let c=0;c<h;c++){const it={type:'container',x:x+a*13,z:z+b*2.9,y:this.y(x,z)+c*2.62,ry:0,wall:this.rand(SEAL,R),seed:R(),lift:c};B.container.add(it);this.cars.push(it)}}};C0(60,76,3,5);C0(134,76,3,5);C0(214,76,3,6);C0(292,78,2,4);
   // 배
-  const boat=(t,x,z,ry,s)=>{const it={type:t,x,z,x0:x,z0:z,y:0,ry,ry0:ry,s:s||1,wall:t==='ship'?WHITE:this.rand([WALLS[0],WALLS[4],C('#9fc1c9'),C('#e6d3b8')],R),seed:R(),hold:1};B[t].add(it);this.boats.push(it)};boat('ship',206,QUAY.z+15,Math.PI,.92);
-  for(let i=0;i<7;i++)boat('boat',44+i*7.5-(i%2),QUAY.z+7.5+i%2,Math.PI/2+.1*(R()-.5));for(let i=0;i<6;i++){const z=-28+i*21,s=i%2?1:-1;boat('boat',riverX(z)+s*13,z,Math.PI/2+.12*(R()-.5))}for(let i=0;i<5;i++)boat('boat',-300+i*62+R()*20,190+R()*50,R()*6.3);
+  const boat=(t,x,z,ry,s,v)=>{const it={type:t,v,x,z,x0:x,z0:z,y:0,ry,ry0:ry,s:s||1,wall:t==='ship'?WHITE:this.rand([WALLS[0],WALLS[4],C('#9fc1c9'),C('#e6d3b8')],R),seed:R(),hold:1};B[t].add(it);this.boats.push(it)};boat('ship',206,QUAY.z+15,Math.PI,.92);
+  for(let i=0;i<7;i++)boat('boat',44+i*7.5-(i%2),QUAY.z+7.5+i%2,Math.PI/2+.1*(R()-.5),1,['trawl','seiner','cutter','dragger','coaster','tug','trawl'][i]);for(let i=0;i<6;i++){const z=-28+i*21,s=i%2?1:-1;boat('boat',riverX(z)+s*13,z,Math.PI/2+.12*(R()-.5),1,['motor','skiff','cutter','skiff','motor','coaster'][i])}for(let i=0;i<5;i++)boat('boat',-300+i*62+R()*20,190+R()*50,R()*6.3,1,['yacht','seiner','yacht','dragger','trawl'][i]);this.liner();
   // 방파제 끝 등대와 네발 블록
   const e=this.bw[this.bw.length-1];B.lighthouse.add({x:this.bw[2][0],y:3.1,z:this.bw[2][1],s:.95,seed:.2});for(const[x,z]of this.bw)for(let r=0;r<2;r++)B.tetra.add({x:x+R(),y:-1.6+(1-r)*1.7+R()*.5,z:z+6+r*3.1+R(),ry:R()*6,rx:R()*2,s:1.05,seed:R()});
   // 차와 전봇대
@@ -100,6 +100,8 @@ export class City{
   this.props?.place();this.wires();this.shade();this.view.shadows()}
  // 건물 둘레 땅에 옅은 그늘을 깐다
  shade(){const a=new Float32Array(NX*NZ),b=new Float32Array(NX*NZ);for(const q of this.blds)if(q.K.c!=='open'&&q.st!==2)for(const k of q.cells)a[k]=1;for(let p=0;p<2;p++){for(let k=NX+1;k<NX*(NZ-1)-1;k++)b[k]=(a[k]*2+a[k-1]+a[k+1]+a[k-NX]+a[k+NX])/6;a.set(b)}this.view.mark(3,k=>Math.min(255,a[k]*330))}
+ // 먼바다에 닻을 내린 여객선. 새 모델을 받은 뒤에만 나온다
+ liner(){const B=this.B.cruise;if(!B||B.n)return;const it={type:'ship',x:-40,z:330,x0:-40,z0:330,y:0,ry:.35,ry0:.35,s:1,wall:WHITE,seed:.37,hold:1};B.add(it);this.boats.push(it)}
  key(t,i,j,r,R){const id=t+i+'_'+j;const K=KIND[t],w=r&1?K.d:K.w,d=r&1?K.w:K.d;if(this.removed.has(id)||!this.free(i,j,w,d)){R();R();R();R();R();return null}return this.put(t,i,j,r,R,{id})}
  seg(i,j,di,dj,h,h2){const x=cx(i)+di*3,z=cz(j)+dj*3,k=j*NX+i,y=Math.min(this.bed[k],this.bed[k+di+dj*NX])-.4;this.B.wall.add({x,z,y,ry:dj?Math.PI/2*(x<0?1:-1):0,s:1,sy:Math.max(h,h2)+.4,seed:0});const o=this.B.wall.items[this.B.wall.n-1];o.sz=1.2}
  wires(){const p=[],P=this.poles;for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1];if(a.row!==b.row||a.down||b.down||Math.abs(a.x-b.x)>40)continue;for(const o of[-1,1])for(const h of[8.5,7.5]){let q=null;for(let k=0;k<=5;k++){const t=k/5,v=[lerp(a.x,b.x,t),lerp(a.y,b.y,t)+h-4*t*(1-t)*.9,a.z+o*.0+(h>8?o*.0:0)+o*.35];if(q)p.push(...q,...v);q=v}}}this.wire.geometry.dispose();const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));this.wire.geometry=g}
@@ -110,7 +112,7 @@ export class City{
  drop(b,st){b.st=st;if(b.K.c!=='open')for(const k of b.cells){this.w.b[k]=this.bed[k];this.w.block[k]=0;if(this.w.h[k]<.02)this.w.top[k]=this.bed[k]-1.2}}
  // ── 부서짐. L: 0~1 얼마나 부서졌나, mode: 0 바람 1 물 2 내려앉음 3 휩쓸림, (dx, dz): 미는 쪽, F: 튕겨 나가는 빠르기 m/s
  // 조각이 날아가고 떨어지는 길은 셰이더(mat.js 의 shatter)가 셈한다. 여기서는 언제 얼마나 부서졌는지만 적는다
- shat(b,L,mode,dx=0,dz=1,F=5){const X=this.X[b.type],now=this.view.U.ft.value;if(!X||!b.b)return false;const D=b.D;if(D){const cur=Math.max(D[1],D[3]);if(L<=cur+.025)return false;if(L<.95&&now-Math.max(D[0],D[2])<1.6)return false;if(D[3]>0){D[1]=D[3]}D[2]=now;D[3]=L;b.b.sync(b)}
+ shat(b,L,mode,dx=0,dz=1,F=5){const X=this.X[b.type],now=this.view.U.ft.value;if(!X||!b.b)return false;if(b.b.fleet){if(b.D)return false;b.D=[now,L,now,0];this.chips(b.x,b.z,b.y+1.2,5);return true}const D=b.D;if(D){const cur=Math.max(D[1],D[3]);if(L<=cur+.025)return false;if(L<.95&&now-Math.max(D[0],D[2])<1.6)return false;if(D[3]>0){D[1]=D[3]}D[2]=now;D[3]=L;b.b.sync(b)}
   else{if(X.n>=X.cap){const old=X.items.filter(o=>o.st===2&&!o.age).sort((p,q)=>p.D[0]-q.D[0])[0];if(!old)return false;X.remove(old);this.rubble(old.x,old.z,old.ry,Math.min(2.2,.8+old.K.w*.18))}b.D=[now,L,now,0];b.F=[dx,dz,F,mode];b.b.remove(b);X.add(b)}return true}
  // 건물이 부서질 때는 이 함수 하나만 부른다. L 이 1 이면 무너진다
  hurt(b,L,mode,dx,dz,F,why){if(b.st===2)return false;const full=L>=.95,ok=this.shat(b,full?1.01:L,mode,dx,dz,F);if(!ok&&!full)return false;b.why=why||b.why;b.power=full?0:b.power;b.glass=Math.max(b.glass,Math.min(1,L*1.5));const fx=this.view.fx,dc=this.view.U.wet.value>.4?[.3,.265,.22]:undefined,h=(b.b?.box||this.X[b.type]?.box||[[0,0,0],[0,6,0]])[1][1],s=clamp(b.K.w*.22+h*.02,.7,3.2),wet=this.w&&this.w.h[this.w.at(b.x,b.z)]>.9;
@@ -125,7 +127,9 @@ export class City{
    if(c.held)continue;const k=w.at(c.x,c.z),H=w.h[k];if(!c.fl&&H>FLOOD.drift+.12*(c.lift||0)+(c.lift||0)*2.4&&Math.hypot(w.u[k],w.v[k])>.35){c.fl=1;c.spin=(c.seed-.5)*.5}
    if(c.fl){const k=fl(c,.4,.5),H=w.h[k],on=H>.45,ty=on?w.top[k]-(c.type==='container'?1.1:.62)+Math.sin(t*2+c.seed*20)*.12:this.bed[k]+.05;c.y+=(ty-c.y)*Math.min(1,dt*3);if(on){c.ry+=c.spin*sdt*.12*Math.hypot(c.vx,c.vz);c.rx=Math.sin(t*1.3+c.seed*9)*.1;c.rz=Math.cos(t*1.1+c.seed*7)*.1}c.b.place(c);moved=1}}
   for(const o of this.boats){if(!o.b)continue;const k=w.at(o.x,o.z),big=o.type==='ship',H=w.h[k],lvl=w.top[k],sp=Math.hypot(w.u[k],w.v[k]);if(o.hold&&!big&&(sp>2.4||lvl-w.b0>3.2+o.seed*2)){o.hold=0;o.free=1}
-   if(o.sunk){o.y+=((this.bed[k]-.3)-o.y)*Math.min(1,dt*.5);o.rx+=(1.1-o.rx)*Math.min(1,dt*.4);o.b.place(o);continue}
+   // 부두 벽에 반쯤 걸친 배는 가까운 쪽으로 밀어낸다
+   if(!o.hold&&!big&&(o.sunk||lvl<QUAY.h+1.2)&&o.x>QUAY.x0-6&&o.x<QUAY.x1+4){const e=Math.abs(Math.sin(o.ry))*7+Math.abs(Math.cos(o.ry))*2.4,d=o.z-QUAY.z;if(Math.abs(d)<e)o.z+=Math.min(e-Math.abs(d),dt*3)*(d>-3.5-o.seed*2?1:-1)}
+   if(o.sunk){o.y+=(Math.max(this.bed[k]-.3,lvl-1-o.seed*2.6)-o.y)*Math.min(1,dt*.5);o.rx+=(1.1-o.rx)*Math.min(1,dt*.4);o.b.place(o);continue}
    if(!o.hold){fl(o,1,.3);o.ry+=(o.seed-.5)*sdt*.05*Math.min(4,Math.hypot(o.vx,o.vz));if(o.hit>2.6&&!o.D){o.sunk=1;this.shat(o,.6,3,o.vx,o.vz,3);this.view.fx.spray(o.x,o.y+1,o.z,1.2)}}if(!o.b)continue;
    const a=this.view.U.wave.value*(big?.12:.4)*(1-this.view.U.ice.value),wet=H>1;o.y=lerp(o.y,wet?lvl+Math.sin(t*1.7+o.seed*30)*a-(big?.4:0):this.bed[k]+.75,Math.min(1,dt*4));o.rx=wet?Math.sin(t*1.5+o.seed*20)*.05*Math.min(4,a*2+.4)*(big?.15:1):lerp(o.rx||0,.38,Math.min(1,dt));o.rz=wet?Math.cos(t*1.2+o.seed*10)*.03*Math.min(4,a*2+.3)*(big?.15:1):0;o.b.place(o)}
   for(let i=this.drift.length-1;i>=0;i--){const d=this.drift[i];if(!d.b){this.drift.splice(i,1);continue}d.age+=sdt;const k=fl(d,.7,.35),H=w.h[k],on=H>.8;if(d.end){d.end+=dt;d.y+=(this.bed[k]-.1-d.y)*Math.min(1,dt*2);d.rx*=1-Math.min(1,dt*2);d.rz*=1-Math.min(1,dt*2);if(d.end>4){this.drift.splice(i,1);d.age=0}}

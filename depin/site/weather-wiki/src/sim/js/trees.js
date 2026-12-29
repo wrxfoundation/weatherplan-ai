@@ -24,6 +24,8 @@ export class Forest{
     c=mix(c,vec3(.012,.01,.009),smoothstep(0.,.45,bu));vec2 e=n.rg*2.-1.;tN3=vec3(e,sqrt(max(.05,1.-dot(e,e))));vec3 wn=normalize(vT3*tN3.x+vB3*tN3.y+vV3*tN3.z);float up=clamp(wn.y*.8+.35,0.,1.);
     c=mix(c,vec3(.82,.86,.92),smoothstep(.25,.6,snow*1.8*up+(nz.g-.5)*.5*step(.01,snow)));c=mix(c,vec3(.5,.56,.62),ice*wet*.5*step(.35,nz.g));c*=1.-wet*.25;c*=mix(.5,1.,smoothstep(0.,.45,vH));diffuseColor.rgb=c;}`)
    .replace('#include <normal_fragment_begin>','vec3 normal=normalize((viewMatrix*vec4(vT3*tN3.x+vB3*tN3.y+vV3*tN3.z,0.)).xyz);vec3 nonPerturbedNormal=normal;')
+   .replace('#include <aomap_fragment>','reflectedLight.indirectSpecular*=.25+.75*wet;')
+   .replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=diffuseColor.rgb*glowAt(vWp.xz)*exp(-max(vH,0.)*1.1)*.8;')
    .replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(.95,.35,ice*wet);')
    // 잎을 비쳐 나오는 빛과, 타는 나무의 붉은 불씨
    .replace('#include <emissivemap_fragment>',`{float bk=pow(max(dot(-vV3,sunV),0.),3.)*.5+max(dot(vT3*tN3.x+vB3*tN3.y+vV3*tN3.z,-sunV),0.)*.16;totalEmissiveRadiance+=diffuseColor.rgb*sunC*bk*tLf*vec3(1.1,1.25,.5);float bu=vI.y;totalEmissiveRadiance+=vec3(3.2,.8,.1)*smoothstep(.04,.18,bu)*smoothstep(.62,.35,bu)*step(.55,texture2D(noise,vU*vec2(24.,46.)+vec2(0.,-time*.35)).g);}`)

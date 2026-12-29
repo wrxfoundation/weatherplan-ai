@@ -1,14 +1,14 @@
 // 재난 체험: 준비 → 재난 → 결과. 재해마다 다른 것은 hz/ 에 있고, 여기서는 시간을 돌리고 도시 · 물 · 그림 · 조작을 잇는다
-import{View,loadModels,T}from'./scene.js';import{City,lots}from'./city.js';import{Props,loadProps}from'./props.js';import{Water}from'./water.js';import{FX}from'./fx.js';import{UI,$}from'./ui.js';import{Sound}from'./audio.js';
+import{View,loadModels,T}from'./scene.js';import{City,lots}from'./city.js';import{Props,loadProps}from'./props.js';import{loadFleet,enlist}from'./fleet.js';import{signTex}from'./signs.js';import{Glow}from'./glow.js';import{loadTex}from'./mat.js';import{Water}from'./water.js';import{FX}from'./fx.js';import{UI,$}from'./ui.js';import{Sound}from'./audio.js';
 import{NX,NZ,DX,W,D,cx,cz,ix,iz,makeBed,isRiver,riverX,clamp,lerp}from'./world.js';import{HZ,byId}from'./hz/index.js';import{TOOLS,BUDGET}from'./rules.js';
 const Q=new URLSearchParams(location.search),small=matchMedia('(max-width:860px)').matches,low=Q.has('low')||(navigator.hardwareConcurrency||8)<4,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const opt={small,low,dpr:small?1.6:1.75,msaa:low?0:4,shadow:small||low?1536:2560,near:low?1536:small?2048:4096,ao:!low,ground:small?1.7:3,tex:small||low?256:512,aniso:small?2:4,rain:low?2600:small?4200:9000,puffs:low?240:small?420:900,trees:low?1400:small?2300:4600,...(Q.has('dpr')&&{dpr:+Q.get('dpr')})};
 const S={mode:byId[Q.get('m')]?Q.get('m'):'typhoon',tide:0,night:0,o:Object.fromEntries(HZ.map(h=>[h.id,Object.fromEntries(h.opts.map(o=>[o.k,o.def]))]))};const DT=.17,TIDE=1;
-const canvas=$('#c'),snd=new Sound;let view,city,w,fx,bed,river,ui,E=null,tool=null,used=0,prev=null,t=0,last=0,shT=0,undo=[],hold=false,ghost,sheetH=0;const REST={wind:4,dir:[3,-2]};
+const canvas=$('#c'),snd=new Sound;let view,city,w,fx,bed,river,ui,E=null,tool=null,used=0,prev=null,t=0,last=0,shT=0,undo=[],hold=false,ghost,glow,sheetH=0;const REST={wind:4,dir:[3,-2]};
 const mod=()=>byId[S.mode],fail=(t='이 기기에서는 입체 화면을 열 수 없습니다',m='다른 브라우저나 컴퓨터에서 열어 주세요.')=>{$('#lt').textContent=t;$('#lp').textContent=m;$('#lb').hidden=true};
 
 // ── 시점
-const CAMS=[['내려다보기',[-470,300,560],[-10,0,20]],['바닷가',[-226,7.5,82],[-186,3,190]],['골목',[-256,9,34],[-330,5,-60]],['가게 앞',[-318,3.4,57],[-352,2.6,46],1],['높은 건물',[186,121,-92],[60,0,170]],['부두',[420,46,250],[190,6,110]],['하늘 위',[0,980,300],[0,0,10]]];let camI=0,fly=null;
+const CAMS=[['내려다보기',[-450,215,530],[-5,26,5]],['바닷가',[-226,7.5,82],[-186,3,190]],['골목',[-256,9,34],[-330,5,-60]],['가게 앞',[-318,3.4,57],[-352,2.6,46],1],['높은 건물',[186,121,-92],[60,0,170]],['부두',[420,46,250],[190,6,110]],['하늘 위',[0,980,300],[0,0,10]]];let camI=0,fly=null;
 // 카메라가 건물 속에 들어가거나 바로 앞 건물에 가리지 않게 자리를 올린다
 const clearCam=(p,q)=>{const d=[q[0]-p[0],q[1]-p[1],q[2]-p[2]],l=Math.hypot(...d)||1;let y=p[1];for(let n=0;n<14;n++){let bad=0;for(const r of[0,9,18,30,44])if(r<l*.6&&city.roof(p[0]+d[0]*r/l,p[2]+d[2]*r/l)>y+(q[1]-y)*r/l-2)bad=1;if(!bad)break;y+=6}return[p[0],y,p[2]]};
 const goCam=(p,q,s=1.8,raw)=>{if(city&&!raw)p=clearCam(p,q);fly={a:view.cam.position.clone(),b:new T.Vector3(...p),c:view.ctl.target.clone(),d:new T.Vector3(...q),t:0,s:calm?.01:s}};
@@ -17,18 +17,18 @@ const off={x:0,y:0};const offset=now=>{const W0=innerWidth,H0=innerHeight,nar=W0
 
 // ── 준비
 // 진행 막대: 받은 파일의 크기만큼 찬다. 뒤의 한 칸은 도시를 짓는 몫
-let got=0;const say=kb=>{got+=kb;const p=Math.min(.9,got/7340*.9);$('#lb').style.setProperty('--p',Math.max(.03,p));$('#lb').setAttribute('aria-valuenow',Math.round(p*100))};
+let got=0;const say=kb=>{got+=kb;const p=Math.min(.9,got/7346*.9);$('#lb').style.setProperty('--p',Math.max(.03,p));$('#lb').setAttribute('aria-valuenow',Math.round(p*100))};
 async function boot(){
  try{view=new View(canvas,opt)}catch(e){console.error(e);return fail()}
  bed=makeBed();river=bed.map((_,k)=>isRiver(cx(k%NX),cz(k/NX|0))&&bed[k]<20?1:0);const[models]=await Promise.all([loadModels('assets/',say),new Promise(r=>setTimeout(r,20)).then(()=>view.init('assets/',lots,bed,say))]);$('#lp').textContent='집과 나무를 놓는 중. 거의 다 됐습니다';$('#lb').style.setProperty('--p',.97);$('#lb').setAttribute('aria-valuenow',97);await new Promise(r=>setTimeout(r,20));
- fx=view.fx=new FX(view,opt,view.fxT);city=new City(view,models,bed);w=new Water(bed);
+ fx=view.fx=new FX(view,opt,view.fxT);glow=new Glow(view);city=new City(view,models,bed);w=new Water(bed);
  ui=new UI(S,{tool:onTool,pick:onPick,change:onChange,act:onAct,sheet:h=>{sheetH=h}});
  ghost=new T.Mesh(new T.BoxGeometry(1,1,1),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{c:{value:new T.Color('#1f5f9e')}},vertexShader:'void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 c;void main(){gl_FragColor=vec4(c*1.6,.5);}'}));ghost.visible=false;ghost.renderOrder=30;view.scene.add(ghost);
- size();addEventListener('resize',size);const k=view.cam.aspect<.8?1.32:1;view.cam.position.set(-760*k,460*k,820*k);view.ctl.target.set(-10,0,20);calmSea();budget();cam(0,3.2);
+ size();addEventListener('resize',size);const k=view.cam.aspect<.8?1.32:1;view.cam.position.set(-300*k,60*k,520*k);view.ctl.target.set(40,62,-20);calmSea();budget();cam(0,3.2);
  view.ctl.addEventListener('start',()=>{fly=null;if(E)E.auto=false});pointer();
- for(let i=0;i<2;i++)frame(performance.now(),1);ui.state('ready');if(!Q.has('still'))requestAnimationFrame(loop);loadProps('assets/').then(p=>{city.props=new Props(city,p);city.props.place();city.props.draw(true);view.shadows()}).catch(e=>console.warn(e));window.__sim={S,view,city,w,fx,ui,start,step:frame,get run(){return E},finish,cam,goCam,onAct,budget,rebuild}}
+ for(let i=0;i<2;i++)frame(performance.now(),1);ui.state('ready');if(!Q.has('still'))requestAnimationFrame(loop);loadProps('assets/').then(p=>{city.props=new Props(city,p);city.props.place();city.props.draw(true);view.shadows()}).catch(e=>console.warn(e));signTex(small).then(t=>view.U.signs.value=t);loadTex('assets/shop.webp',t=>{t.colorSpace=T.NoColorSpace;t.flipY=false;t.anisotropy=4;t.needsUpdate=true}).then(t=>view.U.shopIn.value=t).catch(e=>console.warn(e));loadFleet('assets/').then(f=>{enlist(city,f);view.shadows()}).catch(e=>console.warn(e));window.__sim={S,view,city,w,fx,ui,start,step:frame,get run(){return E},finish,cam,goCam,onAct,budget,rebuild}}
 const size=()=>{view.size(innerWidth,innerHeight);offset(1)};
-function calmSea(){city.toWater(w);w.reset(S.tide*TIDE,river);w.inflow=45;w.rain=w.drain=w.inc=0;w.b0=S.tide*TIDE;w.gauge=0;for(let i=0;i<60;i++)w.step(DT);w.post(1,0);w.max.fill(0);w.flux.fill(0);view.pushWater(w);view.pushFar(()=>0);for(const c of[0,1,2])view.mark(c,()=>0);const U=view.U;U.sea.value=S.tide*TIDE;U.wet.value=U.snow.value=U.dry.value=U.ice.value=0;U.leaf.value.set(1,1,1);if(view.comp){view.comp.uniforms.heat.value=0;view.comp.uniforms.sat.value=1.06;view.comp.uniforms.grade.value.set(1,1,1)}city.closeGate(w,false)}
+function calmSea(){city.toWater(w);w.reset(S.tide*TIDE,river);w.inflow=45;w.rain=w.drain=w.inc=0;w.b0=S.tide*TIDE;w.gauge=0;for(let i=0;i<60;i++)w.step(DT);w.post(1,0);w.max.fill(0);w.flux.fill(0);view.pushWater(w);view.pushFar(()=>0);for(const c of[0,1,2])view.mark(c,()=>0);const U=view.U;U.sea.value=S.tide*TIDE;U.wet.value=U.snow.value=U.dry.value=U.ice.value=0;U.leaf.value.set(1,1,1);if(view.comp){view.comp.uniforms.heat.value=0;view.comp.uniforms.sat.value=1.12;view.comp.uniforms.grade.value.set(1,1,1)}city.closeGate(w,false)}
 const rebuild=()=>{city.build();calmSea();view.shadows()};
 const costOf=u=>u.free?0:u.cost,budget=()=>{used=city.user.reduce((a,u)=>a+costOf(u),0)+(city.gate?TOOLS.gate.c:0)+[...city.removed].length*TOOLS.clear.c;ui.budget(used,tool,undo.length>0)};
 function onChange(k){if(!w||E)return;if(k==='tide')calmSea();if(k==='night')view.setNight(S.night)}
@@ -79,7 +79,7 @@ function frame(now,force){const dt=force?(typeof force==='number'?force*.0333:.0
   if(!E||E.H.water!==false){sdt=dt*2;for(let i=0;i<Math.ceil(sdt/DT);i++)w.step(Math.min(DT,sdt/Math.ceil(sdt/DT)));w.post(sdt,0)}}
  U.ft.value+=pd;if(pd>0){const m=city.tick(pd,Math.min(sdt,1.2),t,V);shT-=dt;if(m&&shT<=0){view.shadows(1);shT=small?.5:.22}const l=Math.hypot(...(V.dir||[0,1]))||1,k=V.wind*.55/l;fx.step(pd,{x:(V.dir?.[0]||0)*k,y:(V.dir?.[1]||0)*k});fx.fallStep(pd,p,view.ctl.target)}
  view.skyStep(dt);U.sea.value=w.sea;view.pushWater(w);if(city.boom){snd.boom?.(city.boom);if(E)E.shake=Math.max(E.shake,city.boom*.25);city.boom=0}
- snd.set(V.wind,V.rain||0,V.surf||0,t);let sh=0;if(E&&E.shake>.01&&!calm){sh=E.shake;E.shake*=Math.exp(-dt*4);p.x+=Math.sin(t*61)*sh*.4;p.y+=Math.sin(t*53)*sh*.4}view.cam.updateMatrixWorld();view.render();if(sh){p.x-=Math.sin(t*61)*sh*.4;p.y-=Math.sin(t*53)*sh*.4}}
+ snd.set(V.wind,V.rain||0,V.surf||0,t);let sh=0;if(E&&E.shake>.01&&!calm){sh=E.shake;E.shake*=Math.exp(-dt*4);p.x+=Math.sin(t*61)*sh*.4;p.y+=Math.sin(t*53)*sh*.4}view.cam.updateMatrixWorld();city.fleets?.forEach(f=>f.draw());glow.step(city,t);view.render();if(sh){p.x-=Math.sin(t*61)*sh*.4;p.y-=Math.sin(t*53)*sh*.4}}
 let fps=0,fn=0;function loop(now){requestAnimationFrame(loop);if(document.hidden)return;const d=now-last;frame(now);
  // 느린 기기에서는 해상도를 낮춰 움직임을 지킨다
  if(d<200){fps+=d;if(++fn===50){const a=fps/fn;fps=fn=0;if(a>34&&opt.ao&&opt.dpr<1.3){opt.ao=false;view.comp.uniforms.aoK.value=0}else if(a>34&&opt.dpr>.75){opt.dpr=Math.max(.75,Math.min(devicePixelRatio,opt.dpr)*.8);size()}}}}
