@@ -11,7 +11,7 @@ export const autoList=docs=>[...docs.values()].flatMap(d=>(d.names||[]).map(n=>[
 const BAN=/꼬꼬무|꼬리에 꼬리를|나무위키|케이웨더|웰비안|KWeather|wellbian|충격적|경악|소름|ㅋㅋ|ㄷㄷ|[—–]|…{1}|!!/i;
 export function lint(d,docs,strict){const e=[],w=[];const need=['title','hook','lead','cat','genre','tags','region','names','img','alt','key','facts','days','body','tail','src','checked'];
  for(const k of need)if(d[k]===undefined)e.push('빠진 칸 '+k);if(e.length)return{e,w};
- if(!CATS[d.cat])e.push('갈래 '+d.cat);const gs=d.genre.filter(g=>!['odd','crime','love'].includes(g));if(!(gs.length>=1&&gs.length<=2&&gs.every(g=>GENRES[g])))e.push('장르 '+d.genre);if(d.work&&!WORKS[d.work])e.push('작품 종류 '+d.work);if(!REGIONS[d.region])e.push('지역 '+d.region);
+ if(!CATS[d.cat])e.push('갈래 '+d.cat);const gs=(d.own||d.genre).filter(g=>!['odd','crime','love'].includes(g));if(!(gs.length>=1&&gs.length<=2&&gs.every(g=>GENRES[g])))e.push('장르 '+d.genre);if(d.work&&!WORKS[d.work])e.push('작품 종류 '+d.work);if(!REGIONS[d.region])e.push('지역 '+d.region);
  if(d.geo&&!(Math.abs(d.geo[0])<=90&&Math.abs(d.geo[1])<=180))e.push('좌표');if(d.geo===undefined)e.push('빠진 칸 geo(없으면 null)');
  if(d.src.length<3)w.push('출처가 3개보다 적음');for(const[t,u]of d.src)if(!/^https:\/\//.test(u))e.push('출처 주소 '+t);
  for(const[md]of d.days)if(!/^\d\d-\d\d$/.test(md))e.push('날짜 모양 '+md);
