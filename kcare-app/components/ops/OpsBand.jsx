@@ -62,7 +62,7 @@ export default function OpsBand() {
             <Note>헬스 커넥트에서 15분쯤마다 받은 요약입니다. 실시간이 아니고 이상 여부를 판정하지 않습니다 — 응급은 센서 · SOS 로 확인하세요.</Note>
           </>
         ) : (
-          <Note>연결한 밴드가 없습니다. 어르신 휴대폰의 K-CARE 앱 › 마이 › 밴드 연결에서 어르신이 동의하면 여기에 보입니다.</Note>
+          <Note>연결한 밴드가 없습니다. 어르신 휴대폰의 K-CARE 앱 › 마이 › 밴드 연결에서 어르신이 동의하면 여기에 보입니다. 연결을 도울 때는 왼쪽 메뉴의 밴드 연결을 여세요.</Note>
         )}
         {msg && <p role="status" className="mt-1.5 text-[12px] font-bold text-navy">{msg}</p>}
       </div>

@@ -47,6 +47,7 @@ import Splash from "../components/Splash";
 import ElderHealthReport from "../components/ElderHealthReport";
 import RoleGate from "../components/RoleGate";
 import { useAuth } from "../lib/auth";
+import { useHealth } from "../lib/health-client";
 import { Art, Clay, ClayDefs, Line } from "../components/clay";
 import { BackHead, Btn, Card, DBlock, EvenGrid, Face, Pill, R, Screen, Sheet, SheetTitle, Star, TONE, Wave, WhiteBtn, eventTone, soft, solid, useToast } from "../components/ds";
 
@@ -258,6 +259,7 @@ function ElderHome() {
   const { state, dispatch } = useAppState();
   const authUser = useAuth().user;
   const liveHH = !!authUser?.household; // 테스트 가구 — 워치가 없다
+  const bandAsked = useHealth({ on: authUser?.role === "elder" }).askedAt; // 관제가 보낸 밴드 연결 요청 — 연결하면 사라진다 (2026-12-29)
   const [tab, setTabRaw] = useState("home"); // elderTab — 기본 '홈' (사분면 허브)
   const [toastEl, toast] = useToast();
   // 화면은 언마운트하지 않지만, 탭 전환 시 스크롤은 맨 위로 — 화면 머리가 잘려 보이지 않게
@@ -1300,6 +1302,21 @@ function ElderHome() {
                   <Line name="chevR" size={20} />
                 </R>
               )
+            )}
+            {/* 관제가 보낸 밴드 연결 안내 — 누르면 동의 화면(/band)이 열린다. 동의하지 않아도 된다 */}
+            {bandAsked && (
+              <R
+                d={85}
+                as="button"
+                type="button"
+                onClick={() => router.push("/band")}
+                className="ds-press flex min-h-[52px] max-w-full items-center gap-2 self-start rounded-full px-4 text-left"
+                style={{ background: TONE.green.bg, boxShadow: `0 3px 0 ${TONE.green.sh}`, color: "#2A4D33" }}
+              >
+                <Line name="watch" size={20} />
+                <span className="min-w-0 text-[16px] font-extrabold">관제에서 밴드 연결을 안내했어요</span>
+                <Line name="chevR" size={20} />
+              </R>
             )}
             {/* 추가 이용 금액 결제 요청 — 선생님이 보낸 것 · 결제하면 '결제 완료'로 사흘 남는다 (2026-10-22) */}
             {myExtras.map((x, i) => (

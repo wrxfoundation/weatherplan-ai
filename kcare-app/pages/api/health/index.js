@@ -1,6 +1,6 @@
 // 밴드 건강 기록 보기 · 연결 끊기 (2026-12-22 · docs/HEALTH-CONNECT.md 4장)
 //   GET     그 가구의 연결 상태 · 지난 30일 · 최근 48시간 — 어르신 · 보호자 · 관제 · 담당 컨시어지
-//           { ready, elders: [{ elderId, name, link, days, hours }] } · 표를 아직 안 만들었으면 ready: false (화면은 예전 그대로)
+//           { ready, elders: [{ elderId, name, link, days, hours }], askedAt } · 표를 아직 안 만들었으면 ready: false (화면은 예전 그대로)
 //   DELETE  { elderId } 연결을 끊고 받은 기록을 모두 지운다 (동의 철회) — 그 어르신 본인 · 보호자 · 관제
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "../auth/[...nextauth]";
@@ -9,6 +9,7 @@ import { dbConfigured, dbErrorCode } from "../../../lib/db";
 import { householdOf } from "../../../lib/families";
 import { activityLine, memberStillValid } from "../../../lib/members";
 import { eraseHealth, householdHealth } from "../../../lib/health-server";
+import { askedOf } from "../../../lib/health-center";
 import { sameSiteJson } from "../../../lib/http";
 
 export default async function handler(req, res) {
@@ -27,7 +28,12 @@ export default async function handler(req, res) {
     const at = await householdOf(req, user);
     if (at.error) return res.status(at.status).json({ error: at.error });
 
-    if (req.method === "GET") return res.status(200).json({ ready: true, elders: await householdHealth(at.household) });
+    if (req.method === "GET") {
+      const elders = await householdHealth(at.household);
+      // 관제가 보낸 연결 요청 — 아직 연결하지 않은 그 어르신에게만 (홈의 '밴드 연결 안내' · 2026-12-29)
+      const askedAt = user.role === "elder" && !elders.some((e) => e.elderId === user.id) ? await askedOf(at.household, String(user.id)) : null;
+      return res.status(200).json({ ready: true, elders, askedAt });
+    }
 
     if (!sameSiteJson(req)) return res.status(415).json({ error: "json-only" });
     const elderId = String(req.body?.elderId || "");

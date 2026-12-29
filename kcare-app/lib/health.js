@@ -118,3 +118,39 @@ export const clock = (iso) => (iso ? new Date(iso).toLocaleTimeString("ko-KR", {
 // 오래 안 들어옴 — 마지막 측정이 이만큼 지나면 '최근 기록이 아닙니다'라고 같이 말한다
 export const STALE_HOURS = 24;
 export const isStale = (link, now = Date.now()) => !link?.lastDataAt || now - Date.parse(link.lastDataAt) > STALE_HOURS * HOUR;
+
+// ── 관제 › 밴드 연결 (2026-12-29) — 연결이 어디까지 됐는지 · 밴드 화면과 값이 같은지 ──
+export const ASK_DAYS = 7; // 관제가 보낸 연결 요청이 어르신 홈에 보이는 날수
+// 값 확인 항목 — 결과(같음 · 다름 · 밴드에 없음)만 남기고 건강 숫자는 적지 않는다 (활동 기록은 연결을 끊어도 남는다)
+export const CHECK_ITEMS = [
+  ["steps", "걸음 수"],
+  ["sleep", "수면"],
+  ["hr", "심박수"],
+  ["o2", "산소포화도"],
+  ["app", "보호자 앱 화면"],
+];
+export const CHECK_RESULT = { same: "같음", diff: "다름", none: "기록 없음" };
+const VALUES = ["steps", "sleep", "hr", "o2"];
+// 다섯 칸을 모두 골랐고, 네 값 가운데 하나는 실제로 견준 것만 받는다. 아니면 null
+export function cleanCheck(v) {
+  const r = {};
+  for (const [k] of CHECK_ITEMS) {
+    if (typeof v?.[k] !== "string" || !Object.prototype.hasOwnProperty.call(CHECK_RESULT, v[k])) return null;
+    r[k] = v[k];
+  }
+  return VALUES.some((k) => r[k] !== "none") ? r : null;
+}
+export const resultText = (k, r) => (k === "app" && r === "none" ? "안 봄" : CHECK_RESULT[r]);
+export const checkText = (r) => CHECK_ITEMS.map(([k, label]) => `${label} ${resultText(k, r[k])}`).join(" · ");
+
+// 어르신 한 분의 단계 — row: { link, askedAt, check } (pages/api/health/center.js)
+export function linkStage(row, now = Date.now()) {
+  const l = row.link;
+  if (!l) return row.askedAt ? { key: "asked", label: "연결 요청 보냄", tone: "info" } : { key: "none", label: "연결 전", tone: "muted" };
+  if (l.status !== "ok") return { key: "off", ...(LINK_STATUS[l.status] || { label: "확인 필요", tone: "warn" }) };
+  if (!l.lastSeenAt) return { key: "waiting", label: "첫 기록 대기", tone: "info" };
+  if (!l.lastDataAt) return { key: "empty", label: "받은 기록 없음", tone: "warn" };
+  if (isStale(l, now)) return { key: "stale", label: `${STALE_HOURS}시간 넘게 없음`, tone: "warn" };
+  if (!row.check) return { key: "unchecked", label: "값 확인 전", tone: "gold" };
+  return Object.values(row.check.result).includes("diff") ? { key: "diff", label: "다른 값 있음", tone: "warn" } : { key: "ok", label: "값 확인함", tone: "ok" };
+}
