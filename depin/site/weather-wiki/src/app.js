@@ -19,7 +19,14 @@ $$('[data-save]').forEach(function(b){b.addEventListener('click',function(){var 
   if(i<0){saved.push(s);toast('이 브라우저에 저장했습니다')}else{saved.splice(i,1);toast('저장을 지웠습니다')}
   store.set('ww-saved',JSON.stringify(saved));paint();filter&&filter()})});
 
-$$('[data-random]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var l=W.items.filter(function(x){return x.s!==here});location.href=l[Math.floor(Math.random()*l.length)].h})});
+/* 이 글 추천: 서버가 없는 동안은 누른 표시만 이 브라우저에 남는다. 세는 자료가 없으니 숫자는 보이지 않는다 */
+var liked=[];try{liked=JSON.parse(store.get('ww-liked')||'[]')}catch(e){}if(!Array.isArray(liked))liked=[];
+$$('[data-like]').forEach(function(b){var s=b.dataset.like,show=function(){var on=liked.indexOf(s)>=0;b.setAttribute('aria-pressed',on);$('.t',b).textContent=on?'추천함':'이 글 추천'};show();
+  b.addEventListener('click',function(){var i=liked.indexOf(s);i<0?liked.push(s):liked.splice(i,1);store.set('ww-liked',JSON.stringify(liked));show();toast(i<0?'이 글을 추천했습니다':'추천을 거뒀습니다')})});
+
+/* 랜덤 읽기: 지금 글과 최근에 이렇게 연 마흔 편은 빼고 고른다 */
+$$('[data-random]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var r=[];try{r=JSON.parse(store.get('ww-rand')||'[]')}catch(x){}if(!Array.isArray(r))r=[];
+  var l=W.items.filter(function(x){return x.s!==here&&r.indexOf(x.s)<0});if(!l.length)l=W.items;var x=l[Math.floor(Math.random()*l.length)];store.set('ww-rand',JSON.stringify(r.concat(x.s).slice(-40)));location.href=x.h})});
 var sh=$('#share');sh&&sh.addEventListener('click',function(){var u=location.href.split(/[?#]/)[0];
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:D.title,url:u}).catch(function(){});return}
   (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){toast('주소를 복사했습니다')},function(){toast('주소를 복사하지 못했습니다. 주소창에서 복사해 주세요')})});
@@ -135,7 +142,7 @@ if(cal){var cset=tagMap($('.ctg .tg0'),function cpick(t){cset(t);var k=0;$$('sec
 /* 그림 위 유리 글판: 브라우저의 뒤 흐림(backdrop-filter)은 판이 화면 끝에 걸릴 때마다 다시 셈해 색이 튄다. 판 뒤의 그림을 한 번만 흐려 바탕으로 굳혀 둔다 */
 (function(){if(R.dataset.paper||!window.ResizeObserver)return;
   function box(im){var a=im.getBoundingClientRect(),w=im.naturalWidth,h=im.naturalHeight,k=Math.max(a.width/w,a.height/h),p=getComputedStyle(im).objectPosition.split(' ').map(function(v){return parseFloat(v)/100});return[a.left+(a.width-w*k)*p[0],a.top+(a.height-h*k)*p[1],w*k,h*k]}
-  function frost(p,im){if(!im.complete||!im.naturalWidth||!p.offsetWidth)return;var r=p.getBoundingClientRect(),b=box(im),q=14,m=2,w=Math.max(4,Math.round(r.width/q)),h=Math.max(3,Math.round(r.height/q)),c=D.createElement('canvas'),x=c.getContext('2d'),d=D.createElement('canvas'),y=d.getContext('2d'),fx=w/r.width,fy=h/r.height;
+  function frost(p,im){if(!im.complete||im.naturalWidth<8||!p.offsetWidth)return;var r=p.getBoundingClientRect(),b=box(im),q=14,m=2,w=Math.max(4,Math.round(r.width/q)),h=Math.max(3,Math.round(r.height/q)),c=D.createElement('canvas'),x=c.getContext('2d'),d=D.createElement('canvas'),y=d.getContext('2d'),fx=w/r.width,fy=h/r.height;
     c.width=w+m*2;c.height=h+m*2;d.width=w*4;d.height=h*4;x.imageSmoothingQuality=y.imageSmoothingQuality='high';
     try{x.drawImage(im,(b[0]-r.left)*fx+m,(b[1]-r.top)*fy+m,b[2]*fx,b[3]*fy);for(var i=0;i<3;i++){x.globalAlpha=.25;[[1,0],[-1,0],[0,1],[0,-1]].forEach(function(o){x.drawImage(c,o[0],o[1])})}
       y.drawImage(c,m,m,w,h,0,0,d.width,d.height);p.style.setProperty('--fr','url('+d.toDataURL('image/jpeg',.9)+')');p.classList.add('frz')}catch(e){}}
@@ -216,13 +223,59 @@ window.WWU={$:$,$$:$$,el:el,store:store,by:by,toast:toast,anim:anim,fold:fold,hi
   b.addEventListener('click',function(){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});var h=$('.top a');if(h)h.focus({preventScroll:true})})})();
 anim(D);
 
+/* 글 묶음 판: 지도의 숫자, 색인의 하위 소재가 함께 쓴다. 열두 편까지 펴고 나머지는 단추로 */
+function sheet(box,title,items,close,sub){box.textContent='';var h=el('div','mh'),u=el('ul');h.appendChild(el('h3','',title));if(close){var b=el('button','btn line','닫기');b.type='button';b.addEventListener('click',close);h.appendChild(b)}
+  items.forEach(function(x,i){var li=el('li'),t=el('a','',x.t);t.href=x.h;li.appendChild(t);li.appendChild(el('span','',sub(x)));li.hidden=items.length>14&&i>11;u.appendChild(li)});box.appendChild(h);box.appendChild(u);
+  var hid=$$('li[hidden]',u);if(hid.length){var mb=el('button','btn line',hid.length+'편 더 보기');mb.type='button';mb.addEventListener('click',function(){hid.forEach(function(x){x.hidden=false});mb.remove();$('a',hid[0]).focus({preventScroll:true})});box.appendChild(mb)}}
+function pickSlugs(m){return m.split(' ').map(function(s){return by[s]}).filter(Boolean)}
+var calm=matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth';
+
 /* 지도에서 가까이 모인 글: 숫자를 누르면 지도 아래에 펼친다. 다시 누르거나 닫으면 접힌다 */
 $$('.pin.cl').forEach(function(a){a.setAttribute('role','button');a.setAttribute('aria-expanded','false');
   var sec=a.closest('.maps'),box=$$('.mls',sec)[a.closest('.mk')?1:0];
   function shut(){$$('.pin.cl.on',sec).forEach(function(x){x.classList.remove('on');x.setAttribute('aria-expanded','false')});$$('.mls',sec).forEach(function(m){m.hidden=true})}
   a.addEventListener('keydown',function(e){if(e.key===' '){e.preventDefault();a.click()}});
   a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();var was=a.classList.contains('on');shut();if(was)return;
-    a.classList.add('on');a.setAttribute('aria-expanded','true');box.textContent='';var h=el('div','mh'),b=el('button','btn line','닫기'),u=el('ul');b.type='button';b.addEventListener('click',function(){shut();a.focus({preventScroll:true})});h.appendChild(el('h3','',a.getAttribute('aria-label').replace(' 펼치기','')));h.appendChild(b);
-    a.dataset.m.split(' ').forEach(function(s,i,l){var x=W.items.filter(function(i){return i.s===s})[0];if(!x)return;var li=el('li'),t=el('a','',x.t);t.href=x.h;li.appendChild(t);li.appendChild(el('span','',x.p||W.regs[x.r]));li.hidden=l.length>14&&i>11;u.appendChild(li)});
-    box.appendChild(h);box.appendChild(u);var hid=$$('li[hidden]',u);if(hid.length){var mb=el('button','btn line',hid.length+'편 더 보기');mb.type='button';mb.addEventListener('click',function(){hid.forEach(function(x){x.hidden=false});mb.remove();$('a',hid[0]).focus({preventScroll:true})});box.appendChild(mb)}box.hidden=false;box.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})})});
+    a.classList.add('on');a.setAttribute('aria-expanded','true');sheet(box,a.getAttribute('aria-label').replace(' 펼치기',''),pickSlugs(a.dataset.m),function(){shut();a.focus({preventScroll:true})},function(x){return x.p||W.regs[x.r]});box.hidden=false;box.scrollIntoView({block:'nearest',behavior:calm})})});
+
+/* 색인: 하위 소재를 누르면 그 줄 바로 아래에 글이 펼쳐진다. 한 번에 하나만 연다 */
+(function(){var as=$$('.ix td a[data-m]');if(!as.length)return;var row=null,cur=null;
+  function shut(){if(row)row.remove();if(cur){cur.setAttribute('aria-expanded','false')}row=cur=null}
+  as.forEach(function(a){a.setAttribute('role','button');a.setAttribute('aria-expanded','false');
+    a.addEventListener('keydown',function(e){if(e.key===' '){e.preventDefault();a.click()}});
+    a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();var was=cur===a;shut();if(was)return;
+      cur=a;a.setAttribute('aria-expanded','true');var tr=a.closest('tr'),td=el('td'),d=el('div','mls'),l=pickSlugs(a.dataset.m);row=el('tr','ixo');td.colSpan=tr.children.length;td.appendChild(d);row.appendChild(td);
+      sheet(d,tr.dataset.t+' · '+$('span',a).textContent+' '+l.length+'편',l,function(){var c=cur;shut();c.focus({preventScroll:true})},function(x){return x.k});tr.after(row);row.scrollIntoView({block:'nearest',behavior:calm})})});
+  var bar=$('.ixb');if(!bar)return;var vs=$$('.view button',bar),ts=$$('[data-ix]'),qx=$('input',bar),out=$('.ixr'),mode=store.get('ww-ix')==='sub'?'sub':'cat';$('.view',bar).hidden=$('.q',bar).hidden=false;
+  function show(){var ws=words(qx.value);shut();vs.forEach(function(b){b.setAttribute('aria-pressed',b.value===mode)});ts.forEach(function(t){t.hidden=ws.length>0||t.dataset.ix!==mode});out.hidden=!ws.length;
+    if(ws.length){var l=search(ws).filter(function(r){return r.s>=30*ws.length}).map(function(r){return r.x});if(l.length)sheet(out,'「'+qx.value.trim()+'」 '+l.length+'편',l,null,function(x){return x.k});else{out.textContent='';out.appendChild(el('p','','찾는 글이 없습니다. 다른 낱말이나 초성으로 찾아보세요.'))}}}
+  vs.forEach(function(b){b.addEventListener('click',function(){mode=b.value;store.set('ww-ix',mode);qx.value='';show()})});qx.addEventListener('input',show);show()})();
+
+/* 글을 열 때 기상현상 하나가 가운데에 잠깐 떴다 사라진다. video/op-*.mp4 는 위 절반이 색, 아래 절반이 비치는 정도라 배경이 없다.
+   다음에 띄울 것을 미리 골라 받아 두고, 누르거나 굴리면 바로 물러난다. 움직임 줄이기 · 데이터 아끼기 · 전자책 화면에서는 나오지 않는다 */
+(function(){var O=['sun','rain','snow','bolt','wind','twist','moon','hail','bow','bow2','aurora','halo','crystal','petal','cumulus','sunset'],k=store.get('ww-op'),off=function(){R.classList.remove('op')};
+  if(calm==='instant'||(navigator.connection&&navigator.connection.saveData)||R.dataset.paper==='ink')return off();
+  function next(){var l=O.filter(function(x){return x!==k}),n=l[Math.floor(Math.random()*l.length)];fetch('video/op-'+n+'.mp4').then(function(r){if(r.ok)return r.blob()}).then(function(b){if(b)store.set('ww-op',n)}).catch(function(){})}
+  function later(){setTimeout(next,600)}
+  if(!D.body.classList.contains('dp')||location.hash){off();if(O.indexOf(k)<0)later();return}
+  if(O.indexOf(k)<0)k=O[Math.floor(Math.random()*O.length)];
+  var box=el('div','opn'),c=el('canvas'),v=el('video'),g=c.getContext('webgl',{alpha:true,premultipliedAlpha:true}),on=true,late,stop=['pointerdown','keydown','wheel','touchmove'];c.width=c.height=448;box.setAttribute('aria-hidden','true');g&&g.viewport(0,0,448,448);
+  function end(){if(!on)return;on=false;clearTimeout(late);off();box.classList.add('out');v.pause();setTimeout(function(){box.remove();v.removeAttribute('src')},260);stop.forEach(function(e){removeEventListener(e,end)});later()}
+  if(!g)return end();
+  var P=g.createProgram();function sh(t,x){var s=g.createShader(t);g.shaderSource(s,x);g.compileShader(s);g.attachShader(P,s)}
+  sh(g.VERTEX_SHADER,'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}');
+  sh(g.FRAGMENT_SHADER,'precision mediump float;varying vec2 u;uniform sampler2D t;void main(){float a=smoothstep(.03,.97,texture2D(t,vec2(u.x,.502+u.y*.496)).r);vec3 c=texture2D(t,vec2(u.x,.002+u.y*.496)).rgb;gl_FragColor=vec4(min(c,vec3(a)),a);}');
+  g.bindAttribLocation(P,0,'p');g.linkProgram(P);g.useProgram(P);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
+  g.bindTexture(g.TEXTURE_2D,g.createTexture());[g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T].forEach(function(w){g.texParameteri(g.TEXTURE_2D,w,g.CLAMP_TO_EDGE)});g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);
+  function draw(){if(!on)return;if(v.readyState>1){g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,v);g.drawArrays(g.TRIANGLES,0,3);box.classList.add('go')}requestAnimationFrame(draw)}
+  v.muted=true;v.playsInline=true;v.addEventListener('playing',function(){clearTimeout(late);draw()});v.addEventListener('ended',end);v.addEventListener('error',end);
+  v.addEventListener('timeupdate',function(){if(v.currentTime>1.75)end()});late=setTimeout(end,1500);
+  stop.forEach(function(e){addEventListener(e,end,{passive:true})});
+  box.appendChild(c);D.body.appendChild(box);v.src='video/op-'+k+'.mp4';var pl=v.play();pl&&pl.catch(end)})();
+// ── 기록 챕터: 지금 이 순간 · 특출난 기록 · 세계와 한국을 한 쪽에서 바꿔 본다. 칸 안의 자리(#lv-a 따위)로 들어와도 그 칸이 열린다
+(function(){var S=[].slice.call(D.querySelectorAll('.chs')),B=[].slice.call(D.querySelectorAll('.chh .view button'));if(!B.length)return;
+  function show(id){S.forEach(function(x){x.classList.toggle('on',x.id===id)});B.forEach(function(b){b.setAttribute('aria-pressed',b.value===id)});dispatchEvent(new Event('resize'))}
+  B.forEach(function(b){b.addEventListener('click',function(){show(b.value);history.replaceState(null,'',location.pathname+location.search+'#'+b.value)})});
+  function hash(){var e=D.getElementById(decodeURIComponent(location.hash.slice(1))),s=e&&e.closest('.chs');if(!s)return;if(!s.classList.contains('on'))show(s.id);(e===s?D.querySelector('.chh'):e).scrollIntoView({behavior:'instant'})}
+  addEventListener('hashchange',hash);if(location.hash)hash()})();
 })();

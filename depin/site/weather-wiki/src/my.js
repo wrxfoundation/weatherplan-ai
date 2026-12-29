@@ -124,7 +124,13 @@ var sh=$('#ms');function shelf(){sh.textContent='';var sv=[],ps={},mk={},j=funct
   var rd=Object.keys(ps).filter(function(s){return by[s]&&ps[s].p>=3&&ps[s].p<96}).sort(function(a,b){return ps[b].t-ps[a].t}).slice(0,8);
   row('읽던 글',rd.map(function(s){return[s,ps[s].p+'%까지','#go']}));
   var bm=[];Object.keys(mk).forEach(function(s){if(by[s])mk[s].forEach(function(m,i){bm.push([s,m.x,'#mark'+i])})});row('책갈피',bm);
+  // 표시한 문장(형광펜): 문서마다 모아 보이고, 누르면 그 자리로 간다
+  var hs=j('ww-hl',{}),hk=Object.keys(hs).filter(function(s){return by[s]&&hs[s].length}).sort(function(a,b){var m=function(s){return Math.max.apply(0,hs[s].map(function(h){return h.t}))};return m(b)-m(a)}),cl=function(x){return x.replace(/\u2060/g,'').replace(/\s+/g,' ').trim()};
+  if(hk.length){var hh=el('div','hh'),cp=el('button','ezl','모두 복사');cp.type='button';txt(hh,'h3','표시한 문장');hh.appendChild(cp);sh.appendChild(hh);
+    cp.addEventListener('click',function(){var t=hk.map(function(s){return by[s].t+'\n'+hs[s].map(function(h){return'- '+cl(h.x)}).join('\n')}).join('\n\n');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){U.toast('표시한 문장을 모두 복사했습니다')},function(){U.toast('복사하지 못했습니다')})});
+    hk.forEach(function(s){txt(sh,'h4',by[s].t);var u=el('ul','hq');hs[s].forEach(function(h){var li=el('li'),a=el('a'),x=el('button','','지우기'),m=el('mark','hl',cl(h.x));m.dataset.c=h.c;a.href=by[s].h+'#hl'+h.t;a.appendChild(m);x.type='button';x.setAttribute('aria-label','표시 지우기: '+cl(h.x));
+      x.addEventListener('click',function(){var n=j('ww-hl',{});n[s]=(n[s]||[]).filter(function(q){return q.t!==h.t});if(!n[s].length)delete n[s];store.set('ww-hl',JSON.stringify(n));shelf()});li.appendChild(a);li.appendChild(x);u.appendChild(li)});sh.appendChild(u)})}
   row('저장한 문서',sv.filter(function(s){return by[s]}).map(function(s){return[s,by[s].k]}));
-  if(!sh.firstChild)txt(sh,'p','아직 비어 있습니다. 문서의 「저장」을 누르거나 읽다가 책갈피를 꽂으면 여기에 모입니다.')}
+  if(!sh.firstChild)txt(sh,'p','아직 비어 있습니다. 문서의 「저장」을 누르거나 읽다가 책갈피를 꽂고 형광펜을 그으면 여기에 모입니다.')}
 shelf();window.WWT0={sign:sign,toSolar:toSolar,sun:sun,judge:judge,read:read};
 })();
