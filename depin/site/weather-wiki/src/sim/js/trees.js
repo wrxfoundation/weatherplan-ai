@@ -15,7 +15,9 @@ export class Forest{
  constructor(view,cap,texs){this.cap=cap;this.n=0;this.items=[];const g=new T.InstancedBufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([-.5,-.5,0,.5,-.5,0,.5,.5,0,-.5,.5,0],3));g.setAttribute('normal',new T.Float32BufferAttribute([0,0,1,0,0,1,0,0,1,0,0,1],3));g.setIndex([0,1,2,0,2,3]);
   const a=k=>{const t=new T.InstancedBufferAttribute(new Float32Array(cap*4),4);t.setUsage(T.DynamicDrawUsage);g.setAttribute(k,t);return t};this.iP=a('iP');this.iT=a('iT');this.iL=a('iL');g.instanceCount=0;this.g=g;const U=view.U,ex={aD:{value:texs.d},aN:{value:texs.n}};
   const m=new T.MeshStandardMaterial({color:0xffffff,roughness:1,side:T.DoubleSide});m.alphaToCoverage=view.opt.msaa>0;m.onBeforeCompile=s=>{Object.assign(s.uniforms,ex,pick(U,[...SKYU,...STATE,'ws','wind','leaf']));
-   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\n'+VERT).replace('#include <begin_vertex>','vec3 transformed=tree();vWp=transformed;');
+   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform vec3 sunV;'+VERT).replace('#include <begin_vertex>','vec3 transformed=tree();vWp=transformed;')
+   // 그림자는 빛 쪽으로 나무 반 그루쯤 나간 자리에서 살핀다. 그러지 않으면 제 그림자가 제 앞면을 비스듬히 가른다
+   .replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n#ifdef USE_SHADOWMAP\nworldPosition.xyz+=sunV*iP.w*.62;\n#endif');
    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
    uniform sampler2D aD,aN,noise;uniform float time,wet,snow,dry,night,ice;uniform vec3 leaf;varying vec2 vU;varying vec3 vT3,vB3,vV3,vWp;varying vec4 vI;varying float vH;${SKY}vec3 tN3;float tLf;`)
    .replace('#include <color_fragment>',`{vec4 d=texture2D(aD,vU);vec4 nz=texture2D(noise,vU*vec2(16.,30.)+vI.z*7.);float a=d.a;vec3 n=texture2D(aN,vU).rgb;tLf=n.b;float bu=vI.y;
