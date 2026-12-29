@@ -7,7 +7,8 @@ export const RATE={
  rain:[520e3*GT,1e8,'억 톤',2,[3]],seaup:[449.5e3*GT,1e8,'억 톤',2,[3]],landup:[70.6e3*GT,1e8,'억 톤',2,[3]],searain:[403.5e3*GT,1e8,'억 톤',2,[3]],landrain:[116.5e3*GT,1e8,'억 톤',2,[3]],
  glac:[273*GT,1,'톤',0,[4]],green:[264*GT,1,'톤',0,[5]],antar:[135*GT,1,'톤',0,[5]],
  sahara:[182e6,1,'톤',0,[6]],amazon:[27.7e6,1,'톤',0,[6]],space:[5200e3,1,'kg',0,[7]],
- sun:[2778e9,1e4,'만 kWh',0,[8]],wind:[2715e9,1e4,'만 kWh',0,[9]],co2:[38.2*GT,1,'톤',0,[10]]};
+ sun:[2778e9,1e4,'만 kWh',0,[8]],wind:[2715e9,1e4,'만 kWh',0,[9]],co2:[38.2*GT,1,'톤',0,[10]],
+ light:[173e12*24*D,1e12,'조 kWh',2,[11]]};// 173,000TW = 1,730억 MW 를 하루 24시간씩 한 해
 export const SRC=[
  ['미국 항공우주국: 번개 관측 위성 OTD 로 본 세계 번개 분포','https://ntrs.nasa.gov/citations/20020051098'],
  ['미국 국립악천후연구소: 뇌우 기초','https://www.nssl.noaa.gov/education/svrwx101/thunderstorms/'],
@@ -18,12 +19,18 @@ export const SRC=[
  ['프랑스 국립과학연구원: 해마다 떨어지는 우주 먼지','https://www.cnrs.fr/en/press/more-5000-tons-extraterrestrial-dust-fall-earth-each-year'],
  ['엠버: 세계 전력 보고서 2026, 2025년 돌아보기','https://ember-energy.org/latest-insights/global-electricity-review-2026/2025-in-review/'],
  ['엠버: 세계 전력 보고서 2026, 전력 수요와 공급','https://ember-energy.org/latest-insights/global-electricity-review-2026/electricity-demand-and-supply-trends/'],
- ['세계 탄소 프로젝트: 2026년 세계 탄소 수지','https://www.eurekalert.org/news-releases/1150611']];
+ ['세계 탄소 프로젝트: 2026년 세계 탄소 수지','https://www.eurekalert.org/news-releases/1150611'],
+ ['매사추세츠공대: 세계가 쓰는 에너지와 햇빛','https://news.mit.edu/2011/energy-scale-part3-1026']];
 const LIVE=[
  ['미국 해양대기청 우주기상예보센터: 실시간 태양풍','https://www.swpc.noaa.gov/products/real-time-solar-wind'],
  ['미국 해양대기청 우주기상예보센터: 행성 K지수','https://www.swpc.noaa.gov/products/planetary-k-index'],
  ['미국 국립기상청: 공개 자료 창구','https://www.weather.gov/documentation/services-web-api'],
- ['미국 해양대기청 지구감시연구소: 세계 이산화탄소 흐름','https://gml.noaa.gov/ccgg/trends/global.html']];
+ ['미국 해양대기청 지구감시연구소: 세계 이산화탄소 흐름','https://gml.noaa.gov/ccgg/trends/global.html'],
+ ['미국 해양대기청 우주기상예보센터: 위성이 잰 태양의 엑스선','https://www.swpc.noaa.gov/products/goes-x-ray-flux'],
+ ['미국 해양대기청 우주기상예보센터: 흑점과 태양 주기','https://www.swpc.noaa.gov/phenomena/sunspotssolar-cycle'],
+ ['미국 항공우주국: 태양 폭발의 등급','https://science.nasa.gov/sun/solar-storms-and-flares/'],
+ ['미국 항공우주국 SDO 위성과 AIA · EVE · HMI 연구팀: 태양 사진','https://sdo.gsfc.nasa.gov/data/'],
+ ['워싱턴산 관측소: 1934년의 바람','https://www.mountwashington.org/about-us/history/world-record-wind.aspx']];
 const nf=(v,d=0)=>v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
 // 비유: [무엇에 견주었나, 셈, 출처 이름, 출처 주소]. 화면의 비유 문장(Y)과 셈법 표가 함께 쓴다
 const SOY=2.9e9,CUP=3,CAR=4.6,ONE=10748,AU=149.6e6,SB=325;// 소양호 물(톤), 한 사람이 하루 마시는 물(L), 승용차 한 대가 한 해 내뿜는 양(톤), 한 사람이 한 해 쓰는 전기(kWh), 해까지와 서울에서 부산까지의 거리(km)
@@ -91,6 +98,17 @@ function water(){const H=300,k=(H-24)/520.1,sea=449.5*k,land=70.6*k,sr=403.5*k,l
  const lab=(top,h,t,k2)=>`<div style="top:${((top+h/2)/H*100).toFixed(1)}%"><h4>${t}</h4>${num(k2)}</div>`;
  return`<figure class="lv-w"><div class="lv-wl">${lab(0,sea,'바다에서 오른 물','seaup')}${lab(ly,land,'땅에서 오른 물','landup')}</div><div class="lv-wf">${rib(0,0,sr,'s')}${rib(sr,y2,x,'x')}${rib(ly,y2+x,land,'l')}<svg viewBox="0 0 400 ${H}" preserveAspectRatio="none" role="img" aria-label="바다에서 오른 물은 대부분 바다에 다시 내리고, 일부가 땅으로 건너간다. 땅에서 오른 물은 땅에 내린다">${mid(0,0,sr*.5,'s')}${mid(sr*.5,sr*.5,sr*.5,'s')}${mid(sr,y2,x,'x')}${mid(ly,y2+x,land,'l')}</svg></div><div class="lv-wl r">${lab(0,sr,'바다에 내린 비와 눈','searain')}${lab(y2,lr,'땅에 내린 비와 눈','landrain')}</div></figure>`}
 const link=(L,docs,esc,l)=>{const a=l.filter(s=>docs.has(s));return a.length?`<p class="lv-l">${a.map(s=>`<a class="wl" href="${L(s)}">${esc(docs.get(s).title)}</a>`).join('')}</p>`:''};
+// ── 뒤에 더한 것: 세는 숫자 둘(햇빛 · 기상 풍선)과 받아 온 값 셋(태양의 엑스선 · 흑점 · 산꼭대기 바람)
+const BAL=[['미국 국립기상청 내슈빌: 고층 관측','https://www.weather.gov/ohx/upperair'],['미국 국립기상청: 라디오존데','https://www.weather.gov/upperair/factsheet']];
+const moreSum=({ico},go)=>`<div class="lv-g2"><div class="lv-blk"><h3>${ico('ray')}지구에 닿은 햇빛</h3>${num('light')}<p class="lv-s">${per} · 1초에 480억 kWh ${ref('light')}</p><p class="lv-y">온 세계가 2025년 한 해 동안 햇빛으로 만든 전기는, 지구에 햇빛이 ${nf(RATE.sun[0]/sec('light'))}초 동안 닿은 만큼입니다.</p><p class="lv-x">온 세계가 쓰는 에너지의 1만 배가 넘는 햇빛이 쉬지 않고 옵니다. 구름에 되비쳐 나가는 몫까지 더한 값입니다.</p>${go(['greenhouse-effect'])}</div>
+<div class="lv-blk"><h3>${ico('balloon')}온 세계가 함께 띄우는 기상 풍선</h3><p class="lv-v"><span class="vh">하루 두 번</span><b aria-hidden="true" data-lvnext>하루 두 번</b></p><p class="lv-s">다음 관측 시각까지 <a class="lv-r" href="#how" aria-label="셈법과 출처">12</a></p><div class="lv-dy" aria-hidden="true"><i data-lvday><u style="left:37.5%"></u><u style="left:87.5%"></u><em></em></i><p><span>0시</span><span>낮 12시</span><span>24시</span></p></div><p class="lv-y">세계 900곳 가까이에서 같은 시각에 풍선을 띄웁니다. 우리 시각으로 아침 9시와 밤 9시입니다.</p><p class="lv-x">풍선은 관측 시각보다 길게는 한 시간 먼저 떠오릅니다. 모두 때를 맞추는 까닭은 하늘 전체를 한순간의 사진처럼 담기 위해서입니다.</p>${go(['radiosonde'])}</div></div>`;
+// 해 사진은 live.js 가 SDO 위성의 최신 사진으로 채운다. 못 받으면 사진 자리를 접는다
+const sun=(f,alt,cap)=>`<figure class="lv-sn" hidden><img data-lvsun="${f}" alt="${alt}" width="512" height="512" decoding="async" referrerpolicy="no-referrer"><figcaption class="lv-s">${cap}</figcaption></figure>`;
+const moreGot=({ico},go)=>`<div class="lv-g2 lv-su"><div class="lv-blk" data-lvget="spot">${sun('HMIIF','위성이 찍은 해. 주황빛 둥근 면에 검은 점이 보이면 그것이 흑점이다','나사 위성이 가장 최근에 찍은 해')}<div><h3>${ico('spot')}태양의 흑점 수</h3><p class="lv-v">${wait}</p><p class="lv-s" data-lvat="spot">미국 해양대기청</p><svg viewBox="0 0 480 120" preserveAspectRatio="none" aria-hidden="true"></svg><p class="lv-y">검어 보여도 3,900도쯤으로 뜨겁습니다. 둘레가 5,500도쯤이라 어두워 보일 뿐입니다.</p><p class="lv-x">점의 무리 하나를 10으로, 그 안의 점 하나를 1로 쳐서 더한 수입니다. 그래서 0 다음은 11입니다. 11년쯤을 두고 늘었다 줄기를 되풀이합니다.</p></div></div>
+<div class="lv-blk" data-lvget="flare">${sun('0131','위성이 찍은 해. 청록빛 둥근 면에서 폭발이 잦은 자리가 밝게 빛난다','폭발한 자리가 밝게 보이는 파장으로 찍은 해')}<div><h3>${ico('flare')}태양이 내뿜는 엑스선</h3><p class="lv-v">${wait}<small>급</small></p><p class="lv-s" data-lvat="flare">미국 해양대기청</p><div class="lv-mt lv-fx" aria-hidden="true"><i><em></em></i><p><span>A</span><span>B</span><span>C</span><span>M</span><span>X</span></p></div><p class="lv-y" data-lvx></p><p class="lv-x">태양에서 폭발이 일어나면 이 값이 치솟습니다. A, B, C, M, X의 차례로 한 글자마다 열 배씩 세집니다.</p>${go(['solar-storm-1972'])}</div></div></div>
+<div class="lv-blk lv-pk" data-lvget="peak"><div><h3>${ico('peak')}워싱턴산 꼭대기의 바람</h3><p class="lv-v">${wait}<small>km/h</small></p><p class="lv-s" data-lvat="peak">미국 국립기상청</p></div><div><div class="lv-mt" aria-hidden="true"><i><u></u><em></em></i><p><span>0</span><span>1934년의 372</span></p></div><p class="lv-y" data-lvx></p><p class="lv-x">미국 북동부의 산입니다. 1934년 4월 12일 이 꼭대기에서 시속 372km의 바람을 쟀습니다. 줄의 오른쪽 끝이 그 값입니다.</p>${go(['mount-washington-1934','mount-washington-cat'])}</div></div>`;
+const moreRow=(row,esc)=>`${row('햇빛','17만 3,000테라와트가 쉬지 않고 닿음','1초에 480억 kWh. 햇빛으로 만든 전기 2,778TWh를 이것으로 나누면 58초','light')}
+<tr><th scope="row">기상 풍선</th><td>900곳 가까이에서 하루 두 번, 세계 표준시 0시와 12시</td><td>곳의 수는 자료에 따라 800곳 남짓으로도 적힘. 풍선 수를 센 값이 아니라 시각까지 남은 시간</td><td>12 ${BAL.map(([t,u])=>`<a href="${u}">${esc(t)}</a>`).join('<br>')}</td></tr>`;
 export function livePage({L,ico,esc,docs}){
  const go=l=>link(L,docs,esc,l);
  const row=(t,v,how,k)=>`<tr><th scope="row">${t}</th><td>${v}</td><td>${how}</td><td>${RATE[k][4].map(n=>`<a href="${SRC[n-1][1]}">${esc(SRC[n-1][0])}</a>`).join('<br>')}</td></tr>`;
@@ -108,11 +126,13 @@ export function livePage({L,ico,esc,docs}){
 <ol class="lv-du"><li><b>1억 8,200만 톤</b>한 해에 사하라를 떠남</li><li><b>1억 3,200만 톤</b>남아메리카 앞바다에 닿음</li><li><b>2,770만 톤</b>아마존 숲에 내려앉음</li></ol>${go(['bodele-dust','darwin-dust-1832','hwangsa'])}</div>
 <div class="lv-blk">${pic('space')}<h3>${ico('spark')}땅에 닿은 우주 먼지</h3>${num('space')}<p class="lv-s">${per} · 한 해 5,200톤 ${ref('space')}</p>${say('space')}<p class="lv-x">혜성과 소행성에서 온 부스러기입니다. 남극의 눈에서 골라낸 알갱이로 지구 전체의 양을 어림했습니다.</p></div></div>
 <div class="lv-blk"><h3>${ico('hot')}날씨가 만든 전기</h3><p class="lv-s">${per} · 2025년의 속도 ${ref('sun')} ${ref('wind')}</p><div class="lv-el">${[['sun','sun','햇빛'],['mill','wind','바람']].map(([p,k,t])=>`<div>${pic(p)}<div><h4>${t}</h4>${num(k)}${say(k)}</div></div>`).join('')}</div><p class="lv-x">2025년에는 햇빛으로 만든 전기가 바람으로 만든 전기를 앞질렀습니다.</p></div>
+${moreSum({ico},go)}
 <div class="lv-blk"><div class="lv-wh"><div><h3>${ico('cloud')}화석연료가 내뿜은 이산화탄소</h3>${num('co2')}<p class="lv-s">${per} · 1초에 1,211톤, 2026년 전망치의 속도 ${ref('co2')}</p>${say('co2')}<div data-lvget="co2" class="lv-co"><h4>그래서 지금 공기에는 ${GOT}</h4><p class="lv-v">${wait}<small>ppm</small></p><svg viewBox="0 0 480 120" preserveAspectRatio="none" aria-hidden="true"></svg><p class="lv-s" data-lvat="co2">공기 알갱이 백만 개 가운데 이산화탄소의 수</p></div>${go(['keeling-curve','greenhouse-effect'])}</div>${pic('co2')}</div></div></section>
 <section class="lv-sec" aria-labelledby="lv-b"><div class="lv-sh"><h2 id="lv-b">지금 받아 온 값</h2><p>${GOT} 이 쪽을 여는 순간 관측 기관에서 받아 옵니다. 못 받으면 못 받았다고 적습니다. <button type="button" class="lv-re" data-lvre hidden>${ico('again')}다시 받기</button></p></div>
 <div class="lv-g3 lv-got"><div class="lv-c">${pic('wind')}<h3>${ico('wind')}태양풍</h3>${windV}${gauge}<p class="lv-s"><span data-lvat="wind">미국 해양대기청</span></p><p class="lv-y" data-lvtrip="long"></p><p class="lv-x">지구로 불어오는 해의 바람입니다. 흔히 초속 400km쯤이고, 빠른 바람은 500에서 800km로 붑니다.</p></div>
 <div class="lv-c" data-lvget="kp">${pic('kp')}<h3>${ico('spark')}지구 자기장의 흔들림</h3><p class="lv-v">${wait}<small>Kp</small></p><div class="lv-kp" aria-hidden="true">${Array.from({length:9},(_,i)=>`<i style="--h:${20+i*10}%"${i>3?' class="g"':''}></i>`).join('')}</div><p class="lv-s"><span data-lvat="kp">미국 해양대기청</span></p><p class="lv-x">0에서 9까지입니다. 5부터 지자기 폭풍이라 부르고, 그만큼 오로라도 넓게 번집니다.</p>${go(['aurora','joseon-aurora'])}</div>
 <div class="lv-c" data-lvget="alert">${pic('alert')}<h3>${ico('warn')}미국에 내려진 특보와 안내</h3><p class="lv-v">${wait}<small>건</small></p><div class="lv-al" aria-hidden="true"><i class="a"></i><i class="b"></i></div><p class="lv-s"><span data-lvat="alert">미국 국립기상청</span></p><p class="lv-x">경보와 주의보, 알림을 모두 센 수입니다. 바다 구역의 것도 들어 있습니다.</p></div></div>
+${moreGot({ico},go)}
 <div class="lv-blk"><h3>${ico('hot')}같은 순간, 네 곳의 기온</h3><ul class="lv-tp">${PL.map(([id,t,n])=>`<li data-lvget="t" data-id="${id}"><span><b>${t}</b><small>${n}</small></span><i aria-hidden="true"><em></em></i><p class="lv-v">${wait}<small>℃</small></p><small data-lvat="t">미국 국립기상청</small></li>`).join('')}</ul><p class="lv-x" id="lv-ax">줄의 왼쪽 끝은 영하 50도, 오른쪽 끝은 영상 50도이고 가운데 금이 0도입니다. 관측소가 한 시간쯤에 한 번 보내는 값입니다.</p><p class="lv-y" data-lvgap></p>${go(['death-valley-1913','oymyakon'])}</div></section>
 <section class="lv-sec" aria-labelledby="lv-c"><div class="lv-sh"><h2 id="lv-c">날씨와 공기가 앗아간 목숨</h2><p>한 해의 추정을 365일로 나눈 하루 몫입니다. 지금 세고 있는 숫자가 아닙니다.</p></div>
 <ul class="lv-lo">${LOST.map(([v,n,t,y,x,l,sn,su])=>`<li><div><h3>${t}</h3><p class="lv-v"><small>하루</small><b>${n}</b><small>명</small></p><i aria-hidden="true" style="--w:${(v/(4.5e6/D)*100).toFixed(1)}%"></i><p class="lv-s">${y}</p></div><div><p class="lv-x">${x}</p><p class="lv-s"><a href="${su}">${esc(sn)}</a></p>${go(l)}</div></li>`).join('')}</ul>
@@ -129,6 +149,7 @@ ${row('우주 먼지','한 해 5,200톤','남극에서 거둔 알갱이로 어�
 ${row('햇빛 전기','2025년 2,778TWh','낮과 밤, 철의 차이는 담지 못함','sun')}
 ${row('바람 전기','2025년 2,715TWh','바람이 센 날과 약한 날의 차이는 담지 못함','wind')}
 ${row('이산화탄소','2026년 382억 톤(전망)','화석연료와 시멘트만. 숲을 없애며 나온 것은 빠짐','co2')}
+${moreRow(row,esc)}
 </tbody></table></div>
 <h3 class="lv-h3">비유는 이렇게 셌습니다</h3><div class="lv-tw"><table class="lv-tb"><thead><tr><th scope="col">무엇에 견주었나</th><th scope="col">셈</th><th scope="col">출처</th></tr></thead><tbody>${YS.map(([a,b,c,d])=>`<tr><th scope="row">${a}</th><td>${b}</td><td><a href="${d}">${esc(c)}</a></td></tr>`).join('')}<tr><th scope="row">서울에서 부산까지</th><td>두 시청 사이의 직선거리 ${SB}km를 지금 받은 태양풍의 속도로 나눔. 해까지는 1억 4,960만 km</td><td>위도와 경도로 셈함</td></tr></tbody></table></div>
 <p class="fine">받아 온 값의 출처: ${LIVE.map(([t,u])=>`<a href="${u}">${t}</a>`).join(', ')}. 받아 오는 동안 읽는 분의 브라우저가 이 기관들의 서버에 바로 묻습니다. 날씨위키는 그 기관들과 관계가 없습니다. 급한 판단에는 각 기관의 공식 발표를 보세요.</p></section>${NOJS}</div>`}}
