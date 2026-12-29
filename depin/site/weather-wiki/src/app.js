@@ -253,7 +253,7 @@ $$('.pin.cl').forEach(function(a){a.setAttribute('role','button');a.setAttribute
 
 /* 글을 열 때 기상현상 하나가 가운데에 잠깐 떴다 사라진다. video/op-*.mp4 는 위 절반이 색, 아래 절반이 비치는 정도라 배경이 없다.
    다음에 띄울 것을 미리 골라 받아 두고, 누르거나 굴리면 바로 물러난다. 움직임 줄이기 · 데이터 아끼기 · 전자책 화면에서는 나오지 않는다 */
-(function(){var O=['sun','rain','snow','bolt','wind','twist','moon','hail'],k=store.get('ww-op'),off=function(){R.classList.remove('op')};
+(function(){var O=['sun','rain','snow','bolt','wind','twist','moon','hail','bow','bow2','aurora','halo','crystal','petal','cumulus','sunset'],k=store.get('ww-op'),off=function(){R.classList.remove('op')};
   if(calm==='instant'||(navigator.connection&&navigator.connection.saveData)||R.dataset.paper==='ink')return off();
   function next(){var l=O.filter(function(x){return x!==k}),n=l[Math.floor(Math.random()*l.length)];fetch('video/op-'+n+'.mp4').then(function(r){if(r.ok)return r.blob()}).then(function(b){if(b)store.set('ww-op',n)}).catch(function(){})}
   function later(){setTimeout(next,600)}
