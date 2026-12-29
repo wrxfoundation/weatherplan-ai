@@ -1,8 +1,11 @@
 // 재난 체험의 셈을 점검한다: node tools/check-sim.mjs
 // 물이 터지지 않는지, 넣은 높이만큼 부두에 닿는지, 태풍의 바람과 해일이 자료의 범위에 드는지
-import{makeBed,isRiver,cx,cz,NX,NZ}from'../src/sim/js/world.js';
+import{readFileSync}from'node:fs';
+import{gunzipSync}from'node:zlib';
+import{setLand,makeBed,isRiver,cx,cz,NX,NZ}from'../src/sim/js/world.js';
 import{Water}from'../src/sim/js/water.js';
 import{typhoon,tsunami,tsEnd,GRADES}from'../src/sim/js/storm.js';
+{const b=gunzipSync(readFileSync(new URL('../src/sim/assets/land.bin',import.meta.url)));setLand(b.buffer.slice(b.byteOffset,b.byteOffset+b.length))}
 const bed=makeBed(),river=bed.map((_,k)=>isRiver(cx(k%NX),cz(k/NX|0))&&bed[k]<20?1:0);let bad=0;
 const ok=(t,c,m)=>{if(!c)bad++;console.log(c?'✓':'✗',t,m)};
 const quay=w=>{const k=w.at(200,150);return w.b[k]+w.h[k]};

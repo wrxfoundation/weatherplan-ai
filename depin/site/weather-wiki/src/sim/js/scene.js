@@ -1,6 +1,6 @@
 // 화면: 하늘 · 땅 · 물 · 빛. 셈은 water.js 와 재해 파일(hz/)이 하고 여기서는 그리기만 한다
-import{T,C,pick,loadTex,loadArray,noiseTex,SKY,SKYU,STATE,MEANS,LAYERS,fogOut}from'./mat.js';
-import{NX,NZ,DX,W,D,cx,cz,height,coast,QUAY,RX,RZ,LANDX,fbm,clamp,lerp,smooth,rng}from'./world.js';
+import{T,C,pick,loadTex,loadArray,noiseTex,SKY,SKYU,STATE,MEANS,LAYERS,CRAG,fogOut}from'./mat.js';
+import{NX,NZ,DX,W,D,cx,cz,height,landH,rockAt,LAND,coast,QUAY,RX,RZ,LANDX,fbm,clamp,lerp,smooth,rng}from'./world.js';
 export{T,C,pick};
 // 해 그림자는 두 겹: 도시 전체를 덮는 성근 것과, 지금 보는 자리만 촘촘히 덮는 것. 둘째 빛은 밝기 없이 그림자만 준다
 {const K=T.ShaderChunk,a=K.lights_fragment_begin,i=a.indexOf('#pragma unroll_loop_start',a.indexOf('DirectionalLightShadow directionalLightShadow;')),j=a.indexOf('#pragma unroll_loop_end',i);K.lights_fragment_begin=a.slice(0,i)+`
@@ -18,10 +18,15 @@ export{T,C,pick};
 // 하늘 그림마다: 밝기, 안개색, 안개 짙기(1/m), 해의 세기와 색, 노출
 const SKIES={
  clear:{e:1.5,h:[.52,.76,1.12],d:1/12500,s:7.4,c:[1,.89,.72],x:.94},fair:{e:1.25,h:[.56,.7,.86],d:1/7800,s:4.6,c:[1,.92,.8],x:1},hot:{e:1.45,h:[1,.95,.82],d:1/4200,s:7.8,c:[1,.86,.64],x:.84},
- over:{e:.95,h:[.42,.46,.5],d:1/3000,s:.7,c:[.9,.95,1],x:1.15},storm:{e:.95,h:[.34,.375,.405],d:1/2600,s:.3,c:[.85,.93,1],x:1.5},fog:{e:1.1,h:[.6,.62,.64],d:1/420,s:.45,c:[1,.98,.94],x:1.02},
+ over:{e:.95,h:[.42,.46,.5],d:1/3000,s:.7,c:[.9,.95,1],x:1.15},storm:{e:.95,h:[.34,.375,.405],d:1/2600,s:.3,c:[.85,.93,1],x:1.7},fog:{e:1.1,h:[.6,.62,.64],d:1/420,s:.45,c:[1,.98,.94],x:1.02},
  snow:{e:.95,h:[.55,.58,.62],d:1/1150,s:.55,c:[.94,.97,1],x:1},cell:{e:1,h:[.3,.35,.355],d:1/2300,s:.7,c:[.9,.96,.9],x:1.2},smoke:{e:.75,h:[.5,.3,.15],d:1/1050,s:1.1,c:[1,.55,.28],x:1.05},dust:{e:.95,h:[.72,.52,.25],d:1/560,s:.9,c:[1,.8,.5],x:.95},night:{e:.05,h:[.022,.034,.062],d:1/5200,s:.42,c:[.62,.76,1],x:2.6}};
-// 자연 땅의 갈래: 모래 · 숲 · 바위가 될 만한 정도
-function nature(x,z,h,slope){const a=fbm(x/46+3,z/46,3),b=fbm(x/13,z/13,2),d=coast(x)-z;let sand=0;if(h<0)sand=1;else if(d<48&&d>-10&&x>-404&&x<QUAY.x0-4&&h<4)sand=1-smooth(26,42,d+(b-.5)*12);return[sand,smooth(7,17,h+(a-.5)*8),smooth(.5,1,slope+(b-.5)*.35)]}
+// 자연 땅의 갈래: 모래 · 숲
+function nature(x,z,h){const a=fbm(x/46+3,z/46,3),b=fbm(x/13,z/13,2),d=coast(x)-z;let sand=0;if(h<0)sand=1;else if(d<48&&d>-10&&x>-404&&x<QUAY.x0-4&&h<4)sand=1-smooth(26,42,d+(b-.5)*12);return[sand,h<1?0:smooth(1,7,Math.max(landH(x,z),(-z-290)*.09)+(a-.5)*5)*smooth(1.5,6,h),0]}
+// 산의 기울기 · 바위 · 하늘이 트인 정도를 담은 그림 두 장(가까운 산 · 둘레 산)
+const LW=601,LH=521;function landTex(){const d=new Uint8Array(LW*LH*8),q=new Float32Array(LW*LH);for(let l=0;l<2;l++){const g=LAND[l],X=(g.w-1)*g.c,Z=(g.h-1)*g.c,a=X/(LW-1),b=Z/(LH-1);for(let j=0,k=0;j<LH;j++)for(let i=0;i<LW;i++,k++)q[k]=height(g.x0+i*a,g.z0+j*b);
+  const at=(A,i,j)=>A[Math.min(g.h-1,Math.round(j*b/g.c))*g.w+Math.min(g.w-1,Math.round(i*a/g.c))];
+  for(let j=0,k=0;j<LH;j++)for(let i=0;i<LW;i++,k++){const u=(q[i?k-1:k]-q[i<LW-1?k+1:k])/(2*a),v=(q[j?k-LW:k]-q[j<LH-1?k+LW:k])/(2*b),m=1/Math.hypot(u,1,v),o=(l*LW*LH+k)*4;d[o]=127.5+127.5*u*m;d[o+1]=127.5+127.5*v*m;d[o+2]=255*at(g.rock,i,j);d[o+3]=255*at(g.ao,i,j)}}
+ const t=new T.DataArrayTexture(d,LW,LH,2);t.format=T.RGBAFormat;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;return t}
 
 // 부서지는 판까지 한꺼번에 읽는다. 점마다 16바이트, 부서지는 판은 24바이트
 export async function loadModels(base,say=()=>{}){
@@ -59,10 +64,9 @@ export function paintGround(S,lots){const cw=Math.round(W*S),ch=Math.round(D*S),
  // 화소에 흠집을 내어 페인트가 닳아 보이게
  const tx=(c,s)=>{const X=new T.CanvasTexture(c);X.colorSpace=s?T.SRGBColorSpace:T.NoColorSpace;X.anisotropy=8;X.flipY=false;X.minFilter=T.LinearMipmapLinearFilter;return X};return[tx(tc,1),tx(mc,0)]}
 
-const outer=(s,list)=>list.map(v=>s*v);
-const XS=[...outer(-1,[9000,5200,3000,2000,1450,1150,980,860,770,700,650,615]),...Array.from({length:NX},(_,i)=>cx(i)),...outer(1,[615,650,700,770,860,980,1150,1450,2000,3000,5200,9000])];
-const ZN=[-9000,-5200,-3200,-2200,-1600,-1250,-1050,-900,-780,-690,-620,-570,-530],ZS=[];{let z=523,s=14;while(z<9000){ZS.push(z);s*=z<1500?1.02:1.25;z+=s}ZS.push(12000)}
-const ZT=[...ZN,...Array.from({length:NZ},(_,j)=>cz(j)),...ZS];
+// 도시와 앞산은 6m 칸, 뒤로 갈수록 성글게
+const steps=(a,end,s,k,cap,big)=>{const o=[];for(let v=a+s;v<end;v+=s){o.push(v);s=Math.min(s*k,v>3000?big:cap)}o.push(end);return o};
+let XS,ZT;function grid(lo){const f=lo?1.7:1,e=steps(597,9000,9*f,lo?1.06:1.022,34*f,900),n=steps(507,9000,8*f,lo?1.06:1.02,30*f,900);XS=[...e.map(v=>-v).reverse(),...Array.from({length:NX},(_,i)=>cx(i)),...e];ZT=[...n.map(v=>-v).reverse(),...Array.from({length:NZ},(_,j)=>cz(j)),...steps(507,12000,16*f,1.25,900,1600)]}
 function gridGeo(xs,zs,yf){const n=xs.length,m=zs.length,p=new Float32Array(n*m*3),id=[];for(let j=0;j<m;j++)for(let i=0;i<n;i++){const k=(j*n+i)*3;p[k]=xs[i];p[k+1]=yf?yf(xs[i],zs[j]):0;p[k+2]=zs[j]}
  for(let j=0;j<m-1;j++)for(let i=0;i<n-1;i++){const a=j*n+i,b=a+1,c=a+n,d=c+1;(i+j)&1?id.push(a,c,b,b,c,d):id.push(a,c,d,a,d,b)}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setIndex(new T.BufferAttribute(new Uint32Array(id),1));return g}
@@ -80,8 +84,8 @@ export class View{
   // 하늘 그림의 해(왼쪽에서 0.595)가 빛의 방향과 맞도록 돌린다
   this.U.skyAz.value=.595-(Math.atan2(-520,-430)/6.28318+.5);this.P={haze:1,dim:1,sun:1};this.night=0;this.tex={}}
  async init(base,lots,bed,say){this.base=base;const s=this.opt.tex,hi=this.opt.aniso;const raw=t=>{t.colorSpace=T.NoColorSpace;t.anisotropy=hi},L=(n,f=raw)=>loadTex(base+n,f),z=(kb,p)=>p.then(r=>(say?.(kb),r));
-  const[d,n,td,tn,pf,fr]=await Promise.all([z(607,loadArray(base+'tex-d.webp',1,s)),z(850,loadArray(base+'tex-n.webp',0,s)),z(1266,L('tree-d.webp')),z(349,L('tree-n.webp')),z(91,L('puff.webp')),z(74,L('fire.webp')),z(36,this.getSky('clear'))]);
-  this.T={d,n};this.trees={d:td,n:tn};this.fxT={puff:pf,fire:fr};this.cur=this.nxt='clear';this.k=1;this.makeSky();this.makeTerrain(lots,bed);this.makeWater();this.makePost();this.sky('clear',0)}
+  const[d,n,rk,td,tn,pf,fr]=await Promise.all([z(607,loadArray(base+'tex-d.webp',1,s)),z(850,loadArray(base+'tex-n.webp',0,s)),z(1546,loadArray(base+'rock.webp',0,s*2,8)),z(1266,L('tree-d.webp')),z(349,L('tree-n.webp')),z(91,L('puff.webp')),z(74,L('fire.webp')),z(36,this.getSky('clear'))]);
+  this.T={d,n,r:rk};this.trees={d:td,n:tn};this.fxT={puff:pf,fire:fr};this.cur=this.nxt='clear';this.k=1;this.makeSky();this.makeTerrain(lots,bed);this.makeWater();this.makePost();this.sky('clear',0)}
  async getSky(n){if(this.tex[n]?.image)return this.tex[n];return this.tex[n]=await loadTex(this.base+`sky-${n}.webp`,t=>{t.colorSpace=T.NoColorSpace;t.wrapS=T.RepeatWrapping;t.wrapT=T.ClampToEdgeWrapping;t.generateMipmaps=false;t.minFilter=T.LinearFilter})}
  makeSky(){const mk=env=>new T.ShaderMaterial({side:T.BackSide,depthWrite:false,depthTest:false,uniforms:pick(this.U,SKYU),vertexShader:env?'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}':'varying vec3 d;void main(){d=position;vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.);gl_Position=p.xyww;}',
    fragmentShader:`varying vec3 d;${SKY}void main(){vec3 n=normalize(d);${env?'vec3 c=n.y>0.?min(skyCol(n),vec3(4.)):hazeC*mix(vec3(1.),vec3(.4,.35,.28)+sunC*.03,smoothstep(0.,-.25,n.y));':'vec3 c=min(skyCol(n),vec3(14.));'}gl_FragColor=vec4(c,1.);}`});
@@ -100,36 +104,37 @@ export class View{
  setNight(n){this.night=n?1:0;(n?this.getSky('night'):Promise.resolve()).then(()=>this.light(1))}
  // 먼 땅은 성글게 그려서 식의 높이와 다르다. 나무는 그려진 땅에 맞춰 세운다
  meshY(x,z){const f=(a,v)=>{let l=0,r=a.length-1;while(r-l>1){const m=l+r>>1;a[m]<=v?l=m:r=m}return[l,clamp((v-a[l])/(a[l+1]-a[l]))]},[i,u]=f(XS,x),[j,v]=f(ZT,z),h=(a,b)=>height(XS[a],ZT[b]);return Math.min(lerp(lerp(h(i,j),h(i+1,j),u),lerp(h(i,j+1),h(i+1,j+1),u),v),u+v<1?h(i,j)+(h(i+1,j)-h(i,j))*u+(h(i,j+1)-h(i,j))*v:h(i+1,j+1)+(h(i,j+1)-h(i+1,j+1))*(1-u)+(h(i+1,j)-h(i+1,j+1))*(1-v))}
- makeTerrain(lots,bed){const g=gridGeo(XS,ZT,(x,z)=>height(x,z)),p=g.attributes.position,n=p.count,c=new Float32Array(n*3);for(let i=0;i<n;i++){const x=p.getX(i),z=p.getZ(i),h=p.getY(i),e=4,s=Math.hypot(height(x+e,z)-h,height(x,z+e)-h)/e;c.set(nature(x,z,h,s),i*3)}
+ makeTerrain(lots,bed){grid(this.opt.small||this.opt.low);const g=gridGeo(XS,ZT,(x,z)=>height(x,z)),p=g.attributes.position,n=p.count,c=new Float32Array(n*3);for(let i=0;i<n;i++)c.set(nature(p.getX(i),p.getZ(i),p.getY(i)),i*3);
   g.setAttribute('gk',new T.BufferAttribute(c,3));g.computeVertexNormals();
   // stain: r 흙탕물이 닿은 자리 · g 불탄 자리 · b 쏟아진 흙 · a 건물 둘레의 그늘 / disp: 땅이 깎이거나 쌓인 높이
   this.stain=new T.DataTexture(new Uint8Array(NX*NZ*4),NX,NZ);this.stain.minFilter=this.stain.magFilter=T.LinearFilter;this.stain.needsUpdate=true;this.disp=fl();
   const m=new T.MeshStandardMaterial({color:0xffffff,roughness:1}),[tint,mask]=paintGround(this.opt.ground,lots),TX=this.T;
-  m.onBeforeCompile=s=>{Object.assign(s.uniforms,pick(this.U,[...SKYU,...STATE]),{tint:{value:tint},mask:{value:mask},stain:{value:this.stain},disp:{value:this.disp},tD:{value:TX.d},tN:{value:TX.n}});
+  m.onBeforeCompile=s=>{Object.assign(s.uniforms,pick(this.U,[...SKYU,...STATE,'leaf']),{tint:{value:tint},mask:{value:mask},stain:{value:this.stain},disp:{value:this.disp},tD:{value:TX.d},tN:{value:TX.n},tR:{value:TX.r},tL:{value:landTex()}});
    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nprecision highp sampler2D;uniform sampler2D disp;uniform float snow;attribute vec3 gk;varying vec3 vG,vWp,vNw;').replace('#include <begin_vertex>',`vec3 transformed=position;ivec2 ci=ivec2(floor(position.xz/${DX}.+vec2(${NX/2}.,${NZ/2}.)));if(ci.x>=0&&ci.y>=0&&ci.x<${NX}&&ci.y<${NZ})transformed.y+=texelFetch(disp,ci,0).r;transformed.y+=min(snow,.8)*.45;vG=gk;vWp=transformed;vNw=normal;`);
    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
-    precision highp sampler2DArray;varying vec3 vG,vWp,vNw;uniform sampler2D tint,mask,stain,noise;uniform sampler2DArray tD,tN;uniform float wet,snow,dry,time,night,ice;${SKY}${MEANS}float gR;vec3 gN;
+    precision highp sampler2DArray;varying vec3 vG,vWp,vNw;uniform sampler2D tint,mask,stain,noise;uniform sampler2DArray tD,tN,tR,tL;uniform vec3 leaf;uniform float wet,snow,dry,time,night,ice;${SKY}${MEANS}float gR,mW,mA;vec3 gN,gW;${CRAG}
     const vec3 TG[10]=vec3[10](vec3(.082,.115,.036),vec3(.27,.205,.105),vec3(.062,.068,.028),vec3(.46,.38,.27),vec3(.2,.18,.155),vec3(.078,.077,.078),vec3(.27,.258,.24),vec3(.13,.095,.06),vec3(.8,.84,.9),vec3(.4,.3,.2));
     const float SC[10]=float[10](.23,.2,.17,.12,.06,.16,.31,.14,.1,.12);`)
    .replace('#include <color_fragment>',`{vec2 w=vWp.xz;vec2 uv=w/vec2(${W}.,${D}.)+.5;vec2 e=min(uv,1.-uv);float inn=smoothstep(0.,.012,min(e.x,e.y));vec2 cu=clamp(uv,0.,1.);vec3 mk=texture2D(mask,cu).rgb*inn;vec3 ti=mix(vec3(.2159),texture2D(tint,cu).rgb,inn);vec4 st=texture2D(stain,cu)*inn;
-    vec4 n1=texture2D(noise,w/93.),n2=texture2D(noise,w/17.),n3=texture2D(noise,w/410.);float slope=1.-normalize(vNw).y;
-    float P[10];float sand=smoothstep(.3,.7,vG.x+(n2.g-.5)*.5),rock=smoothstep(.28,.6,vG.z+(n1.g-.5)*.6)*(1.-.8*smoothstep(620.,860.,max(abs(w.x),-w.y))),fo=smoothstep(.35,.65,vG.y+(n2.r-.5)*.5);float art=max(mk.r,max(mk.g,mk.b));float nat=1.-art;
+    vec4 n1=texture2D(noise,w/93.),n2=texture2D(noise,w/17.),n3=texture2D(noise,w/410.);vec2 lf=(w-vec2(-900.,-1140.))/vec2(1800.,1560.),lm=(w-vec2(-3000.,-3840.))/vec2(6000.,4320.),lq=min(lf,1.-lf),lr=min(lm,1.-lm);const vec2 LS=vec2(601.,521.);vec4 lt=vec4(.5,.5,0.,1.);mW=0.;mA=1.;mN=normalize(vNw);RX=dFdx(vWp);RY=dFdy(vWp);float core=step(abs(w.x),386.)*step(-204.,w.y),fi=smoothstep(0.,.02,min(lq.x,lq.y)),mi=smoothstep(0.,.03,min(lr.x,lr.y));if(core<.5&&mi>0.){vec4 a=texture(tL,vec3((lf*(LS-1.)+.5)/LS,0.)),b=texture(tL,vec3((lm*(LS-1.)+.5)/LS,1.));lt=mix(b,a,fi);vec2 q=lt.rg*2.-1.;mN=normalize(mix(mN,vec3(q.x,sqrt(max(.02,1.-dot(q,q))),q.y),mi));mW=1.;mA=mix(1.,lt.a,mi);lt.b*=mi;}float slope=1.-mN.y,vd=length(cameraPosition-vWp);
+    float P[10];float sand=smoothstep(.3,.7,vG.x+(n2.g-.5)*.5),rk=lt.b+(n2.g-.5)*.42+(n1.g-.5)*.35+smoothstep(.3,.42,slope)*.35,rock=smoothstep(.42,.58,rk)*step(.02,lt.b+smoothstep(.3,.36,slope)),fo=smoothstep(.35,.65,vG.y+(n2.r-.5)*.5),cv=smoothstep(170.,520.,vd+(n2.g-.5)*120.)*(1.-smoothstep(.62,.9,snow)*.3);float art=max(mk.r,max(mk.g,mk.b));float nat=1.-art;
     float dr=smoothstep(.25,.75,dry*1.25+(n1.r-.5)*.5)*step(.01,dry);
     P[3]=nat*sand;float r1=nat*(1.-sand);P[4]=r1*rock;r1*=1.-rock;P[2]=r1*fo;r1*=1.-fo;float dg=max(smoothstep(.62,.8,n1.r+n3.g*.3-.1)*.5,dr);P[9]=r1*smoothstep(.55,1.,dry)*smoothstep(.45,.6,n1.g+n2.r*.2)+mk.b*smoothstep(.5,.9,dry);P[1]=max(0.,r1*dg-P[9]*nat);P[0]=max(0.,r1-P[1]-P[9]*nat);P[5]=mk.r;P[6]=mk.g;P[7]=mk.b*.8*(1.-smoothstep(.5,.9,dry));P[3]+=mk.b*.2;
-    float md=smoothstep(.02,.22,st.r+(n2.g-.5)*.14*step(.01,st.r)),so=smoothstep(.12,.4,st.b+(n2.g-.5)*.18*step(.01,st.b));float cov=max(md*.85,so);for(int i=0;i<10;i++)P[i]*=1.-cov;P[7]+=cov;
-    float sn=smoothstep(.02,.28,snow*(1.-smoothstep(.35,.75,slope))+(mix(n2.g,n1.r*.5+n1.g*.5,smoothstep(130.,480.,length(cameraPosition-vWp)))-.5+(n2.a-.5)*.7)*.34*step(.01,snow)-mk.r*.02)*(1.-so);for(int i=0;i<10;i++)P[i]*=1.-sn;P[8]=sn;
+    float ring=smoothstep(.2,.4,rk)*(1.-rock)*step(.05,lt.b);float md=smoothstep(.02,.22,st.r+(n2.g-.5)*.14*step(.01,st.r)),so=smoothstep(.12,.4,st.b+(n2.g-.5)*.18*step(.01,st.b));float cov=max(md*.85,so);for(int i=0;i<10;i++)P[i]*=1.-cov;P[7]+=cov;
+    float sn=smoothstep(.02,.28,snow*(1.-smoothstep(.17,.42,slope+(n2.r-.5)*.16))+(mix(n2.g,n1.r*.5+n1.g*.5,smoothstep(130.,480.,length(cameraPosition-vWp)))-.5+(n2.a-.5)*.7)*.34*step(.01,snow)-mk.r*.02)*(1.-so)*(1.-.5*P[2]*cv);for(int i=0;i<10;i++)P[i]*=1.-sn;P[8]=sn;
     int a=0,b=0,c=0;float va=-1.,vb=-1.,vc=-1.;for(int i=0;i<10;i++){float v=P[i];if(v>va){vc=vb;c=b;vb=va;b=a;va=v;a=i;}else if(v>vb){vc=vb;c=b;vb=v;b=i;}else if(v>vc){vc=v;c=i;}}
     vec2 gx=dFdx(w),gy=dFdy(w);vec2 sw=vec2((w.x+w.y)*.7,vWp.y);vec2 sx=dFdx(sw),sy=dFdy(sw);float far=smoothstep(90.,600.,length(cameraPosition-vWp));vec3 col=vec3(0.),nn=vec3(0.);float ro=0.,sum=0.;
-    #define LAY(I,V) if(V>.015){float sc=SC[I];bool v=I==4;vec2 p=v?sw+(textureLod(noise,w/93.,4.).rg-.5)*11.:w,X=v?sx:gx,Y=v?sy:gy;vec3 q=vec3(p*sc,float(I));vec3 t=textureGrad(tD,q,X*sc,Y*sc).rgb/MEAN[I];if(I!=5&&I!=6)t=mix(t,textureGrad(tD,vec3(p.yx*sc*.23+.37,float(I)),X*sc*.23,Y*sc*.23).rgb/MEAN[I],I==4?.62:.35+.3*far);t=mix(t,vec3(1.),I==8?.72:far*.45);vec3 k=t*TG[I];vec3 h=textureGrad(tN,q,X*sc,Y*sc).rgb;col+=k*V;nn+=vec3(h.rg-.5,0.)*V*(I==4?1.6:I==8?.5:1.);ro+=V*h.b;sum+=V;}
-    LAY(a,va)LAY(b,vb)LAY(c,vc)col/=max(sum,.01);nn/=max(sum,.01);ro/=max(sum,.01);
+    gW=vec3(0.);
+    #define LAY(I,V) if(V>.015){float sc=SC[I];vec2 p=w,X=gx,Y=gy;vec3 q=vec3(p*sc,float(I));vec3 t=textureGrad(tD,q,X*sc,Y*sc).rgb/MEAN[I];if(I!=5&&I!=6)t=mix(t,textureGrad(tD,vec3(p.yx*sc*.23+.37,float(I)),X*sc*.23,Y*sc*.23).rgb/MEAN[I],.35+.3*far);t=mix(t,vec3(1.),I==8?.72:far*.45);vec3 k=t*TG[I];vec3 h=textureGrad(tN,q,X*sc,Y*sc).rgb;vec3 hn=vec3(h.rg-.5,0.);if(I==4){rockLook(slope,vd,n1,n2,k,hn);gW+=hn*V;hn=vec3(0.);h.b=.92;}else if(I==2&&cv>.01){vec3 ct=pow(textureGrad(tR,vec3(w/62.,6.),gx/62.,gy/62.).rgb,vec3(2.2)),cn=textureGrad(tR,vec3(w/62.,7.),gx/62.,gy/62.).rgb,cb=pow(textureGrad(tR,vec3(w.yx/211.+.3,6.),gx.yx/211.,gy.yx/211.).rgb,vec3(2.2));vec3 cc=mix(ct/RM[3],vec3(1.),.15+.35*smoothstep(700.,2600.,vd))*mix(vec3(1.),cb/RM[3],.35)*vec3(.07,.089,.025)*leaf*mix(vec3(.66,.8,.94),vec3(1.12,1.07,.86),smoothstep(.2,.8,n1.r*.3+n3.g*.7-smoothstep(120.,330.,vWp.y)*.2));cc=mix(cc,vec3(.17,.12,.05)*(.6+.8*n2.r),dry*.5);k=mix(k,cc,cv);hn=mix(hn,vec3((cn.rg-.5)*1.5,0.),cv);h.b=mix(h.b,.95,cv);}col+=k*V;nn+=hn*V*(I==8?.5:1.);ro+=V*h.b;sum+=V;}
+    LAY(a,va)LAY(b,vb)LAY(c,vc)col/=max(sum,.01);gW/=max(sum,.01);if(ring>.03){vec3 rc=vec3(0.),rn=vec3(0.);vec3 bl=pow(abs(mN),vec3(5.));bl/=bl.x+bl.y+bl.z;crag(2,.045,bl,1.,rc,rn);float q=ring*(1.-sn)*(1.-cov)*.85*(1.-.6*fo*cv);col=mix(col,rc*vec3(.135,.128,.075),q);nn*=1.-q;gW+=rn*1.6*q;}nn/=max(sum,.01);ro/=max(sum,.01);
     float lum=max(ti.r,max(ti.g,ti.b));float pa=smoothstep(.62,.8,lum)*art*step(.32,n2.a+n2.g*.4)*(1.-sn)*(1.-cov);vec3 tn=ti/.2159;col*=mix(vec3(1.),tn,(1.-sn)*(1.-cov)*step(lum,.62));col=mix(col,ti*.68,pa*.88);
-    col*=.82+.36*n1.r;col*=mix(vec3(1.),vec3(1.85,1.35,.98),so*(1.-sn)*.85);col*=mix(1.,.8+.4*n3.g,nat);
+    col*=.82+.36*n1.r;col*=mix(vec3(1.),vec3(1.85,1.35,.98),so*(1.-sn)*.85);col*=mix(1.,.8+.4*n3.g,nat);col*=mix(1.,.78+.3*smoothstep(.3,.62,texture2D(noise,w/3100.+.21).r),mW*smoothstep(500.,1100.,vd));
     float bu=smoothstep(.1,.5,st.g+(n2.g-.5)*.3*step(.01,st.g));col=mix(col,vec3(.02,.018,.016)*(.7+n2.r),bu*.94);
     float pud=wet*art*smoothstep(.5,.72,n1.g*.6+n2.r*.45)*(1.-sn);col*=1.-wet*.42*(1.-sn);ro=mix(ro,.5,wet*.6);ro=mix(ro,.04,pud);nn*=1.-pud*.95;float under=smoothstep(.05,-.5,vWp.y);col*=1.-under*.35;
     col*=1.-.5*st.a;gR=clamp(ro,.04,1.);gN=nn;diffuseColor.rgb=col;}`)
-   .replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=diffuseColor.rgb*glowAt(vWp.xz);').replace('#include <aomap_fragment>','reflectedLight.indirectSpecular*=1.-.85*smoothstep(.25,.7,gR);reflectedLight.directSpecular*=1.-.6*smoothstep(.3,.8,gR);').replace('#include <roughnessmap_fragment>','float roughnessFactor=gR;').replace('#include <normal_fragment_maps>','normal=normalize(normal+(viewMatrix*vec4(gN.x*1.5,0.,-gN.y*1.5,0.)).xyz);')
+   .replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=diffuseColor.rgb*glowAt(vWp.xz);').replace('#include <aomap_fragment>','reflectedLight.indirectDiffuse*=mA;reflectedLight.directDiffuse*=.72+.28*mA;reflectedLight.indirectSpecular*=1.-.85*smoothstep(.25,.7,gR);reflectedLight.directSpecular*=1.-.6*smoothstep(.3,.8,gR);').replace('#include <roughnessmap_fragment>','float roughnessFactor=gR;').replace('#include <normal_fragment_maps>','if(mW>.5)normal=normalize((viewMatrix*vec4(mN,0.)).xyz);normal=normalize(normal+(viewMatrix*vec4(vec3(gN.x*1.5,0.,-gN.y*1.5)+gW,0.)).xyz);')
    .replace('#include <opaque_fragment>','#include <opaque_fragment>\n'+fogOut).replace('#include <fog_fragment>','').replace('#include <tonemapping_fragment>','').replace('#include <colorspace_fragment>','')};
-  const t=this.terrain=new T.Mesh(g,m);t.receiveShadow=true;t.frustumCulled=false;this.scene.add(t)}
+  const t=this.terrain=new T.Mesh(g,m);t.receiveShadow=true;t.frustumCulled=false;t.renderOrder=2;this.scene.add(t)}
  makeWater(){const zs=ZT.filter(z=>z>-420),g=gridGeo(XS,zs);this.sA=fl();this.sB=fl();this.far=new T.DataTexture(new Float32Array(512*4),512,1,T.RGBAFormat,T.FloatType);this.far.minFilter=this.far.magFilter=T.NearestFilter;this.far.needsUpdate=true;
   const m=this.water=new T.ShaderMaterial({transparent:true,uniforms:{sA:{value:this.sA},sB:{value:this.sB},far:{value:this.far},wv:{value:waveTex()},...pick(this.U,[...SKYU,'amb','time','wind','ws','night','noise','depthView','wave','sea','ice','snow'])},
   vertexShader:`precision highp float;precision highp sampler2D;uniform sampler2D sA,sB,far;uniform float time,ws,wave,sea,ice;uniform vec2 wind;varying vec3 vP;varying vec4 vS,vV;varying vec3 vN;varying float vCr;

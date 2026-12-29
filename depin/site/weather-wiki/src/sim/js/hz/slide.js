@@ -33,7 +33,7 @@ export default{id:'slide',g:'water',name:'산사태',go:'비 퍼붓기',water:fa
    if(d.tick%6===0)for(const f of city.forest.items){if(!f.wild||f.far||f.down)continue;const k=iz(f.z)*NX+ix(f.x);if(mov[k]>.4||d.scar[k]>.3||d.dep[k]>1){city.fell(f,Math.atan2(0,1));city.trees.includes(f)||(d.wild??=[]).push(f)}}
    for(const p of city.poles)if(!p.down){const k=iz(p.z)*NX+ix(p.x);if(mov[k]>.8)city.pole(p,Math.atan2(0,1))}for(const c of city.cars){const k=iz(c.z)*NX+ix(c.x);if(mov[k]>.6&&c.b&&!c.air){c.x+=1.5*dt*4*(p=>p)(0);c.z+=dt*4;c.fl=1;c.thrown=1;c.rx=.25;c.b.place(c)}}
    E.shake=Math.max(E.shake,Math.min(.3,live/n*.0014))}
-  if(d.wild)for(const f of d.wild)if(f.lean<1){f.lean=Math.min(1,f.lean+dt*(f.lean*2.2+.2));city.forest.sync(f)}
+  if(d.wild)for(const f of d.wild)if(f.lean<1){f.lean=Math.min(1,f.lean+dt*(f.lean*2.2+.2));if(f.lean>=1&&f.r<.72){f.cutH??=f.h;f.h=.01;city.forest.sync(f,1)}else city.forest.sync(f)} // 열에 일곱은 흙에 묻힌다
   if(T>1)E.say(`비가 이어서 ${o.sum}mm 내렸습니다`,'빗물이 스며든 흙은 무거워지고, 단단한 바위와 맞닿은 곳이 미끄러워집니다');if(T>9)E.say(d.idx>=100?'산사태경보가 내려지는 정도입니다':d.idx>=80?'산사태주의보가 내려지는 정도입니다':'아직 흙이 버티고 있습니다','비가 오는데 계곡물이 갑자기 줄면, 무너진 흙이 물길을 막은 것일 수 있습니다. 바로 피합니다');if(d.g.length&&T>16)E.say('비탈이 무너졌습니다','흙과 돌과 나무가 물에 섞여 시속 20~40km로 내려옵니다. 옆쪽 높은 곳으로 피해야 합니다');if(!d.g.length&&T>24)E.say('이번 비에는 무너지지 않았습니다','비를 더 오래, 더 세게 내려 보세요');if(d.held>30)E.say('사방댐이 흙과 돌을 붙잡고 있습니다','가득 차면 넘칩니다. 비가 그치면 비워 두어야 합니다');
   return{wind:6,dir:[.3,1],rain:mm,mode:'slide',water:false,surf:Math.min(1.6,live/n*.006)}},
  read(E,r){const d=E.d;return[d.now||0,[['무너진 비탈',d.g.filter(q=>E.T>=q.t).length,'곳',d.g.length&&E.T>15?'hot':''],['쏟아진 흙',Math.round(d.P.length*20/100)*100,'㎥'],['무너진 건물',r.gone,'채'],['댐이 붙잡은 흙',Math.round(d.held*20/10)*10,'㎥','opt']]]},

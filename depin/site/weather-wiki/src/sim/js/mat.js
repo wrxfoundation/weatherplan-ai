@@ -11,7 +11,7 @@ export const LAYERS=MEAN.length;
 const g3=a=>`vec3(${a.map(v=>v.toFixed(4)).join(',')})`;
 export const MEANS=`const vec3 MEAN[${LAYERS}]=vec3[${LAYERS}](${MEAN.map(g3).join(',')});`;
 // 세로로 이어 붙인 그림을 층층이 쌓인 무늬로
-export async function loadArray(url,srgb,size){const im=new Image();im.src=url;await im.decode();const n=LAYERS,c=document.createElement('canvas');c.width=size;c.height=size;const g=c.getContext('2d',{willReadFrequently:true}),d=new Uint8Array(size*size*4*n),s=im.width;for(let i=0;i<n;i++){g.drawImage(im,0,i*s,s,s,0,0,size,size);d.set(g.getImageData(0,0,size,size).data,i*size*size*4)}
+export async function loadArray(url,srgb,size,n=LAYERS){const im=new Image();im.src=url;await im.decode();const c=document.createElement('canvas');c.width=size;c.height=size;const g=c.getContext('2d',{willReadFrequently:true}),d=new Uint8Array(size*size*4*n),s=im.width;for(let i=0;i<n;i++){g.drawImage(im,0,i*s,s,s,0,0,size,size);d.set(g.getImageData(0,0,size,size).data,i*size*size*4)}
  const t=new T.DataArrayTexture(d,size,size,n);t.format=T.RGBAFormat;t.type=T.UnsignedByteType;t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.generateMipmaps=true;t.anisotropy=8;t.needsUpdate=true;return t}
 // 되풀이해도 이음매가 없는 얼룩. r 큰 얼룩 · g 잔 얼룩 · b 결 · a 고운 알갱이
 export function noiseTex(){const n=256,d=new Uint8Array(n*n*4),r=rng(5);
@@ -26,6 +26,11 @@ vec3 glowAt(vec2 w){vec3 g=texture2D(glow,w/vec2(${W}.,${D}.)+.5).rgb;return g*g
 vec3 skyOne(sampler2D s,vec2 uv){vec3 y=pow(textureLod(s,uv,0.).rgb,vec3(2.2));return y/max(1.-y,.02);}
 vec3 skyCol(vec3 d){vec2 uv=vec2(atan(d.x,-d.z)*.15915494+.5+skyAz,asin(clamp(d.y,0.,1.))*.63661977);vec3 c=skyOne(skyA,uv)*skyTA;if(skyMix>.001)c=mix(c,skyOne(skyB,uv)*skyTB,skyMix);c=mix(hazeC,c,smoothstep(0.,clamp(hazeP.x*620.,.16,.75),d.y+.02));return c+flash*vec3(.5,.55,.8);}
 float hazeF(float dist,float y){return 1.-exp(-pow(dist*hazeP.x,1.35)*exp(-max(y,0.)*hazeP.y));}`;
+// 바위: 땅의 벼랑과 바위 덩어리가 같은 무늬를 쓴다. 쓰기 앞에 mN(면이 보는 쪽)과 RX · RY(자리의 바뀜)를 채운다
+export const CRAG=`vec3 mN,RX,RY;const vec3 RM[4]=vec3[4](vec3(.2349,.1831,.1302),vec3(.1754,.1344,.0991),vec3(.1285,.0941,.0426),vec3(.0608,.0752,.0211));
+    // 바위: 서 있는 면마다 앞 · 옆 · 위에서 비춘 그림을 섞는다. 가까이는 잔 결, 멀리는 큰 덩어리
+    void crag(int l,float s,vec3 b,float v,inout vec3 c,inout vec3 n){for(int i=0;i<3;i++){float w=b[i];if(w<.04)continue;vec2 p=i==0?vWp.zy:i==1?vWp.xz:vWp.xy,X=i==0?RX.zy:i==1?RX.xz:RX.xy,Y=i==0?RY.zy:i==1?RY.xz:RY.xy;p+=float(l)*.37+(textureLod(noise,vWp.xz/210.+vWp.y/330.,4.5).rg-.5)*vec2(22.,28.);c+=pow(textureGrad(tR,vec3(p*s,float(l*2)),X*s,Y*s).rgb,vec3(2.2))/RM[l]*w*v;vec3 h=textureGrad(tR,vec3(p*s,float(l*2+1)),X*s,Y*s).rgb-.5;h.y=-h.y;n+=(i==0?vec3(0.,-h.y,h.x):i==1?vec3(h.x,0.,h.y):vec3(h.x,-h.y,0.))*w*v;}}
+    void rockLook(float slope,float vd,vec4 n1,vec4 n2,out vec3 k,out vec3 g){vec3 bl=pow(abs(mN),vec3(5.));bl/=bl.x+bl.y+bl.z;float st0=smoothstep(.16,.36,slope+(n2.r-.5)*.2),fr=smoothstep(60.,380.,vd);vec3 c1=vec3(0.),m1=vec3(0.),c2=vec3(0.),m2=vec3(0.);if(fr<.98){if(st0>.02)crag(0,.085,bl,st0,c1,m1);if(st0<.98)crag(1,.11,bl,1.-st0,c1,m1);}else c1=vec3(1.);crag(st0>.5?0:1,.0215,bl,1.,c2,m2);k=mix(c1,vec3(1.),fr*.8)*mix(c2,vec3(1.),.25-.2*fr)*vec3(.262,.246,.22)*(.74+.52*n1.r)*mix(vec3(1.),vec3(.62,.64,.6),smoothstep(.55,.85,n2.b*.6+n1.g*.6));g=m1*(1.-fr)*2.2+m2*(1.2+fr);}`;
 export const SKYU=['skyA','skyB','skyMix','skyAz','skyTA','skyTB','hazeC','hazeP','sunV','sunC','flash','glow'];
 export const STATE=['time','noise','wet','snow','dry','night','ice'];
 // three 의 안개 대신 우리 안개를 쓰게 한다
