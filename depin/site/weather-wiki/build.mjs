@@ -10,7 +10,7 @@ import {emojiPage,emojiFiles} from './src/emoji.mjs';
 import {project,projectKr,inKr,W as MW,H as MH,KW,KH,KRW,KWW,KR} from './src/geo.mjs';import {theater} from './src/scenes.mjs';
 import {industry} from './src/industry.mjs';
 import {tybirth} from './src/tybirth.mjs';
-import {labPage} from './src/lab.mjs';
+import {labPage,LAB_IMGS} from './src/lab.mjs';
 import {gear,panel,bars} from './src/ease.mjs';import {MEMS,MCITY} from './src/memories.mjs';import {tagmap} from './src/tagmap.mjs';import {game} from './src/game.mjs';import {FV} from './src/figv.mjs';import {toMd,llms,overview,cite} from './src/open.mjs';import {COUNT,verify,rss,keyFile} from './src/pub.mjs';import {graph,sitemap,lost,llmsPages,docTitle,brief,ogOf,OGS} from './src/seo.mjs';import {ask} from './src/ask.mjs';
 import {SPACES,SPACEICO,spaceOf,spaceCheck} from './src/space.mjs';import {indoorPage} from './src/indoor.mjs';
 import {laws} from './src/laws.mjs';
@@ -370,7 +370,7 @@ pages.indoor=page(indoorPage({all:ALL,cats:CATS,catico:CATICO,L,ico,card,docsUrl
 // ── 쓰기
 fs.rmSync(OUT,{recursive:true,force:true});fs.mkdirSync(path.join(OUT,'fonts'),{recursive:true});
 for(const[k,h]of Object.entries(pages))fs.writeFileSync(path.join(OUT,k+'.html'),h);
-const use=new Set([...GAME.imgs,...(ELV?ELV.IMGS:[]),...PLAYS.map(p=>p[5]),...(WG?WG.imgs:[]),...(EXT?["extremes-tall","extremes-man"]:[]),...TY.imgs,'bg','bg-d','sim','world',...PANO.map(p=>p[2]),'map-world','map-world-d','map-kr','map-kr-d','map-krw','map-krw-d','hero','my',...HEROES.map(h=>'home-'+h[0]),...(HOMESKY?SKIES.map(s=>'sky-'+s[0]):[]),...Object.values(CMP).map(c=>c.b),'cmp-catatumbo',...['beaufort',...Object.keys(FV)].map(k=>'fig-'+k),...ALL.map(d=>d.img)]);
+const use=new Set([...GAME.imgs,...LAB_IMGS,...(ELV?ELV.IMGS:[]),...PLAYS.map(p=>p[5]),...(WG?WG.imgs:[]),...(EXT?["extremes-tall","extremes-man"]:[]),...TY.imgs,'bg','bg-d','sim','world',...PANO.map(p=>p[2]),'map-world','map-world-d','map-kr','map-kr-d','map-krw','map-krw-d','hero','my',...HEROES.map(h=>'home-'+h[0]),...(HOMESKY?SKIES.map(s=>'sky-'+s[0]):[]),...Object.values(CMP).map(c=>c.b),'cmp-catatumbo',...['beaufort',...Object.keys(FV)].map(k=>'fig-'+k),...ALL.map(d=>d.img)]);
 fs.cpSync(path.join(S,'video'),path.join(OUT,'video'),{recursive:true,filter:f=>!OLDV.has(path.basename(f,'.mp4'))});fs.mkdirSync(path.join(OUT,'img'));fs.cpSync(path.join(S,'birth'),path.join(OUT,'birth'),{recursive:true});
 for(const f of fs.readdirSync(path.join(S,'img')))if(use.has(f.replace(/(-(1600|800|og))?\.(webp|jpg)$/,'')))fs.copyFileSync(path.join(S,'img',f),path.join(OUT,'img',f));fs.copyFileSync(path.join(S,'img/bg-g.png'),path.join(OUT,'img/bg-g.png'));
 // 보기 설정(ease)과 휴대폰 읽기(read-m)는 따로 받지 않게 style.css 와 app.js 뒤에 이어 붙인다
@@ -379,7 +379,7 @@ for(const f of['companies.js','companies.css','img/companies-1600.webp','img/com
 if(WG)for(const f of['where.js','where.css'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));
 if(SPACE){for(const f of SPACE.spaceFiles)fs.copyFileSync(path.join(S,f),path.join(OUT,f));for(const f of SPACE.spaceDirs)fs.cpSync(path.join(S,f),path.join(OUT,f),{recursive:true})}
 if(LIVE)for(const f of['live.js','live.css'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));for(const f of['live-pic','live-loop'])if(fs.existsSync(path.join(S,f)))fs.cpSync(path.join(S,f),path.join(OUT,f),{recursive:true});
-for(const f of['extremes.js','extremes.css','my.js','play.js','rec.js','memory.js','game.js','game.css','emoji.js','emoji.css','tybirth.js','tybirth-data.js','newpages.css','icon.svg',...OGS.map(f=>'img/'+f),...(HTML?[]:['icon.png'])])fs.copyFileSync(path.join(S,f),path.join(OUT,f));
+for(const f of['extremes.js','extremes.css','my.js','play.js','rec.js','memory.js','game.js','game.css','emoji.js','emoji.css','tybirth.js','tybirth-data.js','labx.js','newpages.css','icon.svg',...OGS.map(f=>'img/'+f),...(HTML?[]:['icon.png'])])fs.copyFileSync(path.join(S,f),path.join(OUT,f));
 for(const f of['industry.js','industry.css','img/industry-1600.webp','img/industry-800.webp','img/industry-og.jpg'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));
 fs.appendFileSync(path.join(OUT,'style.css'),fs.readFileSync(path.join(S,'indoor.css'),'utf8'));
 for(const f of['laws.js','laws.css'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));
@@ -396,7 +396,7 @@ fs.writeFileSync(path.join(OUT,'data.js'),'window.WW='+json({cats:CATS,regs:REGI
 fs.appendFileSync(path.join(OUT,'data.js'),`WW.sub=${json(ALL.map(d=>[...new Set([subName(d),['kr','world','polar'].includes(d.region)?'':nationOf(d)])].filter(x=>x&&!d.tags.includes(x))))};WW.items.forEach(function(x,i){x.g=x.g.concat(WW.sub[i])});\n`);
 fs.writeFileSync(path.join(OUT,'text.js'),'window.WWT='+json(Object.fromEntries(ALL.map(d=>[d.slug,[d.lead,...d.facts.flat(),R[d.slug].plain].join('\n')])))+';\n');
 // 글꼴: 공식 배포본의 조각 파일을 고치지 않고, 화면에 나오는 글자가 든 조각만 골라 싣는다
-const text=Object.values(pages).join('')+fs.readFileSync(path.join(OUT,'app.js'),'utf8')+fs.readFileSync(path.join(S,'my.js'),'utf8')+fs.readFileSync(path.join(S,'play.js'),'utf8')+fs.readFileSync(path.join(S,'rec.js'),'utf8')+fs.readFileSync(path.join(S,'memory.js'),'utf8')+fs.readFileSync(path.join(S,'game.js'),'utf8')+(LIVE?fs.readFileSync(path.join(S,'live.js'),'utf8'):'')+(SPACE?fs.readFileSync(path.join(S,'orbit.js'),'utf8'):'')+fs.readFileSync(path.join(S,'extremes.js'),'utf8')+fs.readFileSync(path.join(S,'emoji.js'),'utf8')+fs.readFileSync(path.join(S,'companies.js'),'utf8')+fs.readFileSync(path.join(S,'tybirth.js'),'utf8')+fs.readFileSync(path.join(S,'tybirth-data.js'),'utf8')+fs.readFileSync(path.join(OUT,'data.js'),'utf8')+['index.html',...fs.readdirSync(path.join(S,'sim/js'),{recursive:true}).filter(f=>f.endsWith('.js')).map(f=>'js/'+f)].map(f=>fs.readFileSync(path.join(S,'sim',f),'utf8')).join(''),cps=[...new Set([...text].map(c=>c.codePointAt(0)))];
+const text=Object.values(pages).join('')+fs.readFileSync(path.join(OUT,'app.js'),'utf8')+fs.readFileSync(path.join(S,'my.js'),'utf8')+fs.readFileSync(path.join(S,'play.js'),'utf8')+fs.readFileSync(path.join(S,'rec.js'),'utf8')+fs.readFileSync(path.join(S,'memory.js'),'utf8')+fs.readFileSync(path.join(S,'game.js'),'utf8')+(LIVE?fs.readFileSync(path.join(S,'live.js'),'utf8'):'')+(SPACE?fs.readFileSync(path.join(S,'orbit.js'),'utf8'):'')+fs.readFileSync(path.join(S,'extremes.js'),'utf8')+fs.readFileSync(path.join(S,'emoji.js'),'utf8')+fs.readFileSync(path.join(S,'labx.js'),'utf8')+fs.readFileSync(path.join(S,'companies.js'),'utf8')+fs.readFileSync(path.join(S,'tybirth.js'),'utf8')+fs.readFileSync(path.join(S,'tybirth-data.js'),'utf8')+fs.readFileSync(path.join(OUT,'data.js'),'utf8')+['index.html',...fs.readdirSync(path.join(S,'sim/js'),{recursive:true}).filter(f=>f.endsWith('.js')).map(f=>'js/'+f)].map(f=>fs.readFileSync(path.join(S,'sim',f),'utf8')).join(''),cps=[...new Set([...text].map(c=>c.codePointAt(0)))];
 // 아티팩트 미리보기는 파일을 512개까지만 받는다. 그래서 미리보기 판에서만 하멜릿 조각 일흔 개를 CSS 하나(fonts-h.css)에 담아 뒤늦게 붙인다
 let css='',cssH='',nf=0;
 for(const f of['pretendard','hahmlet'])for(const b of fs.readFileSync(path.join(S,'fonts',f,'source.css'),'utf8').match(/@font-face\s*{[^}]*}/g)){
