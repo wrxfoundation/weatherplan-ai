@@ -116,7 +116,7 @@ export default function LegalPage({ id, doc }) {
           <p className="text-[14px] font-bold text-[#8A5D12]">K-CARE</p>
           <h1 className="mt-1 text-[30px] font-extrabold leading-[1.3] text-navy sm:text-[34px]">{policy.title}</h1>
           <p className="lp-lead mt-2.5 text-[17px] leading-[1.7] text-[#34404F]">{policy.lead}</p>
-          {policy.stamp !== false && <p className="mt-2 text-[14.5px] text-muted">시행일 {LEGAL.effective}</p>}
+          {policy.stamp !== false && <p className="mt-2 text-[14.5px] text-muted">시행일 {policy.effective || LEGAL.effective}</p>}
           {policy.draft && (
             <p role="note" className="lp-bal mt-4 rounded-xl border border-amber/30 bg-[#FFF7E8] px-4 py-3 text-[14.5px] font-bold leading-[1.65] text-amber">
               {LEGAL.draftNote}

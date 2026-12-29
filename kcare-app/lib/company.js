@@ -42,7 +42,9 @@ export const companyLines = () => [...companyIds(), COMPANY.address, COMPANY.ema
 // (법률 검토 · 국외 이전 항목 · 위치기반서비스사업 신고번호 — docs/kcare/decisions/2026-11-17-legal-company.md.
 //  위탁 업체 목록은 2026-12-01 실제 업체로 맞췄다 — lib/policies.js PROCESSORS).
 export const LEGAL = {
-  effective: "2026년 11월 30일", // 정식 판매 시작일에 맞췄다 — 날짜가 바뀌면 여기만 고친다
+  effective: "2026년 11월 30일", // 이용약관 · 환불규정 · 위치정보이용약관 — 정식 판매 시작일에 맞췄다. 날짜가 바뀌면 여기만 고친다
+  // 개인정보 처리방침만 따로 (2026-12-29) — 헬스 커넥트 건강정보가 들어간 본문을 웹에 배포하는 날. 배포일이 다르면 이 줄만 고친다
+  privacyEffective: "2026년 12월 29일",
   reviewed: false, // 남은 확인이 끝나면 true
   draftNote: "정식 판매 전 안내본입니다. 남은 확인을 거쳐 시행일 전에 확정합니다.",
 };

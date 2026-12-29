@@ -24,6 +24,7 @@ const CS = `고객센터 ${COMPANY.tel}`;
 const CONTACT = [COMPANY.tel, COMPANY.email].filter(Boolean).join(" / ");
 
 const stamp = `시행일 ${LEGAL.effective}`;
+const privacyStamp = `시행일 ${LEGAL.privacyEffective}`; // 처리방침은 고친 날이 다른 약관과 다르다 (2026-12-29)
 const foot = [COMPANY.name, ...companyLines(), CS].join(" · ");
 
 // 개인정보 처리 위탁 — 업체가 바뀌면 여기만 고친다.
@@ -166,6 +167,7 @@ export const POLICIES = [
   {
     id: "privacy",
     path: "/privacy",
+    effective: LEGAL.privacyEffective,
     title: "개인정보 처리방침",
     short: "개인정보 처리방침",
     lead: "K-CARE가 어떤 개인정보를 왜 모으고, 얼마나 보관하며, 누구에게 맡기는지 적었습니다.",
@@ -251,7 +253,7 @@ export const POLICIES = [
         ],
       },
     ],
-    foot: `${stamp} · ${foot}`,
+    foot: `${privacyStamp} · ${foot}`,
   },
   {
     id: "location",
