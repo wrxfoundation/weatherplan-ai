@@ -69,15 +69,20 @@ const wait='<b data-out>받는 중</b>';
 const windV=`<p class="lv-v" data-lvget="wind" aria-live="off">${wait}<small>km/s</small></p>`;
 const EST='<span class="lv-t">추정</span>',GOT='<span class="lv-t on">받아 온 값</span>';
 const NOJS='<noscript><style>[data-lvget] small,[data-lvneedle]{display:none}.lv-v b[data-out]{font-size:0!important}.lv-v b[data-out]::after{content:"자바스크립트를 켜면 받아 옵니다";font-size:15px;color:var(--ink-3)}</style></noscript>';
-// ── 첫 화면 조각
+// ── 첫 화면 조각: 열네 가지를 옆으로 넘겨 본다. 차례는 들어올 때마다 live.js 가 섞는다(받아 온 값이 네 칸마다 하나쯤 나오게)
+// 숨진 사람의 추정(LOST)은 여기에 넣지 않는다
 export function liveHome({L,ico}){
- const cell=(i,t,k,v,s,tag)=>`<div class="lv-c">${pic(k)}<h3>${ico(i)}${t}</h3>${v}<p class="lv-s">${tag} ${s}</p></div>`;
- return`<section class="blk lvh" id="live"><div class="wrap"><div class="head"><h2 class="hi">${ico('clock')}지금 이 순간의 날씨</h2><p>추정 셋과 방금 받아 온 값 하나입니다. <a href="${L('live')}">라이브 날씨 모두 보기</a> ${STOP}</p></div><div class="lv-g4">
-${cell('bolt','오늘 친 번개','bolt',num('bolt'),'맥박 한 번에 서른 번쯤',EST)}
-${cell('rain','오늘 내린 비와 눈','rain',num('rain'),`${nf(SOY/sec('rain')/60)}분에 소양호 하나`,EST)}
-${cell('cold','오늘 녹아 없어진 빙하','glac',num('glac'),`나흘에 소양호 하나`,EST)}
-${cell('wind','지금 부는 태양풍','wind',windV,'<span data-lvtrip></span><span data-lvat="wind">미국 해양대기청</span>',GOT)}
-</div>${NOJS}</div></section>`}
+ const got=(k,u)=>`<p class="lv-v" data-lvget="${k}" aria-live="off">${wait}<small>${u}</small></p>`,at=(k,t)=>`<span data-lvat="${k}">${t}</span>`,pw=k=>`1초에 ${nf(sec(k)/ONE)}명의 한 해 몫`,cup=k=>`1초마다 ${man(sec(k)*1000/CUP)} 명의 하루 마실 물`;
+ // [그림, 아이콘, 제목, 숫자, 한 줄, 받아 온 값인가]
+ const C=[['bolt','bolt','오늘 친 번개',num('bolt'),'맥박 한 번에 서른 번쯤'],['rain','rain','오늘 내린 비와 눈',num('rain'),`${nf(SOY/sec('rain')/60)}분에 소양호 하나`],['glac','cold','오늘 녹아 없어진 빙하',num('glac'),'나흘에 소양호 하나'],
+  ['wind','wind','지금 부는 태양풍',windV,`<span data-lvtrip></span>${at('wind','미국 해양대기청')}`,1],['storm','storm','오늘 새로 생긴 뇌우',num('storm'),'숨 한 번에 두 개쯤'],['sahara','wind','오늘 사하라를 떠난 먼지',num('sahara'),'하루에 대형 트럭 1,900대쯤'],
+  ['green','cold','오늘 줄어든 그린란드 얼음',num('green'),cup('green')],['sun','hot','오늘 햇빛으로 만든 전기',num('sun'),pw('sun')],['kp','spark','지금 지구 자기장의 흔들림',got('kp','Kp'),`5부터 지자기 폭풍 · ${at('kp','미국 해양대기청')}`,1],
+  ['space','spark','오늘 땅에 닿은 우주 먼지',num('space'),'1㎢에 한 해 10g쯤'],['mill','wind','오늘 바람으로 만든 전기',num('wind'),pw('wind')],['antar','cold','오늘 줄어든 남극 얼음',num('antar'),cup('antar')],
+  ['alert','warn','지금 미국의 특보와 안내',got('alert','건'),at('alert','미국 국립기상청'),1],['co2','cloud','오늘 화석연료가 낸 이산화탄소',num('co2'),`1초에 승용차 ${nf(sec('co2')/CAR)}대의 한 해 몫`]];
+ return`<section class="blk lvh" id="live"><div class="wrap"><div class="head"><h2 class="hi">${ico('clock')}지금 이 순간의 날씨</h2><p>열네 가지를 옆으로 넘겨 보세요. <a href="${L('live')}">라이브 날씨 모두 보기</a> ${STOP}<span class="lv-nv" hidden><button type="button" value="-1" aria-label="앞의 주제">${ico('next')}</button><button type="button" value="1" aria-label="다음 주제">${ico('next')}</button></span></p></div>
+<ul class="lv-g4" tabindex="0" aria-label="지금 이 순간의 날씨 열네 가지">
+${C.map(([k,i,t,v,s,g])=>`<li class="lv-c"${g?' data-got':''}>${pic(k)}<h3>${ico(i)}${t}</h3>${v}<p class="lv-s">${g?GOT:EST} ${s}</p></li>`).join('\n')}
+</ul>${NOJS}</div></section>`}
 // ── 물의 흐름: 왼쪽은 오른 물, 오른쪽은 내린 물. 굵기는 한 해 몫
 function water(){const H=300,k=(H-24)/520.1,sea=449.5*k,land=70.6*k,sr=403.5*k,lr=116.5*k,x=(449.5-403.5)*k,y2=sr+24,ly=sea+24;
  // 면은 CSS 배경(색면과 끝선)으로 깔고 띠 모양(점의 S 곡선과 같은 식)으로 오려 낸다. SVG 로 그리면 늘어나면서 끝선 굵기가 달라진다

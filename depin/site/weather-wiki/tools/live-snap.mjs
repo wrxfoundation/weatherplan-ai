@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 const out=process.argv[2];if(!out){console.error('적을 파일 이름을 주세요');process.exit(1)}
 const SW='https://services.swpc.noaa.gov/',NW='https://api.weather.gov/',CO2='https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_trend_gl.txt';
-const J=[[SW+'products/summary/solar-wind-speed.json',j=>j],[SW+'json/planetary_k_index_1m.json',j=>j.slice(-1)],[NW+'alerts/active/count',j=>({total:j.total,land:j.land,marine:j.marine})],
+const J=[[SW+'products/summary/solar-wind-speed.json',j=>j],[SW+'products/noaa-planetary-k-index.json',j=>j.slice(-1)],[NW+'alerts/active/count',j=>({total:j.total,land:j.land,marine:j.marine})],
  ...['PABR','DEVC1','PHNL','PGUM'].map(id=>[NW+`stations/${id}/observations?limit=6`,j=>({features:j.features.map(f=>({properties:{timestamp:f.properties.timestamp,temperature:{value:f.properties.temperature.value}}}))})]),
  // 하루 한 줄이라 길다. 그래프에 쓰는 만큼(이레에 하나)과 마지막 날, 한 해 전 같은 날만 남긴다
  [CO2,t=>{const l=t.split('\n').filter(x=>x&&x[0]!=='#'),z=l.at(-1).trim().split(/\s+/).map(Number);return l.filter((x,i)=>{const d=x.trim().split(/\s+/).map(Number);return i%7===0||i===l.length-1||(d[0]===z[0]-1&&d[1]===z[1]&&d[2]===z[2])}).join('\n')}]];
