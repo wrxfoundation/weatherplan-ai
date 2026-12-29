@@ -1,13 +1,13 @@
 /* 날씨가 바꾼 값. 색은 style.css 의 변수만 쓴다: 기록은 --sky, 내 예측은 --now */
 .gm{--rec:var(--sky);--me:var(--now);padding-block:clamp(26px,3.4vw,44px) 72px}
 .gmh h1{font-size:clamp(30px,3.6vw,46px)}.gmh p{margin-top:8px;color:var(--ink-2);max-width:40em}
-.gst{margin-top:22px;border-bottom:1px solid var(--line)}.gst[hidden]{display:none}.gst ol{display:flex}.gst ol[hidden]{display:none}.gst ol li{flex:1 1 0;min-width:0}
-.gcp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.gst{margin-top:14px;border-bottom:1px solid var(--line)}.gst[hidden]{display:none}.gst ol{display:flex}.gst ol[hidden]{display:none}.gst ol li{flex:1 1 0;min-width:0}
+.gcp{display:flex;gap:7px;margin-bottom:10px}.gcp li{flex:1 1 auto}
 /* 갈래는 다른 쪽의 고르는 단추와, 문제는 메뉴 막대와 같은 색을 쓴다. 안 고른 것도 글자는 또렷하게 */
-.gst .gcp a{min-height:48px;margin:0;gap:7px;font-size:16px;font-weight:500;color:var(--ink);background:var(--ctl,var(--card));background-clip:padding-box;border:1px solid var(--ctb,var(--line));border-radius:var(--r0)}.gst .gcp small{font-size:14px;font-weight:400;color:var(--ink-2);font-variant-numeric:tabular-nums}.gst .gcp a:hover{background-color:var(--card)}.gst .gcp [aria-current]{background:var(--cta,var(--ink));color:var(--paper);border-color:transparent}.gst .gcp [aria-current] small{color:inherit}
+.gst .gcp a{min-height:56px;margin:0;gap:0;flex-direction:column;line-height:1.35;padding:6px 10px;font-size:16px;font-weight:500;color:var(--ink);background:var(--ctl,var(--card));background-clip:padding-box;border:1px solid var(--ctb,var(--line));border-radius:var(--r0)}.gst .gcp small{font-size:14px;font-weight:400;color:var(--ink-2);font-variant-numeric:tabular-nums}.gst .gcp a:hover{background-color:var(--card)}.gst .gcp [aria-current]{background:var(--cta,var(--ink));color:var(--paper);border-color:transparent}.gst .gcp [aria-current] small{color:inherit}
 .gst a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:0 4px;text-decoration:none;font-size:16px;color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
 .gst a .ic{color:inherit}.gst ol a:hover{color:var(--now)}.gst .ok{color:var(--sky)}.gst ol [aria-current]{color:var(--now);font-weight:600;border-color:var(--now)}
-.gq,.gend{scroll-margin-top:130px}
+.gq,.gend{scroll-margin-top:230px}
 .gq{margin-top:clamp(22px,2.8vw,36px);display:grid;gap:clamp(20px,3vw,48px);grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}
 .live .gq:not(.on),.live .gend:not(.on),.live .gq:not(.done) :is(.gqr,.gvd){display:none}
 .gqa img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r2);box-shadow:0 0 0 .7px var(--rim)}.live .gq.on .gqa img{animation:gin .7s cubic-bezier(.2,.7,.2,1) both}@keyframes gin{from{opacity:0;transform:scale(1.03)}}@media (prefers-reduced-motion:reduce){.live .gq.on .gqa img{animation:none}}
@@ -19,7 +19,7 @@
 .gch{margin-top:6px;min-height:270px}.gch.sm{min-height:170px;margin:8px 0}.gm:not(.live) .gch{display:none}
 .gch svg{display:block;max-width:100%;overflow:visible;font-family:var(--sans);touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .gch text{font-size:13px;fill:var(--ink-2);font-variant-numeric:tabular-nums}.gch .y{text-anchor:end}.gch .x{text-anchor:middle}.gch .x.on{fill:var(--ink);font-weight:600}
-.gch .g{stroke:var(--line);stroke-width:1}.gch .at{stroke:var(--ink-3);stroke-width:1;stroke-dasharray:2 4}
+.gch .g{stroke:var(--line);stroke-width:1}.gch .z0{stroke:var(--ink-3);stroke-width:1.2}.gch .at{stroke:var(--ink-3);stroke-width:1;stroke-dasharray:2 4}
 .gch .f0{stop-color:var(--rec);stop-opacity:.34}.gch .f1{stop-color:var(--mint);stop-opacity:.06}.gch .m0{stop-color:var(--amber);stop-opacity:.42}.gch .m1{stop-color:var(--amber);stop-opacity:.05}.gch .zn{fill:var(--amber);opacity:.07}
 .gch .pu{fill:none;stroke:var(--me);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:gpu 1.8s ease-out infinite}@keyframes gpu{from{opacity:.6}to{opacity:0;transform:scale(2)}}@media (prefers-reduced-motion:reduce){.gch .pu{display:none}}
 .gch .ln{fill:none;stroke:var(--rec);stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round}
@@ -52,6 +52,13 @@
 .gsc span{display:block;margin-top:10px;font-size:16px;line-height:1.55}.grs h2{grid-column:1/-1;margin:0}.gsc b{display:block;font-size:clamp(72px,9vw,120px);font-weight:200;line-height:.95;letter-spacing:-.05em}.gsc span{color:var(--ink-2)}
 .grs table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.grs :is(th,td){text-align:left;font-weight:400;padding:9px 12px 9px 0;border-top:1px solid var(--line);vertical-align:top;line-height:1.45}.grs thead th{border-top:0;font-size:14px;color:var(--ink-3)}.grs small{display:block;font-size:14px;color:var(--ink-2)}
 .gag{margin-top:18px}.gsh{margin-top:20px}
+/* 전체 문제 판과 아무 문제나. 작은 그림은 한 장(tools/make-game-board.py)에서 잘라 쓴다 */
+.gtl{position:relative;margin-top:20px}.gtl summary,.gtl [data-rnd]{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;font-size:16px;font-weight:500;border-radius:var(--r0)}
+.gtl summary{color:var(--ink);background:var(--ctl,var(--card));background-clip:padding-box;border:1px solid var(--ctb,var(--line));cursor:pointer;list-style:none}.gtl summary::-webkit-details-marker{display:none}.gtl summary::after{content:"";width:8px;height:8px;margin:-4px 0 0 4px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}.gal[open]>summary::after{margin-top:4px;transform:rotate(225deg)}.gtl summary:hover{background-color:var(--card)}.gtl summary small{font-size:14px;font-weight:400;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.gtl [data-rnd]{position:absolute;right:0;top:0}.gtl [hidden]{display:none}
+.gab0{padding:6px 0 26px;border-bottom:1px solid var(--line)}.gab0 section{display:grid;grid-template-columns:132px minmax(0,1fr);gap:8px 20px;padding:18px 0 4px}.gab0 section+section{margin-top:14px;border-top:1px solid var(--line)}.gab0 h2{font-size:17px;font-weight:600;line-height:1.4;letter-spacing:-.01em}
+.gab0 ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:14px 12px}.gab0 a{display:block;text-decoration:none;color:var(--ink);font-size:15px;line-height:1.4}.gab0 i{display:block;aspect-ratio:3/2;margin-bottom:6px;border-radius:var(--r1,8px);background:var(--sea) url(img/game-all.webp) 0 0/800% calc(var(--r,8)*100%);box-shadow:0 0 0 .7px var(--rim);position:relative}.gab0 a:hover span{color:var(--now)}:root[data-paper="ink"] .gab0 i{filter:grayscale(1)}
+.gab0 [aria-current]{color:var(--now);font-weight:600}.gab0 [aria-current] i{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--now)}.gab0 .ok i::after{content:"풂";position:absolute;right:5px;bottom:5px;padding:1px 7px;border-radius:99px;font-style:normal;font-size:12px;line-height:1.5;font-weight:600;color:var(--paper);background:var(--cta,var(--ink))}
 /* 고르기와 차례 맞히기 */
 .gop{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:14px}.gop.od,.m-map .gop{grid-template-columns:minmax(0,1fr)}.gop.art{grid-template-columns:repeat(2,minmax(0,1fr))}
 .gop button{display:flex;align-items:center;gap:14px;width:100%;height:100%;min-height:64px;padding:16px 18px;text-align:left;font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:var(--r2);cursor:pointer}
@@ -76,7 +83,8 @@
 .gmp .aw{fill:none;stroke:var(--now);stroke-width:calc(7*var(--u));stroke-linecap:round;opacity:.9}.gmp marker path{fill:var(--now)}.live .gq:not(.done) .aw,.live .gq:not(.done) .gmn span{display:none}
 .gmn{margin-top:8px;font-size:14px;line-height:1.5;color:var(--ink-3)}
 .gab.sm{font-size:clamp(20px,2.4vw,26px)}.gab.sm b{font-size:clamp(28px,4vw,42px)}.m-pick .gab span+span,.m-map .gab span+span{padding-left:clamp(12px,2vw,22px);border-left:1px solid var(--line)}
-@media (max-width:900px){.gq{grid-template-columns:minmax(0,1fr);gap:18px}.gst{margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut)}.gst ol a{gap:0}.gst ol a .ic{width:23px;height:23px}.gst .gcp a{font-size:15px;flex-direction:column;gap:0;line-height:1.35;padding:6px 2px}.gst ol span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:900px){.gq{grid-template-columns:minmax(0,1fr);gap:18px}.gst{margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut)}.gst :is(.gcp,ol){margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.gst :is(.gcp,ol)::-webkit-scrollbar{display:none}.gst .gcp li{flex:none}.gst ol li{flex:1 0 auto}.gst ol a{padding:0 12px;margin-bottom:0}.gab0 section{grid-template-columns:minmax(0,1fr)}.gab0 ul{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
  .gqa img{aspect-ratio:16/5.4}.gk0{margin-top:14px}.gws{grid-template-columns:repeat(2,minmax(0,1fr))}.grs{grid-template-columns:minmax(0,1fr)}.gqb{margin-inline:calc(var(--gut)*-.4);padding:14px}}
+@media (max-width:900px){.gq,.gend{scroll-margin-top:200px}}@media (max-width:360px){.gtl summary,.gtl [data-rnd]{padding:0 12px;gap:6px}.gtl [data-rnd] .ic{display:none}}
 @media (max-width:640px){.grs table{table-layout:fixed;font-size:16px}.grs :is(th,td){word-break:keep-all;overflow-wrap:anywhere;padding-right:8px}.grs tr>:first-child{width:31%}.gpt{grid-template-columns:minmax(0,1fr)}.gpt li{padding:12px 0}.gpt li+li{padding:20px 0 12px}.gpt li+li::before{left:3px;top:0;transform:rotate(135deg)}.gr2,.gws{grid-template-columns:minmax(0,1fr)}.gct .btn,.gnx .btn{flex:1;justify-content:center}.gct .btn{width:100%}.gop:not(.art,.od){grid-template-columns:minmax(0,1fr)}.gop button{padding:13px 14px}.gmp .hp{font-size:calc(21*var(--u))}.gmp .hp.o{display:none}.gmp .hi,.gmp .lw{font-size:calc(38*var(--u))}.gmp .cn{font-size:calc(27*var(--u))}.gmp .ib0{stroke-width:calc(1.6*var(--u))}.gmp .ib1{stroke-width:calc(3.2*var(--u))}.gmp .aw{stroke-width:calc(10*var(--u))}.gws li+li{border-top:1px solid var(--line)}}
-@media print{.gct,.gsh,.gnx,.gst{display:none}.live .gq:not(.on),.live .gend:not(.on){display:grid}}
+@media print{.gct,.gsh,.gnx,.gst,.gtl{display:none}.live .gq:not(.on),.live .gend:not(.on){display:grid}}
