@@ -1,6 +1,6 @@
 // 「날씨로 일하는 산업」: 날씨가 어떤 값을 넘으면 무슨 일이 멈추는지(GATES · REST)와 산업마다 날씨를 어디에 쓰는지(WORK)
 // 숫자는 모두 SRC 의 쪽을 열어 읽고 적었다. 문장 속 {열쇠} 가 출처 번호가 된다. 값을 고치면 그 출처의 날짜도 다시 본다
-import {CHAPS} from './game-more.mjs';
+import {CHAPS} from './game-more3.mjs';
 const LAW='https://www.law.go.kr/LSW/flDownload.do?flSeq=';
 const SRC={
  osh:['산업안전보건기준에 관한 규칙 제37조 · 제140조 · 제154조 · 제383조 · 제559조 · 제560조 (2026년 3월 2일 시행본)','https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%82%B0%EC%97%85%EC%95%88%EC%A0%84%EB%B3%B4%EA%B1%B4%EA%B8%B0%EC%A4%80%EC%97%90%EA%B4%80%ED%95%9C%EA%B7%9C%EC%B9%99'],
