@@ -24,7 +24,9 @@ var liked=[];try{liked=JSON.parse(store.get('ww-liked')||'[]')}catch(e){}if(!Arr
 $$('[data-like]').forEach(function(b){var s=b.dataset.like,show=function(){var on=liked.indexOf(s)>=0;b.setAttribute('aria-pressed',on);$('.t',b).textContent=on?'추천함':'이 글 추천'};show();
   b.addEventListener('click',function(){var i=liked.indexOf(s);i<0?liked.push(s):liked.splice(i,1);store.set('ww-liked',JSON.stringify(liked));show();toast(i<0?'이 글을 추천했습니다':'추천을 거뒀습니다')})});
 
-$$('[data-random]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var l=W.items.filter(function(x){return x.s!==here});location.href=l[Math.floor(Math.random()*l.length)].h})});
+/* 랜덤 읽기: 지금 글과 최근에 이렇게 연 마흔 편은 빼고 고른다 */
+$$('[data-random]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var r=[];try{r=JSON.parse(store.get('ww-rand')||'[]')}catch(x){}if(!Array.isArray(r))r=[];
+  var l=W.items.filter(function(x){return x.s!==here&&r.indexOf(x.s)<0});if(!l.length)l=W.items;var x=l[Math.floor(Math.random()*l.length)];store.set('ww-rand',JSON.stringify(r.concat(x.s).slice(-40)));location.href=x.h})});
 var sh=$('#share');sh&&sh.addEventListener('click',function(){var u=location.href.split(/[?#]/)[0];
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:D.title,url:u}).catch(function(){});return}
   (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){toast('주소를 복사했습니다')},function(){toast('주소를 복사하지 못했습니다. 주소창에서 복사해 주세요')})});
@@ -209,11 +211,7 @@ var MO='.fg,.bars,.tl,.tr,.yg,.mp,.big,.bd'; // 값이 자라는 그림에만. �
 function count(e){var t=e.firstChild;if(!t||t.nodeType!==3)return;var full=t.data,m=full.match(/^(\D*)([\d,]+)(\.\d+)?$/);if(!m)return;var dp=m[3]?m[3].length-1:0,v=+(m[2].replace(/,/g,'')+(m[3]||'')),t0=null;e.setAttribute('aria-label',e.textContent);
   requestAnimationFrame(function f(n){t0=t0||n;var k=Math.min(1,(n-t0)/1100),x=v*(1-Math.pow(1-k,4));if(k<1){t.data=m[1]+(m[2].indexOf(',')>0?Number(x.toFixed(dp)).toLocaleString('ko-KR'):x.toFixed(dp));requestAnimationFrame(f)}else{t.data=full;e.removeAttribute('aria-label')}})}
 function done(e){e.classList.remove('rv','in')}
-// 설명 도형의 가는 금 사이를 화면 점의 배수로 맞춘다. 어긋나면 얼룩무늬가 생긴다
-function comb(root){$$('.fg svg',root).forEach(function(v){var k=v.getBoundingClientRect().width/v.viewBox.baseVal.width*(window.devicePixelRatio||1);if(!k)return;
-  $$('pattern',v).forEach(function(p){var g=p.dataset.g*k,z=Math.max(2,Math.round(g))/g;p.setAttribute('patternTransform',(/ht-fl/.test(p.getAttribute('class'))?'rotate(-45) ':'')+'scale('+z.toFixed(5)+')')})})}
-var combT;addEventListener('resize',function(){clearTimeout(combT);combT=setTimeout(function(){comb(D)},200)});
-function anim(root){comb(root);if(!move)return;if(!io)io=new IntersectionObserver(function(l){l.forEach(function(x){if(!x.isIntersecting)return;var e=x.target;io.unobserve(e);e.classList.add('in');if(e.matches('.big'))count(e);setTimeout(function(){done(e)},e.matches('.fg,.yg,.mp')?6500:3200)})},{rootMargin:'0px 0px -9% 0px'});
+function anim(root){if(!move)return;if(!io)io=new IntersectionObserver(function(l){l.forEach(function(x){if(!x.isIntersecting)return;var e=x.target;io.unobserve(e);e.classList.add('in');if(e.matches('.big'))count(e);setTimeout(function(){done(e)},e.matches('.fg,.yg,.mp')?6500:3200)})},{rootMargin:'0px 0px -9% 0px'});
   var fold=innerHeight*.96;$$(MO,root).forEach(function(e){if(e.getBoundingClientRect().top<fold&&root===D)return;e.classList.add('rv');io.observe(e)});
   $$('.mp .pin',root).forEach(function(p,i){p.style.setProperty('--d',(i*.022).toFixed(2)+'s')});$$('.yb',root).forEach(function(p,i){p.style.setProperty('--d',(i*.022).toFixed(2)+'s')});$$('.tl li,.bars .br',root).forEach(function(p){p.style.setProperty('--d',[].indexOf.call(p.parentNode.children,p)*.12+'s')})}
 addEventListener('beforeprint',function(){$$('.rv').forEach(done)});
@@ -255,7 +253,7 @@ $$('.pin.cl').forEach(function(a){a.setAttribute('role','button');a.setAttribute
 
 /* 글을 열 때 기상현상 하나가 가운데에 잠깐 떴다 사라진다. video/op-*.mp4 는 위 절반이 색, 아래 절반이 비치는 정도라 배경이 없다.
    다음에 띄울 것을 미리 골라 받아 두고, 누르거나 굴리면 바로 물러난다. 움직임 줄이기 · 데이터 아끼기 · 전자책 화면에서는 나오지 않는다 */
-(function(){var O=['sun','rain','snow','bolt','wind','twist','moon','hail'],k=store.get('ww-op'),off=function(){R.classList.remove('op')};
+(function(){var O=['sun','rain','snow','bolt','wind','twist','moon','hail','bow','bow2','aurora','halo','crystal','petal','cumulus','sunset'],k=store.get('ww-op'),off=function(){R.classList.remove('op')};
   if(calm==='instant'||(navigator.connection&&navigator.connection.saveData)||R.dataset.paper==='ink')return off();
   function next(){var l=O.filter(function(x){return x!==k}),n=l[Math.floor(Math.random()*l.length)];fetch('video/op-'+n+'.mp4').then(function(r){if(r.ok)return r.blob()}).then(function(b){if(b)store.set('ww-op',n)}).catch(function(){})}
   function later(){setTimeout(next,600)}
