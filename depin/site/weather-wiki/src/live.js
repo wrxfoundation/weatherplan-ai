@@ -3,7 +3,7 @@
 (function(){
 var root=[].slice.call(document.querySelectorAll('.lvh,.lvp'));if(!root.length)return;
 var $=function(s,p){return(p||document).querySelector(s)},$$=function(s,p){return[].slice.call((p||document).querySelectorAll(s))};
-// 첫 화면의 열네 가지는 들어올 때마다 차례를 섞는다. 받아 온 값은 네 칸마다 하나쯤 나오게 끼운다
+// 첫 화면의 열일곱 가지는 들어올 때마다 차례를 섞는다. 받아 온 값은 네 칸마다 하나쯤 나오게 끼운다
 (function(){var u=$('.lvh .lv-g4');if(!u)return;var mix=function(a){for(var i=a.length;i>1;){var j=Math.random()*i--|0,t=a[i];a[i]=a[j];a[j]=t}return a},l=mix($$('li:not([data-got])',u));mix($$('li[data-got]',u)).forEach(function(e,i){l.splice(i*4+(Math.random()*4|0),0,e)});l.forEach(function(e){u.appendChild(e)});u.scrollLeft=0})();
 var calm=matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.dataset.paper==='ink';
 var mode='day',opened=Date.now(),LAB={day:'오늘 0시부터',year:'올해 1월 1일부터',open:'이 쪽을 연 뒤로'};
@@ -17,7 +17,7 @@ function draw(box){var s=secs();
  $$('[data-lvside]',box).forEach(function(e){put(e,'한 변 '+fmt(Math.cbrt(e.dataset.lvside*s),1)+'m')});
  $$('[data-lvsoy]',box).forEach(function(e){e.hidden=false;put(e,' 이 쪽을 연 뒤로 소양호 '+fmt(e.dataset.lvsoy*(Date.now()-opened)/1000,2)+'개만큼 내렸습니다.')});balloon(box)}
 // 다음 관측 시각(세계 표준시 0시와 12시)까지. 하루 줄의 금도 읽는 분의 시각에 맞춘다
-function balloon(box){$$('[data-lvnext]',box).forEach(function(e){var n=Date.now(),h=432e5,s=Math.ceil((h-n%h)/1000);put(e,(s>=3600?Math.floor(s/3600)+'시간 ':'')+Math.floor(s%3600/60)+'분'+(calm?'':' '+s%60+'초'))});
+function balloon(box){$$('[data-lvnext]',box).forEach(function(e){var n=Date.now(),h=432e5,s=Math.ceil((h-n%h)/1000);put(e,(s>=3600?Math.floor(s/3600)+'시간 ':'')+Math.floor(s%3600/60)+'분'+(calm||e.dataset.lvnext?'':' '+s%60+'초'))});
  $$('[data-lvday]',box).forEach(function(e){var d=new Date(),a=+new Date(d.getFullYear(),d.getMonth(),d.getDate()),h=432e5,f=Math.ceil(a/h)*h;$$('u',e).forEach(function(u,i){u.style.left=(f+i*h-a)/864e3+'%'});$('em',e).style.left=(d-a)/864e3+'%';$('em',e).classList.add('lv-ok')})}
 function labels(){$$('[data-lvp]').forEach(function(e){put(e,LAB[mode])});}
 var seen=[],timer=0,last=0;
@@ -59,7 +59,7 @@ var JOB={
   function(r,b){sunPic(b);var e=$('.lv-mt em',b),k=Math.pow(10,4-r.n),q=Math.pow(10,Math.max(0,Math.floor(Math.log10(k))-1));e.style.left=Math.min(100,Math.max(0,r.n*20))+'%';e.classList.add('lv-ok');put($('[data-lvx]',b),(k>1?'가장 센 X급이 되려면 지금보다 '+(k<10?fmt(k,1):fmt(Math.round(k/q)*q,0))+'배쯤 세져야 합니다. ':'가장 센 X급의 엑스선이 지금 나오고 있습니다. ')+r.last)}],
  // 산꼭대기 바람: 값 칸이 빌 때가 많아 관측 전문(예: 08081G92KT)에서 읽는다. 1노트는 시속 1.852km
  peak:[15,function(){return get(NW+'stations/KMWN/observations?limit=8').then(function(j){var o=(j.features||[]).map(function(f){var p=f.properties||{},m=/ (?:\d{3}|VRB)(\d{2,3})(?:G(\d{2,3}))?KT\b/.exec(p.rawMessage||'');return{t:p.timestamp,v:m?m[1]*1.852:p.windSpeed&&p.windSpeed.value,g:m&&m[2]?m[2]*1.852:0}}).filter(function(o){return num(o.v)})[0];if(!o)throw 0;return{v:fmt(o.v,0),at:hm(when(o.t)),n:o.v,g:o.g}})},
-  function(r,b){var e=$('.lv-mt em',b),u=$('.lv-mt u',b),w=function(v){return Math.min(100,v/3.72)+'%'};e.style.left=w(r.n);e.classList.add('lv-ok');u.style.width=w(r.g||r.n);put($('[data-lvx]',b),(r.g?'돌풍은 시속 '+fmt(r.g,0)+'km까지 붑니다. ':'')+'1934년에 잰 바람의 '+fmt((r.g||r.n)/3.72,0)+'%입니다.')}],
+  function(r,b){var e=$('.lv-mt em',b);if(!e)return;var u=$('.lv-mt u',b),w=function(v){return Math.min(100,v/3.72)+'%'};e.style.left=w(r.n);e.classList.add('lv-ok');u.style.width=w(r.g||r.n);put($('[data-lvx]',b),(r.g?'돌풍은 시속 '+fmt(r.g,0)+'km까지 붑니다. ':'')+'1934년에 잰 바람의 '+fmt((r.g||r.n)/3.72,0)+'%입니다.')}],
  co2:[720,function(){return get('https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_trend_gl.txt',1).then(function(t){var l=t.split('\n').filter(function(x){return x&&x[0]!=='#'}).map(function(x){return x.trim().split(/\s+/).map(Number)}).filter(function(x){return x.length>=5&&x[3]>300&&x[3]<700});var z=l[l.length-1],y=l.filter(function(x){return x[0]===z[0]-1&&x[1]===z[1]&&x[2]===z[2]})[0];if(!z)throw 0;return{v:fmt(z[3],1),at:z[0]+'년 '+z[1]+'월 '+z[2]+'일의 세계 평균'+(y?'. 한 해 전 같은 날보다 '+fmt(Math.abs(z[3]-y[3]),1)+'ppm '+(z[3]<y[3]?'적습니다':'많습니다'):''),l:l}})},
   function(r,b){var l=r.l,a=l.map(function(x){return x[3]}),lo=Math.min.apply(0,a),hi=Math.max.apply(0,a),p='';for(var i=0;i<l.length;i+=7)p+=(p?'L':'M')+(i/(l.length-1)*480).toFixed(1)+' '+(112-(a[i]-lo)/(hi-lo)*100).toFixed(1);$('.lv-co>svg',b).innerHTML='<path d="'+p+'"/>';var c=$('.lv-cx',b);if(!c){c=document.createElement('p');c.className='lv-cx';$('.lv-co>svg',b).after(c)}c.innerHTML='<span>'+l[0][0]+'년 '+fmt(a[0],0)+'</span><span>'+l[l.length-1][0]+'년 '+fmt(a[a.length-1],0)+'</span>'}]};
 // SDO 위성이 가장 최근에 찍은 해. 바깥 그림이 막힌 곳에서는 받아 둔 사진(WWLIVE.sun)을 쓰고, 그것도 없으면 자리를 접어 둔다
