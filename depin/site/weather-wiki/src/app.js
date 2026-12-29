@@ -24,7 +24,9 @@ var liked=[];try{liked=JSON.parse(store.get('ww-liked')||'[]')}catch(e){}if(!Arr
 $$('[data-like]').forEach(function(b){var s=b.dataset.like,show=function(){var on=liked.indexOf(s)>=0;b.setAttribute('aria-pressed',on);$('.t',b).textContent=on?'추천함':'이 글 추천'};show();
   b.addEventListener('click',function(){var i=liked.indexOf(s);i<0?liked.push(s):liked.splice(i,1);store.set('ww-liked',JSON.stringify(liked));show();toast(i<0?'이 글을 추천했습니다':'추천을 거뒀습니다')})});
 
-$$('[data-random]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var l=W.items.filter(function(x){return x.s!==here});location.href=l[Math.floor(Math.random()*l.length)].h})});
+/* 랜덤 읽기: 지금 글과 최근에 이렇게 연 마흔 편은 빼고 고른다 */
+$$('[data-random]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var r=[];try{r=JSON.parse(store.get('ww-rand')||'[]')}catch(x){}if(!Array.isArray(r))r=[];
+  var l=W.items.filter(function(x){return x.s!==here&&r.indexOf(x.s)<0});if(!l.length)l=W.items;var x=l[Math.floor(Math.random()*l.length)];store.set('ww-rand',JSON.stringify(r.concat(x.s).slice(-40)));location.href=x.h})});
 var sh=$('#share');sh&&sh.addEventListener('click',function(){var u=location.href.split(/[?#]/)[0];
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:D.title,url:u}).catch(function(){});return}
   (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){toast('주소를 복사했습니다')},function(){toast('주소를 복사하지 못했습니다. 주소창에서 복사해 주세요')})});
