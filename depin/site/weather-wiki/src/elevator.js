@@ -23,13 +23,22 @@ function show(){
   cab.style.setProperty('--fr',Math.max(0,Math.min(1,(-t-2)/42)).toFixed(2))}
  else{out.t.textContent='없음';out.p.textContent='거의 진공';out.a.textContent='거의 모두';cab.style.setProperty('--fr',0)}
  cab.style.setProperty('--lt',Math.max(0,Math.min(1,(H-9)/8)).toFixed(2));
+ rail(y);
  let f=floors[0],d=1e9;for(const p of floors){const e=Math.abs(p.y-y);if(e<d){d=e;f=p}}
  if(f.k!==cur){cur=f.k;E.querySelectorAll('.ef a').forEach(a=>a.dataset.f===cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
   const i=floors.indexOf(f);$('[data-go="1"]').disabled=i>floors.length-2;$('[data-go="-1"]').disabled=i<1;
   // 글로 넘어갔다 돌아오면 그 층에서 다시 시작한다. 땅은 주소를 비워 둔다
   if(ok)try{history.replaceState(history.state,'',i?'#f-'+cur:location.pathname+location.search)}catch(e){}}
 }
-const goto=(k,b)=>{const p=floors.find(f=>f.k===k);window.elMoved=1;scrollTo({top:p.y-VH/2,behavior:still?'instant':b||'smooth'})};
+// ── 오른쪽 높이 줄: 화면은 툭툭 끊겨 굴러도 작은 엘리베이터는 미끄러지듯 따라간다
+const nav=$('.ef'),bead=$('.rb'),las=floors.map(f=>nav.querySelector(`[data-f="${f.k}"]`)),darks=floors.map(f=>f.e.closest('.fl').classList.contains('dk'));let R=0,r=-1,rr=0,rt=0;
+const lift=y=>{for(let i=1;i<floors.length;i++)if(y>=floors[i].y)return Math.max(0,i-1+(floors[i-1].y-y)/(floors[i-1].y-floors[i].y||1));return floors.length-1};
+function put(v){const h=nav.clientHeight,n=floors.length-1;nav.style.setProperty('--r',(r/n).toFixed(4));bead.style.setProperty('--v',v.toFixed(2));bead.style.transform=`translateY(${(-r/n*h).toFixed(2)}px)`;las.forEach((a,i)=>{const d=Math.abs(i-r);a.style.setProperty('--o',Math.max(0,1-d*.36).toFixed(2));a.style.setProperty('--s',(1+.3*Math.max(0,1-d)).toFixed(3))})}
+function follow(t){const dt=Math.min(.05,(t-rt)/1000||.016);rt=t;const d=R-r;r+=d*(1-Math.exp(-dt*7));if(Math.abs(d)<.002){r=R;rr=0;put(0)}else{put(Math.min(1,Math.abs(d)*3));rr=requestAnimationFrame(follow)}}
+function rail(y){R=lift(y);nav.classList.toggle('dk',darks[Math.round(R)]);if(still||r<0||!ok){r=R;put(0)}else if(!rr){rt=performance.now();rr=requestAnimationFrame(follow)}}
+// ── 층으로 가기: 천천히 떠나 천천히 멎는다. 멀수록 조금 더 걸린다
+let gl=0;const halt=()=>{cancelAnimationFrame(gl);gl=0},ease=u=>u<.5?4*u*u*u:1-(2-2*u)**3/2;
+const goto=(k,b)=>{const p=floors.find(f=>f.k===k);window.elMoved=1;halt();const a=scrollY,z=p.y-VH/2;if(still||b==='instant')return scrollTo({top:z,behavior:'instant'});const T=Math.min(3200,900+Math.abs(z-a)/VH*170);let t0;gl=requestAnimationFrame(function f(t){t0??=t;const u=Math.min(1,(t-t0)/T);scrollTo({top:a+(z-a)*ease(u),behavior:'instant'});gl=u<1?requestAnimationFrame(f):0})};
 let tick=0;addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(()=>{tick=0;show()})},{passive:true});
 let rs;const re=()=>{clearTimeout(rs);rs=setTimeout(()=>{const k=cur,w=E.clientWidth!==re.w;re.w=E.clientWidth;const d=scrollY+VH/2-(floors.find(f=>f.k===k)||floors[0]).y;measure();if(w&&ok&&scrollY<E.offsetTop+E.offsetHeight-VH/2)scrollTo({top:(floors.find(f=>f.k===k)||floors[0]).y+d-VH/2,behavior:'instant'});show()},120)};re.w=E.clientWidth;addEventListener('resize',re);
 E.addEventListener('click',e=>{const g=e.target.closest('[data-go]'),a=e.target.closest('.ef a'),b=e.target.closest('[data-floors]');stop();
@@ -37,10 +46,10 @@ E.addEventListener('click',e=>{const g=e.target.closest('[data-go]'),a=e.target.
  if(a){e.preventDefault();$('.ef').classList.remove('on');$('[data-floors]').setAttribute('aria-expanded','false');goto(a.dataset.f)}
  if(b){const o=$('.ef').classList.toggle('on');b.setAttribute('aria-expanded',o)}
  if(e.target.closest('[data-ride]'))ride()});
-addEventListener('keydown',e=>{if(e.key==='Escape'){stop();$('.ef').classList.remove('on')}});
+addEventListener('keydown',e=>{if(/^(Arrow(Up|Down)|Page|Home|End| )/.test(e.key))stop();if(e.key==='Escape'){stop();$('.ef').classList.remove('on')}});
 // ── 저절로 올라가기: 층마다 잠깐 머문다. 만지거나 굴리면 멈춘다
-let rid=0;const stop=()=>{cancelAnimationFrame(rid);rid=0};
-function ride(){let i=Math.max(0,floors.findIndex(f=>f.k===cur));window.elMoved=1;const leg=()=>{if(++i>=floors.length)return stop();const a=scrollY,b=floors[i].y-VH/2;let t0;const f=t=>{t0??=t;const u=Math.min(1,(t-t0)/3600),s=u<.5?2*u*u:1-2*(1-u)*(1-u);scrollTo({top:a+(b-a)*s,behavior:'instant'});rid=u<1?requestAnimationFrame(f):requestAnimationFrame(function w(q){t0=q;rid=requestAnimationFrame(function z(r){rid=r-t0<4200?requestAnimationFrame(z):(leg(),rid)})})};rid=requestAnimationFrame(f)};leg()}
+let rid=0;const stop=()=>{cancelAnimationFrame(rid);rid=0;halt()};
+function ride(){let i=Math.max(0,floors.findIndex(f=>f.k===cur));window.elMoved=1;const leg=()=>{if(++i>=floors.length)return stop();const a=scrollY,b=floors[i].y-VH/2;let t0;const f=t=>{t0??=t;const u=Math.min(1,(t-t0)/3600),s=ease(u);scrollTo({top:a+(b-a)*s,behavior:'instant'});rid=u<1?requestAnimationFrame(f):requestAnimationFrame(function w(q){t0=q;rid=requestAnimationFrame(function z(r){rid=r-t0<4200?requestAnimationFrame(z):(leg(),rid)})})};rid=requestAnimationFrame(f)};leg()}
 for(const n of['wheel','touchstart','pointerdown'])addEventListener(n,()=>{window.elMoved=1;stop()},{passive:true});
 if(!still)$('[data-ride]').hidden=false;
 // ── 영상: 가까이 오면 받아서 틀고, 벗어나면 멈춘다
@@ -54,6 +63,7 @@ function draw(t){raf=requestAnimationFrame(draw);const dt=Math.min(.05,(t-prev)/
  g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,Hh);
  const rain=mid(H,-1,0,.35,1.05)+mid(H,1.75,2,2.2,2.6)*.55,snow=mid(H,2,2.7,4.4,6.8),gale=mid(H,6,8.2,9.6,11.4),T=t/1000;
  cab.style.setProperty('--sw',(Math.sin(T*.9)*.35+gale*(1.4+Math.sin(T*2.3)*1.1)).toFixed(2)+'deg');
+ cab.style.setProperty('--by',Math.max(-16,Math.min(16,vel*.3)).toFixed(1)+'px');// 오를 때 살짝 앞서 뜬다
  const drift=-vel*.45;// 엘리베이터가 오르면 알갱이는 더 빨리 내려간다
  if(rain>.01||snow>.01||gale>.01)for(const p of N){let vx=0,vy=0;
   if(gale>.3){vx=760*p.z;vy=30}else if(snow>rain){vx=Math.sin(T+p.s)*16;vy=52*p.z+12}else{vx=-46*p.z;vy=780*p.z}
