@@ -11,6 +11,7 @@ const P={
  glass:'<path d="M6.500 3.500h11M6.500 20.500h11M8 3.500V7l8 10v3.500M16 3.500V7L8 17v3.500"/>',
  man:'<circle cx="12" cy="8" r="3.700"/><path d="M4.800 20.500c.6-4.300 3.300-6.500 7.200-6.500s6.600 2.200 7.200 6.500"/>',
  bowl:'<path d="M4 12h16a8 8 0 0 1-5 7.500H9A8 8 0 0 1 4 12zM9.500 8.700c-1.200-1.600 1.200-2.600 0-4.200M14.500 8.700c-1.200-1.600 1.200-2.600 0-4.200"/>',
+ ask:'<circle cx="12" cy="12" r="8.500"/><path d="M9.700 10a2.400 2.400 0 1 1 3.500 2.100c-.8.4-1.200.9-1.200 1.700M12 16.300v.1"/>',
  info:'<circle cx="12" cy="12" r="8.500"/><path d="M12 11v5.200M12 7.800v.1"/>',
  book:'<path d="M12 6.500C10 5 7 4.500 3.500 4.800v13.500c3.500-.3 6.500.2 8.500 1.700 2-1.500 5-2 8.500-1.700V4.800C17 4.500 14 5 12 6.500zM12 6.500V20"/>',
  talk:'<path d="M4 5h16v11h-8.500L7.500 19.500V16H4zM8 9h8M8 12h5"/>',
@@ -56,7 +57,7 @@ const P={
 export const ico=(k,c='')=>`<svg class="i ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[k]}</svg>`;
 export const CATICO={record:'medal',disaster:'warn',phenomenon:'storm',forecast:'gauge',history:'glass',people:'man',culture:'bowl',story:'film'};
 export const WORKICO={drama:'tv',film:'film',novel:'book',poem:'quote',song:'note'};
-export const GENREICO={odd:'wow',mystery:'loupe',wonder:'spark',horror:'eye',suspense:'clock',tragedy:'drop',war:'sword',adventure:'boat',people:'man',discovery:'bulb',folk:'bowl',crime:'scale',love:'heart'};
+export const GENREICO={odd:'wow',really:'ask',future:'glass',home:'house',mystery:'loupe',wonder:'spark',horror:'eye',suspense:'clock',tragedy:'drop',war:'sword',adventure:'boat',people:'man',discovery:'bulb',folk:'bowl',crime:'scale',love:'heart'};
 // 문서 소제목: 제목의 낱말로 고르고, 없으면 그 절에 든 것(연표 · 막대나 표)으로 고른다
 export const secIco=(t,body='')=>({개요:'info',이야기:'book',여담:'talk',논란:'scale','숫자로 보기':'bars',연표:'clock'})[t]
  ||(/왜|원리|까닭|이유|어떻게|방법|겹쳤다/.test(t)?'bulb':/^그 뒤|다시 온다면/.test(t)?'next':/인가|까$|까,|정말|다른 숫자|견주면|풀이/.test(t)?'scale':/까지$|역사|바뀐|되다|된 바람|시간/.test(t)?'clock':/^@ /m.test(body)?'clock':/^(\|\||#bars )/m.test(body)?'bars':'doc');
