@@ -19,6 +19,7 @@ function material(U,d,n){const m=new T.MeshStandardMaterial({color:0xffffff,roug
  float mk=smoothstep(vS.y+.12,vS.y-.1,vY+nz.g*.25)*step(.05,vS.z);bc=mix(bc,vec3(.135,.105,.07)*(.8+.4*nz.g),mk*.8);gR=mix(gR,.8,mk);
  bc*=mix(.62,1.,smoothstep(0.,.35,vY-vS.w));float w=wet*(.4+.6*up);bc*=1.-w*.34;gR=mix(gR,.18+.4*nz.g,w*.7);
  float sn=smoothstep(.12,.3,snow*2.2*up+(nz.g-.5)*.22*step(.01,snow));bc=mix(bc,vec3(.8,.84,.9),sn);gR=mix(gR,.85,sn);gN*=1.-sn;bc=mix(bc,bc*vec3(1.08,.98,.8)+vec3(.05,.036,.016),dry*.3*(.4+.6*up));diffuseColor.rgb=bc;}`)
+ .replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=diffuseColor.rgb*glowAt(vWp.xz+vWn.xz*.5);')
  .replace('#include <roughnessmap_fragment>','float roughnessFactor=gR;')
  .replace('#include <normal_fragment_maps>',`{vec3 e0=dFdx(-vViewPosition),e1=dFdy(-vViewPosition);vec2 a=dFdx(vU),b=dFdy(vU);vec3 p1=cross(e1,normal),p0=cross(normal,e0);vec3 t=p1*a.x+p0*b.x,u=p1*a.y+p0*b.y;float l=max(dot(t,t),dot(u,u));if(l>0.){float k=inversesqrt(l);normal=normalize(t*k*gN.x-u*k*gN.y+normal*sqrt(max(.05,1.-dot(gN,gN))));}}`)
  .replace('#include <opaque_fragment>','#include <opaque_fragment>\n'+fogOut).replace('#include <fog_fragment>','').replace('#include <tonemapping_fragment>','').replace('#include <colorspace_fragment>','')};m.customProgramCacheKey=()=>'prop';return m}

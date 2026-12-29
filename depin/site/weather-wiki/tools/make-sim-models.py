@@ -15,10 +15,12 @@ GREEN, LEAF, PINE, TRUNK, TEAL = map(hx, ('5f8f62', '86a455', '4f7a55', '6d5442'
 MODELS = {}
 # 재질 번호는 src/sim/assets/tex-d.webp 의 줄 순서와 같다. 255 창 · 254 칠한 면
 PLASTER, CONCRETE, BRICK, ROOFT, ROOFG, METAL, PLANK, PAINT, WINDOW = 10, 11, 12, 13, 14, 15, 16, 254, 255
+# 쓰임새 번호: 0 그대로 · 1 창 · 2 벽 빛깔 · 3 지붕 빛깔 · 4 등 · 5 가게 유리 · 6 가로 간판 · 7 세로 간판 · 9 차양. UVF 는 빛깔 대신 판 안의 자리를 담는다
+UVF = (1, 5, 6, 7, 9)
 def close(a, b): return sum(abs(x - y) for x, y in zip(a, b)) < .09
 def matid(name, c, f):
-    if f == 1: return WINDOW
-    if f == 4: return PAINT
+    if f in (1, 5): return WINDOW
+    if f in (4, 6, 7, 9): return PAINT
     if name in ('car', 'bus', 'container', 'boat', 'ship', 'crane', 'turbine', 'rotor', 'parasol', 'gatedoor'): return PAINT
     if name in ('warehouse', 'green'): return METAL
     if f == 3 and name == 'house1': return ROOFT
@@ -100,7 +102,7 @@ class M:
             n = noise.noise(v.co * 1.7 + Vector((seed * 3.1, seed, 0))) * amp
             v.co = Vector((x, y, z)) + Vector((v.co.x * r * (1 + n), v.co.y * r * (1 + n), v.co.z * r * sz * (1 + n)))
         s.take(bm, c, f, not flat)
-    def wins(s, x, y, z, w, h, nx, nz, ww, wh, face, c=GLASS, frame=None, off=.06, sill=None):
+    def wins(s, x, y, z, w, h, nx, nz, ww, wh, face, c=GLASS, frame=None, off=.06, sill=None, shop=0):
         """벽 한 면에 창을 줄 맞춰 붙인다. face: 보는 방향 각도(0 = 남쪽)"""
         T = Matrix.Translation((x, y, z)) @ Matrix.Rotation(face, 4, 'Z'); on = s.on(x, y, face)
         for i in range(nx):
@@ -109,7 +111,19 @@ class M:
                 q = lambda ww, wh, o: [T @ Vector(p) for p in ((cx-ww/2, -o, cz-wh/2), (cx+ww/2, -o, cz-wh/2), (cx+ww/2, -o, cz+wh/2), (cx-ww/2, -o, cz+wh/2))]
                 if frame: s.poly(q(ww + .2, wh + .2, off * .5), frame)
                 if sill: on(cx, .1, z + cz - wh/2 - .16, ww + .34, .22, .09, sill)
-                s.poly(q(ww, wh, off), c, 1)
+                s.poly(q(ww, wh, off), c if not shop else ((shop + i) / 10 + .02, 0, 0), 5 if shop else 1)
+    def sign(s, x, y, face, lx, out, z, w, h, k, f=6, dp=.24, rim=DARK):
+        """간판. k 가 같은 가게 유리와 간판은 같은 가게가 된다(0~9). 글자는 화면에서 그려 입힌다"""
+        p = s.on(x, y, face); p(lx, out + dp/2, z, w, dp, h, rim); T = Matrix.Translation((x, y, 0)) @ Matrix.Rotation(face, 4, 'Z'); o = -(out + dp + .015)
+        s.poly([T @ Vector(q) for q in ((lx - w/2 + .05, o, z + .05), (lx + w/2 - .05, o, z + .05), (lx + w/2 - .05, o, z + h - .05), (lx - w/2 + .05, o, z + h - .05))], (k / 10 + .02, 0, 0), f)
+    def blade(s, x, y, z, side, h, k, w=.85):
+        """벽에서 튀어나온 세로 간판. 양쪽에서 읽힌다"""
+        s.box(x, y, z, .24, w, h, DARK); [s.box(x, y + w/2 + .1, z + h * t, .06, .3, .06, STEEL) for t in (.15, .85)]
+        for e in (-1, 1): X = x + e * .135; a, b = (y + w/2 - .04, y - w/2 + .04) if e < 0 else (y - w/2 + .04, y + w/2 - .04); s.poly([(X, a, z + .05), (X, b, z + .05), (X, b, z + h - .05), (X, a, z + h - .05)], (k / 10 + .02, 0, 0), 7)
+    def awning(s, x, y, z, w, out, drop, k):
+        """천 차양. 줄무늬 빛깔은 건물마다 다르다"""
+        q = [(x - w/2, y - out, z - drop), (x + w/2, y - out, z - drop), (x + w/2, y, z), (x - w/2, y, z)]; c = (k / 10 + .02, 0, 0); s.poly(q, c, 9); s.poly([(a, b, e - .03) for a, b, e in (q[1], q[0], q[3], q[2])], c, 9); v = [(x - w/2, y - out, z - drop - .26), (x + w/2, y - out, z - drop - .26), (x + w/2, y - out, z - drop), (x - w/2, y - out, z - drop)]; s.poly(v, c, 9)
+        for e in (-1, 1): s.beam((x + e * (w/2 - .05), y, z - drop - .5), (x + e * (w/2 - .05), y - out + .05, z - drop), .035, STEEL)
     def gable(s, x, y, z, w, d, h, eave, c, f=3, th=.22, wall=WALL):
         """박공지붕. 용마루는 x 방향"""
         W, D = w/2 + eave, d/2 + eave; dz = h * eave / (d / 2)
@@ -139,7 +153,7 @@ class M:
             n = n.normalized() if n.length > 1e-9 else Vector((0, 0, 1))
             i0 = len(vs); vs += pts; polys.append(list(range(i0, i0 + len(pts)))); meta.append((n, c, f, ns))
         # 창은 색 대신 불이 켜질 차례(난수. 1 은 창호지)와 창 안의 가로 · 세로 자리를 담는다
-        s.p = [(pts, (1 if c[0] > .7 else R.random() * .97, pts[0], pts[1] - pts[0], pts[3] - pts[0]) if f == 1 else c, f, ns) for pts, c, f, ns in s.p]; meta = [(n, q[1], f, ns) for (n, _, f, ns), q in zip(meta, s.p)]
+        s.p = [(pts, (c[0] if f > 4 else 1 if c[0] > .7 else R.random() * .97, pts[0], pts[1] - pts[0], pts[3] - pts[0]) if f in UVF else c, f, ns) for pts, c, f, ns in s.p]; meta = [(n, q[1], f, ns) for (n, _, f, ns), q in zip(meta, s.p)]
         bvh = BVHTree.FromPolygons(vs, polys, epsilon=0)
         size = max(max(v.x for v in vs) - min(v.x for v in vs), max(v.z for v in vs), 4); reach = min(size * .6, 9)
         dirs = []; N = 40
@@ -161,7 +175,7 @@ class M:
                             if h[0]: hit += 1 - .6 * h[3] / reach
                         cache[key] = 1 - hit / N
                     a = .42 + .58 * min(1, cache[key] * 1.25)
-                pos.append((v.x, v.z, -v.y)); nor.append((vn.x, vn.z, -vn.y)); col.append((*(wuv(c, v) if f == 1 else (min(1, ch * a) for ch in c)), f))
+                pos.append((v.x, v.z, -v.y)); nor.append((vn.x, vn.z, -vn.y)); col.append((*(wuv(c, v) if f in UVF else (min(1, ch * a) for ch in c)), f))
             for k in range(1, len(poly) - 1): idx += [i0, i0 + k, i0 + k + 1]
         mat = []
         for poly, (n, c, f, ns) in zip(polys, meta): mat += [matid(name, c, f)] * len(poly)
@@ -223,14 +237,14 @@ class M:
         pos, nor, col, idx, mat, piv = [], [], [], [], [], []
         for pts, c, f, n, mt, c0, rad in faces:
             i0 = len(pos); cen = sum(pts, Vector()) / len(pts); w = Vector((0, 0, 1)).rotation_difference(n)
-            if f == 1: ao = 1
+            if f in UVF: ao = 1
             else:
                 o = cen + n * .06; hit = 0
                 for d in dirs:
                     h = bvh.ray_cast(o, w @ d, reach)
                     if h[0]: hit += 1 - .6 * h[3] / reach
                 ao = .45 + .55 * min(1, (1 - hit / 14) * 1.25)
-            for v in pts: pos.append((v.x, v.z, -v.y)); nor.append((n.x, n.z, -n.y)); col.append((*(wuv(c, v) if f == 1 else (min(1, x * ao) for x in c)), f)); mat.append(mt); piv.append((c0.x, c0.z, -c0.y, rad))
+            for v in pts: pos.append((v.x, v.z, -v.y)); nor.append((n.x, n.z, -n.y)); col.append((*(wuv(c, v) if f in UVF else (min(1, x * ao) for x in c)), f)); mat.append(mt); piv.append((c0.x, c0.z, -c0.y, rad))
             for k in range(1, len(pts) - 1): idx += [i0, i0 + k, i0 + k + 1]
         MODELS[name + '_x'] = (pos, nor, col, idx, mat, piv); print(name + '_x', sum(1 for q in faces if q[2] == 1), sum(1 for q in faces if len(q[0]) > 4), len(cells), 'chunks', len(pos), len(idx) // 3)
 
@@ -297,28 +311,31 @@ def roofbits(m, w, d, z, seed):
     for i in range(3): m.box(w*.12 + i * 2.2 - 1, -d*.18 + d*.1, z + 1.21, 1, 1, .04, DARK)
 def shop1():
     m = M(); w, d = 15, 13; m.box(0, 0, 0, w, d, 13.2, WALL, 2, nz=5); facade(m, w, d, 4, 9, 4, 3, 3, 2.2, 1.6, frame=WHITE, sill=CONC)
-    m.wins(0, -d/2, .2, w - 1, 3.2, 3, 1, 3.9, 2.7, 0, frame=DARK); m.wins(w/2, 0, .2, d - 1, 3.2, 3, 1, 3.2, 2.5, math.pi/2, frame=DARK)
-    for i, c in enumerate((RED, TEAL, YEL)):
-        x = -4.7 + i * 4.7; m.box(x, -d/2 - .12, 3.35, 4.2, .3, .9, c); m.poly([(x-2, -d/2-1.7, 2.75), (x+2, -d/2-1.7, 2.75), (x+2, -d/2-.1, 3.3), (x-2, -d/2-.1, 3.3)], c); m.poly([(x-2, -d/2-.1, 3.25), (x+2, -d/2-.1, 3.25), (x+2, -d/2-1.7, 2.7), (x-2, -d/2-1.7, 2.7)], tuple(v*.6 for v in c))
-    m.box(w/2 - .9, -d/2 - .7, 5, .3, 1.2, 6.4, BLUE); [m.box(w/2 - .9, -d/2 - .7, 5.35 + k * 1.55, .34, .8, .9, WHITE) for k in range(4)]
-    for i, (z, c) in enumerate(((6.72, hx('c9c6bd')), (9.72, hx('8a3b33')))): m.box(-2.6 + i * 4, -d/2 - .16, z, 5.6, .26, .62, c); m.box(-2.6 + i * 4, -d/2 - .3, z + .2, 4, .02, .24, WHITE if i else DARK)
+    m.wins(0, -d/2, .16, w - 1, 3.05, 3, 1, 4.05, 2.8, 0, frame=DARK, shop=1); m.wins(w/2, 0, .16, d - 1, 3.05, 3, 1, 3.4, 2.7, math.pi/2, frame=DARK, shop=3)
+    F = -d/2
+    for i in range(3):
+        x = -4.67 + i * 4.67; m.sign(0, F, 0, x, 0, 3.32, 4.45, 1.02, i + 1); [m.beam((x + e, F - .24, 4.36), (x + e, F - .62, 4.5), .035, DARK) for e in (-1.3, 0, 1.3)]; [m.box(x + e, F - .66, 4.4, .2, .12, .07, DARK) for e in (-1.3, 0, 1.3)]
+        m.box(x - 2.33, F - .09, .1, .34, .18, 3.2, (CONC, hx('8a6a55'), DUCT)[i]); m.box(x, F - .3, .02, 3.9, .6, .13, CONC)
+    m.box(4.67 + 2.33, F - .09, .1, .34, .18, 3.2, CONC); m.awning(-4.67, F - .26, 3.3, 4.2, 1.35, .45, 1); m.awning(4.67, F - .26, 3.3, 4.2, 1.1, .34, 3)
+    m.blade(w/2 - .5, F - .62, 4.9, 1, 3.6, 5); m.blade(-w/2 + .5, F - .62, 7.6, 1, 3, 6); m.sign(0, F, 0, -2.6, 0, 6.7, 5.2, .74, 7); m.sign(0, F, 0, 2.4, 0, 9.72, 5.6, .74, 8); m.sign(w/2, 0, math.pi/2, -3.6, 0, 3.32, 4.4, .95, 3)
+    m.box(-6.6, F - 1.25, .02, .62, .1, 1.05, WHITE); m.sign(-6.6, F - 1.25, 0, 0, .05, .12, .56, .9, 5, 7, .02)
     for k in range(3): m.ac(-w/2, 0, -math.pi/2, 2 - k * .4, 4.3 + k * 3); m.ac(-w/2, 0, -math.pi/2, -2.2, 4.3 + k * 3); m.ac(0, d/2, math.pi, 1.9, 4.3 + k * 3)
     m.beam((-w/2 - .3, 4.6, .3), (-w/2 - .3, 4.6, 13.6), .5, DUCT); m.beam((-w/2 - .3, 4.6, 13.8), (-w/2 + 2, 4.6, 13.8), .5, DUCT); m.pipe(w/2 + .08, d/2 - .4, .2, 13); m.box(0, d/2 + .05, .2, 1.2, .1, 2.2, hx('59646a')); m.box(3, d/2 + .3, .2, 1.4, .5, 1.6, hx('8d9390'))
-    for x in (-4.7, 0, 4.7): m.box(x + 1.2, -d/2 - .1, .2, .06, .06, 2.7, DARK); m.box(x, -d/2 - .3, .1, 4, .5, .14, CONC)
     m.box(0, 0, 13.2, w + .3, d + .3, .3, CONC); roofbits(m, w, d, 13.5, 1); m.done('shop1')
 def shop2():
-    m = M(); w, d = 16, 14; m.box(0, 0, 0, w, d, 4, STONE); m.box(0, 0, 4, w, d, 15.5, WALL, 2, nz=5); m.wins(0, -d/2, .2, w - 1, 3.4, 4, 1, 3.2, 2.7, 0, frame=DARK); m.wins(-w/2, 0, .2, d - 1, 3.4, 3, 1, 3.2, 2.7, -math.pi/2, frame=DARK)
+    m = M(); w, d = 16, 14; m.box(0, 0, 0, w, d, 4, STONE); m.box(0, 0, 4, w, d, 15.5, WALL, 2, nz=5); m.wins(0, -d/2, .14, w - 1, 2.95, 4, 1, 3.45, 2.7, 0, frame=DARK, shop=1); m.wins(-w/2, 0, .14, d - 1, 2.95, 3, 1, 3.4, 2.7, -math.pi/2, frame=DARK, shop=2)
     for j in range(5): 
         z = 4.6 + j * 3.05; facade(m, w, d, z, 2.4, 1, 1, 1, 13.4 if j % 1 == 0 else 13, 1.6); m.box(0, 0, z + 2.35, w + .5, d + .5, .3, WHITE)
-    m.box(-w/2 - .3, -d/2 + 1.4, 5, .5, 1.6, 9, hx('9a4438')); [m.box(-w/2 - .3, -d/2 + 1.4, 5.5 + k * 1.7, .54, 1, 1, WHITE) for k in range(5)]
+    F = -d/2; [m.sign(0, F, 0, -5.62 + i * 3.75, 0, 3.05, 3.62, .9, i + 1) for i in range(4)]; [m.box(-7.5 + i * 3.75, F - .1, .05, .3, .2, 3, DUCT) for i in range(5)]
+    m.blade(-w/2 + .5, F - .95, 5.2, 1, 4.6, 5, 1); m.blade(w/2 - .5, F - .95, 8.4, 1, 3.6, 6, 1); m.sign(-w/2, 0, -math.pi/2, 2.2, 0, 3.05, 5, .9, 3)
     for j in range(5):
         z = 4.6 + j * 3.05
         for k in (-1, 1): m.box(k * w/2, 0, z, .5, .5, 2.4, WHITE); m.box(0, k * d/2, z, .5, .5, 2.4, WHITE)
-        if j in (0, 1, 3): m.box(-2.4 + j * 1.4, -d/2 - .33, z + 2.38, 5.4, .16, .24, (hx('3f6b8a'), hx('b98a3a'), RED, hx('4d6d58'))[j])
+        if j in (0, 1, 3): m.sign(0, F, 0, (-3.4, 3.2, 0, -2)[j], .26, z + 2.12, 5.4, .72, 7 + j % 3, dp=.14)
         m.ac(w/2, 0, math.pi/2, 4.6, z + .1); m.ac(w/2, 0, math.pi/2, -3.6, z + .1)
-    m.box(0, -d/2 - .7, 3.7, w - 1, 1.4, .18, DUCT); [m.beam((x, -d/2 - .1, 4.5), (x, -d/2 - 1.3, 3.85), .06, STEEL) for x in (-6, -2, 2, 6)]
+    m.box(0, F - .55, 4, w - .6, 1.1, .14, DUCT); m.awning(1.87, F - .3, 3.02, 3.5, 1.2, .4, 3)
     for x in (-6, 6): m.beam((x, -d/2 + 1, 19.6), (x, -d/2 + 1, 24.6), .22, STEEL); m.beam((x, -d/2 + 3.4, 19.6), (x, -d/2 + 1, 23.6), .16, STEEL)
-    m.box(0, -d/2 + .8, 21.2, 13, .2, 3.2, hx('dfe3e2')); m.box(0, -d/2 + .66, 21.5, 12.4, .06, 2.6, hx('39647f')); m.box(-2.4, -d/2 + .6, 22.4, 6, .06, .7, WHITE); [m.beam((-6.4, -d/2 + 1.1, 21.4 + k * 1.3), (6.4, -d/2 + 1.1, 21.4 + k * 1.3), .1, STEEL) for k in range(3)]
+    m.box(0, -d/2 + .8, 21.2, 13, .2, 3.2, hx('dfe3e2')); m.sign(0, F + .7, 0, 0, 0, 21.4, 12.6, 2.8, 9, dp=.08); [m.beam((-6.4, -d/2 + 1.1, 21.4 + k * 1.3), (6.4, -d/2 + 1.1, 21.4 + k * 1.3), .1, STEEL) for k in range(3)]
     roofbits(m, w, d, 19.6, 2); m.done('shop2')
 def office():
     m = M(); w, d = 22, 18; H = 40; m.box(0, 0, 0, w + 2, d + 2, 5, STONE, bev=.12); m.wins(0, -d/2 - 1, .3, w, 4.2, 5, 1, 3.6, 3.4, 0, frame=DARK); m.box(0, 0, 5, w, d, H - 5, WALL, 2, nz=8)

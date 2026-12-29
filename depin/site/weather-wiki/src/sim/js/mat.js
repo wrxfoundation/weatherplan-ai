@@ -1,6 +1,6 @@
 // 재질: 실사 사진에서 온 무늬(assets/tex-*.webp) · 하늘 · 안개를 모든 셰이더가 같이 쓴다. 부서지는 건물의 움직임도 여기 있다
 import*as T from'../vendor/three.min.js';
-import{lerp,rng,clamp}from'./world.js';
+import{lerp,rng,clamp,W,D}from'./world.js';
 export{T};
 export const C=s=>new T.Color(s);
 export const pick=(o,k)=>Object.fromEntries(k.map(n=>[n,o[n]]));
@@ -21,11 +21,12 @@ export function noiseTex(){const n=256,d=new Uint8Array(n*n*4),r=rng(5);
  const t=new T.DataTexture(d,n,n);t.wrapS=t.wrapT=T.RepeatWrapping;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;return t}
 
 // 하늘 · 안개. 하늘 그림은 밝기 x 를 x/(1+x) 로 눌러 담았다
-export const SKY=`uniform sampler2D skyA,skyB;uniform float skyMix,skyAz;uniform vec3 skyTA,skyTB,hazeC;uniform vec2 hazeP;uniform vec3 sunV,sunC;uniform float flash;
+export const SKY=`uniform sampler2D skyA,skyB;uniform float skyMix,skyAz;uniform vec3 skyTA,skyTB,hazeC;uniform vec2 hazeP;uniform vec3 sunV,sunC;uniform float flash;uniform sampler2D glow;
+vec3 glowAt(vec2 w){vec3 g=texture2D(glow,w/vec2(${W}.,${D}.)+.5).rgb;return g*g*1.9;}
 vec3 skyOne(sampler2D s,vec2 uv){vec3 y=pow(textureLod(s,uv,0.).rgb,vec3(2.2));return y/max(1.-y,.02);}
 vec3 skyCol(vec3 d){vec2 uv=vec2(atan(d.x,-d.z)*.15915494+.5+skyAz,asin(clamp(d.y,0.,1.))*.63661977);vec3 c=skyOne(skyA,uv)*skyTA;if(skyMix>.001)c=mix(c,skyOne(skyB,uv)*skyTB,skyMix);c=mix(hazeC,c,smoothstep(0.,clamp(hazeP.x*620.,.16,.75),d.y+.02));return c+flash*vec3(.5,.55,.8);}
 float hazeF(float dist,float y){return 1.-exp(-pow(dist*hazeP.x,1.35)*exp(-max(y,0.)*hazeP.y));}`;
-export const SKYU=['skyA','skyB','skyMix','skyAz','skyTA','skyTB','hazeC','hazeP','sunV','sunC','flash'];
+export const SKYU=['skyA','skyB','skyMix','skyAz','skyTA','skyTB','hazeC','hazeP','sunV','sunC','flash','glow'];
 export const STATE=['time','noise','wet','snow','dry','night','ice'];
 // three 의 안개 대신 우리 안개를 쓰게 한다
 const fogOut='gl_FragColor.rgb=mix(gl_FragColor.rgb,hazeC,hazeF(length(cameraPosition-vWp),vWp.y));';
@@ -50,7 +51,7 @@ void shatter(){vec3 c=aPiv.xyz;float s=dot(floor(c*7.),vec3(1.27,3.1,.77))+iS.x*
 
 // ── 건물 · 배 · 차가 같이 쓰는 재질
 export function solid(U,tex,fx){const m=new T.MeshStandardMaterial({color:0xffffff,roughness:1,metalness:0,side:T.DoubleSide});if(fx)m.defines={...m.defines,FX:1};
- const H=fx||{value:new T.Vector3(1,1,1)};m.onBeforeCompile=s=>{Object.assign(s.uniforms,pick(U,[...SKYU,...STATE,'ft','lamp']),{tD:{value:tex.d},tN:{value:tex.n},half3:H});
+ const H=fx||{value:new T.Vector3(1,1,1)};m.onBeforeCompile=s=>{Object.assign(s.uniforms,pick(U,[...SKYU,...STATE,'ft','lamp','signs','shopIn']),{tD:{value:tex.d},tN:{value:tex.n},half3:H});
  s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>
  attribute vec4 aCol,iW,iR,iS;attribute float aMat;varying vec4 vC,vW,vR,vS;varying vec3 vL,vLn,vWp,vWn;varying float vM;varying vec3 vRd;
  #ifdef FX
@@ -66,12 +67,14 @@ export function solid(U,tex,fx){const m=new T.MeshStandardMaterial({color:0xffff
  #endif
  vC=aCol;vW=iW;vR=iR;vS=iS;vM=aMat;vWp=(instanceMatrix*vec4(transformed,1.)).xyz;vWn=normalize(mat3(instanceMatrix)*objectNormal);vRd=transpose(mat3(instanceMatrix))*(vWp-cameraPosition);`);
  s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
- precision highp sampler2DArray;varying vec4 vC,vW,vR,vS;varying vec3 vL,vLn,vWp,vWn;varying float vM;varying vec3 vRd;uniform float time,night,wet,snow,dry,lamp;uniform sampler2D noise;uniform sampler2DArray tD,tN;
+ precision highp sampler2DArray;varying vec4 vC,vW,vR,vS;varying vec3 vL,vLn,vWp,vWn;varying float vM;varying vec3 vRd;uniform float time,night,wet,snow,dry,lamp;uniform sampler2D noise,signs,shopIn;uniform sampler2DArray tD,tN;
+ const int IN[21]=int[21](0,1,2,3,4,5,6,7,4,4,6,3,1,4,6,5,1,6,7,3,6);
  #ifdef FX
  varying float vBrk;
  #endif
  ${SKY}${MEANS}float gRough;vec3 gBump;vec3 gEmit;
  float hh(float n){return fract(sin(n*91.7)*4375.85);}
+ float dirt(vec2 p,float s){return texture2D(noise,vec2(p.x/3.+s*9.,p.y/40.)).b;}
  // 유리 너머: 창마다 방 하나를 상자로 두고 눈길이 닿는 벽 · 바닥 · 천장 · 가구를 셈한다. q 창 안의 자리(m), wh 창 크기, rd 눈길(오른쪽 · 위 · 안쪽)
  vec4 room(vec2 q,vec2 wh,vec3 rd,float rn,float day){float fl=wh.y>2.2?0.:-.85,ce=max(wh.y+.35,fl+2.5),wd=max(wh.x+1.2,2.8),x0=(wh.x-wd)*.5,dp=3.4+1.8*hh(rn+3.);vec3 iv=1./max(abs(rd),vec3(1e-4));
   float tx=((rd.x>0.?x0+wd-q.x:q.x-x0))*iv.x,ty=((rd.y>0.?ce-q.y:q.y-fl))*iv.y,tz=dp*iv.z,t=max(min(tx,min(ty,tz)),0.);vec3 p=vec3(q,0.)+rd*t;float h=hh(rn+7.);vec3 w=mix(vec3(.62,.58,.5),h<.5?vec3(.5,.55,.55):vec3(.6,.5,.4),.6),c;
@@ -98,9 +101,11 @@ export function solid(U,tex,fx){const m=new T.MeshStandardMaterial({color:0xffff
   float nm=max(1.,floor(wh.x/1.35+.5)),cw=wh.x/nm,ex=min(fract(q.x/cw)*cw,(1.-fract(q.x/cw))*cw);float ey=min(q.y,wh.y-q.y);if(wh.y>2.)ey=min(ey,abs(q.y-wh.y*.72)*.999+.02);float px=max(abs(dA.x)+abs(dA.y),.004),fr=paper?0.:max(1.-smoothstep(.035,.035+px,ex),1.-smoothstep(.04,.04+px,ey))*clamp(.09/px,0.,1.);
   if(paper){float a=abs(fract(q.x/.24)-.5),b=abs(fract(q.y/.3)-.5);bc=vec3(.62,.55,.42)*mix(1.,.45,max(step(.44,a),step(.45,b)));gRough=.95;gEmit+=vec3(1.,.6,.28)*on*lamp*.5*(1.-max(step(.44,a),step(.45,b))*.7);gls=false;}
   else{vec3 rd=normalize(vRd);vec3 tn=an.x>an.z?vec3(0.,0.,1.):vec3(1.,0.,0.);vec3 r3=vec3(dot(rd,tn),rd.y,abs(dot(rd,vLn))+.02);vec2 qr=q;if(dot(dA,dG)<0.)r3.x=-r3.x;
-   vec4 rm=room(qr,wh,r3,rn,day);vec3 in0=rm.rgb;
+   vec4 rm=room(qr,wh,r3,rn,day);vec3 in0=rm.rgb;float shut=0.;
+   // 가게 유리: 가게 안 사진을 뒷벽 · 옆벽의 깊이에 맞춰 비춘다. 넷에 하나쯤은 셔터가 내려져 있다
+   if(flg==5.){float bay=floor(vC.r*10.),sd=floor(vS.x*997.),kd=hh(sd*.37+bay*3.1);int id=int(kd*20.99);shut=step(hh(sd*.71+bay*1.7),.2);vec3 cq=vec3(q.x-wh.x*.5,q.y-1.35,0.),R=r3;float dp=3.1,tw=min(dp/R.z,min((R.x>0.?2.5-cq.x:2.5+cq.x)/max(abs(R.x),1e-3),(R.y>0.?1.55-cq.y:1.5+cq.y)/max(abs(R.y),1e-3)));vec3 h=cq+R*max(tw,0.);vec2 u2=h.xy*(2.6/(2.6+h.z))/vec2(4.6,3.1)+vec2(.5,.47);int ii=IN[id];u2=(clamp(u2,.01,.99)+vec2(float(ii%2),0.))*vec2(.5,.25);u2.y=.25*float(ii/2)+.25-u2.y;in0=pow(textureLod(shopIn,u2,clamp(log2(length(dFdx(q))*105.),0.,5.)).rgb,vec3(2.2))*1.15;rm.rgb=in0;}
    // 커튼과 블라인드
-   float k=hh(rn+1.),k2=hh(rn+2.);float cu=0.;vec3 cc=mix(vec3(.62,.58,.5),k2<.5?vec3(.42,.46,.5):vec3(.58,.5,.42),.5);if(k<.42){float s=wh.x*(.12+.3*k2);cu=max(step(q.x,s),step(wh.x-q.x,s*(.4+k)));cc*=.72+.28*sin(q.x*38.+sin(q.x*9.)*2.);}else if(k<.66){cu=step(wh.y*(1.-.75*k2),q.y);cc=vec3(.6,.6,.57)*(.72+.28*smoothstep(.15,.5,abs(fract(q.y*14.)-.5)));}
+   float k=hh(rn+1.),k2=hh(rn+2.);if(flg==5.){k=.9;k2=.8;}float cu=0.;vec3 cc=mix(vec3(.62,.58,.5),k2<.5?vec3(.42,.46,.5):vec3(.58,.5,.42),.5);if(k<.42){float s=wh.x*(.12+.3*k2);cu=max(step(q.x,s),step(wh.x-q.x,s*(.4+k)));cc*=.72+.28*sin(q.x*38.+sin(q.x*9.)*2.);}else if(k<.66){cu=step(wh.y*(1.-.75*k2),q.y);cc=vec3(.6,.6,.57)*(.72+.28*smoothstep(.15,.5,abs(fract(q.y*14.)-.5)));}
    in0=mix(in0,cc*mix(1.,.62,day),cu);
    // 벽 두께만큼 드리운 그늘
    float sh=mix(.35,1.,smoothstep(0.,.32,wh.y-q.y))*mix(.7,1.,smoothstep(0.,.14,min(q.x,wh.x-q.x)));
@@ -108,10 +113,20 @@ export function solid(U,tex,fx){const m=new T.MeshStandardMaterial({color:0xffff
    vec3 fc=vS.x<.55?vec3(.62,.63,.62):vS.x<.8?vec3(.1,.11,.12):vec3(.3,.26,.22);
    bc=mix(in0*.5*sh*mix(.3,1.,day),fc*(.55+.45*sh),fr);gRough=gls?.24:1.;
    if(gls&&fr<.6){vec3 r=reflect(-V,normalize(N+vec3(nz.r-.5,nz.g-.5,nz.b-.5)*.022*(1.+rnd)));float f=.13+.87*pow(clamp(1.-dot(V,N),0.,1.),4.5);float az=atan(r.x,r.z);float sk=.015+.17*texture2D(noise,vec2(az*.8,.31)).r*step(.42,texture2D(noise,vec2(az*2.1,.7)).g);vec3 ho=hazeC*vec3(.28,.29,.3),sc=skyCol(vec3(r.x,max(r.y,.02),r.z));gEmit+=mix(ho,sc,smoothstep(sk-.012,sk+.012,r.y))*min(f,.85)*sh*(1.-fr);bc*=1.-f*.8;}
-   gEmit+=vec3(1.,.64,.34)*on*lamp*min(in0,.9)*(.55+.6*k2)*(1.-fr)*mix(1.,.5,step(.5,br));}}
+   if(flg==5.){float lit=vR.a*(1.-shut)*(1.-fr)*mix(1.,.0,step(.5,br));gEmit+=in0*lit*(.34*sh+vec3(1.25,1.12,.92)*lamp*.62);bc*=.55;}
+   else gEmit+=vec3(1.,.64,.34)*on*lamp*min(in0,.9)*(.55+.6*k2)*(1.-fr)*mix(1.,.5,step(.5,br));
+   if(shut>.5&&br<.5){float sl=fract(q.y/.115),jt=smoothstep(.0,.03,min(q.x,wh.x-q.x));float hu=hh(floor(vS.x*997.)+3.);vec3 pc=hu<.4?vec3(.42,.44,.45):hu<.6?vec3(.2,.3,.36):hu<.8?vec3(.45,.42,.34):vec3(.17,.24,.2);bc=pc*(.55+.45*smoothstep(0.,.5,sl)*smoothstep(1.02,.8,sl))*mix(.4,1.,jt)*(.8+.35*nz.g)*mix(.8,1.,smoothstep(0.,.9,q.y));gEmit=vec3(0.);gRough=.55;gls=false;}}}
+ // 간판과 차양
+ if(flg>=6.&&flg<=9.){float sd=floor(vS.x*997.),bay=floor(vC.r*10.),hd=hh(sd*.37+bay*3.1),pw=vR.a;
+  #ifdef FX
+  if(vBrk>0.)pw=0.;
+  #endif
+  if(flg==9.){float h2=hh(sd*.53+bay),st=step(.5,fract(vC.g*(4.+floor(h2*3.))+.25));vec3 ca=h2<.22?vec3(.42,.07,.05):h2<.44?vec3(.06,.2,.12):h2<.62?vec3(.05,.12,.27):h2<.8?vec3(.5,.42,.3):vec3(.2,.2,.21);bc=mix(ca,vec3(.62,.6,.55),st*step(.3,hh(sd*.91+bay)))*(.75+.35*nz.g);gRough=.92;}
+  else{vec2 u2;if(flg==6.){float id=bay>=7.?21.+floor(hd*5.99):floor(hd*20.99);u2=(vec2(mod(id,3.),floor(id/3.))+vec2(vC.g,1.-vC.b))*vec2(.25,.1110);}else{float id=floor(hd*7.99);u2=vec2(.75,0.)+(vec2(mod(id,4.),floor(id/4.))+vec2(vC.g,1.-vC.b))*vec2(.0625,.5);}
+   bc=pow(texture2D(signs,u2).rgb,vec3(2.2));float gd=.86+.2*nz.g-.18*dirt(uv,vS.x);gEmit+=bc*pw*(.04+.95*lamp);bc*=gd*.86;gRough=.38;}}
  if(flg==4.)gEmit+=bc*vR.a*(.15+3.*lamp);
  // 불에 그을린 자리와 남은 불씨
- float bu=vS.z;if(bu>.01){float c=smoothstep(0.,.55,bu*1.5-nz.g*.6);bc=mix(bc,vec3(.018,.016,.015),c*.93);gRough=mix(gRough,1.,c);gEmit*=1.-c;if(gls||flg==1.)gEmit+=vec3(2.6,.75,.12)*smoothstep(.05,.3,bu)*smoothstep(1.,.75,bu)*(.6+.4*sin(time*9.+vC.r*40.));gEmit+=vec3(1.6,.32,.04)*smoothstep(.62,.8,nz.b*.6+big.g*.4)*smoothstep(.15,.4,bu)*smoothstep(1.02,.8,bu);}
+ float bu=vS.z;if(bu>.01){float c=smoothstep(0.,.55,bu*1.5-nz.g*.6);bc=mix(bc,vec3(.018,.016,.015),c*.93);gRough=mix(gRough,1.,c);gEmit*=1.-c;if(gls||flg==1.||flg==5.)gEmit+=vec3(2.6,.75,.12)*smoothstep(.05,.3,bu)*smoothstep(1.,.75,bu)*(.6+.4*sin(time*9.+vC.r*40.));gEmit+=vec3(1.6,.32,.04)*smoothstep(.62,.8,nz.b*.6+big.g*.4)*smoothstep(.15,.4,bu)*smoothstep(1.02,.8,bu);}
  // 물이 찼던 높이까지 남은 흙
  float mk=smoothstep(vS.y+.4,vS.y-.2,vL.y+nz.g*.7)*step(.05,vS.y);bc=mix(bc,vec3(.135,.105,.07)*(.8+.4*nz.g),mk*.82);gRough=mix(gRough,.8,mk);
  float up=smoothstep(.45,.8,normalize(vWn).y);
@@ -120,10 +135,11 @@ export function solid(U,tex,fx){const m=new T.MeshStandardMaterial({color:0xffff
  #endif
  float w2=wet*(.4+.6*up);bc*=1.-w2*.34;gRough=mix(gRough,.16+.4*nz.g,w2*(up>.5?.85:.4));
  float sn=smoothstep(.12,.3,snow*2.2*up+(nz.g-.5)*.22*step(.01,snow));bc=mix(bc,vec3(.8,.84,.9),sn);gRough=mix(gRough,.85,sn);gBump*=1.-sn;gEmit*=1.-sn;
- bc=mix(bc,bc*vec3(1.08,.98,.8)+vec3(.05,.036,.016),dry*.35*(.4+.6*up));diffuseColor.rgb=bc;}`)
+ bc=mix(bc,bc*vec3(1.08,.98,.8)+vec3(.05,.036,.016),dry*.35*(.4+.6*up));gEmit+=bc*glowAt(vWp.xz+vWn.xz*1.4)*exp(-max(vL.y,0.)*.24);diffuseColor.rgb=bc;}`)
  .replace('#include <roughnessmap_fragment>','float roughnessFactor=gRough;')
  .replace('#include <normal_fragment_maps>',`if(gBump.z>.5){vec3 dx=dFdx(-vViewPosition),dy=dFdy(-vViewPosition);vec3 t1=normalize(abs(vLn.x)>abs(vLn.z)&&abs(vLn.x)>abs(vLn.y)?cross(vec3(0.,1.,0.),vLn):vec3(1.,0.,0.));vec3 tw=(viewMatrix*vec4(t1,0.)).xyz;normal=normalize(normal+tw*gBump.x*.55+(viewMatrix*vec4(0.,1.,0.,0.)).xyz*gBump.y*.55*(1.-abs(vLn.y)));}`)
  .replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=clamp(gEmit,0.,8.);')
+ .replace('#include <aomap_fragment>','reflectedLight.indirectSpecular*=1.-.75*smoothstep(.3,.7,gRough);')
  .replace('#include <opaque_fragment>','#include <opaque_fragment>\n'+fogOut).replace('#include <fog_fragment>','').replace('#include <tonemapping_fragment>','').replace('#include <colorspace_fragment>','');
  s.fragmentShader=s.fragmentShader.replace('void main() {',`
  #ifdef FX

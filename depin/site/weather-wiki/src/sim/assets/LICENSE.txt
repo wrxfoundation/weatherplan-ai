@@ -7,5 +7,26 @@
  하늘: kloofendal_48d_partly_cloudy_puresky, kloppenheim_03_puresky, kloppenheim_05_puresky, kloofendal_overcast_puresky, overcast_soil_puresky, kloofendal_misty_morning_puresky, snow_field_puresky, kloppenheim_02_puresky
  길가의 물건(props.bin · prop-*.webp, tools/make-sim-props.py): exterior_aircon_unit, utility_box_01, utility_box_02, concrete_road_barrier, concrete_road_barrier_02, fire_hydrant, metal_trash_can, trashbag, cardboard_box_01, plastic_crate_02, covered_car, old_tyre, plastic_monobloc_chair_01, outdoor_table_chair_set_01, wooden_picnic_table, planter_box_02, barrel_03, ocean_buoy, rock_07, boulder_01, namaqualand_boulder_05
 
-하늘(sky-cell · smoke · dust): 생성형 도구로 그린 상상도
-연기(puff.webp)와 불꽃(fire.webp), 건물 · 배 · 차(models.bin): 직접 셈하고 빚은 것. models.bin 은 tools/make-sim-models.py 로 다시 만든다
+차와 배(fleet.bin · fleet.json · fleet.webp, tools/make-sim-fleet.py)
+ 아래 열일곱은 크리에이티브 커먼즈 저작자표시 4.0(CC BY 4.0, https://creativecommons.org/licenses/by/4.0/)으로 공개된 모델이다. Objaverse(https://huggingface.co/datasets/allenai/objaverse)에서 받아 면을 줄이고, 글자와 번호판을 지우고, 색과 무늬를 고쳐 그림 한 장으로 합쳤다. 만든 사람들이 이 체험을 보증하는 것은 아니다. 다시 쓸 때도 아래 이름을 함께 적어야 한다.
+ 세단: shaymanovsherbekjon1 — https://sketchfab.com/3d-models/57c58f9a74d543249831a4d7b3a5cac6
+ 왜건: anserkon — https://sketchfab.com/3d-models/c14f271c9d414b8e8d25e7cec3bb44f5
+ 작은 차: Jamshidbek — https://sketchfab.com/3d-models/d9c29cddd29847b49682be539fa79cfc
+ 작은 화물차: chirag.swamy.1993 — https://sketchfab.com/3d-models/d5d938791b30473498507ade5ad92066
+ 네모난 차: TORI106 — https://sketchfab.com/3d-models/5e87e88ae143482eb39c061798538362
+ 큰 화물차: skudgee — https://sketchfab.com/3d-models/2819f02722574b59b5efc5c3e62f3b2c
+ 청소차 · 제설차: cardboard — https://sketchfab.com/3d-models/5d505fdbcc594cb3b3f1b30be8240ad7
+ 고깃배: aurelien.d — https://sketchfab.com/3d-models/2f894eb760ca49eca14c38c2d49058a1
+ 고깃배: Batuhan13 — https://sketchfab.com/3d-models/385b039e95754dca8d8c045ed0c515cf
+ 고깃배: masterjack20 — https://sketchfab.com/3d-models/649c006b72e748bf84e7cda011faaff2
+ 고깃배: gozdemrl — https://sketchfab.com/3d-models/c28524cae8f247b4a98c05fece40f276
+ 작은 일꾼 배: wojciechmiedziocha — https://sketchfab.com/3d-models/1024ef7013954511879d443ba1113fd7
+ 고깃배: KaramellGlass — https://sketchfab.com/3d-models/43d9799d1d33481c9c1499495eec6611
+ 모터보트: firdaussahak — https://sketchfab.com/3d-models/dc676eac5985450a9271f9b31eb47778
+ 작은 배: tijmenmatthys — https://sketchfab.com/3d-models/b488d632a4804cd783e9ef009976bcd4
+ 돛단배: masterjack20 — https://sketchfab.com/3d-models/048ca9ab42b0453ab344a0691fbd5058
+ 여객선: farhad.Guli — https://sketchfab.com/3d-models/bb782326932e4c179e34f3d6c8e36b86
+ 버스: ajanhallinta, 3D Bus — https://opengameart.org/content/3d-bus (CC0)
+
+가게 안 그림(shop.webp)과 하늘(sky-cell · smoke · dust): 생성형 도구로 그린 상상도
+연기(puff.webp)와 불꽃(fire.webp), 건물과 컨테이너선(models.bin), 간판(js/signs.js): 직접 셈하고 빚은 것. models.bin 은 tools/make-sim-models.py 로 다시 만든다
