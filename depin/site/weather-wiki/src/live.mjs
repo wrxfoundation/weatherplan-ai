@@ -80,7 +80,7 @@ ${cell('wind','지금 부는 태양풍','wind',windV,'<span data-lvtrip></span><
 </div>${NOJS}</div></section>`}
 // ── 물의 흐름: 왼쪽은 오른 물, 오른쪽은 내린 물. 굵기는 한 해 몫
 function water(){const H=300,k=(H-24)/520.1,sea=449.5*k,land=70.6*k,sr=403.5*k,lr=116.5*k,x=(449.5-403.5)*k,y2=sr+24,ly=sea+24;
- // 면은 가는 금으로 채운다. SVG 는 늘어나 금이 어긋나므로 면만 CSS 배경으로 깔고 띠 모양(점의 S 곡선과 같은 식)으로 오려 낸다
+ // 면은 CSS 배경(색면과 끝선)으로 깔고 띠 모양(점의 S 곡선과 같은 식)으로 오려 낸다. SVG 로 그리면 늘어나면서 끝선 굵기가 달라진다
  const cv=t=>[400*(1.5*t*(1-t)+t*t*t),t*t*(3-2*t)],T=Array.from({length:25},(_,i)=>i/24),pt=(t,a,b)=>{const[x,k]=cv(t);return`${(x/4).toFixed(2)}% ${((a+(b-a)*k)/H*100).toFixed(2)}%`};
  const rib=(a,b,h,c)=>`<i class="${c}" style="clip-path:polygon(${[...T.map(t=>pt(t,a,b)),...[...T].reverse().map(t=>pt(t,a+h,b+h))].join()})"></i>`,mid=(a,b,h,c)=>`<path class="d ${c}" d="M0 ${(a+h/2).toFixed(1)}C200 ${(a+h/2).toFixed(1)} 200 ${(b+h/2).toFixed(1)} 400 ${(b+h/2).toFixed(1)}"/>`;
  const lab=(top,h,t,k2)=>`<div style="top:${((top+h/2)/H*100).toFixed(1)}%"><h4>${t}</h4>${num(k2)}</div>`;
