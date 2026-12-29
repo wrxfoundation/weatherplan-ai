@@ -63,7 +63,8 @@ const per='<span data-lvp>하루 평균</span>',ref=k=>`<a class="lv-r" href="#h
 const ALT={bolt:'먹구름 아래로 번개가 친다',rain:'구름 왼쪽에서는 비가, 오른쪽에서는 눈이 내린다',glac:'빙하 덩어리 아래로 녹은 물이 떨어진다',wind:'해에서 나온 빛줄기가 지구를 비켜 흐른다',
  storm:'높이가 다른 뭉게구름 여럿이 한데 솟아 있다',green:'하얀 얼음판 위로 푸른 물길이 굽이쳐 끝에서 떨어진다',antar:'윗면이 평평한 빙산에서 눈가루가 바람에 날린다',
  sahara:'모래언덕 마루에서 먼지가 바람에 길게 날린다',space:'잔 알갱이가 엉겨 붙은 우주 먼지 하나가 떠 있다',sun:'태양광 판 위로 햇빛이 훑고 지나간다',mill:'풍력 발전기 세 대가 돌아간다',
- co2:'굴뚝 두 개에서 잿빛 연기가 피어오른다',kp:'초록빛과 보랏빛 오로라가 커튼처럼 일렁인다',alert:'접시를 겹친 듯한 짙은 먹구름이 돌며 비를 쏟는다'};
+ co2:'굴뚝 두 개에서 잿빛 연기가 피어오른다',kp:'초록빛과 보랏빛 오로라가 커튼처럼 일렁인다',alert:'접시를 겹친 듯한 짙은 먹구름이 돌며 비를 쏟는다',
+ ray:'왼쪽 위에서 온 노란 빛줄기가 지구에 닿는다',balloon:'상자를 줄에 매단 하얀 기상 풍선이 흔들린다',peak:'눈과 얼음에 덮인 바위 봉우리에서 눈가루가 바람에 날린다'};
 const pic=k=>`<div class="lv-m" data-lvloop="live-loop/${k}.mp4"><img src="live-loop/${k}.webp" alt="${ALT[k]}" width="640" height="424" loading="lazy" decoding="async"></div>`;
 const STOP='<button type="button" class="lv-re" data-lvstop hidden>그림 멈추기</button>';
 const DEP=520e3/(4*Math.PI*6371**2)*1e6/D;// 지구 겉면에 고르게 폈을 때의 하루 깊이(mm)
@@ -76,19 +77,20 @@ const wait='<b data-out>받는 중</b>';
 const windV=`<p class="lv-v" data-lvget="wind" aria-live="off">${wait}<small>km/s</small></p>`;
 const EST='<span class="lv-t">추정</span>',GOT='<span class="lv-t on">받아 온 값</span>';
 const NOJS='<noscript><style>[data-lvget] small,[data-lvneedle]{display:none}.lv-v b[data-out]{font-size:0!important}.lv-v b[data-out]::after{content:"자바스크립트를 켜면 받아 옵니다";font-size:15px;color:var(--ink-3)}</style></noscript>';
-// ── 첫 화면 조각: 열네 가지를 옆으로 넘겨 본다. 차례는 들어올 때마다 live.js 가 섞는다(받아 온 값이 네 칸마다 하나쯤 나오게)
+// ── 첫 화면 조각: 열일곱 가지를 옆으로 넘겨 본다. 차례는 들어올 때마다 live.js 가 섞는다(받아 온 값이 네 칸마다 하나쯤 나오게)
 // 숨진 사람의 추정(LOST)은 여기에 넣지 않는다
 export function liveHome({L,ico}){
  const got=(k,u)=>`<p class="lv-v" data-lvget="${k}" aria-live="off">${wait}<small>${u}</small></p>`,at=(k,t)=>`<span data-lvat="${k}">${t}</span>`,pw=k=>`1초에 ${nf(sec(k)/ONE)}명의 한 해 몫`,cup=k=>`1초마다 ${man(sec(k)*1000/CUP)} 명의 하루 마실 물`;
- // [그림, 아이콘, 제목, 숫자, 한 줄, 받아 온 값인가]
+ // [그림, 아이콘, 제목, 숫자, 한 줄, 받아 온 값인가(1) 시각까지 남은 시간인가(0)]
  const C=[['bolt','bolt','오늘 친 번개',num('bolt'),'맥박 한 번에 서른 번쯤'],['rain','rain','오늘 내린 비와 눈',num('rain'),`${nf(SOY/sec('rain')/60)}분에 소양호 하나`],['glac','glac','오늘 녹아 없어진 빙하',num('glac'),'나흘에 소양호 하나'],
   ['wind','swind','지금 부는 태양풍',windV,`<span data-lvtrip></span>${at('wind','미국 해양대기청')}`,1],['storm','storm','오늘 새로 생긴 뇌우',num('storm'),'숨 한 번에 두 개쯤'],['sahara','dune','오늘 사하라를 떠난 먼지',num('sahara'),'하루에 대형 트럭 1,900대쯤'],
   ['green','cap','오늘 줄어든 그린란드 얼음',num('green'),cup('green')],['sun','panel','오늘 햇빛으로 만든 전기',num('sun'),pw('sun')],['kp','aur','지금 지구 자기장의 흔들림',got('kp','Kp'),`5부터 지자기 폭풍 · ${at('kp','미국 해양대기청')}`,1],
   ['space','meteor','오늘 땅에 닿은 우주 먼지',num('space'),'1㎢에 한 해 10g쯤'],['mill','mill','오늘 바람으로 만든 전기',num('wind'),pw('wind')],['antar','berg','오늘 줄어든 남극 얼음',num('antar'),cup('antar')],
-  ['alert','warn','지금 미국의 특보와 안내',got('alert','건'),at('alert','미국 국립기상청'),1],['co2','stack','오늘 화석연료가 낸 이산화탄소',num('co2'),`1초에 승용차 ${nf(sec('co2')/CAR)}대의 한 해 몫`]];
- return`<section class="blk lvh" id="live"><div class="wrap"><div class="head"><h2 class="hi">${ico('clock')}지금 이 순간의 날씨</h2><p>열네 가지를 옆으로 넘겨 보세요. <a href="${L('live')}">라이브 날씨 모두 보기</a> ${STOP}<span class="lv-nv" hidden><button type="button" value="-1" aria-label="앞의 주제">${ico('next')}</button><button type="button" value="1" aria-label="다음 주제">${ico('next')}</button></span></p></div>
-<ul class="lv-g4" tabindex="0" aria-label="지금 이 순간의 날씨 열네 가지">
-${C.map(([k,i,t,v,s,g])=>`<li class="lv-c"${g?' data-got':''}>${pic(k)}<h3>${ico(i)}${t}</h3>${v}<p class="lv-s">${g?GOT:EST} ${s}</p></li>`).join('\n')}
+  ['alert','warn','지금 미국의 특보와 안내',got('alert','건'),at('alert','미국 국립기상청'),1],['co2','stack','오늘 화석연료가 낸 이산화탄소',num('co2'),`1초에 승용차 ${nf(sec('co2')/CAR)}대의 한 해 몫`],
+  ['ray','ray','오늘 지구에 닿은 햇빛',num('light'),'1초에 480억 kWh'],['balloon','balloon','온 세계가 함께 띄우는 풍선','<p class="lv-v"><span class="vh">하루 두 번</span><b aria-hidden="true" data-lvnext="m">하루 두 번</b></p>','다음 관측 시각까지',0],['peak','peak','지금 워싱턴산 꼭대기의 바람',got('peak','km/h'),at('peak','미국 국립기상청'),1]];
+ return`<section class="blk lvh" id="live"><div class="wrap"><div class="head"><h2 class="hi">${ico('clock')}지금 이 순간의 날씨</h2><p>열일곱 가지를 옆으로 넘겨 보세요. <a href="${L('live')}">라이브 날씨 모두 보기</a> ${STOP}<span class="lv-nv" hidden><button type="button" value="-1" aria-label="앞의 주제">${ico('next')}</button><button type="button" value="1" aria-label="다음 주제">${ico('next')}</button></span></p></div>
+<ul class="lv-g4" tabindex="0" aria-label="지금 이 순간의 날씨 열일곱 가지">
+${C.map(([k,i,t,v,s,g])=>`<li class="lv-c"${g?' data-got':''}>${pic(k)}<h3>${ico(i)}${t}</h3>${v}<p class="lv-s">${g?GOT:g===0?'':EST} ${s}</p></li>`).join('\n')}
 </ul>${NOJS}</div></section>`}
 // ── 물의 흐름: 왼쪽은 오른 물, 오른쪽은 내린 물. 굵기는 한 해 몫
 function water(ico){const H=300,k=(H-24)/520.1,sea=449.5*k,land=70.6*k,sr=403.5*k,lr=116.5*k,x=(449.5-403.5)*k,y2=sr+24,ly=sea+24;
@@ -100,13 +102,13 @@ function water(ico){const H=300,k=(H-24)/520.1,sea=449.5*k,land=70.6*k,sr=403.5*
 const link=(L,docs,esc,l)=>{const a=l.filter(s=>docs.has(s));return a.length?`<p class="lv-l">${a.map(s=>`<a class="wl" href="${L(s)}">${esc(docs.get(s).title)}</a>`).join('')}</p>`:''};
 // ── 뒤에 더한 것: 세는 숫자 둘(햇빛 · 기상 풍선)과 받아 온 값 셋(태양의 엑스선 · 흑점 · 산꼭대기 바람)
 const BAL=[['미국 국립기상청 내슈빌: 고층 관측','https://www.weather.gov/ohx/upperair'],['미국 국립기상청: 라디오존데','https://www.weather.gov/upperair/factsheet']];
-const moreSum=({ico},go)=>`<div class="lv-g2"><div class="lv-blk"><h3>${ico('ray')}지구에 닿은 햇빛</h3>${num('light')}<p class="lv-s">${per} · 1초에 480억 kWh ${ref('light')}</p><p class="lv-y">온 세계가 2025년 한 해 동안 햇빛으로 만든 전기는, 지구에 햇빛이 ${nf(RATE.sun[0]/sec('light'))}초 동안 닿은 만큼입니다.</p><p class="lv-x">온 세계가 쓰는 에너지의 1만 배가 넘는 햇빛이 쉬지 않고 옵니다. 구름에 되비쳐 나가는 몫까지 더한 값입니다.</p>${go(['greenhouse-effect'])}</div>
-<div class="lv-blk"><h3>${ico('balloon')}온 세계가 함께 띄우는 기상 풍선</h3><p class="lv-v"><span class="vh">하루 두 번</span><b aria-hidden="true" data-lvnext>하루 두 번</b></p><p class="lv-s">다음 관측 시각까지 <a class="lv-r" href="#how" aria-label="셈법과 출처">12</a></p><div class="lv-dy" aria-hidden="true"><i data-lvday><u style="left:37.5%"></u><u style="left:87.5%"></u><em></em></i><p><span>0시</span><span>낮 12시</span><span>24시</span></p></div><p class="lv-y">세계 900곳 가까이에서 같은 시각에 풍선을 띄웁니다. 우리 시각으로 아침 9시와 밤 9시입니다.</p><p class="lv-x">풍선은 관측 시각보다 길게는 한 시간 먼저 떠오릅니다. 모두 때를 맞추는 까닭은 하늘 전체를 한순간의 사진처럼 담기 위해서입니다.</p>${go(['radiosonde'])}</div></div>`;
+const moreSum=({ico},go)=>`<div class="lv-g2"><div class="lv-blk">${pic('ray')}<h3>${ico('ray')}지구에 닿은 햇빛</h3>${num('light')}<p class="lv-s">${per} · 1초에 480억 kWh ${ref('light')}</p><p class="lv-y">온 세계가 2025년 한 해 동안 햇빛으로 만든 전기는, 지구에 햇빛이 ${nf(RATE.sun[0]/sec('light'))}초 동안 닿은 만큼입니다.</p><p class="lv-x">온 세계가 쓰는 에너지의 1만 배가 넘는 햇빛이 쉬지 않고 옵니다. 구름에 되비쳐 나가는 몫까지 더한 값입니다.</p>${go(['greenhouse-effect'])}</div>
+<div class="lv-blk">${pic('balloon')}<h3>${ico('balloon')}온 세계가 함께 띄우는 기상 풍선</h3><p class="lv-v"><span class="vh">하루 두 번</span><b aria-hidden="true" data-lvnext>하루 두 번</b></p><p class="lv-s">다음 관측 시각까지 <a class="lv-r" href="#how" aria-label="셈법과 출처">12</a></p><div class="lv-dy" aria-hidden="true"><i data-lvday><u style="left:37.5%"></u><u style="left:87.5%"></u><em></em></i><p><span>0시</span><span>낮 12시</span><span>24시</span></p></div><p class="lv-y">세계 900곳 가까이에서 같은 시각에 풍선을 띄웁니다. 우리 시각으로 아침 9시와 밤 9시입니다.</p><p class="lv-x">풍선은 관측 시각보다 길게는 한 시간 먼저 떠오릅니다. 모두 때를 맞추는 까닭은 하늘 전체를 한순간의 사진처럼 담기 위해서입니다.</p>${go(['radiosonde'])}</div></div>`;
 // 해 사진은 live.js 가 SDO 위성의 최신 사진으로 채운다. 못 받으면 사진 자리를 접는다
 const sun=(f,alt,cap)=>`<figure class="lv-sn" hidden><img data-lvsun="${f}" alt="${alt}" width="512" height="512" decoding="async" referrerpolicy="no-referrer"><figcaption class="lv-s">${cap}</figcaption></figure>`;
 const moreGot=({ico},go)=>`<div class="lv-g2 lv-su"><div class="lv-blk" data-lvget="spot">${sun('HMIIF','위성이 찍은 해. 주황빛 둥근 면에 검은 점이 보이면 그것이 흑점이다','나사 위성이 가장 최근에 찍은 해')}<div><h3>${ico('spot')}태양의 흑점 수</h3><p class="lv-v">${wait}</p><p class="lv-s" data-lvat="spot">미국 해양대기청</p><svg viewBox="0 0 480 120" preserveAspectRatio="none" aria-hidden="true"></svg><p class="lv-y">검어 보여도 3,900도쯤으로 뜨겁습니다. 둘레가 5,500도쯤이라 어두워 보일 뿐입니다.</p><p class="lv-x">점의 무리 하나를 10으로, 그 안의 점 하나를 1로 쳐서 더한 수입니다. 그래서 0 다음은 11입니다. 11년쯤을 두고 늘었다 줄기를 되풀이합니다.</p></div></div>
 <div class="lv-blk" data-lvget="flare">${sun('0131','위성이 찍은 해. 청록빛 둥근 면에서 폭발이 잦은 자리가 밝게 빛난다','폭발한 자리가 밝게 보이는 파장으로 찍은 해')}<div><h3>${ico('flare')}태양이 내뿜는 엑스선</h3><p class="lv-v">${wait}<small>급</small></p><p class="lv-s" data-lvat="flare">미국 해양대기청</p><div class="lv-mt lv-fx" aria-hidden="true"><i><em></em></i><p><span>A</span><span>B</span><span>C</span><span>M</span><span>X</span></p></div><p class="lv-y" data-lvx></p><p class="lv-x">태양에서 폭발이 일어나면 이 값이 치솟습니다. A, B, C, M, X의 차례로 한 글자마다 열 배씩 세집니다.</p>${go(['solar-storm-1972'])}</div></div></div>
-<div class="lv-blk lv-pk" data-lvget="peak"><div><h3>${ico('peak')}워싱턴산 꼭대기의 바람</h3><p class="lv-v">${wait}<small>km/h</small></p><p class="lv-s" data-lvat="peak">미국 국립기상청</p></div><div><div class="lv-mt" aria-hidden="true"><i><u></u><em></em></i><p><span>0</span><span>1934년의 372</span></p></div><p class="lv-y" data-lvx></p><p class="lv-x">미국 북동부의 산입니다. 1934년 4월 12일 이 꼭대기에서 시속 372km의 바람을 쟀습니다. 줄의 오른쪽 끝이 그 값입니다.</p>${go(['mount-washington-1934','mount-washington-cat'])}</div></div>`;
+<div class="lv-blk lv-pk" data-lvget="peak"><div class="lv-wh"><div><h3>${ico('peak')}워싱턴산 꼭대기의 바람</h3><p class="lv-v">${wait}<small>km/h</small></p><p class="lv-s" data-lvat="peak">미국 국립기상청</p><div class="lv-mt" aria-hidden="true"><i><u></u><em></em></i><p><span>0</span><span>1934년의 372</span></p></div><p class="lv-y" data-lvx></p><p class="lv-x">미국 북동부의 산입니다. 1934년 4월 12일 이 꼭대기에서 시속 372km의 바람을 쟀습니다. 줄의 오른쪽 끝이 그 값입니다.</p>${go(['mount-washington-1934','mount-washington-cat'])}</div>${pic('peak')}</div></div>`;
 const moreRow=(row,esc,ico)=>`${row('햇빛','17만 3,000테라와트가 쉬지 않고 닿음','1초에 480억 kWh. 햇빛으로 만든 전기 2,778TWh를 이것으로 나누면 58초','light','ray')}
 <tr><th scope="row">${ico('balloon')}기상 풍선</th><td>900곳 가까이에서 하루 두 번, 세계 표준시 0시와 12시</td><td>곳의 수는 자료에 따라 800곳 남짓으로도 적힘. 풍선 수를 센 값이 아니라 시각까지 남은 시간</td><td>12 ${BAL.map(([t,u])=>`<a href="${u}">${esc(t)}</a>`).join('<br>')}</td></tr>`;
 export function livePage({L,ico,esc,docs}){
