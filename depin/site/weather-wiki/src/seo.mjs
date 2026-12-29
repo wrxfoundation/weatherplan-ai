@@ -7,7 +7,7 @@ export const docTitle=d=>(d.title+d.hook).length<=34?`${d.title}: ${d.hook}`:d.t
 // 설명: 160자를 넘으면 문장이 끝나는 곳에서 자른다. 첫 문장이 더 길면 첫 문장만 쓴다
 export function brief(s,max=160){if(s.length<=max)return s;const l=s.split(/(?<=[다요]\.)\s+/);let o=l[0];for(const x of l.slice(1)){if((o+' '+x).length>max)break;o+=' '+x}return o}
 // 쪽마다 [종류, 쪽 이름, 공유 그림이 따로 있나]
-const KIND={companies:['CollectionPage','세계의 날씨기업'],emoji:['CollectionPage','날씨 이모티콘'],topics:['CollectionPage','갈래로 찾기',1],docs:['CollectionPage','모든 문서',1],records:['','라이브 날씨와 기록',1],calendar:['CollectionPage','날씨 달력'],numbers:['WebPage','숫자로 보는 날씨위키',1],about:['AboutPage','만드는 방법',1],
+const KIND={where:['WebPage','여기가 어디게'],'space-day':['WebPage','우주에서 본 그날'],'sky-elevator':['WebPage','하늘 엘리베이터'],companies:['CollectionPage','세계의 날씨기업'],emoji:['CollectionPage','날씨 이모티콘'],topics:['CollectionPage','갈래로 찾기',1],docs:['CollectionPage','모든 문서',1],records:['','라이브 날씨와 기록',1],calendar:['CollectionPage','날씨 달력'],numbers:['WebPage','숫자로 보는 날씨위키',1],about:['AboutPage','만드는 방법',1],
  my:['WebPage','나의 날씨'],'birthday-typhoon':['WebPage','내 생일의 태풍',1],game:['LearningResource','날씨가 바꾼 값',1],sim:['LearningResource','재난 체험'],lab:['LearningResource','날씨 실험실',1],
  industry:['CollectionPage','날씨로 일하는 산업'],indoor:['CollectionPage','기상 · 실외 · 실내'],laws:['CollectionPage','날씨 법령',1],money:['WebPage','날씨와 돈'],ask:['FAQPage','날씨에 대해 자주 묻는 것',1]};
 export const OGS=Object.keys(KIND).filter(k=>KIND[k][2]).map(k=>`pg-${k}-og.jpg`);
