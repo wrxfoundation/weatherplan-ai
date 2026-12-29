@@ -1,8 +1,9 @@
 /* 「우주에서 본 그날」: 고른 날짜의 위성 사진을 도는 지구와 큰 지도에 얹는다.
-   사진은 나사 GIBS 에서 바로 받는다(열쇠 없음). window.WWS 가 있으면 바깥 연결 없이 담아 둔 사진으로 돈다(미리보기 전용) */
+   사진은 나사 GIBS 에서 바로 받는다(열쇠 없음). window.WWS 가 있으면 바깥 연결 없이 담아 둔 사진으로 돈다(미리보기 전용).
+   WWS.day 가 없으면 골라 둔 사건 날만 보이고, WWS.more 는 아무 날짜나 볼 수 있는 곳의 주소다. WWS.plain 이면 글 링크를 글자로만 둔다 */
 (function(){
 'use strict';
-var D=document,P=window.WWP,U=window.WWU,W=window.WW,S=window.WWS||0;if(!P||!U)return;
+var D=document,P=window.WWP,U=window.WWU,W=window.WW,S=window.WWS||0,Z=S&&!S.day;if(!P||!U)return;
 var $=U.$,$$=U.$$,el=U.el,PI=Math.PI,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var EV={};P.ev.forEach(function(e){EV[e.d]=e});
 var GB='https://gibs.earthdata.nasa.gov/',FIRST='2000-02-24';
@@ -170,9 +171,9 @@ function wrap(i,c){var o=el('canvas');o.width=2048;o.height=1024;var g=o.getCont
 
 function blank(d){return P.no.indexOf(d)>=0||S&&S.none.indexOf(d)>=0}
 function show(d,o){o=o||{};var e=EV[d],k=e&&!o.k?e.k:o.k||best(d),kr=!e||o.kr,c=kr?KR:e.c;if(e&&o.kr&&!o.k)k=best(d);cur={d:d,k:k,e:e,kr:kr};
-  $('#spd').value=d;$('#photo').hidden=$('#years').hidden=false;
+  $('#spd').value=d;$('#photo').hidden=false;$('#years').hidden=$('.spn').hidden=!!Z;
   var t=$('#sph');$('#spk').textContent=ko(d)+' '+'일월화수목금토'[new Date(ms(d)).getUTCDay()]+'요일';t.textContent=e?e.t:'이날의 한반도';
-  var b=$('#spb');b.textContent='';function p(x,c){var q=el('p',c,x);b.appendChild(q);return q}function a(h,x){if(S&&!/^https/.test(h))return el('span',0,x);var l=el('a',0,x);l.href=h;if(/^https/.test(h))l.rel='noopener';return l}
+  var b=$('#spb');b.textContent='';function p(x,c){var q=el('p',c,x);b.appendChild(q);return q}function a(h,x){if(S.plain&&!/^https/.test(h))return el('span',0,x);var l=el('a',0,x);l.href=h;if(/^https/.test(h))l.rel='noopener';return l}
   if(e){p(e.x);if(e.l)p('','go').appendChild(a(e.l[0],e.l[1]));if(e.s){var z=p('자료: ','fine');z.appendChild(a(e.s[1],e.s[0]))}}
   else if(k&&blank(d))p(P.sat[k][0]+' 위성의 자료는 있지만 한반도 자리가 비어 있습니다. 하루 앞뒤를 눌러 보세요.');
   else if(k){var n=Math.round((ms(iso(Date.now()))-ms(d))/864e5);p('오늘로부터 '+n.toLocaleString('ko-KR')+'일 전, '+P.sat[k][0]+' 위성이 '+P.sat[k][3]+'에 한반도 위를 지나며 찍은 사진입니다.');
@@ -181,7 +182,7 @@ function show(d,o){o=o||{};var e=EV[d],k=e&&!o.k?e.k:o.k||best(d),kr=!e||o.kr,c=
   else p('이날은 위성 자료가 비어 있습니다. 하루 앞뒤를 눌러 보세요.');
   $$('[data-go]').forEach(function(x){var q=add(d,+x.dataset.go);x.disabled=q<FIRST||q>LAST});
   /* 볼 곳 */
-  var pl=$('#spl');pl.textContent='';(e?[['그날의 자리',e.c,0]]:[]).concat([['한반도',KR,1]],S?[]:[['동아시아',EA,1]]).forEach(function(q,i){var x=el('button',0,q[0]);x.type='button';x.addEventListener('click',function(){if(S){show(d,{kr:q[2]})}else{map.to(q[1]);press('#spl',i)}});pl.appendChild(x)});pl.hidden=!k||pl.children.length<2;press('#spl',e&&kr?1:0);
+  var pl=$('#spl');pl.textContent='';(e?[['그날의 자리',e.c,0]]:[]).concat([['한반도',KR,1]],S?[]:[['동아시아',EA,1]]).forEach(function(q,i){var x=el('button',0,q[0]);x.type='button';x.addEventListener('click',function(){if(S){show(d,{kr:q[2]})}else{map.to(q[1]);press('#spl',i)}});pl.appendChild(x)});pl.hidden=!k||Z||pl.children.length<2;press('#spl',e&&kr?1:0);
   var sa=$('#spa');sa.textContent='';var L=sats(d);L.forEach(function(q){var x=el('button',0,P.sat[q][0]);x.type='button';x.title=P.sat[q][3]+'에 지나는 위성';x.setAttribute('aria-pressed',q===k);x.addEventListener('click',function(){show(d,{k:q,kr:kr,keep:1})});sa.appendChild(x)});sa.hidden=!!S||L.length<2;
   $('#spsv').hidden=!!S||!k||kr&&blank(d);
   $('#spp').setAttribute('aria-label',e&&!kr?e.a:ko(d)+'의 위성 사진');
@@ -195,7 +196,7 @@ function show(d,o){o=o||{};var e=EV[d],k=e&&!o.k?e.k:o.k||best(d),kr=!e||o.kr,c=
     if(!k)gl.set(g);
     else if(S){if(e){g.u=[S.globe(d)];gl.set(g)}else{g.src=function(ok){cell(d,function(i){note.textContent=ko(d)+'. 미리보기에는 한반도 자리만 담았습니다';ok(wrap(i,KR))},function(){on(false)})};gl.set(g)}}
     else{var f=/[at]/.test(k)?sats(d).filter(function(q){return/[at]/.test(q)&&q!==k})[0]:0;g.u=[k].concat(f||[]).map(function(q){return wms(q,d,'-90,-180,90,180',2048,1024,4326)});gl.set(g)}}
-  if(!o.keep)years(d);
+  if(!o.keep&&!Z)years(d);
   if(o.go){var v=$('#photo');v.scrollIntoView({behavior:still?'auto':'smooth',block:'start'});t.focus({preventScroll:true})}}
 
 function years(d){var q=d.slice(5),u=$('#spys'),t=+q.slice(0,2)+'월 '+ +q.slice(3)+'일';u.textContent='';$('#spyt').textContent='2000년부터 해마다 '+t+'의 한반도입니다. 같은 날짜라도 하늘은 해마다 다릅니다.';
@@ -207,7 +208,9 @@ function years(d){var q=d.slice(5),u=$('#spys'),t=+q.slice(0,2)+'월 '+ +q.slice
     b.addEventListener('click',function(){show(x,{go:1,kr:1})});li.appendChild(b);u.appendChild(li)})(y)}
 
 /* 고르기 */
-var F=$('#spf'),I=$('#spd'),M=$('#spm');F.hidden=false;I.max=LAST;
+var F=$('#spf'),I=$('#spd'),M=$('#spm');F.hidden=!!Z;I.max=LAST;
+if(Z)$('.spt>p').textContent='날씨가 사진에 또렷이 남은 스물네 날, 위성이 찍은 지구입니다. 아래에서 날을 고르면 지구가 그 자리로 돕니다.';
+if(Z&&/^https:/.test(S.more||'')){var ml=el('a','spr','다른 날짜는 따로 연 미리보기에서');ml.href=S.more;ml.rel='noopener';F.parentNode.insertBefore(ml,F)}
 F.addEventListener('submit',function(e){e.preventDefault();var d=I.value;M.textContent='';
   if(!real(d))M.textContent='날짜를 골라 주세요.';else if(d<FIRST)M.textContent='사진은 2000년 2월 24일부터 있습니다. 그 뒤의 날을 골라 주세요.';else if(d>LAST)M.textContent=ko(LAST)+'까지 볼 수 있습니다.';else show(d,{go:1})});
 F.noValidate=true;
@@ -219,7 +222,7 @@ $('#spsv').addEventListener('click',function(){map.save($('#spk').textContent+' 
 
 /* 처음 보이는 날: 주소에 적힌 날, 아니면 오늘과 철이 가장 가까운 사건 */
 var h=(location.hash.match(/^#d=(\d{4}-\d\d-\d\d)$/)||[])[1];
-if(real(h)&&h>=FIRST&&h<=LAST)show(h);
+if(real(h)&&h>=FIRST&&h<=LAST&&(!Z||EV[h]))show(h);
 else{var now=new Date(),q=function(m,d){return(Date.UTC(2001,m,d)-Date.UTC(2001,now.getMonth(),now.getDate()))/864e5},far=function(e){var p=e.d.split('-'),g=Math.abs(q(p[1]-1,+p[2]));return Math.min(g,365-g)};
   show(P.ev.slice().sort(function(a,b){return far(a)-far(b)})[0].d)}
 })();
