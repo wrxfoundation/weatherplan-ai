@@ -6,7 +6,6 @@
 // 새 데이터를 추가할 때 어느 화면이 쓰는지 먼저 보고 파일을 고를 것.
 
 import { MOU_HOSPITALS } from "./mock";
-import { SAFETY_GOODS } from "./store";
 import { relMd, relMdw, relYmd } from "./reltime";
 
 // 컨시어지 당일 동선 — REQ-09. 상세 주소는 담당 확정(approved) 후에만.
@@ -251,7 +250,7 @@ export const ADMIN_COHORTS = [
 // ─── 회의 요구 전면 반영분 (더미 우선) ──────────────────────────────────────────
 
 // CONCIERGE_SHOP_ITEMS(여섯 개 하드코딩)는 여기 있었다. 제안 탭을 스토어 카탈로그
-// 전 품목으로 바꾸면서(2026-08-21 시트 제안 1번) STORE_CATALOG 로 대체했다.
+// 전 품목으로 바꾸면서(2026-08-21 시트 제안 1번) 스토어 상품으로 대체했다 (lib/store.js).
 
 // 방문 영상 3모드 — REQ-12 (회의 확정). 항상 녹화 금지, 필요한 순간 세그먼트만.
 // 원격상담 모드는 뺐다 (2026-08-12 실무진 요청) — 우리가 하는 일이 아니다.
@@ -439,16 +438,12 @@ export const EARNINGS = {
 };
 
 // 케어 제안 — 제안은 반드시 근거(trigger)를 동반한다 (도메인 규칙 1.1).
-// 스토어는 생활안전용품만 판다 (2026-10-02 운영 결정) — 제안 품목과 금액도 스토어 카탈로그에서 가져온다.
-// 전에는 '미끄럼 방지 매트 28,000원'처럼 스토어(80,000원)와 다른 값이 따로 있었다.
-// 판매 중지 상품(2026-12-02 전달본 — 센서등 · 회전 좌석 쿠션)은 제안하지 않는다 — 살 수 없는 물건을 권하게 된다.
-const safetyGood = (id) => SAFETY_GOODS.find((g) => g.id === id);
+// 제안할 상품의 번호와 근거만 둔다 — 이름 · 금액은 스토어의 지금 상품(쇼핑몰 관리)에서 가져오고, 팔지 않는 상품은 화면이 뺀다
+// (pages/concierge.jsx). 전에는 '미끄럼 방지 매트 28,000원'처럼 스토어(80,000원)와 다른 값이 따로 있었다.
 export const CARE_SUGGESTIONS = [
   { id: "mat", trigger: "근거: 욕실 낙상 위험물 관찰 2회 (최근 안심방문 리포트 두 번)" },
   { id: "sensorLight", trigger: "근거: 야간 화장실 이동 · 복도 조명 어두움 (홈 안전진단)" },
-]
-  .filter((s) => safetyGood(s.id) && !safetyGood(s.id).stopped)
-  .map((s) => ({ item: safetyGood(s.id).name, trigger: s.trigger, est: safetyGood(s.id).price }));
+];
 
 // ─── AI 활용 지점 — 원칙: 8.4 사람 검수 · 근거 동반 · 어르신 무부담(앰비언트) ────
 

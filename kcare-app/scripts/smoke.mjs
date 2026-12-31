@@ -38,6 +38,8 @@ const ROUTES = [
   // 마이 세부 화면 — 2026-10-15 디자인 시안 (건강 · 방문 영상 · 가족 · 정보 동의 · 멤버십 · 방문 리포트)
   "/family/health", "/family/videos", "/family/members", "/family/consent", "/family/membership", "/family/report",
   "/concierge", "/concierge-onboarding", "/safety-check", "/dispatch", "/admin",
+  // 쇼핑몰 관리 — 상품명 · 설명 · 가격 (2026-12-31). 로그인 전이면 보기만
+  "/store-admin",
   // 영업자 (회원 유치) — 2026-09-23 신설. 보호자·어르신처럼 별도 역할 화면이다.
   "/sales",
   // 구글 로그인 — 2026-09-30. 키가 없으면 '설정 전' 안내, 있으면 로그인 버튼이 뜬다.

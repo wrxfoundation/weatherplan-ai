@@ -77,7 +77,7 @@ pages/          화면과 API (api/ai · api/auth · api/household · api/status
 components/     공용 UI · 관제 콘솔(ops/) · 마음사서함 · 결제 시트
 lib/            데이터 · 규칙 (가격 config.js · 영업 sales.js · 결제 payments.js · 로그인 auth*.js ·
                 테스트 계정 test-accounts.js · 저장 state.js(화면) · db.js(서버) · 활동 기록 activity.js)
-supabase/       schema.sql — 베타 서버 저장 표 (SQL Editor 에 붙여 넣고 Run)
+supabase/       schema.sql — 베타 서버 저장 표 (SQL Editor 에 붙여 넣고 Run) · products.sql — 쇼핑몰 상품 표 (관리 화면 /store-admin)
 middleware.js   베타 잠금 (BETA_REQUIRE_LOGIN=1 일 때만)
 scripts/        smoke.mjs — 전 화면 스모크 검사 · play-assets.mjs — 구글 플레이 등록 자료(아이콘 · 대표 이미지 · 화면)
 docs/           요구사항 · 회의록 · 디자인 핸드오프 · 결정 기록 · 실서비스 DB 설계 · 결제 연동 · 구글 플레이 등록 준비(GOOGLE-PLAY.md)

@@ -2,7 +2,8 @@
 // 금액은 서버가 정한다 (2026-10-19 점검 — 전에는 브라우저가 보낸 금액에 그대로 서명해서, 주소의 amount 를 100 으로
 // 바꾸면 9만 원짜리 해주세요가 100원에 '결제 완료'됐다):
 //   · 해주세요 — 로그인한 가구는 서버에 저장된 그 요청의 요금 (결제 대기 상태일 때만 · 이미 결제했으면 거부)
-//   · 스토어   — 카탈로그 가격으로 다시 계산 (로그인한 가구는 서버에 저장된 담은 물건, 데모는 보낸 상품 번호)
+//   · 스토어   — 쇼핑몰 관리(/store-admin)의 지금 가격으로 다시 계산 (로그인한 가구는 서버에 저장된 담은 물건, 데모는 보낸 상품 번호).
+//               무엇을 몇 개 담았는지(cart)도 금액과 함께 서명한다 — 결제창에 있는 사이 가격이 바뀌어도 시작한 금액으로 끝난다 (2026-12-31)
 //   · 가입비   — 확정된 가격표 값 (확정 전이면 결제하지 않는다)
 //   · 추가 이용 금액 — 서버에 저장된 그 청구 (청구받은 당사자 · 결제 대기일 때만). 금액은 예약 · 실제 이용 시간으로 다시 계산 (2026-10-22)
 // 데모(로그인 없이 시연)의 해주세요는 기록이 이 브라우저에만 있어 서버가 대조할 수 없다 — 실제 서비스가 나가지 않는 시연이라
@@ -17,7 +18,8 @@ import { memberStillValid } from "../../../lib/members";
 import { hasSecret, signOrder } from "../../../lib/toss-server";
 import { canPayRole, extraPayable, householdState, requestPayable } from "../../../lib/pay-server";
 import { makeOrderId, orderScope } from "../../../lib/payments";
-import { cartOwner, orderTotal, pendingFor } from "../../../lib/store";
+import { cartKey, cartOwner, catalogOf, orderTotal, pendingFor } from "../../../lib/store";
+import { readCatalog } from "../../../lib/store-server";
 import { PRICING } from "../../../lib/config";
 
 const MAX = 10_000_000; // 한 건 상한 — 데모 오입력 방지 (실서비스 한도는 상점 정책에 따른다)
@@ -39,6 +41,7 @@ export default async function handler(req, res) {
   const refId = String(ref || "").slice(0, 80);
 
   let value = null;
+  let cart = "";
   try {
     // 로그인한 가구(테스트 계정 · 센터 회원)면 서버에 저장된 기록으로 금액을 정한다
     const user = authConfigured() && dbConfigured() ? (await getServerSession(req, res, authOptions))?.user : null;
@@ -67,8 +70,10 @@ export default async function handler(req, res) {
       }
     } else if (kind === "store") {
       // 이 계정이 담은 장바구니로 — 가구 기록 한 칸을 같이 쓰면 다른 가족이 방금 담은 물건으로 금액이 정해졌다 (2026-10-26 점검)
-      value = orderTotal(state ? pendingFor(state, cartOwner(user))?.items : items);
-      if (value == null) return res.status(409).json({ error: "ORDER_NOT_FOUND", message: "담은 물건을 확인하지 못했습니다. 스토어에서 다시 담아 주세요." });
+      const picked = state ? pendingFor(state, cartOwner(user))?.items : items;
+      value = orderTotal(picked, catalogOf((await readCatalog()).products).index);
+      if (value == null) return res.status(409).json({ error: "ORDER_NOT_FOUND", message: "담은 물건을 확인하지 못했습니다. 그 사이 판매가 끝난 상품일 수 있습니다 — 스토어에서 다시 담아 주세요." });
+      cart = cartKey(picked);
     } else if (state) {
       if (!refId) return res.status(400).json({ error: "REF_MISSING", message: "어떤 요청의 결제인지 빠졌습니다." });
       const p = requestPayable(state, refId, user);
@@ -85,5 +90,5 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: "INVALID_AMOUNT", message: "결제 금액이 올바르지 않습니다." });
   }
   const orderId = makeOrderId(String(kind).replace(/[^a-zA-Z0-9]/g, "").slice(0, 12) || "pay");
-  return res.status(200).json({ orderId, amount: value, ref: refId, sig: signOrder(orderId, value, orderScope(kind, refId)) });
+  return res.status(200).json({ orderId, amount: value, ref: refId, ...(cart ? { cart } : {}), sig: signOrder(orderId, value, orderScope(kind, cart || refId)) });
 }

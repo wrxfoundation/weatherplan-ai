@@ -19,7 +19,7 @@ import KeepTel from "../components/Tel";
 import { applyPeople, peopleFor } from "./people";
 import { REAPPROVE_KEYS, eventLocked, eventOwner } from "./event-rights";
 import { normalizePayStatus } from "./payments";
-import { orderTotal } from "./store";
+import { cartKey, cartSum } from "./store";
 import { ASKS_KEEP, askLines } from "./elder-asks";
 import { cleanHospital as cleanOpsHospital } from "./hospital-clean";
 import { CONSENT_ITEMS, NO_STAFF, STAFF_LIVE, cleanGuardianPatch, cleanStaffPatch, reasonOk, staffRoleOf } from "./ops-records";
@@ -1466,15 +1466,19 @@ export function reducer(state, action) {
           ),
         };
       }
-      // 낸 금액이 담은 물건의 카탈로그 합계와 다르면 주문을 세우지 않는다 — 그 결제는 환불 대기로 (2026-10-19 점검)
-      const want = orderTotal(po.items);
+      // 낸 금액이 담은 물건과 맞지 않으면 주문을 세우지 않는다 — 그 결제는 환불 대기로 (2026-10-19 점검).
+      // 결제를 시작할 때 서버가 '무엇을 몇 개'(cart)와 금액을 함께 서명한다 — 그때 담은 것 그대로면 그 금액이 맞다. 결제창에 있는 사이
+      // 쇼핑몰 관리에서 가격이 바뀌어도 어긋나지 않는다 (2026-12-31). cart 가 없는 결제는 담을 때 적힌 가격으로 셈해 견준다
+      const signed = pay.cart ? pay.cart === cartKey(po.items) : null;
+      const sum = cartSum(po.items);
+      const want = signed ? Number(pay.amount) : sum;
       const elderOrder = po.from === "elder";
-      if (pay.amount != null && want != null && Number(pay.amount) !== want) {
+      if (signed === false || (pay.amount != null && want != null && Number(pay.amount) !== want)) {
         return {
           ...state,
           payments: (state.payments || []).map((p) =>
             pay.orderId && p.orderId === pay.orderId && !p.refund
-              ? { ...p, refund: { status: p.demo ? "done" : "pending", amount: p.amount, reason: `결제 금액이 주문 합계(${want.toLocaleString("ko-KR")}원)와 다름 — 환불`, at: now, by: "자동" } }
+              ? { ...p, refund: { status: p.demo ? "done" : "pending", amount: p.amount, reason: signed === false ? "결제를 시작한 뒤 담은 물건이 바뀜 — 환불" : `결제 금액이 주문 합계(${want.toLocaleString("ko-KR")}원)와 다름 — 환불`, at: now, by: "자동" } }
               : p
           ),
         };
@@ -1502,7 +1506,7 @@ export function reducer(state, action) {
             storeOrder: true, // 스토어 주문 표시 — 보호자가 직접 적는 '물품 전달해 주세요' 부탁과 구분한다 (lib/requests.js isStoreOrder)
             // 담당은 관제가 정한다 (2026-10-02 QA — 박지현으로 미리 박지 않는다)
             detail: `${elderOrder ? "어르신" : "보호자"} 주문: ${po.items.map((i) => i.name).join(", ")} — 다음 배송일에 전달해 주세요.`,
-            amount: po.total,
+            amount: pay.amount != null ? Number(pay.amount) : po.total, // 실제로 낸 금액
             preferredDate: null,
             urgency: "normal",
             assignee: "",

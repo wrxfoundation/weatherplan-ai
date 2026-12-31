@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Card, SectionLabel, PrimaryButton, Badge } from "../components/ui";
 import { SAFETY_SECTIONS, gradeOf, scoreSafety } from "../lib/safety";
-import { SAFETY_GOODS_ON_SALE } from "../lib/store";
+import { useStoreCatalog } from "../lib/store-client";
 import { fmtWon } from "../lib/config";
 import { useAppState } from "../lib/state";
 
@@ -16,6 +16,7 @@ import { useAppState } from "../lib/state";
 
 export default function SafetyCheckPage() {
   const { dispatch } = useAppState();
+  const shop = useStoreCatalog(); // 쇼핑몰 관리의 지금 상품 — 이름 · 가격 · 판매 상태 (2026-12-31)
   const [answers, setAnswers] = useState({});
   const [done, setDone] = useState(null); // { earned, fixes }
 
@@ -26,8 +27,8 @@ export default function SafetyCheckPage() {
 
   const finish = () => {
     if (!allAnswered || done) return;
-    const goods = SAFETY_GOODS_ON_SALE.filter((g) => fixes.includes(g.id)); // 판매 중지 상품은 담지 않는다
-    setDone({ earned, goods });
+    const goods = shop.onSale.filter((g) => fixes.includes(g.id)); // 판매 중지 · 숨긴 상품은 담지 않는다
+    setDone({ earned, goods, need: fixes.length > 0, failed: shop.status !== "ready" });
     // 스토어 자동 담기 + 관제 이벤트 — 보호자 스토어가 safetyCart 를 읽는다
     dispatch({ type: "demo", payload: { safetyCart: goods.map((g) => g.id) } });
     dispatch({
@@ -181,9 +182,12 @@ export default function SafetyCheckPage() {
                       </Link>
                     </>
                   ) : (
-                    <p className="text-[14.5px] leading-[1.75] text-green">
-                      모든 항목이 &lsquo;예&rsquo;입니다. 담을 안전용품이 없습니다 — 이 상태
-                      그대로 리포트에 기록합니다.
+                    <p className={`text-[14.5px] leading-[1.75] ${done.need ? "text-ink" : "text-green"}`}>
+                      {done.failed
+                        ? "스토어 상품을 불러오지 못해 안전용품을 담지 못했습니다. 필요한 용품은 보호자께 직접 안내해 주세요."
+                        : done.need
+                          ? "'아니오' 항목에 맞는 용품이 지금 스토어에서 판매 중이 아니어서 담지 않았습니다."
+                          : "모든 항목이 ‘예’입니다. 담을 안전용품이 없습니다 — 이 상태 그대로 리포트에 기록합니다."}
                     </p>
                   )}
                 </div>

@@ -53,7 +53,7 @@ import {
 import { checkupFor, headlineFor, isMeet, visitText } from "../lib/checkup";
 import { requiredFor } from "../lib/ops-mgmt";
 import { MEET_DEMO, RESULT_TONE, VISIT_GRADES, meetPeriod } from "../lib/visit-report";
-import { STORE_CATALOG } from "../lib/store";
+import { useStoreCatalog } from "../lib/store-client";
 import { SERVICE_MENU, crewOf, daysUntil, isVisitCall, kstYmd } from "../lib/requests";
 import { INITIAL_EVENTS } from "../lib/seed";
 import { CONCIERGES } from "../lib/ops-admin";
@@ -150,7 +150,7 @@ function ConciergePage() {
     setEscortEditing(true);
   };
   const [shopSel, setShopSel] = useState({});
-  const [shopCat, setShopCat] = useState("safety"); // 제안 탭 스토어 분류 — 생활안전용품 하나 (lib/store.js)
+  const shop = useStoreCatalog(); // 스토어와 같은 상품 — 쇼핑몰 관리에서 고친 그대로 (2026-12-31)
   // 수락을 기다리는 내 제안 — 같은 서비스를 두 번 보내지 않게. 화면 기억이 아니라 요청에서 읽는다
   // (새로고침하면 또 보낼 수 있었고, 철회해도 다시 보낼 수 없었다 · 2026-10-18)
   const pendingProposals = new Set((state.requests || []).filter((r) => r.dir === "fromConcierge" && ["requested", "awaitingPayment"].includes(r.status)).map((r) => r.type));
@@ -348,9 +348,6 @@ function ConciergePage() {
     dispatch({ type: "removeEvent", id: e.id, mode: "delete", by: ME, title: e.title });
     push("예약", `진료 예약 삭제 — ${e.title}`, "#8FA9CC");
   };
-
-  // 제안 탭에서 담은 것을 값으로 잇는다 — 카탈로그 전체를 평평하게 편다
-  const SHOP_ALL = STORE_CATALOG.flatMap((c) => c.groups.flatMap((g) => g.items));
 
   const a1 = TODAY_ROUTE[0];
   const a2 = TODAY_ROUTE[1];
@@ -2092,7 +2089,10 @@ function ConciergePage() {
                     </p>
                   </Card>
                 )}
-                {(center ? [] : CARE_SUGGESTIONS).map((sg) => (
+                {(center ? [] : CARE_SUGGESTIONS)
+                  .map((g) => ({ trigger: g.trigger, item: shop.index[g.id]?.name, est: shop.index[g.id]?.price }))
+                  .filter((g) => g.est) // 팔지 않는 상품은 권하지 않는다
+                  .map((sg) => (
                   <Card key={sg.item} className="p-4">
                     <div className="flex items-baseline justify-between">
                       <span className="text-[16px] font-bold text-navy">{sg.item}</span>
@@ -2187,41 +2187,24 @@ function ConciergePage() {
                 </Card>
 
                 {/* 안전용품 제안 — 보호자·어르신 스토어와 같은 카탈로그(lib/store.js)를 그대로 쓴다.
-                    스토어는 생활안전용품만 판다 (2026-10-02 운영 결정). 분류가 하나면 고르는 줄을 감춘다. */}
+                    스토어는 생활안전용품만 판다 (2026-10-02 운영 결정) — 분류를 고르는 줄은 두지 않는다. */}
                 <SectionLabel>안전용품 제안 — 스토어 전 품목</SectionLabel>
                 <Card className="p-4">
-                  {STORE_CATALOG.length > 1 && (
-                  <div className="relative -mx-1">
-                    <div className="flex gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
-                      {STORE_CATALOG.map((c) => {
-                        const on = shopCat === c.id;
-                        return (
-                          <button
-                            key={c.id}
-                            onClick={() => setShopCat(c.id)}
-                            aria-pressed={on}
-                            className={`btn-press min-h-[34px] shrink-0 whitespace-nowrap rounded-[10px] border px-3 text-[12px] font-bold ${
-                              on ? "border-navy bg-navy text-white" : "border-navy/15 text-muted"
-                            }`}
-                          >
-                            {c.name}
+                  <div className="space-y-3">
+                    {shop.status !== "ready" ? (
+                      <div className="flex flex-wrap items-center gap-2 text-[13px] text-muted">
+                        <span role="status">{shop.status === "loading" ? "상품을 불러오는 중입니다" : "상품을 불러오지 못했습니다."}</span>
+                        {shop.status === "error" && (
+                          <button type="button" onClick={shop.reload} className="btn-press rounded-lg border border-navy/15 bg-white px-3 py-2 text-[12.5px] font-bold text-navy">
+                            다시 불러오기
                           </button>
-                        );
-                      })}
-                    </div>
-                    <span
-                      aria-hidden
-                      className="pointer-events-none absolute inset-y-0 right-0 w-8"
-                      style={{ background: "linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.95))" }}
-                    />
-                  </div>
-                  )}
-                  <div className={`${STORE_CATALOG.length > 1 ? "mt-3" : ""} space-y-3`}>
-                    {(STORE_CATALOG.find((c) => c.id === shopCat) || STORE_CATALOG[0]).groups.map((g) => (
-                      <div key={g.name}>
-                        <div className="text-[12px] font-bold text-muted">{g.name}</div>
+                        )}
+                      </div>
+                    ) : (
+                      <div>
+                        <div className="text-[12px] font-bold text-muted">{shop.category.group}</div>
                         <div className="mt-1.5 space-y-1.5">
-                          {g.items.map((i) => {
+                          {shop.items.map((i) => {
                             const on = !!shopSel[i.id];
                             const off = !i.price;
                             return (
@@ -2249,10 +2232,10 @@ function ConciergePage() {
                           })}
                         </div>
                       </div>
-                    ))}
+                    )}
                   </div>
                   {(() => {
-                    const items = SHOP_ALL.filter((i) => shopSel[i.id]);
+                    const items = shop.onSale.filter((i) => shopSel[i.id]); // 고르는 사이 판매가 끝난 것은 빠진다
                     const est = items.reduce((s, i) => s + (i.price || 0), 0);
                     if (shopSent) {
                       return (

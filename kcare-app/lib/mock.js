@@ -476,7 +476,7 @@ export const PRIORITY_PRESETS = [
 ];
 
 // STORE_ITEMS(6개 평면 목록)는 여기 있었다 — 스토어 재편 이후 lib/store.js 의
-// STORE_CATALOG 가 유일한 카탈로그다 — 2026-10-02 부터 생활안전용품 한 분류만 (lib/store.js 주석).
+// 상품이 유일한 카탈로그다 — 2026-10-02 부터 생활안전용품 한 분류만 (lib/store.js 주석).
 
 // MOU 병원 — 진료 과목마다 한 곳 이상 (회의 8)
 //

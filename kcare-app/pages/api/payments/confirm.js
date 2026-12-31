@@ -9,6 +9,7 @@ import { authOptions } from "../auth/[...nextauth]";
 import { memberStillValid } from "../../../lib/members";
 import { applyPaidToHousehold, extraPayable, householdState, recordedPayment, requestPayable } from "../../../lib/pay-server";
 import { orderScope } from "../../../lib/payments";
+import { cartKey, cartOwner, pendingFor } from "../../../lib/store";
 
 // 테스트 계정으로 로그인한 결제는 서버(Supabase payments 표)에도 남긴다 — 금액·상태는 토스 응답 기준.
 // 기록이 실패해도 결제 승인 응답은 그대로 돌려준다 (돈은 이미 승인됐다).
@@ -68,14 +69,15 @@ export default async function handler(req, res) {
       message: "서버에 토스 시크릿 키(TOSS_SECRET_KEY)가 설정되지 않아 승인할 수 없습니다.",
     });
   }
-  const { paymentKey, orderId, amount, sig, kind = "", ref = "" } = req.body || {};
+  const { paymentKey, orderId, amount, sig, kind = "", ref = "", cart = "" } = req.body || {};
   const value = Number(amount);
   if (!paymentKey || !orderId || !Number.isInteger(value)) {
     return res.status(400).json({ error: "INVALID_REQUEST", message: "승인에 필요한 값이 빠졌습니다." });
   }
   const refId = String(ref || "").slice(0, 80);
-  if (!verifyOrder(orderId, value, sig, orderScope(kind, refId))) {
-    // 결제창에서 돌아온 금액 · 종류 · 요청 번호가 결제 요청 때 서버가 서명한 것과 다르다
+  const cartId = kind === "store" ? String(cart || "").slice(0, 2400) : ""; // 스토어 — 결제를 시작할 때 담겨 있던 것 (lib/store.js cartKey)
+  if (!verifyOrder(orderId, value, sig, orderScope(kind, cartId || refId))) {
+    // 결제창에서 돌아온 금액 · 종류 · 요청 번호 · 담은 물건이 결제 요청 때 서버가 서명한 것과 다르다
     return res.status(400).json({ error: "AMOUNT_MISMATCH", message: "결제 금액 · 주문 정보가 주문과 일치하지 않습니다." });
   }
   // 승인이 끝나면 — 서버 결제 표에 남기고, 가구 기록에도 바로 남긴다(결제한 폰의 결과 화면이 살아 있지 않아도 · 2026-10-26 점검).
@@ -85,7 +87,7 @@ export default async function handler(req, res) {
     await record(req, res, payment);
     if (user?.household) {
       try {
-        await applyPaidToHousehold(user, kind, refId, payment);
+        await applyPaidToHousehold(user, kind, refId, payment, { cart: cartId });
       } catch (e) {
         console.error("[payments/confirm] 가구 기록 반영 실패", dbErrorCode(e));
       }
@@ -111,6 +113,12 @@ export default async function handler(req, res) {
         // 이미 가구 기록에 있는 결제 — 결과 화면을 다시 열었거나 '다시 확인'을 눌렀다. 승인을 다시 부르지 않고 그 기록을 돌려준다
         const known = recordedPayment(st, orderId);
         if (known) return res.status(200).json({ ok: true, payment: known, recovered: true });
+        // 스토어 — 결제창에 있는 사이 장바구니가 바뀌었으면(다른 창에서 다시 담음) 청구하지 않는다 (2026-12-31 · 전에는 받고 나서 환불 대기로 갔다)
+        if (kind === "store" && cartId && cartKey(pendingFor(st, cartOwner(user))?.items) !== cartId) {
+          const found = await approvedPayment(paymentKey, orderId, value);
+          if (found) return finish(found, true);
+          return res.status(409).json({ error: "CART_CHANGED", message: "결제하는 사이 담은 물건이 바뀌어 결제하지 않았습니다. 스토어에서 확인한 뒤 다시 결제해 주세요." });
+        }
         if (kind !== "store" && refId) {
           const p = kind === "extra" ? extraPayable(st, refId, user) : requestPayable(st, refId, user);
           if (p.error || p.amount !== value) {

@@ -8,7 +8,7 @@
 import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ANONYMOUS, loadTossPayments } from "@tosspayments/tosspayments-sdk";
 import { Card, SectionLabel, PrimaryButton, Badge } from "../components/ui";
 import { useAppState, useSync } from "../lib/state";
@@ -20,7 +20,8 @@ import KeepTel from "../components/Tel";
 import { AFTER_PAY_TEXT, afterPay, payerOf, paymentOf } from "../lib/requests";
 import { extraIsFor } from "../lib/booking";
 import { ConfirmSteps } from "../components/BookingParts";
-import { cartOwner, orderTotal, pendingFor } from "../lib/store";
+import { cartKey, cartOwner, orderTotal, pendingFor, repriceCart } from "../lib/store";
+import { useStoreCatalog } from "../lib/store-client";
 import {
   PAY_KINDS,
   PAY_NOTICE,
@@ -56,13 +57,23 @@ export default function PayPage() {
   // 스토어 — 결제하는 사람이 담은 장바구니 (어르신 · 보호자 따로 · 2026-10-26 점검 · lib/store.js cartOwner)
   const owner = cartOwner(authUser, payerRole);
   const po = kind === "store" ? pendingFor(state, owner) : null;
+  // 상품 가격은 쇼핑몰 관리(/store-admin)의 지금 값 — 담은 뒤에 바뀌었으면 바뀐 값으로 맞추고 알린다 (2026-12-31).
+  const { status: shopStatus, index: shopIndex, reload: shopReload } = useStoreCatalog({ active: kind === "store", fresh: true });
+  const shopWait = kind === "store" && shopStatus !== "ready";
+  const fit = useMemo(() => (po && !shopWait ? repriceCart(po, shopIndex) : null), [po, shopWait, shopIndex]);
+  const [priceNote, setPriceNote] = useState([]); // [{ name, before, after }]
+  useEffect(() => {
+    if (!fit || fit.same) return;
+    if (fit.changes.length) setPriceNote(fit.changes);
+    dispatch({ type: "setPendingOrder", owner, payload: fit.cart }); // 맞춘 뒤에는 fit.same 이 참이라 다시 돌지 않는다
+  }, [fit, dispatch, owner]);
   const expected =
     kind === "request"
       ? Number(req?.amount) || 0
       : kind === "extra"
         ? Number(xc?.amount) || 0
         : kind === "store"
-          ? orderTotal(po?.items) || 0
+          ? orderTotal(po?.items, shopIndex) || 0
           : kind === "entry"
             ? Number(PRICING.entryFee?.total) || 0
             : Number(amount) || 0;
@@ -92,8 +103,10 @@ export default function PayPage() {
               : !extraIsFor(xc, payerRole, buyerName)
                 ? "이 추가 이용 금액은 받는 분만 결제할 수 있습니다."
                 : null
-        : kind === "store" && !expected
-          ? "담은 물건이 없습니다. 스토어에서 다시 담아 주세요."
+        : kind === "store" && !shopWait && !expected
+          ? fit?.gone.length
+            ? `담은 물건 가운데 지금 살 수 없는 상품이 있습니다 — ${fit.gone.join(" · ")}. 스토어에서 다시 담아 주세요.`
+            : "담은 물건이 없습니다. 스토어에서 다시 담아 주세요."
           : null;
 
   const [phase, setPhase] = useState("loading"); // loading | ready | requesting | error | blocked
@@ -103,10 +116,20 @@ export default function PayPage() {
   const value = order?.amount ?? expected;
   const widgetsRef = useRef(null);
   const mounted = useRef(false);
+  const repriced = useRef(false); // 여는 사이 가격이 바뀌어 한 번 다시 시작했나
+  const [again, setAgain] = useState(0);
 
   // ── 위젯 준비 ──
   const setup = useCallback(async () => {
     if (!router.isReady || mounted.current) return;
+    if (shopWait) {
+      if (shopStatus === "error") {
+        setPhase("error");
+        setError({ code: "CATALOG_FAILED", message: "상품 가격을 확인하지 못했습니다. 잠시 뒤 다시 열어 주세요." });
+      }
+      return;
+    }
+    if (fit && !fit.same) return; // 가격을 맞추는 중 — 맞춘 장바구니로 다시 들어온다
     if (blocked) {
       setPhase("blocked");
       return;
@@ -128,7 +151,24 @@ export default function PayPage() {
         body: JSON.stringify({ kind, ref: refId, amount: expected, items: po?.items || null }),
       });
       const data = await res.json();
+      // 여는 사이 판매가 멈춘 상품 — 목록을 다시 읽어 어느 물건인지 알려 준다 (한 번만)
+      if (kind === "store" && data.error === "ORDER_NOT_FOUND" && !repriced.current) {
+        mounted.current = false;
+        repriced.current = true;
+        await shopReload();
+        setAgain((n) => n + 1);
+        return;
+      }
       if (!res.ok) throw Object.assign(new Error(data.message || "주문을 만들지 못했습니다."), { code: data.error });
+      // 여는 사이 관리 화면에서 가격이 바뀌었다 — 바뀐 가격을 먼저 보여 주고 다시 시작한다. 화면과 다른 금액으로 결제창을 열지 않는다
+      if (kind === "store" && data.amount !== expected) {
+        mounted.current = false;
+        if (repriced.current) throw Object.assign(new Error("담은 물건의 금액이 방금 바뀌었습니다. 스토어에서 확인한 뒤 다시 결제해 주세요."), { code: "PRICE_CHANGED" });
+        repriced.current = true;
+        await shopReload();
+        setAgain((n) => n + 1);
+        return;
+      }
       setOrder(data);
 
       const widgets = toss.widgets({ customerKey: ANONYMOUS });
@@ -143,7 +183,7 @@ export default function PayPage() {
       setPhase("error");
       setError({ code: e.code || e.name || "LOAD_FAILED", message: e.message || "결제창을 불러오지 못했습니다." });
     }
-  }, [router.isReady, kind, expected, refId, po, blocked, sync]);
+  }, [router.isReady, kind, expected, refId, po, blocked, sync, shopWait, shopStatus, shopReload, fit, again]); // eslint-disable-line react-hooks/exhaustive-deps -- again 은 다시 시작하는 신호
 
   useEffect(() => {
     setup();
@@ -160,7 +200,7 @@ export default function PayPage() {
       await widgetsRef.current.requestPayment({
         orderId: order.orderId,
         orderName: String(orderName),
-        successUrl: `${origin}/pay/result?kind=${kind}&sig=${order.sig}${order.ref ? `&ref=${encodeURIComponent(order.ref)}` : ""}${backQ}`,
+        successUrl: `${origin}/pay/result?kind=${kind}&sig=${order.sig}${order.ref ? `&ref=${encodeURIComponent(order.ref)}` : ""}${order.cart ? `&cart=${encodeURIComponent(order.cart)}` : ""}${backQ}`,
         failUrl: `${origin}/pay/result?kind=${kind}${refId ? `&ref=${refId}` : ""}${backQ}`,
         customerName: buyerName,
       });
@@ -206,7 +246,7 @@ export default function PayPage() {
     if (kind === "extra" && refId) {
       dispatch({ type: "extraChargePaid", id: refId, amount: value, orderId: payment.orderId, by: buyerName, method: "데모 가상 승인", demo: true });
     }
-    if (kind === "store") dispatch({ type: "commitPendingOrder", payload: payment, by: buyerName, owner });
+    if (kind === "store") dispatch({ type: "commitPendingOrder", payload: { ...payment, cart: cartKey(po?.items) }, by: buyerName, owner });
     setDemoDone(payment);
   };
 
@@ -236,8 +276,19 @@ export default function PayPage() {
               </div>
               {!isBilling(kind) && (
                 <div className="mt-2 flex items-baseline gap-1.5">
-                  <span className="font-num text-[26px] font-black text-navy">{fmtWon(value)}</span>
+                  <span className="font-num text-[26px] font-black text-navy">{shopWait ? "확인 중" : fmtWon(value)}</span>
                   {kind === "entry" && <span className="text-[13px] text-muted">최초 1회 · 부가세 포함</span>}
+                </div>
+              )}
+              {/* 담은 뒤에 값이 바뀐 상품 — 결제하기 전에 먼저 알린다 */}
+              {priceNote.length > 0 && !demoDone && (
+                <div role="status" className="mt-2.5 rounded-xl px-3 py-2.5 text-[13px] leading-[1.7]" style={{ background: "#FFF7E8", color: "#5A4A22" }}>
+                  <b>담은 뒤 가격이 바뀌었습니다.</b>
+                  {priceNote.map((c) => (
+                    <div key={c.name}>
+                      {c.name} — {fmtWon(c.before)} → <b>{fmtWon(c.after)}</b>
+                    </div>
+                  ))}
                 </div>
               )}
               {order && (
@@ -342,7 +393,7 @@ export default function PayPage() {
               disabled={phase !== "ready"}
               className={phase === "ready" ? "" : "opacity-50"}
             >
-              {phase === "requesting" ? "결제창을 여는 중…" : `${fmtWon(value)} 결제하기`}
+              {phase === "requesting" ? "결제창을 여는 중…" : shopWait ? "가격 확인 중" : `${fmtWon(value)} 결제하기`}
             </PrimaryButton>
             )}
 

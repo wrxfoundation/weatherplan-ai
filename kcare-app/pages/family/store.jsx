@@ -5,7 +5,8 @@ import { payHref } from "../../lib/payments";
 import FamilyLayout from "../../components/FamilyLayout";
 import { Clay, Line } from "../../components/clay";
 import { Btn, Card, TONE, WhiteBtn, solid } from "../../components/ds";
-import { STORE_CATALOG, STORE_INDEX, cartOwner } from "../../lib/store";
+import { cartOwner } from "../../lib/store";
+import { useStoreCatalog } from "../../lib/store-client";
 import ProductSheet, { GOODS_LOOK } from "../../components/ProductSheet";
 import { fmtWon } from "../../lib/config";
 import { useAppState } from "../../lib/state";
@@ -14,7 +15,7 @@ import { honorific } from "../../lib/tracks";
 
 // 보호자 스토어 — 실무자 피드백 (2026-08-09) '쇼핑몰 제안' 시트 구조 + 2026-10-15 디자인 시안.
 // 2열 상품 칸(그림 · 이름 · 가격 · 담기) → 아래 남색 결제 막대. 오른쪽 위 '주문내역'은 구매내역 조회 (2026-08-12 시트).
-// 썸네일은 경영 콘솔에서 올린 이미지가 있으면 그 이미지, 없으면 시안의 클레이 그림이다 (state.productImages — 콘솔 연동).
+// 상품명 · 설명 · 가격 · 사진은 쇼핑몰 관리(/store-admin)에서 고친 그대로다 (2026-12-31 · lib/store-client.js). 사진이 없으면 시안의 클레이 그림.
 //
 // 칸을 누르든 '담기'를 누르든 상품 정보 시트가 먼저 열린다 — 담기는 그 안에서만 (2026-09-22 상담실장 확인 · 전자상거래법 표시).
 // 가격은 남색 — 이 앱에서 빨강은 위험 신호 전용이다 (SOS · 낙상). 시안의 산호색 '선생님 제안' 배지도 금색으로.
@@ -32,23 +33,25 @@ export default function StorePage() {
   // 스토어만 '결제는 주 보호자'로 막혀 있던 것을 풀었다 (2026-10-26 점검)
   const auth = useAuth();
   const router = useRouter();
-  const images = state.productImages || {};
+  const shop = useStoreCatalog({ legacyImages: state.productImages });
+  const images = shop.images;
   // 첫 방문 안전진단(컨시어지)이 담아 둔 생활안전용품 — 자동으로 선택된 채 시작.
   // 지금 살 수 없는 것(판매 중지 · 가격 확정 전)은 빼고 시작한다 — 판매 중지 전에 담긴 기록이 남아 있을 수 있다
-  const safetyCart = (state.demo.safetyCart || []).filter((id) => STORE_INDEX[id]?.price);
+  const safetyCart = (state.demo.safetyCart || []).filter((id) => shop.index[id]?.price);
   const safetyPick = new Set(safetyCart);
-  const [sel, setSel] = useState(() => Object.fromEntries(safetyCart.map((id) => [id, true])));
+  const [picked, setSel] = useState({}); // 이 화면에서 직접 담거나 뺀 것 — { id: true | false }
+  const sel = { ...Object.fromEntries(safetyCart.map((id) => [id, true])), ...picked };
   const [tab, setTab] = useState("shop"); // shop | orders — 구매내역 조회 (2026-08-12 시트)
   // 상품 상세 시트 — 카드를 누르면 바로 담기지 않고 상세를 먼저 본다 (2026-09-22 상담실장 확인)
   const [detail, setDetail] = useState(null);
   const honor = honorific(state.onboarding); // 온보딩에서 받은 성함을 쓴다 — 인자 없이 부르면 기본값(김순자)으로 굳는다
   const orders = state.orders || [];
-  const active = STORE_CATALOG[0];
-  const all = STORE_CATALOG.flatMap((c) => c.groups.flatMap((g) => g.items));
+  const active = shop.category;
+  const all = shop.items;
 
   const items = Object.keys(sel)
     .filter((id) => sel[id])
-    .map((id) => STORE_INDEX[id])
+    .map((id) => shop.index[id])
     .filter((i) => i && i.price); // 살 수 없는 물건은 결제에 넣지 않는다 (결제 서버도 그 장바구니를 받지 않는다)
   const total = items.reduce((s, i) => s + (i.price || 0) + (i.ship || 0), 0);
 
@@ -120,6 +123,23 @@ export default function StorePage() {
               </p>
             </div>
 
+            {/* 상품을 읽는 중 · 못 읽음 — 옛 가격을 대신 보이지 않는다 */}
+            {shop.status !== "ready" && (
+              <Card tone="stone" shadow={false} pad={22} className="flex flex-col items-center gap-3 text-center text-[16px] font-bold" style={{ color: "#5E6270" }}>
+                <p role="status">{shop.status === "loading" ? "상품을 불러오고 있어요" : "상품을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요."}</p>
+                {shop.status === "error" && (
+                  <WhiteBtn h={48} className="text-[16px]" onClick={shop.reload}>
+                    다시 불러오기
+                  </WhiteBtn>
+                )}
+              </Card>
+            )}
+            {shop.status === "ready" && all.length === 0 && (
+              <Card tone="stone" shadow={false} pad={22} className="text-center text-[16px] font-bold" style={{ color: "#5E6270" }}>
+                지금 팔고 있는 상품이 없어요.
+              </Card>
+            )}
+
             {/* 상품 칸 — 2열 */}
             <ul className="ds-g2 ds-r m-0 list-none p-0" style={{ "--d": "80ms" }} aria-label={active?.name}>
               {all.map((i) => {
@@ -136,10 +156,10 @@ export default function StorePage() {
                       </span>
                     )}
                     <button type="button" onClick={() => setDetail(i)} aria-label={`${i.name} 상품 정보 보기`} className="ds-tap flex flex-1 flex-col gap-2 text-left">
-                      <span className="relative flex h-24 w-full items-center justify-center overflow-hidden rounded-[18px]" style={{ background: tn.bg }}>
+                      <span className="relative flex h-24 w-full items-center justify-center overflow-hidden rounded-[18px]" style={{ background: img ? "#FFFFFF" : tn.bg }}>
                         {img ? (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img src={img} alt="" className="absolute inset-0 h-full w-full object-cover" />
+                          <img src={img} alt="" className="absolute inset-0 h-full w-full object-contain" />
                         ) : look.clay ? (
                           <Clay name={look.clay} size={60} className="ds-ico" />
                         ) : (
@@ -171,7 +191,7 @@ export default function StorePage() {
               image={detail ? images[detail.id] : null}
               category={active}
               selected={detail ? !!sel[detail.id] : false}
-              onToggle={(it) => setSel((s) => ({ ...s, [it.id]: !s[it.id] }))}
+              onToggle={(it) => setSel((s) => ({ ...s, [it.id]: !sel[it.id] }))}
               onClose={() => setDetail(null)}
             />
 

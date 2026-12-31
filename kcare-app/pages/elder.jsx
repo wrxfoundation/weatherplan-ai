@@ -20,7 +20,8 @@ import {
   elderWho,
 } from "../lib/mock";
 import { fmtWon } from "../lib/config";
-import { STORE_CATALOG, cartOwner } from "../lib/store";
+import { cartOwner } from "../lib/store";
+import { useStoreCatalog } from "../lib/store-client";
 import ProductSheet, { GOODS_LOOK } from "../components/ProductSheet";
 import { CLOSED, SERVICE_MENU, SERVICE_PLUS, afterPay, approverOf, canEditRequest, cancelRule, fmtScheduled, isStoreOrder, isVisitCall, kstYmd, preferredYmd } from "../lib/requests";
 import { EXTRA_PERSON_FEE, clock12, dateLabel, durStart, kstHm, nextAppt, nextApptStart, priceOf, reqTitle, svcTitle } from "../lib/booking";
@@ -521,10 +522,11 @@ function ElderHome() {
   };
 
   // 스토어 탭 — 보호자 스토어와 같은 카탈로그. 가격 없는 항목은 담기지 않는다.
-  // 상품 사진도 보호자 스토어와 같은 것(콘솔 업로드 state.productImages)을 쓴다.
-  const storeImages = state.productImages || {};
-  const storeCatalog = STORE_CATALOG[0];
-  const storeAll = STORE_CATALOG.flatMap((c) => c.groups.flatMap((g) => g.items));
+  // 상품명 · 설명 · 가격 · 사진은 쇼핑몰 관리(/store-admin)에서 고친 그대로 (2026-12-31 · lib/store-client.js). 스토어 탭을 열 때마다 새로 읽는다
+  const shop = useStoreCatalog({ active: tab === "store", legacyImages: state.productImages });
+  const storeImages = shop.images;
+  const storeCatalog = shop.category;
+  const storeAll = shop.items;
   const storeItems = storeAll.filter((i) => storeSel[i.id] && i.price);
   const storeTotal = storeItems.reduce((s, i) => s + i.price + (i.ship || 0), 0);
   // 선생님 제안 — 첫 방문 안전진단에서 '아니오'가 나와 담아 둔 용품 (lib/safety.js · 보호자 스토어와 같은 목록)
@@ -2148,6 +2150,19 @@ function ElderHome() {
               칸의 '담기'도 먼저 상세 시트를 연다. 담으면 결제권한(REQ-07)대로 갈린다. */}
           <Screen show={tab === "store"} label="어르신 스토어">
             <BackHead onBack={goHome} sub="배송비 없이 가져다 드려요" title="스토어" color={TONE.beige.title} h1 right={helpMini} />
+            {/* 상품을 읽는 중 · 못 읽음 — 옛 가격을 대신 보이지 않는다 */}
+            {(shop.status !== "ready" || storeAll.length === 0) && (
+              <R className="flex flex-col items-center gap-3 rounded-[26px] p-[22px] text-center text-[18px] font-bold" style={{ background: "#F3F1EC", color: "#5E6270" }}>
+                <p role="status">
+                  {shop.status === "loading" ? "물건을 불러오고 있어요" : shop.status === "error" ? "물건을 불러오지 못했어요" : "지금 팔고 있는 물건이 없어요"}
+                </p>
+                {shop.status === "error" && (
+                  <WhiteBtn h={56} className="text-[18px]" onClick={shop.reload}>
+                    다시 불러오기
+                  </WhiteBtn>
+                )}
+              </R>
+            )}
             <R d={80} className="ds-g2" style={{ gap: 10 }}>
               {storeAll.map((i) => {
                 const on = !!storeSel[i.id];

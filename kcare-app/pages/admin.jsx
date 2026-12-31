@@ -7,7 +7,6 @@ import AiChat from "../components/AiChat";
 import HelpTip from "../components/HelpTip";
 import Icon from "../components/icons";
 import RosterTable from "../components/RosterTable";
-import StoreImageManager from "../components/StoreImageManager";
 import MobileSectionNav from "../components/MobileSectionNav";
 import StaggerIn from "../components/StaggerIn";
 import RoleGate from "../components/RoleGate";
@@ -2664,8 +2663,16 @@ function AdminConsole() {
                 ))}
               </div>
 
-              {/* 스토어 썸네일 관리 — 여기서 올리면 보호자 스토어에 즉시 반영 (실무자 요청) */}
-              <StoreImageManager />
+              {/* 스토어 상품 — 이름 · 설명 · 가격 · 사진은 따로 있는 쇼핑몰 관리에서 고친다 (2026-12-31 · 전에는 여기서 썸네일만 바꿨고 그 가구에만 보였다) */}
+              <Panel className="flex min-w-0 flex-wrap items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="text-[15px] font-bold text-navy">스토어 상품</div>
+                  <p className="mt-0.5 text-[12px] leading-[1.65] text-muted">상품명 · 설명 · 가격 · 판매 상태 · 사진을 쇼핑몰 관리에서 직접 고칩니다. 저장하면 고객 화면에 바로 반영됩니다.</p>
+                </div>
+                <Link href="/store-admin" className="btn-press rounded-[10px] bg-navy px-4 py-2.5 text-[13px] font-bold text-white">
+                  쇼핑몰 관리 열기
+                </Link>
+              </Panel>
 
               <Panel className="min-w-0">
                 <PanelHead title="확정 상품 구조" right={<span className="text-[12px] font-bold text-green">2026-08-01 방향성 회의 확정</span>} />

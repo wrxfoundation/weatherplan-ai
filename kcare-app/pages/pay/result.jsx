@@ -24,7 +24,7 @@ export default function PayResult() {
   const router = useRouter();
   const { state, dispatch } = useAppState();
   const { user } = useAuth();
-  const { kind = "store", ref: refId = "", sig = "", paymentKey, orderId, amount, code, message, authKey, customerKey, back = "" } = router.query;
+  const { kind = "store", ref: refId = "", cart = "", sig = "", paymentKey, orderId, amount, code, message, authKey, customerKey, back = "" } = router.query;
   const meta = PAY_KINDS[kind] || PAY_KINDS.store;
   // 돌아갈 화면 — 어르신 화면에서 낸 것은 어르신 화면으로 (앱 안 주소만)
   const backTo = safeBack(back, meta.back);
@@ -90,7 +90,7 @@ export default function PayResult() {
         res = await fetch("/api/payments/confirm", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ paymentKey, orderId, amount: Number(amount), sig, kind, ref: refId }),
+          body: JSON.stringify({ paymentKey, orderId, amount: Number(amount), sig, kind, ref: refId, cart }),
         });
         data = await res.json();
       } catch (_) {
@@ -144,13 +144,13 @@ export default function PayResult() {
       }
       if (kind === "store") {
         // 결제한 사람이 담은 장바구니로 주문을 세운다 (어르신 · 보호자 따로 · 2026-10-26 점검 · lib/store.js cartOwner)
-        dispatch({ type: "commitPendingOrder", payload: payment, by: payerName, owner: cartOwner(user, payerRole) });
+        dispatch({ type: "commitPendingOrder", payload: { ...payment, ...(cart ? { cart } : {}) }, by: payerName, owner: cartOwner(user, payerRole) });
       }
     } catch (e) {
       setPhase("failed");
       setErr({ code: e.code || "CONFIRM_FAILED", message: e.message || "결제 승인에 실패했습니다." });
     }
-  }, [router.isReady, code, message, authKey, customerKey, paymentKey, orderId, amount, sig, kind, refId, meta.label, dispatch, payerName, payerRole, user, state.payments]);
+  }, [router.isReady, code, message, authKey, customerKey, paymentKey, orderId, amount, sig, kind, refId, cart, meta.label, dispatch, payerName, payerRole, user, state.payments]);
 
   useEffect(() => {
     run();

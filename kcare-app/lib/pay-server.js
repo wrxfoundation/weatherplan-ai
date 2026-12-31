@@ -28,7 +28,7 @@ export async function householdState(household) {
 // extraChargePaid · commitPendingOrder)을 같은 규칙(lib/state.js reducer)으로 넣는다. 결제한 폰도 같은 동작을 보내지만 주문번호로
 // 걸러져 두 번 들어가지 않는다. 다른 폰이 그 사이 저장했으면(버전이 다르면) 다시 읽어 넣는다.
 // 돌려주는 값: true(넣었거나 이미 있음) · false(가구 기록이 없거나 계속 엇갈림 — 결제한 폰의 화면이 대신 남긴다)
-export async function applyPaidToHousehold(user, kind, refId, payment, client = db()) {
+export async function applyPaidToHousehold(user, kind, refId, payment, { cart = "" } = {}, client = db()) {
   if (!user?.household || !payment?.orderId) return false;
   const status = normalizePayStatus(payment.status);
   const pay = { ...payment, tossStatus: payment.status || null, status };
@@ -39,7 +39,7 @@ export async function applyPaidToHousehold(user, kind, refId, payment, client = 
   if (status === "done") {
     if (kind === "request" && refId) actions.push({ type: "requestPaid", id: refId, amount: pay.amount, orderId: pay.orderId, by, note: `${by} 결제 완료 ${fmtWon(pay.amount)}`, _at: at, _op: `${op}b` });
     if (kind === "extra" && refId) actions.push({ type: "extraChargePaid", id: refId, amount: pay.amount, orderId: pay.orderId, by, method: pay.method || "카드", _at: at, _op: `${op}b` });
-    if (kind === "store") actions.push({ type: "commitPendingOrder", payload: pay, by, owner: cartOwner(user), _at: at, _op: `${op}b` });
+    if (kind === "store") actions.push({ type: "commitPendingOrder", payload: { ...pay, ...(cart ? { cart } : {}) }, by, owner: cartOwner(user), _at: at, _op: `${op}b` });
   }
   for (let i = 0; i < 4; i++) {
     const { data, error } = await client.from("households").select("state,version").eq("id", user.household).maybeSingle();

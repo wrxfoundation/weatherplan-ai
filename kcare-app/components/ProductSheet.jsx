@@ -14,7 +14,7 @@ import { Pill, Sheet, SheetTitle, TONE, WhiteBtn, solid } from "./ds";
 // 2026-10-15 시안 — 위에 상품 그림(분류 색 바탕), 이름 · 가격 · '배송비 없음', 상품 정보 카드, 큰 담기 버튼, 닫기.
 // elder=true 면 어르신 규격(글자 17px 이상 · 버튼 높이 66px) 으로 커진다.
 
-// 상품별 그림 · 색 (시안의 스토어 칸) — 공급처 사진이 오면 사진이 먼저다 (콘솔 업로드 state.productImages)
+// 상품별 그림 · 색 (시안의 스토어 칸) — 쇼핑몰 관리에서 사진을 올리면 사진이 먼저다. 새로 등록한 상품은 그림이 없다
 // 슬리퍼는 시안의 산호색 대신 금색 바탕 — 빨강 계열은 위험 신호 전용
 export const GOODS_LOOK = {
   mat: { tone: "blue", clay: "goods_mat" },
@@ -68,10 +68,11 @@ export default function ProductSheet({ item, image, category, selected = false, 
   return (
     <Sheet onClose={onClose} label={`${item.name} 상품 정보`}>
       {/* 사진 — 공급처 사진이 없으면 상품 그림 */}
-      <div className="relative flex h-[150px] flex-none items-center justify-center overflow-hidden rounded-[22px]" style={{ background: tn.bg }}>
+      <div className="relative flex h-[150px] flex-none items-center justify-center overflow-hidden rounded-[22px]" style={{ background: image ? "#FFFFFF" : tn.bg }}>
         {image ? (
+          // 상품 사진은 자르지 않고 다 보인다 (물건의 위아래가 잘려 나가지 않게)
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={image} alt={`${item.name} 사진`} className="absolute inset-0 h-full w-full object-cover" />
+          <img src={image} alt={`${item.name} 사진`} className="absolute inset-0 h-full w-full object-contain" />
         ) : look.clay ? (
           <Clay name={look.clay} size={96} />
         ) : (
@@ -103,7 +104,7 @@ export default function ProductSheet({ item, image, category, selected = false, 
         <div className={`font-extrabold ${elder ? "text-[16px]" : "text-[13px]"}`} style={{ color: tn.fg }}>
           어떤 물건인가요
         </div>
-        <p className={`mt-1 ${body}`}>{item.effect || item.desc || "상세 설명은 공급처 자료를 받은 뒤 표시됩니다."}</p>
+        <p className={`mt-1 whitespace-pre-line break-words ${body}`}>{item.effect || item.desc || "상세 설명은 공급처 자료를 받은 뒤 표시됩니다."}</p>
         {catId === "vitamin" && (
           <p className={`mt-2 ${small} leading-[1.6]`} style={{ color: "#5E6270" }}>
             건강기능식품은 질병의 예방 및 치료를 위한 의약품이 아닙니다. 복용 중인 약이 있으면 의사·약사와 상의하세요.
