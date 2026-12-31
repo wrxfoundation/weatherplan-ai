@@ -75,6 +75,32 @@ export function useBandCenter() {
   }, [load]);
   return { ...s, reload: load };
 }
+// ── 관제 › 생체정보 (2026-12-31) — 연결한 어르신의 최근 값. 앱이 15분마다 올리므로 5분마다 읽는다 ──
+export function useBandVitals() {
+  const [s, setS] = useState({ status: "loading", total: 0, elders: [], error: null });
+  const load = useCallback(async () => {
+    try {
+      const r = await fetch("/api/health/center?view=vitals", { cache: "no-store" });
+      const j = await r.json().catch(() => ({}));
+      // 새로 못 읽었으면 앞에 읽은 값을 두고 실패를 적는다. 로그인이 끝난 때는 값을 지운다
+      if (!r.ok) return setS((p) => (p.status === "ready" && r.status >= 500 ? { ...p, error: j.error || `http-${r.status}` } : { status: "error", total: 0, elders: [], error: j.error || `http-${r.status}` }));
+      return setS({ status: j.ready ? "ready" : "off", total: j.total || 0, elders: Array.isArray(j.elders) ? j.elders : [], error: null });
+    } catch (_) {
+      return setS((p) => ({ ...p, status: p.status === "ready" ? "ready" : "error", error: "network" }));
+    }
+  }, []);
+  useEffect(() => {
+    load();
+    const again = () => document.visibilityState === "visible" && load();
+    document.addEventListener("visibilitychange", again);
+    const t = setInterval(again, AGAIN_MS);
+    return () => {
+      document.removeEventListener("visibilitychange", again);
+      clearInterval(t);
+    };
+  }, [load]);
+  return { ...s, reload: load };
+}
 export const askBand = (elderId) => send("/api/health/center", "POST", { action: "ask", elderId });
 export const saveBandCheck = (elderId, result) => send("/api/health/center", "POST", { action: "check", elderId, result });
 // 한 가족의 실제 값 — 목록에는 값을 싣지 않고, 어르신을 열었을 때만 읽는다

@@ -1,5 +1,6 @@
 // 관제 › 밴드 연결 (2026-12-29) — 관제만.
 //   GET                                      { ready, elders: [{ elderId, name, household, family, link, askedAt, check }] } 건강 숫자는 싣지 않는다
+//   GET ?view=vitals                         { ready, total, elders: [{ …, link, days, hr, o2 }] } 관제 › 생체정보 — 연결한 어르신의 최근 값 (2026-12-31)
 //   POST { action: "ask", elderId }          어르신 앱 홈에 '밴드 연결' 안내를 띄운다. 연결 · 동의 · 권한은 어르신이 자기 휴대폰에서 한다
 //   POST { action: "check", elderId, result }  밴드 화면과 견준 결과 (같음 · 다름 · 기록 없음)
 import { getServerSession } from "next-auth/next";
@@ -7,7 +8,7 @@ import { authOptions } from "../auth/[...nextauth]";
 import { authConfigured } from "../../../lib/auth-server";
 import { dbConfigured, dbErrorCode } from "../../../lib/db";
 import { cleanCheck } from "../../../lib/health";
-import { bandList, elderFor, hasLink, noteAsk, noteCheck } from "../../../lib/health-center";
+import { bandList, bandVitals, elderFor, hasLink, noteAsk, noteCheck } from "../../../lib/health-center";
 import { memberStillValid } from "../../../lib/members";
 import { makeLimiter, sameSiteJson } from "../../../lib/http";
 
@@ -27,7 +28,7 @@ export default async function handler(req, res) {
   try {
     const still = await memberStillValid(user);
     if (!still.ok) return res.status(401).json({ error: still.reason });
-    if (req.method === "GET") return res.status(200).json({ ready: true, elders: await bandList(user) });
+    if (req.method === "GET") return res.status(200).json({ ready: true, ...(req.query.view === "vitals" ? await bandVitals(user) : { elders: await bandList(user) }) });
 
     if (!sameSiteJson(req)) return res.status(415).json({ error: "json-only" });
     const { action, elderId, result } = req.body || {};

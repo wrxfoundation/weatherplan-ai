@@ -1,10 +1,11 @@
 // 관제 › 밴드 연결 — 서버 쪽 (2026-12-29). API 라우트에서만 쓴다.
 // 센터의 어르신 모두가 어디까지 연결됐는지 모은다. 새 표는 없다 — 연결 요청 · 값 확인은 활동 기록(activity)에 한 줄로 남기고 거기서 읽는다.
-// 건강 숫자는 여기서 다루지 않는다: 목록에는 연결 상태와 받은 시각만, 값 확인에는 '같음 · 다름 · 기록 없음'만 남긴다.
+// 연결 목록(bandList)에는 건강 숫자를 싣지 않는다: 연결 상태와 받은 시각만, 값 확인에는 '같음 · 다름 · 기록 없음'만 남긴다.
+// 숫자는 '생체정보' 메뉴를 열었을 때만 bandVitals 로 읽는다 (2026-12-31).
 import { CENTERS, centerOfHousehold, familyTitle } from "./centers";
 import { db, ensureHousehold } from "./db";
 import { familyNames } from "./families";
-import { ASK_DAYS, checkText, cleanCheck } from "./health";
+import { ASK_DAYS, checkText, cleanCheck, vitals24 } from "./health";
 
 const run = async (q) => {
   const { data, error, status } = await q;
@@ -55,6 +56,39 @@ export async function bandList(user) {
       check: result ? { at: check.created_at, by: check.account_id, result } : null,
     };
   });
+}
+
+// 관제 › 생체정보 (2026-12-31) — 밴드를 연결한 어르신마다 최근 걸음 · 수면과 24시간 심박 · 산소포화도 요약.
+// 동의 안내문(HEALTH_CONSENT)이 'K-CARE 관제'가 본다고 알린 네 가지뿐이다. 연결을 끊으면 줄도 숫자도 함께 사라진다
+const PAGE = 1000; // Supabase 는 한 번에 1,000줄까지만 준다 — 어르신이 많으면 뒤가 말없이 잘리므로 나눠 읽는다
+async function everyRow(make) {
+  const all = [];
+  for (let at = 0; ; at += PAGE) {
+    const rows = await run(make().range(at, at + PAGE - 1));
+    all.push(...rows);
+    if (rows.length < PAGE) return all;
+  }
+}
+export async function bandVitals(user) {
+  const elders = await bandList(user);
+  const linked = elders.filter((e) => e.link);
+  if (!linked.length) return { total: elders.length, elders: [] };
+  const homes = [...new Set(linked.map((e) => e.household))];
+  const day = new Date(Date.now() - 4 * 86400e3).toISOString().slice(0, 10);
+  const hour = new Date(Date.now() - 86400e3).toISOString();
+  const [days, hours] = await Promise.all([
+    everyRow(() => db().from("health_daily").select("elder_id, household_id, day, steps, sleep_start, sleep_end, sleep_min").in("household_id", homes).gte("day", day).order("elder_id").order("household_id").order("day")),
+    everyRow(() => db().from("health_hourly").select("elder_id, household_id, hour, hr_min, hr_avg, hr_max, hr_n, o2_min, o2_avg").in("household_id", homes).gt("hour", hour).order("elder_id").order("household_id").order("hour")),
+  ]);
+  const mine = (rows, e) => rows.filter((r) => r.elder_id === e.elderId && r.household_id === e.household);
+  return {
+    total: elders.length,
+    elders: linked.map((e) => ({
+      elderId: e.elderId, name: e.name, household: e.household, family: e.family, link: e.link,
+      days: mine(days, e).map(({ day: d, steps, sleep_start, sleep_end, sleep_min }) => ({ day: d, steps, sleep_start, sleep_end, sleep_min })),
+      ...vitals24(mine(hours, e)),
+    })),
+  };
 }
 
 // 활동 기록 한 줄 — 화면이 이 줄을 다시 읽으므로, 실패를 삼키는 activityLine 과 달리 던진다

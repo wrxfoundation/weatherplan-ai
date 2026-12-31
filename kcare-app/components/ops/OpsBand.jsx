@@ -9,7 +9,8 @@ import { useAuth } from "../../lib/auth";
 
 const hm = (m) => (m ? `${Math.floor(m / 60)}시간 ${m % 60}분` : "—");
 
-function One({ e, onCut }) {
+// 관제 › 생체정보의 상세도 이것을 쓴다 (onCut 없이 — 끊기는 어르신 상세에서만)
+export function BandRecord({ e, onCut }) {
   const v = vitals24(e.hours);
   const stale = e.link.lastSeenAt && isStale(e.link);
   const st = LINK_STATUS[e.link.status] || LINK_STATUS.ok;
@@ -37,9 +38,11 @@ function One({ e, onCut }) {
           rowKey={(d) => d.day}
         />
       </div>
-      <div className="mt-1.5 flex justify-end">
-        <Btn small ghost tone="muted" onClick={() => onCut(e)}>연결 끊기 · 기록 삭제</Btn>
-      </div>
+      {onCut && (
+        <div className="mt-1.5 flex justify-end">
+          <Btn small ghost tone="muted" onClick={() => onCut(e)}>연결 끊기 · 기록 삭제</Btn>
+        </div>
+      )}
     </div>
   );
 }
@@ -58,7 +61,7 @@ export default function OpsBand() {
           <Note tone="warn">밴드 기록을 불러오지 못했습니다. 새로 고쳐 주세요.</Note>
         ) : h.elders.length ? (
           <>
-            {h.elders.map((e) => <One key={e.elderId} e={e} onCut={ops ? setCut : () => setMsg("관제에서만 끊을 수 있습니다")} />)}
+            {h.elders.map((e) => <BandRecord key={e.elderId} e={e} onCut={ops ? setCut : () => setMsg("관제에서만 끊을 수 있습니다")} />)}
             <Note>헬스 커넥트에서 15분쯤마다 받은 요약입니다. 실시간이 아니고 이상 여부를 판정하지 않습니다 — 응급은 센서 · SOS 로 확인하세요.</Note>
           </>
         ) : (
