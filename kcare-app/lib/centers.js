@@ -48,7 +48,11 @@ export const AREAS = {
   partner: { key: "partner", label: "현장 · 영업", desc: "컨시어지 · 파트너", roles: ["concierge", "sales"], join: "/partner/join", login: "/partner/login", approval: true },
   ops: { key: "ops", label: "관제", desc: "관제 관리자", roles: ["ops"], join: "/ops/join", login: "/ops/login", approval: true },
 };
-export const areaOfRole = (role) => Object.values(AREAS).find((a) => a.roles.includes(role))?.key || null;
+// 쇼핑몰 담당 (2027-01-01) — 쇼핑몰 관리(/store-admin) 한 화면만 쓰는 계정. 고객 · 가족 · 건강 기록은 전혀 보지 못한다.
+// 센터 관리자(ops1 · ops2 · ops3)가 그 화면에서 만든다 — 스스로 가입하지 못하고(그래서 위 가입 역할 목록에 없다) 역할도 바꾸지 않는다.
+// 로그인은 관제 입구(/ops/login)로 하고, 세션에 가구를 싣지 않아 가구 기록을 읽는 서버 주소가 모두 거절한다 (lib/families.js homeOfMember)
+export const SHOP_ROLE = "shop";
+export const areaOfRole = (role) => (role === SHOP_ROLE ? "ops" : Object.values(AREAS).find((a) => a.roles.includes(role))?.key || null);
 // 요청 값으로 영역을 고를 때 — 'constructor' 같은 객체 기본 이름이 영역으로 읽히지 않게
 export const isArea = (v) => typeof v === "string" && Object.prototype.hasOwnProperty.call(AREAS, v);
 export const ALL_ROLES = ["guardian", "elder", "concierge", "sales", "ops"];

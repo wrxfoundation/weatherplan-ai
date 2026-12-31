@@ -5,6 +5,8 @@
 //          action: approve(role 선택) · reject · role(role) · suspend · activate · delete · move(household — 다른 가족으로)
 //                  · password(임시 비밀번호 발급 → 응답에 { tempPassword } 한 번만 · 2026-11-18)
 //   POST   /api/members  { action: "rotate-code" }   가입 코드 바꾸기 → { joinCode } (옛 코드는 바로 막힌다)
+//   POST   /api/members  { action: "add-shop", name, loginId }   쇼핑몰 담당 계정 만들기 → { member, tempPassword } (한 번만 · 2027-01-01)
+//          센터 관리자(ops1~3)만. 이 계정의 정지 · 삭제 · 임시 비밀번호도 센터 관리자만 하고, 역할은 바꾸지 않는다 (lib/centers.js SHOP_ROLE)
 //
 // 바꾼 것은 account_audit 에 남기고 센터 가구 활동 기록(관제 감사로그)에도 한 줄 남긴다.
 // 자기 자신은 바꿀 수 없다 (실수로 자기 권한을 잃지 않게). 테스트 계정(비밀번호 해시가 없는 계정)도 바꾸지 않는다.
@@ -19,10 +21,10 @@ import { getServerSession } from "next-auth/next";
 import { authOptions } from "./auth/[...nextauth]";
 import { authConfigured } from "../../lib/auth-server";
 import { dbConfigured, dbErrorCode } from "../../lib/db";
-import { ALL_ROLES, CENTERS, areaOfRole, centerOfHousehold, isFamilyRole } from "../../lib/centers";
+import { ALL_ROLES, CENTERS, SHOP_ROLE, areaOfRole, centerOfHousehold, checkLoginId, isFamilyRole } from "../../lib/centers";
 import { familyNames, familyRow, forgetFamilyAccess } from "../../lib/families";
 import { eraseHealthIfAny } from "../../lib/health-server";
-import { activityLine, audit, auditList, centerRow, deleteMember, forgetMember, getMember, listMembers, memberStillValid, patchMember, secOf, setJoinCode, setPassword } from "../../lib/members";
+import { activityLine, audit, auditList, centerRow, createMember, deleteMember, forgetMember, getMember, listMembers, loginIdTaken, memberStillValid, patchMember, secOf, setJoinCode, setPassword } from "../../lib/members";
 import { hashPassword, newJoinCode, newTempPassword } from "../../lib/password";
 import { ROLE_LABEL, isCenterOwner } from "../../lib/test-accounts";
 import { sameSiteJson } from "../../lib/http";
@@ -103,6 +105,51 @@ export default async function handler(req, res) {
       });
     }
 
+    // 쇼핑몰 담당 계정 만들기 — 가입 신청 · 승인 없이 바로 쓸 수 있는 계정이라 센터 관리자만. 비밀번호는 임시로 만들어 이 응답에 한 번만
+    // 싣고, 담당자는 처음 로그인할 때 새 비밀번호를 정한다. 가구 칸은 비워 둔다 — 어느 가족에도 속하지 않는다
+    if (req.method === "POST" && req.body?.action === "add-shop") {
+      if (!owner) return res.status(403).json({ error: "owner-only", message: "쇼핑몰 담당 계정은 센터 관리자만 만들 수 있습니다" });
+      const name = typeof req.body.name === "string" ? req.body.name.trim().slice(0, 20) : "";
+      const loginId = typeof req.body.loginId === "string" ? req.body.loginId.trim().slice(0, 40).toLowerCase() : "";
+      const fields = {};
+      if (name.length < 2) fields.name = "이름을 2자 이상 적어 주세요";
+      const idErr = checkLoginId(loginId);
+      if (idErr) fields.loginId = idErr;
+      if (Object.keys(fields).length) return res.status(400).json({ error: "invalid", fields });
+      const taken = () => res.status(409).json({ error: "taken", fields: { loginId: "이미 쓰는 아이디입니다" } });
+      if (await loginIdTaken(loginId)) return taken();
+      const temp = newTempPassword();
+      const now = new Date().toISOString();
+      try {
+        await createMember({
+          id: loginId,
+          login_id: loginId,
+          name,
+          role: SHOP_ROLE,
+          requested_role: SHOP_ROLE,
+          status: "active",
+          profile: { sec: { temp: true, pwAt: now } },
+          center_id: center.id,
+          household_id: null,
+          password_hash: await hashPassword(temp),
+          provider: "member",
+          is_test: true,
+          approved_by: user.id,
+          approved_at: now,
+          first_login_at: null,
+          last_login_at: null,
+        });
+      } catch (e) {
+        if (String(e.code) === "23505") return taken(); // 그 사이 같은 아이디로 가입했다
+        throw e;
+      }
+      forgetMember(loginId); // 지웠던 아이디를 다시 만든 경우 — 기억해 둔 옛 상태를 버린다
+      await audit({ center_id: center.id, account_id: loginId, actor_id: user.id, action: "add-shop", before: null, after: { role: SHOP_ROLE, status: "active" } });
+      await activityLine(center.household, user.id, user.role, "memberAdmin", `쇼핑몰 담당 계정 만듦 — ${name} (${loginId})`);
+      const m = await getMember(loginId);
+      return res.status(201).json({ member: m ? view(m, center) : null, tempPassword: temp });
+    }
+
     if (req.method === "POST") {
       if (req.body?.action !== "rotate-code") return res.status(400).json({ error: "invalid-request" });
       let code = null;
@@ -128,10 +175,11 @@ export default async function handler(req, res) {
       if (m.provider !== "member") return res.status(400).json({ error: "test-account", message: "테스트 계정은 바꿀 수 없습니다" });
       if (!NEXT[action](m)) return res.status(409).json({ error: "bad-state", message: "지금 상태에서는 할 수 없는 일입니다" });
       const nextRole = action === "approve" || action === "role" ? role || m.role : m.role;
-      if (!ALL_ROLES.includes(nextRole)) return res.status(400).json({ error: "bad-role" });
+      if (nextRole !== m.role && (nextRole === SHOP_ROLE || m.role === SHOP_ROLE)) return res.status(400).json({ error: "shop-role", message: "쇼핑몰 담당 계정은 역할을 바꾸지 않습니다" });
+      if (!ALL_ROLES.includes(nextRole) && nextRole !== SHOP_ROLE) return res.status(400).json({ error: "bad-role" });
       if (action === "role" && nextRole === m.role) return res.status(400).json({ error: "same-role" });
-      if (!owner && (m.role === "ops" || nextRole === "ops"))
-        return res.status(403).json({ error: "owner-only", message: "관제 역할과 관제 회원은 센터 관리자만 바꿀 수 있습니다" });
+      if (!owner && (m.role === "ops" || nextRole === "ops" || m.role === SHOP_ROLE))
+        return res.status(403).json({ error: "owner-only", message: "관제 회원과 쇼핑몰 담당 계정은 센터 관리자만 바꿀 수 있습니다" });
 
       // 지우기 — 센터 관리자만. 지운 사실은 권한 변경 기록(이름을 같이 적어 둔다 — 계정 줄이 없어지므로)과 감사로그에 남긴다
       if (action === "delete") {

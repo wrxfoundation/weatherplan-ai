@@ -6,6 +6,7 @@
 //   · 상품은 센터마다가 아니라 앱 전체에 한 벌이다
 import crypto from "crypto";
 import { db, dbConfigured, dbErrorCode } from "./db";
+import { SHOP_ROLE } from "./centers";
 import { DEFAULT_PRODUCTS, PRODUCT_FACTS, PRODUCT_STATUS } from "./store";
 
 const FACT_KEYS = PRODUCT_FACTS.map(([k]) => k);
@@ -16,9 +17,12 @@ const LOG_ROWS = 60;
 const fail = (error, status) => Object.assign(error, { status: error.status || status });
 export const imageUrl = (id, version) => `/api/store/image?id=${encodeURIComponent(id)}&v=${version}`;
 
-// 관리 화면에서 고칠 수 있는 사람 — 센터 관리자(ops1 · ops2 · ops3)만. 승인된 관제 회원 · 테스트 관제는 보기만 한다
-// (테스트 관제 비밀번호는 테스터가 같이 쓴다 — 고객이 보는 가격을 바꾸게 두지 않는다)
-export const canEditStore = (user) => user?.role === "ops" && user?.provider === "center";
+// 관리 화면에서 고칠 수 있는 사람 — 센터 관리자(ops1 · ops2 · ops3)와 그가 만든 쇼핑몰 담당 계정(2027-01-01).
+// 승인된 관제 회원 · 테스트 관제는 보기만 한다 (테스트 관제 비밀번호는 테스터가 같이 쓴다 — 고객이 보는 가격을 바꾸게 두지 않는다)
+const isShopManager = (user) => user?.role === SHOP_ROLE && user?.provider === "member";
+export const canEditStore = (user) => (user?.role === "ops" && user?.provider === "center") || isShopManager(user);
+// 관리 화면용 목록을 볼 수 있는 사람 — 관제와 쇼핑몰 담당. 쇼핑몰 담당의 세션에는 가구가 없다 (고객 기록을 열지 않는 계정)
+export const canOpenStoreAdmin = (user) => (!!user?.household && user.role === "ops") || isShopManager(user);
 
 async function rowsOf(client) {
   const { data, error, status } = await client.from("store_products").select(COLS).order("sort", { ascending: true }).order("id", { ascending: true });

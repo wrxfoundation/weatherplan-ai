@@ -39,7 +39,7 @@ export const CENTER_OPS_ACCOUNTS = [
   { id: "ops3", name: "관제 3센터 관리자", role: "ops", email: "ops3@kcare.test", household: "HH-C3", center: "C3" },
 ];
 
-export const ROLE_LABEL = { guardian: "보호자", elder: "어르신", concierge: "컨시어지", ops: "관제", sales: "영업자" };
+export const ROLE_LABEL = { guardian: "보호자", elder: "어르신", concierge: "컨시어지", ops: "관제", sales: "영업자", shop: "쇼핑몰 담당" };
 // 역할별 홈은 lib/roles.js 한 곳에 둔다 (미들웨어도 같이 쓴다)
 export { ROLE_HOME };
 

@@ -9,9 +9,10 @@
 //  · 권한 변경 기록 — 누가 언제 무엇을 (지우지 않는다)
 // 아래쪽 기존 '계정·권한'(권한 매트릭스)은 운영 설계 예시다.
 import { useCallback, useEffect, useState } from "react";
+import TempPassword from "./TempPassword";
 import { Btn, Confirm, Empty, Note, Panel, PanelHead, Pill, Stat, Table } from "./ui";
 import { useAuth } from "../../lib/auth";
-import { ALL_ROLES, AREAS, CENTERS, MEMBER_STATUS, areaOfRole } from "../../lib/centers";
+import { ALL_ROLES, AREAS, CENTERS, MEMBER_STATUS, SHOP_ROLE, areaOfRole } from "../../lib/centers";
 import { ROLE_LABEL } from "../../lib/test-accounts";
 import { fmtDateTime } from "../../lib/ops-time";
 
@@ -23,7 +24,8 @@ const ERR = {
   // 처리 결과 — 서버 코드를 그대로 보이지 않는다 (2026-10-06 UX 점검)
   "bad-state": "다른 관제가 먼저 처리했습니다 — 목록을 새로 불러왔습니다.",
   "not-found": "이 회원을 찾지 못했습니다 — 목록을 새로 불러왔습니다.",
-  "owner-only": "관제 역할과 관제 회원은 센터 관리자(ops1 · ops2 · ops3)만 바꿀 수 있습니다.",
+  "owner-only": "관제 회원과 쇼핑몰 담당 계정은 센터 관리자(ops1 · ops2 · ops3)만 바꿀 수 있습니다.",
+  "shop-role": "쇼핑몰 담당 계정은 역할을 바꾸지 않습니다 — 필요 없으면 삭제하고 새로 가입하게 해 주세요.",
   "owner-only-delete": "계정 삭제는 센터 관리자(ops1 · ops2 · ops3)만 할 수 있습니다.",
   "same-family": "이미 그 가족입니다.",
   "bad-family": "옮길 가족을 골라 주세요.",
@@ -47,6 +49,7 @@ const ACTION_TEXT = {
   suspend: "사용 정지",
   activate: "다시 사용",
   "join-code": "센터 가입 코드 변경",
+  "add-shop": "쇼핑몰 담당 계정 만듦",
   invite: "가족 초대 링크 만듦",
   delete: "계정 삭제",
   move: "가족 옮김",
@@ -239,7 +242,8 @@ export default function CenterMembers({ onFamilies = null }) {
   // 관제 역할 · 관제 회원은 센터 관리자(ops1~3)만 바꾼다 — 관제 회원 화면에서는 고를 수 없게
   const owner = !!data?.owner;
   const roleChoices = owner ? ALL_ROLES : ALL_ROLES.filter((r) => r !== "ops");
-  const lockedForMe = (m) => !owner && m.role === "ops";
+  // 쇼핑몰 담당(쇼핑몰 관리에서 만든 계정)도 센터 관리자만 — 역할은 누구도 바꾸지 않는다 (2027-01-01)
+  const lockedForMe = (m) => !owner && (m.role === "ops" || m.role === SHOP_ROLE);
 
   const nameCell = (m) => (
     <span>
@@ -255,7 +259,7 @@ export default function CenterMembers({ onFamilies = null }) {
     </span>
   );
   const roleCell = (m) =>
-    m.member && m.id !== data?.me && m.status !== "rejected" && !lockedForMe(m) ? (
+    m.member && m.id !== data?.me && m.status !== "rejected" && m.role !== SHOP_ROLE && !lockedForMe(m) ? (
       <span className="flex flex-wrap items-center gap-1">
         <select
           aria-label={`${m.name} 역할`}
@@ -607,34 +611,7 @@ export default function CenterMembers({ onFamilies = null }) {
           </ul>
         )}
       </Confirm>
-      <Confirm
-        open={!!pw?.temp}
-        title={pw?.temp ? `${pw.m.name} 님의 임시 비밀번호` : ""}
-        body=""
-        confirmLabel={copied === "pw" ? "복사됨" : "복사"}
-        cancelLabel="닫기"
-        tone="navy"
-        onCancel={() => setPw(null)}
-        onConfirm={() => {
-          copy(pw.temp);
-          copied2s("pw");
-        }}
-      >
-        {pw?.temp && (
-          <>
-            <p className="mt-3 select-all rounded-xl bg-navy/[.05] px-4 py-3 text-center font-num text-[24px] font-bold tracking-[.14em] text-navy" aria-label="임시 비밀번호">
-              {pw.temp}
-            </p>
-            <ul className="mt-3 list-disc space-y-1 pl-4 text-[13px] leading-[1.6] text-ink">
-              <li>
-                <b>이 창을 닫으면 다시 볼 수 없습니다.</b> 잘못 닫았으면 다시 발급해 주세요.
-              </li>
-              <li>전화로 불러 주세요 — 문자 · 메신저로 보내면 기록이 남습니다.</li>
-              <li>회원이 이 비밀번호로 로그인하면 새 비밀번호를 정하는 화면이 먼저 뜹니다.</li>
-            </ul>
-          </>
-        )}
-      </Confirm>
+      <TempPassword who={pw?.m} temp={pw?.temp} onClose={() => setPw(null)} />
 
       {/* 가족 옮기기 — 사람만 옮긴다. 남긴 기록은 원래 가족에 그대로 있다 */}
       <Confirm

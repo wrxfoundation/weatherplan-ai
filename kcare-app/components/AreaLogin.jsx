@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import AreaShell from "./AreaShell";
 import MemberLogin from "./MemberLogin";
-import { AREAS, areaOfRole } from "../lib/centers";
+import { AREAS, CENTERS, areaOfRole } from "../lib/centers";
 import { logout, safeCallback, useAuth } from "../lib/auth";
 import { ROLE_HOME, ROLE_LABEL, householdName } from "../lib/test-accounts";
 
@@ -17,7 +17,7 @@ export function SignedInCard({ area }) {
         {user.name}
         {ROLE_LABEL[user.role] && <span className="ml-1.5 text-[13px] font-medium text-muted">{ROLE_LABEL[user.role]}</span>}
       </div>
-      <div className="mt-0.5 text-[13px] text-muted">{householdName(user.household) || "소속 없음"}</div>
+      <div className="mt-0.5 text-[13px] text-muted">{householdName(user.household) || CENTERS[user.center]?.name || "소속 없음"}</div>
       {mine && mine !== area && (
         <p className="mt-2 rounded-xl bg-paper px-3.5 py-2 text-[12.5px] leading-[1.6] text-ink">
           지금 계정은 {AREAS[mine].label} 계정입니다. {AREAS[area].label} 계정으로 들어가려면 로그아웃하고 다시 로그인하세요.

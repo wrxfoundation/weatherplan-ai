@@ -1,10 +1,10 @@
 // 쇼핑몰 상품 (2026-12-31 쇼핑몰 관리)
 //
 //   GET    /api/store/products             누구나 — 고객 화면용 목록 { source, products } (숨긴 상품은 빠진다)
-//   GET    /api/store/products?manage=1    관제 — 관리 화면용 { ready, canEdit, products(숨긴 것 포함), log }
-//   POST   /api/store/products  { product }                 센터 관리자 — 새 상품
-//   PATCH  /api/store/products  { id, version, product }    센터 관리자 — 바뀐 칸만
-//   PATCH  /api/store/products  { order: [id …] }           센터 관리자 — 보이는 순서
+//   GET    /api/store/products?manage=1    관제 · 쇼핑몰 담당 — 관리 화면용 { ready, canEdit, products(숨긴 것 포함), log }
+//   POST   /api/store/products  { product }                 센터 관리자 · 쇼핑몰 담당 — 새 상품
+//   PATCH  /api/store/products  { id, version, product }    센터 관리자 · 쇼핑몰 담당 — 바뀐 칸만
+//   PATCH  /api/store/products  { order: [id …] }           센터 관리자 · 쇼핑몰 담당 — 보이는 순서
 //
 // 지우기는 두지 않는다 — 지난 주문 · 안전진단이 상품 번호를 가리킨다. 안 팔 상품은 '판매 중지' 또는 '숨김'으로.
 import { getServerSession } from "next-auth/next";
@@ -14,15 +14,15 @@ import { db, dbConfigured, dbErrorCode } from "../../../lib/db";
 import { sameSiteJson } from "../../../lib/http";
 import { memberStillValid } from "../../../lib/members";
 import { checkProduct } from "../../../lib/store";
-import { addProduct, canEditStore, editProduct, publicProduct, readCatalog, readLog, sortProducts } from "../../../lib/store-server";
+import { addProduct, canEditStore, canOpenStoreAdmin, editProduct, publicProduct, readCatalog, readLog, sortProducts } from "../../../lib/store-server";
 
 export const config = { api: { bodyParser: { sizeLimit: "1mb" } } }; // 줄인 사진 한 장까지
 
-async function opsUser(req, res) {
+async function storeUser(req, res) {
   if (!authConfigured()) return { code: 401, error: "login-required" };
   const user = (await getServerSession(req, res, authOptions))?.user;
-  if (!user?.household) return { code: 401, error: "login-required" };
-  if (user.role !== "ops") return { code: 403, error: "ops-only" };
+  if (!user?.role) return { code: 401, error: "login-required" };
+  if (!canOpenStoreAdmin(user)) return { code: 403, error: "ops-only" };
   if (dbConfigured()) {
     const still = await memberStillValid(user);
     if (!still.ok) return { code: 401, error: still.reason };
@@ -47,7 +47,7 @@ export default async function handler(req, res) {
       res.setHeader("Allow", "GET, POST, PATCH");
       return res.status(405).json({ error: "method-not-allowed" });
     }
-    const who = await opsUser(req, res);
+    const who = await storeUser(req, res);
     if (who.error) return res.status(who.code).json({ error: who.error });
     if (req.method === "GET") return res.status(200).json(await manageView(who.user));
 

@@ -8,7 +8,7 @@
 // 그 센터 것인지 · 볼 수 있는지 확인한 뒤에. 표의 새 칸은 supabase/families.sql (label · join_code · created_by).
 import { randomBytes } from "crypto";
 import { db, dbErrorCode, ensureHousehold } from "./db";
-import { CENTERS, centerOfHousehold, familyIdOf, familyTitle, isFamilyRole, isFirstFamily } from "./centers";
+import { CENTERS, centerOfHousehold, familyIdOf, familyTitle, isFamilyRole, isFirstFamily, SHOP_ROLE } from "./centers";
 import { newJoinCode } from "./password";
 import { familySummary, isAssigned } from "./family-summary";
 
@@ -206,11 +206,13 @@ export async function familyPeople(centerId, household) {
   if (error) throw fail(error, status);
   const first = CENTERS[centerId].household;
   const homeOf = (m) => (centerOfHousehold(m.household_id)?.id === centerId ? m.household_id : first);
-  return (data || []).filter((m) => !isFamilyRole(m.role) || homeOf(m) === household).map((m) => ({ id: m.id, name: m.name, role: m.role }));
+  // 쇼핑몰 담당은 돌봄에 나오는 사람이 아니다 — 가족 화면 이름 목록에 넣지 않는다
+  return (data || []).filter((m) => m.role !== SHOP_ROLE && (!isFamilyRole(m.role) || homeOf(m) === household)).map((m) => ({ id: m.id, name: m.name, role: m.role }));
 }
 
-// 회원 계정의 가구 — 어르신 · 보호자는 가입한 가족, 그 밖(직원)은 센터의 첫 가족을 세션에 싣는다 (직원은 화면에서 가족을 고른다)
-export const homeOfMember = (m, center) => (isFamilyRole(m?.role) && centerOfHousehold(m?.household_id)?.id === center.id ? m.household_id : center.household);
+// 회원 계정의 가구 — 어르신 · 보호자는 가입한 가족, 그 밖(직원)은 센터의 첫 가족을 세션에 싣는다 (직원은 화면에서 가족을 고른다).
+// 쇼핑몰 담당은 가구가 없다 — 가구 기록을 다루는 서버 주소는 모두 가구 없는 세션을 거절한다 (2027-01-01)
+export const homeOfMember = (m, center) => (m?.role === SHOP_ROLE ? null : isFamilyRole(m?.role) && centerOfHousehold(m?.household_id)?.id === center.id ? m.household_id : center.household);
 
 // ── 이 요청이 어느 가족의 기록을 보는가 ──
 //   어르신 · 보호자 · 테스트 가구   로그인 세션의 가구 (요청 값이 다르면 거절한다)

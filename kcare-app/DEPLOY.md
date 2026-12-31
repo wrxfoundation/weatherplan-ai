@@ -190,6 +190,7 @@ Vercel 프로젝트 → **Settings → Environment Variables** → Environment �
   '지금 처리할 일'과 메뉴 **계정·권한** 숫자에 **가입 승인 대기**가 뜬다. 승인 대기가 30명을 넘으면 새 가입을 잠시 받지 않는다.
 - 관제는 같은 화면에서 **역할 부여 · 정지 · 다시 사용**을 한다. 바꾼 것은 `account_audit` 에 남는다.
   관제 역할을 주고 빼는 일과 관제 회원 정지는 **센터 관리자(ops1~3)만** 한다.
+  쇼핑몰 상품만 고치는 **쇼핑몰 담당 계정**은 센터 관리자가 `/store-admin` 에서 만든다 — 고객 기록은 보지 못한다 (docs/TEST-SCENARIOS.md 2-쇼핑몰).
 - 정지 · 역할 변경은 그 사람이 로그인해 있어도 15초 안에 화면이 멈추고 이유와 갈 곳(다시 로그인)이 뜬다.
 - **로그인 잠금** — 같은 아이디로 비밀번호를 5번 틀리면 5분 동안 맞는 비밀번호도 받지 않는다(되풀이되면 최대 60분).
   풀어 주려면 SQL Editor 에서 `update public.accounts set failed_logins = 0, locked_until = null where id = '아이디';`

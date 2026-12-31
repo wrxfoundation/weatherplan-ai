@@ -48,8 +48,12 @@ export function useStoreCatalog({ active = true, fresh = false, legacyImages } =
 // ── 관리 화면 (/store-admin) ────────────────────────────────────────────────
 export const STORE_ERRORS = {
   "login-required": "로그인이 끝났습니다. 다시 로그인해 주세요.",
-  "ops-only": "관제 계정으로 로그인해야 합니다.",
-  "owner-only": "고치기는 센터 관리자 계정(ops1 · ops2 · ops3)만 할 수 있습니다.",
+  "ops-only": "관제 계정이나 쇼핑몰 담당 계정으로 로그인해야 합니다.",
+  "owner-only": "고치기는 센터 관리자 계정(ops1 · ops2 · ops3)과 쇼핑몰 담당 계정만 할 수 있습니다.",
+  "account-suspended": "이 계정은 사용이 정지되었습니다. 센터 관리자에게 문의해 주세요.",
+  "account-removed": "이 계정은 더 쓸 수 없습니다. 센터 관리자에게 문의해 주세요.",
+  "password-changed": "비밀번호가 바뀌었습니다. 로그아웃한 뒤 새 비밀번호로 다시 로그인해 주세요.",
+  "password-temp": "임시 비밀번호로 로그인했습니다. 새 비밀번호를 정한 뒤에 쓸 수 있습니다.",
   "schema-missing": "상품 표가 아직 없습니다. Supabase SQL Editor 에서 products.sql 을 실행해 주세요.",
   "db-not-configured": "서버 저장이 켜져 있지 않습니다.",
   "not-found": "이 상품을 찾지 못했습니다. 목록을 새로 불러왔습니다.",

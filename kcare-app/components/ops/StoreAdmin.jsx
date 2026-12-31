@@ -6,6 +6,7 @@
 //  · 바뀐 칸만 보낸다(edits). 다른 관리자가 먼저 고쳤으면 서버가 거절하고, 새로 읽은 값 위에 내가 고친 칸만 다시 얹는다.
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import StoreManagers from "./StoreManagers";
 import { Btn, Confirm, Drawer, Empty, Field, Note, Panel, PanelHead, Pill } from "./ui";
 import ProductSheet, { GOODS_LOOK } from "../ProductSheet";
 import { Clay } from "../clay";
@@ -14,7 +15,8 @@ import { useAuth } from "../../lib/auth";
 import { COMPANY } from "../../lib/company";
 import { fmtWon } from "../../lib/config";
 import { SAFETY_SECTIONS } from "../../lib/safety";
-import { VIEW_ONLY_NOTE, stampOf } from "../../lib/ops-records";
+import { stampOf } from "../../lib/ops-records";
+import { SHOP_ROLE } from "../../lib/centers";
 import { EFFECT_MAX, IMAGE_MAX_CHARS, NAME_MAX, PRODUCT_FACTS, PRODUCT_LABEL, PRODUCT_STATUS, STORE_CATEGORY, checkProduct, shopItem } from "../../lib/store";
 import { STORE_ERRORS, shrinkPhoto, useStoreAdmin } from "../../lib/store-client";
 
@@ -52,7 +54,7 @@ function Thumb({ p, size = 56 }) {
 
 export default function StoreAdmin() {
   const auth = useAuth();
-  const { status, ready, canEdit, products, log, why, reload, send } = useStoreAdmin(auth.status === "loading" ? "wait" : auth.user?.household ? "user" : "guest");
+  const { status, ready, canEdit, products, log, why, reload, send } = useStoreAdmin(auth.status === "loading" ? "wait" : auth.user?.household || auth.user?.role === SHOP_ROLE ? "user" : "guest");
   const [openId, setOpenId] = useState(null); // 고치는 상품 번호 · NEW
   const [edits, setEdits] = useState({}); // 바뀐 칸만
   const [errors, setErrors] = useState({});
@@ -161,10 +163,10 @@ export default function StoreAdmin() {
           {status === "guest"
             ? auth.user
               ? `${STORE_ERRORS[why] || "로그인이 끝났습니다. 다시 로그인해 주세요."} 지금은 고객 화면에 나가는 상품만 보입니다.`
-              : "로그인하지 않은 시연 화면입니다 — 보기만 할 수 있습니다. 고치려면 센터 관리자 계정으로 로그인해 주세요."
+              : "로그인하지 않은 시연 화면입니다 — 보기만 할 수 있습니다. 고치려면 센터 관리자나 쇼핑몰 담당 계정으로 로그인해 주세요."
             : !ready
               ? "아직 고칠 수 없습니다. Supabase SQL Editor 에서 products.sql 을 한 번 실행하면 여기서 바로 고칠 수 있습니다. 그때까지 고객 화면은 아래 기본 상품으로 나갑니다."
-              : VIEW_ONLY_NOTE}
+              : "보기만 할 수 있습니다. 고치기는 센터 관리자와 쇼핑몰 담당 계정이 합니다."}
         </Note>
       )}
       {msg && !openId && (
@@ -225,6 +227,8 @@ export default function StoreAdmin() {
           저장하면 보호자 · 어르신 스토어, 컨시어지 제안, 안전진단, 결제 금액에 바로 반영됩니다. 배송비는 모두 무료로 나갑니다. 이미 끝난 주문과 이미 보낸 결제 부탁 · 제안은 그때 금액 그대로입니다.
         </p>
       </Panel>
+
+      <StoreManagers />
 
       {ready && (
         <Panel className="p-4 sm:p-5">
