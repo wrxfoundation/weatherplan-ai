@@ -55,7 +55,7 @@ There are more people, too. The population was 7,000 in 1961 and has grown about
 
 #cmp maw | Rainy season | Winter | Two seasons under the same bridge. By November the waterfalls are dry and the springs are shrinking[^5]
 
-== In numbers
+== By the numbers
 #bars Rain in a year[^1][^4][^10] | m
 # Cherrapunji, August 1860 to July 1861 | 26.47 | World record
 # Mawsynram, average (1974 to 2022) | 11.8

@@ -62,7 +62,7 @@ At night it is the other way around. The mountain slopes cool first, and cold ai
 
 #lab thunder | Worked out by taking the speed of sound as about 340 m (1,115 feet) per second. The thunder is imitated by the computer, and the picture is imaginary
 
-== In numbers
+== By the numbers
 #bars The densest lightning on Earth[^1] | flashes per square km a year
 # Lake Maracaibo, Venezuela | 232.52 | First
 # Near Kabare, DR Congo | 205.31

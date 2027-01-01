@@ -55,7 +55,7 @@ The hour of landfall was bad too. As a typhoon approaches, air pressure drops an
 
 #fig surge-stack | High tide, low pressure and wind raise the water together. The bands are not drawn to scale[^4]
 
-== In numbers
+== By the numbers
 #bars Strongest gusts brought by typhoons to Korea[^4] | m/s
 # Maemi, 2003 (Jeju and Gosan) | 60
 # Prapiroon, 2000 (Heuksando) | 58.3

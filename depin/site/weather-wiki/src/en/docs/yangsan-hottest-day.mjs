@@ -60,7 +60,7 @@ Then was the wind to blame in Yangsan too? The KMA's answer is close to "yes, bu
 
 #fig heat-lid | A lid, sunshine, dry ground and wind from over the mountains, all together in one basin[^5][^7]
 
-== In numbers
+== By the numbers
 #bars Highs in Yangsan over the five days[^5] | °C
 # July 29 | 40.3
 # July 30 | 40.3

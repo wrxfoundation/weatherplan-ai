@@ -52,7 +52,7 @@ On a clear, windless winter night the ground cools quickly as it gives off heat 
 
 When that happens it is the reverse of the usual state, in which it gets colder as you go up. It is colder near the ground and less cold above. This is called a temperature inversion. When the wind blows, the air above and below mixes and the inversion breaks up, so it makes sense that in a place like Yangpyeong the coldest days have no wind[^3]. [[vostok-1983|The lowest temperature in Antarctica]] also came on a day with a clear sky and little wind.
 
-== In numbers
+== By the numbers
 #bars Lows on January 16, 2001[^1] | °C below zero
 # Cheorwon | 29.2
 # Munsan | 26.8

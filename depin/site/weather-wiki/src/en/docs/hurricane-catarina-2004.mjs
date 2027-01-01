@@ -35,7 +35,7 @@ That night the US National Oceanic and Atmospheric Administration (NOAA) classif
 A name had to be found in a hurry too. Hurricanes have a list of names drawn up in advance, but of course the South Atlantic had no such thing. The weather center took the name of the state and called it **Catarina**[^2].
 
 === The night of a wedding
-On the night of the 27th the eye of the storm came ashore. Charlles Souza, who got married that day, still remembered twenty years later how the wind howled and how the bride's veil flew away[^4]. Others huddled with friends in a car in the middle of a highway[^4].
+On the night of the 27th the eye of the storm came ashore. Chales Sousa, who got married that day, still remembered twenty years later how the wind howled and how the bride's veil flew away[^4]. Others huddled with friends in a car in the middle of a highway[^4].
 
 In Torres about 3,000 roofs were stripped off, and nine out of every ten trees in the town came down[^2].
 

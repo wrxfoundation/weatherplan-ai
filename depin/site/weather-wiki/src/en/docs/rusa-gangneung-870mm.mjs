@@ -47,7 +47,7 @@ One study looked closely at the rain in Gangneung. Winds from the southeast and 
 
 The weather service at the time also pointed out that the hot, humid air Rusa had brought met cold air from the East Sea here[^8]. The same mountains make [[foehn|a hot, dry wind]] on some days and rain like this on others.
 
-== In numbers
+== By the numbers
 #bars Rain from typhoons, average for each side of the mountains[^1] | mm
 # Rusa, east side | 660 | 2002
 # Rusa, west side | 194.3

@@ -50,7 +50,7 @@ When it left Smolensk the main force numbered about 24,000. Many drowned or were
 
 It was the same city where the hail had fallen on them, a little more than five months before.
 
-== In numbers
+== By the numbers
 #bars Soldiers left in Napoleon's main force[^1] | men
 # June, at the border | 265000 |
 # August 25 | 160000 | More than 100,000 lost in two months
