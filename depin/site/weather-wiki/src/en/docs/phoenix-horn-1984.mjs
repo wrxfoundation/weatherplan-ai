@@ -60,5 +60,5 @@ The psychologist Craig Anderson explains that heat puts people in a bad mood, an
     'Association for Psychological Science: Does hot weather fuel road rage?',
     'Association for Psychological Science: Pitchers Bean More Batters in the Heat of the Summer (2011)',
   ],
-  stamp: '92232ac3200b140a',
+  stamp: 'd806c9588a627959',
 };

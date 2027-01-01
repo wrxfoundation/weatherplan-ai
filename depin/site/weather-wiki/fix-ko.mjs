@@ -19,7 +19,7 @@ export const FIX=[
  ['ball-lightning',`불덩이는 딱 한 번, '몇몇은 말하기를'이라는 꼬리표를 달고 나옵니다. 나머지는`,`불덩이는 본문에 딱 한 번, '몇몇은 말하기를'이라는 꼬리표를 달고 나옵니다. 뒤에 덧붙인 글에서는 목사와 여러 사람이 보았다는 말로 한 번 더 나오고요. 나머지는`,'1638년 소책자의 덧붙임(Addition): Master Lyde, with many persons … did see … a great ball of fire https://widecombe-in-the-moor.com/?p=722'],
  ['shout-avalanche','「뱅 애벌랜치 작전」','「뱅애벌랜치스 작전」(Operation Bangavalanches)','PowderGuide 원문의 이름'],
  ['min-min-light','불타 없어진 여관의 무덤에서','불타 없어진 여관 옆 묘지에서','Skeptoid 133 에 실린 1937년 글: burnt it to the ground … out of that graveyard'],
- ['phoenix-horn-1984','사고 11만 건','사고 118,489건','미국 심리과학회: 118,489 motor vehicle crashes(본문과 맞춤)'],
+ ['phoenix-horn-1984','|| 사고 11만 건 ||','|| 사고 118,489건 ||','미국 심리과학회: 118,489 motor vehicle crashes(본문과 맞춤)'],
  ['citicorp-1978','주인은 화를 내는 대신 노란 종이철을 달라고 했습니다.','주인은 화를 내는 대신 글을 쓰겠다고 했고, 누군가 노란 종이철을 건넸습니다.','뉴요커(1995): someone handed him a yellow pad https://people.duke.edu/~hpgavin/cee421/citicorp1.htm'],
  ['flying-ant-radar-2019','6월 초부터 9월 초까지 100일 가운데 96일은','6월 초부터 9월 초까지 많게는 96%의 날에','유로뉴스: as many as 96 per cent of days'],
  ['cyanometer-1789',`'산', '기구', '스위스'`,`'산', '관측 기구', '스위스'`,'다른 글에서 「기구」는 하늘을 나는 기구. 재는 도구는 「관측 기구」'],
@@ -54,9 +54,9 @@ let done=0,already=0,none=0;const bad=[];
 for(const [slug,a,b] of FIX){const f=DIR+slug+'.mjs';
  if(!fs.existsSync(f)){none++;continue}
  const s=fs.readFileSync(f,'utf8');
- // 이미 고친 글인지 먼저 본다. 「강조」처럼 지우기만 한 줄은 고친 글자가 원래 글자 안에 들어 있으니 원래 글자부터 센다
+ // 원래 글자가 남아 있으면 아직 안 고친 것이다. 고친 글자가 원래 글자를 품은 줄만 예외
  const n=s.split(a).length-1;
- if(s.includes(b)&&!(n&&a.includes(b))){already++;continue}
+ if(s.includes(b)&&(!n||b.includes(a))){already++;continue}
  if(n!==1){bad.push(`✗ ${slug}: 원래 글자가 ${n?n+'번 나옴':'없음'} 「${a.slice(0,40)}」`);continue}
  if(!dry)fs.writeFileSync(f,s.replace(a,()=>b));done++}
 if(bad.length)console.log(bad.join('\n'));
