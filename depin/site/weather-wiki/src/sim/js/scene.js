@@ -1,5 +1,6 @@
 // 화면: 하늘 · 땅 · 물 · 빛. 셈은 water.js 와 재해 파일(hz/)이 하고 여기서는 그리기만 한다
 import{T,C,pick,loadTex,loadArray,noiseTex,SKY,SKYU,STATE,MEANS,LAYERS,CRAG,fogOut}from'./mat.js';
+import{Post}from'./post.js';
 import{NX,NZ,DX,W,D,cx,cz,height,landH,rockAt,LAND,coast,QUAY,RX,RZ,LANDX,fbm,clamp,lerp,smooth,rng}from'./world.js';
 export{T,C,pick};
 // 해 그림자는 두 겹: 도시 전체를 덮는 성근 것과, 지금 보는 자리만 촘촘히 덮는 것. 둘째 빛은 밝기 없이 그림자만 준다
@@ -15,11 +16,11 @@ export{T,C,pick};
  #endif
  RE_Direct(directLight,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);
 `+a.slice(j+24)}
-// 하늘 그림마다: 밝기, 안개색, 안개 짙기(1/m), 해의 세기와 색, 노출
+// 하늘 그림마다: 밝기, 안개색, 안개 짙기(1/m), 해의 세기와 색, 노출, 산허리 구름의 짙기와 밝기
 const SKIES={
- clear:{e:1.5,h:[.52,.76,1.12],d:1/12500,s:7.4,c:[1,.89,.72],x:.94},fair:{e:1.25,h:[.56,.7,.86],d:1/7800,s:4.6,c:[1,.92,.8],x:1},hot:{e:1.45,h:[1,.95,.82],d:1/4200,s:7.8,c:[1,.86,.64],x:.84},
- over:{e:.95,h:[.42,.46,.5],d:1/3000,s:.7,c:[.9,.95,1],x:1.15},storm:{e:.95,h:[.34,.375,.405],d:1/2600,s:.3,c:[.85,.93,1],x:1.7},fog:{e:1.1,h:[.6,.62,.64],d:1/420,s:.45,c:[1,.98,.94],x:1.02},
- snow:{e:.95,h:[.55,.58,.62],d:1/1150,s:.55,c:[.94,.97,1],x:1},cell:{e:1,h:[.3,.35,.355],d:1/2300,s:.7,c:[.9,.96,.9],x:1.2},smoke:{e:.75,h:[.5,.3,.15],d:1/1050,s:1.1,c:[1,.55,.28],x:1.05},dust:{e:.95,h:[.72,.52,.25],d:1/560,s:.9,c:[1,.8,.5],x:.95},night:{e:.05,h:[.022,.034,.062],d:1/5200,s:.42,c:[.62,.76,1],x:2.6}};
+ clear:{e:1.5,h:[.52,.76,1.12],d:1/12500,s:7.4,c:[1,.89,.72],x:.94,m:0},fair:{e:1.25,h:[.56,.7,.86],d:1/7800,s:4.6,c:[1,.92,.8],x:1,m:0},hot:{e:1.45,h:[1,.95,.82],d:1/4200,s:7.8,c:[1,.86,.64],x:.84,m:0},
+ over:{e:.95,h:[.42,.46,.5],d:1/3000,s:.7,c:[.9,.95,1],x:1.15,m:.45},storm:{e:.95,h:[.34,.375,.405],d:1/2600,s:.3,c:[.85,.93,1],x:1.7,m:.7},fog:{e:1.1,h:[.6,.62,.64],d:1/420,s:.45,c:[1,.98,.94],x:1.02,m:0},
+ snow:{e:.95,h:[.55,.58,.62],d:1/1150,s:.55,c:[.94,.97,1],x:1,m:.22},cell:{e:1,h:[.3,.35,.355],d:1/2300,s:.7,c:[.9,.96,.9],x:1.2,m:.55,w:.6},smoke:{e:.75,h:[.5,.3,.15],d:1/1050,s:1.1,c:[1,.55,.28],x:1.05,m:.28},dust:{e:.95,h:[.72,.52,.25],d:1/560,s:.9,c:[1,.8,.5],x:.95,m:0},night:{e:.05,h:[.022,.034,.062],d:1/5200,s:.42,c:[.62,.76,1],x:2.6,m:0}};
 // 자연 땅의 갈래: 모래 · 숲
 function nature(x,z,h){const a=fbm(x/46+3,z/46,3),b=fbm(x/13,z/13,2),d=coast(x)-z;let sand=0;if(h<0)sand=1;else if(d<48&&d>-10&&x>-404&&x<QUAY.x0-4&&h<4)sand=1-smooth(26,42,d+(b-.5)*12);return[sand,h<1?0:smooth(1,7,Math.max(landH(x,z),(-z-290)*.09)+(a-.5)*5)*smooth(1.5,6,h),0]}
 // 산의 기울기 · 바위 · 하늘이 트인 정도를 담은 그림 두 장(가까운 산 · 둘레 산)
@@ -78,14 +79,14 @@ export class View{
   this.scene=new T.Scene();this.cam=new T.PerspectiveCamera(36,1,2,14000);
   this.ctl=new T.OrbitControls(this.cam,canvas);Object.assign(this.ctl,{enableDamping:true,dampingFactor:.08,maxPolarAngle:1.52,minPolarAngle:.2,minDistance:26,maxDistance:1700,screenSpacePanning:false,zoomSpeed:.8});
   const u=v=>({value:v});this.U={time:u(0),ft:u(0),wind:u(new T.Vector2()),ws:u(0),night:u(0),lamp:u(0),noise:u(noiseTex()),signs:u(grey()),shopIn:u(grey()),glow:u(grey(0)),depthView:u(0),wave:u(.25),sea:u(0),wet:u(0),snow:u(0),dry:u(0),ice:u(0),leaf:u(v3([1,1,1])),amb:u(v3([.6,.65,.7])),
-   skyA:u(null),skyB:u(null),skyMix:u(0),skyAz:u(0),skyTA:u(v3([1,1,1])),skyTB:u(v3([1,1,1])),hazeC:u(v3([.6,.7,.9])),hazeP:u(new T.Vector2(1/6000,.0016)),sunV:u(v3([-520,760,430]).normalize()),sunC:u(v3([4,4,4])),flash:u(0)};
+   skyA:u(null),skyB:u(null),skyMix:u(0),skyAz:u(0),skyTA:u(v3([1,1,1])),skyTB:u(v3([1,1,1])),hazeC:u(v3([.6,.7,.9])),hazeP:u(new T.Vector2(1/6000,.0016)),sunV:u(v3([-520,760,430]).normalize()),sunC:u(v3([4,4,4])),flash:u(0),mist:u(0)};
   this.sun=new T.DirectionalLight(0xffffff,3);this.sun.position.set(-520,760,430);this.sun.castShadow=true;const s=this.sun.shadow;s.mapSize.set(opt.shadow,opt.shadow);Object.assign(s.camera,{left:-640,right:640,top:540,bottom:-540,near:100,far:2600});s.bias=-.0005;s.normalBias=.9;s.radius=1.5;s.autoUpdate=false;this.scene.add(this.sun,this.sun.target);
   const n=this.sun2=new T.DirectionalLight(0,0);n.castShadow=true;n.shadow.mapSize.set(opt.near,opt.near);Object.assign(n.shadow.camera,{near:100,far:2600});n.shadow.bias=-.0004;n.shadow.autoUpdate=false;this.scene.add(n,n.target);this.fit=[0,0,0];
   // 하늘 그림의 해(왼쪽에서 0.595)가 빛의 방향과 맞도록 돌린다
   this.U.skyAz.value=.595-(Math.atan2(-520,-430)/6.28318+.5);this.P={haze:1,dim:1,sun:1};this.night=0;this.tex={}}
  async init(base,lots,bed,say){this.base=base;const s=this.opt.tex,hi=this.opt.aniso;const raw=t=>{t.colorSpace=T.NoColorSpace;t.anisotropy=hi},L=(n,f=raw)=>loadTex(base+n,f),z=(kb,p)=>p.then(r=>(say?.(kb),r));
   const[d,n,rk,td,tn,pf,fr]=await Promise.all([z(607,loadArray(base+'tex-d.webp',1,s)),z(850,loadArray(base+'tex-n.webp',0,s)),z(1546,loadArray(base+'rock.webp',0,s*2,8)),z(1266,L('tree-d.webp')),z(349,L('tree-n.webp')),z(91,L('puff.webp')),z(74,L('fire.webp')),z(36,this.getSky('clear'))]);
-  this.T={d,n,r:rk};this.trees={d:td,n:tn};this.fxT={puff:pf,fire:fr};this.cur=this.nxt='clear';this.k=1;this.makeSky();this.makeTerrain(lots,bed);this.makeWater();this.makePost();this.sky('clear',0)}
+  this.T={d,n,r:rk};this.trees={d:td,n:tn};this.fxT={puff:pf,fire:fr};this.cur=this.nxt='clear';this.k=1;this.makeSky();this.makeTerrain(lots,bed);this.makeWater();this.comp=new Post(this);this.sky('clear',0)}
  async getSky(n){if(this.tex[n]?.image)return this.tex[n];return this.tex[n]=await loadTex(this.base+`sky-${n}.webp`,t=>{t.colorSpace=T.NoColorSpace;t.wrapS=T.RepeatWrapping;t.wrapT=T.ClampToEdgeWrapping;t.generateMipmaps=false;t.minFilter=T.LinearFilter})}
  makeSky(){const mk=env=>new T.ShaderMaterial({side:T.BackSide,depthWrite:false,depthTest:false,uniforms:pick(this.U,SKYU),vertexShader:env?'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}':'varying vec3 d;void main(){d=position;vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.);gl_Position=p.xyww;}',
    fragmentShader:`varying vec3 d;${SKY}void main(){vec3 n=normalize(d);${env?'vec3 c=n.y>0.?min(skyCol(n),vec3(4.)):hazeC*mix(vec3(1.),vec3(.4,.35,.28)+sunC*.03,smoothstep(0.,-.25,n.y));':'vec3 c=min(skyCol(n),vec3(14.));'}gl_FragColor=vec4(c,1.);}`});
@@ -93,10 +94,10 @@ export class View{
  // 하늘을 바꾼다. sec 초에 걸쳐 서서히. 밤에는 맑은 하늘이 별 하늘로 바뀐다
  sky(name,sec=4){if(sec&&(this.want??this.nxt)===name)return;this.want=name;const go=()=>{if(this.want!==name)return;if(sec){if(this.k>=1)this.cur=this.nxt;this.nxt=name;this.k=0;this.ks=1/sec}else{this.cur=this.nxt=name;this.k=1}this.light(1)};
   const need=[name,...(this.night?['night']:[])].filter(n=>!this.tex[n]?.image);need.length?Promise.all(need.map(n=>this.getSky(n))).then(go):go()}
- res(n){const q=SKIES[n];if(!this.night)return{t:n,e:q.e,h:q.h,d:q.d,s:q.s,c:q.c,x:q.x};if(['clear','fair','hot'].includes(n))return{...SKIES.night,t:'night'};const l=.05;return{t:n,e:q.e*l,h:q.h.map((v,i)=>v*l*[.8,.95,1.25][i]),d:q.d,s:.12,c:[.62,.76,1],x:2.7}}
+ res(n){const q=SKIES[n];if(!this.night)return{t:n,e:q.e,h:q.h,d:q.d,s:q.s,c:q.c,x:q.x,m:q.m,w:q.w};if(['clear','fair','hot'].includes(n))return{...SKIES.night,t:'night'};const l=.05;return{t:n,e:q.e*l,h:q.h.map((v,i)=>v*l*[.8,.95,1.25][i]),d:q.d,s:.12,c:[.62,.76,1],x:2.7,m:q.m,w:q.w}}
  light(force){const a=this.res(this.cur),b=this.res(this.nxt),k=smooth(0,1,this.k),U=this.U,P=this.P,m=(p,q)=>lerp(p,q,k);if(!this.tex[a.t]?.image||!this.tex[b.t]?.image)return;U.skyA.value=this.tex[a.t];U.skyB.value=this.tex[b.t];U.skyMix.value=k;
   U.skyTA.value.setScalar(a.e*P.dim);U.skyTB.value.setScalar(b.e*P.dim);U.hazeC.value.set(m(a.h[0],b.h[0]),m(a.h[1],b.h[1]),m(a.h[2],b.h[2])).multiplyScalar(P.dim);U.hazeP.value.set(m(a.d,b.d)*P.haze,.0016);const si=m(a.s,b.s)*P.sun*P.dim;
-  this.sun.color.setRGB(m(a.c[0],b.c[0]),m(a.c[1],b.c[1]),m(a.c[2],b.c[2]));this.sun.intensity=si;U.sunC.value.set(this.sun.color.r,this.sun.color.g,this.sun.color.b).multiplyScalar(si);U.night.value=this.night;U.lamp.value=Math.max(this.night,smooth(1.12,1.5,m(a.x,b.x))*.24);this.exp=m(a.x,b.x);if(this.comp)this.comp.uniforms.ex.value=this.exp;
+  this.sun.color.setRGB(m(a.c[0],b.c[0]),m(a.c[1],b.c[1]),m(a.c[2],b.c[2]));this.sun.intensity=si;U.sunC.value.set(this.sun.color.r,this.sun.color.g,this.sun.color.b).multiplyScalar(si);U.night.value=this.night;U.lamp.value=Math.max(this.night,smooth(1.12,1.5,m(a.x,b.x))*.24);U.mist.value=m(a.m,b.m);this.mistL=m(a.w||.92,b.w||.92);this.exp=m(a.x,b.x);if(this.comp)this.comp.uniforms.ex.value=this.exp;
   const h=U.hazeC.value,e=m(a.e,b.e)*P.dim;U.amb.value.set(lerp(h.x,.52*e,.5),lerp(h.y,.58*e,.5),lerp(h.z,.68*e,.5));const key=k+P.dim*3+(this.night?9:0)+this.nxt.length*20+P.sun;if(force||Math.abs(key-(this.ek??-1))>.45||(this.ek!==key&&this.et>1.5)){this.ek=key;this.et=0;const o=this.env;this.env=this.pm.fromScene(this.envS,0,1,100);this.scene.environment=this.env.texture;o?.dispose()}}
  // 하늘빛 지도는 굽는 값이 비싸서 크게 바뀌었을 때나 1.5초에 한 번만 새로 굽는다
  skyStep(dt){this.et=(this.et||0)+dt;if(this.k<1){this.k=Math.min(1,this.k+dt*this.ks);if(this.k>=1)this.cur=this.nxt;this.light()}else if(this.dirty){this.dirty=0;this.light()}}
@@ -169,26 +170,8 @@ export class View{
  mark(ch,f){const d=this.stain.image.data;for(let k=0;k<NX*NZ;k++)d[k*4+ch]=f(k);this.stain.needsUpdate=true}
  pushStain(w,on=1){this.mark(0,k=>on&&w.land[k]&&w.max[k]>.12?Math.min(255,40+w.max[k]*60):0)}
  lift(f){const d=this.disp.image.data;for(let k=0;k<NX*NZ;k++)d[k*4]=f?f(k):0;this.disp.needsUpdate=true}
- makePost(){this.rt=new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:this.opt.msaa});this.rt.depthTexture=new T.DepthTexture(4,4,T.UnsignedIntType);this.ao=[0,1].map(()=>new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,depthBuffer:false,minFilter:T.NearestFilter,magFilter:T.NearestFilter}));const q=()=>new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,depthBuffer:false});this.b=[q(),q(),q(),q()];const v='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',mk=(f,un)=>new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:un,vertexShader:v,fragmentShader:'precision highp float;varying vec2 u;'+f});
-  this.mDn=mk('uniform sampler2D c;uniform vec2 px;uniform float th;void main(){vec3 s=vec3(0.);for(int i=0;i<4;i++){vec2 o=vec2(i<2?-1.:1.,i==0||i==2?-1.:1.);vec3 k=clamp(texture2D(c,u+o*px).rgb,vec3(0.),vec3(24.));float l=max(k.r,max(k.g,k.b));s+=k*max(0.,l-th)/max(l,1e-3);}gl_FragColor=vec4(s*.25,1.);}',{c:{value:null},px:{value:new T.Vector2()},th:{value:1.1}});
-  this.mBl=mk('uniform sampler2D c;uniform vec2 px;void main(){vec3 s=texture2D(c,u).rgb*.227;s+=(texture2D(c,u+px*1.385).rgb+texture2D(c,u-px*1.385).rgb)*.316;s+=(texture2D(c,u+px*3.231).rgb+texture2D(c,u-px*3.231).rgb)*.0702;gl_FragColor=vec4(s,1.);}',{c:{value:null},px:{value:new T.Vector2()}});
-  // 구석과 처마 밑, 벽과 땅이 만나는 곳에 고이는 그늘. 깊이 그림에서 셈해 반 크기로 그린 뒤 깊이가 비슷한 이웃끼리만 섞는다
-  const Z='uniform sampler2D dp;uniform vec4 pj;float lz(vec2 q){float d=textureLod(dp,q,0.).r;return 28000./(14000.-13998.*d);}vec3 at(vec2 q){float z=lz(q);return vec3((q*2.-1.+pj.zw)*pj.xy*z,-z);}';this.proj=new T.Vector4();
-  this.mAo=mk(Z+`uniform vec2 px;void main(){vec3 P=at(u);if(P.z<-2600.){gl_FragColor=vec4(1.,-P.z,0.,1.);return;}vec3 l=P-at(u-vec2(px.x,0.)),r=at(u+vec2(px.x,0.))-P,b=P-at(u-vec2(0.,px.y)),t=at(u+vec2(0.,px.y))-P;vec3 N=normalize(cross(abs(l.z)<abs(r.z)?l:r,abs(b.z)<abs(t.z)?b:t));
-   float R=clamp(-P.z*.035,1.6,13.),rs=min(R/(-P.z)/pj.y*.5,.16),ph=6.2832*fract(52.9829*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715)))),o=0.;vec2 as=vec2(px.y>0.?px.x/px.y:1.,1.);
-   for(int i=0;i<12;i++){float a=(float(i)+.5)/12.,g=ph+a*31.4;vec3 v=at(u+vec2(cos(g),sin(g))*as*rs*a)-P;float vv=dot(v,v),vn=dot(v,N)-(.02+.0016*-P.z);float f=max(1.-vv/(R*R),0.);o+=f*f*max(vn,0.)/(sqrt(vv)+.02);}
-   gl_FragColor=vec4(clamp(1.-o*2.3/12.,0.,1.),-P.z,0.,1.);}`,{dp:{value:this.rt.depthTexture},pj:{value:this.proj},px:{value:new T.Vector2()},c:{value:null}});
-  this.mAb=mk('uniform sampler2D c;uniform vec2 px;void main(){vec2 m=texture2D(c,u).rg;float s=0.,w=0.;for(int y=-2;y<2;y++)for(int x=-2;x<2;x++){vec2 k=texture2D(c,u+(vec2(x,y)+.5)*px).rg;float g=max(0.,1.-abs(k.y-m.y)/(m.y*.03+.3));s+=k.x*g;w+=g;}gl_FragColor=vec4(w>0.?s/w:m.x,m.y,0.,1.);}',{c:{value:null},px:{value:new T.Vector2()}});
-  this.comp=mk(Z+`uniform sampler2D ao;uniform vec2 apx,hazeP;uniform float aoK;
-   float shade(vec2 q){float z=lz(q),s=0.,w=0.;vec2 g=q/apx-.5,f=fract(g);g=(floor(g)+.5)*apx;for(int i=0;i<4;i++){vec2 o=vec2(i&1,i>>1);vec2 k=texture2D(ao,g+o*apx).rg;float v=(mix(1.-f.x,f.x,o.x)*mix(1.-f.y,f.y,o.y)+.01)*max(.002,1.-abs(k.y-z)/(z*.03+.3));s+=k.x*v;w+=v;}return mix(1.,s/w,exp(-pow(z*hazeP.x,1.35)));}
-   uniform sampler2D c,b1,b2,noise;uniform float ex,time,heat,sat;uniform vec3 grade;vec3 aces(vec3 x){mat3 A=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777),B=mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602);x=A*x;x=(x*(x+.0245786)-.000090537)/(x*(.983729*x+.432951)+.238081);return clamp(B*x,0.,1.);}
-   void main(){vec2 q=u;if(heat>.01){float n=texture2D(noise,vec2(u.x*5.,u.y*9.-time*.22)).g-.5,m=texture2D(noise,vec2(u.x*11.+3.,u.y*17.-time*.4)).r-.5;q+=vec2(n+m*.5,m)*.0032*heat*smoothstep(.25,.75,u.y);}
-   vec4 s0=max(texture2D(c,q),0.);if(aoK>0.){float k=1.-shade(q);k*=min(s0.a,1.)*aoK*mix(1.,.62,smoothstep(.25,1.6,max(s0.r,max(s0.g,s0.b))*ex));s0.rgb*=mix(vec3(1.),vec3(.0,.02,.05),k);}vec3 s=s0.rgb+texture2D(b1,q).rgb*.3+texture2D(b2,q).rgb*.35;s*=ex*1.45;vec2 v=u-.5;s*=1.-dot(v,v)*.24;s=aces(s*grade);float L=dot(s,vec3(.3,.59,.11));s=max(mix(vec3(L),s,sat),0.);s=min(pow(s,vec3(1./2.2)),1.);s=mix(s,s*s*(3.-2.*s),.24);s+=(texture2D(noise,gl_FragCoord.xy/256.+fract(time*7.3)).a-.5)*.018;gl_FragColor=vec4(s,1.);}`,{c:{value:this.rt.texture},b1:{value:this.b[0].texture},b2:{value:this.b[2].texture},ex:{value:1},dp:{value:this.rt.depthTexture},pj:{value:this.proj},ao:{value:this.ao[1].texture},apx:{value:new T.Vector2()},aoK:{value:this.opt.ao?1:0},heat:{value:0},sat:{value:1.12},grade:{value:v3([1,1,1])},...pick(this.U,['noise','time','hazeP'])});
-  this.ps=new T.Scene();this.qm=new T.Mesh(new T.PlaneGeometry(2,2),this.comp);this.qm.frustumCulled=false;this.ps.add(this.qm);this.pc=new T.OrthographicCamera(-1,1,1,-1,0,1)}
- size(w,h){const p=Math.min(devicePixelRatio||1,this.opt.dpr);this.r.setPixelRatio(p);this.r.setSize(w,h,false);const a=Math.round(w*p),b=Math.round(h*p);this.rt.setSize(a,b);this.ao.forEach(r=>r.setSize(Math.max(2,a>>1),Math.max(2,b>>1)));this.comp.uniforms.apx.value.set(1/(a>>1),1/(b>>1));this.b.forEach((r,i)=>r.setSize(Math.max(2,a>>(i<2?2:4)),Math.max(2,b>>(i<2?2:4))));this.cam.aspect=w/h;this.cam.fov=w/h<.8?48:36;this.cam.updateProjectionMatrix()}
- pass(m,src,dst,x,y){m.uniforms.c.value=src.texture;m.uniforms.px?.value.set(x,y);this.qm.material=m;this.r.setRenderTarget(dst);this.r.render(this.ps,this.pc)}
- render(){const r=this.r,[a,b,c,d]=this.b;this.aim();r.setRenderTarget(this.rt);r.render(this.scene,this.cam);const w=this.rt.width,h=this.rt.height;if(this.opt.ao){const e=this.cam.projectionMatrix.elements;this.proj.set(1/e[0],1/e[5],e[8],e[9]);this.pass(this.mAo,this.rt,this.ao[0],1/w,1/h);this.pass(this.mAb,this.ao[0],this.ao[1],2/w,2/h)}this.mDn.uniforms.th.value=1.15/(this.exp||1);this.pass(this.mDn,this.rt,a,1/w,1/h);this.pass(this.mBl,a,b,1/a.width,0);this.pass(this.mBl,b,a,0,1/a.height);this.mDn.uniforms.th.value=0;this.pass(this.mDn,a,c,1/a.width,1/a.height);for(let i=0;i<2;i++){this.pass(this.mBl,c,d,(1+i)/c.width,0);this.pass(this.mBl,d,c,0,(1+i)/c.height)}
-  this.qm.material=this.comp;r.setRenderTarget(null);r.render(this.ps,this.pc)}
+ size(w,h){const p=Math.min(devicePixelRatio||1,this.opt.dpr);this.r.setPixelRatio(p);this.r.setSize(w,h,false);this.comp.size(w,h);this.cam.aspect=w/h;this.cam.fov=w/h<.8?48:36;this.cam.updateProjectionMatrix()}
+ render(dt){this.aim();this.comp.render(dt)}
  // 도시가 바뀌면 둘 다 다시 굽는다. 움직이는 동안에는 먼 그림자를 세 번에 한 번만 굽는다
  shadows(moving){this.fn=(this.fn||0)+1;if(!moving||this.fn%3===0)this.sun.shadow.needsUpdate=true;this.sun2.shadow.needsUpdate=true;this.r.shadowMap.needsUpdate=true}
  // 촘촘한 그림자를 지금 보는 자리에 맞춘다. 자리와 크기를 칸으로 끊어서, 칸이 바뀔 때만 다시 굽는다
