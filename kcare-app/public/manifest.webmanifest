@@ -72,6 +72,19 @@
           "type": "image/png"
         }
       ]
+    },
+    {
+      "name": "로그아웃",
+      "short_name": "로그아웃",
+      "description": "이 기기에서 로그아웃합니다 (한 번 더 묻습니다)",
+      "url": "/logout",
+      "icons": [
+        {
+          "src": "/icons/shortcut-logout-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }

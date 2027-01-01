@@ -7,4 +7,8 @@
         <intent android:action='android.intent.action.MAIN' android:targetPackage='com.kcarelife.app' android:targetClass='com.kcarelife.app.LauncherActivity' android:data='https://kcarelife.com/elder' />
         <categories android:name='android.intent.category.LAUNCHER' />
     </shortcut>
+    <shortcut android:shortcutId='shortcut2' android:enabled='true' android:icon='@drawable/shortcut_2' android:shortcutShortLabel='@string/shortcut_short_name_2' android:shortcutLongLabel='@string/shortcut_name_2'>
+        <intent android:action='android.intent.action.MAIN' android:targetPackage='com.kcarelife.app' android:targetClass='com.kcarelife.app.LauncherActivity' android:data='https://kcarelife.com/logout?app=android&amp;hc=1' />
+        <categories android:name='android.intent.category.LAUNCHER' />
+    </shortcut>
 </shortcuts>

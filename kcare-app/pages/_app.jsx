@@ -13,7 +13,7 @@ const INDEXABLE = new Set(["/", "/consult"]);
 
 // 임시 비밀번호(관제 발급)로 로그인한 사람 — 새 비밀번호를 정할 때까지 내 정보 관리로 보낸다 (2026-11-18).
 // 서버도 그때까지 기록을 주지 않는다 (lib/members.js memberStillValid). 로그인 · 가입 · 공개 문서 화면은 그대로 둔다
-const FREE = /^\/(account|login(\/.*)?|join|partner\/(login|join)|ops\/(login|join)|terms|refund|privacy|location|delete-account|consult)?$/;
+const FREE = /^\/(account|logout|login(\/.*)?|join|partner\/(login|join)|ops\/(login|join)|terms|refund|privacy|location|delete-account|consult)?$/;
 function MustChangeGate({ router }) {
   const { user } = useAuth();
   const must = !!user?.mustChange;

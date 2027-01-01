@@ -34,6 +34,12 @@
       "shortName": "즉시방문",
       "url": "https://kcarelife.com/elder",
       "chosenIconUrl": "https://kcarelife.com/icons/icon-192.png"
+    },
+    {
+      "name": "로그아웃",
+      "shortName": "로그아웃",
+      "url": "https://kcarelife.com/logout",
+      "chosenIconUrl": "https://kcarelife.com/icons/shortcut-logout-192.png"
     }
   ],
   "generatorApp": "bubblewrap-core",

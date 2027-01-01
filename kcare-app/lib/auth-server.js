@@ -86,6 +86,8 @@ export const PUBLIC_PATHS = [
   /^\/api\/health\/(link|ingest)$/,
   /^\/onboarding$/,
   /^\/login(\/|$)/,
+  // 2027-01-01 로그아웃 화면 — 로그인하지 않은 채 열어도 로그인 화면으로 튕기지 않게 (튕기면 로그인한 뒤 다시 로그아웃 화면이 뜬다)
+  /^\/logout$/,
   /^\/join(\/|$)/,
   /^\/partner\/(join|login)$/,
   /^\/ops\/(join|login)$/,

@@ -1782,7 +1782,10 @@ export function AppStateProvider({ children }) {
   const auth = useAuth();
   // 저장소를 읽는 동안의 빈 화면 색 — 어르신 화면은 밝은 바탕 · 밝은 스플래시라 같은 색으로 (남색이 번쩍이지 않게).
   // 보호자 화면은 남색 스플래시(components/Splash.jsx)로 이어지므로 남색 그대로 둔다.
-  const lightShell = /^\/elder(\/|$)/.test(useRouter().pathname);
+  const { pathname } = useRouter();
+  const lightShell = /^\/(elder|logout)(\/|$)/.test(pathname);
+  // 로그아웃 화면 — 정지 · 비밀번호 안내나 '담당 가족 없음'이 덮지 않게 한다. 어떤 상태의 계정이든 나갈 수 있어야 한다 (2027-01-01)
+  const leaving = pathname === "/logout";
   // 관제 · 컨시어지는 한 센터의 여러 가족을 맡는다 — 지금 보는 가족은 직원이 고른 것 (2026-11-12 · lib/family-select.js).
   // 고르기 전에는 서버가 정한다: 관제는 첫 가족, 컨시어지는 담당 가족 중 첫 번째 (하나도 없으면 '담당 가족 없음' 화면)
   const centerStaff = !!auth.user?.center && (auth.user?.role === "ops" || auth.user?.role === "concierge");
@@ -2186,12 +2189,12 @@ export function AppStateProvider({ children }) {
   return (
     <Ctx.Provider value={{ state, dispatch }}>
       <SyncCtx.Provider value={syncValue}>
-        {ready && sync.error === "no-family" ? (
+        {ready && sync.error === "no-family" && !leaving ? (
           <NoFamily />
         ) : ready ? (
           <>
             {children}
-            <SyncNotice sync={syncValue} />
+            {!leaving && <SyncNotice sync={syncValue} />}
           </>
         ) : (
           <div className={lightShell ? "min-h-screen bg-[#F8F7F4]" : "min-h-screen bg-nav"} />

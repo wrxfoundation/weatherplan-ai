@@ -260,6 +260,13 @@ export default function MyPage() {
           <Line name="chevR" size={22} style={{ color: TONE.beige.fg }} />
         </Link>
 
+        {/* 로그아웃 — 전에는 멤버십 화면 안에만 있어 찾기 어려웠다 (2027-01-01 요청). 모든 역할이 같이 쓰는 화면에서 한 번 묻는다 */}
+        {auth.user && (
+          <Link href="/logout?back=/family/my" className="ds-press ds-btn3d ds-r flex min-h-[58px] items-center justify-center rounded-[18px] bg-white text-[17px]" style={{ "--d": "140ms", boxShadow: "0 4px 0 #E3DED3", color: "#1B2340" }}>
+            로그아웃
+          </Link>
+        )}
+
         {editOpen && (
           <EditProfileSheet
             me={me}

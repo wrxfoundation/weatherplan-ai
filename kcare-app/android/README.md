@@ -10,9 +10,9 @@
 | 여는 주소 | `https://kcarelife.com/start?app=android&hc=1` (`app=android` = 앱으로 열림 · `hc=1` = 밴드 연결을 할 줄 아는 앱 · `lib/app-mode.js`) |
 | 대상 / 최소 API | 36 (Android 16) / **26 (Android 8.0)** — 1.0.0 은 24. 헬스 커넥트 라이브러리가 26 을 요구한다 |
 | 권한 | 헬스 커넥트 읽기 4종(걸음 · 수면 · 심박 · 산소포화도) + 백그라운드 읽기 · 인터넷. 광고 ID · 알림 · 위치 · 구글 결제는 없음 |
-| 아이콘 길게 누르기 | SOS 도움 요청(`/elder?sos=1`) · 지금 와 주세요(`/elder`) — 웹 매니페스트의 바로가기 |
+| 아이콘 길게 누르기 | SOS 도움 요청(`/elder?sos=1`) · 지금 와 주세요(`/elder`) · **로그아웃**(`/logout` — 1.1.0 부터). `app/build.gradle` 의 `shortcuts` 가 원본이고, 빌드할 때 `res/xml/shortcuts.xml` 이 만들어진다. **앱에 들어 있는 메뉴라 웹 배포로는 바뀌지 않는다 — 새 버전을 올려야 한다** |
 | 1.0.0 (버전 코드 1) | 2026-11-30 만듦 · 2026-12-18 출시 |
-| 1.1.0 (버전 코드 2) | 2026-12-22 — 밴드 연결(헬스 커넥트). **아직 올리지 않았다** — 시험 · 처리방침 · 건강 앱 선언이 먼저다 (`../docs/HEALTH-CONNECT.md` 7장) |
+| 1.1.0 (버전 코드 2) | 2026-12-22 — 밴드 연결(헬스 커넥트) · 2027-01-01 아이콘 메뉴에 로그아웃. **아직 올리지 않았다** — 시험 · 처리방침 · 건강 앱 선언이 먼저다 (`../docs/HEALTH-CONNECT.md` 7장) |
 
 **`hctest/` 는 별도 앱이다** — 헬스 커넥트 연동 시험 앱(`com.kcarelife.hctest`, 2026-12-21). 스토어에 올리지 않고, 운영 앱 빌드(`:app`)에는 영향이 없다 (`hctest/README.md`).
 그 앱만 코틀린을 써서 맨 위 `build.gradle` 에 코틀린 플러그인 · `mavenCentral()` 이 들어갔다.
@@ -30,7 +30,7 @@
 ```bash
 ./gradlew :app:testDebugUnitTest :app:assembleDebug   # 시험용 'K-CARE 시험' (com.kcarelife.app.test) — 스토어 앱과 같이 깔린다
 ```
-시험용 앱은 앱-도메인 연결이 없어 주소창이 보인다 (정상). 단추를 누를 서버는 운영 사이트다 — 웹 배포와 `supabase/health.sql` 이 먼저다.
+시험용 앱은 앱-도메인 연결이 없어 주소창이 보인다 (정상). 아이콘 메뉴 파일도 따로다(`src/debug/res/xml/shortcuts.xml` — 시험용 앱을 연다 · 2027-01-01). 단추를 누를 서버는 운영 사이트다 — 웹 배포와 `supabase/health.sql` 이 먼저다.
 
 ## 서명 키
 

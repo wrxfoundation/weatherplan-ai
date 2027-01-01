@@ -41,7 +41,9 @@ def twaManifest = [
     // - short_name: Shorter string used if |name| is too long.
     // - url: Absolute path of the URL to launch the app with (e.g '/create').
     // - icon: Name of the resource in the drawable folder to use as an icon.
-    shortcuts: [[name:'SOS 도움 요청', short_name:'SOS', url:'https://kcarelife.com/elder?sos=1', icon:'shortcut_0'],[name:'지금 와 주세요', short_name:'즉시방문', url:'https://kcarelife.com/elder', icon:'shortcut_1']],
+    shortcuts: [[name:'SOS 도움 요청', short_name:'SOS', url:'https://kcarelife.com/elder?sos=1', icon:'shortcut_0'],[name:'지금 와 주세요', short_name:'즉시방문', url:'https://kcarelife.com/elder', icon:'shortcut_1'],
+        // 로그아웃 (2027-01-01) — app · hc 표시를 붙인다. 이 메뉴로 로그아웃한 창에서 다시 로그인해도 '밴드 연결'이 보이게 (웹 lib/app-mode.js)
+        [name:'로그아웃', short_name:'로그아웃', url:'https://kcarelife.com/logout?app=android&hc=1', icon:'shortcut_2']],
     // The duration of fade out animation in milliseconds to be played when removing splash screen.
     splashScreenFadeOutDuration: 300,
     generatorApp: 'bubblewrap-core', // Application that generated the Android Project
@@ -159,7 +161,7 @@ android {
         // 시험용 — 스토어 앱과 패키지가 달라 같은 폰에 같이 깔린다. 웹은 hc=test 로 이 앱의 연결 화면을 연다
         debug {
             applicationIdSuffix '.test'
-            versionNameSuffix '-시험2'
+            versionNameSuffix '-시험3'
             resValue "string", "appName", "K-CARE 시험"
             resValue "string", "launcherName", "K-CARE 시험"
             resValue "string", "launchUrl", "https://" + twaManifest.hostName + "/start?app=android&hc=test"
@@ -187,7 +189,10 @@ task generateShorcutsFile {
         assert s.icon != null, 'Missing `url` in shortcut #' + i
     }
 
-    def shortcutsFile = new File("$projectDir/src/main/res/xml", "shortcuts.xml")
+    // 시험용 앱(debug)은 패키지가 달라 메뉴 파일도 따로 만든다 — 하나로 쓰면 시험용 앱의 메뉴가 스토어 앱을 연다 (2027-01-01)
+    [main: twaManifest.applicationId, debug: twaManifest.applicationId + '.test'].each { dir, targetPackage ->
+    def shortcutsFile = new File("$projectDir/src/$dir/res/xml", "shortcuts.xml")
+    shortcutsFile.parentFile.mkdirs()
 
     def xmlWriter = new StringWriter()
     def xmlMarkup = new MarkupBuilder(new IndentPrinter(xmlWriter, "    ", true))
@@ -203,14 +208,15 @@ task generateShorcutsFile {
                         'android:shortcutLongLabel': '@string/shortcut_name_' + i) {
                     'intent'(
                             'android:action': 'android.intent.action.MAIN',
-                            'android:targetPackage': twaManifest.applicationId,
+                            'android:targetPackage': targetPackage,
                             'android:targetClass': twaManifest.applicationId + '.LauncherActivity',
-                            'android:data': s.url)
+                            'android:data': dir == 'debug' ? s.url.replace('hc=1', 'hc=test') : s.url)
                     'categories'('android:name': 'android.intent.category.LAUNCHER')
                 }
             }
         }
     shortcutsFile.text = xmlWriter.toString() + '\n'
+    }
 }
 
 preBuild.dependsOn(generateShorcutsFile)
