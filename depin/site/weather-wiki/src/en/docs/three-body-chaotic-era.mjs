@@ -63,7 +63,7 @@ People have found some order in the problem of three bodies, too. If they are pu
   tail: 'A small difference at the start is also the reason why tomorrow’s forecast goes wrong',
   src: [
     'Caltech Magazine: Mike Wong (PhD ’18) Explains the Real Science of the “3 Body Problem”',
-    'Science News: How much of 3 Body Problem is real?',
+    'Science News: On what is fiction and what is real in 3 Body Problem',
     'Carleton University: The Planetary Orbit in 3 Body Problem Is Chaotic, but Could It Exist?',
     'Northeastern University: What is the ‘3 Body Problem’? Astrophysicist Explains Netflix Show',
     'Turbet et al.: The habitability of Proxima Centauri b II. Possible climates and Observability',

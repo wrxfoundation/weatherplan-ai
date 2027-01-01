@@ -44,7 +44,7 @@ So the paper ends with a short lesson. Whatever it is, as long as you are turnin
 
 == By the numbers
 #bars How much higher was California?[^1] | points
-# Satisfaction with winter weather | 4.03
+# Satisfaction with winter weather | 4.03 |
 # Guessed happiness | 0.6 |
 # Real happiness | 0.01 |
 

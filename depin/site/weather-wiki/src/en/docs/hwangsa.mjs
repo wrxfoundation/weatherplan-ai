@@ -7,7 +7,7 @@ export default {
   names: ['Hwangsa', 'Yellow dust', 'Dirt rain', 'Uto', 'Asian dust'],
   alt: 'A painting of a spring day with pink azaleas and yellow forsythia in bloom in front of palace roofs under a sky covered with yellow dust',
   key: ['174', ''], keyLabel: 'The year of the first record in Silla that soil had fallen',
-  facts: [['What', 'Soil dust risen from dry land in northern China and southern Mongolia'], ['When', 'Mainly spring, sometimes autumn and winter'], ['Grain size', '1 to 10 micrometers across'], ['Old words', 'Heukbi (dirt rain), tou, uto'], ['First year recorded', '174, in Silla'], ['Advisory', 'When the 1-hour average is 300 ㎍/㎥ or more for 2 hours'], ['Warning', 'When it is 800 ㎍/㎥ or more for 2 hours']],
+  facts: [['What', 'Soil dust risen from dry land in northern China and southern Mongolia'], ['When', 'Mainly spring, sometimes autumn and winter'], ['Grain size', '1 to 10 micrometers across'], ['Old words', 'Heukbi (dirt rain), tou, uto'], ['First year recorded', '174, in Silla'], ['Advisory', 'When the 1-hour average is 300 µg/m³ or more for 2 hours'], ['Warning', 'When it is 800 µg/m³ or more for 2 hours']],
   days: ['Thick yellow dust covers Seoul and schools close'],
   body: `
 == Overview
@@ -37,7 +37,7 @@ Let us take a long leap in time. On the afternoon of March 20, 2002, the Korea M
 
 The children went to school as usual. It was at 6:30 that evening that the Seoul education office decided to close the schools, five hours after all the classes had ended. Children who had not heard the news went to school the next morning too[^4].
 
-At about 3 a.m. on the 22nd the fine dust in Hannam-dong, a neighborhood of Seoul, rose to 2,266 ㎍/㎥. It was **thirty-two times** the environmental standard for a year[^5]. When morning came, the yellow sky drew back little by little. The children had to stay at home until the 23rd[^5].
+At about 3 a.m. on the 22nd the fine dust in Hannam-dong, a neighborhood of Seoul, rose to 2,266 µg/m³. It was **thirty-two times** the environmental standard for a year[^5]. When morning came, the yellow sky drew back little by little. The children had to stay at home until the 23rd[^5].
 
 === The idea that it comes only in spring
 Yellow dust is said to be a guest of spring. But in 2009 it came on December 25. A yellow dust warning was issued on Christmas Day. In 2010 it came in November, and in 2015 in February[^6].
@@ -45,14 +45,14 @@ Yellow dust is said to be a guest of spring. But in 2009 it came on December 25.
 As long as the conditions fit, it does not care about the season. The land it leaves from must be bone-dry, there must be a low to lift the soil, there must be a wind blowing this way, and there must be a high to bring it down[^6]. On a day when the four stand in line, the sky turns yellow.
 
 == How thick was it?
-#bars Average fine dust concentration over one hour[^5][^6][^7] | ㎍/㎥
+#bars Average fine dust concentration over one hour[^5][^6][^7] | µg/m³
 # Heuksando island, March 2010 | 2712 | highest until then
 # Seoul, April 2006 | 2311
 # Hannam-dong, Seoul, March 2002 | 2266 | Ministry of Environment
 # Seoul, November 2010 | 1493
 # Seoul, February 2015 | 1044 | winter dust
 
-The standard for issuing a warning is 800 ㎍/㎥[^1]. The agencies and places that measured are different, so it is hard to compare the bars directly with one another.
+The standard for issuing a warning is 800 µg/m³[^1]. The agencies and places that measured are different, so it is hard to compare the bars directly with one another.
 
 Counting the old records after Silla, Goryeo has 69 cases in which soil fell, and Joseon far more. It comes to about once every 6.9 years in Goryeo and about once every 2.5 years in Joseon. But the researcher sees this difference as coming not from a change in the sky but from a difference in how many records have survived[^2].
 

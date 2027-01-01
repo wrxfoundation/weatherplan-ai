@@ -6,7 +6,7 @@ export default {
   place: 'Calgary Zoo, Calgary, Alberta, Canada',
   names: ['penguins kept indoors'],
   alt: 'A snow-covered zoo where king penguins look out from behind warm glass, with ice skates hanging on a fence',
-  key: ['-25', '°C'], keyLabel: 'The temperature at which the Calgary Zoo brings its king penguins in (−13°F)',
+  key: ['-25', '°C'], keyLabel: 'The temperature at which the Calgary Zoo brings its king penguins in (-13°F)',
   facts: [['What', 'King penguins moved indoors because of the cold'], ['When', 'Late December 2017, and again in January 2020'], ['Where', 'Calgary Zoo, Canada'], ['Temperature', '−25 to −28°C (−13 to −18°F)'], ['Species', 'King penguin'], ['Where they come from', 'Islands north of Antarctica, not the continent itself'], ['Good walking weather', 'Warmer than −25°C (−13°F) and cooler than 5°C (41°F)']],
   days: ['Penguins at the Calgary Zoo stay indoors out of the cold'],
   body: `

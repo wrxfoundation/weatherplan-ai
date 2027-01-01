@@ -72,6 +72,5 @@ An engineering journal of the time also ran a sharp article about the dam[^3]. P
     'Yale Law Journal, vol. 110 (2000): The Floodgates of Strict Liability',
     'Rose: The Influence of Dam Failures on Dam Safety Laws in Pennsylvania',
   ],
-  quotes: 'original',
   stamp: '6b6ecf1ae638c08c',
 };

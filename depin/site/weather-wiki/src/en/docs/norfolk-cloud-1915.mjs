@@ -26,7 +26,7 @@ The Norfolks, on the far right, kept going into a gap where resistance was weak.
 === They went into the wood and vanished
 The report of the commander, Hamilton, called it a very mysterious thing. They had charged into the wood, he wrote, and were lost to sight and sound[^2]. The newspapers ran headlines saying that they had **vanished**. One company was made up of neighbors who had worked on a royal estate and joined up together, and that drew even more attention[^1][^3].
 
-But a soldier who came back alive, Pulley, told it differently. What had happened to the officers he did not know. But he **had not seen a wood**. The story about charging into a wood he first heard when he got home[^1].
+But a soldier who came back alive, Pooley, told it differently. What had happened to the officers he did not know. But he **had not seen a wood**. The story about charging into a wood he first heard when he got home[^1].
 
 In February 1916 a local newspaper carries the news that one of the officers said to have vanished is being treated in a Turkish hospital as a prisoner[^1]. By then the mystery was already coming undone.
 

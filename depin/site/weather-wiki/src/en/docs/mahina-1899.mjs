@@ -38,7 +38,7 @@ There was a girl called Mohara, from Erub Island in the Torres Strait. Her older
 On November 17 of that year, at the courthouse on Erub Island, Mohara was given a medal that the Queensland government had had specially made[^4]. [*Mohara's age is given as fifteen or sixteen, and an official's letter of the time says eighteen.]
 
 === Names that were not carved in stone
-Three months later a memorial was put up at Cape Melville. The people whose names were carved on it were nine Europeans. The rest got one line. It said that 300 colored men had also drowned[^4].
+Three months later a memorial was put up at Cape Melville. The people whose names were carved on it were nine Europeans. The rest got one line. It read, "300 coloured men also drowned"[^4].
 
 There were also Aboriginal people who were swept away while helping those from the boats[^6]. They did not even make it into that one line.
 
