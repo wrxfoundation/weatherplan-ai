@@ -30,4 +30,4 @@
 - 점검 항목 이름과 요청 종류(`걸음 · 균형`, `복지혜택 신청 도움 · …`): 저장된 기록을 찾는 열쇠다.
   그릴 때 `lib/text.js` 의 `tidyName` 을 거친다.
 
-`npm run lint` 가 ` · ` 와 ` — ` 를 잡는다. 예외 파일은 `.eslintrc.json` 의 `overrides` 에 있다.
+`npm run lint` 가 ` · ` 와 ` — ` 를 잡는다. 경고로 두어 배포 빌드(`next build`)는 막지 않고, 경고 0건을 요구하는 `npm run verify` 와 CI 에서만 걸린다. 예외 파일은 `.eslintrc.json` 의 `overrides` 에 있다.

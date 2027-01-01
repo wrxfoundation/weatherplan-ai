@@ -9,7 +9,7 @@
     "react/jsx-key": "error",
     "react/no-unescaped-entities": "off",
     "no-restricted-syntax": [
-      "error",
+      "warn",
       {
         "selector": "JSXText[value=/\\s[·—](\\s|$)|^[·—]\\s*\\S/]",
         "message": "화면 글은 ' · ' 나 ' — ' 로 잇지 않습니다. 쉼표나 마침표를 쓰세요 (docs/DESIGN-RULES.md)."
