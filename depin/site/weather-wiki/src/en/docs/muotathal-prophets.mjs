@@ -70,5 +70,5 @@ Still, there is something worth noticing. Watching which way the clouds are movi
     'Swissinfo (2005): Using animal instincts to forecast weather',
     'The Local (2012): The weather prophets of Muotathal',
   ],
-  stamp: 'b374e4e74e985f6c',
+  stamp: '4193ac392b61489b',
 };

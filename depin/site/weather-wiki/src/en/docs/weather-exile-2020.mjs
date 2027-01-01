@@ -63,5 +63,5 @@ There was also a difference in how forecasts are made. European apps show the va
     'KMA press release: results of the 2020 climate analysis (January 13, 2021, in Korean)',
     'Weekly Kyunghyang: in the age of climate crisis, wrong forecasts increase (August 2020, in Korean)',
   ],
-  stamp: '16068e69dd35b23d',
+  stamp: '98b35cea4d0c0aef',
 };

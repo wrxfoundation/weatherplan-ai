@@ -81,5 +81,5 @@ What brings rain to Britain is low pressure from the Atlantic, and what sets its
     'Archive of Market and Social Research: What can we learn from the story of the 1976 Save the Water campaign?',
     'Farmers Weekly: How farmers coped in the drought of 1976',
   ],
-  stamp: 'aa9df00e58109c65',
+  stamp: 'eafce7481fe723c9',
 };

@@ -42,7 +42,7 @@ People began to throw sandbags in behind the ship. The water leaking underneath 
 === Once in a hundred times
 The engineer in charge of the dike said this later. If you tried a hundred times to wedge a ship into a hole in a dike, it would fail ninety-nine times. They had been truly lucky[^2].
 
-It was not only luck. In Moordrecht, a village a little way off, dozens of people were also clinging to the same dike and holding back the water all night[^2]. That South Holland woke up on dry ground was thanks to one ship and many hands whose names are less known.
+It was not only luck. In Moordrecht, a village a little way off, dozens of people were also clinging to the same dike and holding back the water all night. In 2008 a further story came out. Two other bargemen, Cor Heuvelman and Hannes van Vliet, were said to have taken over the helm that morning and put the ship into the dike, and the next year they were given a medal[^2]. That South Holland woke up on dry ground was thanks to one ship and many hands whose names are less known.
 
 The islands to the south were not so lucky that night. In the villages where the dikes burst, more than 1,800 people never came home[^1].
 
@@ -70,5 +70,5 @@ The islands to the south were not so lucky that night. In the villages where the
     'Watersnoodmuseum, Netherlands: The Hollandsche IJssel storm surge barrier',
   ],
   quotes: 'translated',
-  stamp: '6aa92ff83ddf0e52',
+  stamp: '10c030a24273275b',
 };

@@ -73,5 +73,5 @@ The houses were weak, too. The population of Nebraska had grown more than eightf
     'MinnPost (2013): 125 years ago, deadly Children’s Blizzard blasted Minnesota',
     'US National Weather Service, Rapid City: The Children’s Blizzard in the Black Hills Country',
   ],
-  stamp: '64713a48eace9a17',
+  stamp: '19eac8569a06dd98',
 };

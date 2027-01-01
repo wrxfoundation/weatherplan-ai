@@ -69,5 +69,5 @@ Still, the story leaves something behind. Some questions settle half of the answ
     'International Journal of Wellbeing: Winter is coming: Wintertime mindset and wellbeing in Norway (2020)',
     'Stanford University: on the Norwegian winter mindset (2020)',
   ],
-  stamp: 'ab392bdda545deed',
+  stamp: '866064cb6b4ebb94',
 };

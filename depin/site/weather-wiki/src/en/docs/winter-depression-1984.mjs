@@ -78,5 +78,5 @@ This result does not mean that nobody has a hard time every winter. It means tha
     'Association for Psychological Science: No evidence of seasonal differences in depressive symptoms (2016)',
     'Research paper: Seasonal affective disorder in descendants of Icelanders in Canada (1993)',
   ],
-  stamp: '0baa8d7f85e8374b',
+  stamp: '3e4732c5607671e5',
 };

@@ -63,5 +63,5 @@ A mirage by day is beautiful, Pettigrew said, but at night it is frightening. Wi
     'Australian Geographic: The Min Min Mystery',
     'Skeptoid 133: The Min Min Light (quotes Lamond’s 1937 article)',
   ],
-  stamp: '9c68da81e8247cca',
+  stamp: 'fc2bc216b70ea353',
 };

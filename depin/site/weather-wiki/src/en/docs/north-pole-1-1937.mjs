@@ -68,5 +68,5 @@ Sources differ on the size on the day of the rescue. A Russian account gives 300
     'TASS: USSR’s first drifting polar station',
     'Russian Life (2004): Saving the Chelyuskin',
   ],
-  stamp: '64dcb371cfad92bd',
+  stamp: 'd09251570385dfd7',
 };

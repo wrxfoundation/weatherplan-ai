@@ -70,5 +70,5 @@ It is no longer clear whether that summer's welding was strictly needed. What is
     'Duke University course material: The Fifty-Nine-Story Crisis (The New Yorker, May 29, 1995)',
     'National Institute of Standards and Technology paper: Citicorp Center Tower Repairs Revisited',
   ],
-  stamp: 'd9119363f9ac5c10',
+  stamp: '05ca4a80767b4680',
 };

@@ -64,5 +64,5 @@ Great avalanches usually need two things together: a lot of snow in a short time
     'Oeschger Centre, University of Bern: Deadly wartime weather',
     'Il Dolomiti: The Marmolada avalanche and Black Saint Lucy’s Day (in Italian)',
   ],
-  stamp: 'cae02c12a6d569a3',
+  stamp: '73596357ed6d1879',
 };

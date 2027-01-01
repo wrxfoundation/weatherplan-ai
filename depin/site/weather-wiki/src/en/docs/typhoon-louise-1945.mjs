@@ -61,5 +61,5 @@ There were no satellites in 1945. To know where a typhoon was, a plane or a ship
     'Remembering Okinawa: 1945 Typhoon Louise damage',
     'Naval History and Heritage Command: The invasion planned for November 1945',
   ],
-  stamp: '3c5dea8491b40afe',
+  stamp: 'a38d87a059af9341',
 };

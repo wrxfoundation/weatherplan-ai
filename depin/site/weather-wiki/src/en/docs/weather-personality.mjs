@@ -73,5 +73,5 @@ Other studies mostly say the link is small as well. One that went through 38 mil
     'University of Texas at Austin (2024): Does weather affect mood?',
     'British Psychological Society (2019): Under the weather',
   ],
-  stamp: '1539d0e2fe1519b5',
+  stamp: 'efa95abad6caa2ac',
 };

@@ -19,7 +19,7 @@ For a while the whole world made fun of the scene, but its cause was not a lack 
 === The whistle at 85 minutes
 It was sweltering in Limbe that day. The temperature was 34°C (93°F) and the humidity 65 percent[^3]. It was hot enough that the game had to have breaks for drinking water[^4].
 
-Mali was ahead 1 to 0. Just as the Tunisian goalkeeper booted the ball upfield, the referee blew the whistle. Short, and then long. Both arms went up and pointed to the players' tunnel. It meant the match was over[^4].
+Mali was ahead 1 to 0. Just as the Tunisian goalkeeper booted the ball upfield, the referee blew the whistle. Then a shorter blast, and then a long one. Both arms went up and pointed to the players' tunnel. It meant the match was over[^4].
 
 The clock on the scoreboard said **85 minutes**. There was uproar on the Tunisian side, which was losing. Only then did the referee notice the mistake and restart the game[^2][^4].
 
@@ -73,5 +73,5 @@ That day the referee had to run for nearly 90 minutes and make decisions without
     'Africanews (January 31, 2022): AFCON referee, Janny Sikazwe ‘could have died from heatstroke’',
     'Sports Illustrated (January 12, 2022): Explaining the Tunisia vs. Mali Referee Chaos',
   ],
-  stamp: 'bb0cd3ceea52b9f4',
+  stamp: 'f9d6970c22392178',
 };

@@ -26,7 +26,7 @@ People are said to have believed that the day of judgment had come[^3]. Two men 
 === How many people saw the ball?
 The story reached London within days. About a week later a pamphlet came out. It sold out quickly, and a second, thicker one followed[^4]. That is why we know in such detail what happened at Widecombe.
 
-But read it again. In the main account the ball of fire appears just once, with a label attached: "some said." The rest is about lightning, smoke and falling stone. And the author of the pamphlet wanted it to be read as a warning from heaven[^3][^4]. That lightning struck the tower seems certain. Whether a ball of fire really floated through rests on what a few terrified people said more than 380 years ago.
+But read it again. In the main account the ball of fire appears just once, with a label attached: "some said." An addition printed later has it once more, this time as something the minister and many others saw. The rest is about lightning, smoke and falling stone. And the author of the pamphlet wanted it to be read as a warning from heaven[^3][^4]. That lightning struck the tower seems certain. Whether a ball of fire really floated through rests on what a few terrified people said more than 380 years ago.
 
 The villagers had another explanation ready. That day the devil had stopped at a nearby inn and ordered a beer, and it sizzled and steamed as it went down. The legend is that he broke the tower while untying the horse he had tethered to the church spire[^5].
 
@@ -85,5 +85,5 @@ The laboratory balls were made by touching an electrode to a silicon plate and p
     'Scientific American: What causes the strange glow known as St. Elmo’s Fire?',
   ],
   quotes: 'original',
-  stamp: 'aa02286446fa24c0',
+  stamp: 'f6f958a76e03a93f',
 };

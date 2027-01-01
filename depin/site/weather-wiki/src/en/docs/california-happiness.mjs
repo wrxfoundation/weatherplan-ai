@@ -73,5 +73,5 @@ The paper also wrote that this illusion can lead to needless decisions. Someone 
     'Research paper (2013): does life seem better on a sunny day?',
     'Gallup Business Journal: interview with Daniel Kahneman',
   ],
-  stamp: 'bee3d804697f3166',
+  stamp: 'da9d55e88771d9f9',
 };

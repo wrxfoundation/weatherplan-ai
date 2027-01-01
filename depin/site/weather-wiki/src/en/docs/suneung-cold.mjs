@@ -81,5 +81,5 @@ That doesn't mean you should go in thin clothes. Exam rooms can be hot or cold, 
     'Korea Meteorological Administration press release: Clear exam day with no cold snap and a large daily temperature range (2025, in Korean)',
     'Kyunghyang Shinmun: Cold snap with below-freezing temperatures on the morning of the exam (2026, in Korean)',
   ],
-  stamp: 'c8d7f7e2245e658a',
+  stamp: 'dc998a52c1166402',
 };

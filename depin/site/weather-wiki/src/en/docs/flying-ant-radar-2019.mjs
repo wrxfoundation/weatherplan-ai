@@ -69,5 +69,5 @@ Choosing the time after rain makes sense, because soft ground makes it easier fo
     'Euronews (2020): It’s raining flying ants! UK weather radar confuses insect swarms for rain',
     'University of Leeds, School of Earth and Environment: When love is in the air',
   ],
-  stamp: 'f3f15100fa98a6b3',
+  stamp: 'cbddb5302ba7508a',
 };

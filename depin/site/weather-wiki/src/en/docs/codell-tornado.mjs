@@ -75,5 +75,5 @@ The strengths were assigned later from surviving records of the damage[^1][^3][^
     'Kansas Transportation blog (2019): Codell tornadoes',
   ],
   quotes: 'original',
-  stamp: 'b15635dc6c28313e',
+  stamp: 'affef941a76a5832',
 };

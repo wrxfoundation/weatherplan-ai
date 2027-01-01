@@ -62,5 +62,5 @@ The idea that it strikes without warning is only half right too. If a lot of new
     'PowderGuide: Avalanche triggered by sound?',
     'Deseret News: Avalanche dangers, myths and realities, with the Utah Avalanche Center (2008)',
   ],
-  stamp: '310900cffd789c9b',
+  stamp: 'fc261302fdb996bd',
 };

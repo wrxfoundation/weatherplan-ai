@@ -66,5 +66,5 @@ Even so, it is hard to say that young people vote more on sunny days. There were
     'Kyunghyang Shinmun: Weather and turnout on past presidential election days (2017) (in Korean)',
     'Seoul Shinmun: Weather and turnout among young voters (2016) (in Korean)',
   ],
-  stamp: 'a10007755bd67a6e',
+  stamp: '583e88a9983d8cfb',
 };

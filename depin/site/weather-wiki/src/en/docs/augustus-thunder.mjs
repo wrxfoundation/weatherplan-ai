@@ -71,5 +71,5 @@ In an earlier survey in 2006, mostly of college students, 89 of 139 said that th
     'University of Kansas: on a mother-daughter team’s study of severe weather phobia (2014)',
     'Live Science: Storm Fears: Survey Explores Weather Phobia (2006)',
   ],
-  stamp: 'ab4141948843f51b',
+  stamp: '116308cd478b0fbe',
 };

@@ -67,5 +67,5 @@ The wind went as far as Britain. Sheep ate what had fallen on the grass of Wales
     'Den of Geek: Fact and fiction in "Chernobyl"',
     'ScienceAlert: What "Chernobyl" gets right and wrong',
   ],
-  stamp: 'ba8bc1daa794f37d',
+  stamp: 'c5209efb506177b3',
 };

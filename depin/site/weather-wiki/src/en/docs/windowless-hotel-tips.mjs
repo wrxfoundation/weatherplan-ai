@@ -73,5 +73,5 @@ The three experiments and the last study do not necessarily clash. A server who 
     'Munich Personal RePEc Archive (2011): Does weather actually affect tipping?',
     'Cornell University, Center for Hospitality Research: Managing Tips',
   ],
-  stamp: '892af4606a618d41',
+  stamp: 'db2042bd7bf8f9b6',
 };

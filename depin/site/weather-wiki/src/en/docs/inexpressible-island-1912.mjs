@@ -55,7 +55,7 @@ On the Antarctic plateau air grows cold and heavy, and it pours down the slopes 
 In the 1980s, when researchers were explaining this open sea, which they had seen by satellite, they opened Priestley's diary. It was the only record of wind and ice written at that spot in winter. Their conclusion is that the open sea trapped the men and at the same time **kept them alive**[^3].
 
 == Side notes
-* One of the navy men left the remark that if hell were to be paved, it would be paved like this island. The island is covered with granite boulders as big as a man's body[^1].
+* Levick, the surgeon, left the remark that if hell were to be paved, it would be paved like this island. The island is covered with granite boulders as big as a man's body[^1].
 * The lamps burned seal oil and made everyone black all over. When clothes soaked in the grease were taken off, it is said, they stood up by themselves[^1].
 * Depending on the source, the day they reached the base differs by one day: November 6 or 7[^1][^2].
 * When a survey party from New Zealand found the site of the cave in 1963, its sealskin roof and a ski pole were sticking out above the snow[^1].
@@ -68,5 +68,5 @@ In the 1980s, when researchers were explaining this open sea, which they had see
     'Royal Museums Greenwich: The Northern Party outside the hut at Cape Evans',
     'Polar Record: Experiences of Scott’s Northern Party, katabatic winds and the Terra Nova Bay polynya',
   ],
-  stamp: '2a366b9d259a0f99',
+  stamp: '069795d7e25b60d8',
 };

@@ -81,5 +81,5 @@ So it was that day. There was low pressure north of the Great Lakes and over Con
     'History: What Was the Strongest Wind Gust Ever Recorded in America?',
     'Mass Moments: First Artificial Snow Falls on Mt. Greylock',
   ],
-  stamp: 'de0f00e6388a1b33',
+  stamp: 'c34ab21bb0c7ade0',
 };

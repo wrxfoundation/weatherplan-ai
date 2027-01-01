@@ -70,5 +70,5 @@ Two typhoons of 2025 are a good example. Tapah and Mitag were of similar strengt
     'Hong Kong Observatory blog: A question about typhoon signals',
     'Hong Kong Observatory: Considerations for Issuing Tropical Cyclone Warning Signals',
   ],
-  stamp: '3aebaadedfe72a0f',
+  stamp: '8e58aca91626e53c',
 };

@@ -72,5 +72,5 @@ The first two rows of the table are taken from an article that sums up the exper
     'The Irish Times: Dyrenforth fails to take the weather with him',
     'Texas State Library: Desperate Times Call for Desperate Measures',
   ],
-  stamp: '3df86eb5e553c008',
+  stamp: '0bbbcc032cb28769',
 };

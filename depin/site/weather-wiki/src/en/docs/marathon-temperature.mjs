@@ -68,5 +68,5 @@ After that these numbers became words for explaining the calendar of people who 
     'Sun Journal · Chicago Tribune (October 8, 2007): Marathoner dies in heat',
     'The Weather Network: October 7, 2007, Chicago Marathon',
   ],
-  stamp: '5b3f0740989da544',
+  stamp: '8c65eb3bad008c7c',
 };

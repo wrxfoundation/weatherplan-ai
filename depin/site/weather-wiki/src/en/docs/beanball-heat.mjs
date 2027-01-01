@@ -65,5 +65,5 @@ This study looked at records and didn't measure pitchers' minds directly. Whethe
     'Association for Psychological Science: Pitchers Bean More Batters in the Heat of the Summer (2011)',
     'The Duke Chronicle: Heated ball games (2011)',
   ],
-  stamp: 'ae98c32acb3adc90',
+  stamp: '9112c97181d1ab45',
 };

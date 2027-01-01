@@ -87,5 +87,5 @@ That rancher, Conrad Kohrs, had cattle in a valley, and many of them lived. He b
     'The Big Sandy Mountaineer (2015): Waiting for a Chinook, a letter from Wallis Huidekoper',
   ],
   quotes: 'original',
-  stamp: '6f369e759f91180f',
+  stamp: 'db1d75fa87e47ade',
 };

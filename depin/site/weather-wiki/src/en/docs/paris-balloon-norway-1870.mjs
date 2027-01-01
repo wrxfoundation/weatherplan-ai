@@ -58,7 +58,7 @@ And the balloon that flew away by itself? It had settled in a place called Krød
 == Why it went all the way to Norway
 A balloon moves along with the wind. Inside the basket you feel no wind, and it is hard to tell how fast you are going. On top of that it was night, and there was fog. The two men let thin cigarette papers flutter away to guess at the wind's direction[^1].
 
-Covering 1,200 km in 15 hours works out to about 80 km/h (50 mph). On the ground that is a [[beaufort-scale|gale]] that shakes trees and makes it hard to walk. Winds aloft are often much faster than at the ground, and higher still runs the [[jet-stream|jet stream]]. The sources read for this article do not say how high this balloon flew.
+Covering 1,200 km in 15 hours works out to about 80 km/h (50 mph). On the ground that is a [[beaufort-scale|strong gale]] that pulls tiles off roofs. Winds aloft are often much faster than at the ground, and higher still runs the [[jet-stream|jet stream]]. The sources read for this article do not say how high this balloon flew.
 
 || To compare || The plan at takeoff || What happened ||
 || Direction || Northwestern France || North, across the sea ||
@@ -86,5 +86,5 @@ Covering 1,200 km in 15 hours works out to about 80 km/h (50 mph). On the ground
     'Norwegian Museum of Science and Technology: La Ville d’Orléans airmail',
     'The Irish Times: A fly-by-night success from a besieged city',
   ],
-  stamp: '02aeb686cec32eac',
+  stamp: 'd3d53d8ca22c8f27',
 };

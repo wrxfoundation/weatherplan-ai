@@ -75,5 +75,5 @@ The bars show the days on which places now flooded for fewer than five days a ye
     'NASA (2024): NASA analysis shows irreversible sea level rise for Pacific islands',
     'SBS News: First Tuvaluans arrive in Australia under the Falepili treaty',
   ],
-  stamp: 'c76a794387f518c9',
+  stamp: '655f0eb0e06ed64f',
 };

@@ -76,5 +76,5 @@ To break a cipher you need to be able to guess at least a little of the original
     'Tony Sale, first curator of the Bletchley Park museum: The Breaking of German Naval Enigma',
     "Germany's marine weather service: The Arctic work of the German navy's weather stations, by Franz Nusser (in German)",
   ],
-  stamp: 'ea90e6309db5246d',
+  stamp: '6a5b7c40a45ec0ad',
 };

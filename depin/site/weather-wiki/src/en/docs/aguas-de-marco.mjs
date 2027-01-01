@@ -73,5 +73,5 @@ In cities where houses stand on the mountainsides, late-summer rain is also a fr
     'ERA5 reanalysis data: Daily precipitation in the mountains of Rio, 1972',
     'Climatempo: Climate normals for Rio de Janeiro (in Portuguese)',
   ],
-  stamp: '149be422108a7548',
+  stamp: '15ad8a6894e8126d',
 };

@@ -67,5 +67,5 @@ What if such a time came again? Put a number of studies together, and it would c
     'MIT: Did a drop in sunlight trigger Snowball Earth?',
     'Science News: The science of "Project Hail Mary"',
   ],
-  stamp: '5574f2a7b639e812',
+  stamp: 'e01f7098fc28fd8f',
 };

@@ -60,5 +60,5 @@ On top of this came **humidity**. People cool themselves as their sweat dries. W
     'The Hospitalist: Another hospital in the eye of the storm',
     'US National Weather Service Mobile: Hurricane Katrina',
   ],
-  stamp: 'd22c49ddc61ae796',
+  stamp: '6a4a7a56d1404a87',
 };

@@ -79,5 +79,5 @@ The link is not a thick one. In 1999 researchers at Daegu University compared th
   tail: 'El Niño can even make flowers bloom in that desert. How dry is it the rest of the time?',
   src: ['NASA: El Niño', 'Nature Scitable: El Niño’s Grip on Climate', 'Geophysical Institute of Peru (Ken Takahashi): advances in the knowledge and forecasting of El Niño and its diversity (in Spanish)', 'NOAA Climate Prediction Center: ENSO Diagnostic Discussion (December 10, 2026)', 'Korea Meteorological Administration: Notes on the three-month outlook (November 23, 2026) (in Korean)', 'Statistical Science (Katz, 2002): Sir Gilbert Walker and a Connection between El Niño and Statistics', 'Journal of the Korean Association of Regional Geographers (1999): Effects of El Niño and La Niña on winter climate and sea temperature in Korea (in Korean)', 'Kyunghyang Shinmun: KMA forecasts one of the strongest El Niños on record (November 6, 2026) (in Korean)', 'El Peruano (Peru): El Niño terrible y la historia (in Spanish)', 'WMO: Record-breaking El Niño set to continue until at least March 2027 (December 3, 2026)'],
   quotes: 'translated',
-  stamp: 'fb18e1522fe2583d',
+  stamp: '81fe58b91dd93589',
 };

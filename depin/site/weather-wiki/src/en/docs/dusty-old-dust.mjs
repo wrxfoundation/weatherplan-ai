@@ -65,5 +65,5 @@ Some of the dust came from far away. Soil from the Dakotas, to the north, darken
     'Texas Highways: Pampa is the Land of Woody Guthrie',
     'Woody Guthrie Publications: Biography',
   ],
-  stamp: '9506dfcca523fd96',
+  stamp: 'd3bc73be0b1131d1',
 };
