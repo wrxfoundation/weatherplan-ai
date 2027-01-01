@@ -54,7 +54,7 @@ function DocShell({ title, period, backHref, backLabel, docType, glossary = [], 
   return (
     <>
       <Head>
-        <title>{title} — K-CARE</title>
+        <title>{title} | K-CARE</title>
       </Head>
       <div className="min-h-screen bg-paper py-8 print:bg-white print:py-0">
         {/* 화면 전용 컨트롤 — 랜드마크 밖에 두면 스크린리더가 "본문 외 콘텐츠"로 흘린다.
@@ -81,10 +81,10 @@ function DocShell({ title, period, backHref, backLabel, docType, glossary = [], 
 
         {/* A4 시트 — 문서 본문이라 <main> 이다.
             div 로 두면 스크린리더에 본문 랜드마크가 없어 처음부터 훑어야 한다. */}
-        <main className="report-sheet mx-auto w-full max-w-[794px] bg-white px-4 py-6 shadow-[0_18px_44px_-24px_rgba(10,31,60,.4)] sm:px-[15mm] sm:py-[13mm] print:max-w-none print:shadow-none">
+        <main className="report-sheet mx-auto w-full max-w-[794px] bg-white px-4 py-6 border border-navy/10 sm:px-[15mm] sm:py-[13mm] print:max-w-none print:shadow-none">
           <header className="flex items-end justify-between border-b-2 pb-3" style={{ borderColor: NAVY }}>
             <div>
-              <div className="font-num text-[15px] font-extrabold tracking-[.06em]" style={{ color: NAVY }}>
+              <div className="font-num text-[15px] font-extrabold" style={{ color: NAVY }}>
                 K-CARE <span className="align-top text-[9px] font-bold" style={{ color: GOLD_TEXT }}>BETA</span>
               </div>
               <h1 className="mt-1 text-[22px] font-black" style={{ color: NAVY }}>
@@ -93,7 +93,7 @@ function DocShell({ title, period, backHref, backLabel, docType, glossary = [], 
             </div>
             <div className="text-right text-[11px] leading-[1.7] text-muted">
               <div>{period}</div>
-              <div>{live ? live.stamp : "2026.07.30 생성 · 데모 데이터"}</div>
+              <div>{live ? live.stamp : "2026.07.30 생성, 데모 데이터"}</div>
             </div>
           </header>
           {children}
@@ -102,21 +102,21 @@ function DocShell({ title, period, backHref, backLabel, docType, glossary = [], 
               <div className="text-[10px] font-bold text-muted">용어 설명</div>
               {glossary.map((t) => (
                 <p key={t} className="mt-1 text-[10px] leading-[1.6] text-muted">
-                  · <span className="font-bold">{t}</span> — {GLOSSARY[t]}
+                  <span className="font-bold">{t}</span>: {GLOSSARY[t]}
                 </p>
               ))}
             </div>
           )}
           <footer className="mt-5 border-t border-navy/15 pt-3 text-[10px] leading-[1.7] text-muted">
-            본 문서는 의료 기록이 아니며 진단·소견을 포함하지 않습니다 ·{" "}
-            {live ? "컨시어지 방문 기록을 관제가 검수해 보냅니다" : "AI 초안은 사람 검수 후 확정됩니다 (8.4 Human-in-the-loop)"} · 문의 K-CARE 케어센터 1588-0000
+            본 문서는 의료 기록이 아니며 진단·소견을 포함하지 않습니다.{" "}
+            {live ? "컨시어지 방문 기록을 관제가 검수해 보냅니다" : "AI 초안은 사람 검수 후 확정됩니다"}, 문의 K-CARE 케어센터 1588-0000
             <div className="mt-2 rounded-lg border border-navy/15 px-3 py-2">
-              <span className="font-bold" style={{ color: NAVY }}>위변조 검증 — 문서 지문 (SHA-256)</span>
+              <span className="font-bold" style={{ color: NAVY }}>위변조 검증: 문서 지문 (SHA-256)</span>
               <span className="ml-2 break-all font-num">{hash || "계산 중…"}</span>
               <div className="mt-1">
                 {live
-                  ? "이 리포트 내용으로 계산한 지문입니다 · 체인 앵커링은 베타에서 아직 연결하지 않았습니다"
-                  : "검증 방법: K-CARE 앱 → /report/verify 에서 지문 대조 · 체인 앵커링: K-CARE Trust Chain 블록 #182,340 · 2026.07.30 14:00 (데모 — 퍼블릭 체인 연동 대기)"}
+                  ? "이 리포트 내용으로 계산한 지문입니다. 체인 앵커링은 베타에서 아직 연결하지 않았습니다"
+                  : "검증 방법: K-CARE 앱 → /report/verify 에서 지문 대조, 체인 앵커링: K-CARE Trust Chain 블록 #182,340, 2026.07.30 14:00 (데모, 퍼블릭 체인 연동 대기)"}
               </div>
             </div>
           </footer>
@@ -146,7 +146,7 @@ function KV({ k, v }) {
 // ── 보호자 월간 케어 리포트 ──
 function CareReport() {
   return (
-    <DocShell title="월간 케어 리포트" period="2026년 7월 · 김순자 (78) 가구" backHref="/family/my" backLabel="마이로" docType="care">
+    <DocShell title="월간 케어 리포트" period="2026년 7월, 김순자 (78) 가구" backHref="/family/my" backLabel="마이로" docType="care">
       {/* 상단 카피 — 실무자 지정 문구 (자택 거주 · lib/checkup.js REPORT_HEADLINE) */}
       <p className="mt-4 rounded-lg px-4 py-3 text-[15px] font-bold" style={{ background: "rgba(10,31,60,.05)", color: NAVY }}>
         오늘 김순자 님의 자택은 안전하고 건강합니다.
@@ -154,10 +154,10 @@ function CareReport() {
       <div className="avoid-break">
         <SectionTitle>가구 정보</SectionTitle>
         <div className="grid grid-cols-2 gap-x-8">
-          <KV k="고객" v="김순자 님 (78) · 강남구 대치동" />
+          <KV k="고객" v="김순자 님 (78), 강남구 대치동" />
           <KV k="주 보호자" v="김민수 (아들)" />
-          <KV k="담당 컨시어지" v="박지현 (주) · 서다인 (부)" />
-          <KV k="멤버십" v="티어 1 · 가입 14개월" />
+          <KV k="담당 컨시어지" v="박지현 (주), 서다인 (부)" />
+          <KV k="멤버십" v="티어 1, 가입 14개월" />
         </div>
       </div>
 
@@ -177,7 +177,7 @@ function CareReport() {
       </div>
 
       <div className="avoid-break">
-        <SectionTitle>건강 신호 (워치 · 월 평균)</SectionTitle>
+        <SectionTitle>건강 신호 (워치, 월 평균)</SectionTitle>
         <table className="w-full text-[12px]">
           <thead>
             <tr className="border-b-2 text-left text-[10px] font-bold text-muted" style={{ borderColor: NAVY }}>
@@ -213,10 +213,10 @@ function CareReport() {
         <SectionTitle>컨시어지 관찰 노트 (공유분)</SectionTitle>
         {SEED_REPORTS.filter((r) => r.shared).map((r) => (
           <p key={r.id} className="mb-1.5 text-[12px] leading-[1.7] text-ink">
-            · {r.note} <span className="text-[10px] text-muted">— {r.by}</span>
+            {r.note} <span className="text-[10px] text-muted">{r.by}</span>
           </p>
         ))}
-        <p className="mt-2 text-[12px] leading-[1.7] text-ink">· {AI_REPORT.draft}</p>
+        <p className="mt-2 text-[12px] leading-[1.7] text-ink">{AI_REPORT.draft}</p>
       </div>
 
       {/* 안심방문 리포트로 건너가는 자리 (2026-08-28 질문: "케어리포트에서
@@ -224,22 +224,22 @@ function CareReport() {
           것이고, 방문 한 건을 20항목으로 평가한 것은 별도 문서다. 여기서만
           찾다가 못 찾는 일이 없게 링크를 둔다. 인쇄물에는 URL 로 남긴다. */}
       <div className="avoid-break">
-        <SectionTitle>방문 한 건을 자세히 — 안심방문 리포트</SectionTitle>
+        <SectionTitle>방문 한 건을 자세히: 안심방문 리포트</SectionTitle>
         <p className="text-[12px] leading-[1.7] text-ink">
-          이 월간 리포트는 한 달치를 모은 것입니다. 컨시어지가 방문 한 건을 몸 · 마음 · 집
-          20항목으로 평가한 결과는 안심방문 리포트에서 봅니다 —{" "}
-          {VISIT_REPORT.head.visitedAt} · {VISIT_REPORT.head.round}회차 · 담당{" "}
-          {VISIT_REPORT.head.by}.
+          이 월간 리포트는 한 달치를 모은 것입니다. 컨시어지가 방문 한 건을 몸, 마음, 집
+          20항목으로 평가한 결과는 안심방문 리포트에서 봅니다.{" "}
+          {VISIT_REPORT.head.visitedAt}, {VISIT_REPORT.head.round}회차, 담당{" "}
+          {VISIT_REPORT.head.concierge}.
         </p>
         <Link
           href="/report/visit?from=family"
           className="print-hide btn-press mt-2 inline-flex items-center gap-1.5 rounded-lg px-4 py-2.5 text-[13px] font-bold text-white"
           style={{ background: NAVY }}
         >
-          안심방문 리포트 열기 <span aria-hidden>›</span>
+          안심방문 리포트 열기
         </Link>
         <p className="mt-2 hidden text-[10px] text-muted print:block">
-          보호자 앱 · 마이 → 안심방문 리포트 보기
+          보호자 앱, 마이 → 안심방문 리포트 보기
         </p>
       </div>
     </DocShell>
@@ -368,7 +368,7 @@ function VisitReport() {
   return (
     <DocShell
       title="안심방문 리포트"
-      period={`${H.visitedAt} · ${H.round}회차`}
+      period={`${H.visitedAt}, ${H.round}회차`}
       backHref={fromFamily ? "/family/my" : "/concierge"}
       backLabel={fromFamily ? "마이로" : "컨시어지로"}
       docType="visit"
@@ -376,15 +376,15 @@ function VisitReport() {
       {/* 헤더 — 누구의 · 몇 회차 · 누가 다녀왔는지 + 종합 판정 + 방문확인 스탬프 */}
       <div className="avoid-break mt-3 flex flex-col gap-3 rounded-[14px] px-5 py-4 sm:flex-row sm:items-start sm:gap-4" style={{ background: NAVY }}>
         <div className="min-w-0 flex-1 text-white">
-          <div className="text-[10px] font-bold tracking-[.08em] text-white/60">
-            케이케어 방문 리포트 · {H.round}회차 · 데모 예시
+          <div className="text-[10px] font-bold text-white/60">
+            케이케어 방문 리포트, {H.round}회차, 데모 예시
           </div>
           <div className="mt-1 flex items-baseline gap-2">
             <span className="text-[24px] font-black">{H.client}</span>
-            <span className="text-[12px] text-white/75">{H.honorific} · {H.age}세</span>
+            <span className="text-[12px] text-white/75">{H.honorific}, {H.age}세</span>
           </div>
           <div className="mt-1 text-[10.5px] leading-[1.7] text-white/70">
-            {H.visitedAt} 방문 · 이전 방문 {H.prevAt} 대비 · 담당 컨시어지 {H.concierge} · {H.tags}
+            {H.visitedAt} 방문, 이전 방문 {H.prevAt} 대비, 담당 컨시어지 {H.concierge}, {H.tags}
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-3">
@@ -395,7 +395,7 @@ function VisitReport() {
           <span className="flex h-[54px] w-[54px] flex-col items-center justify-center rounded-full text-center text-[8px] font-bold leading-[1.4] text-white/80" style={{ border: "1.5px solid rgba(255,255,255,.4)" }}>
             <span>{H.stamp.line1}</span>
             <span className="font-num text-[10px]">{H.stamp.line2}</span>
-            <span className="text-[7px] tracking-[.08em]">K-CARE</span>
+            <span className="text-[7px]">K-CARE</span>
           </span>
         </div>
       </div>
@@ -423,7 +423,7 @@ function VisitReport() {
       </div>
 
       {/* 총평 — 사람이 쓴 문장 */}
-      <div className="avoid-break mt-3 rounded-[14px] px-5 py-3.5" style={{ background: "rgba(176,141,87,.07)", borderLeft: `3px solid #B08D57` }}>
+      <div className="avoid-break mt-3 rounded-[14px] px-5 py-3.5" style={{ background: "rgba(176,141,87,.1)" }}>
         <p className="text-[11.5px] leading-[1.8] text-ink">
           <span className="font-black" style={{ color: NAVY }}>총평 </span>
           {VISIT_REPORT.summary}
@@ -439,7 +439,7 @@ function VisitReport() {
                 <Icon name={a.icon} size={12} strokeWidth={2} />
               </span>
               <span className="text-[13px] font-black" style={{ color: NAVY }}>{a.axis}</span>
-              <span className="text-[9px] font-bold text-muted">{a.en} · {a.items.length}</span>
+              <span className="text-[9px] font-bold text-muted">{a.items.length}가지</span>
             </div>
             <div className="mt-1">
               {a.items.map((it) => (
@@ -471,7 +471,7 @@ function VisitReport() {
       </div>
 
       <p className="mt-2 text-[9.5px] leading-[1.6] text-muted">
-        컨시어지 방문 기록 기반 자동 생성 리포트 · 데모 예시 · {AI_REPORT.hitl}
+        컨시어지 방문 기록 기반 자동 생성 리포트, 데모 예시, {AI_REPORT.hitl}
       </p>
     </DocShell>
   );
@@ -497,14 +497,14 @@ function LiveVisitReport() {
   const back = { backHref: fromFamily ? "/family/my" : "/concierge", backLabel: fromFamily ? "마이로" : "컨시어지로" };
   if (!r.sent)
     return (
-      <DocShell title="안심방문 리포트" period={`${LIVE_TAG} · 발송 전`} {...back} docType="visit-live" live={{ stamp: "관제 검수 뒤 발송", canon: "visit-live-pending" }}>
+      <DocShell title="안심방문 리포트" period={`${LIVE_TAG}, 발송 전`} {...back} docType="visit-live" live={{ stamp: "관제 검수 뒤 발송", canon: "visit-live-pending" }}>
         <div className="mt-4 rounded-[14px] border border-navy/[.1] px-5 py-6 text-center">
           <div className="text-[16px] font-black" style={{ color: NAVY }}>이번 방문 리포트는 아직 오지 않았습니다</div>
           <p className="mt-2 text-[13px] leading-[1.8] text-muted">
             컨시어지가 방문을 마치면 관제가 기록을 검수한 뒤 보내 드립니다.
             <br />
             지금 단계: <b className="text-ink">{STAGE_LABEL[r.stage]}</b>
-            {r.stage === "active" && r.total ? ` · 점검 ${r.done}/${r.total}` : ""}
+            {r.stage === "active" && r.total ? `, 점검 ${r.done}/${r.total}` : ""}
           </p>
         </div>
       </DocShell>
@@ -516,22 +516,22 @@ function LiveVisitReport() {
     return (
       <DocShell
         title="미팅 리포트"
-        period={`${p.long} · ${LIVE_TAG}`}
+        period={`${p.long}, ${LIVE_TAG}`}
         {...back}
         docType="visit-live"
-        live={{ stamp: `${ymdDot(r.sentTs)} 발송 · 실제 만남 기록`, canon: JSON.stringify({ type: "visit-live", mode: "meet", visitedTs: r.visitedTs, sentTs: r.sentTs, memo: r.memo, ask: r.ask, meet: { ...m, sensors: null } }) }}
+        live={{ stamp: `${ymdDot(r.sentTs)} 발송, 실제 만남 기록`, canon: JSON.stringify({ type: "visit-live", mode: "meet", visitedTs: r.visitedTs, sentTs: r.sentTs, memo: r.memo, ask: r.ask, meet: { ...m, sensors: null } }) }}
       >
         <div className="avoid-break mt-3 flex flex-col gap-1 rounded-[14px] px-5 py-4 text-white" style={{ background: NAVY }}>
-          <div className="text-[10px] font-bold tracking-[.08em] text-white/60">케이케어 미팅 리포트 · {LIVE_TAG} · 실제 만남 기록</div>
+          <div className="text-[10px] font-bold text-white/60">케이케어 미팅 리포트, {LIVE_TAG}, 실제 만남 기록</div>
           <div className="flex items-baseline gap-2">
             <span className="text-[24px] font-black">{r.client}</span>
             <span className="text-[12px] text-white/75">어르신</span>
             <span className="ml-auto rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold" style={{ color: NAVY }}>
-              종합 · {m.level}
+              종합 {m.level}
             </span>
           </div>
           <div className="text-[10.5px] leading-[1.7] text-white/70">
-            {p.range} · 만남 {p.meetDay} · {MEET_PLACE} · 담당 컨시어지 {r.concierge.pri} · 관제 검수 {r.reviewedAt || "—"} · 발송 {r.sentAt}
+            {p.range}, 만남 {p.meetDay}, {MEET_PLACE}, 담당 컨시어지 {r.concierge.pri}, 관제 검수 {r.reviewedAt || "—"}, 발송 {r.sentAt}
           </div>
         </div>
         <div className="mt-3">
@@ -543,26 +543,26 @@ function LiveVisitReport() {
   return (
     <DocShell
       title="안심방문 리포트"
-      period={`${ymdDot(r.visitedTs)} 방문 · ${LIVE_TAG}`}
+      period={`${ymdDot(r.visitedTs)} 방문, ${LIVE_TAG}`}
       {...back}
       docType="visit-live"
-      live={{ stamp: `${ymdDot(r.sentTs)} 발송 · 실제 방문 기록`, canon: JSON.stringify({ type: "visit-live", visitedTs: r.visitedTs, sentTs: r.sentTs, axes: r.axes, memo: r.memo, photos: r.photos, ...(r.ask ? { ask: r.ask } : {}) }) }}
+      live={{ stamp: `${ymdDot(r.sentTs)} 발송, 실제 방문 기록`, canon: JSON.stringify({ type: "visit-live", visitedTs: r.visitedTs, sentTs: r.sentTs, axes: r.axes, memo: r.memo, photos: r.photos, ...(r.ask ? { ask: r.ask } : {}) }) }}
     >
       <div className="avoid-break mt-3 flex flex-col gap-3 rounded-[14px] px-5 py-4 sm:flex-row sm:items-start sm:gap-4" style={{ background: NAVY }}>
         <div className="min-w-0 flex-1 text-white">
-          <div className="text-[10px] font-bold tracking-[.08em] text-white/60">케이케어 방문 리포트 · {LIVE_TAG} · 실제 방문 기록</div>
+          <div className="text-[10px] font-bold text-white/60">케이케어 방문 리포트, {LIVE_TAG}, 실제 방문 기록</div>
           <div className="mt-1 flex items-baseline gap-2">
             <span className="text-[24px] font-black">{r.client}</span>
             <span className="text-[12px] text-white/75">어르신</span>
           </div>
           <div className="mt-1 text-[10.5px] leading-[1.7] text-white/70">
-            {ymdDot(r.visitedTs)} 방문 · 담당 컨시어지 {r.concierge.pri}{r.concierge.sub ? ` · ${r.concierge.sub}` : ""} · 관제 검수 {r.reviewedAt || "—"} · 발송 {r.sentAt}
+            {ymdDot(r.visitedTs)} 방문, 담당 컨시어지 {r.concierge.pri}{r.concierge.sub ? `, ${r.concierge.sub}` : ""}, 관제 검수 {r.reviewedAt || "—"}, 발송 {r.sentAt}
           </div>
         </div>
         <span className="flex h-[54px] w-[54px] shrink-0 flex-col items-center justify-center rounded-full text-center text-[8px] font-bold leading-[1.4] text-white/80" style={{ border: "1.5px solid rgba(255,255,255,.4)" }}>
           <span>방문확인</span>
           <span className="font-num text-[10px]">{ymdDot(r.visitedTs).slice(5)}</span>
-          <span className="text-[7px] tracking-[.08em]">K-CARE</span>
+          <span className="text-[7px]">K-CARE</span>
         </span>
       </div>
 
@@ -585,12 +585,12 @@ function LiveVisitReport() {
         )}
       </div>
 
-      <div className="avoid-break mt-3 rounded-[14px] px-5 py-3.5" style={{ background: "rgba(176,141,87,.07)", borderLeft: "3px solid #B08D57" }}>
+      <div className="avoid-break mt-3 rounded-[14px] px-5 py-3.5" style={{ background: "rgba(176,141,87,.1)" }}>
         <p className="text-[11.5px] leading-[1.8] text-ink">
           <span className="font-black" style={{ color: NAVY }}>총평 </span>
           {r.memo || "컨시어지가 남긴 총평이 없습니다."}
         </p>
-        <p className="mt-1 text-[10.5px] text-muted">현장 사진 {r.photos}장 · 사진 파일은 베타에서 저장하지 않습니다</p>
+        <p className="mt-1 text-[10.5px] text-muted">현장 사진 {r.photos}장, 사진 파일은 베타에서 저장하지 않습니다</p>
       </div>
 
       <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -636,8 +636,8 @@ function LiveVisitReport() {
       )}
 
       <p className="mt-2 text-[9.5px] leading-[1.6] text-muted">
-        컨시어지 방문 기록 → 관제 검수 → 보호자 발송 · 관찰 기록이며 진단 · 판단이 아닙니다
-        {Object.keys(r.gradeCounts).length > 0 ? " · 상태는 컨시어지가 고른 항목에만 붙습니다" : ""} · 확인하지 않은 항목은 이번 방문에서 보지 않은 것입니다
+        컨시어지 방문 기록 → 관제 검수 → 보호자 발송, 관찰 기록이며 진단·판단이 아닙니다
+        {Object.keys(r.gradeCounts).length > 0 ? ", 상태는 컨시어지가 고른 항목에만 붙습니다" : ""}, 확인하지 않은 항목은 이번 방문에서 보지 않은 것입니다
       </p>
     </DocShell>
   );
@@ -667,13 +667,13 @@ function LiveEscortReport() {
   const back = { backHref: fromFamily ? "/family/my" : "/concierge", backLabel: fromFamily ? "마이로" : "컨시어지로" };
   if (!sent)
     return (
-      <DocShell title="동행 리포트" period={`${LIVE_TAG} · 전달 전`} {...back} docType="escort-live" live={{ stamp: "관제 검수 뒤 전달", canon: "escort-live-pending" }}>
+      <DocShell title="동행 리포트" period={`${LIVE_TAG}, 전달 전`} {...back} docType="escort-live" live={{ stamp: "관제 검수 뒤 전달", canon: "escort-live-pending" }}>
         <div className="mt-4 rounded-[14px] border border-navy/[.1] px-5 py-6 text-center">
           <div className="text-[16px] font-black" style={{ color: NAVY }}>동행 리포트가 아직 오지 않았습니다</div>
           <p className="mt-2 text-[13px] leading-[1.8] text-muted">
             병원 동행을 마치면 컨시어지가 적은 기록을 확인한 뒤 보내 드립니다.
             <br />
-            지금 단계: <b className="text-ink">{e.savedAt ? "컨시어지가 동행 기록을 저장했습니다 — 관제 검수 뒤 전달" : "동행 기록 전"}</b>
+            지금 단계: <b className="text-ink">{e.savedAt ? "컨시어지가 동행 기록을 저장했습니다. 관제 검수 뒤 전달" : "동행 기록 전"}</b>
           </p>
         </div>
       </DocShell>
@@ -681,40 +681,40 @@ function LiveEscortReport() {
   return (
     <DocShell
       title="동행 리포트"
-      period={`${ymdDot(e.savedAt)} 병원 동행 · ${LIVE_TAG}`}
+      period={`${ymdDot(e.savedAt)} 병원 동행, ${LIVE_TAG}`}
       {...back}
       docType="escort-live"
-      live={{ stamp: `${ymdDot(e.sentAt)} ${hmDot(e.sentAt)} 전달 · 실제 동행 기록`, canon: JSON.stringify({ type: "escort-live", note: e.note, photos: e.photos, recorded: e.recorded, savedAt: e.savedAt, sentAt: e.sentAt }) }}
+      live={{ stamp: `${ymdDot(e.sentAt)} ${hmDot(e.sentAt)} 전달, 실제 동행 기록`, canon: JSON.stringify({ type: "escort-live", note: e.note, photos: e.photos, recorded: e.recorded, savedAt: e.savedAt, sentAt: e.sentAt }) }}
     >
       <div className="avoid-break mt-3 rounded-[14px] px-5 py-4 text-white" style={{ background: NAVY }}>
-        <div className="text-[10px] font-bold tracking-[.08em] text-white/60">케이케어 동행 리포트 · {LIVE_TAG} · 실제 동행 기록</div>
+        <div className="text-[10px] font-bold text-white/60">케이케어 동행 리포트, {LIVE_TAG}, 실제 동행 기록</div>
         <div className="mt-1 flex items-baseline gap-2">
           <span className="text-[24px] font-black">{LIVE_ELDER}</span>
-          <span className="text-[12px] text-white/75">어르신 · 병원 동행</span>
+          <span className="text-[12px] text-white/75">어르신, 병원 동행</span>
         </div>
         <div className="mt-1 text-[10.5px] leading-[1.7] text-white/70">
-          기록 저장 {ymdDot(e.savedAt)} {hmDot(e.savedAt)} · 담당 컨시어지 {e.by || "—"} · 가족 전달 {hmDot(e.sentAt)}
+          기록 저장 {ymdDot(e.savedAt)} {hmDot(e.savedAt)}, 담당 컨시어지 {e.by || "—"}, 가족 전달 {hmDot(e.sentAt)}
         </div>
       </div>
       <div className="avoid-break">
-        <SectionTitle>동행 기록 — 컨시어지가 적은 그대로</SectionTitle>
-        <p className="whitespace-pre-wrap rounded-[14px] px-5 py-3.5 text-[12.5px] leading-[1.85] text-ink" style={{ background: "rgba(176,141,87,.07)", borderLeft: "3px solid #B08D57" }}>
+        <SectionTitle>동행 기록: 컨시어지가 적은 그대로</SectionTitle>
+        <p className="whitespace-pre-wrap rounded-[14px] px-5 py-3.5 text-[12.5px] leading-[1.85] text-ink" style={{ background: "rgba(176,141,87,.1)" }}>
           {e.note}
         </p>
       </div>
       <div className="avoid-break grid grid-cols-1 gap-x-8 sm:grid-cols-2">
-        <KV k="현장 사진" v={`${e.photos || 0}장 · 파일은 베타에서 저장하지 않습니다`} />
-        <KV k="영상 녹화" v={e.recorded ? "녹화함 — 컨시어지 기록" : "녹화하지 않음"} />
+        <KV k="현장 사진" v={`${e.photos || 0}장, 파일은 베타에서 저장하지 않습니다`} />
+        <KV k="영상 녹화" v={e.recorded ? "녹화함: 컨시어지 기록" : "녹화하지 않음"} />
       </div>
       <p className="mt-3 text-[9.5px] leading-[1.6] text-muted">
-        컨시어지 동행 기록 → 컨시어지 검수 확정 → 보호자 전달 · 의료진 말씀과 현장에서 있었던 일의 기록이며 진단 · 판단이 아닙니다
+        컨시어지 동행 기록 → 컨시어지 검수 확정 → 보호자 전달·의료진 말씀과 현장에서 있었던 일의 기록이며 진단·판단이 아닙니다
       </p>
     </DocShell>
   );
 }
 function DemoEscortReport() {
   return (
-    <DocShell title="동행 리포트" period={`${CARE_TEAM.dateLabel} · 김순자 (78) 가구`} backHref="/family/my" backLabel="마이로" docType="escort">
+    <DocShell title="동행 리포트" period={`${CARE_TEAM.dateLabel}, 김순자 (78) 가구`} backHref="/family/my" backLabel="마이로" docType="escort">
       <div className="avoid-break">
         <SectionTitle>동행 기록 (데모 예시)</SectionTitle>
         <p className="text-[12.5px] leading-[1.85] text-ink">{AI_REPORT.draft}</p>
@@ -731,7 +731,7 @@ function EscortReportPage() {
 // ── 경영 월간 리포트 ──
 function ExecReport() {
   return (
-    <DocShell title="월간 사람 · 경영 리포트" period="2026년 7월 · 강남지점" backHref="/admin" backLabel="경영 콘솔로" docType="exec" glossary={["NPS", "LTV", "Closed Loop", "라이프사이클"]}>
+    <DocShell title="월간 사람, 경영 리포트" period="2026년 7월, 강남지점" backHref="/admin" backLabel="경영 콘솔로" docType="exec" glossary={["NPS", "LTV", "Closed Loop", "라이프사이클"]}>
       <div className="avoid-break">
         <SectionTitle>사람 KPI</SectionTitle>
         <div className="grid grid-cols-3 gap-3">
@@ -746,7 +746,7 @@ function ExecReport() {
       </div>
 
       <div className="avoid-break">
-        <SectionTitle>주간 브리핑 요약 (AI · 집계 전용)</SectionTitle>
+        <SectionTitle>주간 브리핑 요약 (AI, 집계 전용)</SectionTitle>
         <p className="text-[12px] font-bold leading-[1.7] text-ink">{EXEC_BRIEF.summary}</p>
         {EXEC_BRIEF.items.map((b) => (
           <div key={b.k} className="flex gap-3 border-b border-navy/[.08] py-[7px] text-[12px]">
@@ -757,7 +757,7 @@ function ExecReport() {
       </div>
 
       <div className="avoid-break">
-        <SectionTitle>라이프사이클 · NPS</SectionTitle>
+        <SectionTitle>라이프사이클, NPS</SectionTitle>
         <div className="grid grid-cols-2 gap-6">
           <div>
             {LIFECYCLE_STAGES.map((s) => (
@@ -777,7 +777,7 @@ function ExecReport() {
       </div>
 
       <div className="avoid-break">
-        <SectionTitle>케어 성과 · 신뢰 거버넌스</SectionTitle>
+        <SectionTitle>케어 성과, 신뢰 거버넌스</SectionTitle>
         <div className="grid grid-cols-2 gap-6">
           <div>
             {CARE_OUTCOMES.map((c) => (
@@ -791,7 +791,7 @@ function ExecReport() {
           </div>
         </div>
         <p className="mt-2 text-[10px] leading-[1.6] text-muted">
-          컨시어지 평가에 판매액 · 업셀 지표를 사용하지 않습니다 (원칙 1) · 개별 사건은 포함하지
+          컨시어지 평가에 판매액·업셀 지표를 사용하지 않습니다. 개별 사건은 포함하지
           않습니다 (집계 전용)
         </p>
       </div>
@@ -807,7 +807,7 @@ export default function ReportPage() {
   if (!Comp)
     return (
       <div className="flex min-h-screen items-center justify-center bg-paper text-[14px] text-muted">
-        리포트 준비 중 — /report/care · /report/visit · /report/escort · /report/exec
+        리포트 준비 중: /report/care, /report/visit, /report/escort, /report/exec
       </div>
     );
   return <Comp />;

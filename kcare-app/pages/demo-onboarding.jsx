@@ -138,7 +138,7 @@ function Onboarding() {
       type: "pushEvent",
       payload: {
         kind: "가입",
-        text: `신규 접수 — ${track?.short} · ${lockName ? LIVE_ELDER : form.elderName || (track?.needsRelation ? LIVE_ELDER : "본인")} (${form.district})${salesRef ? ` · 추천 ${salesRef}` : ""}`,
+        text: `신규 접수: ${track?.short}, ${lockName ? LIVE_ELDER : form.elderName || (track?.needsRelation ? LIVE_ELDER : "본인")} (${form.district})${salesRef ? `, 추천 ${salesRef}` : ""}`,
         color: "#8FE3C0",
       },
     });
@@ -148,7 +148,7 @@ function Onboarding() {
   return (
     <>
       <Head>
-        <title>가입 상담 — K-CARE</title>
+        <title>가입 상담 | K-CARE</title>
       </Head>
       <div className="min-h-screen bg-nav">
         <div className="mx-auto min-h-screen w-full max-w-[430px] bg-paper px-4 pb-16 pt-5">
@@ -209,7 +209,7 @@ function Onboarding() {
                     </div>
                     <div className="mt-0.5 truncate text-[12px] text-muted">
                       {form.auth === "google" && form.authEmail
-                        ? `${form.authEmail}${GOOGLE_ENABLED ? "" : " · 시뮬레이션"}`
+                        ? `${form.authEmail}${GOOGLE_ENABLED ? "" : ", 시뮬레이션"}`
                         : "실제 로그인은 앱 키 등록 후"}
                     </div>
                   </div>
@@ -275,7 +275,7 @@ function Onboarding() {
                           <div className="mt-1 text-[13px] leading-[1.65] text-muted">{t.askSub}</div>
                           {on && (
                             <div className="animate-tickIn mt-2.5 rounded-[10px] bg-navy/[.045] px-3 py-2 text-[12.5px] leading-[1.7] text-ink">
-                              <b className="text-navy">{t.checkTitle}</b> · {t.checkNote}
+                              <b className="text-navy">{t.checkTitle}</b>, {t.checkNote}
                             </div>
                           )}
                         </div>
@@ -387,8 +387,7 @@ function Onboarding() {
                       </div>
                       {form.careLocation === "hospital" && (
                         <p className="animate-tickIn mt-2.5 rounded-xl bg-navy/5 p-3 text-[13px] leading-[1.7] text-muted">
-                          요양병원에 계신 부모님께는 병원 생활에 맞는 물품(저자극 물티슈 ·
-                          가족사진 액자)과 <b className="text-navy">요양병원 21항목 점검</b>으로
+                          요양병원에 계신 부모님께는 병원 생활에 맞는 물품(저자극 물티슈, 가족사진 액자)과 <b className="text-navy">요양병원 21항목 점검</b>으로
                           바뀌어 제공됩니다. 워치 착용이 어려우면 상태를 확인하고 맞는 물품으로
                           대체합니다.
                         </p>
@@ -418,8 +417,8 @@ function Onboarding() {
                       </div>
                       {couple && (
                         <p className="animate-tickIn mt-2.5 rounded-xl bg-navy/5 p-3 text-[13px] leading-[1.7] text-muted">
-                          부부 가구는 월 <b className="text-navy">{fmtWon(HOUSEHOLD.monthly)}</b> —{" "}
-                          {HOUSEHOLD.conditions.join(" · ")}. 부부 가구 가입·설치비는 확정 전이라 배정
+                          부부 가구는 월 <b className="text-navy">{fmtWon(HOUSEHOLD.monthly)}</b>,{" "}
+                          {HOUSEHOLD.conditions.join(", ")}. 부부 가구 가입·설치비는 확정 전이라 배정
                           상담에서 안내드립니다.
                         </p>
                       )}
@@ -503,7 +502,7 @@ function Onboarding() {
                     onChange={(e) => set({ address: e.target.value })}
                     type="text"
                     autoComplete="street-address"
-                    placeholder="시 · 구 · 동 · 상세 주소"
+                    placeholder="시, 구, 동, 상세 주소"
                     className="mt-2 w-full rounded-xl border border-navy/15 bg-white px-3.5 py-3 text-[16px] outline-none focus:border-gold"
                   />
                   <p className="mt-1.5 text-[12px] leading-[1.6] text-muted">
@@ -525,26 +524,26 @@ function Onboarding() {
                     />
                     <p className="mt-1.5 text-[12px] leading-[1.6] text-muted">
                       첫 방문 전에 컨시어지가 인사 전화를 드립니다. 어르신이 전화를 어려워하시면
-                      비워 두셔도 됩니다 — 보호자 번호로 연락합니다.
+                      비워 두셔도 됩니다. 보호자 번호로 연락합니다.
                     </p>
                   </div>
                 )}
                 {/* 영업자 추천 코드 (선택) — 영업자 링크로 들어오면 이미 채워져 있다 (2026-09-23).
                     이 코드로 들어온 신청은 영업자 화면(/sales) '내가 모집한 고객'에 잡힌다. */}
                 <div className="mt-5">
-                  <label htmlFor="ob-sales-ref" className="text-[12px] font-bold uppercase tracking-[.14em] text-muted/90">
+                  <label htmlFor="ob-sales-ref" className="text-[12px] font-bold text-muted/90">
                     추천 영업자 코드 (선택)
                   </label>
                   <input
                     id="ob-sales-ref"
                     value={form.salesRef}
                     onChange={(e) => set({ salesRef: e.target.value.toUpperCase() })}
-                    placeholder="예: S-0012 · 없으면 비워 두세요"
+                    placeholder="예: S-0012, 없으면 비워 두세요"
                     className="mt-2 w-full rounded-xl border border-navy/15 bg-white px-3.5 py-3 font-num text-[16px] outline-none focus:border-gold"
                   />
                   {form.salesRef.trim() && !isRepCode(form.salesRef) && (
                     <p className="mt-1.5 text-[12px] font-bold leading-[1.6] text-amber">
-                      코드는 S- 로 시작합니다 (예: S-0012 · S-영업자아이디). 받으신 코드를 다시 확인해 주세요.
+                      코드는 S- 로 시작합니다 (예: S-0012, S-영업자아이디). 받으신 코드를 다시 확인해 주세요.
                     </p>
                   )}
                 </div>
@@ -708,20 +707,20 @@ function Onboarding() {
                         {result?.tier === 2 ? "별도 산정" : fmtWon(monthlyFee)}
                       </span>
                       {result?.tier !== 2 && (
-                        <span className="text-[13px] opacity-70">/ 월 · 1급지{couple ? " · 부부 가구" : ""}</span>
+                        <span className="text-[13px] opacity-70">/ 월, 1급지{couple ? ", 부부 가구" : ""}</span>
                       )}
                     </div>
                     <div className="mt-1.5 text-[12px] leading-[1.7] opacity-70">
                       {couple ? (
                         <>
-                          부부 가구 가입·설치비는 확정 전 — 배정 상담에서 안내 · 최소 약정 {track.billing.term}개월 ·{" "}
+                          부부 가구 가입·설치비는 확정 전: 배정 상담에서 안내, 최소 약정 {track.billing.term}개월,{" "}
                           {track.billing.note}
                         </>
                       ) : (
                         <>
                           최초 1회 가입·설치비{" "}
-                          {track.billing.entry != null ? fmtWon(track.billing.entry) : "확정 전 — 배정 상담에서 안내"} · 최소 약정{" "}
-                          {track.billing.term}개월 · {track.billing.note}
+                          {track.billing.entry != null ? fmtWon(track.billing.entry) : "확정 전: 배정 상담에서 안내"}, 최소 약정{" "}
+                          {track.billing.term}개월, {track.billing.note}
                         </>
                       )}
                     </div>
@@ -763,7 +762,7 @@ function Onboarding() {
                       {track.billing.costBasis ? (
                         <>
                           {" "}
-                          (참고 — 1회 수행 원가 {fmtWon(track.billing.costBasis)})
+                          (참고, 1회 수행 원가 {fmtWon(track.billing.costBasis)})
                         </>
                       ) : null}
                     </div>
@@ -796,12 +795,12 @@ function Onboarding() {
                     [
                       "agreeTerms",
                       "서비스 이용약관 동의",
-                      "역할 범위 · 보호자 부재 시 조치 · 긴급 대응은 접수 + 119 연계까지",
+                      "역할 범위, 보호자 부재 시 조치, 긴급 대응은 접수 + 119 연계까지",
                     ],
                     [
                       "agreePrivacy",
                       "개인정보·건강정보 처리 동의",
-                      "케어 프로필 구축 · 리포트 작성 목적. 건강정보는 서비스 제공 외 목적으로 쓰지 않습니다.",
+                      "케어 프로필 구축, 리포트 작성 목적. 건강정보는 서비스 제공 외 목적으로 쓰지 않습니다.",
                     ],
                   ].map(([key, label, desc]) => (
                     <button
@@ -860,8 +859,8 @@ function Onboarding() {
                 >
                   {form.agreeTerms && form.agreePrivacy
                     ? priced
-                      ? "가입 신청 (결제 연동 대기 · 데모)"
-                      : "상담 신청 (요금 확정 후 결제 · 데모)"
+                      ? "가입 신청 (결제 연동 대기, 데모)"
+                      : "상담 신청 (요금 확정 후 결제, 데모)"
                     : "필수 동의 후 진행할 수 있습니다"}
                 </PrimaryButton>
               </div>
@@ -887,26 +886,26 @@ function Onboarding() {
                   {[
                     ["신청 서비스", track.short],
                     ...(form.auth
-                      ? [["가입 방식", form.auth === "google" && form.authEmail ? `Google 로그인${GOOGLE_ENABLED ? "" : " (시뮬레이션)"} · ${form.authEmail}` : `${AUTH_LABEL[form.auth]} 간편가입 (데모)`]]
+                      ? [["가입 방식", form.auth === "google" && form.authEmail ? `Google 로그인${GOOGLE_ENABLED ? "" : " (시뮬레이션)"}, ${form.authEmail}` : `${AUTH_LABEL[form.auth]} 간편가입 (데모)`]]
                       : []),
                     ...(track.needsRelation
                       ? [
                           ["거주 형태", hospital ? "요양병원" : "자택"],
-                          ["가구 구성", couple ? `부부 두 분 · 월 ${fmtWon(HOUSEHOLD.monthly)}` : "한 분"],
+                          ["가구 구성", couple ? `부부 두 분, 월 ${fmtWon(HOUSEHOLD.monthly)}` : "한 분"],
                         ]
                       : []),
-                    [who, `${lockName ? LIVE_ELDER : form.elderName || (track.needsRelation ? LIVE_ELDER : "본인")}님 · ${form.district}`],
+                    [who, `${lockName ? LIVE_ELDER : form.elderName || (track.needsRelation ? LIVE_ELDER : "본인")}님, ${form.district}`],
                     track.needsRelation
                       ? [
                           "보호자",
-                          `${form.rel === "기타" ? form.relDetail || "기타" : form.rel} · ${form.phone || "연락처 미입력"}`,
+                          `${form.rel === "기타" ? form.relDetail || "기타" : form.rel}, ${form.phone || "연락처 미입력"}`,
                         ]
-                      : ["신청자", `${form.forSelf ? "본인" : "대신 신청"} · ${form.phone || "연락처 미입력"}`],
+                      : ["신청자", `${form.forSelf ? "본인" : "대신 신청"}, ${form.phone || "연락처 미입력"}`],
                     ...(form.address.trim() ? [["주소", form.address.trim()]] : []),
                     ...(track.needsRelation && form.elderPhone.trim() ? [["어르신 전화", form.elderPhone.trim()]] : []),
                     ["서비스 지역", result?.tier === 2 ? "2급지 (별도 산정)" : "1급지"],
                     // 결제권한 — 한 가족 그룹이면 누구나 금액 제한 없이 (2026-10-22)
-                    priced ? ["결제권한", "가족 누구나 · 금액 제한 없이"] : ["요금", "상담 후 확정 (아직 청구 없음)"],
+                    priced ? ["결제권한", "가족 누구나, 금액 제한 없이"] : ["요금", "상담 후 확정 (아직 청구 없음)"],
                     ["방문기록 영상", form.videoConsent ? "동의" : "미동의 (언제든 변경 가능)"],
                     ...(salesRefLabel ? [["추천 영업자", salesRefLabel]] : []),
                   ].map(([k, v]) => (
@@ -932,7 +931,7 @@ function Onboarding() {
                     ? [
                         track.next[0],
                         track.next[1],
-                        ["첫 병원 방문", "물티슈 · 가족사진 액자 전달 · 요양병원 21항목 확인"],
+                        ["첫 병원 방문", "물티슈, 가족사진 액자 전달, 요양병원 21항목 확인"],
                       ]
                     : track.next
                   ).map(([tt, d], i) => (
@@ -943,7 +942,7 @@ function Onboarding() {
                       <div>
                         <div className="text-[16px] font-bold text-navy">{tt}</div>
                         <div className="text-[13px] text-muted">
-                          {i === 1 && form.phone ? `${d} · ${form.phone}로 연락` : d}
+                          {i === 1 && form.phone ? `${d}, ${form.phone}로 연락` : d}
                         </div>
                       </div>
                     </li>
@@ -957,7 +956,7 @@ function Onboarding() {
                   <SectionLabel>가족과 함께 보세요</SectionLabel>
                   <p className="mt-2 text-[14px] leading-[1.7] text-ink">
                     지금 가입하신 분이 <b>주 보호자</b>입니다. 형제자매 등 부보호자는 마이 탭의{" "}
-                    <b>초대 링크</b>로 참여할 수 있어요 — 리포트는 함께 보고, 결제는 가족 누구나 해요 (카드 등록 · 바꾸기는 주
+                    <b>초대 링크</b>로 참여할 수 있어요. 리포트는 함께 보고, 결제는 가족 누구나 해요 (카드 등록·바꾸기는 주
                     보호자). {/* 2026-10-22 결정 §3 — 결제 승인 단계는 없앴다 */}
                   </p>
                 </Card>

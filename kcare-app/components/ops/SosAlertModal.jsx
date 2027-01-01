@@ -29,14 +29,14 @@ export default function SosAlertModal({ customer, sosAt, elapsed, dispatched, ca
       >
         <div className="animate-sosPulse bg-danger px-5 py-4 text-white">
           <div className="flex items-center justify-between gap-3">
-            <span className="rounded-lg bg-white/[.18] px-2.5 py-1 text-[12px] font-bold tracking-[.14em]">SOS 발생</span>
-            <span className="font-num text-[13px] opacity-90">{at} · 경과 {elapsed}</span>
+            <span className="rounded-lg bg-white/[.18] px-2.5 py-1 text-[12px] font-bold">SOS 발생</span>
+            <span className="font-num text-[13px] opacity-90">{at}, 경과 {elapsed}</span>
           </div>
           <h2 id="sos-alert-title" className="mt-2 text-[22px] font-bold leading-[1.35]">
             {c.name}{c.age ? ` (${c.age})` : ""} 어르신 SOS 버튼 발신
           </h2>
           <p id="sos-alert-desc" className="mt-0.5 text-[14px] opacity-90">
-            {c.district} · 목표 응답 60초 이내 · {dispatched ? "급파 지시됨" : "급파 지시 전"}
+            {c.district}, 목표 응답 60초 이내, {dispatched ? "급파 지시됨" : "급파 지시 전"}
           </p>
         </div>
         <div className="space-y-2 px-5 py-4 text-[14px]">
@@ -75,7 +75,7 @@ export default function SosAlertModal({ customer, sosAt, elapsed, dispatched, ca
             {dispatched ? "급파 중" : canDispatch ? "급파 지시" : "급파할 컨시어지 없음"}
           </button>
           <button onClick={onClose} className="btn-press w-full rounded-xl py-2 text-[13px] font-bold text-muted underline underline-offset-2">
-            닫기 — 위쪽 빨간 배너에서 계속 처리
+            닫기: 위쪽 빨간 배너에서 계속 처리
           </button>
         </div>
       </div>

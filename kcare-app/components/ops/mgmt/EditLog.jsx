@@ -28,7 +28,7 @@ export function EditDrawer({ title, sub, fields, onClose, onSave }) {
       footer={
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-[11px] text-muted">
-            수정자 {OPERATOR.name} · {OPERATOR.role} · {OPERATOR.account}
+            수정자 {OPERATOR.name}, {OPERATOR.role}, {OPERATOR.account}
           </span>
           <div className="flex gap-2">
             <Btn ghost tone="muted" onClick={onClose}>취소</Btn>
@@ -53,11 +53,11 @@ export function EditDrawer({ title, sub, fields, onClose, onSave }) {
           type="textarea"
           value={reason}
           onChange={setReason}
-          placeholder="누가 왜 요청했는지 · 근거 (4자 이상)"
+          placeholder="누가 왜 요청했는지, 근거 (4자 이상)"
           required
           hint="사유 없이는 저장되지 않습니다. 저장하면 기존 값은 지워지지 않고 이력으로 보존됩니다."
         />
-        <Note>수정일시 · 접속계정 · 이름 · 권한 · 항목 · 수정 전 · 수정 후 · 사유가 감사로그에 남습니다. 일반 사용자는 이력을 삭제·수정할 수 없습니다.</Note>
+        <Note>수정일시, 접속계정, 이름, 권한, 항목, 수정 전, 수정 후, 사유가 감사로그에 남습니다. 일반 사용자는 이력을 삭제·수정할 수 없습니다.</Note>
       </div>
     </Drawer>
   );
@@ -65,7 +65,7 @@ export function EditDrawer({ title, sub, fields, onClose, onSave }) {
 
 // 한 건이 한 덩어리 — 무엇을(항목) · 수정 전 → 수정 후 · 사유 · 언제 · 누가(이름 · 권한 · 계정).
 // 전에는 6칸 표라 상세 패널(좁은 오른쪽 칸)에서 '사유' 칸이 가로 스크롤 밖으로 밀려 보이지 않았다 (2026-10-28 요청 3 · 4 확인)
-const whoOf = (r) => `${r.name}${r.role && !String(r.name || "").includes(r.role) ? ` (${r.role})` : ""}${r.account && r.account !== "—" ? ` · ${r.account}` : ""}`;
+const whoOf = (r) => `${r.name}${r.role && !String(r.name || "").includes(r.role) ? ` (${r.role})` : ""}${r.account && r.account !== "—" ? `, ${r.account}` : ""}`;
 
 export function HistoryTable({ rows }) {
   if (!rows.length) return <Empty>수정 이력이 없습니다. 정보를 수정하면 사유와 함께 여기에 쌓입니다.</Empty>;
@@ -76,7 +76,7 @@ export function HistoryTable({ rows }) {
           <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
             <span className="font-bold text-navy">{r.field}</span>
             <span className="font-num text-[11px] text-muted">
-              {r.at} · {whoOf(r)}
+              {r.at}, {whoOf(r)}
             </span>
           </div>
           <div className="mt-0.5 leading-[1.6] text-ink">
@@ -85,7 +85,7 @@ export function HistoryTable({ rows }) {
             <span className="sr-only">에서 바뀜:</span>
             <b className="text-navy">{r.after}</b>
           </div>
-          <div className="mt-0.5 text-[12px] leading-[1.6] text-muted">사유 — {r.reason}</div>
+          <div className="mt-0.5 text-[12px] leading-[1.6] text-muted">사유: {r.reason}</div>
         </li>
       ))}
     </ul>

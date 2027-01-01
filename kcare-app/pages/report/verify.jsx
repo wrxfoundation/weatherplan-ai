@@ -10,7 +10,7 @@ import { canonicalDoc } from "./[type]";
 const DOCS = [
   ["care", "월간 케어 리포트"],
   ["visit", "동행 방문 리포트"],
-  ["exec", "월간 사람 · 경영 리포트"],
+  ["exec", "월간 사람, 경영 리포트"],
 ];
 
 export default function VerifyPage() {
@@ -40,7 +40,7 @@ export default function VerifyPage() {
   return (
     <>
       <Head>
-        <title>문서 검증 — K-CARE</title>
+        <title>문서 검증 | K-CARE</title>
       </Head>
       <div className="min-h-screen bg-paper px-4 py-10">
         <div className="mx-auto w-full max-w-[640px]">
@@ -71,7 +71,7 @@ export default function VerifyPage() {
             <button
               onClick={check}
               disabled={!input.trim()}
-              className="btn-press btn-dark mt-3 w-full rounded-xl bg-navy py-3 text-[15px] font-bold text-white disabled:opacity-50"
+              className="btn-press mt-3 w-full rounded-xl bg-navy py-3 text-[15px] font-bold text-white disabled:opacity-50"
             >
               대조하기
             </button>
@@ -82,8 +82,8 @@ export default function VerifyPage() {
                 }`}
               >
                 {result.ok
-                  ? `✓ 일치 — "${result.label}" 정본과 동일합니다`
-                  : "✕ 불일치 — 정본과 다릅니다. 위변조 또는 구버전 문서일 수 있습니다."}
+                  ? `✓ 일치: "${result.label}" 정본과 동일합니다`
+                  : "✕ 불일치: 정본과 다릅니다. 위변조 또는 구버전 문서일 수 있습니다."}
               </div>
             )}
           </div>
@@ -99,8 +99,8 @@ export default function VerifyPage() {
               ))}
             </div>
             <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-              앵커링 — 발행 시점 지문을 K-CARE Trust Chain(데모)에 기록해 사후 조작을 막습니다.
-              퍼블릭 체인 · 공인 타임스탬프(TSA) 연동은 실서비스 단계 과제입니다.
+              앵커링: 발행 시점 지문을 K-CARE Trust Chain(데모)에 기록해 사후 조작을 막습니다.
+              퍼블릭 체인, 공인 타임스탬프(TSA) 연동은 실서비스 단계 과제입니다.
             </p>
           </div>
         </main>

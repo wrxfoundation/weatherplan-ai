@@ -50,7 +50,7 @@ export async function applyPaidToHousehold(user, kind, refId, payment, { cart = 
     const next = applyToServerState(raw, user.household, actions);
     const { data: upd, error: e2 } = await client
       .from("households")
-      .update({ state: next, version: (data.version || 0) + 1, updated_at: new Date().toISOString(), updated_by: `결제 서버 · ${user.name || user.id}`.slice(0, 120) })
+      .update({ state: next, version: (data.version || 0) + 1, updated_at: new Date().toISOString(), updated_by: `결제 서버, ${user.name || user.id}`.slice(0, 120) })
       .eq("id", user.household)
       .eq("version", data.version || 0)
       .select("version");
@@ -78,7 +78,7 @@ export function requestPayable(state, ref, user) {
   if (!r) return { error: "REQUEST_NOT_FOUND", status: 404, message: "결제할 요청을 찾지 못했습니다. 화면을 새로 고친 뒤 다시 시도해 주세요." };
   const paid = paymentOf(state.payments, ref);
   if (paid && !paid.refund) return { error: "ALREADY_PAID", status: 409, message: "이미 결제한 요청입니다. 해주세요 탭에서 결제 내역을 확인해 주세요." };
-  if (r.status !== "awaitingPayment") return { error: "NOT_PAYABLE", status: 409, message: "결제할 단계가 아닌 요청입니다 (그 사이 취소 · 변경되었을 수 있습니다)." };
+  if (r.status !== "awaitingPayment") return { error: "NOT_PAYABLE", status: 409, message: "결제할 단계가 아닌 요청입니다 (그 사이 취소·변경되었을 수 있습니다)." };
   if (user?.role === "guardian" && payerOf(r) === "elder") return { error: "ELDER_PAYS", status: 403, message: "어르신이 직접 결제하기로 한 요청입니다. 어르신 화면에서 '가족에게 결제 부탁'을 누르시면 결제할 수 있어요." };
   const amount = Number(r.amount);
   if (!Number.isInteger(amount) || amount <= 0) return { error: "PRICE_NOT_SET", status: 409, message: "요금이 아직 정해지지 않은 요청입니다." };

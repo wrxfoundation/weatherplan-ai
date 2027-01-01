@@ -30,9 +30,9 @@ export default function SleepPage() {
   return (
     <>
       <Head>
-        <title>수면 — K-CARE</title>
+        <title>수면 | K-CARE</title>
       </Head>
-      <FamilyLayout back="/family" backLabel="홈으로 돌아가기" sub={live ? subj : `${subj} · ${FIT3_INFO.device}`} title="수면">
+      <FamilyLayout back="/family" backLabel="홈으로 돌아가기" sub={live ? subj : `${subj}, ${FIT3_INFO.device}`} title="수면">
         {live ? (
           band.elders.length ? <LiveSleep elders={band.elders} /> : !band.loading && <NoWatch what="수면" ready={band.ready} failed={band.failed} />
         ) : (
@@ -71,7 +71,7 @@ export default function SleepPage() {
                   밤에 {LAST_NIGHT.wakes}번 깸
                 </span>
               </div>
-              <div className="ds-seg" role="img" aria-label={`깊은 잠 ${LAST_NIGHT.sums.deep}시간 · 얕은 잠 ${LAST_NIGHT.sums.light}시간 · 렘 ${LAST_NIGHT.sums.rem}시간 · 밤에 ${LAST_NIGHT.wakes}번 깸`}>
+              <div className="ds-seg" role="img" aria-label={`깊은 잠 ${LAST_NIGHT.sums.deep}시간, 얕은 잠 ${LAST_NIGHT.sums.light}시간, 렘 ${LAST_NIGHT.sums.rem}시간, 밤에 ${LAST_NIGHT.wakes}번 깸`}>
                 {LAST_NIGHT.flow.map(([k, m], i) => (
                   <i key={i} style={{ flex: m, background: FLOW_COLOR[k] }} />
                 ))}
@@ -104,7 +104,7 @@ export default function SleepPage() {
             <div className="ds-gcard ds-r" style={{ "--d": "120ms", background: TONE.blue.bg }}>
               <div className="flex items-center justify-between gap-2">
                 <span className="ds-lab" style={{ color: TONE.blue.fg }}>
-                  {per === 7 ? `최근 7일 · 평균 ${avg(week)}시간` : `30일 · 평균 ${avg(month)}시간`}
+                  {per === 7 ? `최근 7일, 평균 ${avg(week)}시간` : `30일, 평균 ${avg(month)}시간`}
                 </span>
                 <Tog value={per} onChange={setPer} label="기간" options={[{ v: 7, label: "7일" }, { v: 30, label: "30일" }]} />
               </div>
@@ -114,12 +114,12 @@ export default function SleepPage() {
                 <MonthBars label="30일 수면" days={month} value={(d) => d.sleep} lo={3} hi={7.8} color={TONE.blue.title} dark={(v) => v < 6} base={USUAL_SLEEP} baseLabel={`평소 ${USUAL_SLEEP}`} />
               )}
               <div className="ds-src">
-                {per === 7 ? `${week[0].md} – ${week[6].md} · 진한 막대 6시간 미만` : `6시간 미만 ${low}일 · 진한 막대`}
+                {per === 7 ? `${week[0].md} – ${week[6].md}, 진한 막대 6시간 미만` : `6시간 미만 ${low}일, 진한 막대`}
               </div>
             </div>
 
             <div className="ds-r flex items-center justify-between gap-2" style={{ "--d": "160ms" }}>
-              <span className="ds-src">{FIT3_INFO.device} · 연동 전 예시 수치 · 생활 참고용</span>
+              <span className="ds-src">{FIT3_INFO.device}, 연동 전 예시 수치, 생활 참고용</span>
               <Link href="/family/watch" className="flex min-h-[44px] items-center text-[14px] font-extrabold underline underline-offset-2" style={{ color: TONE.blue.fg }}>
                 워치 지표 전체
               </Link>

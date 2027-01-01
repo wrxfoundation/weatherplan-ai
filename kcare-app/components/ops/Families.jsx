@@ -44,7 +44,7 @@ export default function Families({ onOpened = null }) {
       <Panel>
         <PanelHead title="가족 관리" sub="관제 센터 계정 전용" />
         <div className="mt-2">
-          <Note tone="info">가족 관리는 센터 관제 계정(ops1 · ops2 · ops3 또는 승인된 관제 회원)으로 로그인하면 보입니다.</Note>
+          <Note tone="info">가족 관리는 센터 관제 계정(ops1, ops2, ops3 또는 승인된 관제 회원)으로 로그인하면 보입니다.</Note>
         </div>
       </Panel>
     );
@@ -106,7 +106,7 @@ export default function Families({ onOpened = null }) {
     <Panel>
       <PanelHead
         title={`${center.name} 가족 관리`}
-        sub="가족마다 기록(약 · 일정 · 부탁 · 마음사서함 · 결제)이 따로 쌓입니다 — 같은 가족 가입 코드로 가입한 어르신 · 보호자가 한 가족입니다"
+        sub="가족마다 기록(약, 일정, 부탁, 마음사서함, 결제)이 따로 쌓입니다. 같은 가족 가입 코드로 가입한 어르신·보호자가 한 가족입니다"
         right={
           <span className="flex gap-1.5">
             <Btn ghost small onClick={() => refreshFamilies()}>새로고침</Btn>
@@ -130,15 +130,15 @@ export default function Families({ onOpened = null }) {
         <>
           <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
             <Stat label="가족" value={list.length} unit="곳" tone="navy" />
-            <Stat label="SOS · 도와줘요" value={list.filter((f) => f.sos || f.help).length} unit="곳" tone={list.some((f) => f.sos) ? "danger" : list.some((f) => f.help) ? "warn" : "muted"} />
+            <Stat label="SOS·도와줘요" value={list.filter((f) => f.sos || f.help).length} unit="곳" tone={list.some((f) => f.sos) ? "danger" : list.some((f) => f.help) ? "warn" : "muted"} />
             <Stat label="담당 미지정" value={noStaff} unit="곳" tone={noStaff ? "warn" : "muted"} />
             <Stat label="가입 코드 없음" value={noCode} unit="곳" tone={noCode ? "warn" : "muted"} />
           </div>
 
           <div className="mt-3">
             <Note tone="info">
-              어르신 · 보호자는 <b>가족 가입 코드</b>로 가입합니다 — 가족마다 코드가 다릅니다. 컨시어지 · 파트너 · 관제는 계정 · 권한의 <b>센터 가입 코드</b>로 가입합니다.
-              담당 컨시어지와 요금제는 그 가족을 연 뒤 어르신 관리에서 지정합니다 — 컨시어지는 담당으로 지정된 가족만 봅니다.
+              어르신·보호자는 <b>가족 가입 코드</b>로 가입합니다. 가족마다 코드가 다릅니다. 컨시어지, 파트너, 관제는 계정, 권한의 <b>센터 가입 코드</b>로 가입합니다.
+              담당 컨시어지와 요금제는 그 가족을 연 뒤 어르신 관리에서 지정합니다. 컨시어지는 담당으로 지정된 가족만 봅니다.
             </Note>
           </div>
         </>
@@ -153,7 +153,7 @@ export default function Families({ onOpened = null }) {
           <div className="mt-2 flex justify-end gap-2">
             <Btn ghost tone="muted" onClick={() => (setAdding(false), setLabel(""))}>닫기</Btn>
             <Btn disabled={busy === "add"} onClick={add}>
-              {busy === "add" ? "만드는 중…" : "만들기 — 가입 코드 발급"}
+              {busy === "add" ? "만드는 중…" : "만들기: 가입 코드 발급"}
             </Btn>
           </div>
         </div>
@@ -161,13 +161,13 @@ export default function Families({ onOpened = null }) {
 
       {made && (
         <div className="mt-3 rounded-xl border border-gold/40 bg-gold/[.08] p-3" role="status">
-          <div className="text-[14px] font-bold text-navy">{made.title} — 가족 가입 코드가 만들어졌습니다</div>
+          <div className="text-[14px] font-bold text-navy">{made.title}: 가족 가입 코드가 만들어졌습니다</div>
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
             <span className="rounded-lg bg-white px-3 py-1 font-num text-[20px] font-bold tracking-[.2em] text-navy" aria-label="새 가족 가입 코드">{made.code}</span>
             <Btn ghost small onClick={() => (copy(made.code), copied2s("made-code"))}>{copied === "made-code" ? "복사됨" : "코드 복사"}</Btn>
             <Btn ghost small onClick={() => (copy(joinUrl(made.code)), copied2s("made-url"))}>{copied === "made-url" ? "복사됨" : "가입 링크 복사"}</Btn>
           </div>
-          <p className="mt-1.5 text-[12px] leading-[1.6] text-muted">이 코드(또는 링크)를 이 가족의 어르신 · 보호자에게만 보내 주세요. 가입 신청은 계정 · 권한에서 승인해야 로그인됩니다.</p>
+          <p className="mt-1.5 text-[12px] leading-[1.6] text-muted">이 코드(또는 링크)를 이 가족의 어르신·보호자에게만 보내 주세요. 가입 신청은 계정·권한에서 승인해야 로그인됩니다.</p>
         </div>
       )}
 
@@ -185,7 +185,7 @@ export default function Families({ onOpened = null }) {
               <li key={f.id} className={`card-glass rounded-xl px-3.5 py-3 ${here ? "ring-1 ring-gold" : ""}`} data-family={f.id}>
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="text-[15px] font-bold text-navy">{f.title}</span>
-                  {f.first && <Pill tone="muted">첫 가족 · 예전 공간</Pill>}
+                  {f.first && <Pill tone="muted">첫 가족, 예전 공간</Pill>}
                   {here && <Pill tone="navy">지금 보는 가족</Pill>}
                   {flags.map((x) => (
                     <Pill key={x.key} tone={FLAG_TONE[x.tone]}>{x.text}</Pill>
@@ -199,16 +199,16 @@ export default function Families({ onOpened = null }) {
                 <dl className="mt-2 grid gap-x-4 gap-y-1 text-[13px] sm:grid-cols-2">
                   <div className="flex gap-2">
                     <dt className="w-[72px] shrink-0 text-muted">어르신</dt>
-                    <dd className="min-w-0 font-bold text-ink">{f.elders.length ? f.elders.join(" · ") : <span className="font-medium text-muted">가입 전{f.elderName ? ` (가입 상담: ${f.elderName})` : ""}</span>}</dd>
+                    <dd className="min-w-0 font-bold text-ink">{f.elders.length ? f.elders.join(", ") : <span className="font-medium text-muted">가입 전{f.elderName ? ` (가입 상담: ${f.elderName})` : ""}</span>}</dd>
                   </div>
                   <div className="flex gap-2">
                     <dt className="w-[72px] shrink-0 text-muted">보호자</dt>
-                    <dd className="min-w-0 font-bold text-ink">{f.guardians.length ? f.guardians.join(" · ") : <span className="font-medium text-muted">가입 전</span>}</dd>
+                    <dd className="min-w-0 font-bold text-ink">{f.guardians.length ? f.guardians.join(", ") : <span className="font-medium text-muted">가입 전</span>}</dd>
                   </div>
                   <div className="flex gap-2">
                     <dt className="w-[72px] shrink-0 text-muted">담당</dt>
                     <dd className="min-w-0 font-bold text-ink">
-                      {f.pri ? `${f.pri}${f.sub ? ` · 부 ${f.sub}` : ""}` : <span className="font-medium text-muted">지정 전 — 가족을 열고 어르신 관리에서</span>}
+                      {f.pri ? `${f.pri}${f.sub ? `, 부 ${f.sub}` : ""}` : <span className="font-medium text-muted">지정 전: 가족을 열고 어르신 관리에서</span>}
                     </dd>
                   </div>
                   <div className="flex gap-2">
@@ -226,7 +226,7 @@ export default function Families({ onOpened = null }) {
                       <Btn ghost small onClick={() => (copy(joinUrl(f.code)), copied2s(`u:${f.id}`))}>{copied === `u:${f.id}` ? "복사됨" : "가입 링크 복사"}</Btn>
                     </>
                   ) : (
-                    <span className="text-[12px] text-muted">아직 없습니다 — 만들어야 이 가족에 새로 가입할 수 있습니다</span>
+                    <span className="text-[12px] text-muted">아직 없습니다. 만들어야 이 가족에 새로 가입할 수 있습니다</span>
                   )}
                   <span className="flex-1" />
                   <Btn ghost small tone={f.code ? "warn" : "navy"} disabled={!!busy} onClick={() => setAsk({ kind: "code", f })}>
@@ -245,8 +245,8 @@ export default function Families({ onOpened = null }) {
                 {fam.owner && !f.first && !f.members && (f.saved || f.rejected > 0) && (
                   <p className="mt-1.5 text-[12px] leading-[1.6] text-muted">
                     {f.saved
-                      ? "기록이 저장된 가족이라 지울 수 없습니다 — 쓰지 않으면 이름을 바꿔 두세요."
-                      : `거절한 가입 신청 ${f.rejected}건이 이 가족에 남아 있어 지울 수 없습니다 — 계정 · 권한에서 그 신청을 삭제하면 지울 수 있습니다.`}
+                      ? "기록이 저장된 가족이라 지울 수 없습니다. 쓰지 않으면 이름을 바꿔 두세요."
+                      : `거절한 가입 신청 ${f.rejected}건이 이 가족에 남아 있어 지울 수 없습니다. 계정·권한에서 그 신청을 삭제하면 지울 수 있습니다.`}
                   </p>
                 )}
               </li>
@@ -260,19 +260,19 @@ export default function Families({ onOpened = null }) {
         title={
           ask?.kind === "code"
             ? ask.f.code
-              ? `${ask.f.title} — 가족 가입 코드를 새로 만듭니다`
-              : `${ask.f.title} — 가족 가입 코드를 만듭니다`
+              ? `${ask.f.title}: 가족 가입 코드를 새로 만듭니다`
+              : `${ask.f.title}: 가족 가입 코드를 만듭니다`
             : ask?.kind === "delete"
-              ? `${ask.f.title} — 빈 가족을 지웁니다`
+              ? `${ask.f.title}: 빈 가족을 지웁니다`
               : ask?.kind === "rename"
-                ? `${ask.f.title} — 가족 이름`
+                ? `${ask.f.title}: 가족 이름`
                 : ""
         }
         body={
           ask?.kind === "code"
             ? ask.f.code
               ? "지금 코드는 바로 쓸 수 없게 됩니다. 이미 가입한 구성원에게는 영향이 없고, 새 코드로 가입해도 같은 이 가족에 들어옵니다. 다른 가족을 받으려면 [가족 추가]를 쓰세요."
-              : "이 코드로 가입한 어르신 · 보호자가 이 가족에 들어옵니다. 가입 신청은 계정 · 권한에서 승인해야 로그인됩니다."
+              : "이 코드로 가입한 어르신·보호자가 이 가족에 들어옵니다. 가입 신청은 계정·권한에서 승인해야 로그인됩니다."
             : ask?.kind === "delete"
               ? "구성원과 기록이 없는 가족만 지울 수 있습니다. 되돌릴 수 없고, 이 가족의 가입 코드도 더 쓸 수 없게 됩니다."
               : ""
@@ -290,7 +290,7 @@ export default function Families({ onOpened = null }) {
       >
         {ask?.kind === "rename" && (
           <div className="mt-2">
-            <Field id="family-rename" label="가족 이름" value={rename} onChange={setRename} placeholder="예: 대치동 김순자 님 댁" hint="비우면 어르신 이름으로 '○○ 님 가족'이라고 보입니다. 관제 · 컨시어지 화면에서만 쓰는 이름입니다." />
+            <Field id="family-rename" label="가족 이름" value={rename} onChange={setRename} placeholder="예: 대치동 김순자 님 댁" hint="비우면 어르신 이름으로 '○○ 님 가족'이라고 보입니다. 관제·컨시어지 화면에서만 쓰는 이름입니다." />
           </div>
         )}
       </Confirm>

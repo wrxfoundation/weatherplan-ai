@@ -30,7 +30,7 @@ export default function MembersPage() {
   return (
     <>
       <Head>
-        <title>가족 — K-CARE</title>
+        <title>가족 | K-CARE</title>
       </Head>
       <FamilyLayout
         back="/family/my"
@@ -60,7 +60,7 @@ export default function MembersPage() {
                     </span>
                     <span className="ds-k">
                       <b>{g.name}</b>
-                      <small>{ask ? (ask.ackAt ? "빼기 요청 · 관제 확인함" : "빼기 요청됨 · 관제 확인 전") : String(g.relation || "").split(" · ")[0]}</small>
+                      <small>{ask ? (ask.ackAt ? "빼기 요청, 관제 확인함" : "빼기 요청됨, 관제 확인 전") : String(g.relation || "").split(/ · |, /)[0]}</small>
                     </span>
                     {removable && !ask && confirm !== g.name ? (
                       <button
@@ -83,7 +83,7 @@ export default function MembersPage() {
                     {confirm === g.name && (
                       <div className="ds-swap flex w-full basis-full flex-col gap-2.5 rounded-[18px] bg-white p-3.5">
                         <p className="text-[15px] leading-[1.6]">
-                          {g.name} 님을 가족에서 빼 달라고 관제에 요청할까요? 관제가 확인하고 사용을 멈춥니다 — 지난 기록은 그대로 남고, 다시 쓰게 할 수도 있습니다.
+                          {g.name} 님을 가족에서 빼 달라고 관제에 요청할까요? 관제가 확인하고 사용을 멈춥니다. 지난 기록은 그대로 남고, 다시 쓰게 할 수도 있습니다.
                         </p>
                         <div className="grid grid-cols-[1fr_2fr] gap-2">
                           <WhiteBtn h={50} className="text-[15px]" onClick={() => setConfirm(null)}>
@@ -96,9 +96,9 @@ export default function MembersPage() {
                             onClick={() => {
                               dispatch({
                                 type: "addOpsMessage",
-                                payload: { from: `보호자 ${auth.user?.name || me.name}`, role: "guardian", kind: "member", target: g.name, text: `가족 구성원 빼기 요청 — ${g.name} 님` },
+                                payload: { from: `보호자 ${auth.user?.name || me.name}`, role: "guardian", kind: "member", target: g.name, text: `가족 구성원 빼기 요청: ${g.name} 님` },
                               });
-                              dispatch({ type: "pushEvent", payload: { kind: "설정", text: `가족 구성원 빼기 요청 — ${g.name} 님`, color: "#8FA9CC" } });
+                              dispatch({ type: "pushEvent", payload: { kind: "설정", text: `가족 구성원 빼기 요청: ${g.name} 님`, color: "#8FA9CC" } });
                               setConfirm(null);
                             }}
                           >
@@ -131,7 +131,7 @@ export default function MembersPage() {
                     초대 링크를 만들었어요
                   </b>
                   <span className="block break-all text-[14px]" style={{ color: TONE.green.sub }}>
-                    {INVITE.link} · 데모
+                    {INVITE.link}, 데모
                   </span>
                 </span>
               </div>
@@ -143,14 +143,14 @@ export default function MembersPage() {
                 className="text-[17px]"
                 onClick={() => {
                   setInvited(true);
-                  dispatch({ type: "pushEvent", payload: { kind: "초대", text: "부 보호자 초대 링크 발급 (7일 · 1회용)", color: "#8FA9CC" } });
+                  dispatch({ type: "pushEvent", payload: { kind: "초대", text: "부 보호자 초대 링크 발급 (7일, 1회용)", color: "#8FA9CC" } });
                 }}
               >
                 부 보호자 초대 링크 만들기
               </Btn>
             )}
             <p className="px-1 text-[13px] leading-[1.7]" style={{ color: "#5E6270" }}>
-              {INVITE.rule}. 참여자는 이름·관계·연락처만 입력하고 결제수단은 필요 없습니다. 구성원을 빼려면 이름 옆 &lsquo;빼기 요청&rsquo; — 주 보호자만 할 수 있고, 관제가 확인해 처리합니다.
+              {INVITE.rule}. 참여자는 이름·관계·연락처만 입력하고 결제수단은 필요 없습니다. 구성원을 빼려면 이름 옆 &lsquo;빼기 요청&rsquo;. 주 보호자만 할 수 있고, 관제가 확인해 처리합니다.
             </p>
           </div>
         ) : (

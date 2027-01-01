@@ -30,17 +30,17 @@ export function ExtraStatusRow({ x }) {
   const [label, tone, sub] =
     x.status === "paid"
       ? x.auto
-        ? ["자동 결제", DONE, `기한 지남 · 등록 카드 ${hm(x.paidAt)}`]
+        ? ["자동 결제", DONE, `기한 지남, 등록 카드 ${hm(x.paidAt)}`]
         : ["결제 완료", DONE, `${toLabel(x.to)} 결제 ${hm(x.paidAt)}`]
       : x.status === "cancelled"
-        ? ["청구 취소", MUTE, `관제 취소 — ${x.cancel?.reason || ""}`]
-        : ["결제 대기", WARN, `${toLabel(x.to)}께 보냄 ${hm(x.sentAt)} · ${dateLabel(extraDueYmd(x.sentAt))}까지${extraOverdue(x) ? " · 기한 지남" : ""}`];
+        ? ["청구 취소", MUTE, `관제 취소: ${x.cancel?.reason || ""}`]
+        : ["결제 대기", WARN, `${toLabel(x.to)}께 보냄 ${hm(x.sentAt)}, ${dateLabel(extraDueYmd(x.sentAt))}까지${extraOverdue(x) ? ", 기한 지남" : ""}`];
   return (
     <div role="status" className="mt-2.5 rounded-[10px] border border-[#E5E3DE] bg-white px-3 py-2.5">
       <div className="flex items-center gap-2">
         <Chip tone={tone}>{label}</Chip>
         <b className="min-w-0 flex-1 truncate text-[14px] text-[#1B2340]">
-          추가 이용 {add} · {fmtWon(x.amount)}
+          추가 이용 {add}, {fmtWon(x.amount)}
         </b>
       </div>
       <div className="mt-1 text-[12px] leading-[1.5] text-[#7A7F8E]">
@@ -86,7 +86,7 @@ export function ExtraChargeSheet({ r, payees, customer, onClose, onSend }) {
           <div className="min-w-0 flex-1">
             <div className="text-[12px] font-bold text-[#7A7F8E]">추가 이용 금액</div>
             <div className="text-[18px] font-black leading-[1.35]">
-              {customer} 고객 · {svcTitle(r.type)}
+              {customer} 고객, {svcTitle(r.type)}
             </div>
           </div>
           <button type="button" onClick={onClose} aria-label="닫기" className="btn-press flex h-[44px] w-[44px] flex-none items-center justify-center rounded-[12px] border border-[#D9D6CF] text-[18px] font-bold text-[#5E6676]">
@@ -99,7 +99,7 @@ export function ExtraChargeSheet({ r, payees, customer, onClose, onSend }) {
             <span className="text-[#7A7F8E]">예약한 시간</span>
             <b className="font-num">
               {durText(booked)}
-              {start ? ` · ${start}–${addMin(start, booked)}` : ""}
+              {start ? `, ${start}–${addMin(start, booked)}` : ""}
             </b>
           </div>
           <div className={row}>
@@ -119,7 +119,7 @@ export function ExtraChargeSheet({ r, payees, customer, onClose, onSend }) {
           </div>
           <div className={row}>
             <span className="text-[#7A7F8E]">추가 시간</span>
-            <b className="font-num">{add > 0 ? `${durText(add)} · 30분마다 ${fmtWon(d?.each || 0)}` : "없음"}</b>
+            <b className="font-num">{add > 0 ? `${durText(add)}, 30분마다 ${fmtWon(d?.each || 0)}` : "없음"}</b>
           </div>
           <div className="flex items-center justify-between gap-3 border-b-[1.5px] border-[#1B2340] py-3">
             <b className="text-[15px]">추가 금액</b>
@@ -146,7 +146,7 @@ export function ExtraChargeSheet({ r, payees, customer, onClose, onSend }) {
             ))}
           </div>
         ) : (
-          <p className="mt-2 rounded-[10px] bg-[#F1E9DC] px-3 py-2 text-[13px] font-bold text-[#6A4C16]">받을 분이 없습니다 — 관제에 알려 주세요</p>
+          <p className="mt-2 rounded-[10px] bg-[#F1E9DC] px-3 py-2 text-[13px] font-bold text-[#6A4C16]">받을 분이 없습니다. 관제에 알려 주세요</p>
         )}
 
         <label htmlFor={memoId} className="mt-4 block text-[14px] font-bold">
@@ -162,7 +162,7 @@ export function ExtraChargeSheet({ r, payees, customer, onClose, onSend }) {
         />
 
         <p className="mt-3 rounded-[10px] bg-[#F3F1EC] px-3 py-2.5 text-[13px] leading-[1.55]">
-          <b>{due}까지</b> · 지나면 등록 카드로 자동 결제돼요
+          <b>{due}까지</b>, 지나면 등록 카드로 자동 결제돼요
         </p>
 
         <button
@@ -173,7 +173,7 @@ export function ExtraChargeSheet({ r, payees, customer, onClose, onSend }) {
         >
           {!amount ? "추가 시간이 없어요" : !pick ? "받는 분이 없어요" : `${fmtWon(amount)} 청구 보내기`}
         </button>
-        <p className="mt-2 text-[11.5px] leading-[1.6] text-[#7A7F8E]">받는 분 앱에만 결제 요청이 뜨고, 관제 지금 처리할 일 · 해주세요 관리에 들어갑니다. 한 해주세요에 청구는 한 번이에요.</p>
+        <p className="mt-2 text-[11.5px] leading-[1.6] text-[#7A7F8E]">받는 분 앱에만 결제 요청이 뜨고, 관제 지금 처리할 일, 해주세요 관리에 들어갑니다. 한 해주세요에 청구는 한 번이에요.</p>
       </div>
     </div>
   );
@@ -190,10 +190,10 @@ export function ReqNowCard({ r, me, customer, charges, payees, chips = [], onOps
   const mine = charges.filter((x) => x.reqId === r.id);
   const charge = mine.find((x) => x.status !== "cancelled") || null;
   const canExtra = r.status === "done" && canChargeExtra(r.type);
-  const crew = r.partner ? `${r.assignee} · ${r.partner} (2인)` : r.assignee || me;
+  const crew = r.partner ? `${r.assignee}, ${r.partner} (2인)` : r.assignee || me;
   const step = (to, note) => {
     dispatch({ type: "transitionRequest", id: r.id, to, note, by: me });
-    push("해주세요", `${svcTitle(r.type)} — ${note}`, "#8FE3C0");
+    push("해주세요", `${svcTitle(r.type)}: ${note}`, "#8FE3C0");
     setAsking(false);
   };
   const send = ({ used, pick, memo, amount, add }) => {
@@ -201,28 +201,28 @@ export function ReqNowCard({ r, me, customer, charges, payees, chips = [], onOps
     // '보냈어요' 토스트와 관제 알림 줄은 그대로 나갔다 (2026-10-26 점검)
     if ((charges || []).some((x) => x.reqId === r.id && x.status !== "cancelled")) {
       setSheet(false);
-      toast("이미 보낸 청구가 있어요 — 아래 상태를 확인해 주세요");
+      toast("이미 보낸 청구가 있어요. 아래 상태를 확인해 주세요");
       return;
     }
     dispatch({ type: "sendExtraCharge", payload: { reqId: r.id, usedMin: used, to: { role: pick.role, name: pick.name }, memo, customer }, by: me });
-    push("추가 이용 금액", `${me} → ${pick.role === "elder" ? "어르신" : "보호자"} ${pick.name} · ${svcTitle(r.type)} 추가 ${durText(add)} · ${fmtWon(amount)} · ${dateLabel(extraDueYmd(Date.now()))}까지`, "#E8B04B");
+    push("추가 이용 금액", `${me} → ${pick.role === "elder" ? "어르신" : "보호자"} ${pick.name}, ${svcTitle(r.type)} 추가 ${durText(add)}, ${fmtWon(amount)}, ${dateLabel(extraDueYmd(Date.now()))}까지`, "#E8B04B");
     setSheet(false);
     toast(`${pick.role === "elder" ? "어르신" : "보호자"} 앱과 관제에 보냈어요`);
   };
-  const primary = "btn-press btn-dark flex-[1.4] rounded-xl bg-green py-3 text-[14px] font-bold text-white disabled:opacity-50";
+  const primary = "btn-press flex-[1.4] rounded-xl bg-green py-3 text-[14px] font-bold text-white disabled:opacity-50";
   return (
     <Card className="p-[18px]" style={{ borderColor: r.status === "inProgress" ? "rgba(30,122,90,.35)" : "rgba(10,31,60,.1)" }}>
       <div className="flex items-center gap-2">
-        <span className="text-[12px] font-bold tracking-[.08em] text-muted">지금</span>
+        <span className="text-[12px] font-bold text-muted">지금</span>
         <span className="font-num text-[14px] font-bold text-navy">{start ? `${start}–${addMin(start, booked)}` : "시간 미정"}</span>
         <span className="ml-auto">
           <Badge fg={st.fg} bg={st.bg}>{st.label}</Badge>
         </span>
       </div>
       <div className="mt-2 text-[21px] font-black leading-[1.3] text-navy">
-        {customer} 고객 · {svcTitle(r.type)}
+        {customer} 고객, {svcTitle(r.type)}
       </div>
-      <div className="mt-0.5 text-[12.5px] leading-[1.6] text-muted">{[r.hospital, crew].filter(Boolean).join(" · ")}</div>
+      <div className="mt-0.5 text-[12.5px] leading-[1.6] text-muted">{[r.hospital, crew].filter(Boolean).join(", ")}</div>
       {r.summary?.text && <div className="mt-0.5 text-[12.5px] leading-[1.6] text-ink">&ldquo;{r.summary.text}&rdquo;</div>}
       {chips.length > 0 && (
         <div className="mt-2.5 flex flex-wrap gap-1.5">
@@ -268,7 +268,7 @@ export function ReqNowCard({ r, me, customer, charges, payees, chips = [], onOps
           )}
         </div>
       )}
-      {r.status === "cancelRequested" && <p className="mt-2 text-[12px] font-bold text-amber">취소 요청 — 관제 승인 대기 ({r.cancelReq?.by || "요청자"})</p>}
+      {r.status === "cancelRequested" && <p className="mt-2 text-[12px] font-bold text-amber">취소 요청: 관제 승인 대기 ({r.cancelReq?.by || "요청자"})</p>}
       {/* 추가 이용 금액 — 서비스가 끝난 뒤(완료)에만. 보낸 뒤에는 버튼 자리에 상태 줄 */}
       {mine
         .filter((x) => x.status === "cancelled")

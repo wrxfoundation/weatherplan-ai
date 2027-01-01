@@ -29,7 +29,7 @@ export default function ScrollTop({ threshold = 500 }) {
       onClick={toTop}
       aria-label="맨 위로"
       // 안 보일 때는 pointer-events를 꺼야 투명한 버튼이 클릭을 가로채지 않는다
-      className={`btn-press fixed bottom-[84px] right-5 z-[1100] flex h-[46px] w-[46px] items-center justify-center rounded-full border border-navy/12 bg-white/90 text-navy backdrop-blur transition-all duration-200 ${
+      className={`btn-press fixed bottom-[84px] right-5 z-[1100] flex h-[46px] w-[46px] items-center justify-center rounded-full border border-navy/12 bg-white text-navy transition-[opacity,transform] duration-200 ${
         show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0"
       }`}
       style={{ boxShadow: "0 8px 22px -10px rgba(10,31,60,.45)" }}

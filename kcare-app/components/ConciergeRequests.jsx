@@ -61,11 +61,11 @@ export function scheduleOn(ymd, me, requests, exceptId) {
   const cal = CONCIERGE_CAL.filter((j) => j.ymd === ymd && String(j.crew || "").includes(me)).map((j) => ({
     id: j.id,
     t: to24(j.time),
-    text: `${j.client} · ${j.detail}`,
+    text: `${j.client}, ${j.detail}`,
   }));
   const reqs = (requests || [])
     .filter((r) => r.id !== exceptId && r.scheduledDate === ymd && r.assignee === me && ["confirmed", "inProgress", "cancelRequested", "awaitingPayment", "opsReview"].includes(r.status))
-    .map((r) => ({ id: r.id, t: r.scheduledTime || "", text: `해주세요 · ${reqTitle(r)}${r.status === "awaitingPayment" ? " (결제 대기)" : r.status === "opsReview" ? " (관제 승인 대기)" : ""}` }));
+    .map((r) => ({ id: r.id, t: r.scheduledTime || "", text: `해주세요, ${reqTitle(r)}${r.status === "awaitingPayment" ? " (결제 대기)" : r.status === "opsReview" ? " (관제 승인 대기)" : ""}` }));
   return [...cal, ...reqs].sort((a, b) => String(a.t).localeCompare(String(b.t)));
 }
 
@@ -77,14 +77,14 @@ function PayLine({ r, payments }) {
   const text = pay
     ? `결제 완료 ${fmtWon(pay.amount)}${pay.demo ? " (데모)" : ""}`
     : store
-      ? `${fmtWon(r.amount)} · 스토어 주문 결제 완료`
+      ? `${fmtWon(r.amount)}, 스토어 주문 결제 완료`
       : r.payBy === "elder"
         ? `어르신 직접 ${fmtWon(r.amount)}`
         : r.amount === 0
           ? "무료 (멤버십 포함)"
           : r.amount == null
-            ? "요금 확정 전 — 승인하면서 정해 주세요"
-            : `${fmtWon(r.amount)} · 결제 전`;
+            ? "요금 확정 전: 승인하면서 정해 주세요"
+            : `${fmtWon(r.amount)}, 결제 전`;
   return <div className={`mt-1 text-[12px] font-bold ${pay || store ? "text-green" : r.amount == null ? "text-amber" : "text-muted"}`}>{text}</div>;
 }
 
@@ -110,11 +110,11 @@ function VoiceAsk({ r, me, dispatch, push }) {
           <span className="ml-auto font-num text-[12px] text-muted">{clock(clip.secs || 0)}</span>
         </button>
       ) : (
-        <p className="text-[12px] text-muted">녹음 기능 전에 남은 요청 — 소리가 없습니다. 어르신께 전화로 여쭤봐 주세요.</p>
+        <p className="text-[12px] text-muted">녹음 기능 전에 남은 요청: 소리가 없습니다. 어르신께 전화로 여쭤봐 주세요.</p>
       )}
       {player.failed?.key === key && <p role="alert" className="mt-1 text-[11.5px] font-bold text-amber">{playErrorText(player.failed.code)}</p>}
       <label className="mt-2 block text-[11px] font-bold text-muted">
-        무엇을 부탁하셨는지 한 줄로 — 어르신 &lsquo;부탁해 둔 것&rsquo;에 이 글이 그대로 보입니다
+        무엇을 부탁하셨는지 한 줄로: 어르신 &lsquo;부탁해 둔 것&rsquo;에 이 글이 그대로 보입니다
         <input
           value={text}
           onChange={(e) => setText(e.target.value)}
@@ -124,13 +124,13 @@ function VoiceAsk({ r, me, dispatch, push }) {
         />
       </label>
       <div className="mt-1.5 flex items-center gap-2">
-        <span className="text-[11px] text-muted">{saved ? `저장됨 · ${r.summary?.by || ""}` : "아직 정리 전 — 어르신 화면에 '선생님이 듣고 정리해 드립니다'로 보입니다"}</span>
+        <span className="text-[11px] text-muted">{saved ? `저장됨, ${r.summary?.by || ""}` : "아직 정리 전: 어르신 화면에 '선생님이 듣고 정리해 드립니다'로 보입니다"}</span>
         <button
           type="button"
           disabled={text.trim() === saved}
           onClick={() => {
             dispatch({ type: "requestSummary", id: r.id, text: text.trim(), by: me });
-            push?.("해주세요", `${me} 말로 부탁 정리 — ${text.trim() || "(지움)"}`, "#8FA9CC");
+            push?.("해주세요", `${me} 말로 부탁 정리: ${text.trim() || "(지움)"}`, "#8FA9CC");
           }}
           className="btn-press ml-auto shrink-0 rounded-lg bg-navy px-3 py-1.5 text-[12px] font-bold text-white disabled:opacity-40"
         >
@@ -171,8 +171,8 @@ function ApproveRow({ r, me, requests, payments, dispatch, push }) {
         <Badge fg={STATUS.requested.fg} bg={STATUS.requested.bg}>확인 대기</Badge>
         {r.urgency === "urgent" && <Badge fg={URGENCY.urgent.fg} bg={URGENCY.urgent.bg}>긴급</Badge>}
         <span className="ml-auto text-[11px] text-muted">
-          {who} · {hm(r.history?.[0]?.at || Date.now())}
-          {r.assignee && r.assignee !== me ? ` · 담당 ${r.assignee}` : ""}
+          {who}, {hm(r.history?.[0]?.at || Date.now())}
+          {r.assignee && r.assignee !== me ? `, 담당 ${r.assignee}` : ""}
         </span>
       </div>
       <div className="mt-1.5 text-[14px] font-bold text-navy">{reqTitle(r)}</div>
@@ -183,27 +183,27 @@ function ApproveRow({ r, me, requests, payments, dispatch, push }) {
           {Number(r.durationMin) > 0 && (
             <>
               이용 <b>{durText(r.durationMin)}</b>
-              {time ? ` · ${clock12(time)} → ${clock12(addMin(time, r.durationMin))}` : ""}
+              {time ? `, ${clock12(time)} → ${clock12(addMin(time, r.durationMin))}` : ""}
             </>
           )}
-          {Number(r.extraPeople) > 0 && ` · ${Number(r.extraPeople) + 1}명 (추가 ${r.extraPeople}명)`}
-          {r.nextAppt && ` · 다음 외래 동행 (${r.nextAppt.title || "진료"})`}
+          {Number(r.extraPeople) > 0 && `, ${Number(r.extraPeople) + 1}명 (추가 ${r.extraPeople}명)`}
+          {r.nextAppt && `, 다음 외래 동행 (${r.nextAppt.title || "진료"})`}
         </div>
       )}
       {r.opsReturn && (
         <div className="mt-1 rounded-lg bg-amber/10 px-2.5 py-1.5 text-[11.5px] font-bold text-amber">
-          관제가 일정을 다시 맞춰 달라고 했습니다 ({r.opsReturn.by} · {hm(r.opsReturn.at)}) — {r.opsReturn.reason}
+          관제가 일정을 다시 맞춰 달라고 했습니다 ({r.opsReturn.by}, {hm(r.opsReturn.at)}), {r.opsReturn.reason}
         </div>
       )}
       {r.editedAt && (
         <div className="mt-1 rounded-lg bg-amber/10 px-2.5 py-1.5 text-[11.5px] font-bold text-amber">
-          {r.editedBy || who} {hm(r.editedAt)} 내용 수정 — 지금 보이는 내용이 최신입니다
+          {r.editedBy || who} {hm(r.editedAt)} 내용 수정: 지금 보이는 내용이 최신입니다
         </div>
       )}
       {r.voice && <VoiceAsk r={r} me={me} dispatch={dispatch} push={push} />}
       <div className="mt-1 text-[12px] text-ink">
         희망 <b>{fmtPreferred(r)}</b>
-        {r.hospital ? ` · ${r.hospital}` : ""}
+        {r.hospital ? `, ${r.hospital}` : ""}
       </div>
       <PayLine r={r} payments={payments} />
 
@@ -229,10 +229,10 @@ function ApproveRow({ r, me, requests, payments, dispatch, push }) {
           />
         </label>
       </div>
-      {past && <div className="mt-1 text-[11.5px] font-bold text-amber">희망일이 지났어요 — 오늘 이후로 날짜를 정해 주세요</div>}
+      {past && <div className="mt-1 text-[11.5px] font-bold text-amber">희망일이 지났어요. 오늘 이후로 날짜를 정해 주세요</div>}
       {two && (
         <label className="mt-2 block text-[11px] font-bold text-muted">
-          함께 갈 짝 — 2인 1조 서비스라 두 사람이 정해져야 확인됩니다
+          함께 갈 짝: 2인 1조 서비스라 두 사람이 정해져야 확인됩니다
           {mates.length ? (
             <select
               value={partner}
@@ -248,14 +248,14 @@ function ApproveRow({ r, me, requests, payments, dispatch, push }) {
             </select>
           ) : (
             <span className="mt-1 block rounded-lg bg-amber/10 px-2.5 py-2 text-[12px] font-bold text-amber">
-              함께 갈 컨시어지가 없습니다 — 관제에 알려 짝을 정한 뒤 승인해 주세요
+              함께 갈 컨시어지가 없습니다. 관제에 알려 짝을 정한 뒤 승인해 주세요
             </span>
           )}
         </label>
       )}
       {needPrice && (
         <label className="mt-2 block text-[11px] font-bold text-muted">
-          요금 (원) — 확인 전에 꼭 정해 주세요 (무료면 0). 금액이 있으면 확인 뒤{" "}
+          요금 (원): 확인 전에 꼭 정해 주세요 (무료면 0). 금액이 있으면 확인 뒤{" "}
           {payerOf(r) === "elder" ? "어르신이 결제합니다 (가족에게 부탁하시면 가족이)" : "보호자가 결제합니다"}
           <input
             type="number"
@@ -283,7 +283,7 @@ function ApproveRow({ r, me, requests, payments, dispatch, push }) {
             ))}
           </ul>
         )}
-        {clash && <div className="mt-1 text-[11.5px] font-bold text-amber">같은 시간대에 일정이 있습니다 — 시간을 확인해 주세요</div>}
+        {clash && <div className="mt-1 text-[11.5px] font-bold text-amber">같은 시간대에 일정이 있습니다. 시간을 확인해 주세요</div>}
       </div>
 
       {declining ? (
@@ -303,7 +303,7 @@ function ApproveRow({ r, me, requests, payments, dispatch, push }) {
               disabled={!reason.trim()}
               onClick={() => {
                 dispatch({ type: "declineRequest", id: r.id, by: me, reason: reason.trim() });
-                push("해주세요", `${me} 거절 — ${svcTitle(r.type)} · ${reason.trim()}`, "#8FA9CC");
+                push("해주세요", `${me} 거절: ${svcTitle(r.type)}, ${reason.trim()}`, "#8FA9CC");
               }}
               className="btn-press flex-[2] rounded-xl bg-navy py-2.5 text-[13px] font-bold text-white disabled:opacity-40"
             >
@@ -320,11 +320,11 @@ function ApproveRow({ r, me, requests, payments, dispatch, push }) {
             disabled={!date || past || !priceOk || (two && !partner)}
             onClick={() => {
               dispatch({ type: "approveRequest", id: r.id, by: me, date, time, amount: needPrice ? amount : undefined, ...(two ? { partner } : {}) });
-              push("해주세요", `${me}${two ? ` · ${partner}` : ""} 확인 — ${reqTitle(r)} · ${date} ${time} · 관제 승인 대기`, "#8FE3C0");
+              push("해주세요", `${me}${two ? `, ${partner}` : ""} 확인: ${reqTitle(r)}, ${date} ${time}, 관제 승인 대기`, "#8FE3C0");
             }}
             className="btn-press flex-[2] rounded-xl bg-navy py-2.5 text-[13px] font-bold text-white disabled:opacity-40"
           >
-            {two && !partner ? "짝을 고르면 확인할 수 있어요" : `확인 · ${date.slice(5).replace("-", "/")} ${time} · 관제 승인 요청`}
+            {two && !partner ? "짝을 고르면 확인할 수 있어요" : `확인, ${date.slice(5).replace("-", "/")} ${time}, 관제 승인 요청`}
           </button>
         </div>
       )}
@@ -359,8 +359,8 @@ function SentRow({ r, me, dispatch, push }) {
     <div className="rounded-lg bg-navy/[.04] px-3 py-2 text-[12.5px] text-ink">
       <div className="flex items-center gap-2">
         <span className="min-w-0 flex-1">
-          <b>{svcTitle(r.type)}</b> · {to} 수락 대기{fmtScheduled(r) ? ` · ${fmtScheduled(r)}` : ""}
-          {r.editedAt ? <span className="text-muted"> · {hm(r.editedAt)} 고침</span> : null}
+          <b>{svcTitle(r.type)}</b>, {to} 수락 대기{fmtScheduled(r) ? `, ${fmtScheduled(r)}` : ""}
+          {r.editedAt ? <span className="text-muted">, {hm(r.editedAt)} 고침</span> : null}
         </span>
         {!mode && (
           <>
@@ -389,7 +389,7 @@ function SentRow({ r, me, dispatch, push }) {
               <input type="time" value={time} onChange={(e) => setTime(e.target.value)} className={input} />
             </label>
           </div>
-          <p className="text-[11px] leading-[1.5] text-muted">종류 · 금액은 그대로입니다 — 바꾸려면 철회하고 새로 제안합니다. 고친 내용은 {to} 화면에 바로 보이고 처리 이력에 남습니다.</p>
+          <p className="text-[11px] leading-[1.5] text-muted">종류·금액은 그대로입니다. 바꾸려면 철회하고 새로 제안합니다. 고친 내용은 {to} 화면에 바로 보이고 처리 이력에 남습니다.</p>
           <div className="flex gap-2">
             <button type="button" onClick={() => setMode(null)} className="btn-press flex-1 rounded-xl border border-navy/15 py-2 text-[12.5px] font-bold text-muted">
               그만두기
@@ -399,7 +399,7 @@ function SentRow({ r, me, dispatch, push }) {
               disabled={!ok}
               onClick={() => {
                 dispatch({ type: "editRequest", id: r.id, patch, by: me, title: svcTitle(r.type) });
-                push("해주세요", `${me} 제안 수정 — ${svcTitle(r.type)}${patch.scheduledDate ? ` · ${patch.scheduledDate} ${patch.scheduledTime}` : ""}`, "#8FA9CC");
+                push("해주세요", `${me} 제안 수정: ${svcTitle(r.type)}${patch.scheduledDate ? `, ${patch.scheduledDate} ${patch.scheduledTime}` : ""}`, "#8FA9CC");
                 setMode(null);
               }}
               className="btn-press flex-[2] rounded-xl bg-navy py-2 text-[12.5px] font-bold text-white disabled:opacity-40"
@@ -420,7 +420,7 @@ function SentRow({ r, me, dispatch, push }) {
               type="button"
               onClick={() => {
                 dispatch({ type: "cancelRequest", id: r.id, by: me, reason: "제안 철회" });
-                push("해주세요", `${me} 제안 철회 — ${svcTitle(r.type)}`, "#8FA9CC");
+                push("해주세요", `${me} 제안 철회: ${svcTitle(r.type)}`, "#8FA9CC");
                 setMode(null);
               }}
               className="btn-press flex-[2] rounded-xl bg-navy py-2 text-[12.5px] font-bold text-white"
@@ -454,16 +454,16 @@ function ExtraChargePanel({ r, me, charges, payees, customer, dispatch, push, on
   const row = "flex items-center justify-between gap-2 border-t border-navy/[.08] py-2 text-[12.5px]";
   return (
     <div className="mt-2 rounded-xl border border-gold/40 bg-[#FBF6EC] p-3">
-      <div className="text-[11px] font-bold tracking-[.08em] text-[#8A5D12]">추가 이용 금액</div>
+      <div className="text-[11px] font-bold text-[#8A5D12]">추가 이용 금액</div>
       <div className="text-[14px] font-black text-navy">
-        {customer} · {svcTitle(r.type)}
+        {customer}, {svcTitle(r.type)}
       </div>
       <div className="mt-1.5 rounded-lg bg-white/80 px-3">
         <div className={`${row} border-t-0`}>
           <span className="text-muted">예약한 시간</span>
           <b className="font-num text-ink">
             {durText(booked)}
-            {start ? ` · ${clock12(start)}~${clock12(addMin(start, booked))}` : ""}
+            {start ? `, ${clock12(start)}~${clock12(addMin(start, booked))}` : ""}
           </b>
         </div>
         <div className={row}>
@@ -496,7 +496,7 @@ function ExtraChargePanel({ r, me, charges, payees, customer, dispatch, push, on
         <div className={row}>
           <span className="text-muted">추가 시간</span>
           <b className="font-num text-ink">
-            {durText(add)} · 30분마다 {fmtWon(d?.each || 0)}
+            {durText(add)}, 30분마다 {fmtWon(d?.each || 0)}
           </b>
         </div>
         <div className="flex items-center justify-between gap-2 border-t-[1.5px] border-navy py-2.5">
@@ -504,7 +504,7 @@ function ExtraChargePanel({ r, me, charges, payees, customer, dispatch, push, on
           <b className="font-num text-[17px] text-navy">{amount ? fmtWon(amount) : "—"}</b>
         </div>
       </div>
-      <div className="mt-2.5 text-[11px] font-bold text-muted">받는 분 — 구두로 동의한 분</div>
+      <div className="mt-2.5 text-[11px] font-bold text-muted">받는 분: 구두로 동의한 분</div>
       {payees.length ? (
         <EvenGrid cols={2} center={false} gap={6} className="mt-1">
           {payees.map((p, i) => (
@@ -520,7 +520,7 @@ function ExtraChargePanel({ r, me, charges, payees, customer, dispatch, push, on
           ))}
         </EvenGrid>
       ) : (
-        <p className="mt-1 rounded-lg bg-amber/10 px-2.5 py-2 text-[12px] font-bold text-amber">받을 분이 없습니다 — 관제에 알려 주세요</p>
+        <p className="mt-1 rounded-lg bg-amber/10 px-2.5 py-2 text-[12px] font-bold text-amber">받을 분이 없습니다. 관제에 알려 주세요</p>
       )}
       <label className="mt-2.5 block text-[11px] font-bold text-muted">
         받는 분께 보일 메모
@@ -533,7 +533,7 @@ function ExtraChargePanel({ r, me, charges, payees, customer, dispatch, push, on
           className="mt-1 w-full resize-none rounded-lg border border-navy/15 bg-white px-2.5 py-2 text-[13px] leading-[1.5] text-ink outline-none focus:border-gold"
         />
       </label>
-      <p className="mt-1.5 text-[11.5px] leading-[1.5] text-muted">결제 기한 {due}까지 · 지나면 받는 분의 등록된 카드로 결제됩니다</p>
+      <p className="mt-1.5 text-[11.5px] leading-[1.5] text-muted">결제 기한 {due}까지, 지나면 받는 분의 등록된 카드로 결제됩니다</p>
       <div className="mt-2 flex gap-2">
         <button type="button" onClick={onClose} className="btn-press flex-1 rounded-xl border border-navy/15 py-2.5 text-[13px] font-bold text-muted">
           그만두기
@@ -545,7 +545,7 @@ function ExtraChargePanel({ r, me, charges, payees, customer, dispatch, push, on
             // 이미 청구가 있으면(짝이 먼저 보냄) 다시 보내지 않는다 — 관제 알림 줄만 하나 더 나갔다 (2026-10-26 점검)
             if ((charges || []).some((x) => x.reqId === r.id && x.status !== "cancelled")) return onClose();
             dispatch({ type: "sendExtraCharge", payload: { reqId: r.id, usedMin: used, to: { role: pick.role, name: pick.name }, memo: memo.trim(), customer }, by: me });
-            push("추가 이용 금액", `${me} → ${roleText(pick)} ${pick.name} · ${svcTitle(r.type)} 추가 ${durText(add)} · ${fmtWon(amount)} · ${due}까지`, "#E8B04B");
+            push("추가 이용 금액", `${me} → ${roleText(pick)} ${pick.name}, ${svcTitle(r.type)} 추가 ${durText(add)}, ${fmtWon(amount)}, ${due}까지`, "#E8B04B");
             onClose();
           }}
           className="btn-press flex-[2] rounded-xl bg-navy py-2.5 text-[13px] font-bold text-white disabled:opacity-40"
@@ -562,16 +562,16 @@ function ExtraLine({ x }) {
   const tone = x.status === "paid" ? { fg: "#1E7A5A", bg: "rgba(30,122,90,.12)" } : x.status === "cancelled" ? { fg: "#6B7280", bg: "rgba(107,114,128,.12)" } : { fg: "#8A5D12", bg: "rgba(232,176,75,.2)" };
   const sub =
     x.status === "paid"
-      ? `${x.auto ? "기한이 지나 등록 카드로" : `${x.payer || extraToText(x)} 결제`} · ${hm(x.paidAt)}${x.method && !x.auto ? ` · ${x.method}` : ""}${x.demo ? " (데모)" : ""}`
+      ? `${x.auto ? "기한이 지나 등록 카드로" : `${x.payer || extraToText(x)} 결제`}, ${hm(x.paidAt)}${x.method && !x.auto ? `, ${x.method}` : ""}${x.demo ? " (데모)" : ""}`
       : x.status === "cancelled"
-        ? `관제 취소 — ${x.cancel?.reason || ""}`
-        : `${extraToText(x)}께 보냄 ${hm(x.sentAt)} · ${dateLabel(extraDueYmd(x.sentAt))}까지`;
+        ? `관제 취소: ${x.cancel?.reason || ""}`
+        : `${extraToText(x)}께 보냄 ${hm(x.sentAt)}, ${dateLabel(extraDueYmd(x.sentAt))}까지`;
   return (
     <div className="mt-2 rounded-lg bg-navy/[.04] px-3 py-2">
       <div className="flex items-center gap-2">
         <Badge fg={tone.fg} bg={tone.bg}>{extraStateText(x)}</Badge>
         <b className="min-w-0 flex-1 truncate text-[12.5px] text-navy">
-          추가 이용 {durText(x.usedMin - x.bookedMin)} · {fmtWon(x.amount)}
+          추가 이용 {durText(x.usedMin - x.bookedMin)}, {fmtWon(x.amount)}
         </b>
       </div>
       <div className="mt-0.5 text-[11.5px] leading-[1.5] text-muted">{sub}</div>
@@ -613,7 +613,7 @@ function StepButton({ r, next, me, dispatch, push }) {
   const early = next[1] === "inProgress" && r.scheduledDate && r.scheduledDate > today;
   const run = () => {
     dispatch({ type: "transitionRequest", id: r.id, to: next[1], note: next[2], by: me });
-    push("해주세요", `${svcTitle(r.type)} — ${next[2]}`, "#8FE3C0");
+    push("해주세요", `${svcTitle(r.type)}: ${next[2]}`, "#8FE3C0");
     setAsking(false);
   };
   if (asking)
@@ -683,7 +683,7 @@ export default function ConciergeRequests({ requests, payments, extraCharges = [
         <span className="ml-auto font-num text-[12px] text-muted">{total}건</span>
       </div>
       <p className="mt-1 text-[11.5px] leading-[1.6] text-muted">
-        보호자 · 어르신이 부탁한 것은 내 일정을 보고 확인합니다. 확인하면 관제 승인을 거쳐 일정이 확정됩니다. 확정 뒤 취소는 서비스일 3일 전까지
+        보호자·어르신이 부탁한 것은 내 일정을 보고 확인합니다. 확인하면 관제 승인을 거쳐 일정이 확정됩니다. 확정 뒤 취소는 서비스일 3일 전까지
         요청자가 바로, 그 안은 관제가 승인합니다.
       </p>
       {total === 0 && <p className="mt-2 text-[13px] text-muted">지금 처리할 해주세요가 없습니다.</p>}
@@ -703,7 +703,7 @@ export default function ConciergeRequests({ requests, payments, extraCharges = [
           {opsWait.map((r) => (
             <div key={r.id} className="rounded-lg bg-navy/[.04] px-3 py-2 text-[12.5px] leading-[1.6] text-ink">
               <b>{reqTitle(r)}</b>
-              {r.partner ? ` · 2인 1조 ${r.assignee} · ${r.partner}` : ""} — {r.approvedBy || me} 확인 {r.approvedAt ? hm(r.approvedAt) : ""} · 관제가 승인하면 확정됩니다
+              {r.partner ? `, 2인 1조 ${r.assignee}, ${r.partner}` : ""}. {r.approvedBy || me} 확인 {r.approvedAt ? hm(r.approvedAt) : ""}, 관제가 승인하면 확정됩니다
             </div>
           ))}
         </div>
@@ -725,10 +725,10 @@ export default function ConciergeRequests({ requests, payments, extraCharges = [
                 <div className="mt-1.5 text-[14px] font-bold text-navy">{reqTitle(r)}</div>
                 {r.summary?.text && <div className="mt-0.5 text-[12px] leading-[1.6] text-ink">&ldquo;{r.summary.text}&rdquo;</div>}
                 <PayLine r={r} payments={payments} />
-                {r.partner && <div className="mt-0.5 text-[11.5px] text-muted">2인 1조 · {r.assignee} · {r.partner}</div>}
+                {r.partner && <div className="mt-0.5 text-[11.5px] text-muted">2인 1조, {r.assignee}, {r.partner}</div>}
                 {r.status === "inProgress" && <ExtraArea r={r} me={me} charges={charges} payees={payees} customer={customer} dispatch={dispatch} push={push} canSend={false} />}
                 {r.status === "cancelRequested" ? (
-                  <p className="mt-1.5 text-[12px] font-bold text-amber">취소 요청 — 관제 승인 대기 ({r.cancelReq?.by || "요청자"})</p>
+                  <p className="mt-1.5 text-[12px] font-bold text-amber">취소 요청: 관제 승인 대기 ({r.cancelReq?.by || "요청자"})</p>
                 ) : (
                   next && <StepButton r={r} next={next} me={me} dispatch={dispatch} push={push} />
                 )}
@@ -744,7 +744,7 @@ export default function ConciergeRequests({ requests, payments, extraCharges = [
           {waitingPay.map((r) => (
             <div key={r.id} className="rounded-lg bg-navy/[.04] px-3 py-2 text-[12.5px] text-ink">
               {/* 누가 내나 — 어르신이 직접 내기로 한 것과 가족에게 부탁한 것을 나눠 적는다 (2026-10-26 · lib/requests.js payerOf) */}
-              <b>{reqTitle(r)}</b> · {fmtWon(r.amount)} · {payerOf(r) === "elder" ? "어르신 결제" : "가족 결제"} — 결제되면{" "}
+              <b>{reqTitle(r)}</b>, {fmtWon(r.amount)}, {payerOf(r) === "elder" ? "어르신 결제" : "가족 결제"}. 결제되면{" "}
               {!r.approvedAt ? "확인 대기" : r.dir === "fromConcierge" || r.dir === "fromOps" ? "확정" : "관제 승인 대기"}로 넘어옵니다
             </div>
           ))}
@@ -753,7 +753,7 @@ export default function ConciergeRequests({ requests, payments, extraCharges = [
 
       {(finished.length > 0 || otherCharges.length > 0) && (
         <div className="mt-3 space-y-2">
-          <div className="text-[12px] font-bold text-navy">끝난 것 — 예약한 시간보다 길어졌다면</div>
+          <div className="text-[12px] font-bold text-navy">끝난 것: 예약한 시간보다 길어졌다면</div>
           {finished.map((r) => (
             <div key={r.id} className="rounded-xl border border-navy/[.08] bg-white/70 p-3">
               <div className="flex items-center gap-2">
@@ -766,7 +766,7 @@ export default function ConciergeRequests({ requests, payments, extraCharges = [
           {otherCharges.map((x) => (
             <div key={x.id}>
               <div className="text-[12px] font-bold text-ink">
-                {x.customer || customer} · {svcTitle(x.service)}
+                {x.customer || customer}, {svcTitle(x.service)}
               </div>
               <ExtraLine x={x} />
             </div>
@@ -776,7 +776,7 @@ export default function ConciergeRequests({ requests, payments, extraCharges = [
 
       {sent.length > 0 && (
         <div className="mt-3 space-y-1.5">
-          <div className="text-[12px] font-bold text-navy">보낸 제안 — 수락 대기</div>
+          <div className="text-[12px] font-bold text-navy">보낸 제안: 수락 대기</div>
           {sent.map((r) => (
             <SentRow key={r.id} r={r} me={me} dispatch={dispatch} push={push} />
           ))}
@@ -785,11 +785,11 @@ export default function ConciergeRequests({ requests, payments, extraCharges = [
 
       {dropped.length > 0 && (
         <div className="mt-3 space-y-1.5">
-          <div className="text-[12px] font-bold text-navy">취소된 것 — 가지 않아도 됩니다</div>
+          <div className="text-[12px] font-bold text-navy">취소된 것: 가지 않아도 됩니다</div>
           {dropped.map((r) => (
             <div key={r.id} className="rounded-lg bg-navy/[.04] px-3 py-2 text-[12.5px] leading-[1.6] text-ink">
               <b>{svcTitle(r.type)}</b>
-              {fmtScheduled(r) ? ` · ${fmtScheduled(r)}` : ""} — {lastOf(r)?.note || "취소"}
+              {fmtScheduled(r) ? `, ${fmtScheduled(r)}` : ""}, {lastOf(r)?.note || "취소"}
             </div>
           ))}
         </div>
@@ -832,14 +832,14 @@ export function ExtraPaidNotice({ charges }) {
   };
   return (
     <div role="status" aria-label="추가 이용 금액 결제 알림" className="rounded-xl border border-green/30 bg-[#EEF6F1] p-3">
-      <div className="text-[11px] font-bold tracking-[.08em] text-green">추가 이용 금액 · 결제 알림</div>
+      <div className="text-[11px] font-bold text-green">추가 이용 금액, 결제 알림</div>
       <ul className="mt-1 space-y-1">
         {fresh.slice(0, 3).map((x) => (
           <li key={x.id} className="text-[13px] leading-[1.5] text-ink">
             <b className="text-navy">
-              {x.customer || "고객"} · {svcTitle(x.service)} {fmtWon(x.amount)}
-            </b>{" "}
-            — {x.auto ? "기한이 지나 등록된 카드로 결제됐어요" : `${x.payer || extraToText(x)} 결제 완료`}
+              {x.customer || "고객"}, {svcTitle(x.service)} {fmtWon(x.amount)}
+            </b>{" "}:
+             {x.auto ? "기한이 지나 등록된 카드로 결제됐어요" : `${x.payer || extraToText(x)} 결제 완료`}
           </li>
         ))}
       </ul>
@@ -893,7 +893,7 @@ export function NewRequestAlert({ requests, onOpen }) {
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[rgba(8,23,45,.55)] p-4">
       <div role="alertdialog" aria-modal="true" aria-label="새 해주세요" className="w-full max-w-[400px] rounded-[22px] bg-white p-5 shadow-xl" style={{ borderTop: "6px solid #B08D57" }}>
-        <div className="text-[12px] font-bold tracking-[.12em] text-[#8A5D12]">새 해주세요 · 확인 대기</div>
+        <div className="text-[12px] font-bold text-[#8A5D12]">새 해주세요, 확인 대기</div>
         <div className="mt-1 text-[19px] font-black text-navy">새 부탁 {fresh.length}건이 왔습니다</div>
         <ul className="mt-3 space-y-2">
           {fresh.slice(0, 4).map((r) => (
@@ -904,7 +904,7 @@ export function NewRequestAlert({ requests, onOpen }) {
                 <span className="ml-auto text-[11px] text-muted">{FROM[r.dir] || ""}</span>
               </div>
               <div className="mt-0.5 text-[12px] text-ink">
-                {r.voice ? `어르신 목소리 ${clock(r.voice.clip?.secs || 0)} — 들어 보고 정리해 주세요` : `희망 ${fmtPreferred(r)}`}
+                {r.voice ? `어르신 목소리 ${clock(r.voice.clip?.secs || 0)}: 들어 보고 정리해 주세요` : `희망 ${fmtPreferred(r)}`}
               </div>
             </li>
           ))}

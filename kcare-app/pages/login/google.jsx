@@ -51,13 +51,13 @@ export default function GoogleSimulation() {
   return (
     <>
       <Head>
-        <title>Google 로그인 (시뮬레이션) — K-CARE</title>
+        <title>Google 로그인 (시뮬레이션) | K-CARE</title>
       </Head>
       <div className="flex min-h-screen items-start justify-center bg-paper px-4">
         <main className="w-full max-w-[440px] py-10">
           {/* 시뮬레이션임을 첫 줄에서 밝힌다 — 실제 구글 화면으로 착각하지 않게 */}
           <p className="rounded-xl border border-amber/30 bg-[#FFF7E8] px-3.5 py-2.5 text-[12.5px] font-bold leading-[1.6] text-amber">
-            테스트 모드 · 구글 로그인 시뮬레이션 — 실제 Google 에 연결하지 않습니다.
+            테스트 모드, 구글 로그인 시뮬레이션. 실제 Google 에 연결하지 않습니다.
           </p>
 
           <div className="mt-4 rounded-2xl border border-navy/10 bg-white px-5 pb-6 pt-6">
@@ -72,7 +72,7 @@ export default function GoogleSimulation() {
               <div className="mt-6">
                 <h1 className="text-[20px] font-black text-navy">로그인 설정 전입니다</h1>
                 <p className="mt-2 text-[13px] leading-[1.7] text-ink">
-                  시뮬레이션도 테스트 계정으로 들어가므로 NEXTAUTH_SECRET · BETA_TEST_PASSWORD 가 필요합니다.
+                  시뮬레이션도 테스트 계정으로 들어가므로 NEXTAUTH_SECRET, BETA_TEST_PASSWORD 가 필요합니다.
                 </p>
               </div>
             ) : step === "pick" ? (
@@ -144,7 +144,7 @@ export default function GoogleSimulation() {
                   <button type="button" onClick={back} className="btn-press rounded-xl px-2 text-[14px] font-bold text-muted">
                     뒤로
                   </button>
-                  <button type="submit" disabled={!pw} className="btn-press btn-dark rounded-xl bg-navy px-6 py-3 text-[14px] font-bold text-white disabled:opacity-50">
+                  <button type="submit" disabled={!pw} className="btn-press rounded-xl bg-navy px-6 py-3 text-[14px] font-bold text-white disabled:opacity-50">
                     다음
                   </button>
                 </div>
@@ -154,8 +154,8 @@ export default function GoogleSimulation() {
                 <h1 className="text-[20px] font-black leading-[1.45] text-navy">K-CARE 에서 내 Google 계정 정보에 접근하려고 합니다</h1>
                 <p className="mt-2 font-num text-[13px] text-muted">{acct.email}</p>
                 <ul className="mt-4 space-y-2 rounded-xl bg-paper px-3.5 py-3 text-[13px] text-ink">
-                  <li>· 이름</li>
-                  <li>· 이메일 주소</li>
+                  <li>이름</li>
+                  <li>이메일 주소</li>
                 </ul>
                 <p className="mt-3 text-[12px] leading-[1.7] text-muted">
                   실제 구글 로그인도 이 두 가지만 받습니다. 구글 비밀번호는 K-CARE 에 전달되지 않습니다.
@@ -164,7 +164,7 @@ export default function GoogleSimulation() {
                   <button onClick={back} disabled={busy} className="btn-press rounded-xl px-2 text-[14px] font-bold text-muted">
                     취소
                   </button>
-                  <button onClick={finish} disabled={busy} className="btn-press btn-dark rounded-xl bg-navy px-6 py-3 text-[14px] font-bold text-white disabled:opacity-60">
+                  <button onClick={finish} disabled={busy} className="btn-press rounded-xl bg-navy px-6 py-3 text-[14px] font-bold text-white disabled:opacity-60">
                     {busy ? "확인 중…" : "계속"}
                   </button>
                 </div>

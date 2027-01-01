@@ -6,6 +6,7 @@
 // 연락처 · 주소 · 관계 · 결제권한 · 해주세요 · SOS 는 실제 값이다. 가입 상담 전이면 데모 값 그대로 두고 그렇다고 적는다.
 import { STATUS } from "./requests";
 import { svcTitle } from "./booking";
+import { tidyName } from "./text";
 import { fmtWon } from "./config";
 import { LIVE_ELDER, fmtPhone } from "./ops-health";
 import { VISITS, itemKeys, visitDetail } from "./ops-mgmt";
@@ -30,7 +31,7 @@ const ymd = (t) => (t ? new Date(Number(t) + KST).toISOString().slice(0, 10) : n
 const mdhm = (t) => (t ? new Date(Number(t) + KST).toISOString().slice(5, 16).replace("T", " ") : "—");
 
 // 결제 권한 — 2026-10-22부터 한 가족 그룹이면 누구나 금액 제한 없이 결제한다 (가입 상담의 예전 결제권한 · 하루 한도 값은 쓰지 않는다)
-const PAY_TEXT = "가족 누구나 · 금액 제한 없이";
+const PAY_TEXT = "가족 누구나, 금액 제한 없이";
 
 // 해주세요 — 관제 어르신 상세 '해주세요' 탭 모양으로
 export function liveRequests(state) {
@@ -38,7 +39,7 @@ export function liveRequests(state) {
     at: mdhm(r.history?.[0]?.at),
     name: svcTitle(r.type),
     price: r.amount != null ? fmtWon(r.amount) : "요금 확정 전",
-    state: `${STATUS[r.status]?.label || r.status}${r.assignee ? ` · 담당 ${r.assignee}` : " · 담당 미배정"}`,
+    state: `${STATUS[r.status]?.label || r.status}${r.assignee ? `, 담당 ${r.assignee}` : ", 담당 미배정"}`,
   }));
 }
 
@@ -52,9 +53,9 @@ export function liveElder(e, state) {
   const elderPhone = ob ? fmtPhone(ob.elderPhone || (ob.forSelf ? ob.phone : "") || "") : "";
   const last = state?.demo?.sosLast;
   const sos = [
-    ...(state?.demo?.sos ? [{ no: "진행 중 (실제)", at: mdhm(state.demo.sosAt), cause: "어르신 SOS 버튼", result: state.ops?.sosDispatched ? "급파 지시됨 · 대응 중" : "관제 확인 중" }] : []),
+    ...(state?.demo?.sos ? [{ no: "진행 중 (실제)", at: mdhm(state.demo.sosAt), cause: "어르신 SOS 버튼", result: state.ops?.sosDispatched ? "급파 지시됨, 대응 중" : "관제 확인 중" }] : []),
     // 지난 SOS — 끝나도 기록이 남는다 (2026-10-19 점검 L-04)
-    ...(last?.closedAt ? [{ no: "종료 (실제)", at: mdhm(last.sosAt || last.closedAt), cause: "어르신 SOS 버튼", result: `${last.result}${last.dispatchedTo ? ` · ${last.dispatchedTo} 출동` : ""}` }] : []),
+    ...(last?.closedAt ? [{ no: "종료 (실제)", at: mdhm(last.sosAt || last.closedAt), cause: "어르신 SOS 버튼", result: `${last.result}${last.dispatchedTo ? `, ${last.dispatchedTo} 출동` : ""}` }] : []),
   ];
   const live = {
     ...e,
@@ -62,7 +63,7 @@ export function liveElder(e, state) {
     onboarded: !!ob,
     // 테스트 가구에는 워치 · 센서가 없다 — 예시 기기의 '정상 수신 · 착용 중'과 건강 수치를 실제처럼 보이면 안 된다
     watch: NO_DEVICE_WATCH,
-    devices: { watch: { model: "실시간 워치 없음 — 휴대폰 앱 사용", id: "—", feed: "none", at: "—", battery: "—", worn: "—", threshold: "기본값 적용" }, sensors: [] },
+    devices: { watch: { model: "실시간 워치 없음. 휴대폰 앱 사용", id: "—", feed: "none", at: "—", battery: "—", worn: "—", threshold: "기본값 적용" }, sensors: [] },
     trend: [],
     appliedName: ob?.elderName && ob.elderName !== e.name ? ob.elderName : null,
     requests: liveRequests(state),
@@ -91,8 +92,8 @@ export function liveElder(e, state) {
       ...e.service,
       state: "active",
       since: ymd(ob.joinedAt) || e.service.since,
-      product: `K-CARE 멤버십 티어${ob.tier || 1}${ob.household === "couple" ? " · 부부 가구" : ""}`,
-      pay: `정상 · ${PAY_TEXT}`,
+      product: `K-CARE 멤버십 티어${ob.tier || 1}${ob.household === "couple" ? ", 부부 가구" : ""}`,
+      pay: `정상, ${PAY_TEXT}`,
     },
     guardians: guardianPhone
       ? [
@@ -140,7 +141,7 @@ export function liveGuardian(g, state, account) {
     onboarded: !!ob,
     app: { state: centerNow() ? "회원 계정" : account ? `테스트 계정 (${account})` : "테스트 계정", last: "—" },
     // 담당이 비어 있으면 '미배정'이라고 쓴다 — 관제가 정할 일이 남았다는 뜻 (2026-10-02 QA: 담당을 박지현으로 미리 박지 않는다)
-    requests: mine.map((r) => `${svcTitle(r.type)} — ${STATUS[r.status]?.label || r.status}${r.assignee ? ` · 담당 ${r.assignee}` : " · 담당 미배정"}`),
+    requests: mine.map((r) => `${svcTitle(r.type)}: ${STATUS[r.status]?.label || r.status}${r.assignee ? `, 담당 ${r.assignee}` : ", 담당 미배정"}`),
     complaints: [],
     log,
     reports,
@@ -200,7 +201,7 @@ export function liveVisit(base, state) {
   // 항목 메모 · 상태 — 컨시어지가 적거나 고른 것만 (상태가 없으면 지어 붙이지 않는다)
   const grades = v.grades || {};
   const noteKeys = [...new Set([...Object.keys(v.notes || {}).filter((k) => (v.notes || {})[k]), ...Object.keys(grades)])];
-  const notes = noteKeys.map((k) => `${k.slice(k.indexOf("-") + 1)} — ${[grades[k], (v.notes || {})[k]].filter(Boolean).join(" · ")}`);
+  const notes = noteKeys.map((k) => `${k.slice(k.indexOf("-") + 1)}: ${[grades[k], (v.notes || {})[k]].filter(Boolean).join(", ")}`);
   return {
     ...d,
     live: true,
@@ -217,11 +218,11 @@ export function liveVisit(base, state) {
     itemNotes: notes,
     changes: [],
     request: null,
-    checkin: checkinAt ? { at: hhmm(checkinAt), gps: "GPS 확인 · 컨시어지 앱 체크인" } : status === "active" ? { at: "—", gps: "체크인 기록 없이 점검 시작" } : null,
+    checkin: checkinAt ? { at: hhmm(checkinAt), gps: "GPS 확인, 컨시어지 앱 체크인" } : status === "active" ? { at: "—", gps: "체크인 기록 없이 점검 시작" } : null,
     completedAt: report ? hhmm(report.at) : null,
     // 컨시어지 화면의 리포트 문장은 아직 동행 예시 초안(AI_REPORT.draft)이다 — 실제 방문 기록처럼 보이면 안 되므로 뺀다
     reportNote: report?.note && report.note !== AI_REPORT.draft ? report.note : null,
-    review: done ? ops.review || "검수 대기" : returnedOpen ? "반려 — 컨시어지 수정 중" : active ? "수행 중" : "—",
+    review: done ? ops.review || "검수 대기" : returnedOpen ? "반려: 컨시어지 수정 중" : active ? "수행 중" : "—",
     returned: returnedOpen ? v.returned : null,
     stepIdx: done ? (ops.stepIdx ?? 3) : active ? 1 : 0,
     viewed: ops.viewed || "—",
@@ -240,8 +241,8 @@ export function liveVisit(base, state) {
           : ops.sentAt
             ? "보호자 리포트 발송됨"
             : ops.review === "검수 완료"
-              ? "검수 완료 · 발송 전"
-              : `${isMeet(loc) ? "미팅 리포트" : "리포트"} 도착 · 관제 검수`,
+              ? "검수 완료, 발송 전"
+              : `${isMeet(loc) ? "미팅 리포트" : "리포트"} 도착, 관제 검수`,
   };
 }
 
@@ -255,9 +256,9 @@ export const visitOpsPatch = (p) => Object.fromEntries(Object.entries(p || {}).f
 // 항목 상태(양호 · 관찰 · 주의)는 컨시어지가 고른 항목에만 붙는다. 종합 판정은 만들지 않는다.
 export const STAGE_LABEL = {
   planned: "컨시어지 방문 전",
-  active: "방문 중 — 점검하고 있습니다",
-  review: "방문 완료 — 관제 검수 중",
-  ready: "관제 검수 완료 — 곧 보내 드립니다",
+  active: "방문 중: 점검하고 있습니다",
+  review: "방문 완료: 관제 검수 중",
+  ready: "관제 검수 완료: 곧 보내 드립니다",
   sent: "발송됨",
 };
 // 보호자가 볼 리포트 — 이번 방문을 아직 보내지 않았으면 마지막으로 보낸 방문(visitHistory[0])을 그대로 보여 준다.
@@ -285,7 +286,7 @@ export function visitReportOf(state, { demo = false } = {}) {
   const axes = checkupFor(v.loc).map((a) => ({
     axis: a.axis,
     icon: a.icon,
-    items: a.items.map((i) => ({ k: i.k, done: !!checks[`${a.axis}-${i.k}`], note: notes[`${a.axis}-${i.k}`] || "", grade: grades[`${a.axis}-${i.k}`] || "" })),
+    items: a.items.map((i) => ({ k: tidyName(i.k), done: !!checks[`${a.axis}-${i.k}`], note: notes[`${a.axis}-${i.k}`] || "", grade: grades[`${a.axis}-${i.k}`] || "" })),
   }));
   const done = axes.reduce((n, a) => n + a.items.filter((i) => i.done).length, 0);
   const gradeCounts = axes.flatMap((a) => a.items).reduce((m, i) => (i.grade ? { ...m, [i.grade]: (m[i.grade] || 0) + 1 } : m), {});
@@ -347,11 +348,11 @@ export function liveConcierge(c, state) {
   const status = sosOn && ops.sosAcceptedAt ? "SOS 출동 중" : sosOn && ops.sosDispatched ? "급파 수락 대기" : v.status === "active" ? "방문 중" : "기록 없음";
   const asks = (state?.requests || []).filter((r) => r.assignee === LIVE_CONCIERGE && !["done", "cancelled", "rejected"].includes(r.status));
   const today = [
-    { time: v.checkin?.at && v.checkin.at !== "—" ? v.checkin.at : "—", name: LIVE_ELDER, memo: `안심방문 · ${v.memoLine}`, role: "주", status: v.status },
-    ...asks.map((r) => ({ time: mdhm(r.history?.[0]?.at).slice(6), name: LIVE_ELDER, memo: `해주세요 · ${svcTitle(r.type)} (${STATUS[r.status]?.label || r.status})`, role: "주", status: r.status === "inProgress" ? "active" : "planned" })),
+    { time: v.checkin?.at && v.checkin.at !== "—" ? v.checkin.at : "—", name: LIVE_ELDER, memo: `안심방문, ${v.memoLine}`, role: "주", status: v.status },
+    ...asks.map((r) => ({ time: mdhm(r.history?.[0]?.at).slice(6), name: LIVE_ELDER, memo: `해주세요, ${svcTitle(r.type)} (${STATUS[r.status]?.label || r.status})`, role: "주", status: r.status === "inProgress" ? "active" : "planned" })),
   ];
   const sos = sosOn
-    ? [{ no: "진행 중 (실제)", at: mdhm(state.demo.sosAt), role: ops.sosAcceptedAt ? `주 · 급파 수락 ${hhmm(ops.sosAcceptedAt)}` : ops.sosDispatched ? "주 · 급파 지시됨 · 수락 대기" : "관제 확인 중 · 급파 전" }]
+    ? [{ no: "진행 중 (실제)", at: mdhm(state.demo.sosAt), role: ops.sosAcceptedAt ? `주, 급파 수락 ${hhmm(ops.sosAcceptedAt)}` : ops.sosDispatched ? "주, 급파 지시됨, 수락 대기" : "관제 확인 중, 급파 전" }]
     : [];
   const msgs = (state?.opsMessages || []).filter((m) => m.role === "concierge");
   return {
@@ -361,7 +362,7 @@ export function liveConcierge(c, state) {
     today,
     elders: c.elders.some((e) => e.name === LIVE_ELDER) ? c.elders : [{ name: LIVE_ELDER, age: "—", dong: state?.onboarding?.district || "—", risk: "—", role: "주" }, ...c.elders],
     sos: [...sos, ...c.sos],
-    location: { text: v.checkin?.at && v.checkin.at !== "—" ? `${LIVE_ELDER} 님 댁 체크인 ${v.checkin.at} (GPS 체크인 기록) · 실시간 위치는 베타에서 받지 않습니다` : "실시간 위치는 베타에서 받지 않습니다 — 체크인 때 GPS 기록만 남습니다", at: v.checkin?.at || "—", feed: "none" },
+    location: { text: v.checkin?.at && v.checkin.at !== "—" ? `${LIVE_ELDER} 님 댁 체크인 ${v.checkin.at} (GPS 체크인 기록), 실시간 위치는 베타에서 받지 않습니다` : "실시간 위치는 베타에서 받지 않습니다. 체크인 때 GPS 기록만 남습니다", at: v.checkin?.at || "—", feed: "none" },
     opsMsgs: { total: msgs.length, open: msgs.filter((m) => !m.ackAt).length },
   };
 }

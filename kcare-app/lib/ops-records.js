@@ -18,7 +18,7 @@ export function canEditPeople(user) {
   if (!user.center) return true; // 테스트 가구 1 의 관제 테스트 계정
   return user.provider === "center"; // 센터 관리자(ops1~3)만 — 승인된 관제 회원은 보기만
 }
-export const VIEW_ONLY_NOTE = "보기만 할 수 있어요 — 고치기는 관제 관리자(센터 관리자 계정)가 합니다.";
+export const VIEW_ONLY_NOTE = "보기만 할 수 있어요. 고치기는 관제 관리자(센터 관리자 계정)가 합니다.";
 
 // 공용 수정이력 → 관제 '수정이력' 표 한 줄 (components/ops/mgmt/EditLog.jsx HistoryTable 모양).
 // 어르신은 이름 대신 열쇠(key · 여럿이면 배열)로 찾는다 — 이 가구의 어르신(STAFF_LIVE)은 가입 전 이름이 회원 이름으로 바뀌어도 같은 이력.
@@ -105,11 +105,11 @@ export function certStateOf(until, now = Date.now()) {
   return days <= 30 ? `만료 D-${days}` : "유효";
 }
 // 한 줄 글 — 상세 화면 · 편집 칸 · 수정이력이 같은 모양을 쓴다
-export const leaveTextOf = (p) => [p.leaveFrom && p.leaveTo ? `${p.leaveFrom} ~ ${p.leaveTo}` : p.leaveFrom || p.leaveTo || "", p.leaveNote].filter(Boolean).join(" · ") || "—";
-export const weekLine = (w) => `${w.day} · ${w.time || "시간 미정"}${w.memo ? ` · ${w.memo}` : ""}`;
-export const trainingLine = (t) => `${t.name}${t.date || t.hours ? ` (${[t.date, t.hours ? `${t.hours}시간` : ""].filter(Boolean).join(" · ")})` : ""}`;
-export const issueLine = (x) => `${x.at || "날짜 미입력"} · ${x.kind} · ${x.text}`;
-export const certLine = (x) => [x.name, x.no && `번호 ${x.no}`, x.issued && `발급 ${x.issued}`, `유효 ${x.until || "기간 미입력"}`, x.file && `첨부 ${x.file}`].filter(Boolean).join(" · ");
+export const leaveTextOf = (p) => [p.leaveFrom && p.leaveTo ? `${p.leaveFrom} ~ ${p.leaveTo}` : p.leaveFrom || p.leaveTo || "", p.leaveNote].filter(Boolean).join(", ") || "—";
+export const weekLine = (w) => `${w.day}, ${w.time || "시간 미정"}${w.memo ? `, ${w.memo}` : ""}`;
+export const trainingLine = (t) => `${t.name}${t.date || t.hours ? ` (${[t.date, t.hours ? `${t.hours}시간` : ""].filter(Boolean).join(", ")})` : ""}`;
+export const issueLine = (x) => `${x.at || "날짜 미입력"}, ${x.kind}, ${x.text}`;
+export const certLine = (x) => [x.name, x.no && `번호 ${x.no}`, x.issued && `발급 ${x.issued}`, `유효 ${x.until || "기간 미입력"}`, x.file && `첨부 ${x.file}`].filter(Boolean).join(", ");
 
 // 관제 컨시어지 관리의 한 줄(명부 · 센터 회원) 위에 저장한 상세를 얹는다 — 목록 표(역할 · 권역 · 자격 · 특이) · 숫자 카드 · 상세 탭이 같은 값을 본다.
 // 저장한 칸은 비웠어도 그 값('—')을 쓴다 — 지운 연락처가 예시 번호로 돌아가 보이지 않게
@@ -133,7 +133,7 @@ export function withStaffProfile(c, p) {
     certs,
     // 목록 '자격 · 특이' 칸 — 만료 · 만료 임박이 있으면 그것부터
     ...(Array.isArray(p.certs)
-      ? { cert: certs.length ? [...certs].sort((a, b) => (certNearState(b.state) ? 1 : 0) - (certNearState(a.state) ? 1 : 0)).map((x) => `${x.name}${certNearState(x.state) ? ` ${x.state}` : ""}`).join(" · ") : "자격 미등록" }
+      ? { cert: certs.length ? [...certs].sort((a, b) => (certNearState(b.state) ? 1 : 0) - (certNearState(a.state) ? 1 : 0)).map((x) => `${x.name}${certNearState(x.state) ? ` ${x.state}` : ""}`).join(", ") : "자격 미등록" }
       : {}),
     ...(Array.isArray(p.trainings) ? { trainings: p.trainings.map(trainingLine) } : {}),
     ...(Array.isArray(p.week) ? { week: p.week.map(weekLine) } : {}),

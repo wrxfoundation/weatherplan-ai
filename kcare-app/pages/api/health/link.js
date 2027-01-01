@@ -28,7 +28,7 @@ export default async function handler(req, res) {
     }
     const made = await redeemCode(code, { device: short(req.body.device, 60), appVersion: short(req.body.app, 20) });
     if (!made) return res.status(404).json({ error: "code-expired" });
-    await activityLine(made.link.household_id, made.link.elder_id, "elder", "healthLink", `밴드 연결 — 건강정보 동의(${made.link.consent}) · ${made.link.device || "휴대폰"}`);
+    await activityLine(made.link.household_id, made.link.elder_id, "elder", "healthLink", `밴드 연결: 건강정보 동의(${made.link.consent}), ${made.link.device || "휴대폰"}`);
     return res.status(201).json({ token: made.token });
   } catch (e) {
     const c = dbErrorCode(e);

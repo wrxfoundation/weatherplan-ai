@@ -14,7 +14,7 @@ export default function PhoneLink({ phone, source }) {
         <span className="font-num">{phone || "등록 없음"}</span>
       )}
       {source && <span className="text-[11px] text-muted">{source}에서 받은 번호</span>}
-      {!source && isDemoPhone(phone) && <span className="text-[11px] text-muted">예시 번호 · 실제 연결 안 됨</span>}
+      {!source && isDemoPhone(phone) && <span className="text-[11px] text-muted">예시 번호, 실제 연결 안 됨</span>}
     </span>
   );
 }

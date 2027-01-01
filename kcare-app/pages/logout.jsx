@@ -14,7 +14,7 @@ import { AREAS, areaOfRole } from "../lib/centers";
 import { useSync } from "../lib/state";
 import { ROLE_HOME, ROLE_LABEL } from "../lib/test-accounts";
 
-const MAIN = "btn-press btn-dark flex min-h-[60px] w-full items-center justify-center rounded-2xl bg-navy text-[18px] font-bold text-white";
+const MAIN = "btn-press flex min-h-[60px] w-full items-center justify-center rounded-2xl bg-navy text-[18px] font-bold text-white";
 
 export default function LogoutPage() {
   const router = useRouter();
@@ -42,11 +42,11 @@ export default function LogoutPage() {
   return (
     <>
       <Head>
-        <title>로그아웃 — K-CARE</title>
+        <title>로그아웃 | K-CARE</title>
         <meta name="theme-color" content="#F8F7F4" />
       </Head>
       <main className="flex min-h-screen items-center justify-center bg-[#F8F7F4] px-4 py-10">
-        <div className="w-full max-w-[420px] rounded-[26px] bg-white p-6 shadow-[0_18px_44px_-24px_rgba(10,31,60,.4)]">
+        <div className="w-full max-w-[420px] rounded-[26px] bg-white p-6 border border-navy/10">
           <Logo height={30} />
           {auth.status === "loading" ? (
             <h1 className="mt-5 text-[22px] font-black text-navy">로그인을 확인하고 있습니다</h1>

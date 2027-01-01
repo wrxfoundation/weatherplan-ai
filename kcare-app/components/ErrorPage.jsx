@@ -7,7 +7,7 @@ export default function ErrorPage({ code, title, desc, onRetry }) {
   return (
     <>
       <Head>
-        <title>{`${title} — K-CARE`}</title>
+        <title>{`${title} | K-CARE`}</title>
         <meta key="robots" name="robots" content="noindex, nofollow" />
       </Head>
       <main className="flex min-h-dvh items-center justify-center break-keep bg-paper px-6 py-10">

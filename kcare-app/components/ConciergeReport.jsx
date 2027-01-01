@@ -80,13 +80,13 @@ export function HomeTextCards({ visit, dispatch, lock }) {
   return (
     <>
       <section className={RCARD}>
-        <ReportText label="보호자께 부탁드려요" aud={["gua"]} value={visitText(visit, "ask")} onSave={save("ask")} readOnly={!!lock} rows={2} placeholder="한 줄에 하나씩 — 번호는 저절로 붙어요" />
+        <ReportText label="보호자께 부탁드려요" aud={["gua"]} value={visitText(visit, "ask")} onSave={save("ask")} readOnly={!!lock} rows={2} placeholder="한 줄에 하나씩: 번호는 저절로 붙어요" />
       </section>
       <section className={RCARD}>
         <ReportText label="어르신께 남길 말" aud={["sen"]} oneLine value={visitText(visit, "toElder")} onSave={save("toElder")} readOnly={!!lock} placeholder="예) 욕실 매트는 다음 방문 때 바꿔 드릴게요." />
       </section>
       <section className={RCARD_IN}>
-        <ReportText label="내부 메모" aud={["in"]} value={visitText(visit, "inner")} onSave={save("inner")} readOnly={!!lock} rows={2} placeholder="관제 · 컨시어지만 봐요 — 보호자 리포트에 나가지 않아요" />
+        <ReportText label="내부 메모" aud={["in"]} value={visitText(visit, "inner")} onSave={save("inner")} readOnly={!!lock} rows={2} placeholder="관제·컨시어지만 봐요: 보호자 리포트에 나가지 않아요" />
       </section>
     </>
   );
@@ -123,15 +123,15 @@ export function MeetForm({ visit, dispatch, lock, sensors, period, band = null }
           <LevelToggle level={lv("talk")} onChange={setLv("talk")} label="만나서 나눈 이야기" disabled={ro} />
         </BoxHead>
         <div className="mt-3 flex flex-col gap-3">
-          <ReportText label="어르신 말씀" value={t("said")} onSave={save("said")} readOnly={ro} rows={2} placeholder="하신 말씀 그대로 — 한 줄에 하나씩" />
-          <ReportText label="컨시어지가 본 것" value={t("seen")} onSave={save("seen")} readOnly={ro} rows={2} placeholder="표정 · 걸음 · 옷차림처럼 본 것만 — 한 줄에 하나씩" />
+          <ReportText label="어르신 말씀" value={t("said")} onSave={save("said")} readOnly={ro} rows={2} placeholder="하신 말씀 그대로: 한 줄에 하나씩" />
+          <ReportText label="컨시어지가 본 것" value={t("seen")} onSave={save("seen")} readOnly={ro} rows={2} placeholder="표정·걸음·옷차림처럼 본 것만, 한 줄에 하나씩" />
           {/* 한 줄 = 부탁 1건 — 제출하면 고객 상세 '어르신 부탁'에, 관제가 보내면 어르신 홈에 한 건씩 (2026-10-28 요청 1 · lib/elder-asks.js) */}
-          <ReportText label="부탁하신 것" aud={["sen", "gua"]} value={t("asked")} onSave={save("asked")} readOnly={ro} rows={2} placeholder="한 줄에 부탁 하나씩 — 어르신 앱에 한 건씩 보이고, 해결하면 내려가요" />
+          <ReportText label="부탁하신 것" aud={["sen", "gua"]} value={t("asked")} onSave={save("asked")} readOnly={ro} rows={2} placeholder="한 줄에 부탁 하나씩: 어르신 앱에 한 건씩 보이고, 해결하면 내려가요" />
           <ReportText label="전해 달라신 말" oneLine value={t("relay")} onSave={save("relay")} readOnly={ro} placeholder="가족에게 전해 달라신 말" />
         </div>
       </section>
       <section className={RCARD} aria-label="생활 반응">
-        <BoxHead title="생활 반응" sub="모션 감지 센서 · 자동">
+        <BoxHead title="생활 반응" sub="모션 감지 센서, 자동">
           <AudChip k="gua" />
           <LevelToggle level={lv("life")} onChange={setLv("life")} label="생활 반응" disabled={ro} />
         </BoxHead>
@@ -140,7 +140,7 @@ export function MeetForm({ visit, dispatch, lock, sensors, period, band = null }
         </div>
       </section>
       <section className={RCARD} aria-label="몸 신호">
-        <BoxHead title="몸 신호" sub={sensors ? "갤럭시핏 · 자동" : "밴드 · 자동"}>
+        <BoxHead title="몸 신호" sub={sensors ? "갤럭시핏, 자동" : "밴드, 자동"}>
           <AudChip k="gua" />
           {(sensors || band?.people?.length === 1) && <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[#EEEDEA] px-2 text-[11px] font-bold text-[#5E5A52]">{bodyChip(sensors, band)}</span>}
         </BoxHead>
@@ -176,12 +176,12 @@ export function MeetForm({ visit, dispatch, lock, sensors, period, band = null }
           })}
         </div>
         <div className="mt-3 flex flex-col gap-3">
-          <ReportText label="총평" value={visit?.memo || ""} onSave={(text) => dispatch({ type: "visitNote", text })} readOnly={ro} rows={3} placeholder="이번 주를 한두 줄로 — 보호자 리포트 맨 위에 나가요" />
-          <ReportText label="보호자께 부탁드려요" value={t("ask")} onSave={save("ask")} readOnly={ro} rows={2} placeholder="한 줄에 하나씩 — 번호는 저절로 붙어요" />
+          <ReportText label="총평" value={visit?.memo || ""} onSave={(text) => dispatch({ type: "visitNote", text })} readOnly={ro} rows={3} placeholder="이번 주를 한두 줄로: 보호자 리포트 맨 위에 나가요" />
+          <ReportText label="보호자께 부탁드려요" value={t("ask")} onSave={save("ask")} readOnly={ro} rows={2} placeholder="한 줄에 하나씩: 번호는 저절로 붙어요" />
         </div>
       </section>
       <section className={RCARD_IN}>
-        <ReportText label="내부 메모" aud={["in"]} value={t("inner")} onSave={save("inner")} readOnly={ro} rows={2} placeholder="관제 · 컨시어지만 봐요 — 보호자 리포트에 나가지 않아요" />
+        <ReportText label="내부 메모" aud={["in"]} value={t("inner")} onSave={save("inner")} readOnly={ro} rows={2} placeholder="관제·컨시어지만 봐요: 보호자 리포트에 나가지 않아요" />
       </section>
     </>
   );
@@ -277,10 +277,10 @@ export function ReportPreview({ r, period, band = null, headline, stage, returne
       : stage === "submitted"
         ? ["검수 중", LEVEL_TONE.주의]
         : returned
-          ? ["반려 — 고치는 중", LEVEL_TONE.주의]
+          ? ["반려: 고치는 중", LEVEL_TONE.주의]
           : ["제출 전", { bg: "#EEEDEA", fg: "#5E5A52" }];
   const kv = [
-    ["방문", meet ? "외부 미팅 · 카페" : `${r.mode === "hospital" ? "요양병원" : "자택"}${crew ? ` · ${crew}인` : ""}`],
+    ["방문", meet ? "외부 미팅, 카페" : `${r.mode === "hospital" ? "요양병원" : "자택"}${crew ? `, ${crew}인` : ""}`],
     ["체크인", checkinAt ? `${hm(checkinAt)} GPS` : "체크인 전"],
     ["사진", meet ? "해당 없음" : `${r.photos}장`],
     ["점검", meet ? "해당 없음" : `${r.done} / ${r.total}`],
@@ -326,14 +326,14 @@ export function ReportPreview({ r, period, band = null, headline, stage, returne
         <>
           <span className="flex items-center gap-1.5">
             <AudChip k="sen" />
-            <span className="text-[12px] font-bold text-[#7A7F8E]">어르신 앱 · 홈에 보여요</span>
+            <span className="text-[12px] font-bold text-[#7A7F8E]">어르신 앱, 홈에 보여요</span>
           </span>
           <section className="flex flex-col gap-1 rounded-[14px] bg-[#E4EEE5] px-4 py-3.5">
             <span className="text-[13px] font-extrabold text-[#2A4D33]">{givenName(r.concierge?.pri || "")} 선생님이 남겼어요</span>
             {elderLine ? (
               <b className="text-[17px] leading-[1.5]">{elderLine}</b>
             ) : (
-              <span className="text-[14px] text-[#5E6676]">{meet ? "'부탁하신 것'" : "'어르신께 남길 말'"}이 비어 있어요 — 비워 두면 이 칸은 어르신 홈에 나오지 않아요.</span>
+              <span className="text-[14px] text-[#5E6676]">{meet ? "'부탁하신 것'" : "'어르신께 남길 말'"}이 비어 있어요. 비워 두면 이 칸은 어르신 홈에 나오지 않아요.</span>
             )}
           </section>
           <section className="flex flex-col gap-1 rounded-[14px] border border-[#E5E3DE] px-4 py-3.5">
@@ -348,7 +348,7 @@ export function ReportPreview({ r, period, band = null, headline, stage, returne
         <>
           <span className="flex items-center gap-1.5">
             <AudChip k="in" />
-            <span className="text-[12px] font-bold text-[#7A7F8E]">관제 · 컨시어지만</span>
+            <span className="text-[12px] font-bold text-[#7A7F8E]">관제·컨시어지만</span>
           </span>
           <section className={RCARD}>
             <div className="flex items-center justify-between gap-2">
@@ -378,7 +378,7 @@ export function ReportPreview({ r, period, band = null, headline, stage, returne
               <b className="text-[15px]">보호자 리포트</b>
               <AudChip k="gua" />
             </div>
-            <span className="text-[13px] text-[#7A7F8E]">검수 후 보호자 앱 · 알림톡으로 발송</span>
+            <span className="text-[13px] text-[#7A7F8E]">검수 후 보호자 앱·알림톡으로 발송</span>
           </section>
         </>
       )}

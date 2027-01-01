@@ -99,7 +99,7 @@ export function safeReceiptUrl(u) {
 }
 
 export const fmtCard = (c) =>
-  !c ? "—" : [c.issuerName || c.company, c.number ? `**** ${String(c.number).slice(-4)}` : null].filter(Boolean).join(" · ");
+  !c ? "—" : [c.issuerName || c.company, c.number ? `**** ${String(c.number).slice(-4)}` : null].filter(Boolean).join(", ");
 
 // 결제 상태 표기 — 빨강은 SOS·낙상 전용이라 실패도 호박색을 쓴다.
 export const PAY_STATUS = {
@@ -113,6 +113,6 @@ export const PAY_STATUS = {
 // 카드사 무이자 등은 상점 설정 몫이라 지어내지 않는다. 화면에 필요한 고지만 상수로 둔다.
 export const PAY_NOTICE = [
   "결제는 토스페이먼츠를 통해 처리되며 카드정보는 K-CARE 서버에 저장되지 않습니다.",
-  "해주세요는 요청할 때 결제하고, 컨시어지 확인 · 관제 승인으로 일정이 확정되지 않으면 전액 환불됩니다.",
+  "해주세요는 요청할 때 결제하고, 컨시어지 확인, 관제 승인으로 일정이 확정되지 않으면 전액 환불됩니다.",
   "확정 뒤에는 서비스일 3일 전까지 해주세요 탭에서 바로 취소되고(환불은 관제가 처리), 그 안에는 관제 승인 후 취소됩니다.",
 ];

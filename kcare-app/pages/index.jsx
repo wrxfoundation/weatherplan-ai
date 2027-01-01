@@ -57,7 +57,7 @@ function CareTag({ className = "" }) {
 
 // 구역 틀 — 제목과 한 줄 설명은 항상 보이고, 긴 본문만 '자세히 보기' 로 접는다.
 // 접힌 본문은 inert 로 둔다 — 탭 초점이 보이지 않는 곳으로 들어가지 않고, 화면 안 찾기에도 걸리지 않는다.
-function Section({ id, tone = "paper", eyebrow, title, lead, care = false, extra, collapsible = false, flush = false, children }) {
+function Section({ id, tone = "paper", title, lead, care = false, extra, collapsible = false, flush = false, children }) {
   const navy = tone === "navy";
   const bg = navy ? "sec-navy bg-navy text-white" : tone === "white" ? "bg-white" : "bg-paper";
   const [open, setOpen] = useState(false);
@@ -66,8 +66,7 @@ function Section({ id, tone = "paper", eyebrow, title, lead, care = false, extra
   return (
     <section id={id} className={`${bg} ${id ? "lp-anchor " : ""}px-5 ${flush ? "pb-14 sm:pb-20" : "py-14 sm:py-20"}`}>
       <div className="mx-auto w-full max-w-[1040px]">
-        {eyebrow && <p className={`text-[13px] font-bold tracking-[.14em] ${navy ? "text-gold-soft" : "text-gold"}`}>{eyebrow}</p>}
-        <h2 className={`mt-2.5 text-[28px] font-black leading-[1.35] sm:text-[34.5px] ${navy ? "text-white" : "text-navy"}`}>{title}</h2>
+        <h2 className={`text-[28px] font-black leading-[1.35] sm:text-[34.5px] ${navy ? "text-white" : "text-navy"}`}>{title}</h2>
         {lead && (
           <p className={`lp-lead mt-3.5 max-w-[700px] text-[17px] leading-[1.8] ${navy ? "text-white/75" : "text-muted"}`}>
             <Lines text={lead} />
@@ -117,16 +116,9 @@ function Steps({ steps, tone = "paper" }) {
     <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
       {steps.map((s, i) => (
         <li key={s.k} className={`lp-card rounded-[16px] px-[18px] py-5 ${tone === "paper" ? "bg-paper" : "bg-[#FBFAF6]"}`}>
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full bg-navy font-num text-[14px] font-bold text-white">
+          <span className="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full bg-navy font-num text-[14px] font-bold text-white">
               {i + 1}
             </span>
-            {s.icon && (
-              <span className="text-gold">
-                <Icon name={s.icon} size={20} />
-              </span>
-            )}
-          </div>
           <h3 className="mt-3 text-[17px] font-extrabold leading-[1.45] text-navy">{s.k}</h3>
           <p className="mt-1.5 text-[14.5px] leading-[1.65] text-muted">
             <Lines text={s.d} />
@@ -276,7 +268,7 @@ export default function ServiceLanding({ heroArt, heroVideo }) {
 
       <div id="top" className="lp min-h-dvh bg-paper">
         {/* ── 머리글 — 메뉴 3개 + K-CARE 로그인. 좁은 화면에서는 메뉴를 숨긴다 (스크롤로 닿는 곳이다) ── */}
-        <header className="sticky top-0 z-40 border-b border-navy/[.08] bg-[#F7F6F1]/95 backdrop-blur">
+        <header className="sticky top-0 z-40 border-b border-navy/[.08] bg-[#F7F6F1]">
           <div className="mx-auto flex w-full max-w-[1040px] items-center justify-between gap-4 px-5 py-3">
             <a href="#top" aria-label="K-CARE 처음으로" className="tap shrink-0">
               <Logo height={34} />
@@ -306,7 +298,7 @@ export default function ServiceLanding({ heroArt, heroVideo }) {
           <section className={`${heroArt ? "hero-bg " : ""}px-5 pb-14 pt-12 sm:pb-20 sm:pt-20`}>
             {heroVideo && <BgVideo webm="/hero/loop.webm" mp4="/hero/loop.mp4" poster="/hero/home.webp" className="hero-vid" />}
             <div className="mx-auto w-full max-w-[1040px]">
-              <p className="text-[13px] font-bold tracking-[.14em] text-gold">{HERO.eyebrow}</p>
+              <p className="text-[16px] font-bold text-muted">{HERO.what}</p>
               <h1 className="mt-4 text-[34.5px] font-black leading-[1.32] text-navy sm:text-[49.5px]">
                 {HERO.h1[0]}
                 <br />
@@ -336,47 +328,39 @@ export default function ServiceLanding({ heroArt, heroVideo }) {
               </div>
 
               {/* 네 칸 — 금액은 넣지 않는다 (요청서 2-8) */}
-              <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                {HERO.cards.map((c) => (
-                  <div key={c.k} className="card-glass rounded-[16px] p-4 sm:p-5">
-                    <span className="inline-block text-gold">
-                      <Icon name={c.icon} size={22} />
-                    </span>
-                    <b className="mt-3 block text-[20px] font-black leading-[1.3] text-navy sm:text-[23px]">{c.k}</b>
-                    <span className="mt-1 block text-[14px] font-bold text-gold">{c.v}</span>
-                    <span className="lp-bal mt-2 block text-[14px] leading-[1.6] text-ink">{c.note}</span>
+              <dl className="mt-12 grid grid-cols-2 overflow-hidden rounded-[16px] border border-navy/10 bg-white sm:grid-cols-4">
+                {HERO.cards.map((c, i) => (
+                  <div key={c.k} className={`p-4 sm:p-5 ${i % 2 ? "border-l border-navy/10" : i ? "sm:border-l sm:border-navy/10" : ""} ${i > 1 ? "border-t border-navy/10 sm:border-t-0" : ""}`}>
+                    <dt className="text-[20px] font-black leading-[1.3] text-navy sm:text-[23px]">{c.k}</dt>
+                    <dd className="mt-1 text-[14px] font-bold text-amber">{c.v}</dd>
+                    <dd className="lp-bal mt-2 text-[14px] leading-[1.6] text-ink">{c.note}</dd>
                   </div>
                 ))}
-              </div>
+              </dl>
             </div>
           </section>
 
           {/* ── 경계 — 하지 않는 것 (일부러 위쪽) ── */}
-          <Section tone="navy" eyebrow={NOTS.eyebrow} title={NOTS.title} lead={NOTS.lead}>
-            <div className="grid gap-3.5 sm:grid-cols-2">
+          <Section tone="navy" title={NOTS.title} lead={NOTS.lead}>
+            <dl className="grid gap-x-10 sm:grid-cols-2">
               {NOTS.items.map((n) => (
-                <div key={n.k} className="lp-card flex gap-3.5 rounded-[16px] border border-white/10 bg-white/[.05] p-[22px]">
-                  <span className="mt-0.5 shrink-0 text-gold-soft">
-                    <Icon name={n.icon} size={25} />
-                  </span>
-                  <div className="min-w-0">
-                    <h3 className="text-[18px] font-extrabold leading-[1.45] text-white">{n.k}</h3>
-                    <p className="mt-1.5 text-[15px] leading-[1.7] text-white/70">
-                      <Lines text={n.v} />
-                    </p>
-                  </div>
+                <div key={n.k} className="lp-card border-t border-white/[.16] py-5">
+                  <dt className="text-[18px] font-extrabold leading-[1.45] text-white">{n.k}</dt>
+                  <dd className="mt-1.5 text-[15px] leading-[1.7] text-white/70">
+                    <Lines text={n.v} />
+                  </dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </Section>
 
           {/* ── 이용 흐름 5단계 ── */}
-          <Section tone="white" eyebrow={FLOW.eyebrow} title={FLOW.title} lead={FLOW.lead}>
+          <Section tone="white" title={FLOW.title} lead={FLOW.lead}>
             <Steps steps={FLOW.steps} />
           </Section>
 
           {/* ── 방문 한 번의 과정 5단계 ── */}
-          <Section collapsible eyebrow={VISIT.eyebrow} title={VISIT.title} lead={VISIT.lead}>
+          <Section collapsible title={VISIT.title} lead={VISIT.lead}>
             <Steps steps={VISIT.steps} tone="white" />
             <p className="lp-lead mt-5 max-w-[700px] text-[17px] leading-[1.8] text-muted">
               <Lines text={VISIT.note} />
@@ -384,7 +368,7 @@ export default function ServiceLanding({ heroArt, heroVideo }) {
           </Section>
 
           {/* ── 첫 방문 — 집 안전 30가지 ── */}
-          <Section collapsible tone="white" eyebrow={FIRST.eyebrow} title={FIRST.title} lead={FIRST.lead} care={FIRST.care}>
+          <Section collapsible tone="white" title={FIRST.title} lead={FIRST.lead} care={FIRST.care}>
             <div className="border-b border-navy/10">
               {FIRST.rows.map((r) => (
                 <Row key={r.k} k={r.k} v={r.v} />
@@ -397,7 +381,6 @@ export default function ServiceLanding({ heroArt, heroVideo }) {
           <Section
             collapsible
             id="checkup"
-            eyebrow={CHECK.eyebrow}
             title={CHECK.title}
             lead={CHECK.lead}
             care={CHECK.care}
@@ -414,7 +397,7 @@ export default function ServiceLanding({ heroArt, heroVideo }) {
             </p>
             <div className="mt-6 grid gap-3.5 lg:grid-cols-3">
               {CHECK.axes.map((ax) => (
-                <div key={ax.k} className="lp-card rounded-[16px] bg-[#FBFAF6] p-[22px] shadow-[0_10px_26px_-16px_rgba(10,31,60,.08)]">
+                <div key={ax.k} className="lp-card rounded-[16px] bg-[#FBFAF6] p-[22px] border border-navy/10">
                   <h3 className="text-[18px] font-extrabold leading-[1.45] text-navy">{ax.k}</h3>
                   <p className="mb-2.5 mt-1.5 text-[15px] leading-[1.7] text-muted">
                     <Lines text={ax.note} />
@@ -427,15 +410,15 @@ export default function ServiceLanding({ heroArt, heroVideo }) {
             </div>
             <div className="mt-3.5 grid gap-3.5 sm:grid-cols-2">
               {CHECK.rules.map((r) => (
-                <div key={r.k} className="lp-card rounded-[16px] bg-[#FBFAF6] p-[22px] shadow-[0_10px_26px_-16px_rgba(10,31,60,.08)]">
+                <div key={r.k} className="lp-card rounded-[16px] bg-[#FBFAF6] p-[22px] border border-navy/10">
                   <h3 className="text-[18px] font-extrabold leading-[1.45] text-navy">{r.k}</h3>
                   <p className="mt-1.5 text-[15px] leading-[1.7] text-muted">{r.v}</p>
                 </div>
               ))}
             </div>
             {/* 예시 — 원칙보다 이 한 편이 설득력이 크다. 실제 사례가 아니라는 표시를 위에 단다 */}
-            <div className="lp-card mt-3.5 rounded-[16px] bg-[#FBFAF6] p-[22px] shadow-[0_10px_26px_-16px_rgba(10,31,60,.08)]">
-              <p className="text-[13px] font-bold tracking-[.14em] text-gold">{CHECK.example.tag}</p>
+            <div className="lp-card mt-3.5 rounded-[16px] bg-[#FBFAF6] p-[22px] border border-navy/10">
+              <p className="text-[13px] font-bold text-gold">{CHECK.example.tag}</p>
               <h3 className="mt-1.5 text-[18px] font-extrabold leading-[1.45] text-navy">{CHECK.example.title}</h3>
               {CHECK.example.body.map((para) => (
                 <p key={para} className="mt-1.5 text-[15px] leading-[1.7] text-muted">
@@ -446,7 +429,7 @@ export default function ServiceLanding({ heroArt, heroVideo }) {
           </Section>
 
           {/* ── 거주 형태 ── */}
-          <Section collapsible tone="white" eyebrow={PLACE.eyebrow} title={PLACE.title} lead={PLACE.lead}>
+          <Section collapsible tone="white" title={PLACE.title} lead={PLACE.lead}>
             <div className="grid gap-3.5 sm:grid-cols-2">
               {PLACE.cards.map((c) => (
                 <div key={c.k} className="rounded-[16px] bg-paper p-[22px]">
@@ -461,13 +444,12 @@ export default function ServiceLanding({ heroArt, heroVideo }) {
           </Section>
 
           {/* ── 스토어 — 본문만 (펼침 없음) ── */}
-          <Section eyebrow={STORE.eyebrow} title={STORE.title} lead={STORE.lead} />
+          <Section title={STORE.title} lead={STORE.lead} />
 
           {/* ── 요금 — 처음에는 제목과 '요금 보기' 버튼만. 금액은 눌러야 보인다 (요청서 2-8) ── */}
           <section id="pricing" className="lp-anchor bg-paper px-5 pb-14 sm:pb-20">
             <div className="mx-auto w-full max-w-[1040px]">
-              <p className="text-[13px] font-bold tracking-[.14em] text-gold">{PRICE.eyebrow}</p>
-              <h2 className="mt-2.5 text-[28px] font-black leading-[1.35] text-navy sm:text-[34.5px]">{PRICE.title}</h2>
+              <h2 className="text-[28px] font-black leading-[1.35] text-navy sm:text-[34.5px]">{PRICE.title}</h2>
               <div className="mt-7">
                 <button
                   type="button"
@@ -490,11 +472,11 @@ export default function ServiceLanding({ heroArt, heroVideo }) {
                     {PRICE.plans.map((p) => (
                       <div
                         key={p.key}
-                        className={`flex flex-col rounded-[20px] px-[22px] py-6 shadow-[0_14px_30px_-18px_rgba(10,31,60,.1)] sm:p-7 ${
+                        className={`flex flex-col rounded-[20px] px-[22px] border border-navy/10 py-6 sm:p-7 ${
                           p.dark ? "bg-navy text-white/85" : "bg-[#FBFAF6] text-ink"
                         }`}
                       >
-                        <h3 className={`text-[15px] font-extrabold tracking-[.02em] ${p.dark ? "text-gold-soft" : "text-gold"}`}>{p.name}</h3>
+                        <h3 className={`text-[15px] font-extrabold ${p.dark ? "text-gold-soft" : "text-gold"}`}>{p.name}</h3>
                         <p className={`mt-1.5 text-[34px] font-black leading-[1.25] sm:text-[38px] ${p.dark ? "text-white" : "text-navy"}`}>
                           {p.price}
                           <small className="text-[16px] font-bold"> / 월</small>
@@ -530,7 +512,7 @@ export default function ServiceLanding({ heroArt, heroVideo }) {
                   </div>
 
                   {/* 해지 조건을 요금 바로 아래 — 숨기지 않는다. 700px 이하에서는 표를 풀어 세로로 쌓는다 (.lp-tb) */}
-                  <div id="refund" className="lp-tb lp-anchor mt-3.5 rounded-[20px] bg-[#FBFAF6] px-[18px] py-5 shadow-[0_10px_26px_-16px_rgba(10,31,60,.08)] sm:p-6">
+                  <div id="refund" className="lp-tb lp-anchor mt-3.5 rounded-[20px] bg-[#FBFAF6] px-[18px] py-5 border border-navy/10 sm:p-6">
                     <h3 className="text-[20px] font-extrabold text-navy">{PRICE.refund.title}</h3>
                     <ExitTable />
                     <p className="mt-3 text-[14.5px] leading-[1.7] text-muted">{PRICE.refund.note}</p>
@@ -541,35 +523,24 @@ export default function ServiceLanding({ heroArt, heroVideo }) {
           </section>
 
           {/* ── 믿을 수 있는 이유 ── */}
-          <Section collapsible id="trust" tone="navy" eyebrow={TRUST.eyebrow} title={TRUST.title} lead={TRUST.lead}>
-            <div className="grid gap-3.5 sm:grid-cols-2">
+          <Section collapsible id="trust" tone="navy" title={TRUST.title} lead={TRUST.lead}>
+            <dl className="grid gap-x-10 sm:grid-cols-2">
               {TRUST.items.map((t) => (
-                <div key={t.no} className="lp-card flex gap-4 rounded-[16px] border border-white/10 bg-white/[.05] p-[22px]">
-                  <div className="flex shrink-0 flex-col items-center gap-2">
-                    <span className="font-num text-[13px] font-extrabold text-gold-soft">{t.no}</span>
-                    <span className="text-gold-soft">
-                      <Icon name={t.icon} size={25} />
-                    </span>
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="text-[18px] font-extrabold leading-[1.45] text-white">{t.k}</h3>
-                    <p className="mt-1.5 text-[15px] leading-[1.7] text-white/70">
-                      <Lines text={t.v} />
-                    </p>
-                  </div>
+                <div key={t.k} className="lp-card border-t border-white/[.16] py-5">
+                  <dt className="text-[18px] font-extrabold leading-[1.45] text-white">{t.k}</dt>
+                  <dd className="mt-1.5 text-[15px] leading-[1.7] text-white/70">
+                    <Lines text={t.v} />
+                  </dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </Section>
 
           {/* ── 권해 드리는 경우 — 격자가 아니라 흐르는 칩 (폭이 모자라면 다음 줄로 넘어갈 뿐이다) ── */}
-          <Section eyebrow={FIT.eyebrow} title={FIT.title} lead={FIT.lead}>
+          <Section title={FIT.title} lead={FIT.lead}>
             <ul className="-mt-2 flex flex-wrap gap-2.5">
               {FIT.chips.map((f) => (
-                <li key={f.k} className="inline-flex items-center gap-2 rounded-full bg-[#FBFAF6] py-[9px] pl-3 pr-4">
-                  <span className="shrink-0 text-gold">
-                    <Icon name={f.icon} size={18} />
-                  </span>
+                <li key={f.k} className="inline-flex items-center gap-2 rounded-full bg-[#FBFAF6] px-4 py-[9px]">
                   <span className="whitespace-nowrap text-[15px] font-bold leading-none text-navy">{f.k}</span>
                 </li>
               ))}
@@ -577,7 +548,7 @@ export default function ServiceLanding({ heroArt, heroVideo }) {
           </Section>
 
           {/* ── 자주 묻는 질문 — 묶음 6개가 바로 보인다 (바깥 '자세히 보기' 없음 · 안내 문구 없음) ── */}
-          <Section id="faq" tone="white" eyebrow={FAQ.eyebrow} title={FAQ.title}>
+          <Section id="faq" tone="white" title={FAQ.title}>
             <div className="-mt-1.5 border-t border-navy/10">
               {FAQ.groups.map((group, gi) => {
                 const on = openGroup === gi;

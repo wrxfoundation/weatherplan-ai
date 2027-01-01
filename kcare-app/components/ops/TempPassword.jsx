@@ -38,7 +38,7 @@ export default function TempPassword({ who, temp, where, onClose }) {
             <li>
               <b>이 창을 닫으면 다시 볼 수 없습니다.</b> 잘못 닫았으면 다시 발급해 주세요.
             </li>
-            <li>전화로 불러 주세요 — 문자 · 메신저로 보내면 기록이 남습니다.</li>
+            <li>전화로 불러 주세요. 문자·메신저로 보내면 기록이 남습니다.</li>
             {where && <li>{where}</li>}
             <li>이 비밀번호로 로그인하면 새 비밀번호를 정하는 화면이 먼저 뜹니다.</li>
           </ul>

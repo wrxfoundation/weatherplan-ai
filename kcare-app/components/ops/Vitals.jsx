@@ -27,7 +27,7 @@ function Hours({ hours }) {
   const rows = hours.filter((h) => Date.parse(h.hour) > Date.now() - 86400e3 && (h.hr_avg || h.o2_avg)).reverse();
   return (
     <section className="mt-5" aria-label="시간별 심박과 산소포화도">
-      <h4 className="mb-1.5 text-[14px] font-bold text-navy">시간별 심박 · 산소포화도 (24시간)</h4>
+      <h4 className="mb-1.5 text-[14px] font-bold text-navy">시간별 심박·산소포화도 (24시간)</h4>
       <Table
         dense
         cols={[
@@ -80,7 +80,7 @@ export default function Vitals({ onBands }) {
   const wait = Math.max(0, c.total - rows.length);
   return (
     <Panel>
-      <PanelHead title="생체정보" sub="어르신 밴드가 잰 걸음 · 수면 · 심박 · 산소포화도입니다. 줄을 누르면 7일 추이와 시간별 값을 봅니다" right={<Btn ghost small onClick={c.reload}>새로고침</Btn>} />
+      <PanelHead title="생체정보" sub="어르신 밴드가 잰 걸음, 수면, 심박, 산소포화도입니다. 줄을 누르면 7일 추이와 시간별 값을 봅니다" right={<Btn ghost small onClick={c.reload}>새로고침</Btn>} />
       {c.error && (
         <div className="mt-2" role="alert">
           <Note tone="warn">{c.error === "login-required" ? "로그인이 만료됐습니다. 다시 로그인해 주세요." : c.status === "ready" ? "새 값을 읽지 못했습니다. 아래는 앞서 읽은 값입니다." : "값을 불러오지 못했습니다. 새로고침해 주세요."}</Note>
@@ -96,14 +96,14 @@ export default function Vitals({ onBands }) {
             <Stat label="밴드 연결 전" value={wait} unit="명" sub="'밴드 연결' 메뉴로 갑니다" tone="muted" onClick={onBands} />
           </div>
           <div className="mt-3">
-            <Note tone="info">15분쯤마다 받는 기록이라 실시간이 아닙니다. 이상 여부를 판정하거나 알리지 않으니, 응급은 센서 · SOS 로 확인하세요.</Note>
+            <Note tone="info">15분쯤마다 받는 기록이라 실시간이 아닙니다. 이상 여부를 판정하거나 알리지 않으니, 응급은 센서, SOS 로 확인하세요.</Note>
           </div>
           <div className="mt-3">
             <Table
               cols={[
                 { k: "name", label: "어르신", render: (r) => <><div className="font-bold text-navy">{r.name}</div><div className="text-[11px] text-muted">{r.family}</div></> },
                 { k: "steps", label: "걸음 (오늘)", render: (r) => <Two main={num(r.today.steps)} sub={`어제 ${num(r.yday.steps)}`} /> },
-                { k: "sleep", label: "수면 (최근 밤)", render: (r) => (r.night ? <Two main={`${Math.floor(r.night.sleep_min / 60)}시간 ${r.night.sleep_min % 60}분`} sub={`${md(r.night.day)} 아침 · ${clock(r.night.sleep_start)}–${clock(r.night.sleep_end)}`} /> : <None />) },
+                { k: "sleep", label: "수면 (최근 밤)", render: (r) => (r.night ? <Two main={`${Math.floor(r.night.sleep_min / 60)}시간 ${r.night.sleep_min % 60}분`} sub={`${md(r.night.day)} 아침, ${clock(r.night.sleep_start)}–${clock(r.night.sleep_end)}`} /> : <None />) },
                 { k: "hr", label: "심박 (24시간)", render: (r) => (r.hr ? <Two main={`${r.hr.min}–${r.hr.max} bpm`} sub={`평균 ${r.hr.avg}`} /> : <None />) },
                 { k: "o2", label: "산소포화도 (24시간)", render: (r) => (r.o2 ? <Two main={`평균 ${r.o2.avg}%`} sub={`최저 ${r.o2.min}%`} /> : <None />) },
                 { k: "at", label: "마지막 측정", render: (r) => <><div className="font-num text-[12px]">{atText(r.link.lastDataAt)}</div>{r.gap && <div className="mt-1"><Pill tone="warn">{r.gap}</Pill></div>}</> },

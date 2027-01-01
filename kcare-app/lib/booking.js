@@ -5,6 +5,7 @@
 // 같은 계산을 쓴다 — 서버는 브라우저가 보낸 금액이 아니라 저장된 서비스 · 이용 시간 · 인원으로 다시 계산한다.
 // 서비스별 규칙(기본 금액 · 이용 시간 범위 · 30분 단가)은 lib/requests.js 메뉴의 dur 한 곳에 있다. 이 파일은 계산만 한다.
 import { SERVICE_MENU, SERVICE_PLUS, kstYmd, serviceYmd } from "./requests";
+import { tidyName } from "./text";
 
 export const STEP = 30; // 분 — 시작 시간 간격 · 이용 시간을 늘리고 줄이는 단위
 export const BOOK_MIN_DAYS = 1; // 내일부터
@@ -75,7 +76,7 @@ export function inBookRange(ymd, now = Date.now()) {
 export const menuOf = (type) => SERVICE_MENU.find((s) => s.name === type) || SERVICE_PLUS.find((p) => p.name === type) || null;
 export const durOf = (type) => menuOf(type)?.dur || null;
 // 화면 이름 — 메뉴의 title(병원 동행 (선생님 두 분) 등), 없으면 서비스 이름 그대로
-export const svcTitle = (type) => menuOf(type)?.title || String(type || "");
+export const svcTitle = (type) => menuOf(type)?.title || tidyName(type);
 // 처음 고른 이용 시간 — 함께가요는 3시간부터, 나머지는 기본 시간
 export const durStart = (d) => (d ? d.start || d.min : null);
 export function clampDur(d, min) {
@@ -129,7 +130,7 @@ export function whenText(r) {
 // 인원 — 함께가요에 추가한 사람까지 "3명"
 export const peopleText = (r) => (Number(r?.extraPeople) > 0 ? `${Number(r.extraPeople) + 1}명` : "");
 // 신청 이름 — '함께가요 · 3명 · 10월 31일 (토) 오전 10:00~오후 1:00' (신청 내역 · 컨시어지 · 관제가 같은 이름을 쓴다)
-export const reqTitle = (r) => [svcTitle(r?.type), peopleText(r), whenText(r)].filter(Boolean).join(" · ");
+export const reqTitle = (r) => [svcTitle(r?.type), peopleText(r), whenText(r)].filter(Boolean).join(", ");
 
 // ── 다음 외래 ──
 // 컨시어지가 동행 때 등록한 '다음 진료 예정일' 일정 중 가장 가까운 것 (내일 이후)

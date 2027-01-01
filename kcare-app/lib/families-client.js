@@ -82,16 +82,16 @@ export function useFamilies() {
 
 // 화면 문구 — 서버 코드를 그대로 보이지 않는다
 export const FAMILY_ERR = {
-  "schema-missing": "가족 나누기 칸이 아직 없습니다 — Supabase SQL Editor 에서 supabase/families.sql 을 한 번 실행해 주세요 (DEPLOY.md 4-19).",
+  "schema-missing": "가족 나누기 칸이 아직 없습니다. Supabase SQL Editor 에서 supabase/families.sql 을 한 번 실행해 주세요 (DEPLOY.md 4-19).",
   "db-not-configured": "서버 저장(Supabase) 연결 전입니다.",
   "ops-only": "관제 계정만 할 수 있습니다.",
-  "owner-only": "센터 관리자(ops1 · ops2 · ops3)만 할 수 있습니다.",
+  "owner-only": "센터 관리자(ops1, ops2, ops3)만 할 수 있습니다.",
   "too-many": "잠시 뒤에 다시 해 주세요 (짧은 시간에 너무 많이 만들었습니다).",
-  "too-many-families": "가족이 너무 많습니다 — 쓰지 않는 빈 가족을 지운 뒤에 만들어 주세요.",
-  "not-found": "이 가족을 찾지 못했습니다 — 목록을 새로 불러왔습니다.",
-  "code-failed": "가입 코드를 만들지 못했습니다 — 다시 눌러 주세요.",
-  "login-required": "로그인이 만료됐습니다 — 다시 로그인해 주세요.",
-  network: "서버에 연결하지 못했습니다 — 연결을 확인하고 다시 해 주세요.",
+  "too-many-families": "가족이 너무 많습니다. 쓰지 않는 빈 가족을 지운 뒤에 만들어 주세요.",
+  "not-found": "이 가족을 찾지 못했습니다. 목록을 새로 불러왔습니다.",
+  "code-failed": "가입 코드를 만들지 못했습니다. 다시 눌러 주세요.",
+  "login-required": "로그인이 만료됐습니다. 다시 로그인해 주세요.",
+  network: "서버에 연결하지 못했습니다. 연결을 확인하고 다시 해 주세요.",
 };
 export const familyErrText = (code, message) => FAMILY_ERR[code] || message || `처리하지 못했습니다 (${code})`;
 

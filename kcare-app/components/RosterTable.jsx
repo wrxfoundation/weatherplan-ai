@@ -186,7 +186,7 @@ export default function RosterTable({ roster, onExport, onRowClick, clickableNam
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="검색 — 이름 · 동 · 담당 · 상태"
+          placeholder="검색: 이름·동·담당·상태"
           className="w-full min-w-[180px] rounded-[10px] border border-navy/15 bg-white/70 px-3 py-2 text-[13px] text-ink outline-none placeholder:text-muted/60 focus:ring-1 focus:ring-gold sm:w-[228px]"
         />
         {hasDate && (
@@ -316,7 +316,7 @@ export default function RosterTable({ roster, onExport, onRowClick, clickableNam
         </div>
       </div>
 
-      <p className="mt-3 text-[11px] font-bold text-muted sm:hidden">← 표를 좌우로 밀어 보세요 · 컬럼 버튼으로 열을 줄일 수 있습니다</p>
+      <p className="mt-3 text-[11px] font-bold text-muted sm:hidden">표를 좌우로 밀어 보세요. 컬럼 버튼으로 열을 줄일 수 있습니다</p>
       <div className="mt-1.5 overflow-x-auto sm:mt-3">
         <table className="w-full min-w-[720px] text-left text-[12px]">
           <thead>
@@ -403,7 +403,7 @@ export default function RosterTable({ roster, onExport, onRowClick, clickableNam
             {rows.length === 0 && (
               <tr>
                 <td colSpan={visCols.length + 1} className="py-6 text-center text-[12px] text-muted">
-                  조건에 맞는 항목이 없습니다 — 검색어 · 기간 · 필터를 조정해 보세요.
+                  조건에 맞는 항목이 없습니다. 검색어·기간·필터를 조정해 보세요.
                 </td>
               </tr>
             )}
@@ -417,12 +417,12 @@ export default function RosterTable({ roster, onExport, onRowClick, clickableNam
           className="btn-press mt-2.5 w-full rounded-[10px] border border-navy/15 bg-white/60 py-2 text-[12px] font-bold text-navy"
         >
           더보기 <span className="font-num">+{Math.min(PAGE, rows.length - shown.length)}</span>
-          <span className="ml-1 font-medium text-muted">· 남은 {rows.length - shown.length}건</span>
+          <span className="ml-1 font-medium text-muted">남은 {rows.length - shown.length}건</span>
         </button>
       )}
 
       <p className="mt-2.5 text-[11px] leading-[1.7] text-muted">
-        내보내기는 지금 보이는 것만 담습니다 — 선택이 있으면 선택한 {sel.size || 0}건, 없으면 필터 결과 {rows.length}건 ·
+        내보내기는 지금 보이는 것만 담습니다. 선택이 있으면 선택한 {sel.size || 0}건, 없으면 필터 결과 {rows.length}건입니다.
         숨긴 컬럼은 파일에도 포함되지 않습니다. 다운로드 이력은 접근 기록으로 남습니다.
       </p>
     </div>

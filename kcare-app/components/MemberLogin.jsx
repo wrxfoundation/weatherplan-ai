@@ -55,7 +55,7 @@ export default function MemberLogin({ area, callbackUrl = "/", idHint, defaultId
     }
     return (
       <p className="rounded-xl bg-paper px-3.5 py-3 text-[13px] leading-[1.7] text-ink">
-        회원 로그인은 서버 저장 연결 뒤에 켜집니다 — 배포 환경변수 NEXTAUTH_SECRET · SUPABASE_URL · SUPABASE_SECRET_KEY (DEPLOY.md).
+        지금은 회원 로그인을 쓸 수 없습니다. 서버 연결이 끝나면 켜집니다.
       </p>
     );
   }
@@ -127,7 +127,7 @@ export default function MemberLogin({ area, callbackUrl = "/", idHint, defaultId
       <button
         type="submit"
         disabled={busy || !pw || !id.trim()}
-        className="btn-press btn-dark mt-4 w-full rounded-xl bg-navy py-3.5 text-[15px] font-bold text-white disabled:opacity-50"
+        className="btn-press mt-4 w-full rounded-xl bg-navy py-3.5 text-[15px] font-bold text-white disabled:opacity-50"
       >
         {busy ? "확인 중…" : `${AREAS[area].label} 로그인`}
       </button>

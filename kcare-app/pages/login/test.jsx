@@ -36,7 +36,7 @@ const ERRORS = {
   AccessDenied: "허용된 계정이 아닙니다. 관리자에게 계정 추가를 요청해 주세요.",
   OAuthCallback: "구글에서 돌아오는 중 문제가 생겼습니다. 다시 시도해 주세요.",
   OAuthSignin: "구글 로그인 창을 열지 못했습니다. 잠시 뒤 다시 시도해 주세요.",
-  Configuration: "로그인 설정을 확인해야 합니다 (리디렉션 주소 · 키). 관리자에게 알려 주세요.",
+  Configuration: "로그인 설정을 확인해야 합니다 (리디렉션 주소, 키). 관리자에게 알려 주세요.",
   Callback: "로그인을 마치지 못했습니다. 다시 시도해 주세요.",
 };
 
@@ -56,10 +56,10 @@ function ServerLine() {
   if (!s) return null;
   const ok = s.db?.ok;
   const text = ok
-    ? "서버 저장 연결됨 — 로그인하면 기록이 서버에 쌓입니다"
+    ? "서버 저장 연결됨. 로그인하면 기록이 서버에 쌓입니다"
     : s.db?.configured
-      ? `서버 저장 확인 필요 (${s.db.error || "오류"}) — DEPLOY.md 5단계`
-      : "서버 저장 설정 전 — 로그인해도 이 기기에만 저장됩니다";
+      ? `서버 저장 확인 필요 (${s.db.error || "오류"}): DEPLOY.md 5단계`
+      : "서버 저장 설정 전: 로그인해도 이 기기에만 저장됩니다";
   return (
     <p className={`mt-4 flex items-start gap-2 text-[12px] leading-[1.6] ${ok ? "text-green" : "text-amber"}`}>
       <span aria-hidden className={`mt-[5px] h-[7px] w-[7px] shrink-0 rounded-full ${ok ? "bg-green" : "border border-amber"}`} />
@@ -109,12 +109,12 @@ export default function TestLoginPage() {
   return (
     <>
       <Head>
-        <title>테스트 계정 로그인 — K-CARE</title>
+        <title>테스트 계정 로그인 | K-CARE</title>
       </Head>
       <div className="flex min-h-screen items-start justify-center bg-nav px-5">
         <main className="w-full max-w-[420px] py-14">
           <Logo height={40} tone="onDark" beta />
-          <p className="mt-6 text-[12px] font-bold tracking-[.08em] text-gold-soft">내부용 · 베타 테스터</p>
+          <p className="mt-6 text-[12px] font-bold text-gold-soft">내부용, 베타 테스터</p>
           <h1 className="mt-1 text-[26px] font-black leading-[1.35] text-white">테스트 계정 로그인</h1>
           <p className="mt-2 text-[14px] leading-[1.75] text-white/60">
             로그인하면 한 일이 서버에 저장되고 같은 가구의 다른 폰에도 보입니다. 로그인하지 않으면 데모(시뮬레이션)로
@@ -139,11 +139,11 @@ export default function TestLoginPage() {
                 <dl className="mt-2.5 space-y-2 rounded-xl bg-paper px-3.5 py-3 text-[12.5px]">
                   <div>
                     <dt className="font-bold text-ink">테스트 아이디 (먼저)</dt>
-                    <dd className="font-num text-navy">NEXTAUTH_SECRET · BETA_TEST_PASSWORD</dd>
+                    <dd className="font-num text-navy">NEXTAUTH_SECRET, BETA_TEST_PASSWORD</dd>
                   </div>
                   <div>
                     <dt className="font-bold text-ink">구글 (나중에)</dt>
-                    <dd className="font-num text-navy">GOOGLE_CLIENT_ID · GOOGLE_CLIENT_SECRET · NEXTAUTH_URL</dd>
+                    <dd className="font-num text-navy">GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, NEXTAUTH_URL</dd>
                   </div>
                 </dl>
               </div>
@@ -178,7 +178,7 @@ export default function TestLoginPage() {
                 </dl>
                 <button
                   onClick={() => router.push(destination(auth.user.role))}
-                  className="btn-press btn-dark mt-4 w-full rounded-xl bg-navy py-3.5 text-[15px] font-bold text-white"
+                  className="btn-press mt-4 w-full rounded-xl bg-navy py-3.5 text-[15px] font-bold text-white"
                 >
                   {callbackUrl === "/" && ROLE_LABEL[auth.user.role] ? `${ROLE_LABEL[auth.user.role]} 화면으로 계속하기` : "계속하기"}
                 </button>
@@ -206,7 +206,7 @@ export default function TestLoginPage() {
                 )}
                 {notTest && (
                   <p role="alert" className="mb-3 rounded-xl bg-paper px-3.5 py-2.5 text-[13px] font-bold leading-[1.6] text-navy">
-                    테스트 계정이 아닙니다 — 가입한 아이디는{" "}
+                    테스트 계정이 아닙니다. 가입한 아이디는{" "}
                     <Link href="/login" className="underline underline-offset-2">
                       이용자 로그인
                     </Link>
@@ -224,7 +224,7 @@ export default function TestLoginPage() {
                   </button>
                   {GOOGLE_SIMULATED && (
                     <p className="mt-2 text-[12px] leading-[1.7] text-muted">
-                      <b className="text-navy">테스트 모드</b> — 구글 연결 전이라 실제 Google 대신 테스트 계정으로 흐름만 흉내 냅니다.
+                      <b className="text-navy">테스트 모드</b>: 구글 연결 전이라 실제 Google 대신 테스트 계정으로 흐름만 흉내 냅니다.
                     </p>
                   )}
                 </div>
@@ -281,7 +281,7 @@ export default function TestLoginPage() {
                     <button
                       type="submit"
                       disabled={busy || !pw || !id.trim()}
-                      className="btn-press btn-dark mt-4 w-full rounded-xl bg-navy py-3.5 text-[15px] font-bold text-white disabled:opacity-50"
+                      className="btn-press mt-4 w-full rounded-xl bg-navy py-3.5 text-[15px] font-bold text-white disabled:opacity-50"
                     >
                       {busy ? "확인 중…" : "로그인"}
                     </button>
@@ -291,11 +291,11 @@ export default function TestLoginPage() {
                     </p>
                     {/* 관제 로그인 화면(/ops/login)에 적혀 있던 안내 — 고객이 볼 수 있는 화면이라 여기로 옮겼다 (2026-11-06) */}
                     <p className="mt-2 text-[12px] leading-[1.7] text-muted">
-                      센터 관리자(ops1 · ops2 · ops3)는{" "}
+                      센터 관리자(ops1, ops2, ops3)는{" "}
                       <Link href="/ops/login" className="font-bold text-navy underline underline-offset-2">
                         관제 로그인
                       </Link>
-                      에서 들어갑니다 — 비밀번호는 테스터 공용 비밀번호와 다른 센터 관리자 비밀번호입니다.
+                      에서 들어갑니다. 비밀번호는 테스터 공용 비밀번호와 다른 센터 관리자 비밀번호입니다.
                     </p>
                   </form>
                 ) : (

@@ -64,7 +64,7 @@ export function LevelToggle({ level, onChange, label, disabled }) {
       type="button"
       disabled={disabled}
       onClick={() => onChange(next)}
-      aria-label={`${label} 상태 ${level} — 누르면 ${next}`}
+      aria-label={`${label} 상태 ${level}: 누르면 ${next}`}
       className="btn-press inline-flex min-h-[32px] flex-none items-center gap-1 rounded-[8px] px-2.5 text-[12px] font-bold disabled:opacity-60"
       style={{ background: t.bg, color: t.fg }}
     >
@@ -127,7 +127,7 @@ const ROW = "flex items-center justify-between gap-2 border-t border-[#EFEDE8] p
 // 생활 반응 — 모션 감지 센서(자동). 기록이 없으면 연결 전이라고만 쓴다 (값을 지어내지 않는다)
 export function LifeBody({ sensors }) {
   if (!sensors)
-    return <p className="m-0 py-1 text-[13px] leading-[1.6] text-[#7A7F8E]">모션 감지 센서 기록이 아직 연결되지 않았어요 — 연결되면 무반응 알림 · 하루 첫 움직임 · 새벽 움직임이 자동으로 들어와요.</p>;
+    return <p className="m-0 py-1 text-[13px] leading-[1.6] text-[#7A7F8E]">모션 감지 센서 기록이 아직 연결되지 않았어요. 연결되면 무반응 알림, 하루 첫 움직임, 새벽 움직임이 자동으로 들어와요.</p>;
   const L = sensors.life;
   return (
     <>
@@ -142,7 +142,7 @@ export function LifeBody({ sensors }) {
       <div className={ROW}>
         <span className="font-bold">새벽 1–4시</span>
         <b className="font-num">
-          {L.dawn}회 · 평소 {L.dawnUsual}
+          {L.dawn}회, 평소 {L.dawnUsual}
         </b>
       </div>
       <Dots arr={L.nights} on="#4F6383" />
@@ -153,7 +153,7 @@ export function LifeBody({ sensors }) {
 // 몸 신호 — 데모는 갤럭시핏 예시(sensors), 로그인한 가구는 연결한 밴드의 실제 기록(band · lib/health.js bandWeek · 2026-12-29).
 // band 값은 리포트에 복사하지 않는다 — 볼 때 읽어, 어르신이 연결을 끊으면 지난 리포트에서도 사라진다.
 const bodyNote = "m-0 py-1 text-[13px] leading-[1.6] text-[#7A7F8E]";
-export const bodySource = (sensors) => (sensors ? "갤럭시핏 · 착용하신 날만 기록됩니다" : "밴드 · 자동 · 기록이 있는 날만");
+export const bodySource = (sensors) => (sensors ? "갤럭시핏, 착용하신 날만 기록됩니다" : "밴드, 자동, 기록이 있는 날만");
 export const bodyChip = (sensors, band) => (sensors ? `7일 중 ${wornDays(sensors)}일 착용` : bandWeekText(band));
 export function BodyBody({ sensors, band = null }) {
   if (!sensors && band?.people?.length)
@@ -168,7 +168,7 @@ export function BodyBody({ sensors, band = null }) {
                   {d.md} {d.label}
                 </span>
                 <b className="font-num text-right text-[13px]">
-                  수면 {d.sleep === null ? "없음" : `${d.sleep}시간`} · 걸음 {d.steps === null ? "없음" : d.steps.toLocaleString("ko-KR")}
+                  수면 {d.sleep === null ? "없음" : `${d.sleep}시간`}, 걸음 {d.steps === null ? "없음" : d.steps.toLocaleString("ko-KR")}
                 </b>
               </div>
             ))}
@@ -181,7 +181,7 @@ export function BodyBody({ sensors, band = null }) {
   if (!sensors)
     return (
       <p className={bodyNote}>
-        {band?.loading ? "밴드 기록을 확인하고 있어요." : band?.failed ? "밴드 기록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요." : "밴드를 아직 연결하지 않았어요 — 연결하면 기록이 있는 날의 수면 · 걸음이 자동으로 들어와요."}
+        {band?.loading ? "밴드 기록을 확인하고 있어요." : band?.failed ? "밴드 기록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요." : "밴드를 아직 연결하지 않았어요. 연결하면 기록이 있는 날의 수면·걸음이 자동으로 들어와요."}
       </p>
     );
   const B = sensors.body;
@@ -205,11 +205,11 @@ export function MeetLead({ period, sensors }) {
   return (
     <div className="flex flex-col gap-0.5">
       <b className="text-[15px] text-[#1B2340]">
-        {period.range} · 만남 {period.meetDay}
+        {period.range}, 만남 {period.meetDay}
       </b>
       <span className="text-[13px] font-bold text-[#6F7482]">
         {MEET_PLACE}
-        {sensors?.minutes ? ` · ${meetMinutesText(sensors.minutes)}` : ""}
+        {sensors?.minutes ? `, ${meetMinutesText(sensors.minutes)}` : ""}
       </span>
     </div>
   );
@@ -237,10 +237,10 @@ export function MeetGuardianBody({ r, period, lead = true, band = null }) {
           {r.memo || "총평이 아직 없어요."}
         </p>
         <div className="flex flex-wrap gap-1.5">
-          <LevelChip level={m.talk} prefix="만나서 나눈 이야기 · " />
-          {m.sensors && <LevelChip level={m.life} prefix="생활 반응 · " />}
+          <LevelChip level={m.talk} prefix="만나서 나눈 이야기 " />
+          {m.sensors && <LevelChip level={m.life} prefix="생활 반응 " />}
           <span className="inline-flex h-[22px] items-center rounded-[6px] border border-dashed border-[#9A9690] px-2 text-[11px] font-bold text-[#5E6676]">
-            몸 신호 · {bodyChip(m.sensors, band)}
+            몸 신호, {bodyChip(m.sensors, band)}
           </span>
         </div>
       </section>
@@ -249,7 +249,7 @@ export function MeetGuardianBody({ r, period, lead = true, band = null }) {
           <b className="text-[16px]">만나서 나눈 이야기</b>
           <LevelChip level={m.talk} />
         </div>
-        <span className="text-[12px] font-bold text-[#7A7F8E]">대화 기록 · {MEET_PLACE}</span>
+        <span className="text-[12px] font-bold text-[#7A7F8E]">대화 기록, {MEET_PLACE}</span>
         {m.said && (
           <>
             <span className="mt-1 text-[12px] font-extrabold text-[#5E6676]">어르신 말씀</span>
@@ -289,7 +289,7 @@ export function MeetGuardianBody({ r, period, lead = true, band = null }) {
           <b className="text-[16px]">생활 반응</b>
           {m.sensors && <LevelChip level={m.life} />}
         </div>
-        <span className="text-[12px] font-bold text-[#7A7F8E]">모션 감지 센서 · 비접촉 · 자동</span>
+        <span className="text-[12px] font-bold text-[#7A7F8E]">모션 감지 센서, 비접촉, 자동</span>
         <LifeBody sensors={m.sensors} />
         <p className="m-0 rounded-[10px] bg-[#F3F1EC] px-3 py-2 text-[12.5px] leading-[1.55] text-[#3A4558]">무반응이 감지되면 관제가 먼저 전화드리고, 응답이 없으면 컨시어지가 찾아갑니다.</p>
       </section>
@@ -310,7 +310,7 @@ export function MeetGuardianBody({ r, period, lead = true, band = null }) {
       </section>
       <AskList text={r.ask} dark />
       <p className="m-0 border-t-[1.5px] border-dashed border-[#8A909C] pt-2 text-[12px] leading-[1.6] text-[#5E6676]">
-        집 안 21가지 점검 없이 · 만남 · 센서 · 밴드 기록으로 만든 리포트입니다. 관찰 기록이며 진단 · 판단이 아닙니다.
+        집 안 21가지 점검 없이, 만남, 센서, 밴드 기록으로 만든 리포트입니다. 관찰 기록이며 진단·판단이 아닙니다.
       </p>
     </div>
   );
@@ -354,7 +354,7 @@ function HomeA4({ r, headline }) {
         <div className="flex flex-wrap gap-1.5">
           {r.axes.map((a) => (
             <span key={a.axis} className="inline-flex h-[24px] items-center rounded-[6px] bg-[#F3F1EC] px-2 text-[12px] font-bold text-[#3A4558]">
-              {a.axis} · 확인 {a.items.filter((i) => i.done).length}/{a.items.length}
+              {a.axis}, 확인 {a.items.filter((i) => i.done).length}/{a.items.length}
             </span>
           ))}
           {["양호", "관찰", "주의"]
@@ -369,7 +369,7 @@ function HomeA4({ r, headline }) {
       </section>
       <section className="flex flex-col gap-2 rounded-[14px] bg-[#0E5A5A] px-4 py-3 text-white">
         <div className="flex items-baseline justify-between gap-2">
-          <b className="text-[15px]">관찰 · 주의로 적은 것 · {marked.length}</b>
+          <b className="text-[15px]">관찰·주의로 적은 것, {marked.length}</b>
           <span className="text-[12px]">점수가 아니라 달라진 것만 적습니다</span>
         </div>
         {marked.length ? (
@@ -377,14 +377,14 @@ function HomeA4({ r, headline }) {
             {marked.slice(0, 4).map((i) => (
               <div key={`${i.axis}-${i.k}`} className="flex flex-col gap-0.5 rounded-[9px] bg-white px-2.5 py-2">
                 <span className="text-[12px] font-extrabold text-[#0E5A5A]">
-                  {i.axis} · {i.k}
+                  {i.axis}, {i.k}
                 </span>
                 <span className="text-[13px] font-bold text-[#17233A]">{i.note || i.grade}</span>
               </div>
             ))}
           </div>
         ) : (
-          <span className="text-[13px]">관찰 · 주의로 고른 항목이 없어요.</span>
+          <span className="text-[13px]">관찰·주의로 고른 항목이 없어요.</span>
         )}
       </section>
       <div className="grid flex-1 grid-cols-3 gap-2.5">
@@ -414,17 +414,17 @@ function MeetA4({ r, m, band }) {
           <b>총평</b>&nbsp; {r.memo || "총평이 아직 없어요."}
         </p>
         <div className="flex flex-wrap gap-1.5">
-          <LevelChip level={m.talk} prefix="만나서 나눈 이야기 · " />
-          {m.sensors && <LevelChip level={m.life} prefix="생활 반응 · " />}
+          <LevelChip level={m.talk} prefix="만나서 나눈 이야기 " />
+          {m.sensors && <LevelChip level={m.life} prefix="생활 반응 " />}
           <span className="inline-flex h-[22px] items-center rounded-[6px] border border-dashed border-[#9A9690] px-2 text-[11px] font-bold text-[#5E6676]">
-            몸 신호 · {bodyChip(m.sensors, band)}
+            몸 신호, {bodyChip(m.sensors, band)}
           </span>
         </div>
       </section>
       <div className="grid flex-1 grid-cols-3 gap-2.5">
         <section className={A4_COL}>
           <b className="border-b-2 border-[#1E2B4A] pb-1 text-[15px]">만나서 나눈 이야기</b>
-          <span className="text-[12px] text-[#7A7F8E]">대화 기록 · {MEET_PLACE}</span>
+          <span className="text-[12px] text-[#7A7F8E]">대화 기록, {MEET_PLACE}</span>
           {m.said && <span className={A4_LAB}>어르신 말씀</span>}
           {m.said && (
             <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
@@ -449,7 +449,7 @@ function MeetA4({ r, m, band }) {
         </section>
         <section className={A4_COL}>
           <b className="border-b-2 border-[#1E2B4A] pb-1 text-[15px]">생활 반응</b>
-          <span className="text-[12px] text-[#7A7F8E]">모션 감지 센서 · 비접촉</span>
+          <span className="text-[12px] text-[#7A7F8E]">모션 감지 센서, 비접촉</span>
           <LifeBody sensors={m.sensors} />
           <div className="flex-1" />
           <p className="m-0 rounded-[10px] bg-[#F3F1EC] px-3 py-2 text-[12px] leading-[1.5] text-[#3A4558]">무반응이 감지되면 관제가 먼저 전화드리고, 응답이 없으면 컨시어지가 찾아갑니다.</p>
@@ -476,14 +476,14 @@ export function GuardianA4({ r, period, headline, band = null }) {
   const m = r.meet || {};
   const pri = r.concierge?.pri || "";
   const sub = meet
-    ? `${period.long} · 담당 컨시어지 ${pri} · 만남 1회 (${period.meetDayBare})`
-    : `${ymdDot(r.visitedTs || Date.now())} 안심방문 · 담당 컨시어지 ${pri}`;
+    ? `${period.long}, 담당 컨시어지 ${pri}, 만남 1회 (${period.meetDayBare})`
+    : `${ymdDot(r.visitedTs || Date.now())} 안심방문, 담당 컨시어지 ${pri}`;
   return (
     <div className="flex min-h-[1123px] w-[794px] flex-col gap-3 bg-white p-[34px] text-[#17233A]">
       {/* 머리 · 꼬리는 div — 시트 안 미리보기라 header · footer 로 두면 화면의 머리 영역(banner)이 둘이 된다 (스모크 landmark-unique) */}
       <div className="flex items-center justify-between gap-4 rounded-[16px] bg-[#1E2B4A] px-[22px] py-[18px] text-white">
         <div className="flex flex-col gap-1">
-          <span className="text-[12px] font-extrabold tracking-[.08em] text-[#C9B27A]">K-CARE 보호자 리포트{meet ? " · 미팅" : ""}</span>
+          <span className="text-[12px] font-extrabold text-[#C9B27A]">K-CARE 보호자 리포트{meet ? ", 미팅" : ""}</span>
           <span className="flex items-baseline gap-2">
             <b className="text-[32px] font-black">{r.client}</b>
             <span className="text-[14px] text-[#D5DAE4]">어르신</span>
@@ -493,16 +493,16 @@ export function GuardianA4({ r, period, headline, band = null }) {
         {/* 종합은 미팅 리포트에만 — 컨시어지가 고른 4단계 그대로 (자택 리포트는 종합 판정을 만들지 않는다) */}
         {meet && (
           <div className="flex flex-col items-end gap-1.5">
-            <LevelChip level={m.level} prefix="종합 · " />
-            <span className="text-[12px] text-[#AEB6C6]">양호 · 관찰 · 주의 · 위험</span>
+            <LevelChip level={m.level} prefix="종합 " />
+            <span className="text-[12px] text-[#AEB6C6]">양호, 관찰, 주의, 위험</span>
           </div>
         )}
       </div>
       {meet ? <MeetA4 r={r} m={m} band={band} /> : <HomeA4 r={r} headline={headline} />}
       <A4Ask text={r.ask} />
       <div className="flex items-center justify-between gap-3 border-t-[1.5px] border-dashed border-[#8A909C] pt-2 text-[12px] text-[#5E6676]">
-        <span>{meet ? "집 안 21가지 점검 없이 · 만남 · 센서 · 밴드 기록으로 만든 리포트입니다." : `관제 검수 후 발송 · 사진 ${r.photos}장 첨부`}</span>
-        <span className="whitespace-nowrap">K-CARE · 담당 {pri}</span>
+        <span>{meet ? "집 안 21가지 점검 없이, 만남, 센서, 밴드 기록으로 만든 리포트입니다." : `관제 검수 후 발송, 사진 ${r.photos}장 첨부`}</span>
+        <span className="whitespace-nowrap">K-CARE, 담당 {pri}</span>
       </div>
     </div>
   );

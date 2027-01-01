@@ -9,7 +9,7 @@ import { inCenter, people } from "./people";
 export function payGroup(elderName) {
   const kids = inCenter()
     ? people().guardians.map((name) => ({ name, rel: "보호자" }))
-    : GUARDIANS.map((g) => ({ name: g.name, rel: String(g.relation || "").split(" · ")[0] || "보호자" }));
+    : GUARDIANS.map((g) => ({ name: g.name, rel: String(g.relation || "").split(/ · |, /)[0] || "보호자" }));
   return [{ name: elderName, rel: "어르신", elder: true }, ...kids];
 }
 

@@ -36,18 +36,18 @@ export const OPEN_INBOX = new Set(["unheard", "heard", "needReply"]); // 미처�
 //  exclude      오늘 소통 대상 제외 사유 (명세 3절)   sendFail    기기 오프라인 — 첫 발송이 실패하는 고객
 //  opsNote      최근 관제 특이사항
 export const CLIENT_SEED = {
-  김순자: { sentToday: true, lastSentMin: 85, lastReplyMin: 20, noReplyDays: 0, callMissed: 0, opsNote: "오늘 13:50 병원동행 · 어제 심박 알림 1건 정상 확인" },
-  오태식: { sentToday: false, lastSentMin: 2 * 1440 + 60, lastReplyMin: 2 * 1440 + 30, noReplyDays: 2, callMissed: 1, sendFail: true, opsNote: "워치 정상 수신 · 오늘 09:00 KMI 검진 동행 완료 (대면 뒤에도 음성 안부는 보내는 정책)" },
-  안병철: { sentToday: false, lastSentMin: 1440 + 120, lastReplyMin: 1440 + 90, noReplyDays: 1, callMissed: 2, opsNote: "워치 3시간 무수집 · 관제 긴급확인 요청 08:42" },
-  정말순: { sentToday: true, lastSentMin: 150, lastReplyMin: 1440 + 300, noReplyDays: 0, callMissed: 0, opsNote: "요양병원 · 오늘 11:40 면회 예정" },
-  박영자: { sentToday: false, lastSentMin: null, lastReplyMin: null, noReplyDays: 0, callMissed: 0, exclude: "첫 방문 전 — 9/24 첫 안심방문 뒤 소통 시작", opsNote: null },
+  김순자: { sentToday: true, lastSentMin: 85, lastReplyMin: 20, noReplyDays: 0, callMissed: 0, opsNote: "오늘 13:50 병원동행, 어제 심박 알림 1건 정상 확인" },
+  오태식: { sentToday: false, lastSentMin: 2 * 1440 + 60, lastReplyMin: 2 * 1440 + 30, noReplyDays: 2, callMissed: 1, sendFail: true, opsNote: "워치 정상 수신, 오늘 09:00 KMI 검진 동행 완료 (대면 뒤에도 음성 안부는 보내는 정책)" },
+  안병철: { sentToday: false, lastSentMin: 1440 + 120, lastReplyMin: 1440 + 90, noReplyDays: 1, callMissed: 2, opsNote: "워치 3시간 무수집, 관제 긴급확인 요청 08:42" },
+  정말순: { sentToday: true, lastSentMin: 150, lastReplyMin: 1440 + 300, noReplyDays: 0, callMissed: 0, opsNote: "요양병원, 오늘 11:40 면회 예정" },
+  박영자: { sentToday: false, lastSentMin: null, lastReplyMin: null, noReplyDays: 0, callMissed: 0, exclude: "첫 방문 전: 9/24 첫 안심방문 뒤 소통 시작", opsNote: null },
   윤정례: { sentToday: true, lastSentMin: 130, lastReplyMin: 210, noReplyDays: 0, callMissed: 0, opsNote: null },
   배기태: { sentToday: true, lastSentMin: 160, lastReplyMin: 95, noReplyDays: 0, callMissed: 0, opsNote: null },
-  손말자: { sentToday: true, lastSentMin: 1440 + 200, lastReplyMin: 185, noReplyDays: 0, callMissed: 0, opsNote: "복약 상담 이력 · 약 재구매는 보호자 승인 필요" },
+  손말자: { sentToday: true, lastSentMin: 1440 + 200, lastReplyMin: 185, noReplyDays: 0, callMissed: 0, opsNote: "복약 상담 이력, 약 재구매는 보호자 승인 필요" },
   전옥희: { sentToday: false, lastSentMin: 1440 + 20, lastReplyMin: 100, noReplyDays: 0, callMissed: 0, opsNote: null },
   한동식: { sentToday: true, lastSentMin: 140, lastReplyMin: 60, noReplyDays: 0, callMissed: 0, opsNote: null },
-  김복남: { sentToday: false, lastSentMin: 3 * 1440, lastReplyMin: null, noReplyDays: 0, callMissed: 0, exclude: "입원 중 — 병원 소통 대행 (관제 제외 처리)", opsNote: "요양병원 · 간호사 전달사항 관제 경유" },
-  이순례: { sentToday: false, lastSentMin: 1440 + 30, lastReplyMin: 1440 + 10, noReplyDays: 1, callMissed: 0, opsNote: `${relMd(-2)} 첫 방문 · 앱 사용 안내 완료` },
+  김복남: { sentToday: false, lastSentMin: 3 * 1440, lastReplyMin: null, noReplyDays: 0, callMissed: 0, exclude: "입원 중: 병원 소통 대행 (관제 제외 처리)", opsNote: "요양병원, 간호사 전달사항 관제 경유" },
+  이순례: { sentToday: false, lastSentMin: 1440 + 30, lastReplyMin: 1440 + 10, noReplyDays: 1, callMissed: 0, opsNote: `${relMd(-2)} 첫 방문, 앱 사용 안내 완료` },
 };
 
 // 관제 센터 공간의 어르신 — 소통 이력이 아직 없다
@@ -57,46 +57,46 @@ const CENTER_SEED = { sentToday: false, lastSentMin: null, lastReplyMin: null, n
 // in-t5 는 어르신 마음사서함(lib/mock.js TEACHER_INBOX t5)과 같은 메시지다.
 export const INBOX_SEED = [
   { id: "in-t5", client: "김순자", minsAgo: 20, secs: 36, status: "unheard", memo: null, mirror: "t5" },
-  { id: "in-son", client: "손말자", minsAgo: 185, secs: 22, status: "needReply", memo: "약이 떨어졌다고 하심 · 재구매는 보호자 승인 뒤" },
+  { id: "in-son", client: "손말자", minsAgo: 185, secs: 22, status: "needReply", memo: "약이 떨어졌다고 하심, 재구매는 보호자 승인 뒤" },
   { id: "in-jeon", client: "전옥희", minsAgo: 100, secs: 18, status: "unheard", memo: null },
   { id: "in-yun", client: "윤정례", minsAgo: 210, secs: 41, status: "unheard", memo: null },
 ];
 
 // 고객별 대화기록 씨앗. 김순자는 어르신 마음사서함(TEACHER_INBOX)을 거울처럼 본다 —
 // 어르신의 '받은 것'이 내 '보낸 것'이고, 어르신의 '보낸 것'이 내 '받은 것'이다.
-const KIM_MEMOS = { t2: "무릎이 불편하다는 말씀 · 방문 때 살펴보기" };
+const KIM_MEMOS = { t2: "무릎이 불편하다는 말씀, 방문 때 살펴보기" };
 const OTHER_THREADS = {
   손말자: [
-    { id: "th-son-1", dir: "out", minsAgo: 1440 + 200, secs: 19, text: "안부인사 · 어제 비 오는데 무릎은 괜찮으세요" },
-    { id: "th-son-2", dir: "in", minsAgo: 185, secs: 22, text: KIM_MEMOS.none ?? "약이 떨어졌다고 하심 · 재구매는 보호자 승인 뒤", inboxId: "in-son" },
+    { id: "th-son-1", dir: "out", minsAgo: 1440 + 200, secs: 19, text: "안부인사, 어제 비 오는데 무릎은 괜찮으세요" },
+    { id: "th-son-2", dir: "in", minsAgo: 185, secs: 22, text: KIM_MEMOS.none ?? "약이 떨어졌다고 하심, 재구매는 보호자 승인 뒤", inboxId: "in-son" },
   ],
   윤정례: [
     { id: "th-yun-1", dir: "in", minsAgo: 210, secs: 41, text: null, inboxId: "in-yun" },
-    { id: "th-yun-2", dir: "out", minsAgo: 130, secs: 24, text: "안부인사 · 오늘은 바람이 차니 겉옷 챙기세요" },
+    { id: "th-yun-2", dir: "out", minsAgo: 130, secs: 24, text: "안부인사, 오늘은 바람이 차니 겉옷 챙기세요" },
   ],
   전옥희: [
-    { id: "th-jeon-1", dir: "out", minsAgo: 1440 + 20, secs: 21, text: "방문안내 · 15일 방문 잘 받으셨는지" },
+    { id: "th-jeon-1", dir: "out", minsAgo: 1440 + 20, secs: 21, text: "방문안내, 15일 방문 잘 받으셨는지" },
     { id: "th-jeon-2", dir: "in", minsAgo: 100, secs: 18, text: null, inboxId: "in-jeon" },
   ],
   오태식: [
-    { id: "th-oh-1", dir: "out", minsAgo: 3 * 1440 + 30, secs: 20, text: "안부인사 · 검진 전날 금식 안내" },
-    { id: "th-oh-2", dir: "out", minsAgo: 2 * 1440 + 60, secs: 18, text: "병원일정 · 22일 09:00 KMI 검진 모시러 갑니다" },
+    { id: "th-oh-1", dir: "out", minsAgo: 3 * 1440 + 30, secs: 20, text: "안부인사, 검진 전날 금식 안내" },
+    { id: "th-oh-2", dir: "out", minsAgo: 2 * 1440 + 60, secs: 18, text: "병원일정, 22일 09:00 KMI 검진 모시러 갑니다" },
   ],
   안병철: [
-    { id: "th-ahn-1", dir: "out", minsAgo: 1440 + 120, secs: 23, text: "복약확인 · 저녁 약 드셨는지" },
+    { id: "th-ahn-1", dir: "out", minsAgo: 1440 + 120, secs: 23, text: "복약확인, 저녁 약 드셨는지" },
     { id: "th-ahn-2", dir: "in", minsAgo: 1440 + 90, secs: 12, text: "드셨다고 짧게 답하심", heard: true },
   ],
-  정말순: [{ id: "th-jeong-1", dir: "out", minsAgo: 150, secs: 26, text: "방문안내 · 오늘 11:40 면회 가요 · 따님 영상 가져갑니다" }],
+  정말순: [{ id: "th-jeong-1", dir: "out", minsAgo: 150, secs: 26, text: "방문안내, 오늘 11:40 면회 가요, 따님 영상 가져갑니다" }],
   배기태: [
     { id: "th-bae-1", dir: "out", minsAgo: 160, secs: 17, text: "안부인사" },
-    { id: "th-bae-2", dir: "in", minsAgo: 95, secs: 14, text: "잘 지낸다 · 다음 주 등산 간다고 하심", heard: true },
+    { id: "th-bae-2", dir: "in", minsAgo: 95, secs: 14, text: "잘 지낸다, 다음 주 등산 간다고 하심", heard: true },
   ],
   한동식: [
-    { id: "th-han-1", dir: "out", minsAgo: 140, secs: 15, text: "복약확인 · 혈압약 아침 복용" },
-    { id: "th-han-2", dir: "in", minsAgo: 60, secs: 9, text: "복용 완료 · 특이사항 없음", heard: true },
+    { id: "th-han-1", dir: "out", minsAgo: 140, secs: 15, text: "복약확인, 혈압약 아침 복용" },
+    { id: "th-han-2", dir: "in", minsAgo: 60, secs: 9, text: "복용 완료, 특이사항 없음", heard: true },
   ],
-  이순례: [{ id: "th-lee-1", dir: "out", minsAgo: 1440 + 30, secs: 28, text: "안부인사 · 첫 방문 뒤 앱 잘 되시는지" }],
-  김복남: [{ id: "th-kbn-1", dir: "out", minsAgo: 3 * 1440, secs: 20, text: "안부인사 · 병실에서 잘 지내시는지" }],
+  이순례: [{ id: "th-lee-1", dir: "out", minsAgo: 1440 + 30, secs: 28, text: "안부인사, 첫 방문 뒤 앱 잘 되시는지" }],
+  김복남: [{ id: "th-kbn-1", dir: "out", minsAgo: 3 * 1440, secs: 20, text: "안부인사, 병실에서 잘 지내시는지" }],
   박영자: [],
 };
 

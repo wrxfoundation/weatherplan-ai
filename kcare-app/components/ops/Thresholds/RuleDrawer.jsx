@@ -28,12 +28,12 @@ function Body({ rule, preset, exception, onClose, onSave }) {
     <Drawer
       open
       onClose={onClose}
-      title={`${rule.name} · 기준 편집`}
-      sub={personal ? `${customer} 고객 개별값 — 전체 기본값은 바뀌지 않습니다` : "전체 고객 기본값 — 관리자 승인 후 적용"}
+      title={`${rule.name}, 기준 편집`}
+      sub={personal ? `${customer} 고객 개별값: 전체 기본값은 바뀌지 않습니다` : "전체 고객 기본값: 관리자 승인 후 적용"}
       width={560}
       footer={
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-[12px] text-muted">변경 {changes.length}건 · {personal ? "개별값 저장" : "저장 후 승인 대기"}</span>
+          <span className="text-[12px] text-muted">변경 {changes.length}건, {personal ? "개별값 저장" : "저장 후 승인 대기"}</span>
           <div className="flex gap-2">
             <Btn ghost tone="muted" onClick={onClose}>취소</Btn>
             <Btn disabled={!valid} title={!valid ? "변경 사유(4자 이상)와 바뀐 값이 필요합니다" : undefined} onClick={() => onSave({ ruleId: rule.id, fields: f, changes, reason: reason.trim(), scope, customer: personal ? customer : null })}>
@@ -46,7 +46,7 @@ function Body({ rule, preset, exception, onClose, onSave }) {
       <div className="space-y-3">
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           <Field id={`${id}-scope`} label="적용 대상" value={scope} onChange={setScope} options={SCOPES} required hint="전체 기본값과 고객별 개별값은 분리해 저장됩니다" />
-          {personal && <Field id={`${id}-customer`} label="고객" value={customer} onChange={setCustomer} options={Object.keys(CUSTOMERS)} required hint={c?.conditions ? `기저질환: ${c.conditions.join(" · ")}` : undefined} />}
+          {personal && <Field id={`${id}-customer`} label="고객" value={customer} onChange={setCustomer} options={Object.keys(CUSTOMERS)} required hint={c?.conditions ? `기저질환: ${c.conditions.join(", ")}` : undefined} />}
         </div>
         {personal && (
           <Note tone="gold">고령자마다 기저질환과 평상시 수치가 다르므로 개인 기준을 적용합니다. 개별값은 이 고객에게만 적용되고, 표준 기준과 나란히 이력에 남습니다.</Note>
@@ -72,7 +72,7 @@ function Body({ rule, preset, exception, onClose, onSave }) {
             기준 {f.on ? "사용" : "미사용"}
           </span>
         </div>
-        <Field id={`${id}-reason`} label="변경 사유" value={reason} onChange={setReason} type="textarea" required placeholder="왜 바꾸는지 — 감사기록에 그대로 남습니다" />
+        <Field id={`${id}-reason`} label="변경 사유" value={reason} onChange={setReason} type="textarea" required placeholder="왜 바꾸는지: 감사기록에 그대로 남습니다" />
         {changes.length > 0 && (
           <div className="rounded-xl bg-navy/[.04] px-3 py-2">
             <div className="text-[11px] font-bold text-muted">변경 미리보기 (전 → 후)</div>

@@ -11,7 +11,7 @@ import { givenName } from "../lib/people";
 export const PAY_HOW = { card: "카드", autoTransfer: "계좌 자동이체", bankDeposit: "무통장 입금" };
 
 // '누가 낼까요' 고를 것 — 어르신 본인 · 가족 그룹 보호자 · 다른 가족
-export const payWhoOptions = (group) => ["어르신 본인", ...group.filter((m) => !m.elder).map((m) => `${m.name} · ${m.rel}`), "다른 가족"];
+export const payWhoOptions = (group) => ["어르신 본인", ...group.filter((m) => !m.elder).map((m) => `${m.name}, ${m.rel}`), "다른 가족"];
 
 const fs = (big, a, b) => (big ? a : b);
 

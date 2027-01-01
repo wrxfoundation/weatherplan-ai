@@ -110,7 +110,7 @@ export default function StoreManagers() {
     <Panel className="p-4 sm:p-5">
       <PanelHead
         title="쇼핑몰 담당자 계정"
-        sub="이 화면에서 상품만 고치는 계정입니다. 고객 · 가족 · 건강 기록은 보지 못합니다."
+        sub="이 화면에서 상품만 고치는 계정입니다. 고객·가족·건강 기록은 보지 못합니다."
         right={!form && <Btn disabled={busy} onClick={() => setForm({ name: "", loginId: "", errors: {} })}>담당자 계정 만들기</Btn>}
       />
       {notice && (

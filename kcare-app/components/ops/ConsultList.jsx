@@ -10,15 +10,15 @@ import { CONSULT_STATUS, CONSULT_WHO } from "../../lib/consults";
 import { fmtDateTime } from "../../lib/ops-time";
 
 const ERR = {
-  "schema-missing": "상담 신청 표가 아직 없습니다 — supabase/consults.sql 을 한 번 실행해야 합니다 (DEPLOY.md 4-16).",
+  "schema-missing": "상담 신청 표가 아직 없습니다. supabase/consults.sql 을 한 번 실행해야 합니다 (DEPLOY.md 4-16).",
   "db-not-configured": "서버 저장(Supabase) 연결 전입니다.",
-  "no-center": "센터 관제 계정(ops1 · ops2 · ops3 또는 승인된 관제 회원)으로 들어와야 상담 신청을 볼 수 있습니다.",
+  "no-center": "센터 관제 계정(ops1, ops2, ops3 또는 승인된 관제 회원)으로 들어와야 상담 신청을 볼 수 있습니다.",
   "ops-only": "관제 계정만 볼 수 있습니다.",
-  "bad-state": "다른 관제가 먼저 처리했습니다 — 목록을 새로 불러왔습니다.",
-  "not-found": "이 접수를 찾지 못했습니다 — 목록을 새로 불러왔습니다.",
-  "open-exists": "같은 연락처의 새 접수가 이미 있습니다 — 그 접수를 처리해 주세요.",
-  "login-required": "로그인이 만료됐습니다 — 다시 로그인해 주세요.",
-  network: "서버에 연결하지 못했습니다 — 연결을 확인하고 새로고침해 주세요.",
+  "bad-state": "다른 관제가 먼저 처리했습니다. 목록을 새로 불러왔습니다.",
+  "not-found": "이 접수를 찾지 못했습니다. 목록을 새로 불러왔습니다.",
+  "open-exists": "같은 연락처의 새 접수가 이미 있습니다. 그 접수를 처리해 주세요.",
+  "login-required": "로그인이 만료됐습니다. 다시 로그인해 주세요.",
+  network: "서버에 연결하지 못했습니다. 연결을 확인하고 새로고침해 주세요.",
 };
 const errText = (code) => ERR[code] || `처리하지 못했습니다 (${code})`;
 // 메뉴 숫자 · 지금 처리할 일이 패널과 같은 수를 보게 — 패널이 새로 읽을 때마다 알린다
@@ -160,8 +160,8 @@ export default function ConsultList() {
           <Pill tone={CONSULT_STATUS[c.status]?.tone || "muted"} dot={c.status === "new"}>
             {CONSULT_STATUS[c.status]?.label || c.status}
           </Pill>
-          {c.againCount > 0 && c.status === "new" && <span className="text-[11px] font-bold text-amber">다시 신청 {c.againCount}회 · {when(c.againAt)}</span>}
-          {c.handledBy && <span className="text-[11px] text-muted">{c.handledBy} · {when(c.handledAt)}</span>}
+          {c.againCount > 0 && c.status === "new" && <span className="text-[11px] font-bold text-amber">다시 신청 {c.againCount}회, {when(c.againAt)}</span>}
+          {c.handledBy && <span className="text-[11px] text-muted">{c.handledBy}, {when(c.handledAt)}</span>}
         </span>
       ),
     },
@@ -194,7 +194,7 @@ export default function ConsultList() {
     <Panel>
       <PanelHead
         title="상담 신청"
-        sub="서비스 소개의 '가입 상담 신청'으로 들어온 접수 — 세 센터가 같은 목록을 봅니다"
+        sub="서비스 소개의 '가입 상담 신청'으로 들어온 접수. 세 센터가 같은 목록을 봅니다"
         right={<Btn ghost small onClick={load}>새로고침</Btn>}
       />
       {(error || notice) && (
@@ -222,7 +222,7 @@ export default function ConsultList() {
         <Table cols={cols} rows={rows} dense empty={data ? (tab === "open" ? "처리할 상담 신청이 없습니다." : "표시할 접수가 없습니다.") : error ? "목록을 불러오지 못했습니다." : "불러오는 중…"} />
       </div>
       <p className="mt-3 text-[11.5px] leading-[1.6] text-muted">
-        연락을 마쳤으면 &lsquo;연락함&rsquo;, 상담이 끝났으면 &lsquo;상담 종료&rsquo;로 바꿉니다. 종료하면 이름과 연락처를 지웁니다 — 접수 시각 · 신청자 구분 · 처리 기록만 남습니다.
+        연락을 마쳤으면 &lsquo;연락함&rsquo;, 상담이 끝났으면 &lsquo;상담 종료&rsquo;로 바꿉니다. 종료하면 이름과 연락처를 지웁니다. 접수 시각, 신청자 구분, 처리 기록만 남습니다.
         같은 연락처로 새 접수가 있는 동안 다시 신청하면 줄을 늘리지 않고 &lsquo;다시 신청&rsquo; 횟수만 올립니다.
       </p>
 

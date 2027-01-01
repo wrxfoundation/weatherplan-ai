@@ -31,8 +31,8 @@ export default function Thresholds() {
     const now = fmtDateTime(Date.now());
     const rule = rules.find((r) => r.id === ruleId);
     if (customer) {
-      const personal = `주의 ${fields.warn} / 위험 ${fields.danger}${fields.duration && fields.duration !== rule.duration ? ` · ${fields.duration}` : ""}`;
-      const ex = { id: `ex-${customer}-${ruleId}-${Date.now()}`, customer, age: CUSTOMERS[customer]?.age ?? null, ruleId, ruleName: rule.name, condition: (CUSTOMERS[customer]?.conditions || []).join(" · "), base: `주의 ${rule.warn} / 위험 ${rule.danger}`, personal, reason, by: ACCOUNT, at: now };
+      const personal = `주의 ${fields.warn} / 위험 ${fields.danger}${fields.duration && fields.duration !== rule.duration ? `, ${fields.duration}` : ""}`;
+      const ex = { id: `ex-${customer}-${ruleId}-${Date.now()}`, customer, age: CUSTOMERS[customer]?.age ?? null, ruleId, ruleName: rule.name, condition: (CUSTOMERS[customer]?.conditions || []).join(", "), base: `주의 ${rule.warn} / 위험 ${rule.danger}`, personal, reason, by: ACCOUNT, at: now };
       setExceptions([ex, ...exceptions.filter((e) => !(e.customer === customer && e.ruleId === ruleId))]);
       const prev = exceptions.find((e) => e.customer === customer && e.ruleId === ruleId);
       setHistory([{ id: `h-${Date.now()}`, at: now, by: ACCOUNT, target: `${customer} 개별값`, rule: rule.name, field: "개별 기준", before: prev?.personal || `표준 (${rule.warn} / ${rule.danger})`, after: personal, reason, status: "승인 대기" }, ...history]);
@@ -67,7 +67,7 @@ export default function Thresholds() {
     <div className="space-y-4">
       <PanelHead
         title="경보 임계값 설정"
-        sub="건강·낙상·위치·무감지·장비 상태의 경보 기준과 대응 단계를 설정합니다 · 개별값은 고객별 예외에서"
+        sub="건강·낙상·위치·무감지·장비 상태의 경보 기준과 대응 단계를 설정합니다. 개별값은 고객별 예외에서"
         right={
           <>
             <Btn ghost small tone="navy" onClick={() => setTab("history")}>변경 이력 {history.length}</Btn>
@@ -80,7 +80,7 @@ export default function Thresholds() {
         <Stat label="적용 중 기준" value={rules.filter((r) => r.on).length} unit="개" sub={`전체 ${rules.length}개 중`} tone="ok" />
         <Stat label="개별 예외 고객" value={EXCEPTION_TOTAL + Math.max(0, exceptions.length - EXCEPTIONS.length)} unit="명" sub={`예시 ${exceptions.length}건 표시`} tone="device" onClick={() => setTab("exceptions")} active={tab === "exceptions"} />
         <Stat label="승인 대기" value={pending.length} unit="건" sub="관리자 승인 필요" tone="warn" onClick={() => setTab("history")} active={tab === "history"} />
-        <Stat label="오늘 발생 경보" value={ALERTS_TODAY} unit="건" sub="위험 2 · 주의 12 · 기기 5 · 기타" tone="warn" />
+        <Stat label="오늘 발생 경보" value={ALERTS_TODAY} unit="건" sub="위험 2, 주의 12, 기기 5, 기타" tone="warn" />
         <Stat label="최근 변경" value={latest.slice(5, 10).replace("-", ".")} sub={latest.slice(11)} tone="info" />
       </div>
 
@@ -89,7 +89,7 @@ export default function Thresholds() {
         <span className="text-[15px] font-bold text-navy">{POLICY.name} {POLICY.version}</span>
         <Pill tone="ok">{POLICY.state}</Pill>
         <span className="text-[13px] text-ink">{POLICY.scope}</span>
-        <span className="text-[12px] text-muted">최근 승인 {POLICY.updatedAt} · {POLICY.updatedBy}</span>
+        <span className="text-[12px] text-muted">최근 승인 {POLICY.updatedAt}, {POLICY.updatedBy}</span>
         <span className="flex-1" />
         <Btn ghost small tone="muted" disabled title="버전 비교 연동 대기">다른 버전 비교 (연동 대기)</Btn>
         <Btn small tone="navy" disabled={pending.length === 0} onClick={() => setApprove(true)}>변경사항 저장·승인 {pending.length ? `(${pending.length})` : ""}</Btn>
@@ -171,7 +171,7 @@ export default function Thresholds() {
 
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <Note tone="warn">관리자 승인 후 전체 고객에게 적용됩니다. 개별값은 해당 고객에게만 적용됩니다.</Note>
-                <span className="text-[12px] text-muted">최근 수정: {history[0]?.by} · {history[0]?.at}</span>
+                <span className="text-[12px] text-muted">최근 수정: {history[0]?.by}, {history[0]?.at}</span>
               </div>
             </div>
           )}
@@ -194,7 +194,7 @@ export default function Thresholds() {
                 ]}
                 rows={exceptions}
               />
-              <div className="text-[12px] text-muted">개별 기준 적용 고객 총 {EXCEPTION_TOTAL + Math.max(0, exceptions.length - EXCEPTIONS.length)}명 — 예시 {exceptions.length}건만 표시. 전체 목록은 어르신 탭에서.</div>
+              <div className="text-[12px] text-muted">개별 기준 적용 고객 총 {EXCEPTION_TOTAL + Math.max(0, exceptions.length - EXCEPTIONS.length)}명, 예시 {exceptions.length}건만 표시. 전체 목록은 어르신 탭에서.</div>
             </div>
           )}
 
@@ -211,7 +211,7 @@ export default function Thresholds() {
                   { k: "before", label: "변경 전", render: (r) => <span className="text-muted line-through">{r.before}</span> },
                   { k: "after", label: "변경 후", render: (r) => <span className="font-bold text-navy">{r.after}</span> },
                   { k: "reason", label: "변경 사유" },
-                  { k: "status", label: "상태", render: (r) => <span><Pill tone={r.status === "승인" ? "ok" : "warn"}>{r.status}</Pill>{r.approvedBy && <span className="block text-[11px] text-muted">{r.approvedBy} · {r.approvedAt}</span>}</span> },
+                  { k: "status", label: "상태", render: (r) => <span><Pill tone={r.status === "승인" ? "ok" : "warn"}>{r.status}</Pill>{r.approvedBy && <span className="block text-[11px] text-muted">{r.approvedBy}, {r.approvedAt}</span>}</span> },
                 ]}
                 rows={history}
               />
@@ -232,7 +232,7 @@ export default function Thresholds() {
         onConfirm={approveAll}
       >
         <ul className="mt-3 max-h-[200px] space-y-1 overflow-y-auto text-[12px] text-ink">
-          {pending.map((h) => <li key={h.id}>· {h.target} · {h.rule} · {h.field}: <span className="text-muted line-through">{h.before}</span> → <b>{h.after}</b></li>)}
+          {pending.map((h) => <li key={h.id} className="ml-4 list-disc">{h.target}, {h.rule}, {h.field}: <span className="text-muted line-through">{h.before}</span> → <b>{h.after}</b></li>)}
         </ul>
       </Confirm>
     </div>

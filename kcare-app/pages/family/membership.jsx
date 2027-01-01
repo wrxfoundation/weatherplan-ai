@@ -47,7 +47,7 @@ export default function MembershipPage() {
   const payments = state.payments || [];
   const memberPay = state.memberPay || null;
   const group = payGroup(elderNameOf(ob));
-  const region = ob ? `${ob.district} · ${ob.tier === 2 ? "2급지" : "1급지"}` : `${ELDER.district} · 1급지`;
+  const region = ob ? `${ob.district}, ${ob.tier === 2 ? "2급지" : "1급지"}` : `${ELDER.district}, 1급지`;
   // 이 가구의 요금제 — 관제가 지정한 값. 로그인한 가구가 지정 전이면 null (금액을 지어내지 않는다) · 시연 화면은 전담 케어 예시
   const plan = planFor(state, auth.user);
   const couple = ob?.household === "couple";
@@ -58,14 +58,14 @@ export default function MembershipPage() {
   return (
     <>
       <Head>
-        <title>멤버십 — K-CARE</title>
+        <title>멤버십 | K-CARE</title>
       </Head>
       <FamilyLayout back="/family/my" backLabel="마이로 돌아가기" sub="마이" title="멤버십">
         <div className="ds-gcard ds-r" style={{ "--d": "40ms", background: TONE.beige.bg }}>
           {/* 요금제 이름과 지역 칩을 한 줄에, 금액은 그 아래 한 줄을 다 쓴다 — 칩이 길어도('지역 미등록 · 1급지') 금액이 꺾이지 않게 */}
           <div className="flex items-center justify-between gap-2">
             <span className="min-w-0 text-[15px] font-extrabold" style={{ color: TONE.beige.fg }}>
-              요금제{plan ? ` · ${plan.name}` : ""}
+              요금제{plan ? `, ${plan.name}` : ""}
             </span>
             <span className="ds-gchip flex-none" style={{ color: TONE.beige.fg }}>
               {region}
@@ -75,7 +75,7 @@ export default function MembershipPage() {
             {plan && !couple ? `월 ${planPrice(plan)}` : planPrice(plan, { couple })}
           </div>
           <div className="text-[15px] font-bold leading-[1.55]" style={{ color: "#6B5A35" }}>
-            {plan ? `${plan.term} · 설치비 ${won(FEE.install)}은 설치하는 달에 한 번 · 부가세 포함` : PLAN_PENDING_NOTE}
+            {plan ? `${plan.term}, 설치비 ${won(FEE.install)}은 설치하는 달에 한 번, 부가세 포함` : PLAN_PENDING_NOTE}
           </div>
         </div>
 
@@ -120,7 +120,7 @@ export default function MembershipPage() {
             월 요금은 이 앱의 결제창(토스)에서 카드를 등록하지 않는다 (2026-11-10) */}
         <MemberPayCard value={memberPay} onOpen={() => setPayOpen(true)}>
           <div className="text-center text-[13px] font-bold leading-[1.6]" style={{ color: "#6B5A35" }}>
-            월 요금 자동 결제 등록은 관제가 연락드려 안내해요 · 앱에서 바로 빠져나가지 않아요
+            월 요금 자동 결제 등록은 관제가 연락드려 안내해요. 앱에서 바로 빠져나가지 않아요
           </div>
         </MemberPayCard>
 
@@ -131,7 +131,7 @@ export default function MembershipPage() {
             <li className="ds-row">
               <span className="ds-k">
                 <b>설치비</b>
-                <small>센서 설치 · 갤럭시 핏 · 앱 설치 (설치하는 달에 한 번)</small>
+                <small>센서 설치, 갤럭시 핏, 앱 설치 (설치하는 달에 한 번)</small>
               </span>
               <span className="flex-none text-right text-[14px] font-extrabold" style={{ color: TONE.green.fg }}>
                 {entryPaid ? "결제 완료" : won(FEE.install)}
@@ -157,8 +157,8 @@ export default function MembershipPage() {
                 드는 비용은 위 요금제 칸과 환불규정에 적혀 있다. 요청은 관제 '지금 처리할 일'에 뜨고, 관제가 확인하면 다시 요청할 수 있다 */}
             <li className="ds-row flex-wrap">
               <span className="ds-k">
-                <b>해지 · 변경 상담</b>
-                <small>{cancelAsk ? `${md(cancelAsk.at)} 요청 · ${cancelAsk.ackAt ? "관제 확인 — 연락드립니다" : "관제 확인 전"}` : "드는 비용은 환불규정에 있어요 · 상담으로 진행해요"}</small>
+                <b>해지·변경 상담</b>
+                <small>{cancelAsk ? `${md(cancelAsk.at)} 요청, ${cancelAsk.ackAt ? "관제 확인: 연락드립니다" : "관제 확인 전"}` : "드는 비용은 환불규정에 있어요. 상담으로 진행해요"}</small>
               </span>
               {isPrimary ? (
                 cancelAsk && !cancelAsk.ackAt ? (
@@ -205,7 +205,7 @@ export default function MembershipPage() {
                       onClick={() => {
                         dispatch({
                           type: "addOpsMessage",
-                          payload: { from: `보호자 ${auth.user?.name || "주 보호자"}`, role: "guardian", kind: "membership", text: `멤버십 ${cancelTopic} 상담 요청 — 연락 부탁드립니다` },
+                          payload: { from: `보호자 ${auth.user?.name || "주 보호자"}`, role: "guardian", kind: "membership", text: `멤버십 ${cancelTopic} 상담 요청: 연락 부탁드립니다` },
                         });
                         dispatch({ type: "pushEvent", payload: { kind: "설정", text: `멤버십 ${cancelTopic} 상담 요청`, color: "#8FA9CC" } });
                         setCancelOpen(false);
@@ -224,7 +224,7 @@ export default function MembershipPage() {
                 {auth.user && (
                   <small>
                     {auth.user.name}
-                    {auth.user.provider ? ` · ${PROVIDER_LABEL[auth.user.provider] || auth.user.provider}` : ""}
+                    {auth.user.provider ? `, ${PROVIDER_LABEL[auth.user.provider] || auth.user.provider}` : ""}
                   </small>
                 )}
               </span>
@@ -252,7 +252,7 @@ export default function MembershipPage() {
               <li className="ds-row">
                 <span className="ds-k">
                   <b>내 정보 관리</b>
-                  <small>비밀번호 바꾸기 · 회원 탈퇴</small>
+                  <small>비밀번호 바꾸기, 회원 탈퇴</small>
                 </span>
                 <Link href="/account" className={mini} style={{ boxShadow: `0 3px 0 ${TONE.green.sh}`, color: TONE.green.fg }}>
                   열기
@@ -280,8 +280,8 @@ export default function MembershipPage() {
                   <span className="ds-k">
                     <b className="!text-[15px]">{p.orderName}</b>
                     <small>
-                      {new Date(p.at).toLocaleDateString("ko-KR", { month: "long", day: "numeric" })} · {p.easyPay || p.method || "카드"}
-                      {p.demo ? " · 데모" : ""}
+                      {new Date(p.at).toLocaleDateString("ko-KR", { month: "long", day: "numeric" })}, {p.easyPay || p.method || "카드"}
+                      {p.demo ? ", 데모" : ""}
                     </small>
                   </span>
                   <span className="flex-none text-right">
@@ -306,9 +306,9 @@ export default function MembershipPage() {
             onSave={({ who, how }) => {
               const by = `보호자 ${meAs(auth.user, "guardian")}`;
               dispatch({ type: "setMemberPay", who, how, by });
-              dispatch({ type: "pushEvent", payload: { kind: "설정", text: `멤버십 이용료 결제 방법 — ${who} · ${PAY_HOW[how]}`, color: "#8FA9CC" } });
+              dispatch({ type: "pushEvent", payload: { kind: "설정", text: `멤버십 이용료 결제 방법: ${who}, ${PAY_HOW[how]}`, color: "#8FA9CC" } });
               // 어떤 방법이든 자동 결제 등록은 관제가 연락해 안내한다 — 지금 처리할 일로 (카드도 앱 결제창에서 등록하지 않는다 · 2026-11-10)
-              dispatch({ type: "addOpsMessage", payload: { from: by, role: "guardian", kind: "memberPay", text: `이용료 결제 방법 — ${who} · ${PAY_HOW[how]} · 안내 연락 부탁드립니다` } });
+              dispatch({ type: "addOpsMessage", payload: { from: by, role: "guardian", kind: "memberPay", text: `이용료 결제 방법: ${who}, ${PAY_HOW[how]}, 안내 연락 부탁드립니다` } });
               setPayOpen(false);
             }}
           />
@@ -323,7 +323,7 @@ export default function MembershipPage() {
             </div>
             <p className="text-[13px] font-bold leading-[1.6]" style={{ color: "#5E6270" }}>
               문의는 고객센터 <span className="whitespace-nowrap">{TEL.label}</span>
-              {" · "}
+              {", "}
               <a href="/refund" target="_blank" rel="noopener" className="inline-flex min-h-[28px] items-center underline underline-offset-2" style={{ color: TONE.green.fg }}>
                 큰 화면으로 보기
               </a>

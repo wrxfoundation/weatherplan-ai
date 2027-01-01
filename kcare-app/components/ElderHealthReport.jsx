@@ -47,10 +47,10 @@ export default function ElderHealthReport() {
 
   return (
     <>
-      <SheetTitle sub={`워치 · 오늘 ${FIT3_INFO.lastSync}에 맞췄어요`} title="살펴볼 것 3가지" />
+      <SheetTitle sub={`워치, 오늘 ${FIT3_INFO.lastSync}에 맞췄어요`} title="살펴볼 것 3가지" />
       <Row name="잠" value={sleep.value} unit="시간" sub={`지난 6일 평균 ${sleepAvg}시간`} tag="평소보다 짧아요" watch />
       <Row name="스트레스" value={stress.value} sub="평소 평균 44" tag="조금 높아요" watch />
-      <Row name="약 챙겨 드신 비율" value={meds.value} unit="%" sub={`지난 7일 · ${missed}번 놓침`} tag={`${missed}번 놓침`} watch />
+      <Row name="약 챙겨 드신 비율" value={meds.value} unit="%" sub={`지난 7일, ${missed}번 놓침`} tag={`${missed}번 놓침`} watch />
       <div className="mt-1 text-[16px] font-extrabold" style={{ color: TONE.green.fg }}>
         평소와 같아요
       </div>
@@ -58,7 +58,7 @@ export default function ElderHealthReport() {
       <Row name="혈중 산소" value={spo2.value} unit="%" sub="보통 95~100" tag="정상" />
       <Row name="걸음" value={steps.value} unit="걸음" sub={`목표 ${GOAL.toLocaleString()}걸음의 ${Math.round((todaySteps / GOAL) * 100)}%`} tag={`목표까지 ${(GOAL - todaySteps).toLocaleString()}`} />
       <p className="text-[15px]" style={{ color: "#5E6270" }}>
-        워치가 잰 그대로입니다 · {FIT3_INFO.cycle}
+        워치가 잰 그대로입니다. {FIT3_INFO.cycle}
       </p>
     </>
   );

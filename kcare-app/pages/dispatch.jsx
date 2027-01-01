@@ -123,7 +123,7 @@ const KIND_STYLE = {
 };
 
 const STATE_PILL = {
-  완료: { fg: "#5C5A54", bg: "linear-gradient(180deg,#FBFAF7,#F5F3EE)" },
+  완료: { fg: "#5C5A54", bg: "#F8F6F1" },
   진행중: { fg: "#1E7A5A", bg: "rgba(30,122,90,.1)" },
   확정: { fg: "#1E7A5A", bg: "rgba(30,122,90,.1)" },
   "순환 경고": { fg: "#8A5D12", bg: "rgba(138,93,18,.1)" },
@@ -131,9 +131,9 @@ const STATE_PILL = {
 };
 
 const FORECAST_TONE = {
-  ok: { bg: "linear-gradient(180deg,#F1FAF6,#E6F4EE)", border: "rgba(30,122,90,.24)", fg: "#1E7A5A" },
-  warn: { bg: "linear-gradient(180deg,#FFF7E8,#FBEFD8)", border: "rgba(138,93,18,.26)", fg: "#8A5D12" },
-  bad: { bg: "linear-gradient(180deg,#FFF1EE,#FBE3DE)", border: "rgba(192,57,43,.28)", fg: "#C0392B" },
+  ok: { bg: "#ECF7F2", border: "rgba(30,122,90,.24)", fg: "#1E7A5A" },
+  warn: { bg: "#FDF3E0", border: "rgba(138,93,18,.26)", fg: "#8A5D12" },
+  bad: { bg: "#FDEAE6", border: "rgba(192,57,43,.28)", fg: "#C0392B" },
 };
 
 const RISK_LEVEL = {
@@ -143,11 +143,11 @@ const RISK_LEVEL = {
 
 // 발송 센터 — 관제 중간관리 커뮤니케이션. 모든 발송은 티커(감사 로그)에 남는다
 const COMMS_TEMPLATES = [
-  { id: "heat", title: "폭염 안내 — 보호자 전체 공지", desc: "내일 폭염 특보 예보 · 외출 일정 조정 권고 포함", kind: "메시지", log: "보호자 6가구에 폭염 안내 공지 발송", color: "#8FA9CC" },
-  { id: "call", title: "안부 콜 캠페인 — 미수신 어르신", desc: "워치 무수집 · 리포트 미열람 가구 대상 음성 콜", kind: "대응", log: "안부 콜 캠페인 시작 — 대상 2가구", color: "#FF8A80" },
-  { id: "briefAll", title: "컨시어지 일괄 브리핑 재발송", desc: "내일 08:30 이전 확인 필수 · 미확인 시 개별 콜", kind: "브리핑", log: "컨시어지 9명에게 내일 브리핑 재발송", color: "#F0D9A8" },
-  { id: "tz", title: "리포트 발송 시간 안내 — 해외 보호자", desc: "시차 가구(LA · 시드니) 발송 시간 재확인", kind: "리포트", log: "해외 보호자 2명에게 발송 시간 안내", color: "#8FE3C0" },
-  { id: "consent", title: "동의 갱신 안내 — 만료 30일 전", desc: "위치 정보 동의 만료 예정 3가구 · 원탭 갱신 링크", kind: "설정", log: "동의 갱신 안내 발송 — 만료 예정 3가구", color: "#8FA9CC" },
+  { id: "heat", title: "폭염 안내: 보호자 전체 공지", desc: "내일 폭염 특보 예보, 외출 일정 조정 권고 포함", kind: "메시지", log: "보호자 6가구에 폭염 안내 공지 발송", color: "#8FA9CC" },
+  { id: "call", title: "안부 콜 캠페인: 미수신 어르신", desc: "워치 무수집, 리포트 미열람 가구 대상 음성 콜", kind: "대응", log: "안부 콜 캠페인 시작: 대상 2가구", color: "#FF8A80" },
+  { id: "briefAll", title: "컨시어지 일괄 브리핑 재발송", desc: "내일 08:30 이전 확인 필수, 미확인 시 개별 콜", kind: "브리핑", log: "컨시어지 9명에게 내일 브리핑 재발송", color: "#F0D9A8" },
+  { id: "tz", title: "리포트 발송 시간 안내: 해외 보호자", desc: "시차 가구(LA·시드니) 발송 시간 재확인", kind: "리포트", log: "해외 보호자 2명에게 발송 시간 안내", color: "#8FE3C0" },
+  { id: "consent", title: "동의 갱신 안내: 만료 30일 전", desc: "위치 정보 동의 만료 예정 3가구, 원탭 갱신 링크", kind: "설정", log: "동의 갱신 안내 발송: 만료 예정 3가구", color: "#8FA9CC" },
 ];
 
 function hourToHM(h) {
@@ -261,12 +261,12 @@ const MAP_PEOPLE_INFO = {
     kind: "elder",
     rows: [
       ["나이", "78세"],
-      ["건강상태", "주의 — 심박 기준 초과 확인 중"],
-      ["이상징후", "심박 132 bpm · 기준 120"],
-      ["위치", "실시간 · 강남구 대치동 자택"],
+      ["건강상태", "주의: 심박 기준 초과 확인 중"],
+      ["이상징후", "심박 132 bpm, 기준 120"],
+      ["위치", "실시간, 강남구 대치동 자택"],
       ["위치 수신", "17:43 (1분 전)"],
       ["담당 컨시어지", "박지현"],
-      ["긴급연락", "김민수 (아들 · 주보호자)"],
+      ["긴급연락", "김민수 (아들, 주보호자)"],
       ["진행 중 서비스", "병원 동행 13:50–18:00 예정"],
     ],
   },
@@ -274,21 +274,21 @@ const MAP_PEOPLE_INFO = {
     kind: "concierge",
     rows: [
       ["근무상태", "동행 중"],
-      ["위치", "실시간 · 서울아산병원 인근"],
+      ["위치", "실시간, 서울아산병원 인근"],
       ["위치 수신", "17:44 (방금)"],
-      ["수행 중 업무", "김순자 · 서울아산 순환기내과 동행"],
+      ["수행 중 업무", "김순자, 서울아산 순환기내과 동행"],
       ["담당 고객", "김순자 외 4명"],
       ["출동 가능", "가능 (동행 종료 후)"],
-      ["다음 고객까지", "4.2 km · 약 16분"],
+      ["다음 고객까지", "4.2 km, 약 16분"],
     ],
   },
   정민호: {
     kind: "concierge",
     rows: [
       ["근무상태", "수행 중"],
-      ["위치", "실시간 · 강서구"],
+      ["위치", "실시간, 강서구"],
       ["위치 수신", "17:41"],
-      ["수행 중 업무", "안심방문 · 강필순"],
+      ["수행 중 업무", "안심방문, 강필순"],
       ["담당 고객", "강필순 외 3명"],
       ["출동 가능", "불가 (방문 중)"],
     ],
@@ -297,12 +297,12 @@ const MAP_PEOPLE_INFO = {
     kind: "concierge",
     rows: [
       ["근무상태", "대기"],
-      ["위치", "마지막 수신 위치 · 용산구"],
-      ["위치 수신", "17:20 (24분 전 · 지연)"],
+      ["위치", "마지막 수신 위치, 용산구"],
+      ["위치 수신", "17:20 (24분 전, 지연)"],
       ["수행 중 업무", "없음"],
       ["담당 고객", "오태식 외 2명"],
-      ["출동 가능", "가능 · 1인"],
-      ["김순자까지", "6.8 km · 약 25분"],
+      ["출동 가능", "가능, 1인"],
+      ["김순자까지", "6.8 km, 약 25분"],
     ],
   },
 };
@@ -370,9 +370,9 @@ function ControlMap({ sos, mode = "light", onSelect, focus, focusKey }) {
       };
       const tileTheme = MAP_TILES[mode] || MAP_TILES.light;
       MAP_DISTRICTS.forEach((d) => add(d.lat, d.lng, d.name, tileTheme.district, 4));
-      MAP_HOSPITALS.forEach((h) => add(h.lat, h.lng, `${h.name} · 제휴 병원`, "#B08D57", 7, h.name));
+      MAP_HOSPITALS.forEach((h) => add(h.lat, h.lng, `${h.name}, 제휴 병원`, "#B08D57", 7, h.name));
       // 관제 센터 공간 — 예시 인물(어르신 · 컨시어지) 마커를 찍지 않는다. 베타는 실제 위치를 받지 않는다 (2026-10-06 누수 점검)
-      (centerNow() ? [] : mapPeople(sos, mode)).forEach((p) => add(p.lat, p.lng, p.label, p.color, 7, p.label.split(" ·")[0]));
+      (centerNow() ? [] : mapPeople(sos, mode)).forEach((p) => add(p.lat, p.lng, p.label, p.color, 7, p.label.split(/ ·|,/)[0]));
       map.fitBounds(L.latLngBounds(pts), { padding: [26, 26] });
     });
 
@@ -399,8 +399,8 @@ function ControlMap({ sos, mode = "light", onSelect, focus, focusKey }) {
         className="h-[300px] overflow-hidden rounded-[10px]"
         style={{ background: (MAP_TILES[mode] || MAP_TILES.light).bg }}
       />
-      <div className="pointer-events-none absolute bottom-2 left-2 z-[1000] rounded-md bg-black/45 px-2 py-1 text-[10px] font-bold tracking-[.08em] text-white/80">
-        SEOUL · OpenStreetMap 실측 좌표
+      <div className="pointer-events-none absolute bottom-2 left-2 z-[1000] rounded-md bg-black/45 px-2 py-1 text-[10px] font-bold text-white/80">
+        SEOUL, OpenStreetMap 실측 좌표
       </div>
     </div>
   );
@@ -450,7 +450,7 @@ function WeatherMap() {
           fillOpacity: 0.35,
         })
           .addTo(map)
-          .bindPopup(`${w.name} ${w.temp} · 미세먼지 ${w.pm}`, { className: "kcare-popup" })
+          .bindPopup(`${w.name} ${w.temp}, 미세먼지 ${w.pm}`, { className: "kcare-popup" })
           .bindTooltip(w.temp, {
             permanent: true,
             direction: w.dir || "top",
@@ -477,8 +477,8 @@ function WeatherMap() {
   return (
     <div className="relative">
       <div ref={nodeRef} className="h-[300px] overflow-hidden rounded-[10px]" style={{ background: MAP_TILES.light.bg }} />
-      <div className="pointer-events-none absolute bottom-2 left-2 z-[1000] rounded-md bg-black/45 px-2 py-1 text-[10px] font-bold tracking-[.08em] text-white/80">
-        기상 데이터 — 5분 갱신
+      <div className="pointer-events-none absolute bottom-2 left-2 z-[1000] rounded-md bg-black/45 px-2 py-1 text-[10px] font-bold text-white/80">
+        기상 데이터: 5분 갱신
       </div>
     </div>
   );
@@ -641,8 +641,8 @@ function DispatchConsole() {
         name: ELDER.name,
         age: ELDER.age,
         sev: "sev1",
-        value: "SOS 버튼 발신 · 가족 앱 동시 점등",
-        threshold: "어르신 SOS 버튼 — 즉시 SEV1",
+        value: "SOS 버튼 발신, 가족 앱 동시 점등",
+        threshold: "어르신 SOS 버튼: 즉시 SEV1",
         controller: null,
       },
       "어르신 SOS 버튼 발신"
@@ -671,7 +671,7 @@ function DispatchConsole() {
   const orderSosDispatch = () => {
     if (sosDispatched) return;
     if (!sosTarget) {
-      push("대응", "급파할 컨시어지가 없습니다 — 계정·권한에서 컨시어지 가입을 승인하세요 · 119 연계는 바로 할 수 있습니다", "#FF8A80");
+      push("대응", "급파할 컨시어지가 없습니다. 계정·권한에서 컨시어지 가입을 승인하세요. 119 연계는 바로 할 수 있습니다", "#FF8A80");
       return;
     }
     setSosAsk(true);
@@ -680,7 +680,7 @@ function DispatchConsole() {
     setSosAsk(false);
     if (sosDispatched || !sosTarget) return;
     dispatch({ type: "opsPatch", patch: { sosDispatched: true, sosDispatchedTo: sosTarget }, sosAt: state.demo.sosAt || null }); // 어느 SOS 의 급파인지 (2026-10-26 점검)
-    push("대응", `${sosTarget} 급파 지시${sosCand?.etaMin != null ? ` · 도착 예정 ${sosCand.etaMin}분` : ""} · 119 연계 대기`, "#FF8A80");
+    push("대응", `${sosTarget} 급파 지시${sosCand?.etaMin != null ? `, 도착 예정 ${sosCand.etaMin}분` : ""}, 119 연계 대기`, "#FF8A80");
     const inc = sosOpen.find((i) => i.customer === ELDER.name);
     if (inc && !inc.steps?.dispatch?.dispatch) {
       // 1인 출동으로 남긴다 — 짝을 정하지 않은 급파를 '2인'으로 적지 않는다 (2인 출동은 SOS 센터 파견에서 고른다)
@@ -691,13 +691,13 @@ function DispatchConsole() {
   const recordSos119 = () => {
     if (sos119) return;
     dispatch({ type: "opsPatch", patch: { sos119: true } });
-    push("대응", "119 연계 기록 · 기본 보증 범위 내 조치", "#FF8A80");
+    push("대응", "119 연계 기록, 기본 보증 범위 내 조치", "#FF8A80");
     const inc = sosOpen.find((i) => i.customer === ELDER.name);
     if (inc && !inc.steps?.call119?.result) {
       setIncidentStep(
         inc.id,
         "call119",
-        { try: { result: "reported", note: "관제 배너에서 119 연계" }, result: "done", memo: `${OPERATOR} — 배너에서 119 연계 기록. 접수번호 · 출동기관 · 도착은 이 단계 메모에 남겨 주세요` },
+        { try: { result: "reported", note: "관제 배너에서 119 연계" }, result: "done", memo: `${OPERATOR}: 배너에서 119 연계 기록. 접수번호·출동기관·도착은 이 단계 메모에 남겨 주세요` },
         { advance: false }
       );
     }
@@ -761,7 +761,7 @@ function DispatchConsole() {
       return { ...j, kind: sosDispatched ? "sos" : checkedIn ? "active" : "planned" };
     }
     if (j.id === "j4" && unmatchFixed) {
-      return { ...j, sup: "서다인", kind: "planned", state: "확정", note: "서다인 재배치 · 18:10 건 재편성 완료" };
+      return { ...j, sup: "서다인", kind: "planned", state: "확정", note: "서다인 재배치, 18:10 건 재편성 완료" };
     }
     return j;
   });
@@ -772,18 +772,18 @@ function DispatchConsole() {
       .filter((j) => j.lead === st.name || j.sup === st.name)
       .map((j) => {
         const isLead = j.lead === st.name;
-        const tok = j.job.split("·")[0].trim();
+        const tok = j.job.split(/\s*[·,(]\s*/)[0];
         const sub = isLead
           ? j.sup
-            ? `주 · ${tok} (짝 ${j.sup})`
-            : `주 · ${tok} — 부 동행 미배정`
-          : `부 · 이동·접수 (주 ${j.lead})`;
+            ? `주, ${tok} (짝 ${j.sup})`
+            : `주, ${tok}: 부 동행 미배정`
+          : `부, 이동·접수 (주 ${j.lead})`;
         return {
           id: `${j.id}-${isLead ? "L" : "S"}`,
           left: ((j.s - 8) / 12) * 100,
           width: ((j.e - j.s) / 12) * 100,
           label: j.client,
-          sub: `${hourToHM(j.s)}–${hourToHM(j.e)} · ${sub}`,
+          sub: `${hourToHM(j.s)}–${hourToHM(j.e)}, ${sub}`,
           ...KIND_STYLE[j.kind],
         };
       });
@@ -802,14 +802,14 @@ function DispatchConsole() {
     {
       k: "오늘 페어 편성",
       v: `${paired} / ${jobs.length}`,
-      note: unmatchFixed ? "미편성 해소 · 서다인 재배치" : "1건 미편성 (16:20 투석)",
+      note: unmatchFixed ? "미편성 해소, 서다인 재배치" : "1건 미편성 (16:20 투석)",
       color: unmatchFixed ? "#1E7A5A" : "#8A5D12",
     },
-    { k: "순환 경고", v: String(rotationWarns), note: "동일 페어 3회 연속 · 다음 배정 순환", color: "#8A5D12" },
+    { k: "순환 경고", v: String(rotationWarns), note: "동일 페어 3회 연속, 다음 배정 순환", color: "#8A5D12" },
     { k: "평균 편성 소요", v: "38초", note: "AI 제안 → 승인", color: "#1E7A5A" },
     // 불변량 — 이 값이 0이 아니게 되는 코드 경로를 만들지 않는다 (예외 승인 절차 없음).
     // 박아 둔 '0'이 아니라 기록에서 센다: 2인 해주세요가 짝 없이 확정 · 진행 중인 수 (lib/requests.js soloDispatches · 2026-10-19 점검)
-    { k: "단독 배차", v: String(soloNow), note: soloNow ? "2인 해주세요 짝 없음 — 해주세요 관리에서 짝 배정" : "2인 해주세요 · 방문 기준 · 예외 승인 절차 없음", color: soloNow ? "#8A5D12" : "#1E7A5A" },
+    { k: "단독 배차", v: String(soloNow), note: soloNow ? "2인 해주세요 짝 없음. 해주세요 관리에서 짝 배정" : "2인 해주세요, 방문 기준, 예외 승인 절차 없음", color: soloNow ? "#8A5D12" : "#1E7A5A" },
   ];
 
   // KPI — 실시간 계산 · 클릭 시 해당 화면으로 점프
@@ -843,8 +843,8 @@ function DispatchConsole() {
   if (sos)
     actions.push({
       id: "sos", level: "critical",
-      title: sosDispatched ? "SOS 대응 중 — 119 연계·해제 판단" : "SOS 급파 지시 필요",
-      meta: `경과 ${elapsed} · 목표 60초`, jump: "sos-banner",
+      title: sosDispatched ? "SOS 대응 중: 119 연계·해제 판단" : "SOS 급파 지시 필요",
+      meta: `경과 ${elapsed}, 목표 60초`, jump: "sos-banner",
     });
   // 예시 고객(한복자 · 이영호 · 박말순 · 최정자)의 할 일 — 관제 센터 공간에는 올리지 않는다 (2026-10-06 UX 점검:
   // 실제 할 일이 예시 사이에 묻히고 '처리 대기 n건'이 예시까지 셌다)
@@ -852,38 +852,38 @@ function DispatchConsole() {
   const demoQ = !centerNow() && !opsUser?.household;
   if (demoQ && unmatchedCount > 0)
     actions.push({
-      id: "unmatch", level: "high", title: "짝 미매칭 — 한복자 (79) 투석 16:20",
-      meta: "해소 목표 15:50 · 서다인 재배치안 승인 대기", jumpTab: "pair",
+      id: "unmatch", level: "high", title: "짝 미매칭: 한복자 (79) 투석 16:20",
+      meta: "해소 목표 15:50, 서다인 재배치안 승인 대기", jumpTab: "pair",
     });
   if (npsDetractor && !handled.npsCall)
     actions.push({
       id: "npsCall", level: "high",
-      title: `만족도 ${npsDetractor.score}점 회복 콜 — ${npsWho} (${npsDetractor.reason || "사유 미선택"})`,
-      meta: "보호자 앱 NPS 접수 → 24h SLA · 회복이 먼저", act: "콜 완료",
-      ticker: ["대응", `NPS 회복 콜 완료 — ${npsWho} · 조치 결과 가족 공유 예정`, "#8FA9CC"],
+      title: `만족도 ${npsDetractor.score}점 회복 콜: ${npsWho} (${npsDetractor.reason || "사유 미선택"})`,
+      meta: "보호자 앱 NPS 접수 → 24h SLA, 회복이 먼저", act: "콜 완료",
+      ticker: ["대응", `NPS 회복 콜 완료: ${npsWho}, 조치 결과 가족 공유 예정`, "#8FA9CC"],
       clear: { npsDetractor: null },
     });
   if (demoQ && assign === "pending")
     actions.push({
       id: "assign", level: "high", title: `AI 배정안 ${AI_ASSIGN.length}건 승인 대기`,
-      meta: "평균 적합 94% · 목표 10분 내 확정", jump: "ai-assign",
+      meta: "평균 적합 94%, 목표 10분 내 확정", jump: "ai-assign",
     });
   if (demoQ && !handled.fallCall)
     actions.push({
       id: "fallCall", level: "med", title: "이영호 (81) 경과 관찰 콜",
-      meta: "어제 낙상 복합 알림 · 동행 전 컨디션 확인", act: "콜 완료",
-      ticker: ["대응", "이영호 경과 관찰 콜 완료 · 컨디션 양호", "#8FA9CC"],
+      meta: "어제 낙상 복합 알림, 동행 전 컨디션 확인", act: "콜 완료",
+      ticker: ["대응", "이영호 경과 관찰 콜 완료, 컨디션 양호", "#8FA9CC"],
     });
   if (demoQ && !handled.battCall)
     actions.push({
       id: "battCall", level: "med", title: "박말순 (83) 워치 무수집 확인 콜",
-      meta: "6시간 무수집 · 배터리 원인 분리 후 판단", act: "콜 완료",
-      ticker: ["대응", "박말순 배터리 확인 콜 완료 · 충전 안내", "#8FA9CC"],
+      meta: "6시간 무수집, 배터리 원인 분리 후 판단", act: "콜 완료",
+      ticker: ["대응", "박말순 배터리 확인 콜 완료, 충전 안내", "#8FA9CC"],
     });
   if (demoQ && !briefed)
     actions.push({
       id: "brief", level: "med", title: "외출 브리핑 3건 발송",
-      meta: "최정자 34점 — 일정 조정 권고 포함", jumpTab: "plan",
+      meta: "최정자 34점: 일정 조정 권고 포함", jumpTab: "plan",
     });
   // 도와줘요(어르신 즉시 방문 요청) — 관제가 처리한다 (2026-10-05). 새로 오면 팝업이 뜨고(HelpCallOps),
   // 끝날 때까지 여기 남아 '대응 열기'로 다시 연다. 해주세요(보호자 · 어르신 부탁)는 담당 컨시어지가 승인하므로 여기 올리지 않는다.
@@ -893,8 +893,8 @@ function DispatchConsole() {
       actions.push({
         id: `help-${r.id}`,
         level: "critical",
-        title: `도와줘요 — ${elderWho(" ")} 즉시 방문 요청`,
-        meta: `${HELP_STAGE[r.status] || ""} · ${r.history?.[r.history.length - 1]?.note || "어르신 화면"}`,
+        title: `도와줘요: ${elderWho(" ")} 즉시 방문 요청`,
+        meta: `${HELP_STAGE[r.status] || ""}, ${r.history?.[r.history.length - 1]?.note || "어르신 화면"}`,
         view: "대응 열기",
         onOpen: () => setHelpOpen(r.id),
       })
@@ -904,11 +904,11 @@ function DispatchConsole() {
     actions.push({
       id: `ask-${r.id}`,
       level: r.urgency === "urgent" ? "high" : "med",
-      title: `새 해주세요 — ${reqTitle(r)}${r.dir === "fromElder" ? " (어르신)" : " (보호자)"}`,
-      meta: `${r.voice ? `어르신 목소리 ${r.voice.clip?.secs || 0}초${r.summary?.text ? ` · "${r.summary.text}"` : " · 컨시어지가 듣고 정리"}` : `희망 ${fmtPreferred(r)}`} · ${r.status === "awaitingPayment" ? (payerOf(r) === "elder" ? "어르신 결제 대기" : "가족 결제 대기") : "담당 컨시어지 확인 대기"}`,
+      title: `새 해주세요: ${reqTitle(r)}${r.dir === "fromElder" ? " (어르신)" : " (보호자)"}`,
+      meta: `${r.voice ? `어르신 목소리 ${r.voice.clip?.secs || 0}초${r.summary?.text ? `, "${r.summary.text}"` : ", 컨시어지가 듣고 정리"}` : `희망 ${fmtPreferred(r)}`}, ${r.status === "awaitingPayment" ? (payerOf(r) === "elder" ? "어르신 결제 대기" : "가족 결제 대기") : "담당 컨시어지 확인 대기"}`,
       act: "확인",
       onAct: () => dispatch({ type: "opsAckRequest", id: r.id, by: opsName }),
-      ticker: ["관제", `새 해주세요 확인 — ${svcTitle(r.type)}`, "#8FA9CC"],
+      ticker: ["관제", `새 해주세요 확인: ${svcTitle(r.type)}`, "#8FA9CC"],
     })
   );
   // 관제 승인 대기 — 담당 컨시어지가 일정을 확인한 해주세요. 승인하면 일정이 확정되고 달력에 들어간다 (2026-10-22 결제 → 컨시어지 확인 →
@@ -918,15 +918,15 @@ function DispatchConsole() {
     actions.push({
       id: `opsreview-${r.id}`,
       level: "high",
-      title: `관제 승인 대기 — ${reqTitle(r)}`,
+      title: `관제 승인 대기: ${reqTitle(r)}`,
       ...(crewReady(r)
         ? {
-            meta: `${r.approvedBy || "담당 컨시어지"} 확인${r.partner ? ` · 2인 ${r.assignee} · ${r.partner}` : ""} · 다시 맞추기는 해주세요 관리`,
+            meta: `${r.approvedBy || "담당 컨시어지"} 확인${r.partner ? `, 2인 ${r.assignee}, ${r.partner}` : ""}, 다시 맞추기는 해주세요 관리`,
             act: "승인",
             onAct: () => dispatch({ type: "opsApproveRequest", id: r.id, by: opsName }),
-            ticker: ["관제", `관제 승인 — ${reqTitle(r)} · 일정 확정`, "#8FE3C0"],
+            ticker: ["관제", `관제 승인: ${reqTitle(r)}, 일정 확정`, "#8FE3C0"],
           }
-        : { meta: "2인 서비스인데 짝이 정해지지 않아 승인할 수 없습니다 — 해주세요 관리에서 짝을 정하거나 다시 맞추게 하세요", menu: "requests", view: "해주세요 관리 →" }),
+        : { meta: "2인 서비스인데 짝이 정해지지 않아 승인할 수 없습니다. 해주세요 관리에서 짝을 정하거나 다시 맞추게 하세요", menu: "requests", view: "해주세요 관리 →" }),
     })
   );
   // 추가 이용 금액 — 결제 대기 (기한이 지나면 등록 카드 결제 필요) · 수납 완료 (확인하면 내린다)
@@ -938,18 +938,18 @@ function DispatchConsole() {
         return actions.push({
           id: `extra-${x.id}`,
           level: "med",
-          title: `추가 이용 금액 수납 완료 — ${what}`,
-          meta: `${x.auto ? "기한이 지나 등록 카드로 결제" : `${x.payer || extraToText(x)} 결제${x.method ? ` · ${x.method}` : ""}`} · ${x.customer || ""} · 컨시어지 ${x.by}`,
+          title: `추가 이용 금액 수납 완료: ${what}`,
+          meta: `${x.auto ? "기한이 지나 등록 카드로 결제" : `${x.payer || extraToText(x)} 결제${x.method ? `, ${x.method}` : ""}`}, ${x.customer || ""}, 컨시어지 ${x.by}`,
           act: "확인",
           onAct: () => dispatch({ type: "ackExtraCharge", id: x.id, by: opsName }),
-          ticker: ["결제", `추가 이용 금액 수납 확인 — ${what}`, "#8FE3C0"],
+          ticker: ["결제", `추가 이용 금액 수납 확인: ${what}`, "#8FE3C0"],
         });
       const late = extraOverdue(x);
       actions.push({
         id: `extra-${x.id}`,
         level: late ? "high" : "med",
-        title: `${late ? "추가 이용 금액 기한 지남" : "추가 이용 금액 결제 대기"} — ${what}`,
-        meta: `${extraToText(x)} · ${dateLabel(extraDueYmd(x.sentAt))}까지 · 컨시어지 ${x.by} 청구${late ? " · 등록 카드로 결제한 뒤 해주세요 관리에서 닫기" : ""}`,
+        title: `${late ? "추가 이용 금액 기한 지남" : "추가 이용 금액 결제 대기"}: ${what}`,
+        meta: `${extraToText(x)}, ${dateLabel(extraDueYmd(x.sentAt))}까지, 컨시어지 ${x.by} 청구${late ? ", 등록 카드로 결제한 뒤 해주세요 관리에서 닫기" : ""}`,
         menu: "requests",
       });
     });
@@ -960,8 +960,8 @@ function DispatchConsole() {
       actions.push({
         id: `cancel-${r.id}`,
         level: "high",
-        title: `해주세요 취소 요청 — ${svcTitle(r.type)}`,
-        meta: `${r.cancelReq?.by || "요청자"} · ${r.scheduledDate || ""} ${r.scheduledTime || ""} · 해주세요 관리에서 승인 · 반려`,
+        title: `해주세요 취소 요청: ${svcTitle(r.type)}`,
+        meta: `${r.cancelReq?.by || "요청자"}, ${r.scheduledDate || ""} ${r.scheduledTime || ""}, 해주세요 관리에서 승인, 반려`,
         menu: "requests",
       })
     );
@@ -973,7 +973,7 @@ function DispatchConsole() {
         id: "refunds",
         level: "high",
         title: `환불 대기 ${refunds.length}건`,
-        meta: `${refunds.map((p) => `${p.orderName || "해주세요"} ${Number(p.refund.amount || 0).toLocaleString("ko-KR")}원`).join(" · ")} — 해주세요 관리`,
+        meta: `${refunds.map((p) => `${p.orderName || "해주세요"} ${Number(p.refund.amount || 0).toLocaleString("ko-KR")}원`).join(", ")}: 해주세요 관리`,
         menu: "requests",
       });
   }
@@ -988,16 +988,16 @@ function DispatchConsole() {
         level: m.kind === "sosMistake" && state.demo.sos && (!m.sosAt || m.sosAt === state.demo.sosAt) ? "critical" : "high",
         title:
           m.kind === "sosMistake"
-            ? `SOS 잘못 누름${state.demo.sos && (!m.sosAt || m.sosAt === state.demo.sosAt) ? "" : " (끝난 SOS)"} — ${m.from}`
+            ? `SOS 잘못 누름${state.demo.sos && (!m.sosAt || m.sosAt === state.demo.sosAt) ? "" : " (끝난 SOS)"}: ${m.from}`
             : m.kind === REPORT_KIND
-              ? `신고 — ${m.from}`
+              ? `신고: ${m.from}`
               : m.kind === "payAsk"
-                ? `결제 안내 요청 — ${m.from}` // 결제 키가 없는 배포의 결제 화면에서 (pages/pay.jsx · 2026-12-09)
-                : `관제 연락 — ${m.from}`,
+                ? `결제 안내 요청: ${m.from}` // 결제 키가 없는 배포의 결제 화면에서 (pages/pay.jsx · 2026-12-09)
+                : `관제 연락: ${m.from}`,
         // 가족 구성원 빼기 요청 · 신고의 차단 요청은 계정 · 권한에서 처리한다 (정지 — '다시 사용'으로 되돌린다 · 2026-10-18 · 2026-12-01)
-        meta: `${m.text}${m.kind === "member" ? " — 계정·권한에서 사용 정지 (다시 사용으로 되돌림)" : ""}${m.kind === REPORT_KIND ? " — 커뮤니케이션에서 내용을 듣고, 필요하면 계정·권한에서 사용 정지" : ""} · ${new Date(m.at).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false })}`,
+        meta: `${m.text}${m.kind === "member" ? ", 계정·권한에서 사용 정지 (다시 사용으로 되돌림)" : ""}${m.kind === REPORT_KIND ? ", 커뮤니케이션에서 내용을 듣고, 필요하면 계정·권한에서 사용 정지" : ""}, ${new Date(m.at).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false })}`,
         act: "확인",
-        ticker: ["관제", `관제 연락 확인 — ${m.from}: ${m.text}`, "#8FA9CC"],
+        ticker: ["관제", `관제 연락 확인: ${m.from}: ${m.text}`, "#8FA9CC"],
         onAct: () => dispatch({ type: "ackOpsMessage", id: m.id, by: "관제" }),
       })
     );
@@ -1007,7 +1007,7 @@ function DispatchConsole() {
       id: "members-pending",
       level: "high",
       title: `가입 승인 대기 ${pendingMembers}명`,
-      meta: "이용자 · 현장 · 영업 · 관제 가입 신청 — 계정·권한에서 승인하거나 거절",
+      meta: "이용자, 현장, 영업, 관제 가입 신청, 계정·권한에서 승인하거나 거절",
       menu: "accounts",
     });
   // 담당 컨시어지 지정 전 (2026-11-12) — 담당은 관제가 지정한다 (자동으로 정하지 않는다). 지정 전에는 컨시어지가 이 가족을 볼 수 없고
@@ -1018,8 +1018,8 @@ function DispatchConsole() {
       level: "high",
       title: "담당 컨시어지 지정 전",
       meta: pp.concierges.length
-        ? "어르신 관리 › 담당 컨시어지 변경에서 지정 — 지정해야 그 컨시어지 화면에 이 가족이 보이고 새 해주세요가 담당에게 갑니다"
-        : "이 센터에 승인된 컨시어지가 없습니다 — 계정·권한에서 컨시어지 가입을 승인한 뒤 어르신 관리에서 지정",
+        ? "어르신 관리 › 담당 컨시어지 변경에서 지정. 지정해야 그 컨시어지 화면에 이 가족이 보이고 새 해주세요가 담당에게 갑니다"
+        : "이 센터에 승인된 컨시어지가 없습니다. 계정·권한에서 컨시어지 가입을 승인한 뒤 어르신 관리에서 지정",
       menu: pp.concierges.length ? "elder" : "accounts",
     });
   // 다른 가족 — 지금 보고 있지 않은 가족의 승인 대기 · 가입 승인 · 담당 미지정 (가족 관리에서 그 가족을 연다)
@@ -1030,7 +1030,7 @@ function DispatchConsole() {
         id: "families-wait",
         level: "high",
         title: `다른 가족 승인 대기 ${waiting.reduce((n, f) => n + f.opsTodo, 0)}건`,
-        meta: `${waiting.map((f) => `${f.title} ${f.opsTodo}건`).join(" · ")} — 가족 관리에서 그 가족을 열어 처리`,
+        meta: `${waiting.map((f) => `${f.title} ${f.opsTodo}건`).join(", ")}: 가족 관리에서 그 가족을 열어 처리`,
         menu: "families",
       });
     const noStaff = otherFamilies.filter((f) => !f.pri && (f.elders.length || f.guardians.length));
@@ -1039,7 +1039,7 @@ function DispatchConsole() {
         id: "families-staff",
         level: "med",
         title: `다른 가족 담당 컨시어지 지정 전 ${noStaff.length}곳`,
-        meta: `${noStaff.map((f) => f.title).join(" · ")} — 가족 관리에서 그 가족을 열고 어르신 관리에서 지정`,
+        meta: `${noStaff.map((f) => f.title).join(", ")}: 가족 관리에서 그 가족을 열고 어르신 관리에서 지정`,
         menu: "families",
       });
   }
@@ -1050,7 +1050,7 @@ function DispatchConsole() {
       id: "plan-unset",
       level: "med",
       title: "요금제 지정 전",
-      meta: "가입 상담에서 정한 요금제(안심 기본 · 전담 케어)를 어르신 관리에서 지정 — 보호자 멤버십 · 어르신 마이에 보입니다",
+      meta: "가입 상담에서 정한 요금제(안심 기본, 전담 케어)를 어르신 관리에서 지정. 보호자 멤버십·어르신 마이에 보입니다",
       menu: "elder",
     });
   // 상담 신청 — 서비스 소개에서 들어온 새 접수 (2026-11-06)
@@ -1059,7 +1059,7 @@ function DispatchConsole() {
       id: "consults-new",
       level: "high",
       title: `상담 신청 새 접수 ${newConsults}건`,
-      meta: "서비스 소개의 가입 상담 신청 — 상담 신청 메뉴에서 연락하고 처리 상태를 바꿉니다",
+      meta: "서비스 소개의 가입 상담 신청: 상담 신청 메뉴에서 연락하고 처리 상태를 바꿉니다",
       menu: "consults",
     });
   const LEVEL_ORDER = { critical: 0, high: 1, med: 2 };
@@ -1069,7 +1069,7 @@ function DispatchConsole() {
   const status = sosOpen.length > 0 || sos
     ? { label: `SOS 대응 중 ${Math.max(sosOpen.length, 1)}건`, cls: "animate-sosPulse bg-danger text-white" }
     : actions.length > 0
-    ? { label: `주의 · 처리 대기 ${actions.length}건`, cls: "border border-amber/30 bg-[#FFF7E8] text-amber" }
+    ? { label: `주의, 처리 대기 ${actions.length}건`, cls: "border border-amber/30 bg-[#FFF7E8] text-amber" }
     : { label: "정상 운영", cls: "bg-[rgba(30,122,90,.12)] text-green" };
 
   const jumpTo = (a) => {
@@ -1142,7 +1142,7 @@ function DispatchConsole() {
   const mapPanel = (
     <>
           {/* ── 관제 맵 (09 §4) ── */}
-          <section className="card-navy mt-[18px] rounded-[14px] p-[18px]" style={{ background: NAVY }}>
+          <section className="mt-[18px] rounded-[14px] p-[18px]" style={{ background: NAVY }}>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-3">
                 <h2 className="text-[15px] font-bold text-white">관제 맵</h2>
@@ -1163,7 +1163,7 @@ function DispatchConsole() {
                     list="map-search-names"
                     value={mapQuery}
                     onChange={(e) => setMapQuery(e.target.value)}
-                    placeholder="어르신 · 컨시어지 이름"
+                    placeholder="어르신·컨시어지 이름"
                     className="w-[168px] rounded-lg border border-white/20 bg-white/10 px-2.5 py-1.5 text-[12px] font-medium text-white outline-none placeholder:text-white/40 focus:border-gold"
                   />
                   <datalist id="map-search-names">
@@ -1218,14 +1218,14 @@ function DispatchConsole() {
   return (
     <>
       <Head>
-        <title>배치 관제 센터 — K-CARE</title>
+        <title>배치 관제 센터 | K-CARE</title>
       </Head>
       <div className="console-bg min-h-screen text-ink lg:flex">
         {/* 전고 사이드바 — 경영 콘솔과 동일 구조 (관제 업무 메뉴) */}
         <aside className="sticky top-0 hidden h-screen w-[212px] shrink-0 flex-col lg:flex" style={{ background: NAVY }}>
           <div className="px-5 pt-6">
             <Logo height={30} tone="onDark" beta />
-            <div className="mt-1 text-[11px] font-bold tracking-[.14em] text-white/40">관제 콘솔 · 현장 관리</div>
+            <div className="mt-1 text-[12px] font-bold text-white/55">관제 콘솔</div>
           </div>
           {/* nav 가 이 화면에 둘이라 이름을 붙여 구분한다 (axe: landmark-unique) */}
           <nav aria-label="관제 메뉴" className="mt-5 min-h-0 flex-1 space-y-0.5 overflow-y-auto px-3 pb-4">
@@ -1235,11 +1235,11 @@ function DispatchConsole() {
                 <button
                   key={k}
                   onClick={() => openMenu(k)}
-                  className="btn-press flex w-full items-center gap-2.5 rounded-[10px] border-l-[3px] px-3 py-2.5 text-left text-[13px] font-bold"
+                  className="btn-press flex w-full items-center gap-2.5 rounded-[10px] px-3 py-2.5 text-left text-[13px] font-bold"
                   style={
                     menu === k
-                      ? { background: "rgba(255,255,255,.1)", color: "#FFFFFF", borderColor: "#B08D57" }
-                      : { color: "rgba(255,255,255,.55)", borderColor: "transparent" }
+                      ? { background: "rgba(255,255,255,.14)", color: "#FFFFFF" }
+                      : { color: "rgba(255,255,255,.62)" }
                   }
                 >
                   <Icon name={icon} size={16} />
@@ -1253,7 +1253,7 @@ function DispatchConsole() {
             })}
           </nav>
           <div className="border-t border-white/10 px-5 py-4">
-            <p className="text-[10px] leading-[1.6] text-white/35">현장 관제 — 배차 · 해제 실행은 관제사 승인 (L4)</p>
+            <p className="text-[10px] leading-[1.6] text-white/35">배차와 해제는 관제사가 승인합니다</p>
             <Link href="/demo" className="btn-press mt-2.5 block rounded-[10px] border border-white/20 py-2 text-center text-[12px] font-bold text-white/80">데모 홈</Link>
           </div>
         </aside>
@@ -1273,9 +1273,6 @@ function DispatchConsole() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <div className="flex items-center gap-3">
-                <span className="text-[12px] font-bold tracking-[.16em] text-muted">
-                  역할 04 / 배치 관제 센터
-                </span>
                 <ModeLink className="tap text-[12px] font-bold underline-offset-2 hover:underline" />
               </div>
               <div className="mt-0.5 flex flex-wrap items-center gap-2.5">
@@ -1292,11 +1289,8 @@ function DispatchConsole() {
                 <span>
                   {now.toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric", weekday: "short" })}
                 </span>
-                <span className="h-[3px] w-[3px] rounded-full bg-navy/30" />
                 <span className="font-num text-[17px] font-bold text-navy">{now.toTimeString().slice(0, 8)}</span>
                 <span className="text-[12px] font-semibold">KST</span>
-                <span className="ml-1 h-[6px] w-[6px] animate-livePing rounded-full bg-green" />
-                <span className="text-[12px] font-bold text-green">LIVE</span>
               </div>
               {/* 지금 보는 가족 — 관제 화면 전체가 이 가족의 기록이다. 눌러서 다른 가족으로 (2026-11-12) */}
               <FamilySwitch className="mt-2 max-w-[440px]" onManage={() => setMenu("families")} />
@@ -1348,7 +1342,7 @@ function DispatchConsole() {
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="검색 — 어르신 · 보호자 · 컨시어지 · 병원"
+              placeholder="검색: 어르신·보호자·컨시어지·병원"
               className="card-glass w-full rounded-xl px-4 py-2.5 text-[15px] font-medium text-navy outline-none placeholder:text-muted/60 focus:ring-1 focus:ring-gold"
             />
             {searchResults.length > 0 && (
@@ -1405,8 +1399,8 @@ function DispatchConsole() {
           )}
           <Confirm
             open={!!sendAsk}
-            title={`${sendAsk?.title || ""} — 보낼까요?`}
-            body={sendAsk ? `${sendAsk.log}. 예시 템플릿이라 실제 문자 · 푸시는 나가지 않고 발송 기록만 남습니다.` : ""}
+            title={`${sendAsk?.title || ""}: 보낼까요?`}
+            body={sendAsk ? `${sendAsk.log}. 예시 템플릿이라 실제 문자·푸시는 나가지 않고 발송 기록만 남습니다.` : ""}
             confirmLabel="발송"
             onCancel={() => setSendAsk(null)}
             onConfirm={() => {
@@ -1420,7 +1414,7 @@ function DispatchConsole() {
           <Confirm
             open={sosAsk}
             title={`${sosTarget || "컨시어지"} 컨시어지를 현장에 급파합니다`}
-            body={`${ELDER.name} 어르신 자택(${ELDER.district})${sosCand?.distKm != null ? `까지 ${sosCand.distKm}km · 예상 ${sosCand.etaMin}분` : ""} · 1인 출동. 컨시어지 앱에 급파 지시가 가고, 지시 시각이 SOS 사건에 기록됩니다.${sosCand?.where ? ` 지금: ${sosCand.where}` : ""}`}
+            body={`${ELDER.name} 어르신 자택(${ELDER.district})${sosCand?.distKm != null ? `까지 ${sosCand.distKm}km, 예상 ${sosCand.etaMin}분` : ""}, 1인 출동. 컨시어지 앱에 급파 지시가 가고, 지시 시각이 SOS 사건에 기록됩니다.${sosCand?.where ? ` 지금: ${sosCand.where}` : ""}`}
             confirmLabel="급파 지시"
             tone="danger"
             onCancel={() => setSosAsk(false)}
@@ -1432,24 +1426,24 @@ function DispatchConsole() {
               id="sos-banner"
               className="mt-[18px] flex flex-wrap items-center gap-[18px] rounded-[14px] bg-danger px-5 py-4 text-white animate-sosPulse"
             >
-              <span className="rounded-lg bg-white/[.18] px-2.5 py-1.5 text-[12px] font-bold tracking-[.14em]">
+              <span className="rounded-lg bg-white/[.18] px-2.5 py-1.5 text-[12px] font-bold">
                 SOS
               </span>
               <div className="min-w-[240px] flex-1">
                 <div className="text-[17px] font-bold">
-                  어르신 SOS 버튼 발신 · {elderWho(" ")} ·{" "}
+                  어르신 SOS 버튼 발신, {elderWho(" ")},{" "}
                   {/* 테스트 가구는 가입 상담 주소 — 예시 '강남구 대치동'이 실제 주소와 어긋났다 (2026-10-02 QA) */}
-                  {liveOn ? liveCustomer(ELDER.name, state.onboarding, state.health).address : "강남구 대치동"} — {liveOn ? `담당 컨시어지 ${sosTarget || "아직 없음 — 계정·권한에서 승인"}` : `최근접 컨시어지 ${LIVE_CONCIERGE} (1.2km)`}
+                  {liveOn ? liveCustomer(ELDER.name, state.onboarding, state.health).address : "강남구 대치동"}, {liveOn ? `담당 컨시어지 ${sosTarget || "아직 없음: 계정·권한에서 승인"}` : `최근접 컨시어지 ${LIVE_CONCIERGE} (1.2km)`}
                 </div>
                 {/* 같은 사건이 SOS 센터에도 있다 — 여기는 급파·119 즉시 조치, 13단계 절차·종료는 센터에서 */}
                 <div className="mt-0.5 font-num text-[12px] opacity-[.88]">
                   {(() => {
                     const inc = sosOpen.find((i) => i.customer === ELDER.name);
-                    return inc ? `사건 ${inc.id} 에 병합 · 대응 절차·종료는 SOS 긴급대응 센터` : "사건 등록 중";
+                    return inc ? `사건 ${inc.id} 에 병합, 대응 절차·종료는 SOS 긴급대응 센터` : "사건 등록 중";
                   })()}
                 </div>
                 <div className="mt-0.5 font-num text-[13px] opacity-[.88]">
-                  경과 {elapsed} · 목표 응답 60초 이내 · {sos119 ? "119 연계 완료" : "119 연계 대기"}
+                  경과 {elapsed}, 목표 응답 60초 이내, {sos119 ? "119 연계 완료" : "119 연계 대기"}
                 </div>
                 <div className="mt-2 h-[6px] w-full max-w-[300px] overflow-hidden rounded-full bg-white/25">
                   <span
@@ -1483,11 +1477,11 @@ function DispatchConsole() {
                 >
                   {sosDispatched
                     ? sosAcceptedAt
-                      ? `${state.ops.sosAcceptedBy || sosTarget} 수락 ${new Date(sosAcceptedAt).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false })} · 이동 중`
-                      : `급파 중 · ${state.ops.sosDispatchedTo || sosTarget} 수락 대기`
+                      ? `${state.ops.sosAcceptedBy || sosTarget} 수락 ${new Date(sosAcceptedAt).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false })}, 이동 중`
+                      : `급파 중, ${state.ops.sosDispatchedTo || sosTarget} 수락 대기`
                     : sosTarget
-                    ? "급파 지시 (주간 · 가용)"
-                    : "급파할 컨시어지 없음 — 계정·권한"}
+                    ? "급파 지시 (주간·가용)"
+                    : "급파할 컨시어지 없음. 계정·권한"}
                 </button>
                 <button
                   onClick={recordSos119}
@@ -1503,10 +1497,10 @@ function DispatchConsole() {
                     setSosFocus(sosOpen.find((i) => i.customer === ELDER.name)?.id || null);
                     setMenu("sos");
                   }}
-                  title="대응 절차 · 사건 종료(결과 · 사유)는 SOS 센터에서 합니다. 종료하면 어르신 · 가족 앱 알림도 함께 꺼집니다."
+                  title="대응 절차, 사건 종료(결과·사유)는 SOS 센터에서 합니다. 종료하면 어르신·가족 앱 알림도 함께 꺼집니다."
                   className="btn-press rounded-xl border border-white/70 px-4 py-2.5 text-[15px] font-bold"
                 >
-                  SOS 센터에서 대응 · 종료
+                  SOS 센터에서 대응, 종료
                 </button>
                 {/* 워치 통화는 워치가 연결된 데모에서만 — 테스트 가구 · 센터 공간에는 워치가 없다 (2026-10-19 점검 L-05) */}
                 {!opsUser?.household && (
@@ -1514,7 +1508,7 @@ function DispatchConsole() {
                     onClick={() => {
                       if (watchCalled) return;
                       setWatchCalled(true);
-                      push("대응", `${ELDER.name} 워치 자동 통화 시도 — 응답 대기 (데모)`, "#FF8A80");
+                      push("대응", `${ELDER.name} 워치 자동 통화 시도: 응답 대기 (데모)`, "#FF8A80");
                     }}
                     disabled={watchCalled}
                     className="btn-press rounded-xl border border-white/40 px-4 py-2.5 text-[15px] font-medium disabled:opacity-70"
@@ -1527,7 +1521,7 @@ function DispatchConsole() {
                   onClick={() => {
                     if (guardianPinged) return;
                     setGuardianPinged(true);
-                    push("대응", `보호자 ${LIVE_GUARDIAN}에게 연락함 — 관제 기록`, "#8FA9CC");
+                    push("대응", `보호자 ${LIVE_GUARDIAN}에게 연락함. 관제 기록`, "#8FA9CC");
                   }}
                   disabled={guardianPinged}
                   className="btn-press rounded-xl border border-white/40 px-4 py-2.5 text-[15px] font-medium disabled:opacity-70"
@@ -1541,7 +1535,7 @@ function DispatchConsole() {
                     onClick={() => {
                       if (nightCalled) return;
                       setNightCalled(true);
-                      push("대응", "야간 출동(외주) 파트너 호출 — 옵션 가입 가구", "#F0D9A8");
+                      push("대응", "야간 출동(외주) 파트너 호출: 옵션 가입 가구", "#F0D9A8");
                     }}
                     disabled={nightCalled}
                     className="btn-press rounded-xl border border-white/40 px-4 py-2.5 text-[15px] font-medium disabled:opacity-70"
@@ -1552,9 +1546,9 @@ function DispatchConsole() {
               </div>
               {/* REQ-04 — 서비스 경계 고지 (회의 확정) */}
               <div className="w-full border-t border-white/25 pt-2 text-[12px] opacity-80">
-                기본 상품 보증 범위: 긴급신호 접수 + 119 연계까지 · 현장 도착 SLA 아님 ·{" "}
+                기본 상품 보증 범위: 긴급신호 접수 + 119 연계까지, 현장 도착 시간을 약속하지 않습니다.{" "}
                 {nightOption
-                  ? "이 가구는 야간 출동(외주) 옵션 가입 — 파트너 호출 가능"
+                  ? "이 가구는 야간 출동(외주) 옵션 가입, 파트너 호출 가능"
                   : "이 가구는 야간 출동(외주) 옵션 미가입"}
               </div>
             </section>
@@ -1589,7 +1583,7 @@ function DispatchConsole() {
               // 도와줘요 · 해주세요 취소 요청 · 환불 대기도 관제가 직접 할 일이라 펼친다 (2026-10-05)
               // 상담 신청 새 접수도 펼친다 — 접혀 있으면 손님이 남긴 연락처를 아무도 못 본다 (2026-11-06 랜딩 요청 5-4)
               opsOpen={actions.some((a) => a.level === "critical" || /^(elder-|help-|cancel-|refunds|members-|consults-|plan-|staff-|families-)/.test(a.id)) || pendingEvents > 0 || freshCancels > 0}
-              opsNote={[pendingEvents > 0 && `일정 승인 대기 ${pendingEvents}건`, freshCancels > 0 && `일정 취소 ${freshCancels}건 — 배차 정리`].filter(Boolean).join(" · ") || null}
+              opsNote={[pendingEvents > 0 && `일정 승인 대기 ${pendingEvents}건`, freshCancels > 0 && `일정 취소 ${freshCancels}건: 배차 정리`].filter(Boolean).join(", ") || null}
               opsSlot={<>
           {/* ── 방문 업무흐름 8단계 — 일정 수립 알람이 여기로 온다 (2026-08-13 미팅) ── */}
           <section className="mt-[18px]">
@@ -1607,12 +1601,12 @@ function DispatchConsole() {
           {/* ── 액션 큐 — 지금 처리할 일. 우선순위순, 클릭 즉시 해당 화면 (고도화) ── */}
           <section className="card-glass mt-[18px] rounded-[14px] px-5 py-4">
             <div className="flex items-baseline justify-between">
-              <h2 className="text-[15px] font-bold tracking-[.02em] text-navy">지금 처리할 일</h2>
-              <span className="font-num text-[12px] text-muted">{actions.length}건 · 우선순위순</span>
+              <h2 className="text-[15px] font-bold text-navy">지금 처리할 일</h2>
+              <span className="font-num text-[12px] text-muted">{actions.length}건, 우선순위순</span>
             </div>
             {actions.length === 0 ? (
               <div className="mt-3 rounded-xl bg-[rgba(30,122,90,.08)] px-4 py-3 text-[13px] font-medium text-green">
-                처리 대기 없음 — 정상 운영 중입니다.
+                처리 대기 없음: 정상 운영 중입니다.
               </div>
             ) : (
               <div className="mt-3 space-y-2">
@@ -1648,7 +1642,7 @@ function DispatchConsole() {
                         onClick={() => jumpTo(a)}
                         className="btn-press shrink-0 rounded-[10px] border border-navy/20 px-3.5 py-2 text-[13px] font-bold text-navy"
                       >
-                        {a.view || "보기 →"}
+                        {a.view || "보기"}
                       </button>
                     )}
                   </div>
@@ -1661,15 +1655,15 @@ function DispatchConsole() {
               관제 센터 공간에는 보이지 않는다 (2026-10-06 누수 점검: 실제 요청 사이에 예시 배정안 · 예시 일정이 섞였다) */}
           {centerNow() ? (
             <p className="mt-[18px] rounded-[14px] bg-navy/[.04] px-5 py-3 text-[12.5px] leading-[1.7] text-muted">
-              배차 그리드 · AI 배정 · 아침 브리핑 · 페어 편성은 인력 명부가 들어오면 켜집니다 — 지금 {LIVE_TAG}에는 운영 설계 예시를 보이지 않습니다.
+              배차 그리드, AI 배정, 아침 브리핑, 페어 편성은 인력 명부가 들어오면 켜집니다. 지금 {LIVE_TAG}에는 운영 설계 예시를 보이지 않습니다.
             </p>
           ) : (
           <>
           {/* ── 역할 간 핸드오프 정체 — 사고는 사람과 사람 사이에서 난다 (단계 클릭 → 멈춘 건) ── */}
           <section className="card-glass mt-[18px] rounded-[14px] px-5 py-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="text-[15px] font-bold tracking-[.02em] text-navy">역할 간 핸드오프 정체</h2>
-              <span className="text-[12px] text-muted">보호자 → 관제 → 컨시어지 → 관제 → 보호자 · 단계를 클릭하면 멈춘 건이 열립니다</span>
+              <h2 className="text-[15px] font-bold text-navy">역할 간 핸드오프 정체</h2>
+              <span className="text-[12px] text-muted">보호자 → 관제 → 컨시어지 → 관제 → 보호자, 단계를 클릭하면 멈춘 건이 열립니다</span>
             </div>
             <div className="mt-3 grid gap-2" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(180px, 100%), 1fr))" }}>
               {HANDOFF_CHAIN.map((h, i) => {
@@ -1712,7 +1706,7 @@ function DispatchConsole() {
                   <div className="flex flex-wrap items-baseline gap-2">
                     <span className="text-[14px] font-bold text-navy">{cur.stage}</span>
                     <span className="font-num text-[12px] font-bold text-danger">정체 {cur.stuckN}건</span>
-                    <span className="text-[12px] text-muted">— {cur.note}</span>
+                    <span className="text-[12px] text-muted">{cur.note}</span>
                   </div>
                   <div className="mt-2.5 space-y-2">
                     {rows.map((r) => (
@@ -1724,12 +1718,12 @@ function DispatchConsole() {
                         </div>
                         <div className="mt-1 text-[12px] leading-[1.55] text-muted">{r.signal}</div>
                         <div className="mt-1.5 flex flex-wrap items-center gap-2">
-                          <span className="min-w-0 flex-1 text-[12px] font-bold leading-[1.55] text-ink">조치 — {r.act}</span>
+                          <span className="min-w-0 flex-1 text-[12px] font-bold leading-[1.55] text-ink">조치: {r.act}</span>
                           <button
                             onClick={() => {
                               if (hoDone[r.code]) return;
                               setHoDone((v) => ({ ...v, [r.code]: true }));
-                              push("대응", `핸드오프 정체 처리 — ${r.code} · ${r.act}`, "#8FA9CC");
+                              push("대응", `핸드오프 정체 처리: ${r.code}, ${r.act}`, "#8FA9CC");
                             }}
                             disabled={!!hoDone[r.code]}
                             className="btn-press shrink-0 rounded-[10px] border border-navy/20 px-3 py-1.5 text-[12px] font-bold text-navy disabled:opacity-50"
@@ -1745,7 +1739,7 @@ function DispatchConsole() {
               );
             })()}
             <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-              사고는 사람과 사람 사이에서 납니다 — 각 단계의 SLA를 넘긴 건만 여기 모입니다. 처리는 감사 로그에 기록됩니다.
+              사고는 사람과 사람 사이에서 납니다. 각 단계의 SLA를 넘긴 건만 여기 모입니다. 처리는 감사 로그에 기록됩니다.
             </p>
           </section>
 
@@ -1753,7 +1747,7 @@ function DispatchConsole() {
           {/* ── AI 아침 브리핑 — 능동형: 묻기 전에 먼저 요약한다 (읽음도 감사 로그) ── */}
           <section className="card-glass mt-[18px] rounded-[14px] px-5 py-4">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="rounded-md bg-gold px-1.5 py-0.5 text-[11px] font-bold tracking-[.1em] text-navy">AI</span>
+              <span className="rounded-md bg-gold px-1.5 py-0.5 text-[11px] font-bold text-navy">AI</span>
               <h2 className="text-[15px] font-bold text-navy">아침 브리핑</h2>
               <span className="font-num text-[12px] text-muted">{MORNING_BRIEF.date}</span>
               <button
@@ -1783,21 +1777,20 @@ function DispatchConsole() {
           {assign === "pending" ? (
             <section
               id="ai-assign"
-              className="card-navy mt-[18px] rounded-[14px] px-5 py-[18px] text-white"
+              className="mt-[18px] rounded-[14px] px-5 py-[18px] text-white"
               style={{
                 background: NAVY,
-                backgroundImage: "linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,0))",
               }}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="rounded-md bg-gold px-2 py-1 text-[11px] font-bold tracking-[.14em] text-navy">
-                    AI 자율 배차 · L4
+                  <span className="rounded-md bg-gold px-2 py-1 text-[11px] font-bold text-navy">
+                    AI 배차안
                   </span>
                   <HelpTip term="L4" light />
                   <span className="text-[16px] font-bold">신규 요청 3건의 배정안이 준비되었습니다</span>
                 </div>
-                <span className="text-[12px] text-white/60">승인 없이는 실행되지 않습니다 · 8.5 자율성 등급</span>
+                <span className="text-[12px] text-white/60">승인해야 실행됩니다</span>
               </div>
               <div className="mt-4 grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))" }}>
                 {/* why(근거) 없는 배정안은 렌더 금지 — 블랙박스 금지 (규제 요건) */}
@@ -1805,10 +1798,6 @@ function DispatchConsole() {
                   <div
                     key={a.client}
                     className="rounded-xl bg-white/[.05] p-3.5"
-                    style={{
-                      boxShadow:
-                        "inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 0 1px rgba(255,255,255,.06), 0 10px 22px -18px rgba(0,0,0,.6)",
-                    }}
                   >
                     <div className="flex items-baseline justify-between">
                       <span className="text-[13px] font-bold">{a.client}</span>
@@ -1827,9 +1816,9 @@ function DispatchConsole() {
                 <button
                   onClick={() => {
                     dispatch({ type: "opsPatch", patch: { assign: "done" } });
-                    push("배차", "AI 배정안 3건 일괄 승인 · 평균 적합도 94%", "#B08D57");
+                    push("배차", "AI 배정안 3건 일괄 승인, 평균 적합도 94%", "#B08D57");
                   }}
-                  className="btn-press btn-dark rounded-xl bg-gold px-4 py-2.5 text-[15px] font-bold text-navy"
+                  className="btn-press rounded-xl bg-gold px-4 py-2.5 text-[15px] font-bold text-navy"
                 >
                   3건 일괄 승인
                 </button>
@@ -1845,12 +1834,12 @@ function DispatchConsole() {
           ) : (
             <section
               className="mt-[18px] flex flex-wrap items-center justify-between gap-2 rounded-[14px] border px-5 py-3.5"
-              style={{ borderColor: "rgba(30,122,90,.28)", background: "linear-gradient(180deg, #F1FAF6, #E6F4EE)" }}
+              style={{ borderColor: "rgba(30,122,90,.28)", background: "#ECF7F2" }}
             >
               <div>
                 <span className="text-[12px] font-bold text-green">배정 승인 완료</span>
                 <div className="mt-0.5 text-[15px] text-[#2B4A3E]">
-                  3건이 각 컨시어지 앱으로 전송되었습니다 · 평균 적합도 94% · 수동 개입 0건
+                  3건이 각 컨시어지 앱으로 전송되었습니다. 평균 적합도 94%, 수동 개입 0건
                 </div>
               </div>
               <span className="text-[12px] text-[#4A6B5E]">승인 이력은 감사 로그에 기록됩니다</span>
@@ -1861,8 +1850,8 @@ function DispatchConsole() {
           <div id="disp-tabs" className="mt-[18px] flex flex-wrap gap-2">
             {[
               ["live", "실시간 운영"],
-              ["pair", "페어 편성 · 예외"],
-              ["plan", "계획 · 인력"],
+              ["pair", "페어 편성, 예외"],
+              ["plan", "계획·인력"],
             ].map(([k, label]) => (
               <button
                 key={k}
@@ -1883,7 +1872,7 @@ function DispatchConsole() {
           {tab === "live" && (
             <div className="mt-4 grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(360px, 100%), 1fr))" }}>
               <Panel className="min-w-0">
-                <PanelHead title="배차 그리드" right={<span className="font-num text-[12px]">08:00 — 20:00 KST</span>} />
+                <PanelHead title="배차 그리드" right={<span className="font-num text-[12px]">08:00, 20:00 KST</span>} />
                 {/* 시간축 — 모바일에선 그리드 전체 가로 스크롤 */}
                 <div className="mt-3 overflow-x-auto">
                   <div className="min-w-[600px]">
@@ -1983,7 +1972,7 @@ function DispatchConsole() {
                   한다. 규칙이 코드(lib/dispatch-policy.js)에만 있고 화면에 없으면
                   "왜 이건 1인인가"를 매번 물어보게 된다. 사유를 함께 적는 이유다. */}
               <Panel>
-                <PanelHead title="배차 규칙" right="위험도 기준 · 2026-08-13 개편" />
+                <PanelHead title="배차 규칙" right="위험도 기준, 2026-08-13 개편" />
                 <div className="mt-3 grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))" }}>
                   <div className="rounded-xl border border-navy/10 bg-white/60 p-3.5">
                     <div className="text-[13px] font-bold text-navy">
@@ -1993,7 +1982,7 @@ function DispatchConsole() {
                       {CREW_RULES.two.map((r) => (
                         <li key={r.key} className="text-[12px] leading-[1.6]">
                           <b className="text-ink">{r.label}</b>
-                          <span className="text-muted"> — {r.why}</span>
+                          <span className="text-muted">, {r.why}</span>
                         </li>
                       ))}
                     </ul>
@@ -2006,7 +1995,7 @@ function DispatchConsole() {
                       {CREW_RULES.one.map((r) => (
                         <li key={r.key} className="text-[12px] leading-[1.6]">
                           <b className="text-ink">{r.label}</b>
-                          <span className="text-muted"> — {r.why}</span>
+                          <span className="text-muted">, {r.why}</span>
                         </li>
                       ))}
                     </ul>
@@ -2020,15 +2009,15 @@ function DispatchConsole() {
 
               {/* 페어 편성 보드 (09 §8.2) */}
               <Panel>
-                <PanelHead title="오늘 페어 편성 보드" right="2인 지정 건은 짝이 비면 확정 불가 · 1인 건은 단독 확정" />
+                <PanelHead title="오늘 페어 편성 보드" right="2인 지정 건은 짝이 비면 확정 불가, 1인 건은 단독 확정" />
                 <div className="mt-3 overflow-x-auto">
                   <div className="min-w-[700px]">
-                    <div className="flex gap-2 border-b border-navy/10 pb-2 text-[11px] font-bold tracking-[.06em] text-muted">
+                    <div className="flex gap-2 border-b border-navy/10 pb-2 text-[11px] font-bold text-muted">
                       <span style={{ flex: ".5" }}>시각</span>
-                      <span style={{ flex: "1.5" }}>고객 · 업무</span>
+                      <span style={{ flex: "1.5" }}>고객·업무</span>
                       <span style={{ flex: ".8" }}>주 동행</span>
                       <span style={{ flex: ".8" }}>부 동행</span>
-                      <span style={{ flex: "1.6" }}>편성 근거 · 규칙 체크</span>
+                      <span style={{ flex: "1.6" }}>편성 근거, 규칙 체크</span>
                       <span style={{ flex: ".7" }}>상태</span>
                     </div>
                     {jobs.map((j) => (
@@ -2068,13 +2057,13 @@ function DispatchConsole() {
                 <section
                   className="rounded-[14px] border p-[18px]"
                   style={{
-                    background: "linear-gradient(180deg, #FDF2F0, #F9E8E5)",
+                    background: "#FBEDEA",
                     borderColor: "rgba(192,57,43,.24)",
                   }}
                 >
                   <div className="flex items-baseline justify-between">
-                    <span className="text-[11px] font-bold tracking-[.14em] text-[#8A1C1C]">
-                      짝 미매칭 · 예약 확정 보류
+                    <span className="text-[11px] font-bold text-[#8A1C1C]">
+                      짝 미매칭, 예약 확정 보류
                     </span>
                     <span className="font-num text-[12px] font-bold text-[#8A1C1C]">{UNMATCHED.time}</span>
                   </div>
@@ -2095,23 +2084,23 @@ function DispatchConsole() {
                     onClick={() => {
                       if (unmatchFixed) return; // 1회성
                       dispatch({ type: "opsPatch", patch: { unmatchFixed: true } });
-                      push("배차", "한복자 님 투석 동행 페어 편성 완료 · 서다인 재배치", "#8FA9CC");
+                      push("배차", "한복자 님 투석 동행 페어 편성 완료, 서다인 재배치", "#8FA9CC");
                     }}
-                    className="btn-press btn-dark mt-3 w-full rounded-xl px-4 py-3 text-[13px] font-bold text-white"
+                    className="btn-press mt-3 w-full rounded-xl px-4 py-3 text-[13px] font-bold text-white"
                     style={{ background: unmatchFixed ? "#5C5A54" : NAVY }}
                   >
-                    {unmatchFixed ? "서다인 재배치 승인 · 18:10 건 재편성 완료" : "송파 권역 서다인 재배치 승인"}
+                    {unmatchFixed ? "서다인 재배치 승인, 18:10 건 재편성 완료" : "송파 권역 서다인 재배치 승인"}
                   </button>
                   <p className="mt-2.5 text-[11px] leading-[1.6] text-[#7A241C]">
-                    이 건은 2인 지정(투석 동행)이라 짝을 못 찾았다고 1인으로 내리지 않습니다 —
-                    재배치 · 시니어 투입 · 일정 조정 중에서만 고릅니다. 1인이 원칙인 방문
-                    (정기 재방문 · 요양병원 · 부부 가구 · 병원동행(선생님 한 분) · 물품 전달)은 여기 오지
+                    이 건은 2인 지정(투석 동행)이라 짝을 못 찾았다고 1인으로 내리지 않습니다.
+                    재배치, 시니어 투입, 일정 조정 중에서만 고릅니다. 1인이 원칙인 방문
+                    (정기 재방문, 요양병원, 부부 가구, 병원동행(선생님 한 분), 물품 전달)은 여기 오지
                     않습니다.
                   </p>
                 </section>
 
                 {/* SLA 관제 (09 §8.4) — 네이비 · 글래스 바 */}
-                <section className="card-navy rounded-[14px] p-[18px]" style={{ background: NAVY }}>
+                <section className="rounded-[14px] p-[18px]" style={{ background: NAVY }}>
                   <div className="flex items-baseline justify-between">
                     <h2 className="text-[15px] font-bold text-white">
                       SLA 관제
@@ -2125,7 +2114,7 @@ function DispatchConsole() {
                         <div className="flex items-baseline justify-between gap-2 text-[13px]">
                           <span className="font-medium text-white">{s.k}</span>
                           <span className="shrink-0">
-                            <span className="text-[11px] text-white/45">목표 {s.target} · </span>
+                            <span className="text-[11px] text-white/45">목표 {s.target}, </span>
                             <span className="font-num font-bold" style={{ color: s.color === "#C0392B" ? "#FF8A80" : s.color === "#8A5D12" ? "#F0D9A8" : "#8FE3C0" }}>
                               {s.now}
                             </span>
@@ -2134,9 +2123,7 @@ function DispatchConsole() {
                         <div
                           className="mt-1.5 h-[6px] overflow-hidden rounded-full"
                           style={{
-                            background: "rgba(255,255,255,.07)",
-                            backdropFilter: "blur(6px)",
-                            boxShadow: "inset 0 1px 2px rgba(0,0,0,.28), inset 0 0 0 1px rgba(255,255,255,.14)",
+                            background: "rgba(255,255,255,.14)",
                           }}
                         >
                           <div
@@ -2144,9 +2131,6 @@ function DispatchConsole() {
                             style={{
                               width: `${s.w}%`,
                               background: s.color,
-                              boxShadow:
-                                "inset 0 1px 0 rgba(255,255,255,.6), inset 0 -1px 0 rgba(0,0,0,.16), inset 0 0 0 .5px rgba(255,255,255,.2)",
-                              maskImage: "linear-gradient(to right, rgba(0,0,0,.7), rgba(0,0,0,1))",
                             }}
                           />
                         </div>
@@ -2158,7 +2142,7 @@ function DispatchConsole() {
 
                 {/* 동선 체인 (09 §8.5) */}
                 <Panel>
-                  <PanelHead title="동선 체인 · 이동 여유" right="연속 배차 사이 실제 이동 시간" />
+                  <PanelHead title="동선 체인, 이동 여유" right="연속 배차 사이 실제 이동 시간" />
                   <div className="mt-3 space-y-4">
                     {ROUTE_CHAIN.map((r) => (
                       <div key={r.staff}>
@@ -2188,7 +2172,7 @@ function DispatchConsole() {
 
                 {/* 피로도 (09 §8.6) — 표시가 아니라 게이트 */}
                 <Panel>
-                  <PanelHead title="근무 시간 · 피로도 상한" right="일 10시간 · 주 52시간 상한" />
+                  <PanelHead title="근무 시간·피로도 상한" right="일 10시간, 주 52시간 상한" />
                   <div className="mt-3 space-y-3">
                     {FATIGUE.map((f) => (
                       <div key={f.name} className="flex items-center gap-3">
@@ -2210,7 +2194,7 @@ function DispatchConsole() {
                   </div>
                   <p className="mt-3 border-t border-navy/[.08] pt-2 text-[11px] leading-[1.7] text-muted">
                     이수민은 상한 임박으로 오늘 배차 후보에서 자동 제외됐고 {relMd(2)} 투석 건 AI 제안에서도
-                    빠졌습니다 — 피곤한 동행자가 어르신을 부축하는 것이 가장 흔한 사고 원인입니다.
+                    빠졌습니다. 피곤한 동행자가 어르신을 부축하는 것이 가장 흔한 사고 원인입니다.
                   </p>
                 </Panel>
 
@@ -2266,7 +2250,7 @@ function DispatchConsole() {
                       ))}
                     </div>
                   </div>
-                  <span className="text-[12px] text-muted">F5-6 · 주간 전망</span>
+                  <span className="text-[12px] text-muted">주간 전망</span>
                 </div>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {forecast.map((d) => (
@@ -2288,15 +2272,14 @@ function DispatchConsole() {
                   ))}
                 </div>
                 <p className="mt-2.5 text-[11px] leading-[1.6] text-muted">
-                  (예시) 특보 예보가 뜨면 — 배차 6건 중 3건에 일정 조정 권고를 선제 발송할 수 있습니다
-                  (F8-4)
+                  (예시) 특보 예보가 뜨면: 배차 6건 중 3건에 일정 조정 권고를 선제 발송할 수 있습니다
                 </p>
               </Panel>
 
               <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))" }}>
                 {/* 감점 내역 (09 §9.2) — 룰 엔진 L0 */}
                 <Panel>
-                  <PanelHead title="감점 내역 · 김순자 (78) 도착 구간" right="100점 감점식 · 룰 엔진(L0) · 커버리지 100%" />
+                  <PanelHead title="감점 내역, 김순자 (78) 도착 구간" right="100점 감점식, 룰 엔진(L0), 커버리지 100%" />
                   <div className="mt-3 space-y-2">
                     {SCORE_FACTORS.map((f) => (
                       <div key={f.name} className="flex items-center gap-2 text-[12px]">
@@ -2310,18 +2293,18 @@ function DispatchConsole() {
                     ))}
                     <div className="flex items-baseline justify-between border-t border-navy/[.18] pt-2">
                       <span className="text-[12px] font-bold text-navy">최종 점수</span>
-                      <span className="font-num text-[16px] font-bold text-danger">52 · 주의</span>
+                      <span className="font-num text-[16px] font-bold text-danger">52, 주의</span>
                     </div>
                   </div>
                   <p className="mt-2.5 text-[11px] leading-[1.7] text-muted">
-                    측정값이 없는 지표는 0점으로 세지 않고 계산에서 제외한 뒤 커버리지로 표기합니다 —
+                    측정값이 없는 지표는 0점으로 세지 않고 계산에서 제외한 뒤 커버리지로 표기합니다.
                     결측을 감점으로 위장하지 않습니다
                   </p>
                 </Panel>
 
                 {/* 오늘 배차 브리핑 (09 §9.3) */}
                 <Panel>
-                  <PanelHead title="오늘 배차 브리핑 · 외출 컨디션" right="출발지·도착지 2구간" />
+                  <PanelHead title="오늘 배차 브리핑, 외출 컨디션" right="출발지·도착지 2구간" />
                   <div className="mt-3 space-y-3">
                     {BRIEFINGS.map((b) => (
                       <div key={b.name} className="flex gap-3 border-t border-navy/[.06] pt-2.5 first:border-t-0 first:pt-0">
@@ -2346,7 +2329,7 @@ function DispatchConsole() {
                     onClick={() => {
                       if (briefed) return;
                       setBriefed(true);
-                      push("브리핑", "외출 컨디션 브리핑 3건 발송 · 가족·컨시어지 앱", "#8FA9CC");
+                      push("브리핑", "외출 컨디션 브리핑 3건 발송, 가족·컨시어지 앱", "#8FA9CC");
                     }}
                     className="btn-press mt-3 w-full rounded-xl border px-4 py-2.5 text-[13px] font-bold"
                     style={
@@ -2417,7 +2400,7 @@ function DispatchConsole() {
               <Panel className="min-w-0">
                 {/* 날씨는 아직 고정 예시값이다 — 10월에 '폭염 · 체감 36°'가 실제처럼 보이지 않게 표기한다 (2026-10-02 QA).
                     실제 값은 기상 데이터 연동 뒤에 들어온다. */}
-                <PanelHead title="현재 기상 — 강남지점 권역" right={`예시 날씨 · 실제 연동 전`} />
+                <PanelHead title="현재 기상: 강남지점 권역" right={`예시 날씨, 실제 연동 전`} />
                 {/* 특보 배너 — 빨강은 위험 신호 전용 원칙과 일치 */}
                 <div className="mt-3 rounded-xl border border-danger/25 bg-danger/[.07] px-4 py-3">
                   <div className="flex flex-wrap items-center gap-2">
@@ -2470,7 +2453,7 @@ function DispatchConsole() {
                 </div>
                 {/* 주간 스트립 — 대시보드 컨디션 예보와 동일 데이터 */}
                 <div className="mt-3 border-t border-navy/[.08] pt-2.5">
-                  <div className="mb-1.5 text-[11px] font-bold text-muted">주간 외출지수 — 예보 기반 배차 조절 (대시보드와 동일)</div>
+                  <div className="mb-1.5 text-[11px] font-bold text-muted">주간 외출지수: 예보 기반 배차 조절 (대시보드와 동일)</div>
                   <div className="grid grid-cols-7 gap-1">
                     {WEEK_FORECAST.map((f) => (
                       <div key={f.day} className="rounded-lg bg-navy/[.03] px-1 py-1.5 text-center">
@@ -2489,7 +2472,7 @@ function DispatchConsole() {
               </Panel>
 
               <Panel className="min-w-0">
-                <PanelHead title="날씨 지도" right="권역별 기온 · 미세먼지" />
+                <PanelHead title="날씨 지도" right="권역별 기온, 미세먼지" />
                 <div className="mt-3">
                   <WeatherMap />
                 </div>
@@ -2500,18 +2483,18 @@ function DispatchConsole() {
                       className="rounded-full btn-press px-3 py-2.5 text-[11px] font-bold"
                       style={{ color: WEATHER_TONE[w.tone], background: `${WEATHER_TONE[w.tone]}14` }}
                     >
-                      {w.name} {w.temp} · {w.pm}
+                      {w.name} {w.temp}, {w.pm}
                     </span>
                   ))}
                 </div>
                 <p className="mt-2.5 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.6] text-muted">
-                  나쁨 권역(강남 · 송파)의 오늘 동행은 병원 정문 하차 동선 · KF94 준비물이 자동 반영됩니다 —
+                  나쁨 권역(강남·송파)의 오늘 동행은 병원 정문 하차 동선, KF94 준비물이 자동 반영됩니다.
                   외출지수 감점 내역은 대시보드 컨디션 예보에서 확인.
                 </p>
               </Panel>
 
               <Panel className="min-w-0">
-                <PanelHead title="날씨 이슈 → 케어 연계" right="자동 실행 없음 · 관제사 판단 (L4)" />
+                <PanelHead title="날씨 이슈 → 케어 연계" right="관제사가 판단합니다" />
                 <div className="mt-3 space-y-2">
                   {WEATHER_ISSUES.map((w) => (
                     <div key={w.title} className="rounded-xl border border-navy/[.06] bg-white/60 px-3.5 py-2.5">
@@ -2531,14 +2514,14 @@ function DispatchConsole() {
                           onClick={() => setMenu("comms")}
                           className="btn-press mt-2 rounded-[10px] border border-navy/20 px-3 py-1.5 text-[12px] font-bold text-navy"
                         >
-                          {w.cta} →
+                          {w.cta}
                         </button>
                       )}
                     </div>
                   ))}
                 </div>
                 <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.6] text-muted">
-                  기상 데이터는 단일 출처 · 이슈는 배차 · 발송 · 준비물 판단의 재료입니다 — 발송은
+                  기상 데이터는 단일 출처, 이슈는 배차, 발송, 준비물 판단의 재료입니다. 발송은
                   발송 센터에서, 일정 조정은 관제사 승인으로만 실행됩니다.
                 </p>
               </Panel>
@@ -2552,9 +2535,9 @@ function DispatchConsole() {
           {menu === "comms" && (
             <div className="mt-4 grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(360px, 100%), 1fr))" }}>
               <Panel className="min-w-0">
-                <PanelHead title="발송 센터" right="보호자 · 어르신 · 컨시어지 일괄 커뮤니케이션" />
+                <PanelHead title="발송 센터" right="보호자, 어르신·컨시어지 일괄 커뮤니케이션" />
                 {/* 예시 템플릿 — 문자 · 푸시가 실제로 나가지 않고 기록만 남는다. 보내기 전에 한 번 묻는다 (2026-10-19 점검 OPS-07) */}
-                <p className="mt-1 text-[11.5px] leading-[1.6] text-muted">예시 템플릿입니다 — 실제 문자 · 푸시는 나가지 않고 발송 기록만 남습니다. 보내기 전에 대상 수를 한 번 더 확인합니다.</p>
+                <p className="mt-1 text-[11.5px] leading-[1.6] text-muted">예시 템플릿입니다. 실제 문자·푸시는 나가지 않고 발송 기록만 남습니다. 보내기 전에 대상 수를 한 번 더 확인합니다.</p>
                 <div className="mt-3 space-y-2">
                   {COMMS_TEMPLATES.map((t) => {
                     const tr = COMMS_TRACKING[t.id];
@@ -2599,8 +2582,7 @@ function DispatchConsole() {
                   })}
                 </div>
                 <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.6] text-muted">
-                  모든 발송은 감사 로그(티커)에 기록 · 미열람은 앱 → 문자 → 음성 콜 순 자동 에스컬레이션 ·
-                  어르신 안내는 음성 콜 우선 · 진단어 없이 생활어 사용
+                  모든 발송은 감사 로그(티커)에 기록, 읽지 않으면 앱, 문자, 음성 콜 순으로 자동으로 다시 보냅니다. 어르신 안내는 음성 콜 우선, 진단어 없이 생활어 사용
                 </p>
               </Panel>
               <Panel className="min-w-0">
@@ -2621,7 +2603,7 @@ function DispatchConsole() {
               {/* 관제 센터 공간 — 아래 예시 계정 명부(운영 설계)는 접어 둔다. 위 '회원 · 권한 (실제)'와 섞여 보이지 않게 (2026-10-06 누수 점검) */}
               {centerNow() ? (
                 <details className="rounded-[14px] bg-navy/[.04] px-4 py-3">
-                  <summary className="cursor-pointer text-[13px] font-bold text-muted">계정 · 권한관리 — 운영 설계 예시 (권한 매트릭스) 펼쳐 보기</summary>
+                  <summary className="cursor-pointer text-[13px] font-bold text-muted">계정·권한관리: 운영 설계 예시 (권한 매트릭스) 펼쳐 보기</summary>
                   <div className="mt-3">
                     <Accounts />
                   </div>
@@ -2652,17 +2634,17 @@ function DispatchConsole() {
         <AiChat
           role="dispatch"
           title="AI 관제 어시스턴트"
-          subtitle="상황 요약 · 우선순위 제안"
+          subtitle="상황 요약, 우선순위 제안"
           qa={DISPATCH_AI_QA}
-          context={`SOS ${sos ? "진행 중" : "없음"} · 처리 대기 ${actions.length}건 · 미매칭 ${unmatchedCount}건 · 오늘 배차 ${jobs.length}건 · AI 배정안 ${assign === "pending" ? "3건 대기" : "확정"}`}
+          context={`SOS ${sos ? "진행 중" : "없음"}, 처리 대기 ${actions.length}건, 미매칭 ${unmatchedCount}건, 오늘 배차 ${jobs.length}건, AI 배정안 ${assign === "pending" ? "3건 대기" : "확정"}`}
           intro="관제 상황을 요약해 드립니다. 지금 급한 일, 미매칭 해소 옵션, 리스크 워치를 물어보세요."
-          note="AI 제안은 참고용입니다 — 배차 · 해제 등 실행은 관제 담당자 승인으로만 진행됩니다 (L4 · 8.4 Human-in-the-loop)."
+          note="AI 제안은 참고용입니다. 배차·해제 등 실행은 관제 담당자 승인으로만 진행됩니다."
           stage={AI_STAGE_NOW}
           evidence={AI_EVIDENCE.dispatch}
           onReport={(q, a) =>
             dispatch({
               type: "addOpsMessage",
-              payload: reportPayload({ who: `관제 ${opsUser?.name || ""}`.trim(), role: "ops", ref: `ai-${Date.now()}`, what: `AI 답변 — "${q || a.slice(0, 40)}"`, reason: "wrong" }),
+              payload: reportPayload({ who: `관제 ${opsUser?.name || ""}`.trim(), role: "ops", ref: `ai-${Date.now()}`, what: `AI 답변: "${q || a.slice(0, 40)}"`, reason: "wrong" }),
             })
           }
         />
@@ -2686,7 +2668,7 @@ function ReasonAction({ label, placeholder, onDone, dark = false }) {
   const [reason, setReason] = useState("");
   if (!open) {
     return (
-      <button onClick={() => setOpen(true)} className={`btn-press min-h-[40px] rounded-lg px-3.5 text-[13px] font-bold ${dark ? "btn-dark bg-navy text-white" : "border border-navy/15 text-muted"}`}>
+      <button onClick={() => setOpen(true)} className={`btn-press min-h-[40px] rounded-lg px-3.5 text-[13px] font-bold ${dark ? "bg-navy text-white" : "border border-navy/15 text-muted"}`}>
         {label}
       </button>
     );
@@ -2729,15 +2711,15 @@ function EventApprovals() {
         kind: "일정",
         text:
           approval === "approved"
-            ? `일정등록 요청 승인 — ${e.title} · 어르신·보호자·컨시어지 캘린더 반영`
-            : `일정등록 요청 반려 — ${e.title} · 사유: ${reason}`,
+            ? `일정등록 요청 승인: ${e.title}, 어르신·보호자·컨시어지 캘린더 반영`
+            : `일정등록 요청 반려: ${e.title}, 사유: ${reason}`,
         color: approval === "approved" ? "#8FE3C0" : "#F0D9A8", // 반려는 위험 신호가 아니다 — 빨강 대신 금색
       },
     });
   };
   const cancel = (e, reason) => {
     dispatch({ type: "removeEvent", id: e.id, mode: "cancel", by: "관제", reason, title: e.title });
-    dispatch({ type: "pushEvent", payload: { kind: "일정", text: `관제 일정 취소 — ${e.title} · 사유: ${reason}`, color: "#F0D9A8" } });
+    dispatch({ type: "pushEvent", payload: { kind: "일정", text: `관제 일정 취소: ${e.title}, 사유: ${reason}`, color: "#F0D9A8" } });
   };
 
   if (pending.length === 0 && approved.length === 0 && removed.length === 0) return null;
@@ -2745,13 +2727,13 @@ function EventApprovals() {
   return (
     <section className="card-glass mt-[18px] rounded-[14px] px-5 py-4">
       <div className="flex items-baseline justify-between">
-        <h2 className="text-[15px] font-bold tracking-[.02em] text-navy">일정등록 요청 — 보호자 · 어르신</h2>
-        <span className="font-num text-[12px] text-muted">{pending.length}건 · 승인 대기</span>
+        <h2 className="text-[15px] font-bold text-navy">일정등록 요청: 보호자·어르신</h2>
+        <span className="font-num text-[12px] text-muted">{pending.length}건, 승인 대기</span>
       </div>
       <p className="mt-1 text-[12px] leading-[1.7] text-muted">
-        승인해야 어르신 · 보호자 · 컨시어지 캘린더에 올라갑니다. 동행이 필요한 건은 팀 배정과
-        배차가 가능한지 먼저 확인하세요. 반려 · 취소는 사유를 적어야 보내지고, 보호자는 달력에서 사유를 봅니다 (어르신 화면에는
-        &lsquo;관제에서 다시 연락드립니다&rsquo; — 어르신께는 전화로 알려 주세요). 확정 뒤 바뀐 일정을 반려하면 원래 확정 일정으로 돌아갑니다.
+        승인해야 어르신, 보호자·컨시어지 캘린더에 올라갑니다. 동행이 필요한 건은 팀 배정과
+        배차가 가능한지 먼저 확인하세요. 반려·취소는 사유를 적어야 보내지고, 보호자는 달력에서 사유를 봅니다 (어르신 화면에는
+        &lsquo;관제에서 다시 연락드립니다&rsquo;. 어르신께는 전화로 알려 주세요). 확정 뒤 바뀐 일정을 반려하면 원래 확정 일정으로 돌아갑니다.
       </p>
       <div className="mt-3 space-y-2">
         {pending.map((e) => (
@@ -2763,18 +2745,18 @@ function EventApprovals() {
             <div className="min-w-[160px] flex-1">
               <div className="text-[15px] font-bold text-navy">{e.title}</div>
               <div className="text-[12px] text-muted">
-                {evBy(e)} ·{" "}
+                {evBy(e)},{" "}
                 <span className={e.escort ? "font-bold text-amber" : ""}>
-                  {e.escort ? "동행 필요 — 배차 검토" : "동행 불필요 — 일정 공유만"}
+                  {e.escort ? "동행 필요: 배차 검토" : "동행 불필요: 일정 공유만"}
                 </span>
-                {e.reapproval ? ` · 확정 뒤 날짜 · 동행이 바뀌어 다시 확인${e.prevApproved?.at ? ` (원래 ${evWhen(e.prevApproved.at)}${e.prevApproved.escort ? " · 동행" : ""})` : ""} — 반려하면 원래대로` : ""}
+                {e.reapproval ? `, 확정 뒤 날짜, 동행이 바뀌어 다시 확인${e.prevApproved?.at ? ` (원래 ${evWhen(e.prevApproved.at)}${e.prevApproved.escort ? ", 동행" : ""})` : ""}, 반려하면 원래대로` : ""}
               </div>
             </div>
             <div className="flex shrink-0 flex-wrap gap-2">
-              <ReasonAction label="반려" placeholder="반려 사유 (예: 그 시간 배차 불가 — 다른 시간 제안)" onDone={(r) => decide(e, "rejected", r)} />
+              <ReasonAction label="반려" placeholder="반려 사유 (예: 그 시간 배차 불가, 다른 시간 제안)" onDone={(r) => decide(e, "rejected", r)} />
               <button
                 onClick={() => decide(e, "approved")}
-                className="btn-press btn-dark min-h-[40px] rounded-lg bg-navy px-4 text-[13px] font-bold text-white"
+                className="btn-press min-h-[40px] rounded-lg bg-navy px-4 text-[13px] font-bold text-white"
               >
                 승인
               </button>
@@ -2786,7 +2768,7 @@ function EventApprovals() {
       {approved.length > 0 && (
         <div className="mt-3 border-t border-navy/[.06] pt-3">
           <button onClick={() => setShowApproved((v) => !v)} aria-expanded={showApproved} className="btn-press min-h-[36px] text-[13px] font-bold text-navy">
-            확정된 일정 {approved.length}건 {showApproved ? "접기" : "보기 · 취소"}
+            확정된 일정 {approved.length}건 {showApproved ? "접기" : "보기·취소"}
           </button>
           {showApproved && (
             <div className="mt-2 space-y-2">
@@ -2795,9 +2777,9 @@ function EventApprovals() {
                   <span className="w-[92px] shrink-0 font-num text-[13px] font-bold text-navy">{evWhen(e.at)}</span>
                   <div className="min-w-[160px] flex-1">
                     <div className="text-[14px] font-bold text-navy">{e.title}</div>
-                    <div className="text-[12px] text-muted">{evBy(e)}{e.escort ? " · 동행" : ""}</div>
+                    <div className="text-[12px] text-muted">{evBy(e)}{e.escort ? ", 동행" : ""}</div>
                   </div>
-                  <ReasonAction label="취소" placeholder="취소 사유 (보호자 달력에 보입니다 · 어르신께는 전화로)" onDone={(r) => cancel(e, r)} />
+                  <ReasonAction label="취소" placeholder="취소 사유 (보호자 달력에 보입니다. 어르신께는 전화로)" onDone={(r) => cancel(e, r)} />
                 </div>
               ))}
             </div>
@@ -2807,13 +2789,13 @@ function EventApprovals() {
 
       {removed.length > 0 && (
         <div className="mt-3 border-t border-navy/[.06] pt-3">
-          <div className="text-[12px] font-bold text-muted">최근 지우거나 취소된 일정 — 배정된 동행 · 차량이 있으면 정리하세요</div>
+          <div className="text-[12px] font-bold text-muted">최근 지우거나 취소된 일정: 배정된 동행·차량이 있으면 정리하세요</div>
           <ul className="mt-1.5 space-y-1">
             {removed.map((x) => (
               <li key={`${x.id}-${x.removed?.at}`} className="text-[12.5px] text-ink">
-                <span className="font-num font-bold">{evWhen(x.at)}</span> {x.title} —{" "}
-                <b className={x.removed?.mode === "cancel" ? "text-amber" : "text-muted"}>{x.removed?.mode === "cancel" ? "취소" : "삭제"}</b> · {x.removed?.by || "—"}
-                {x.removed?.reason ? ` · ${x.removed.reason}` : ""}
+                <span className="font-num font-bold">{evWhen(x.at)}</span> {x.title}:{" "}
+                <b className={x.removed?.mode === "cancel" ? "text-amber" : "text-muted"}>{x.removed?.mode === "cancel" ? "취소" : "삭제"}</b>, {x.removed?.by || "—"}
+                {x.removed?.reason ? `, ${x.removed.reason}` : ""}
               </li>
             ))}
           </ul>
@@ -2842,14 +2824,14 @@ function WelfareBoard({ onOpen, answers = {}, statuses = {} }) {
   return (
     <section className="card-glass mt-[18px] rounded-[14px] px-5 py-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-[15px] font-bold tracking-[.02em] text-navy">복지혜택 자동 매칭</h2>
+        <h2 className="text-[15px] font-bold text-navy">복지혜택 자동 매칭</h2>
         <span className="font-num text-[12px] text-muted">
-          정책 79건 · 검증 2026-09-04 · 이용 가능성 높음 {totalHigh}건 · 무료 회원 포함
+          정책 79건, 검증 2026-09-04, 이용 가능성 높음 {totalHigh}건, 무료 회원 포함
         </span>
       </div>
       <p className="mt-1 text-[12px] leading-[1.7] text-muted">
         고객 정보로 자동 판정합니다. 보호자가 답하지 않은 항목(소득·수급·주거)은 &lsquo;추가확인&rsquo;으로
-        남습니다 — 이름을 누르면 프로필에서 상세와 진행상태를 봅니다.
+        남습니다. 이름을 누르면 프로필에서 상세와 진행상태를 봅니다.
       </p>
       <div className="mt-3 overflow-x-auto">
         <table className="w-full min-w-[520px] text-[12px]">
@@ -2868,7 +2850,7 @@ function WelfareBoard({ onOpen, answers = {}, statuses = {} }) {
             {rows.map((r) => (
               <tr key={r.name} className="border-t border-navy/[.06]">
                 <td className="py-2 font-bold text-navy">
-                  {r.name} <span className="font-num text-[11px] font-medium text-muted">{[r.age, r.where].filter(Boolean).join(" · ") || "나이 · 주소 미등록"}</span>
+                  {r.name} <span className="font-num text-[11px] font-medium text-muted">{[r.age, r.where].filter(Boolean).join(", ") || "나이·주소 미등록"}</span>
                 </td>
                 <td className="py-2 text-right font-num font-bold" style={{ color: "#1E7A5A" }}>{r.c.high}</td>
                 <td className="py-2 text-right font-num font-bold" style={{ color: "#8A5D12" }}>{r.c.check}</td>
@@ -2938,7 +2920,7 @@ function FloatProfile({ item, pos, onClose, onAction }) {
         id: `rq-${Date.now()}`,
         dir: "fromOps",
         type: `복지혜택 안내 · ${m.policy.name}`,
-        detail: `${m.policy.summary} — ${m.policy.value}. ${m.verdict} (점수 ${m.score}) · 확인할 것: ${m.checks}. 신청: ${m.policy.apply}`,
+        detail: `${m.policy.summary}: ${m.policy.value}. ${m.verdict} (점수 ${m.score}), 확인할 것: ${m.checks}. 신청: ${m.policy.apply}`,
         amount: 0,
         preferredDate: null,
         urgency: "normal",
@@ -2950,7 +2932,7 @@ function FloatProfile({ item, pos, onClose, onAction }) {
       },
     });
     dispatch({ type: "welfareStatus", id: m.policy.id, status: "자격확인", by: "관제" });
-    dispatch({ type: "pushEvent", payload: { kind: "복지", text: `${item.name} 복지혜택 안내 — ${m.policy.name} (${m.verdict})`, color: "#F0D9A8" } });
+    dispatch({ type: "pushEvent", payload: { kind: "복지", text: `${item.name} 복지혜택 안내: ${m.policy.name} (${m.verdict})`, color: "#F0D9A8" } });
   };
   // 담당 주 동행이 이동 중이면 같이 찍는다 — rows 의 "담당" 행에서 이름을 뽑는다
   const leadName = (item.rows || []).find((r) => r[0] === "담당")?.[1]?.split(" (")[0];
@@ -2988,7 +2970,7 @@ function FloatProfile({ item, pos, onClose, onAction }) {
           <>
             <div className="mt-2 flex flex-wrap gap-1">
               <span className="rounded-md px-2 py-0.5 text-[10px] font-bold" style={{ color: TAG_TONE.sex.fg, background: TAG_TONE.sex.bg }}>
-                {tag.sex} · {tag.age}세
+                {tag.sex}, {tag.age}세
               </span>
               {tag.disability && (
                 <span className="rounded-md px-2 py-0.5 text-[10px] font-bold" style={{ color: TAG_TONE.disability.fg, background: TAG_TONE.disability.bg }}>
@@ -3006,7 +2988,7 @@ function FloatProfile({ item, pos, onClose, onAction }) {
                 </span>
               )}
             </div>
-            <p className="mt-1 text-[11px] leading-[1.5] text-muted">케어 반영 — {tag.care}</p>
+            <p className="mt-1 text-[11px] leading-[1.5] text-muted">케어 반영: {tag.care}</p>
           </>
         )}
         <div className="mt-2.5 space-y-1.5 border-t border-navy/[.08] pt-2.5">
@@ -3019,7 +3001,7 @@ function FloatProfile({ item, pos, onClose, onAction }) {
         </div>
         {item.alert && (
           <p className="mt-2.5 rounded-xl border border-amber/30 bg-[#FFF7E8] px-3 py-2 text-[12px] font-bold leading-[1.6] text-[#5A4A22]">
-            챙길 것 — {item.alert}
+            챙길 것: {item.alert}
           </p>
         )}
         {/* ── 가구 360° — 라이프사이클 · 이탈 신호 · 타임라인 · 추천 조치 (CRM) ── */}
@@ -3035,7 +3017,7 @@ function FloatProfile({ item, pos, onClose, onAction }) {
             <span
               className="ml-auto font-num text-[11px] font-bold"
               style={{ color: crm.churn >= 70 ? "#C0392B" : crm.churn >= 40 ? "#8A5D12" : "#1E7A5A" }}
-              title="구성: 리포트 미열람 35 · 요청 무응답 25 · 결제 신호 25 · 방문 감소 15"
+              title="구성: 리포트 미열람 35, 요청 무응답 25, 결제 신호 25, 방문 감소 15"
             >
               이탈 신호 {crm.churn}
             </span>
@@ -3043,7 +3025,7 @@ function FloatProfile({ item, pos, onClose, onAction }) {
         )}
         {tl && (
           <div className="mt-2.5 border-t border-navy/[.08] pt-2.5">
-            <div className="text-[11px] font-bold tracking-[.1em] text-muted">가구 타임라인</div>
+            <div className="text-[11px] font-bold text-muted">가구 타임라인</div>
             <div className="mt-1.5 max-h-[168px] space-y-2 overflow-y-auto pr-1">
               {tl.map((ev, i) => {
                 const t = tlTone(ev.kind);
@@ -3071,12 +3053,12 @@ function FloatProfile({ item, pos, onClose, onAction }) {
               onClick={() => {
                 if (acted) return;
                 setActed(true);
-                onAction?.(`${item.name} — ${crm.nba.split(" — ")[0]} 실행 기록`);
+                onAction?.(`${item.name}: ${crm.nba.split(/[:,] /)[0]} 실행 기록`);
               }}
               disabled={acted}
               className="btn-press mt-2 rounded-[10px] border border-navy/20 px-3 py-1.5 text-[12px] font-bold text-navy disabled:opacity-50"
             >
-              {acted ? "실행 기록됨 ✓" : "실행 · 기록"}
+              {acted ? "실행 기록됨 ✓" : "실행·기록"}
             </button>
           </div>
         )}
@@ -3091,21 +3073,21 @@ function FloatProfile({ item, pos, onClose, onAction }) {
             <span aria-hidden style={{ color: "#B08D57" }}>
               <Icon name="pin" size={15} strokeWidth={2} />
             </span>
-            위치 지도 — {home.dong}
+            위치 지도, {home.dong}
           </button>
         )}
         {wMatches && (
           <div className="mt-2.5 border-t border-navy/[.08] pt-2.5">
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-bold tracking-[.1em] text-muted">복지혜택 자동 매칭</span>
+              <span className="text-[11px] font-bold text-muted">복지혜택 자동 매칭</span>
               <span className="ml-auto font-num text-[11px] font-bold">
-                <span style={{ color: "#1E7A5A" }}>높음 {wCounts.high}</span> ·{" "}
-                <span style={{ color: "#8A5D12" }}>확인 {wCounts.check}</span> ·{" "}
+                <span style={{ color: "#1E7A5A" }}>높음 {wCounts.high}</span>,{" "}
+                <span style={{ color: "#8A5D12" }}>확인 {wCounts.check}</span>,{" "}
                 <span className="text-muted">낮음 {wCounts.low}</span>
               </span>
             </div>
             {WELFARE_PROFILES[item.name]?.basisNote && (
-              <p className="mt-1 text-[11px] leading-[1.5] text-muted">근거 — {WELFARE_PROFILES[item.name].basisNote}</p>
+              <p className="mt-1 text-[11px] leading-[1.5] text-muted">근거: {WELFARE_PROFILES[item.name].basisNote}</p>
             )}
             <div className="mt-2">
               <WelfareList
@@ -3123,7 +3105,7 @@ function FloatProfile({ item, pos, onClose, onAction }) {
         )}
         {crm && (
           <p className="mt-2.5 border-t border-navy/[.08] pt-2 text-[10px] leading-[1.5] text-muted">
-            이 열람은 접근 기록에 남고 보호자에게 공개됩니다 — 신뢰 거버넌스
+            이 열람은 접근 기록에 남고 보호자에게 공개됩니다. 신뢰 거버넌스
           </p>
         )}
       </div>
@@ -3135,12 +3117,12 @@ function FloatProfile({ item, pos, onClose, onAction }) {
           sub={item.summary} /* summary 가 이미 동(洞)으로 시작한다 — 앞에 또 붙이면 중복이다 */
           points={[
             { ...home, label: `${item.name} 님 댁`, color: "#B08D57" },
-            ...(lead ? [{ ...lead, label: `${leadName} · ${lead.state}`, color: "#1E7A5A", pulse: true }] : []),
+            ...(lead ? [{ ...lead, label: `${leadName}, ${lead.state}`, color: "#1E7A5A", pulse: true }] : []),
           ]}
           foot={
             gap != null
               ? `담당까지 직선거리 ${prettyDistance(gap)}. 실제 이동 시간은 길·신호에 따라 다릅니다. 좌표는 동(洞) 단위이며 상세 주소는 담당 확정 후에만 열립니다.`
-              : "좌표는 동(洞) 단위입니다 — 상세 주소는 담당 확정 후에만 열립니다."
+              : "좌표는 동(洞) 단위입니다. 상세 주소는 담당 확정 후에만 열립니다."
           }
         />
       )}

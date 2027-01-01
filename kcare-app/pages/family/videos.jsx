@@ -27,7 +27,7 @@ export default function VideosPage() {
   return (
     <>
       <Head>
-        <title>방문 영상 — K-CARE</title>
+        <title>방문 영상 | K-CARE</title>
       </Head>
       <FamilyLayout
         back="/family/my"
@@ -42,7 +42,7 @@ export default function VideosPage() {
       >
         {live ? (
           <Card tone="stone" shadow={false} pad={18} className="ds-r text-[16px] leading-[1.7]" style={{ "--d": "40ms" }}>
-            아직 받은 영상이 없습니다 — 베타 테스트에서는 바디캠 영상을 올리지 않습니다.
+            아직 받은 영상이 없습니다. 베타 테스트에서는 바디캠 영상을 올리지 않습니다.
           </Card>
         ) : !consent ? (
           <Card tone="stone" shadow={false} pad={18} className="ds-r text-[16px] leading-[1.7]" style={{ "--d": "40ms" }}>
@@ -62,7 +62,7 @@ export default function VideosPage() {
                     <span className="min-w-0 flex-1">
                       <b className="block text-[17px] font-extrabold leading-[1.3]">{v.title}</b>
                       <span className="block text-[14px] leading-[1.4]" style={{ color: tn.sub }}>
-                        {dateOf(v.daysAgo)} · {v.by} · {v.len}
+                        {dateOf(v.daysAgo)}, {v.by}, {v.len}
                       </span>
                     </span>
                     <span className="flex-none rounded-full bg-white px-2.5 py-1 text-[13px] font-extrabold" style={{ color: v.hold || soon ? TONE.gold.fg : "#3A3F50" }}>
@@ -77,7 +77,7 @@ export default function VideosPage() {
 
         <div className="ds-r flex items-center gap-2.5 rounded-[20px] px-4 py-3" style={{ "--d": "80ms", background: TONE.beige.bg, color: "#5E4A1E" }}>
           <Line name="noCam" size={22} />
-          <span className="text-[15px] font-extrabold">{VIDEO_POLICY.banned.join(" · ")}은 찍지 않아요</span>
+          <span className="text-[15px] font-extrabold">{VIDEO_POLICY.banned.join(", ")}은 찍지 않아요</span>
         </div>
         <p className="ds-r px-1 text-[13px] leading-[1.7]" style={{ "--d": "100ms", color: "#5E6270" }}>
           {VIDEO_RETENTION_DAYS}일 보관 후 자동 삭제됩니다. 분쟁이 생기면 관리자가 보관 기간을 따로 정합니다. 열람은 접근 기록에 남습니다.
@@ -94,15 +94,15 @@ function VideoSheet({ video, onClose }) {
   const [seg, setSeg] = useState(0);
   return (
     <Sheet label={`${video.title} 영상`} onClose={onClose}>
-      <SheetTitle sub={`${video.by} · ${video.len}`} title={video.title} />
+      <SheetTitle sub={`${video.by}, ${video.len}`} title={video.title} />
       <span className="self-start rounded-full px-3 py-1 text-[13px] font-extrabold" style={video.hold ? { background: TONE.gold.bg, color: TONE.gold.fg } : { background: "#EEEDEA", color: "#5E5A52" }}>
         {video.hold ? `보관 ${video.hold.until}` : `D-${video.left} 자동 삭제`}
       </span>
-      <div className="flex aspect-video w-full flex-col items-center justify-center gap-2 rounded-[20px] text-white" style={{ background: "linear-gradient(135deg,#2A3558,#1B2340)" }}>
+      <div className="flex aspect-video w-full flex-col items-center justify-center gap-2 rounded-[20px] text-white" style={{ background: "#1B2340" }}>
         <Line name="play" size={40} />
         <div className="text-[15px] font-bold">{VIDEO_SEGMENTS[seg]}</div>
         <span className="rounded-full px-3 py-1 text-[12px] font-extrabold" style={{ background: "rgba(255,255,255,.14)" }}>
-          영상 서버 연동 대기 · 데모
+          영상 서버 연동 대기, 데모
         </span>
       </div>
       <div role="group" aria-label="구간" className="grid grid-cols-2 gap-2">
@@ -121,7 +121,7 @@ function VideoSheet({ video, onClose }) {
       </div>
       {video.hold && (
         <p className="rounded-[16px] px-3.5 py-3 text-[14px] leading-[1.6]" style={{ background: TONE.gold.bg, color: "#5A4A22" }}>
-          보관 연장 — {video.hold.why}. 지정한 날짜가 지나면 삭제됩니다.
+          보관 연장: {video.hold.why}. 지정한 날짜가 지나면 삭제됩니다.
         </p>
       )}
       <p className="text-[13px] leading-[1.7]" style={{ color: "#5E6270" }}>

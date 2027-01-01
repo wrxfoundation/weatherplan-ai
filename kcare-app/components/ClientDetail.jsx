@@ -18,7 +18,7 @@ const md = (t) => `${kd(t).getUTCMonth() + 1}/${kd(t).getUTCDate()}`;
 const whenShort = (t) => (md(t) === md(Date.now()) ? hm(t) : `${md(t)} ${hm(t)}`);
 
 // '동네 · n번째' (첫 방문 전이면 '동네 · 첫 방문 10/27')
-export const clientSub = (c) => [c.where, c.first ? `첫 방문 ${c.first}` : c.round ? `${c.round}번째` : null].filter(Boolean).join(" · ");
+export const clientSub = (c) => [c.where, c.first ? `첫 방문 ${c.first}` : c.round ? `${c.round}번째` : null].filter(Boolean).join(", ");
 const nameAge = (c) => `${c.name}${c.age ? ` (${c.age})` : ""}`;
 
 function LocChip({ loc }) {
@@ -97,7 +97,7 @@ export function ClientHead({ c, onBack, extra }) {
           <div className="text-[12px] font-bold text-muted">고객</div>
           <h2 className="m-0 truncate text-[19px] font-black text-navy">
             {nameAge(c)}
-            {c.where ? ` · ${c.where}` : ""}
+            {c.where ? `, ${c.where}` : ""}
           </h2>
         </div>
         <span className="ml-auto">
@@ -136,7 +136,7 @@ export function PrefCard({ prefs, notes, onAdd }) {
             <span className="w-[56px] shrink-0 font-bold text-gold">{md(n.at)} 기록</span>
             <span className="flex-1 leading-[1.6] text-ink">
               {n.text}
-              {n.by && <span className="text-muted"> · {n.by}</span>}
+              {n.by && <span className="text-muted">, {n.by}</span>}
             </span>
           </div>
         ))}
@@ -157,7 +157,7 @@ export function PrefCard({ prefs, notes, onAdd }) {
           남기기
         </button>
       </form>
-      <p className="mt-2 text-[11px] leading-[1.6] text-muted">관제 · 담당 컨시어지만 보는 칸입니다 — 어르신 · 보호자 앱에는 나가지 않아요.</p>
+      <p className="mt-2 text-[11px] leading-[1.6] text-muted">관제·담당 컨시어지만 보는 칸입니다. 어르신·보호자 앱에는 나가지 않아요.</p>
     </Card>
   );
 }
@@ -183,7 +183,7 @@ export function BriefingCard({ confirmed, unconfirmed, empty }) {
           </div>
           {unconfirmed.length > 0 && (
             <div className="mt-2.5 rounded-xl border border-amber/30 bg-[#FFF7E8] p-3">
-              <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[#F1E9DC] px-2 text-[11px] font-bold text-[#6A4C16]">미확정 — 확인된 정보가 아닙니다</span>
+              <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[#F1E9DC] px-2 text-[11px] font-bold text-[#6A4C16]">미확정: 확인된 정보가 아닙니다</span>
               {unconfirmed.map((u) => (
                 <p key={u} className="mt-1.5 text-[13px] leading-[1.6] text-[#5A4A22]">
                   {u}
@@ -191,7 +191,7 @@ export function BriefingCard({ confirmed, unconfirmed, empty }) {
               ))}
             </div>
           )}
-          <p className="mt-2.5 text-[11px] leading-[1.6] text-muted">관찰 · 발언 기록에서 AI가 추렸습니다 — 진단 · 판단 없음.</p>
+          <p className="mt-2.5 text-[11px] leading-[1.6] text-muted">관찰, 발언 기록에서 AI가 추렸습니다. 진단·판단 없음.</p>
         </>
       )}
     </Card>
@@ -218,10 +218,10 @@ export function BandCard({ health }) {
         const v = vitals24(e.hours);
         const steps = (d) => (d.steps === null ? "없음" : d.steps.toLocaleString("ko-KR"));
         const rows = [
-          ["걸음", `오늘 ${steps(t)} · 어제 ${steps(y)}`],
-          ["어젯밤 수면", t.row?.sleep_min ? `${t.sleep}시간 · ${clock(t.row.sleep_start)}–${clock(t.row.sleep_end)}` : "기록 없음"],
-          ["심박 (24시간)", v.hr ? `평균 ${v.hr.avg} · ${v.hr.min}–${v.hr.max}` : "기록 없음"],
-          ["산소포화도 (24시간)", v.o2 ? `평균 ${v.o2.avg}% · 최저 ${v.o2.min}%` : "기록 없음"],
+          ["걸음", `오늘 ${steps(t)}, 어제 ${steps(y)}`],
+          ["어젯밤 수면", t.row?.sleep_min ? `${t.sleep}시간, ${clock(t.row.sleep_start)}–${clock(t.row.sleep_end)}` : "기록 없음"],
+          ["심박 (24시간)", v.hr ? `평균 ${v.hr.avg}, ${v.hr.min}–${v.hr.max}` : "기록 없음"],
+          ["산소포화도 (24시간)", v.o2 ? `평균 ${v.o2.avg}%, 최저 ${v.o2.min}%` : "기록 없음"],
         ];
         return (
           <div key={e.elderId} className="mt-3">
@@ -235,8 +235,8 @@ export function BandCard({ health }) {
               ))}
             </div>
             <p className="m-0 mt-2 text-[12px] leading-[1.6] text-muted">
-              {e.link.status !== "ok" ? `${LINK_STATUS[e.link.status]?.label || "연결 확인 필요"} — 어르신 휴대폰의 K-CARE 앱 › 마이 › 밴드 연결을 봐 주세요. ` : ""}
-              마지막 측정 {atText(e.link.lastDataAt)} · 실시간이 아니에요. 진단에 쓰지 않아요.
+              {e.link.status !== "ok" ? `${LINK_STATUS[e.link.status]?.label || "연결 확인 필요"}: 어르신 휴대폰의 K-CARE 앱 › 마이 › 밴드 연결을 봐 주세요. ` : ""}
+              마지막 측정 {atText(e.link.lastDataAt)}, 실시간이 아니에요. 진단에 쓰지 않아요.
             </p>
           </div>
         );
@@ -264,7 +264,7 @@ export function HealthCard({ health, editing, onEdit, editor }) {
               <span className="text-[13px] text-muted">등록된 질환 없음</span>
             )}
           </div>
-          <div className="mt-1.5 text-[12px] text-muted">알레르기 {health.allergies.length ? health.allergies.join(" · ") : "등록 없음"}</div>
+          <div className="mt-1.5 text-[12px] text-muted">알레르기 {health.allergies.length ? health.allergies.join(", ") : "등록 없음"}</div>
           <div className="mt-3 divide-y divide-[#EFEDE8] border-y border-[#EFEDE8]">
             {health.meds.length === 0 && <div className="py-2.5 text-[13px] text-muted">등록된 복용약 없음</div>}
             {health.meds.map((d) => (
@@ -277,7 +277,7 @@ export function HealthCard({ health, editing, onEdit, editor }) {
                   {d.items.map((i) => (
                     <span key={i.name} className="block text-[13.5px] leading-[1.6] text-ink">
                       {i.name}
-                      {i.dose ? <span className="text-muted"> · {i.dose}</span> : null}
+                      {i.dose ? <span className="text-muted">, {i.dose}</span> : null}
                     </span>
                   ))}
                 </span>
@@ -294,9 +294,9 @@ export function HealthCard({ health, editing, onEdit, editor }) {
                     {x.name}
                     <span className="text-muted">
                       {" "}
-                      · {x.slot} {x.perDay}
+, {x.slot} {x.perDay}
                       {x.unit}
-                      {x.expiry ? ` · 유통기한 ${x.expiry}` : ""}
+                      {x.expiry ? `, 유통기한 ${x.expiry}` : ""}
                     </span>
                   </li>
                 ))}
@@ -306,10 +306,10 @@ export function HealthCard({ health, editing, onEdit, editor }) {
             )}
           </div>
           <div className="mt-2 text-[11.5px] leading-[1.6] text-muted">
-            {health.custom && health.at ? `수정 ${whenShort(health.at)}${health.by ? ` · ${health.by}` : ""} · 어르신 · 보호자 · 관제 3곳 반영` : "첫 안심방문 등록값 · 아직 고친 사람 없음"}
+            {health.custom && health.at ? `수정 ${whenShort(health.at)}${health.by ? `, ${health.by}` : ""}, 어르신, 보호자, 관제 3곳 반영` : "첫 안심방문 등록값, 아직 고친 사람 없음"}
           </div>
           <button type="button" onClick={onEdit} className="btn-press mt-3 min-h-[40px] w-full rounded-[10px] border border-[#D9D6CF] bg-white text-[14px] font-bold text-navy">
-            복용약 · 질환 · 건강식품 수정
+            복용약·질환·건강식품 수정
           </button>
         </>
       )}
@@ -343,7 +343,7 @@ export function AsksCard({ asks, onResolve }) {
                   <b className="block text-[14px] leading-[1.5] text-ink">{a.text}</b>
                   <span className="block text-[11.5px] text-muted">
                     {md(a.at)}
-                    {a.by ? ` · ${a.by} 미팅 리포트` : ""} · {a.shownAt ? "어르신 앱에 보이는 중" : "관제가 리포트를 보내면 어르신 앱에"}
+                    {a.by ? `, ${a.by} 미팅 리포트` : ""}, {a.shownAt ? "어르신 앱에 보이는 중" : "관제가 리포트를 보내면 어르신 앱에"}
                   </span>
                 </span>
                 {doing !== a.id && (
@@ -420,7 +420,7 @@ export function ApptCard({ appts }) {
           ))}
         </ul>
       ) : (
-        <p className="mt-2.5 text-[13px] leading-[1.6] text-muted">잡힌 진료 예약이 없어요 — 병원에서 확정되면 방문 · 리포트 탭 &lsquo;다음 진료 예약&rsquo;에서 등록해요.</p>
+        <p className="mt-2.5 text-[13px] leading-[1.6] text-muted">잡힌 진료 예약이 없어요. 병원에서 확정되면 방문, 리포트 탭 &lsquo;다음 진료 예약&rsquo;에서 등록해요.</p>
       )}
     </Card>
   );
@@ -454,9 +454,9 @@ export function SharedScheduleCard({ events, cancelled, isWork, limit = 8 }) {
                   <b className="min-w-0 text-[14px] leading-[1.45] text-ink">{e.title}</b>
                 </span>
                 <span className="mt-0.5 block text-[11.5px] leading-[1.5] text-muted">
-                  {[fromOf(e), e.approval === "approved" ? "관제 확정" : null, e.escort ? "동행" : e.approval === "approved" && e.kind !== "visit" ? "동행 없음" : null].filter(Boolean).join(" · ")}
+                  {[fromOf(e), e.approval === "approved" ? "관제 확정" : null, e.escort ? "동행" : e.approval === "approved" && e.kind !== "visit" ? "동행 없음" : null].filter(Boolean).join(", ")}
                 </span>
-                {e.changePending && <span className="block text-[11.5px] font-bold leading-[1.5] text-gold">변경 확인 중 — 관제가 바뀐 내용을 보고 있어요 · 지금 보이는 것이 확정된 원래 일정</span>}
+                {e.changePending && <span className="block text-[11.5px] font-bold leading-[1.5] text-gold">변경 확인 중: 관제가 바뀐 내용을 보고 있어요. 지금 보이는 것이 확정된 원래 일정</span>}
               </span>
               {isWork(e) && <span className="h-[22px] flex-none self-start rounded-[6px] bg-[#F1E9DC] px-2 text-[11px] font-bold leading-[22px] text-[#6A4C16]">나갈 일</span>}
             </li>
@@ -465,7 +465,7 @@ export function SharedScheduleCard({ events, cancelled, isWork, limit = 8 }) {
       ) : (
         <p className="mt-2.5 text-[13px] leading-[1.6] text-muted">오늘부터 잡힌 공유 일정이 없어요.</p>
       )}
-      {events.length > shown.length && <p className="mt-1.5 text-[12px] text-muted">그 뒤 {events.length - shown.length}건 더 — 어르신 · 보호자 달력에 같이 있어요.</p>}
+      {events.length > shown.length && <p className="mt-1.5 text-[12px] text-muted">그 뒤 {events.length - shown.length}건 더: 어르신·보호자 달력에 같이 있어요.</p>}
       {cancelled.length > 0 && (
         <div className="mt-3 border-t border-[#EFEDE8] pt-2.5">
           <div className="text-[12px] font-bold text-muted">최근 취소된 일정 {cancelled.length}건</div>
@@ -473,18 +473,18 @@ export function SharedScheduleCard({ events, cancelled, isWork, limit = 8 }) {
             {cancelled.map((x) => (
               <li key={`${x.id}-${x.removed.at}`} className="py-1.5 text-[12.5px] leading-[1.55] text-[#5E5A52]">
                 <b className="block line-through decoration-[#5E5A52]/50">
-                  {dayOf(x.at)} {hm(x.at)} · {x.title}
+                  {dayOf(x.at)} {hm(x.at)}, {x.title}
                 </b>
                 <span className="block">
-                  {x.removed.by || "관제"} 취소 · {whenShort(x.removed.at)}
-                  {x.removed.reason ? ` · ${x.removed.reason}` : ""}
+                  {x.removed.by || "관제"} 취소, {whenShort(x.removed.at)}
+                  {x.removed.reason ? `, ${x.removed.reason}` : ""}
                 </span>
               </li>
             ))}
           </ul>
         </div>
       )}
-      <p className="mt-2.5 text-[11px] leading-[1.6] text-muted">어르신 · 보호자 달력과 같은 기록이에요 — 등록 · 변경 · 취소가 여기도 바로 바뀌어요. &lsquo;나갈 일&rsquo;은 오늘 탭 일정 달력에도 떠요.</p>
+      <p className="mt-2.5 text-[11px] leading-[1.6] text-muted">어르신·보호자 달력과 같은 기록이에요. 등록·변경·취소가 여기도 바로 바뀌어요. &lsquo;나갈 일&rsquo;은 오늘 탭 일정 달력에도 떠요.</p>
     </Card>
   );
 }

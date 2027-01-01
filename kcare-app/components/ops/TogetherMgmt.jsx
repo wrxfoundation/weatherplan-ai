@@ -32,33 +32,33 @@ function LiveTogether() {
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Stat label="함께 해요 · 함께가요 요청" value={asks.length} unit="건" />
+        <Stat label="함께 해요. 함께가요 요청" value={asks.length} unit="건" />
         <Stat label="진행 중" value={asks.filter((r) => !["done", "cancelled", "rejected"].includes(r.status)).length} unit="건" tone="info" />
         <Stat label="마음 7가지 확인" value={mind ? mind.items.filter((i) => i.done).length : 0} unit="/ 7" tone="ok" sub="컨시어지 안심방문 기록" />
         <Stat label="추가 확인 필요" value={needsCheck} unit="항목" tone="warn" sub="컨시어지가 '주의'로 고른 마음 항목" />
       </div>
       <Panel>
-        <PanelHead title={`함께 해요 · 함께가요 요청 — ${LIVE_ELDER} 님`} sub="어르신 · 보호자가 해주세요에서 신청한 것 · 처리(확인 · 담당 · 완료)는 해주세요 관리에서 합니다" />
+        <PanelHead title={`함께 해요. 함께가요 요청: ${LIVE_ELDER} 님`} sub="어르신·보호자가 해주세요에서 신청한 것, 처리(확인, 담당, 완료)는 해주세요 관리에서 합니다" />
         <div className="mt-3">
           <Table
             dense
             rows={asks}
             rowKey={(r) => r.id}
-            empty="아직 함께 해요 · 함께가요 요청이 없습니다 — 어르신 · 보호자 앱 해주세요에서 신청하면 여기에 뜹니다."
+            empty="아직 함께 해요. 함께가요 요청이 없습니다. 어르신·보호자 앱 해주세요에서 신청하면 여기에 뜹니다."
             cols={[
               { k: "at", label: "신청", render: (r) => <span className="whitespace-nowrap font-num text-[12px]">{when(r.history?.[0]?.at)}</span> },
               { k: "type", label: "서비스", render: (r) => <b className="text-navy">{svcTitle(r.type)}</b> },
               { k: "from", label: "신청한 사람", render: (r) => (r.dir === "fromElder" ? "어르신" : r.dir === "fromGuardian" ? "보호자" : "컨시어지") },
               { k: "detail", label: "내용", render: (r) => <span className="text-[12px] text-ink">{r.detail || "—"}</span> },
               { k: "date", label: "희망일", render: (r) => <span className="font-num text-[12px]">{fmtPreferred(r, "—")}</span> },
-              { k: "status", label: "상태 · 담당", render: (r) => <span className="flex flex-wrap items-center gap-1"><Pill tone={r.status === "done" ? "ok" : r.status === "requested" ? "warn" : "info"}>{STATUS[r.status]?.label || r.status}</Pill><span className="text-[12px] text-muted">{r.assignee || "미배정"}</span></span> },
+              { k: "status", label: "상태·담당", render: (r) => <span className="flex flex-wrap items-center gap-1"><Pill tone={r.status === "done" ? "ok" : r.status === "requested" ? "warn" : "info"}>{STATUS[r.status]?.label || r.status}</Pill><span className="text-[12px] text-muted">{r.assignee || "미배정"}</span></span> },
             ]}
           />
         </div>
       </Panel>
       <div className="grid gap-4 xl:grid-cols-2">
         <Panel>
-          <PanelHead title="정서 관찰 — 마음 7가지" sub="컨시어지 안심방문 기록 그대로 · 상태는 컨시어지가 고른 항목에만 · 진단하지 않습니다" />
+          <PanelHead title="정서 관찰: 마음 7가지" sub="컨시어지 안심방문 기록 그대로, 상태는 컨시어지가 고른 항목에만, 진단하지 않습니다" />
           <ul className="mt-2 divide-y divide-navy/[.06]">
             {(mind?.items || []).map((i) => (
               <li key={i.k} className="py-2">
@@ -76,14 +76,14 @@ function LiveTogether() {
           </ul>
         </Panel>
         <Panel>
-          <PanelHead title="최근 대화 — 음성" sub="마음사서함 · 안부 음성 · 최근 6건 (전체는 커뮤니케이션)" />
+          <PanelHead title="최근 대화: 음성" sub="마음사서함, 안부 음성, 최근 6건 (전체는 커뮤니케이션)" />
           {voices.length === 0 ? (
             <div className="mt-3"><Empty>아직 주고받은 음성이 없습니다.</Empty></div>
           ) : (
             <ul className="mt-2 divide-y divide-navy/[.06]">
               {voices.map((v) => (
                 <li key={v.id} className="flex items-center justify-between gap-2 py-2 text-[13px]">
-                  <span className="min-w-0 text-ink"><b className="text-navy">{v.from}</b> → {v.to} · {v.context || "음성"} · <span className="font-num">{Number(v.secs) || 0}초</span></span>
+                  <span className="min-w-0 text-ink"><b className="text-navy">{v.from}</b> → {v.to}, {v.context || "음성"}, <span className="font-num">{Number(v.secs) || 0}초</span></span>
                   <span className="shrink-0 font-num text-[12px] text-muted">{when(v.at)}</span>
                 </li>
               ))}
@@ -91,7 +91,7 @@ function LiveTogether() {
           )}
         </Panel>
       </div>
-      <Note>정서 관찰은 관찰 내용 · 컨시어지가 고른 상태만 기록합니다 — 진단 · 판단은 의료진과 전문기관의 몫입니다.</Note>
+      <Note>정서 관찰은 관찰 내용, 컨시어지가 고른 상태만 기록합니다. 진단·판단은 의료진과 전문기관의 몫입니다.</Note>
     </div>
   );
 }
@@ -103,7 +103,7 @@ export default function TogetherMgmt() {
       <div className="space-y-4">
         <div>
           <h2 className="text-[22px] font-bold text-navy">함께해요 관리</h2>
-          <p className="mt-0.5 text-[13px] text-muted">말벗 · 산책 · 장보기 · 나들이 같은 관계형 서비스의 요청 · 정서 관찰 · 대화를 봅니다</p>
+          <p className="mt-0.5 text-[13px] text-muted">말벗, 산책, 장보기, 나들이 같은 관계형 서비스의 요청, 정서 관찰, 대화를 봅니다</p>
         </div>
         <LiveToggle view={view} onChange={setView} label="함께해요 보기" />
         {liveOn ? <LiveTogether /> : <Note>테스트 계정으로 로그인하면 테스트 가구의 실제 기록이 여기에 뜹니다.</Note>}
@@ -164,7 +164,7 @@ function DemoTogether({ toggle }) {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="text-[22px] font-bold text-navy">함께해요 관리</h2>
-          <p className="mt-0.5 text-[13px] text-muted">말벗 · 산책 · 장보기 · 나들이 같은 관계형 서비스의 대화 · 정서 관찰 · 약속을 고객별로 이어서 봅니다</p>
+          <p className="mt-0.5 text-[13px] text-muted">말벗, 산책, 장보기, 나들이 같은 관계형 서비스의 대화, 정서 관찰, 약속을 고객별로 이어서 봅니다</p>
         </div>
         <div className="text-[12px] text-muted">기준 {TODAY}</div>
       </div>
@@ -179,13 +179,13 @@ function DemoTogether({ toggle }) {
       </div>
 
       <div className="grid gap-3 md:grid-cols-2">
-        <ServiceCard title={`${TOGETHER_BASE?.name || "생활 대행"} → 함께 해요`} price={TOGETHER_BASE?.priceLabel} scope={TOGETHER_BASE?.scope} note="서비스 메뉴 no6 — 이름이 '함께 해요'로 바뀝니다 · 가격은 메뉴 값 그대로" icon="heart" />
+        <ServiceCard title={`${TOGETHER_BASE?.name || "생활 대행"} → 함께 해요`} price={TOGETHER_BASE?.priceLabel} scope={TOGETHER_BASE?.scope} note="서비스 메뉴 no6: 이름이 '함께 해요'로 바뀝니다. 가격은 메뉴 값 그대로" icon="heart" />
         <ServiceCard title={TOGETHER_GO.name} price={TOGETHER_GO.priceLabel} scope={TOGETHER_GO.scope} note={TOGETHER_GO.note} icon="sun" badge="신규" />
       </div>
 
       <Panel className="!py-3">
         <div className="flex flex-wrap items-end gap-3">
-          <div className="min-w-[220px] flex-1"><Field id="tg-q" label="검색" value={q} onChange={setQ} placeholder="고객 · 케어매니저 · 관심사 · 대화 내용" /></div>
+          <div className="min-w-[220px] flex-1"><Field id="tg-q" label="검색" value={q} onChange={setQ} placeholder="고객·케어매니저·관심사·대화 내용" /></div>
           <div className="w-[180px]"><Field id="tg-manager" label="전담 케어매니저" value={manager} onChange={setManager} options={["전체", ...CONCIERGES]} /></div>
           <div className="pb-2 text-[12px] text-muted">총 <b className="font-num text-navy">{rows.length}</b>명</div>
         </div>
@@ -193,7 +193,7 @@ function DemoTogether({ toggle }) {
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_420px]">
         <Panel>
-          <PanelHead title="함께 해요 고객 명부" sub="추가 확인 필요 · 다음 확인 임박 순" />
+          <PanelHead title="함께 해요 고객 명부" sub="추가 확인 필요, 다음 확인 임박 순" />
           <div className="mt-3"><Table cols={cols} rows={rows} rowKey={(c) => c.elder} selected={cur?.elder} onRow={(c) => setSel(c.elder)} dense /></div>
         </Panel>
         {/* key 로 고객이 바뀔 때 입력 상태를 새로 시작한다 */}
@@ -201,22 +201,22 @@ function DemoTogether({ toggle }) {
       </div>
 
       <Panel>
-        <PanelHead title="함께가요 나들이 요청" sub="컨시어지 2명 동행 · 차량 제공 · 자택에서 편도 1시간 이내" right={<Pill tone="gold">{OUTING_REQUESTS.length}건</Pill>} />
+        <PanelHead title="함께가요 나들이 요청" sub="컨시어지 2명 동행·차량 제공·자택에서 편도 1시간 이내" right={<Pill tone="gold">{OUTING_REQUESTS.length}건</Pill>} />
         <div className="mt-3">
           <Table dense rows={OUTING_REQUESTS} cols={[
             { k: "elder", label: "고객", render: (o) => <b className="text-navy">{o.elder}</b> },
             { k: "date", label: "예정일", render: (o) => <span className="font-num text-[12px]">{o.date}</span> },
-            { k: "concierges", label: "동행 컨시어지 (2명)", render: (o) => o.concierges.join(" · ") },
+            { k: "concierges", label: "동행 컨시어지 (2명)", render: (o) => o.concierges.join(", ") },
             { k: "vehicle", label: "차량" },
-            { k: "destination", label: "목적지 · 편도", render: (o) => <span className="flex flex-wrap items-center gap-1.5">{o.destination}<span className="font-num text-[11px] text-muted">편도 {o.oneWayMin}분</span>{o.oneWayMin <= 60 ? <Pill tone="ok">1시간 내</Pill> : <Pill tone="warn">1시간 초과</Pill>}</span> },
+            { k: "destination", label: "목적지·편도", render: (o) => <span className="flex flex-wrap items-center gap-1.5">{o.destination}<span className="font-num text-[11px] text-muted">편도 {o.oneWayMin}분</span>{o.oneWayMin <= 60 ? <Pill tone="ok">1시간 내</Pill> : <Pill tone="warn">1시간 초과</Pill>}</span> },
             { k: "est", label: "예상 시간", render: (o) => <span className="font-num">{o.estHours}시간</span> },
-            { k: "expenses", label: "실비 항목", render: (o) => <span className="text-[12px] text-muted">{o.expenses.join(" · ")} · 현장 결제 후 정산</span> },
+            { k: "expenses", label: "실비 항목", render: (o) => <span className="text-[12px] text-muted">{o.expenses.join(", ")}, 현장 결제 후 정산</span> },
             { k: "status", label: "상태", render: (o) => <Pill tone={o.status === "예정" ? "ok" : "info"}>{o.status}</Pill> },
           ]} />
         </div>
       </Panel>
 
-      <Note>건강 · 센서 데이터와 정서 관찰은 참고자료이며 의료진의 진단을 대신하지 않습니다. 정서상태는 관찰 내용 · 변화 징후 · 추가 확인 필요로만 기록합니다.</Note>
+      <Note>건강, 센서 데이터와 정서 관찰은 참고자료이며 의료진의 진단을 대신하지 않습니다. 정서상태는 관찰 내용, 변화 징후, 추가 확인 필요로만 기록합니다.</Note>
     </div>
   );
 }
@@ -256,7 +256,7 @@ function MemoItem({ m, onEdit, onRemove }) {
       ) : (
         m.text
       )}
-      <div className="mt-0.5 font-num text-[11px] text-muted">{fmtDT(m.at)} · {m.by}{m.editedAt ? ` · 고침 ${fmtDT(m.editedAt)}${m.editedBy ? ` ${m.editedBy}` : ""}` : ""}</div>
+      <div className="mt-0.5 font-num text-[11px] text-muted">{fmtDT(m.at)}, {m.by}{m.editedAt ? `, 고침 ${fmtDT(m.editedAt)}${m.editedBy ? ` ${m.editedBy}` : ""}` : ""}</div>
       {m.prev?.length > 0 && mode !== "edit" && (
         <details className="mt-0.5 text-[11px] text-muted">
           <summary className="cursor-pointer">이전 글 {m.prev.length}개</summary>
@@ -293,7 +293,7 @@ function PromiseItem({ p, onDone, onEdit, onRemove }) {
           type="button"
           role="checkbox"
           aria-checked={p.done}
-          aria-label={p.done ? `${p.text} 이행 완료 — 기록` : `${p.text} 이행 완료로 표시`}
+          aria-label={p.done ? `${p.text} 이행 완료: 기록` : `${p.text} 이행 완료로 표시`}
           disabled={p.done}
           onClick={() => setMode("done")}
           className="btn-press btn-inline mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[5px] border disabled:cursor-default"
@@ -302,7 +302,7 @@ function PromiseItem({ p, onDone, onEdit, onRemove }) {
           {p.done && <Icon name="check" size={12} strokeWidth={2.5} />}
         </button>
         <span className={`min-w-0 flex-1 ${p.done ? "text-muted line-through" : "text-ink"}`}>
-          {p.text} <span className="font-num text-[11px] text-muted">기한 {p.due.slice(5)}{p.by ? ` · ${p.by}` : ""}{p.done && p.doneAt ? ` · 이행 ${fmtDT(p.doneAt)}` : ""}</span>
+          {p.text} <span className="font-num text-[11px] text-muted">기한 {p.due.slice(5)}{p.by ? `, ${p.by}` : ""}{p.done && p.doneAt ? `, 이행 ${fmtDT(p.doneAt)}` : ""}</span>
         </span>
         {!p.done && dayDiff(p.due) < 0 && <Pill tone="warn">기한 지남</Pill>}
         {!p.done && !mode && (
@@ -379,18 +379,18 @@ function ClientDetail({ c, tab, setTab, patch }) {
       <div className="flex items-start gap-3">
         <Avatar name={c.elder} size={44} tone="gold" />
         <div className="min-w-0 flex-1">
-          <div className="text-[16px] font-bold text-navy">{c.elder} <span className="font-num text-[12px] text-muted">{e?.age} · {e?.district}</span></div>
-          <div className="text-[12px] text-muted">전담 케어매니저 <b className="text-ink">{c.manager}</b> · 보호자 {e?.guardian}{e?.guardianRel ? `(${e.guardianRel})` : ""}</div>
+          <div className="text-[16px] font-bold text-navy">{c.elder} <span className="font-num text-[12px] text-muted">{e?.age}, {e?.district}</span></div>
+          <div className="text-[12px] text-muted">전담 케어매니저 <b className="text-ink">{c.manager}</b>, 보호자 {e?.guardian}{e?.guardianRel ? `(${e.guardianRel})` : ""}</div>
           <div className="mt-1 flex flex-wrap gap-1">{c.interests.map((i) => <Pill key={i} tone="gold">{i}</Pill>)}</div>
         </div>
       </div>
-      <Tabs className="mt-3" value={tab} onChange={setTab} tabs={[["rel", "관계 현황"], ["promise", "약속 · 다음 확인", c.promises.filter((p) => !p.done).length], ["share", "공유 · 비공개"], ["hist", "누적 이력", c.history.length]]} />
+      <Tabs className="mt-3" value={tab} onChange={setTab} tabs={[["rel", "관계 현황"], ["promise", "약속, 다음 확인", c.promises.filter((p) => !p.done).length], ["share", "공유, 비공개"], ["hist", "누적 이력", c.history.length]]} />
 
       {tab === "rel" && (
         <div className="mt-3 space-y-3">
           <div>
             <div className="mb-1 flex items-center justify-between text-[12px] font-bold text-muted"><span>최근 대화내용</span><Stamp at={fmtRel(c.lastTalk.at)} prefix="대화" /></div>
-            <p className="rounded-xl bg-navy/[.04] px-3 py-2 text-[13px] leading-[1.6] text-ink">{c.lastTalk.summary} <span className="text-[11px] text-muted">— {c.lastTalk.by}</span></p>
+            <p className="rounded-xl bg-navy/[.04] px-3 py-2 text-[13px] leading-[1.6] text-ink">{c.lastTalk.summary} <span className="text-[11px] text-muted">{c.lastTalk.by}</span></p>
           </div>
           <div>
             <div className="mb-1 text-[12px] font-bold text-muted">관찰된 정서상태 <span className="font-normal">(진단 아님)</span></div>
@@ -399,7 +399,7 @@ function ClientDetail({ c, tab, setTab, patch }) {
             <KV k="추가 확인 필요" v={c.mood.needsCheck || "없음"} tone={c.mood.needsCheck ? "warn" : "ok"} />
           </div>
           <KV k="이전 방문 대비" v={c.vsPrev} />
-          <KV k="고객 관심사" v={c.interests.join(" · ")} />
+          <KV k="고객 관심사" v={c.interests.join(", ")} />
         </div>
       )}
 
@@ -425,7 +425,7 @@ function ClientDetail({ c, tab, setTab, patch }) {
               <Btn small ghost onClick={saveNext} disabled={nextCheck === c.nextCheck}>변경 저장</Btn>
               {dayDiff(c.nextCheck) <= 1 && <Pill tone="warn">{dayDiff(c.nextCheck) < 0 ? "확인일 지남" : "임박"}</Pill>}
             </div>
-            {nextLog.length > 0 && <ul className="mt-1.5 space-y-0.5 text-[11px] text-muted">{nextLog.map((l, i) => <li key={i} className="font-num">{fmtDT(l.at)} · {l.by} · {l.before} → {l.after}</li>)}</ul>}
+            {nextLog.length > 0 && <ul className="mt-1.5 space-y-0.5 text-[11px] text-muted">{nextLog.map((l, i) => <li key={i} className="font-num">{fmtDT(l.at)}, {l.by}, {l.before} → {l.after}</li>)}</ul>}
           </div>
         </div>
       )}
@@ -442,7 +442,7 @@ function ClientDetail({ c, tab, setTab, patch }) {
               <ul className="space-y-1.5">{memos.map((m, i) => <MemoItem key={`${m.at}-${i}`} m={m} onEdit={(text) => editMemo(i, text)} onRemove={() => removeMemo(i)} />)}</ul>
             )}
             <div className="mt-2 flex items-end gap-2">
-              <div className="flex-1"><Field id={`tg-memo-${c.elder}`} label="메모 추가 (고치면 이전 글이 남습니다)" value={memo} onChange={setMemo} placeholder="관제 · 컨시어지만 봅니다" /></div>
+              <div className="flex-1"><Field id={`tg-memo-${c.elder}`} label="메모 추가 (고치면 이전 글이 남습니다)" value={memo} onChange={setMemo} placeholder="관제·컨시어지만 봅니다" /></div>
               <Btn small onClick={addMemo}>추가</Btn>
             </div>
           </div>
@@ -455,7 +455,7 @@ function ClientDetail({ c, tab, setTab, patch }) {
             <li key={i} className="flex items-start gap-3 text-[12px]">
               <span className="w-[84px] shrink-0 font-num text-muted">{fmtDT(h.at)}</span>
               <Pill tone={h.kind === "함께가요" ? "gold" : "navy"}>{h.kind}</Pill>
-              <span className="min-w-0 flex-1 text-ink">{h.text} <span className="text-muted">· {h.by}</span></span>
+              <span className="min-w-0 flex-1 text-ink">{h.text} <span className="text-muted">{h.by}</span></span>
             </li>
           ))}
         </ol>

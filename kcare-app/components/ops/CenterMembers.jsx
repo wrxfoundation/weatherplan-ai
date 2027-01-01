@@ -17,26 +17,26 @@ import { ROLE_LABEL } from "../../lib/test-accounts";
 import { fmtDateTime } from "../../lib/ops-time";
 
 const ERR = {
-  "schema-missing": "서버 표가 아직 없습니다 — supabase/schema.sql 을 다시 실행해야 합니다 (DEPLOY.md 4-2).",
+  "schema-missing": "서버 표가 아직 없습니다. supabase/schema.sql 을 다시 실행해야 합니다 (DEPLOY.md 4-2).",
   "db-not-configured": "서버 저장(Supabase) 연결 전입니다.",
-  "no-center": "센터 관제 계정(ops1 · ops2 · ops3 또는 승인된 관제 회원)으로 들어와야 회원을 관리할 수 있습니다.",
+  "no-center": "센터 관제 계정(ops1, ops2, ops3 또는 승인된 관제 회원)으로 들어와야 회원을 관리할 수 있습니다.",
   "ops-only": "관제 계정만 볼 수 있습니다.",
   // 처리 결과 — 서버 코드를 그대로 보이지 않는다 (2026-10-06 UX 점검)
-  "bad-state": "다른 관제가 먼저 처리했습니다 — 목록을 새로 불러왔습니다.",
-  "not-found": "이 회원을 찾지 못했습니다 — 목록을 새로 불러왔습니다.",
-  "owner-only": "관제 회원과 쇼핑몰 담당 계정은 센터 관리자(ops1 · ops2 · ops3)만 바꿀 수 있습니다.",
-  "shop-role": "쇼핑몰 담당 계정은 역할을 바꾸지 않습니다 — 필요 없으면 삭제하고 새로 가입하게 해 주세요.",
-  "owner-only-delete": "계정 삭제는 센터 관리자(ops1 · ops2 · ops3)만 할 수 있습니다.",
+  "bad-state": "다른 관제가 먼저 처리했습니다. 목록을 새로 불러왔습니다.",
+  "not-found": "이 회원을 찾지 못했습니다. 목록을 새로 불러왔습니다.",
+  "owner-only": "관제 회원과 쇼핑몰 담당 계정은 센터 관리자(ops1, ops2, ops3)만 바꿀 수 있습니다.",
+  "shop-role": "쇼핑몰 담당 계정은 역할을 바꾸지 않습니다. 필요 없으면 삭제하고 새로 가입하게 해 주세요.",
+  "owner-only-delete": "계정 삭제는 센터 관리자(ops1, ops2, ops3)만 할 수 있습니다.",
   "same-family": "이미 그 가족입니다.",
   "bad-family": "옮길 가족을 골라 주세요.",
-  "family-not-found": "그 가족을 찾지 못했습니다 — 목록을 새로 불러왔습니다.",
-  "not-family-role": "가족은 어르신 · 보호자만 옮길 수 있습니다.",
-  "account-suspended": "이 관제 계정이 정지되었습니다 — 센터 관리자에게 문의해 주세요.",
+  "family-not-found": "그 가족을 찾지 못했습니다. 목록을 새로 불러왔습니다.",
+  "not-family-role": "가족은 어르신·보호자만 옮길 수 있습니다.",
+  "account-suspended": "이 관제 계정이 정지되었습니다. 센터 관리자에게 문의해 주세요.",
   "account-removed": "이 관제 계정을 찾을 수 없습니다.",
-  "role-changed": "이 계정의 역할이 바뀌었습니다 — 다시 로그인해 주세요.",
-  "json-only": "요청 형식이 맞지 않습니다 — 새로고침한 뒤 다시 해 주세요.",
-  "login-required": "로그인이 만료됐습니다 — 다시 로그인해 주세요.",
-  network: "서버에 연결하지 못했습니다 — 연결을 확인하고 새로고침해 주세요.",
+  "role-changed": "이 계정의 역할이 바뀌었습니다. 다시 로그인해 주세요.",
+  "json-only": "요청 형식이 맞지 않습니다. 새로고침한 뒤 다시 해 주세요.",
+  "login-required": "로그인이 만료됐습니다. 다시 로그인해 주세요.",
+  network: "서버에 연결하지 못했습니다. 연결을 확인하고 새로고침해 주세요.",
 };
 const errText = (code, message) => ERR[code] || message || `처리하지 못했습니다 (${code})`;
 // 메뉴 숫자 · 지금 처리할 일이 패널과 같은 승인 대기 수를 보게 — 패널이 새로 읽을 때마다 알린다
@@ -64,7 +64,7 @@ const ACTION_TEXT = {
 const when = (t) => (t ? fmtDateTime(Date.parse(t)) : "—");
 // 초대 링크로 온 가입은 누가 보낸 링크인지 붙인다 (2026-10-14 · lib/invite.js)
 const extraText = (p) =>
-  [p?.invitedBy && `${p.invitedBy} 님 초대`, p?.rel && `관계 ${p.rel}`, p?.region && `지역 ${p.region}`, p?.org && `소속 ${p.org}`].filter(Boolean).join(" · ");
+  [p?.invitedBy && `${p.invitedBy} 님 초대`, p?.rel && `관계 ${p.rel}`, p?.region && `지역 ${p.region}`, p?.org && `소속 ${p.org}`].filter(Boolean).join(", ");
 
 function copy(text) {
   try {
@@ -145,7 +145,7 @@ export default function CenterMembers({ onFamilies = null }) {
   if (!center) {
     return (
       <Panel>
-        <PanelHead title="회원 · 권한 (실제)" sub="관제 센터 계정 전용" />
+        <PanelHead title="회원·권한 (실제)" sub="관제 센터 계정 전용" />
         <div className="mt-2">
           <Note tone="info">{ERR["no-center"]} 지금 계정은 {user.name}입니다. 관제 로그인(/ops/login)에서 들어오세요.</Note>
         </div>
@@ -225,20 +225,20 @@ export default function CenterMembers({ onFamilies = null }) {
     if (!isUserRole(next)) return "";
     if (!famOn) {
       return next === "elder" && activeElders.length
-        ? ` 이 센터에는 이미 어르신 ${activeElders.join(" · ")} 님이 있습니다 — 지금은 한 센터 = 한 가족이라 약 · 일정 · 부탁 · SOS 기록을 함께 쓰고, 화면은 ${activeElders[0]} 님 기준으로 보입니다.`
+        ? ` 이 센터에는 이미 어르신 ${activeElders.join(", ")} 님이 있습니다. 지금은 한 센터 = 한 가족이라 약·일정·부탁·SOS 기록을 함께 쓰고, 화면은 ${activeElders[0]} 님 기준으로 보입니다.`
         : "";
     }
     const elders = eldersIn(m.home);
     return ` ${famTitle(m.home)}에 들어갑니다.${
       next === "elder" && elders.length
-        ? ` 이 가족에는 이미 어르신 ${elders.join(" · ")} 님이 있습니다 — 한 가족은 기록을 함께 쓰고 화면은 ${elders[0]} 님 기준으로 보입니다. 다른 댁이면 [가족 바꾸기]로 먼저 가족을 바꿔 주세요.`
+        ? ` 이 가족에는 이미 어르신 ${elders.join(", ")} 님이 있습니다. 한 가족은 기록을 함께 쓰고 화면은 ${elders[0]} 님 기준으로 보입니다. 다른 댁이면 [가족 바꾸기]로 먼저 가족을 바꿔 주세요.`
         : ""
-    }${next === "guardian" && guardiansIn(m.home) >= 5 ? ` 이 가족에는 보호자가 이미 ${guardiansIn(m.home)}명입니다 — 이용약관은 보호자를 최대 5명으로 정합니다.` : ""}${
-      isUserRole(m.requestedRole || m.role) ? "" : " 직원으로 신청한 가입이라 가족을 고르지 않았습니다 — 다른 가족이면 승인한 뒤 [옮기기]로 옮겨 주세요."
+    }${next === "guardian" && guardiansIn(m.home) >= 5 ? ` 이 가족에는 보호자가 이미 ${guardiansIn(m.home)}명입니다. 이용약관은 보호자를 최대 5명으로 정합니다.` : ""}${
+      isUserRole(m.requestedRole || m.role) ? "" : " 직원으로 신청한 가입이라 가족을 고르지 않았습니다. 다른 가족이면 승인한 뒤 [옮기기]로 옮겨 주세요."
     }`;
   };
   // 직원을 어르신 · 보호자로 바꾸면 계정에 적힌 가족(직원으로 가입했으면 첫 가족)에 들어간다 — 그 가족의 기록이 보이게 되므로 미리 알린다
-  const joinsNote = (m, next) => (famOn && isUserRole(next) && !isUserRole(m.role) ? ` 어르신 · 보호자가 되면 ${famTitle(m.home)}의 기록을 보게 됩니다 — 다른 가족이면 바꾼 뒤 회원 목록의 [옮기기]로 옮겨 주세요.` : "");
+  const joinsNote = (m, next) => (famOn && isUserRole(next) && !isUserRole(m.role) ? ` 어르신·보호자가 되면 ${famTitle(m.home)}의 기록을 보게 됩니다. 다른 가족이면 바꾼 뒤 회원 목록의 [옮기기]로 옮겨 주세요.` : "");
   // 관제 역할 · 관제 회원은 센터 관리자(ops1~3)만 바꾼다 — 관제 회원 화면에서는 고를 수 없게
   const owner = !!data?.owner;
   const roleChoices = owner ? ALL_ROLES : ALL_ROLES.filter((r) => r !== "ops");
@@ -294,9 +294,9 @@ export default function CenterMembers({ onFamilies = null }) {
     const next = mine.filter((n) => n !== m.name)[0];
     return [
       "되돌릴 수 없습니다. 이 아이디로는 더 로그인할 수 없고(지금 로그인해 있어도 15초 안에 막힙니다) 목록에서 사라집니다.",
-      "이 회원이 남긴 기록(일정 · 요청 · 음성 등)과 권한 변경 기록은 지워지지 않습니다.",
+      "이 회원이 남긴 기록(일정·요청·음성 등)과 권한 변경 기록은 지워지지 않습니다.",
       "같은 아이디로 다시 가입할 수 있습니다.",
-      main ? `이 ${famOn ? "가족" : "센터"}의 기록은 지금 ${m.name} 님 기준으로 보입니다 — 지우면 ${next ? `${next} 님` : "'어르신'"} 이름으로 보입니다 (기록 내용은 그대로).` : "",
+      main ? `이 ${famOn ? "가족" : "센터"}의 기록은 지금 ${m.name} 님 기준으로 보입니다. 지우면 ${next ? `${next} 님` : "'어르신'"} 이름으로 보입니다 (기록 내용은 그대로).` : "",
       "잠깐만 막으려면 삭제 대신 '정지'를 쓰세요.",
     ].filter(Boolean);
   };
@@ -327,7 +327,7 @@ export default function CenterMembers({ onFamilies = null }) {
         <Btn ghost small tone="muted" disabled={!!busy} aria-label={`${m.name} 임시 비밀번호 발급`} onClick={() => setPw({ m, temp: null })}>
           비밀번호
         </Btn>
-        <Btn ghost small tone="warn" disabled={!!busy} onClick={() => setAsk({ id: m.id, action: "suspend", title: `${m.name} 님 사용을 정지합니다`, body: "지금 로그인해 있어도 15초 안에 저장 · 조회가 막힙니다. '다시 사용'으로 되돌릴 수 있습니다." })}>
+        <Btn ghost small tone="warn" disabled={!!busy} onClick={() => setAsk({ id: m.id, action: "suspend", title: `${m.name} 님 사용을 정지합니다`, body: "지금 로그인해 있어도 15초 안에 저장·조회가 막힙니다. '다시 사용'으로 되돌릴 수 있습니다." })}>
           정지
         </Btn>
         {delBtn(m)}
@@ -357,8 +357,8 @@ export default function CenterMembers({ onFamilies = null }) {
   return (
     <Panel>
       <PanelHead
-        title={`${data?.center?.name || center.name} 회원 · 권한 (실제)`}
-        sub="이 센터에 가입한 사람만 보입니다 — 다른 센터 회원 · 기록은 섞이지 않습니다"
+        title={`${data?.center?.name || center.name} 회원, 권한 (실제)`}
+        sub="이 센터에 가입한 사람만 보입니다. 다른 센터 회원·기록은 섞이지 않습니다"
         right={<Btn ghost small onClick={load}>새로고침</Btn>}
       />
       {(error || notice) && (
@@ -381,7 +381,7 @@ export default function CenterMembers({ onFamilies = null }) {
         ? crowded.map(({ f, names }) => (
             <div key={f.id} className="mt-3">
               <Note tone="info">
-                <b>{f.title}</b>에 어르신 회원이 {names.length}명입니다 ({names.join(" · ")}) — 한 가족은 기록을 함께 쓰고, 화면의 어르신은 먼저 가입한 {names[0]} 님 기준으로 보입니다.
+                <b>{f.title}</b>에 어르신 회원이 {names.length}명입니다 ({names.join(", ")}). 한 가족은 기록을 함께 쓰고, 화면의 어르신은 먼저 가입한 {names[0]} 님 기준으로 보입니다.
                 서로 다른 댁이면 가족 관리에서 [가족 추가]로 가족을 만든 뒤 아래 회원 목록의 [옮기기]로 나눠 주세요.
               </Note>
             </div>
@@ -389,14 +389,14 @@ export default function CenterMembers({ onFamilies = null }) {
         : activeElders.length > 1 && (
             <div className="mt-3">
               <Note tone="info">
-                어르신 회원이 {activeElders.length}명입니다 — 지금은 한 센터가 한 가족의 기록을 쓰기 때문에, 모두 {activeElders[0]} 님의 약 · 일정 · 부탁 · 마음사서함을 함께 봅니다
+                어르신 회원이 {activeElders.length}명입니다. 지금은 한 센터가 한 가족의 기록을 쓰기 때문에, 모두 {activeElders[0]} 님의 약·일정·부탁·마음사서함을 함께 봅니다
                 (먼저 가입한 어르신 기준). 가족마다 따로 쓰려면 Supabase 에서 supabase/families.sql 을 한 번 실행해 주세요 (DEPLOY.md 4-19).
               </Note>
             </div>
           )}
       {data && !famOn && (
         <div className="mt-3">
-          <Note tone="warn">가족 나누기 칸이 아직 없습니다 — supabase/families.sql 을 실행하면 가족마다 기록 · 가입 코드가 따로 생깁니다 (DEPLOY.md 4-19). 그 전에는 한 센터가 한 가족입니다.</Note>
+          <Note tone="warn">가족 나누기 칸이 아직 없습니다. supabase/families.sql 을 실행하면 가족마다 기록·가입 코드가 따로 생깁니다 (DEPLOY.md 4-19). 그 전에는 한 센터가 한 가족입니다.</Note>
         </div>
       )}
 
@@ -409,29 +409,29 @@ export default function CenterMembers({ onFamilies = null }) {
           </span>
           <Btn ghost small onClick={() => code && (copy(code), copied2s("code"))}>{copied === "code" ? "복사됨" : "코드 복사"}</Btn>
           <span className="flex-1" />
-          <Btn ghost small tone="warn" disabled={busy === "code"} onClick={() => setAsk({ action: "rotate", title: famOn ? "센터 가입 코드를 새로 만듭니다" : "가입 코드를 새로 만듭니다", body: famOn ? `지금 코드는 바로 쓸 수 없게 됩니다. 이미 가입한 회원에게는 영향이 없습니다. 이 코드는 직원(컨시어지 · 파트너 · 관제) 가입용입니다 — 어르신 · 보호자는 가족 관리에서 가족마다 만든 가족 가입 코드로 가입합니다.` : `지금 코드는 바로 쓸 수 없게 됩니다. 이미 가입한 회원에게는 영향이 없습니다. 새 코드로 가입해도 같은 ${data?.center?.name || center.name} · 같은 가족 기록에 들어옵니다 — 새 가족 공간이 생기지 않습니다.` })}>
+          <Btn ghost small tone="warn" disabled={busy === "code"} onClick={() => setAsk({ action: "rotate", title: famOn ? "센터 가입 코드를 새로 만듭니다" : "가입 코드를 새로 만듭니다", body: famOn ? `지금 코드는 바로 쓸 수 없게 됩니다. 이미 가입한 회원에게는 영향이 없습니다. 이 코드는 직원(컨시어지·파트너·관제) 가입용입니다. 어르신·보호자는 가족 관리에서 가족마다 만든 가족 가입 코드로 가입합니다.` : `지금 코드는 바로 쓸 수 없게 됩니다. 이미 가입한 회원에게는 영향이 없습니다. 새 코드로 가입해도 같은 ${data?.center?.name || center.name}, 같은 가족 기록에 들어옵니다. 새 가족 공간이 생기지 않습니다.` })}>
             코드 바꾸기
           </Btn>
         </div>
         {famOn ? (
           <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] leading-[1.6] text-muted">
             <span>
-              이 코드는 <b className="text-ink">컨시어지 · 파트너 · 관제</b> 가입에만 씁니다. 어르신 · 보호자는 가족마다 따로 있는 <b className="text-ink">가족 가입 코드</b>로 가입합니다 — 코드가 다르면 다른 가족입니다.
+              이 코드는 <b className="text-ink">컨시어지·파트너·관제</b> 가입에만 씁니다. 어르신·보호자는 가족마다 따로 있는 <b className="text-ink">가족 가입 코드</b>로 가입합니다. 코드가 다르면 다른 가족입니다.
             </span>
             {onFamilies && (
-              <Btn ghost small onClick={onFamilies}>가족 관리 열기 — 가족 추가 · 가족 가입 코드</Btn>
+              <Btn ghost small onClick={onFamilies}>가족 관리 열기: 가족 추가, 가족 가입 코드</Btn>
             )}
           </p>
         ) : (
           <p className="mt-1.5 text-[11.5px] leading-[1.6] text-muted">
-            가입 코드는 &lsquo;어느 센터에 가입하나&rsquo;만 정합니다 — 지금은 한 센터 = 한 가족 기록이라, 코드를 바꿔도 같은 기록을 함께 씁니다.
+            가입 코드는 &lsquo;어느 센터에 가입하나&rsquo;만 정합니다. 지금은 한 센터 = 한 가족 기록이라, 코드를 바꿔도 같은 기록을 함께 씁니다.
           </p>
         )}
         <ul className="mt-2 space-y-1.5">
           {links.map(([a, url]) => (
             <li key={a.key} className="flex flex-wrap items-center gap-2 text-[12px]">
               <Pill tone={a.approval ? "gold" : "ok"}>{a.label}</Pill>
-              <span className="text-muted">{a.desc} · {a.approval ? "관제 승인 뒤 사용" : "가입하면 바로 사용"}</span>
+              <span className="text-muted">{a.desc}, {a.approval ? "관제 승인 뒤 사용" : "가입하면 바로 사용"}</span>
               <span className="min-w-0 flex-1 truncate font-num text-ink">{url}</span>
               <Btn ghost small onClick={() => (copy(url), copied2s(a.key))}>{copied === a.key ? "복사됨" : "링크 복사"}</Btn>
             </li>
@@ -443,7 +443,7 @@ export default function CenterMembers({ onFamilies = null }) {
       <h4 className="mt-5 text-[14px] font-bold text-navy">승인 대기 {pending.length ? `${pending.length}명` : ""}</h4>
       {pending.length === 0 ? (
         <div className="mt-2">
-          <Empty>승인할 가입 신청이 없습니다. 이용자 · 현장 · 영업 · 관제 모든 가입은 여기서 승인해야 로그인됩니다.</Empty>
+          <Empty>승인할 가입 신청이 없습니다. 이용자·현장·영업·관제 모든 가입은 여기서 승인해야 로그인됩니다.</Empty>
         </div>
       ) : (
         <ul className="mt-2 space-y-2">
@@ -457,9 +457,9 @@ export default function CenterMembers({ onFamilies = null }) {
                 </div>
                 <div className="mt-0.5 text-[12px] text-muted">
                   신청 {when(m.createdAt)}
-                  {m.phone ? ` · ${m.phone}` : ""}
-                  {extraText(m.profile) ? ` · ${extraText(m.profile)}` : ""}
-                  {famOn && isUserRole(m.requestedRole || m.role) ? ` · 가족 ${famTitle(m.household)}` : ""}
+                  {m.phone ? `, ${m.phone}` : ""}
+                  {extraText(m.profile) ? `, ${extraText(m.profile)}` : ""}
+                  {famOn && isUserRole(m.requestedRole || m.role) ? `, 가족 ${famTitle(m.household)}` : ""}
                 </div>
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -504,20 +504,20 @@ export default function CenterMembers({ onFamilies = null }) {
         <Table
           dense
           cols={[
-            { k: "name", label: "이름 · 아이디", render: (m) => nameCell(m) },
+            { k: "name", label: "이름·아이디", render: (m) => nameCell(m) },
             { k: "role", label: "역할 (영역)", w: 210, render: (m) => roleCell(m) },
             ...(famOn ? [{ k: "family", label: "가족", w: 190, render: (m) => famCell(m) }] : []),
             { k: "status", label: "상태", w: 90, render: (m) => statusCell(m) },
-            { k: "createdAt", label: "가입 · 승인", w: 150, render: (m) => <span className="text-[12px] text-muted">{when(m.createdAt)}{m.approvedBy ? <><br />{m.status === "rejected" ? "거절" : "승인"} {m.approvedBy}</> : null}</span> },
+            { k: "createdAt", label: "가입, 승인", w: 150, render: (m) => <span className="text-[12px] text-muted">{when(m.createdAt)}{m.approvedBy ? <><br />{m.status === "rejected" ? "거절" : "승인"} {m.approvedBy}</> : null}</span> },
             { k: "last", label: "마지막 로그인", w: 120, render: (m) => <span className="font-num text-[12px] text-muted">{when(m.lastLoginAt)}</span> },
             { k: "act", label: "", w: 215, render: (m) => actCell(m) },
           ]}
           rows={listed}
-          empty="아직 회원이 없습니다 — 위 가입 링크를 나눠 주세요."
+          empty="아직 회원이 없습니다. 위 가입 링크를 나눠 주세요."
         />
       </div>
       <ul className="mt-2 space-y-2 sm:hidden">
-        {listed.length === 0 && <li><Empty>아직 회원이 없습니다 — 위 가입 링크를 나눠 주세요.</Empty></li>}
+        {listed.length === 0 && <li><Empty>아직 회원이 없습니다. 위 가입 링크를 나눠 주세요.</Empty></li>}
         {listed.map((m) => (
           <li key={m.id} className="card-glass rounded-xl px-3 py-2.5">
             <div className="flex items-start justify-between gap-2">
@@ -529,7 +529,7 @@ export default function CenterMembers({ onFamilies = null }) {
             <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-[12px] text-muted">
               <span>
                 가입 {when(m.createdAt)}
-                {m.approvedBy ? ` · ${m.status === "rejected" ? "거절" : "승인"} ${m.approvedBy}` : ""} · 마지막 로그인 {when(m.lastLoginAt)}
+                {m.approvedBy ? `, ${m.status === "rejected" ? "거절" : "승인"} ${m.approvedBy}` : ""}, 마지막 로그인 {when(m.lastLoginAt)}
               </span>
               {actCell(m)}
             </div>
@@ -603,7 +603,7 @@ export default function CenterMembers({ onFamilies = null }) {
         {pw && !pw.temp && (
           <ul className="mt-2 list-disc space-y-1 pl-4 text-[13px] leading-[1.6] text-ink">
             <li>
-              <b>전화로 본인인지 먼저 확인해 주세요</b> — 가입할 때 적은 이름{pw.m.phone ? ` · 휴대폰 ${pw.m.phone}` : ""}.
+              <b>전화로 본인인지 먼저 확인해 주세요</b>: 가입할 때 적은 이름{pw.m.phone ? `, 휴대폰 ${pw.m.phone}` : ""}.
             </li>
             <li>지금 비밀번호는 바로 쓸 수 없게 되고, 이 아이디로 로그인해 있던 기기는 모두 다시 로그인해야 합니다.</li>
             <li>임시 비밀번호로 로그인하면 새 비밀번호를 정해야 앱을 쓸 수 있습니다.</li>
@@ -648,12 +648,12 @@ export default function CenterMembers({ onFamilies = null }) {
             </label>
             {move.m.status === "pending" ? (
               <ul className="mt-2 list-disc space-y-1 pl-4 text-[13px] leading-[1.6] text-ink">
-                <li>아직 승인 전이라 옮길 기록이 없습니다 — 승인하면 고른 가족에 들어갑니다.</li>
+                <li>아직 승인 전이라 옮길 기록이 없습니다. 승인하면 고른 가족에 들어갑니다.</li>
                 <li>바꾼 사실은 권한 변경 기록과 두 가족의 감사로그에 남습니다.</li>
               </ul>
             ) : (
               <ul className="mt-2 list-disc space-y-1 pl-4 text-[13px] leading-[1.6] text-ink">
-                <li>이 회원이 남긴 기록(일정 · 요청 · 음성 등)은 지금 가족에 그대로 남습니다 — 사람만 옮깁니다.</li>
+                <li>이 회원이 남긴 기록(일정·요청·음성 등)은 지금 가족에 그대로 남습니다. 사람만 옮깁니다.</li>
                 <li>지금 로그인해 있으면 15초 안에 화면이 멈추고, 다시 로그인하면 새 가족의 기록이 열립니다.</li>
                 <li>옮긴 사실은 권한 변경 기록과 두 가족의 감사로그에 남습니다. 다시 옮겨 되돌릴 수 있습니다.</li>
               </ul>

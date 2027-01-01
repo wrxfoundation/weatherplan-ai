@@ -43,30 +43,30 @@ function EventRow({ e, rights, onEdit, onRemove }) {
           <div className="text-[18px] font-extrabold leading-[1.35]">{e.title}</div>
           <div className="text-[14px] leading-[1.5]" style={{ color: "#4A4F5E" }}>
             {/* 자동으로 붙은 '동행 필요 / 불필요'는 지금 동행 값으로 읽는다 (예전 기록의 메모가 바뀐 동행과 어긋나지 않게) */}
-            {[e.source, /^동행 (불)?필요$/.test(e.note || "") ? (e.escort ? "동행 필요" : "동행 불필요") : e.note, e.editedAt ? "수정됨" : ""].filter(Boolean).join(" · ")}
+            {[e.source, /^동행 (불)?필요$/.test(e.note || "") ? (e.escort ? "동행 필요" : "동행 불필요") : e.note, e.editedAt ? "수정됨" : ""].filter(Boolean).join(", ")}
           </div>
           {/* 확정 뒤 바꾼 것을 관제가 반려 — 일정은 원래 확정 값으로 돌아갔다 */}
           {e.changeRejected && e.approval === "approved" && (
             <span className="mt-1 inline-flex rounded-full bg-white px-2.5 py-0.5 text-[12px] font-extrabold" style={{ color: "#5E6270" }}>
-              바꾼 내용 관제 반려{e.changeRejected.reason ? ` — ${e.changeRejected.reason}` : ""} · 원래 일정 그대로
+              바꾼 내용 관제 반려{e.changeRejected.reason ? `, ${e.changeRejected.reason}` : ""}, 원래 일정 그대로
             </span>
           )}
           {/* 승인 상태 — 승인 전에는 확정된 일정처럼 보이면 안 된다 */}
           {e.approval === "pending" && (
             <span className="mt-1 inline-flex rounded-full bg-white px-2.5 py-0.5 text-[12px] font-extrabold" style={{ color: TONE.gold.fg }}>
-              {e.reapproval ? "바뀐 내용 관제 재승인 대기" : "관제 승인 대기"} {e.escort ? "· 동행 필요" : "· 동행 불필요"}
+              {e.reapproval ? "바뀐 내용 관제 재승인 대기" : "관제 승인 대기"} {e.escort ? "(동행 필요)" : "(동행 불필요)"}
             </span>
           )}
           {/* 반려는 위험 신호가 아니다 — 빨강 대신 회색 */}
           {e.approval === "rejected" && (
             <span className="mt-1 inline-flex rounded-full bg-white px-2.5 py-0.5 text-[12px] font-extrabold" style={{ color: "#5E6270" }}>
-              관제 반려{e.rejectReason ? ` — ${e.rejectReason}` : ""}
+              관제 반려{e.rejectReason ? `, ${e.rejectReason}` : ""}
             </span>
           )}
           {/* 병원 일정 — 관제가 승인한 동행 건만 '동행 확정'. 누가 가는지는 배차가 정해지기 전엔 지어내지 않는다 */}
           {e.kind === "hospital" && e.approval === "approved" && e.escort && (
             <span className="mt-1 inline-flex rounded-full bg-white px-2.5 py-0.5 text-[12px] font-extrabold" style={{ color: TONE.green.fg }}>
-              동행 확정{e.escortTeam ? ` — ${e.escortTeam}` : " — 담당자는 관제가 배정 후 안내"}
+              동행 확정{e.escortTeam ? `, ${e.escortTeam}` : ", 담당자는 관제가 배정 후 안내"}
             </span>
           )}
           {e.reqId && (
@@ -95,7 +95,7 @@ function EventRow({ e, rights, onEdit, onRemove }) {
           <p className="text-[16px] font-extrabold">{cancel ? "확정된 일정을 취소할까요?" : "이 일정을 지울까요?"}</p>
           <p className="mt-0.5 text-[13px] leading-[1.6]" style={{ color: "#5E6270" }}>
             {cancel
-              ? "관제에 바로 알리고, 잡혀 있던 동행 · 차량도 함께 거둡니다. 기록에는 '취소'로 남습니다."
+              ? "관제에 바로 알리고, 잡혀 있던 동행·차량도 함께 거둡니다. 기록에는 '취소'로 남습니다."
               : e.approval === "pending"
                 ? "관제에 보낸 승인 요청도 함께 거둡니다."
                 : "가족 달력에서 빠집니다."}
@@ -193,14 +193,14 @@ export default function CalendarPage() {
     if (eventOwner(e) === "concierge") {
       dispatch({
         type: "addOpsMessage",
-        payload: { from: "보호자", role: "guardian", kind: "event", text: `컨시어지가 등록한 진료 예약을 보호자가 지웠습니다 — ${e.title} · ${md(e.at)} ${hm(e.at)}${e.escort ? " · 동행 배차 정리 필요" : ""}${reason?.trim() ? ` · ${reason.trim()}` : ""}` },
+        payload: { from: "보호자", role: "guardian", kind: "event", text: `컨시어지가 등록한 진료 예약을 보호자가 지웠습니다. ${e.title}, ${md(e.at)} ${hm(e.at)}${e.escort ? ", 동행 배차 정리 필요" : ""}${reason?.trim() ? `, ${reason.trim()}` : ""}` },
       });
     }
     dispatch({
       type: "pushEvent",
       payload: cancel
-        ? { kind: "일정", text: `보호자 일정 취소 — ${e.title}${reason?.trim() ? ` · ${reason.trim()}` : ""} · 동행 · 차량 정리 필요`, color: "#F0D9A8" }
-        : { kind: "일정", text: `${e.approval === "pending" ? "보호자 일정요청 철회" : "가족 일정 삭제"} — ${e.title}`, color: "#8FA9CC" },
+        ? { kind: "일정", text: `보호자 일정 취소: ${e.title}${reason?.trim() ? `, ${reason.trim()}` : ""}, 동행·차량 정리 필요`, color: "#F0D9A8" }
+        : { kind: "일정", text: `${e.approval === "pending" ? "보호자 일정요청 철회" : "가족 일정 삭제"}: ${e.title}`, color: "#8FA9CC" },
     });
   };
   const isToday = (d) => d === today.getDate() && ym.m === today.getMonth() && ym.y === today.getFullYear();
@@ -213,14 +213,14 @@ export default function CalendarPage() {
   const legend = [
     ["green", "병원"],
     ["beige", "안심방문"],
-    ["blue", "배송 · 그 밖"],
+    ["blue", "배송·그 밖"],
     ["purple", "가족"],
   ].filter(([t]) => Object.values(monthEvents).flat().some((e) => eventTone(e.kind) === t));
 
   return (
     <>
       <Head>
-        <title>예약 — K-CARE</title>
+        <title>예약 | K-CARE</title>
       </Head>
       <FamilyLayout sub={`${honor} 일정`} title="예약" face={false}>
         {/* 다가오는 일정 — 회의: 지정 기간 내 알람은 팝업 표기. 한 줄로 알리고 누르면 펼친다 */}
@@ -285,7 +285,7 @@ export default function CalendarPage() {
           </div>
           <Link href="/family/hospitals" className="flex min-h-[44px] items-center justify-between gap-2 text-[15px] font-extrabold" style={{ color: TONE.green.fg }}>
             <span>
-              전체 병원 · 다니시던 병원 등록
+              전체 병원, 다니시던 병원 등록
               {state.myHospitals.length > 0 && <span className="font-bold"> (등록 {state.myHospitals.length}곳)</span>}
             </span>
             <Line name="chevR" size={20} />
@@ -327,7 +327,7 @@ export default function CalendarPage() {
                   type="button"
                   onClick={() => setSelected(d)}
                   /* 숫자만 있으면 스크린리더가 "15" 라고만 읽는다 — 무슨 날인지 말해 준다 */
-                  aria-label={`${ym.m + 1}월 ${d}일${tdy ? " 오늘" : ""}${evs.length ? ` · 일정 ${evs.length}건` : ""}`}
+                  aria-label={`${ym.m + 1}월 ${d}일${tdy ? " 오늘" : ""}${evs.length ? `, 일정 ${evs.length}건` : ""}`}
                   aria-pressed={sel}
                   className="ds-tap"
                   style={{
@@ -363,8 +363,8 @@ export default function CalendarPage() {
         {/* 고른 날 일정 */}
         <div className="ds-r flex flex-col gap-2.5" style={{ "--d": "160ms" }}>
           <h2 className="m-0 text-[18px] font-extrabold">
-            {ym.m + 1}월 {selected}일{isToday(selected) ? " · 오늘" : ""}
-            {dayEvents.length > 1 ? ` · ${dayEvents.length}건` : ""}
+            {ym.m + 1}월 {selected}일{isToday(selected) ? ", 오늘" : ""}
+            {dayEvents.length > 1 ? `, ${dayEvents.length}건` : ""}
           </h2>
           {dayEvents.length === 0 ? (
             <div className="ds-swap rounded-[22px] p-[18px] text-center text-[16px] font-bold" style={{ background: "#F3F1EC", color: "#5E6270" }}>
@@ -386,7 +386,7 @@ export default function CalendarPage() {
             <ul className="m-0 flex list-none flex-col gap-1.5 p-0 pb-1">
               {cancelled.map((x) => (
                 <li key={`${x.id}-${x.removed.at}`} className="text-[14px] leading-[1.6]" style={{ color: "#4A4F5E" }}>
-                  <b className="ds-num">{md(x.at)}</b> {x.title} — {x.removed.by || "취소"} 취소{x.removed.reason ? ` · ${x.removed.reason}` : ""}
+                  <b className="ds-num">{md(x.at)}</b> {x.title}: {x.removed.by || "취소"} 취소{x.removed.reason ? `, ${x.removed.reason}` : ""}
                 </li>
               ))}
             </ul>
@@ -414,10 +414,10 @@ export default function CalendarPage() {
                   ev.approval === "pending"
                     ? {
                         kind: "일정",
-                        text: `보호자 일정등록 요청 — ${ev.title}${ev.escort ? " · 동행 필요" : " · 동행 불필요"} · 관제 검토 대기`,
+                        text: `보호자 일정등록 요청: ${ev.title}${ev.escort ? ", 동행 필요" : ", 동행 불필요"}, 관제 검토 대기`,
                         color: "#B08D57",
                       }
-                    : { kind: "일정", text: `가족 일정 등록 — ${ev.title}`, color: "#8FA9CC" },
+                    : { kind: "일정", text: `가족 일정 등록: ${ev.title}`, color: "#8FA9CC" },
               });
               const d = new Date(ev.at);
               if (Number.isFinite(d.getTime())) {
@@ -452,11 +452,11 @@ export default function CalendarPage() {
               if (eventOwner(editing) === "concierge" && ev.at !== editing.at) {
                 dispatch({
                   type: "addOpsMessage",
-                  payload: { from: "보호자", role: "guardian", kind: "event", text: `컨시어지가 등록한 진료 예약 시간을 보호자가 바꿨습니다 — ${ev.title} · ${md(editing.at)} ${hm(editing.at)} → ${md(ev.at)} ${hm(ev.at)}${editing.escort ? " · 동행 배차 확인" : ""}` },
+                  payload: { from: "보호자", role: "guardian", kind: "event", text: `컨시어지가 등록한 진료 예약 시간을 보호자가 바꿨습니다. ${ev.title}, ${md(editing.at)} ${hm(editing.at)} → ${md(ev.at)} ${hm(ev.at)}${editing.escort ? ", 동행 배차 확인" : ""}` },
                 });
               }
               if (moved) {
-                dispatch({ type: "pushEvent", payload: { kind: "일정", text: `보호자 일정 변경 — ${ev.title} · ${md(ev.at)} ${hm(ev.at)} · 관제 재승인 대기`, color: "#B08D57" } });
+                dispatch({ type: "pushEvent", payload: { kind: "일정", text: `보호자 일정 변경: ${ev.title}, ${md(ev.at)} ${hm(ev.at)}, 관제 재승인 대기`, color: "#B08D57" } });
               }
               const d = new Date(ev.at);
               if (Number.isFinite(d.getTime())) {
@@ -511,29 +511,29 @@ function CreateEventSheet({ defaultDate, initial, onClose, onCreate, honor }) {
       <p className="text-[14px] leading-[1.6]" style={{ color: "#5E6270" }}>
         {initial
           ? initial.approval === "approved"
-            ? "확정된 일정입니다 — 날짜 · 시간 · 종류 · 동행을 바꾸면 관제가 다시 확인한 뒤 확정됩니다. 내용만 고치면 바로 반영됩니다."
+            ? "확정된 일정입니다. 날짜·시간·종류·동행을 바꾸면 관제가 다시 확인한 뒤 확정됩니다. 내용만 고치면 바로 반영됩니다."
             : `수정 내용은 ${honor}·컨시어지 달력에 바로 반영됩니다.`
           : needsApproval
             ? "관제가 팀 배정과 배차를 검토한 뒤 승인하면 모든 화면의 달력에 올라갑니다."
-            : "가족끼리 보는 일정입니다 — 승인 없이 바로 등록됩니다."}
+            : "가족끼리 보는 일정입니다. 승인 없이 바로 등록됩니다."}
       </p>
 
       {/* 수정할 때는 일정 종류(가족 · K-CARE)를 바꾸지 않는다 — 바꾸려면 지우고 다시 등록 (승인 흐름이 섞이지 않게) */}
       {initial && (
         <div className="rounded-[16px] px-3.5 py-2.5 text-[14px] font-extrabold" style={{ background: "#F3F1EC", color: "#3A3F50" }}>
           {needsApproval
-            ? "K-CARE 일정 · 관제 승인 일정"
+            ? "K-CARE 일정, 관제 승인 일정"
             : eventOwner(initial) === "concierge"
-              ? "컨시어지가 병원과 잡은 진료 예약 · 바꾸면 담당 컨시어지 · 관제에 알립니다"
-              : "가족 일정 · 승인 없이 바로"}
+              ? "컨시어지가 병원과 잡은 진료 예약·바꾸면 담당 컨시어지·관제에 알립니다"
+              : "가족 일정, 승인 없이 바로"}
         </div>
       )}
 
       {/* 어떤 일정인가 — 이걸 먼저 고르면 아래 폼의 의미가 달라진다 */}
       {!initial && <div role="group" aria-label="일정 종류" className="grid grid-cols-2 gap-2">
         {[
-          ["family", "가족 일정", "생일 · 방문 · 모임", false],
-          ["kcare", "K-CARE 일정", "방문 · 동행 · 병원", true],
+          ["family", "가족 일정", "생일·방문·모임", false],
+          ["kcare", "K-CARE 일정", "방문·동행·병원", true],
         ].map(([k, label, desc, approve]) => (
           <Choice key={k} on={mode === k} onClick={() => setMode(k)}>
             <span className="block text-[16px] font-extrabold">{label}</span>
@@ -553,7 +553,7 @@ function CreateEventSheet({ defaultDate, initial, onClose, onCreate, honor }) {
           <div className="text-[15px] font-extrabold">동행 서비스</div>
           <div className="grid grid-cols-2 gap-2">
             {[
-              [true, "필요합니다", "컨시어지 배정 · 배차까지 검토합니다"],
+              [true, "필요합니다", "컨시어지 배정·배차까지 검토합니다"],
               [false, "필요 없습니다", "일정만 공유합니다"],
             ].map(([v, label, desc]) => (
               <Choice key={String(v)} on={escort === v} onClick={() => setEscort(v)}>
@@ -592,7 +592,7 @@ function CreateEventSheet({ defaultDate, initial, onClose, onCreate, honor }) {
           id="ev-title"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder="예: 주말 방문 · 점심 함께"
+          placeholder="예: 주말 방문, 점심 함께"
           className="min-h-[52px] w-full rounded-[16px] border-2 border-[#E3DED3] bg-white px-3.5 text-[17px] outline-none focus:border-[#1B2340]"
         />
       </div>

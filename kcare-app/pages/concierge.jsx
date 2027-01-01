@@ -51,6 +51,7 @@ import {
   useToday,
 } from "../components/ConciergeToday";
 import { checkupFor, headlineFor, isMeet, visitText } from "../lib/checkup";
+import { tidyName } from "../lib/text";
 import { requiredFor } from "../lib/ops-mgmt";
 import { MEET_DEMO, RESULT_TONE, VISIT_GRADES, meetPeriod } from "../lib/visit-report";
 import { useStoreCatalog } from "../lib/store-client";
@@ -99,7 +100,7 @@ const TABS = [
   { key: "today", label: "오늘", icon: "home" },
   { key: "client", label: "고객", icon: "user" },
   { key: "mailbox", label: "마음사서함", icon: "chat" },
-  { key: "visit", label: "방문 · 리포트", icon: "door" },
+  { key: "visit", label: "방문·리포트", icon: "door" },
   { key: "suggest", label: "제안", icon: "diamond" },
   // 정산 탭은 숨겼다 (2026-08-12 실무진 "내용 숨기기") — 수익 정보가 시연 화면에
   // 노출되면 곤란하다는 판단. 코드는 남겨 두고 메뉴에서만 뺀다.
@@ -184,7 +185,7 @@ function ConciergePage() {
       scheduledDate: propDate || null,
       scheduledTime: propDate ? propTime : "",
       status: "requested",
-      history: [{ at, status: "requested", note: `${p.history?.[0]?.note || "컨시어지 제안"} · ${propLabel} 수락 대기${propDate ? ` · 제안 일정 ${propDate} ${propTime}` : ""}` }],
+      history: [{ at, status: "requested", note: `${p.history?.[0]?.note || "컨시어지 제안"}, ${propLabel} 수락 대기${propDate ? `, 제안 일정 ${propDate} ${propTime}` : ""}` }],
     };
   };
   const [reqSent, setReqSent] = useState(false);
@@ -201,7 +202,7 @@ function ConciergePage() {
   const sendOpsMsg = (text) => {
     if (!text) return;
     dispatch({ type: "addOpsMessage", payload: { from: `컨시어지 ${ME}`, role: "concierge", text } });
-    push("관제 연락", `컨시어지 ${ME} — ${text}`, "#8FA9CC");
+    push("관제 연락", `컨시어지 ${ME}: ${text}`, "#8FA9CC");
     setOpsMsgText("");
   };
   // 어르신 SOS — 시각 · 어르신 번호(테스트 가구는 가입 상담에서 받은 번호) · 알림음 (2026-10-02)
@@ -311,7 +312,7 @@ function ConciergePage() {
   const [sentGlow, setSentGlow] = useState(false);
   useEffect(() => {
     if (sentNow && !sentSeen.current) {
-      toast("관제 검수 완료 · 보호자 앱에 발송");
+      toast("관제 검수 완료, 보호자 앱에 발송");
       setSentGlow(true);
     }
     sentSeen.current = sentNow;
@@ -342,11 +343,11 @@ function ConciergePage() {
   const othersRemoved = (state.eventsRemoved || []).filter((e) => eventOwner(e) === "concierge" && e.removed?.by && e.removed.by !== ME && e.at > Date.now() - 86400000);
   const saveAppt = (e, patch) => {
     dispatch({ type: "updateEvent", id: e.id, patch, by: ME, role: "concierge", title: patch.title || e.title });
-    push("예약", `진료 예약 수정 — ${patch.title || e.title} · 보호자·어르신 캘린더 반영`, "#8FA9CC");
+    push("예약", `진료 예약 수정: ${patch.title || e.title}, 보호자·어르신 캘린더 반영`, "#8FA9CC");
   };
   const removeAppt = (e) => {
     dispatch({ type: "removeEvent", id: e.id, mode: "delete", by: ME, title: e.title });
-    push("예약", `진료 예약 삭제 — ${e.title}`, "#8FA9CC");
+    push("예약", `진료 예약 삭제: ${e.title}`, "#8FA9CC");
   };
 
   const a1 = TODAY_ROUTE[0];
@@ -373,8 +374,8 @@ function ConciergePage() {
     age: center ? null : ELDER.age,
     time: r.scheduledTime || "시간 미정",
     where: r.hospital || "",
-    detail: `해주세요 — ${svcTitle(r.type)}`,
-    crew: r.partner ? `${r.assignee} · ${r.partner} (2인)` : `${r.assignee || ME} 1인`,
+    detail: `해주세요: ${svcTitle(r.type)}`,
+    crew: r.partner ? `${r.assignee}, ${r.partner} (2인)` : `${r.assignee || ME} 1인`,
     memo: r.detail || "",
   });
   const reqJobs = (state.requests || []).filter((r) => mineReq(r) && ["confirmed", "inProgress", "cancelRequested"].includes(r.status)).map(reqJob);
@@ -397,7 +398,7 @@ function ConciergePage() {
     // 누가 가는지는 관제 배차가 정한다 — 정해지기 전에 지어 쓰지 않는다. 등록 때 저절로 붙은 '동행 필요' 글은 메모에 싣지 않는다
     // (전에는 그 글이 배차 칸에 들어가 '배차 동행 필요'로 읽혔다 · 2026-10-30 현장 확인)
     crew: "관제가 배정 후 안내",
-    memo: [/^동행 (불)?필요$/.test(e.note || "") ? null : e.note, e.source ? `공유 일정 · ${e.source}` : "공유 일정"].filter(Boolean).join(" · "),
+    memo: [/^동행 (불)?필요$/.test(e.note || "") ? null : e.note, e.source ? `공유 일정, ${e.source}` : "공유 일정"].filter(Boolean).join(", "),
     ...extra,
   });
   const evJobs = eventsFor(state.events, "concierge")
@@ -456,7 +457,7 @@ function ConciergePage() {
         ...today.focus,
         chips: [
           ["주의", "청력 저하", "#8A5D12"],
-          ["장비", today.focus.kind === "escort" ? "휠체어 · 차량" : "욕실 센서 점검", "#3B5C8A"],
+          ["장비", today.focus.kind === "escort" ? "휠체어·차량" : "욕실 센서 점검", "#3B5C8A"],
           ["환경", "반려견 1마리", "#7A4C8A"],
         ],
       }
@@ -478,7 +479,7 @@ function ConciergePage() {
     nowReq && !live && !center
       ? [
           ["주의", "청력 저하", "#8A5D12"],
-          ...(/병원/.test(svcTitle(nowReq.type)) ? [["장비", "휠체어 · 차량", "#3B5C8A"]] : []),
+          ...(/병원/.test(svcTitle(nowReq.type)) ? [["장비", "휠체어·차량", "#3B5C8A"]] : []),
           ["환경", "반려견 1마리", "#7A4C8A"],
         ]
       : [];
@@ -497,7 +498,7 @@ function ConciergePage() {
   // 나머지 예시 고객은 누르면 그렇다고만 알린다 (목업도 김순자 고객만 열린다)
   const [clientOpen, setClientOpen] = useState(null);
   const openClient = (c) => {
-    if (c.name !== myElder) return toast(`예시 고객 — ${myElder} 고객만 열려요`);
+    if (c.name !== myElder) return toast(`예시 고객: ${myElder} 고객만 열려요`);
     setHealthEdit(false);
     setClientOpen(c);
     window.scrollTo(0, 0);
@@ -541,8 +542,8 @@ function ConciergePage() {
     });
     // 가족에게 가는 것은 관제가 검수하고 '보호자 리포트 발송'을 누를 때다 — 동행 기록도 그때 같이 간다.
     // 전에는 이 버튼을 누르자마자 '가족에게 전달됨'이라고 했지만 실제로는 관제 검수 대기였다 (2026-10-02 QA)
-    push("리포트", `${ME} · ${elderNameOf(state.onboarding)} ${reportKind}${escortSaved ? " · 동행 기록" : ""} 제출 — 관제 검수 대기`, "#8FA9CC");
-    toast("제출했어요 · 관제 검수를 기다려요");
+    push("리포트", `${ME}, ${elderNameOf(state.onboarding)} ${reportKind}${escortSaved ? ", 동행 기록" : ""} 제출, 관제 검수 대기`, "#8FA9CC");
+    toast("제출했어요. 관제 검수를 기다려요");
   };
 
   // ── 마음사서함 (2026-09-22 명세) ──
@@ -567,25 +568,25 @@ function ConciergePage() {
   const sosDispatchBanner =
     state.demo.sos && state.ops.sosDispatched && sosForMe ? (
       <div role="alert" className={`animate-sosPulse rounded-2xl bg-danger p-4 text-white ${sosAck ? "" : "mt-3"}`}>
-        <div className="text-[12px] font-bold tracking-[.14em] opacity-85">긴급 급파 · 관제 지시</div>
+        <div className="text-[12px] font-bold opacity-85">긴급 급파, 관제 지시</div>
         <div className="mt-1 text-[18px] font-bold leading-[1.4]">
-          {LIVE_ELDER}님 SOS — {center ? "관제가 출동을 지시했습니다" : "최근접 동행자로 지정되었습니다"}
+          {LIVE_ELDER}님 SOS: {center ? "관제가 출동을 지시했습니다" : "최근접 동행자로 지정되었습니다"}
         </div>
         <div className="mt-0.5 text-[13px] opacity-90">
           {/* 센터 공간은 거리 · 도착 예정을 계산하지 않는다 — 예시 값을 보이지 않는다 */}
           {/* 테스트 가구도 센터 공간처럼 — 예시 거리 · 짝(서다인) · 도착 예정을 실제 급파에 붙이지 않는다 (2026-10-19 점검 L-10) */}
-          {center || live ? `${LIVE_ELDER} 님 댁으로 · 거리 · 도착 예정은 베타에서 계산하지 않습니다` : "대치동 자택 1.2km · 도착 예정 6분 (예시)"}
+          {center || live ? `${LIVE_ELDER} 님 댁으로, 거리, 도착 예정은 베타에서 계산하지 않습니다` : "대치동 자택 1.2km, 도착 예정 6분 (예시)"}
         </div>
         <button
           onClick={() => {
             if (sosAck) return;
             dispatch({ type: "sosAccept", by: ME, sosAt: state.demo.sosAt || null });
-            push("대응", `${ME} 급파 수락 — 이동 시작${center || live ? "" : " (도착 예정 6분 · 예시)"}`, "#FF8A80");
+            push("대응", `${ME} 급파 수락: 이동 시작${center || live ? "" : " (도착 예정 6분, 예시)"}`, "#FF8A80");
           }}
           disabled={sosAck}
           className="btn-press mt-3 w-full rounded-[10px] bg-white py-3 text-[16px] font-bold text-danger disabled:opacity-80"
         >
-          {sosAck ? "✓ 수락됨 — 이동 중 (관제 공유)" : "급파 수락 · 이동 시작"}
+          {sosAck ? "✓ 수락됨: 이동 중 (관제 공유)" : "급파 수락, 이동 시작"}
         </button>
       </div>
     ) : null;
@@ -593,23 +594,20 @@ function ConciergePage() {
   return (
     <>
       <Head>
-        <title>컨시어지 — K-CARE</title>
+        <title>컨시어지 | K-CARE</title>
       </Head>
       <Splash service="concierge" />
       {toastEl}
       <div className="min-h-screen bg-nav">
         <div className="relative mx-auto flex min-h-screen w-full max-w-[430px] flex-col bg-paper">
-          <header className="sticky top-0 z-20 border-b border-navy/10 bg-paper/95 px-5 pb-3 pt-4 backdrop-blur">
+          <header className="sticky top-0 z-20 border-b border-navy/10 bg-paper px-5 pb-3 pt-4">
             {/* 이름·등급과 시연 버튼을 한 줄에 욱여넣으니 390px 에서 둘 다 두 줄로
                 접혔다. 이름은 한 줄로 붙들고(줄바꿈 금지), 시연 컨트롤은 아래 줄로 뺀다. */}
             <div className="flex items-center justify-between gap-2">
               <div className="min-w-0">
-                <div className="font-num text-[11px] font-bold tracking-[.18em] text-gold">
-                  CONCIERGE
-                </div>
-                <div className="mt-0.5 flex items-center gap-2">
+                <div className="flex items-center gap-2">
                   {/* 이 화면의 h1 — 없으면 문서에 제목 계층이 아예 없다 */}
-                  <h1 className="whitespace-nowrap text-[21px] font-black text-navy">{ME} · 주 동행</h1>
+                  <h1 className="whitespace-nowrap text-[21px] font-black text-navy">{ME}, 주 동행</h1>
                   {/* 등급은 예시 정산 값 — 관제 센터 공간의 새 컨시어지에게는 붙이지 않는다 */}
                   {!center && (
                     <span className="chip-gold shrink-0 rounded-full px-2 py-[3px] font-num text-[10px] font-bold">
@@ -643,10 +641,10 @@ function ConciergePage() {
                 머리 안에 둔다 — 머리는 스크롤해도 붙어 있다. 본문 안에서는 아래로 내리면 사라졌다 (2026-10-19 점검 C-10) ── */}
             {state.demo.sos && (!state.ops.sosDispatched || !sosForMe) && (
               <div role="alert" className="animate-sosPulse mt-3 rounded-2xl bg-danger p-4 text-white">
-                <div className="text-[12px] font-bold tracking-[.14em] opacity-85">긴급 · 어르신 SOS</div>
+                <div className="text-[12px] font-bold opacity-85">긴급, 어르신 SOS</div>
                 <div className="mt-1 text-[18px] font-bold leading-[1.4]">{LIVE_ELDER}님이 SOS를 눌렀습니다</div>
                 <div className="mt-0.5 text-[13px] opacity-90">
-                  {sosTime ? `${sosTime} · ` : ""}
+                  {sosTime ? `${sosTime}, ` : ""}
                   {state.ops.sosDispatched
                     ? `관제센터가 ${state.ops.sosDispatchedTo} 컨시어지를 급파했습니다.`
                     : "관제센터가 확인 중입니다. 급파 지시가 오면 여기서 수락합니다."}
@@ -682,9 +680,9 @@ function ConciergePage() {
                 {/* 테스트 가구 — 무엇이 실제로 남고 무엇이 예시인지 맨 위에서 말한다 (2026-10-02 UX 점검) */}
                 {live && (
                   <div role="note" className="rounded-xl border border-gold/40 bg-gold/[.08] px-3.5 py-3 text-[13px] leading-[1.65] text-ink">
-                    <b className="text-navy">{LIVE_TAG} — 실제 고객은 {LIVE_ELDER} 님뿐입니다.</b> 체크인 · 방문 점검 · 리포트 · 동행 기록 ·
-                    관제에 알리기 · {LIVE_ELDER} 님 마음사서함 · SOS 수락은 실제로 저장되어 다른 폰에 뜹니다.
-                    {center ? "" : " 다른 고객 · 긴급확인 · 오늘의 짝 · 외출 컨디션은 예시입니다."}
+                    <b className="text-navy">{LIVE_TAG}: 실제 고객은 {LIVE_ELDER} 님뿐입니다.</b> 체크인, 방문 점검, 리포트, 동행 기록,
+                    관제에 알리기, {LIVE_ELDER} 님 마음사서함, SOS 수락은 실제로 저장되어 다른 폰에 뜹니다.
+                    {center ? "" : " 다른 고객, 긴급확인, 오늘의 짝, 외출 컨디션은 예시입니다."}
                   </div>
                 )}
                 <TodayHeader
@@ -698,12 +696,12 @@ function ConciergePage() {
                 {/* 관제가 리포트를 반려했다 — 방문 카드 안에만 있던 사유를 오늘 탭 맨 위에서 알린다 (2026-10-19 점검 C-09) */}
                 {state.visit.returned && !state.visit.reportSent && (
                   <div role="status" className="rounded-2xl border border-amber/40 bg-[#FFF7E8] p-4">
-                    <div className="text-[12px] font-bold tracking-[.08em] text-amber">관제 반려 — 고쳐서 다시 제출</div>
+                    <div className="text-[12px] font-bold text-amber">관제 반려: 고쳐서 다시 제출</div>
                     <p className="mt-1 text-[14px] leading-[1.6] text-[#5A4A22]">
-                      {state.visit.returned.by} · 사유: {state.visit.returned.reason}
+                      {state.visit.returned.by}, 사유: {state.visit.returned.reason}
                     </p>
                     <button onClick={() => setTab("visit")} className="btn-press mt-2 rounded-xl border border-amber/40 bg-white/70 px-3 py-2.5 text-[13px] font-bold text-amber">
-                      고치러 가기 ›
+                      고치러 가기
                     </button>
                   </div>
                 )}
@@ -797,7 +795,7 @@ function ConciergePage() {
                           <button
                             key={c.day}
                             onClick={() => setCalDay(c.day)}
-                            aria-label={`${c.day}일${c.jobs.some((j) => !j.cancelled) ? ` · 일정 ${c.jobs.filter((j) => !j.cancelled).length}건` : ""}${c.jobs.some((j) => j.cancelled) ? ` · 취소 ${c.jobs.filter((j) => j.cancelled).length}건` : ""}`}
+                            aria-label={`${c.day}일${c.jobs.some((j) => !j.cancelled) ? `, 일정 ${c.jobs.filter((j) => !j.cancelled).length}건` : ""}${c.jobs.some((j) => j.cancelled) ? `, 취소 ${c.jobs.filter((j) => j.cancelled).length}건` : ""}`}
                             className="btn-press flex min-h-[46px] flex-col items-center justify-start gap-[2px] rounded-lg px-[2px] py-1"
                             style={{ background: c.jobs.length ? "rgba(176,141,87,.07)" : "transparent" }}
                           >
@@ -825,7 +823,7 @@ function ConciergePage() {
                   )}
                   {calOpen && calLater > 0 && (
                     <button type="button" onClick={() => moveCal(1)} className="btn-press mt-2 min-h-[40px] w-full rounded-[10px] bg-[#FBF6EC] px-3 text-left text-[12.5px] font-bold text-[#6A4C16]">
-                      다음 달 이후 나갈 일 {calLater}건 · 다음 달 보기 ›
+                      다음 달 이후 나갈 일 {calLater}건, 다음 달 보기
                     </button>
                   )}
                 </Card>
@@ -844,9 +842,9 @@ function ConciergePage() {
 
 
                 {state.demo.offline && (
-                  <div className="rounded-[14px] border border-amber/30 bg-gradient-to-b from-[#FFF7E8] to-[#FBEFD8] p-3.5">
+                  <div className="rounded-[14px] border border-amber/30 bg-[#FDF3E0] p-3.5">
                     <div className="text-[13px] font-bold text-amber">
-                      오프라인 — 기록은 기기에 저장 중입니다
+                      오프라인: 기록은 기기에 저장 중입니다
                     </div>
                     <p className="mt-1 text-[12px] leading-[1.6] text-[#5A4A22]">
                       오늘 일정·체크리스트는 미리 받아 두었습니다. 연결이 돌아오면 대기 중인 기록{" "}
@@ -869,25 +867,21 @@ function ConciergePage() {
                   </div>
                   {/* 짝 · 외출 컨디션 · 준비물은 예시 일정의 것 — 관제 센터 공간에는 보이지 않는다 (2026-10-06 누수 점검) */}
                   {center ? (
-                    <p className="mt-1 text-[12.5px] leading-[1.6] text-muted">{LIVE_ELDER} 님 댁에 도착하면 체크인하세요 — GPS 기록이 관제 방문관리에 남습니다.</p>
+                    <p className="mt-1 text-[12.5px] leading-[1.6] text-muted">{LIVE_ELDER} 님 댁에 도착하면 체크인하세요. GPS 기록이 관제 방문관리에 남습니다.</p>
                   ) : (
                   <>
                   <div className="mt-1 text-[12.5px] leading-[1.6] text-muted">
-                    {a1.customer} · {a1.hospital} · {a1.timeRange}
+                    {a1.customer}, {a1.hospital}, {a1.timeRange}
                     <br />
                     {a1.meta2}
                   </div>
 
                   {/* 오늘의 짝 — 2인 지정 방문의 실행 UI */}
                   <div
-                    className="card-navy border-grad-dark mt-3.5 rounded-[14px] bg-navy p-4 text-white"
-                    style={{
-                      backgroundImage: "linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,0))",
-                      boxShadow: "inset 0 1px 0 rgba(255,255,255,.14), 0 18px 36px -24px rgba(10,31,60,.8)",
-                    }}
+                    className="border-grad-dark mt-3.5 rounded-[14px] bg-navy p-4 text-white"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-[12px] font-bold tracking-[.1em] text-gold-soft">
+                      <span className="text-[12px] font-bold text-gold-soft">
                         오늘의 짝
                       </span>
                       <span className="chip-gold rounded-full px-2.5 py-1 text-[11px] font-bold">
@@ -907,7 +901,7 @@ function ConciergePage() {
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="text-[16px] font-bold">
-                          {PAIR_TODAY.name} · {PAIR_TODAY.role}
+                          {PAIR_TODAY.name}, {PAIR_TODAY.role}
                         </div>
                         <div className="mt-0.5 font-num text-[12px] text-white/65">
                           {PAIR_TODAY.eta}
@@ -917,9 +911,9 @@ function ConciergePage() {
                         onClick={() => {
                           if (pairCalled) return;
                           setPairCalled(true);
-                          push("동행", "부 동행 서다인 호출 · 위치 공유 요청", "#8FA9CC");
+                          push("동행", "부 동행 서다인 호출, 위치 공유 요청", "#8FA9CC");
                         }}
-                        className={`btn-press btn-dark shrink-0 rounded-xl px-4 py-3 text-[15px] font-bold text-white ${
+                        className={`btn-press shrink-0 rounded-xl px-4 py-3 text-[15px] font-bold text-white ${
                           pairCalled ? "bg-muted" : "bg-green"
                         }`}
                       >
@@ -944,13 +938,13 @@ function ConciergePage() {
                   <div
                     className="mt-3 rounded-[14px] border p-3.5"
                     style={{
-                      background: "linear-gradient(180deg, #FAFCFF, #F2F7FD)",
+                      background: "#F6FAFE",
                       borderColor: "rgba(147,178,214,.24)",
                     }}
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-[13px] font-bold text-[#5C7799]">
-                        외출 컨디션 · 2구간
+                        외출 컨디션, 2구간
                       </span>
                       <span className="font-num text-[11px] text-muted">{OUTING.asOf}</span>
                     </div>
@@ -992,13 +986,13 @@ function ConciergePage() {
                       dispatch({
                         type: "audit",
                         patch: { checkedIn: true },
-                        event: { kind: "gps", label: "출근 체크인 · GPS 좌표 기록" },
+                        event: { kind: "gps", label: "출근 체크인, GPS 좌표 기록" },
                       });
                       // '수행중'은 두 사람 모두 체크인해야 시작이다 — 혼자 체크인한 것을 수행중이라고 적지 않는다 (2026-10-02 QA)
-                      push("체크인", live ? `${ME} 출근 체크인 · ${elderWho()} 댁 (GPS 기록)` : "박지현 출근 체크인 · 김순자(78) — 짝(서다인) 체크인 대기", "#4ADE80");
+                      push("체크인", live ? `${ME} 출근 체크인, ${elderWho()} 댁 (GPS 기록)` : "박지현 출근 체크인, 김순자(78), 짝(서다인) 체크인 대기", "#4ADE80");
                     }}
                     disabled={v.checkedIn}
-                    className={`btn-press btn-dark mt-4 w-full rounded-xl py-3.5 text-[17px] font-bold text-white ${
+                    className={`btn-press mt-4 w-full rounded-xl py-3.5 text-[17px] font-bold text-white ${
                       v.checkedIn ? "bg-green" : "bg-navy"
                     }`}
                   >
@@ -1024,7 +1018,7 @@ function ConciergePage() {
                   <div className="mt-2 border-t border-navy/10 pt-2 text-[13px]">
                     <span className="font-bold text-gold">고객 </span>
                     <span className="text-muted">
-                      {a2.dong} — <span className="text-amber">담당 확정 후 상세 주소 표시</span>
+                      {a2.dong}: <span className="text-amber">담당 확정 후 상세 주소 표시</span>
                     </span>
                     {a2.hospital && (
                       <>
@@ -1067,7 +1061,7 @@ function ConciergePage() {
                                 onClick={() => {
                                   if (on) return;
                                   setCallDone((m) => ({ ...m, [`${c.id}-${s.k}`]: true }));
-                                  push("확인전화", `${c.customer} ${s.label} 확인전화 완료 — 관제 전달`, "#8FE3C0");
+                                  push("확인전화", `${c.customer} ${s.label} 확인전화 완료: 관제 전달`, "#8FE3C0");
                                 }}
                                 disabled={on}
                                 className="btn-press min-h-[34px] rounded-[10px] border px-2.5 text-[12px] font-bold disabled:opacity-100"
@@ -1077,7 +1071,7 @@ function ConciergePage() {
                                     : { color: "#8A5D12", borderColor: "rgba(138,93,18,.35)" }
                                 }
                               >
-                                {on ? `✓ ${s.label}` : `${s.label} · ${s.due}`}
+                                {on ? `✓ ${s.label}` : `${s.label}, ${s.due}`}
                               </button>
                             );
                           })}
@@ -1086,7 +1080,7 @@ function ConciergePage() {
                     ))}
                   </div>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                    체크하면 관제 화면에 바로 반영됩니다. 통화가 안 되면 체크하지 마세요 — 안 된
+                    체크하면 관제 화면에 바로 반영됩니다. 통화가 안 되면 체크하지 마세요. 안 된
                     것도 관제가 알아야 할 정보입니다.
                   </p>
                 </Card>
@@ -1103,15 +1097,15 @@ function ConciergePage() {
                   </div>
                   <p className="mt-2 text-[15px] leading-[1.7] text-ink">{TODAY_DETAIL.text}</p>
                   <div className="mt-2 flex items-center gap-2">
-                    <span className="text-[11px] text-muted">근거 — {TODAY_DETAIL.src}</span>
+                    <span className="text-[11px] text-muted">근거: {TODAY_DETAIL.src}</span>
                     <button
                       onClick={() => {
                         if (detailDone) return;
                         setDetailDone(true);
-                        push("어르신", "오늘의 한 끗 완료 — 생신 축하 인사 · 가족 메시지 전달", "#F0D9A8");
+                        push("어르신", "오늘의 한 끗 완료: 생신 축하 인사, 가족 메시지 전달", "#F0D9A8");
                       }}
                       disabled={detailDone}
-                      className={`btn-press btn-dark ml-auto shrink-0 rounded-xl px-4 py-2.5 text-[13px] font-bold text-white ${
+                      className={`btn-press ml-auto shrink-0 rounded-xl px-4 py-2.5 text-[13px] font-bold text-white ${
                         detailDone ? "bg-green" : "bg-navy"
                       }`}
                     >
@@ -1150,7 +1144,7 @@ function ConciergePage() {
                           {clientOpen.referredBy && <span className="text-gold">{clientOpen.referredBy} 소개</span>}
                           {!center && (
                             <Link href="/care-profile" className="ml-auto inline-flex min-h-[36px] items-center font-bold text-navy underline underline-offset-2">
-                              케어 프로필 ›
+                              케어 프로필
                             </Link>
                           )}
                         </div>
@@ -1162,8 +1156,8 @@ function ConciergePage() {
                         asks={asksOf(state)}
                         onResolve={(a, memo) => {
                           dispatch({ type: "closeAsk", id: a.id, to: "resolved", by: ME, role: "concierge", memo });
-                          push("어르신", `${clientOpen.name} 님 부탁 해결 — ${a.text}${memo ? ` · ${memo}` : ""}`, "#8FA9CC");
-                          toast("해결로 저장했어요 · 어르신 홈에서도 빠져요");
+                          push("어르신", `${clientOpen.name} 님 부탁 해결: ${a.text}${memo ? `, ${memo}` : ""}`, "#8FA9CC");
+                          toast("해결로 저장했어요. 어르신 홈에서도 빠져요");
                         }}
                       />
                     )}
@@ -1172,7 +1166,7 @@ function ConciergePage() {
                       notes={state.prefNotes || []}
                       onAdd={(text) => {
                         dispatch({ type: "prefNote", text, by: ME });
-                        push("어르신", `선호 카드 기록 — ${text}`, "#F0D9A8");
+                        push("어르신", `선호 카드 기록: ${text}`, "#F0D9A8");
                         toast("선호 카드에 남겼어요");
                       }}
                     />
@@ -1182,7 +1176,7 @@ function ConciergePage() {
                     <BriefingCard
                       confirmed={AI_BRIEFING.confirmed}
                       unconfirmed={[...AI_BRIEFING.unconfirmed, supplementSlotNote(healthOf(state).supplements)].filter(Boolean)}
-                      empty={center ? "AI 동행 브리핑은 방문 리포트 · 관찰 기록이 쌓이면 만들어집니다." : null}
+                      empty={center ? "AI 동행 브리핑은 방문 리포트, 관찰 기록이 쌓이면 만들어집니다." : null}
                     />
                     {/* 건강 정보 — 복용약 · 질환 · 알레르기 (2026-10-02 QA "복용약 등록·수정 버튼 없음").
                         첫 안심방문 때 약봉투를 보고 여기서 고친다. 어르신 복약 미션 · 보호자 마이 · 관제 · SOS 신고 정보가 같은 값을 쓴다. */}
@@ -1197,7 +1191,7 @@ function ConciergePage() {
                           onSave={(payload) => {
                             const by = live ? `${authUser?.name || ME} (컨시어지)` : "박지현 (컨시어지)";
                             dispatch({ type: "setHealth", payload, by, role: "concierge" });
-                            push("건강", `건강 정보 수정 — 복용 ${payload.meds.length}번 · 건강식품 ${payload.supplements.length}가지 · 질환 ${payload.conditions.length}가지 · ${by}`, "#8FA9CC");
+                            push("건강", `건강 정보 수정: 복용 ${payload.meds.length}번, 건강식품 ${payload.supplements.length}가지, 질환 ${payload.conditions.length}가지, ${by}`, "#8FA9CC");
                             setHealthEdit(false);
                           }}
                         />
@@ -1211,13 +1205,13 @@ function ConciergePage() {
                   {/* 첫 방문이면 — 홈 안전진단 (자택 전용 · 30항목 100점) */}
                   {careLoc === "home" && (
                     <Link href="/safety-check" className="block">
-                      <Card className="btn-press border-gold/40 p-4" style={{ background: "linear-gradient(180deg,#FBF6EC,#F6EFDE)" }}>
+                      <Card className="btn-press border-gold/40 p-4" style={{ background: "#F8F2E6" }}>
                         <div className="flex items-center gap-3">
                           <span className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-[11px] bg-gold/15 text-gold">
                             <Icon name="shield" size={20} />
                           </span>
                           <div className="min-w-0 flex-1">
-                            <div className="text-[15px] font-bold text-navy">첫 방문 홈 안전진단 — 30항목 · 100점</div>
+                            <div className="text-[15px] font-bold text-navy">첫 방문 홈 안전진단: 30항목, 100점</div>
                             <div className="mt-0.5 text-[12px] leading-[1.6] text-muted">
                               첫 방문 리포트에 실리고, 부족한 곳의 안전용품이 스토어 장바구니에
                               자동으로 담깁니다
@@ -1239,10 +1233,10 @@ function ConciergePage() {
                 mb={mb}
                 telOf={(name) => (name === LIVE_ELDER && elderTel ? elderTel : null)}
                 onEvent={push}
-                onToOps={(name, memo) => sendOpsMsg(`마음사서함 — ${name} 고객 음성 확인 요청${memo ? ` · 청취 메모: ${memo}` : ""}`)}
+                onToOps={(name, memo) => sendOpsMsg(`마음사서함: ${name} 고객 음성 확인 요청${memo ? `, 청취 메모: ${memo}` : ""}`)}
                 onMemoSync={(reqId, text) => {
                   dispatch({ type: "requestSummary", id: reqId, text, by: ME });
-                  push("해주세요", `${ME} 말로 부탁 정리 — ${text || "(지움)"}`, "#8FA9CC");
+                  push("해주세요", `${ME} 말로 부탁 정리: ${text || "(지움)"}`, "#8FA9CC");
                 }}
                 onSent={(name, payload) => {
                   // 정상 발송이 확인된 것만 고객 화면으로 간다 — 어르신 마음사서함 말풍선이 된다.
@@ -1276,7 +1270,7 @@ function ConciergePage() {
                       케어박스 점검 버튼도 뺐다 — 케어박스는 제공하지 않는다 (2026-10-02 운영 결정). */}
                   {v.audit.length === 0 && (
                     <p className="text-[13px] leading-[1.7] text-muted">
-                      체크인하면 GPS · 시간 · 점검 · 사진 · 리포트가 여기 하나의 방문 기록으로 묶입니다.
+                      체크인하면 GPS, 시간, 점검, 사진, 리포트가 여기 하나의 방문 기록으로 묶입니다.
                     </p>
                   )}
                   {v.audit.length > 0 && (
@@ -1299,7 +1293,7 @@ function ConciergePage() {
                       </div>
                       <p className="mt-2.5 text-[11px] leading-[1.6] text-muted">
                         GPS·시간·체크리스트·사진·리포트가 하나의 방문 기록으로 묶여 보관됩니다.
-                        {state.demo.offline && " (오프라인 — 연결 복구 시 전송)"}
+                        {state.demo.offline && " (오프라인, 연결 복구 시 전송)"}
                       </p>
                     </div>
                   )}
@@ -1319,7 +1313,7 @@ function ConciergePage() {
                               fg={videoConsent ? "#1E7A5A" : "#8A5D12"}
                               bg={videoConsent ? "rgba(30,122,90,.12)" : "rgba(138,93,18,.12)"}
                             >
-                              {videoConsent ? "동의 가구" : "미동의 · 촬영 불가"}
+                              {videoConsent ? "동의 가구" : "미동의, 촬영 불가"}
                             </Badge>
                           )}
                           {m.key === "sos" && !state.demo.sos && (
@@ -1337,7 +1331,7 @@ function ConciergePage() {
                                 onClick={() =>
                                   dispatch({
                                     type: "audit",
-                                    event: { kind: "video", label: `영상 세그먼트 촬영 · ${s}` },
+                                    event: { kind: "video", label: `영상 세그먼트 촬영, ${s}` },
                                   })
                                 }
                                 className="btn-press rounded-full border border-navy/15 px-3 py-1.5 text-[12px] font-bold text-muted"
@@ -1352,7 +1346,7 @@ function ConciergePage() {
                             onClick={() =>
                               dispatch({
                                 type: "audit",
-                                event: { kind: "video", label: "긴급 영상 — 관제센터 일시 공유 시작" },
+                                event: { kind: "video", label: "긴급 영상: 관제센터 일시 공유 시작" },
                               })
                             }
                             className="btn-press mt-1.5 rounded-lg bg-danger px-3 py-2 text-[12px] font-bold text-white"
@@ -1364,7 +1358,7 @@ function ConciergePage() {
                     ))}
                   </div>
                   <p className="mt-3 border-t border-navy/10 pt-2.5 text-[11px] leading-[1.7] text-muted">
-                    촬영 불가: {VIDEO_POLICY.banned.join(" · ")} (내부 규정) · 보관: {VIDEO_POLICY.retention}
+                    촬영 불가: {VIDEO_POLICY.banned.join(", ")} (내부 규정), 보관: {VIDEO_POLICY.retention}
                   </p>
                 </Card>
 
@@ -1423,14 +1417,14 @@ function ConciergePage() {
                     value={apptMemo}
                     onChange={(e) => setApptMemo(e.target.value)}
                     disabled={apptDone}
-                    placeholder="메모 (예: 공복 방문 · X-ray 예정)"
+                    placeholder="메모 (예: 공복 방문, X-ray 예정)"
                     className="mt-1.5 w-full rounded-lg border border-navy/15 px-3 py-2.5 text-[13px] outline-none focus:border-gold"
                   />
                   {/* 동행 여부 구분 — 컨시어지 동행이면 배차가 걸리고, 아니면 일정만 (실무진 2026-08-12) */}
                   <div className="mt-2.5 flex gap-1.5">
                     {[
                       [true, "컨시어지 동행"],
-                      [false, "동행 없음 · 일정만"],
+                      [false, "동행 없음, 일정만"],
                     ].map(([v, label]) => (
                       <button
                         key={label}
@@ -1445,7 +1439,7 @@ function ConciergePage() {
                     ))}
                   </div>
                   {!apptDone && (!apptDate || apptDate < kstYmd(Date.now())) && (
-                    <p className="mt-2 text-[11.5px] font-bold text-amber">{apptDate ? "지난 날짜는 등록할 수 없어요 — 병원에서 잡은 날짜를 골라 주세요" : "진료 날짜를 골라야 등록됩니다"}</p>
+                    <p className="mt-2 text-[11.5px] font-bold text-amber">{apptDate ? "지난 날짜는 등록할 수 없어요. 병원에서 잡은 날짜를 골라 주세요" : "진료 날짜를 골라야 등록됩니다"}</p>
                   )}
                   <button
                     onClick={() => {
@@ -1458,7 +1452,7 @@ function ConciergePage() {
                         payload: {
                           id: `ev-${Date.now()}`,
                           kind: "nextAppt",
-                          title: `${apptDept || "진료"} · ${apptHosp || "병원"}${apptEscort ? " (컨시어지 동행)" : ""}`,
+                          title: `${apptDept || "진료"}, ${apptHosp || "병원"}${apptEscort ? " (컨시어지 동행)" : ""}`,
                           at: at.getTime(),
                           source: "컨시어지 등록",
                           by: "concierge", // 수정 · 삭제 권한 (lib/event-rights.js)
@@ -1466,33 +1460,33 @@ function ConciergePage() {
                           escort: apptEscort,
                           note: [
                             apptEscort
-                              ? "병원 접수처에서 예약 확정 · 동행 배차 요청됨"
-                              : "병원 접수처에서 예약 확정 · 일정 공유만 (동행 없음)",
+                              ? "병원 접수처에서 예약 확정, 동행 배차 요청됨"
+                              : "병원 접수처에서 예약 확정·일정 공유만 (동행 없음)",
                             apptMemo.trim(),
                           ]
                             .filter(Boolean)
-                            .join(" · "),
+                            .join(", "),
                         },
                       });
                       dispatch({
                         type: "audit",
-                        event: { kind: "check", label: "다음 진료 예약 등록 · 캘린더 공유" },
+                        event: { kind: "check", label: "다음 진료 예약 등록, 캘린더 공유" },
                       });
                       // '동행 배차 요청됨'을 실제로 — 관제 지금 처리할 일에 올린다 (전에는 글로만 적혔다 · C-16)
                       if (apptEscort) {
                         dispatch({
                           type: "addOpsMessage",
-                          payload: { from: `컨시어지 ${ME}`, role: "concierge", kind: "dispatch", text: `다음 진료 동행 배차 요청 — ${apptDept || "진료"} · ${apptHosp || "병원"} · ${apptDate} ${apptTime || "09:30"}` },
+                          payload: { from: `컨시어지 ${ME}`, role: "concierge", kind: "dispatch", text: `다음 진료 동행 배차 요청: ${apptDept || "진료"}, ${apptHosp || "병원"}, ${apptDate} ${apptTime || "09:30"}` },
                         });
                       }
-                      push("예약", `다음 진료 예약 등록 · 보호자·어르신 캘린더 공유${apptEscort ? " · 관제에 동행 배차 요청" : ""}`, "#8FA9CC");
+                      push("예약", `다음 진료 예약 등록, 보호자·어르신 캘린더 공유${apptEscort ? ", 관제에 동행 배차 요청" : ""}`, "#8FA9CC");
                     }}
                     disabled={apptDone || !apptDate || apptDate < kstYmd(Date.now())}
                     className={`btn-press mt-3 w-full rounded-xl border py-3 text-[15px] font-bold disabled:opacity-60 ${
                       apptDone ? "border-green/30 bg-green/10 text-green" : "border-navy bg-navy text-white"
                     }`}
                   >
-                    {apptDone ? "✓ 등록됨 — 캘린더 공유" : "다음 예약 등록 (병원 확정분)"}
+                    {apptDone ? "✓ 등록됨: 캘린더 공유" : "다음 예약 등록 (병원 확정분)"}
                   </button>
                   {apptDone && (
                     <button
@@ -1505,16 +1499,16 @@ function ConciergePage() {
                   {/* 내가 등록한 진료 예약 — 병원 예약이 바뀌면 여기서 고치거나 지운다 (2026-10-18 · 전에는 등록만 되고 보이지도 않았다) */}
                   {(myAppts.length > 0 || othersRemoved.length > 0) && (
                     <div className="mt-3 border-t border-navy/[.08] pt-3">
-                      <div className="text-[12px] font-bold text-muted">등록한 진료 예약 — 바뀌면 고치거나 지웁니다</div>
+                      <div className="text-[12px] font-bold text-muted">등록한 진료 예약: 바뀌면 고치거나 지웁니다</div>
                       <ul className="mt-2 space-y-2">
                         {myAppts.map((e) => (
                           <ConciergeApptRow key={e.id} e={e} me={ME} onSave={(patch) => saveAppt(e, patch)} onRemove={() => removeAppt(e)} />
                         ))}
                         {othersRemoved.map((e) => (
                           <li key={`rm-${e.id}`} className="rounded-xl border border-dashed border-navy/20 px-3 py-2.5 text-[12.5px] text-muted">
-                            <b className="text-navy">{josa(e.removed.by, "이", "가")} 지움</b> · {e.title} ·{" "}
+                            <b className="text-navy">{josa(e.removed.by, "이", "가")} 지움</b>, {e.title},{" "}
                             <span className="font-num">{new Date(e.at).toLocaleString("ko-KR", { month: "numeric", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false })}</span>
-                            {e.removed.reason ? ` · ${e.removed.reason}` : ""}
+                            {e.removed.reason ? `, ${e.removed.reason}` : ""}
                           </li>
                         ))}
                       </ul>
@@ -1527,7 +1521,7 @@ function ConciergePage() {
                 <Card className="p-[18px]">
                   <div className="flex items-center justify-between">
                     <span className="text-[17px] font-black text-navy">서비스 리커버리</span>
-                    <span className="text-[11px] font-bold text-muted">실수 · 불만이 있었을 때</span>
+                    <span className="text-[11px] font-bold text-muted">실수·불만이 있었을 때</span>
                   </div>
                   <div className="mt-3 space-y-2">
                     {RECOVERY_STEPS.map(([k, val]) => (
@@ -1538,7 +1532,7 @@ function ConciergePage() {
                     ))}
                   </div>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                    리커버리는 감점이 아닙니다 — 보고를 미루는 것만 감점입니다. 무리한 진행 대신 취소
+                    리커버리는 감점이 아닙니다. 보고를 미루는 것만 감점입니다. 무리한 진행 대신 취소
                     권한을 쓰세요.
                   </p>
                 </Card>
@@ -1561,12 +1555,12 @@ function ConciergePage() {
                   {/* 잠금 · 반려 안내 — 제출한 리포트는 증명 기록이라 고치지 않는다 (2026-10-18) */}
                   {lock === "submitted" && (
                     <p role="status" className="mt-3 rounded-xl bg-navy/[.06] px-3.5 py-2.5 text-[12.5px] font-bold leading-[1.6] text-navy">
-                      제출한 리포트입니다 — 관제 검수 중에는 고칠 수 없습니다. 고칠 것이 있으면 &lsquo;관제에 알리기&rsquo;로 반려를 요청하세요.
+                      제출한 리포트입니다. 관제 검수 중에는 고칠 수 없습니다. 고칠 것이 있으면 &lsquo;관제에 알리기&rsquo;로 반려를 요청하세요.
                     </p>
                   )}
                   {lock === "sent" && (
                     <div role="status" className="mt-3 rounded-xl bg-green/10 px-3.5 py-2.5 text-[12.5px] font-bold leading-[1.6] text-green">
-                      보호자에게 발송된 리포트입니다 — 증명 기록이라 고칠 수 없습니다.
+                      보호자에게 발송된 리포트입니다. 증명 기록이라 고칠 수 없습니다.
                       {!nextAsk ? (
                         <button onClick={() => setNextAsk(true)} className="btn-press mt-2 block min-h-[40px] w-full rounded-lg border border-green/40 bg-white text-[13px] font-bold text-navy">
                           다음 방문 기록 시작
@@ -1581,7 +1575,7 @@ function ConciergePage() {
                             <button
                               onClick={() => {
                                 dispatch({ type: "startNextVisit", by: ME });
-                                push("방문", "다음 방문 기록 시작 — 지난 리포트는 보관", "#8FA9CC");
+                                push("방문", "다음 방문 기록 시작: 지난 리포트는 보관", "#8FA9CC");
                                 setNextAsk(false);
                               }}
                               className="btn-press min-h-[40px] flex-1 rounded-lg bg-navy text-[13px] font-bold text-white"
@@ -1595,7 +1589,7 @@ function ConciergePage() {
                   )}
                   {returned && (
                     <p role="alert" className="mt-3 rounded-xl bg-gold/15 px-3.5 py-2.5 text-[12.5px] font-bold leading-[1.6] text-[#8A5D12]">
-                      관제가 리포트를 되돌려 보냈습니다 — 사유: {returned.reason}. 고친 뒤 아래에서 다시 제출하세요.
+                      관제가 리포트를 되돌려 보냈습니다. 사유: {returned.reason}. 고친 뒤 아래에서 다시 제출하세요.
                     </p>
                   )}
 
@@ -1605,7 +1599,7 @@ function ConciergePage() {
                   <div className="mt-3 rounded-xl bg-navy p-3.5 text-[14.5px] font-bold leading-[1.6] text-white">
                     {headlineFor(careLoc, elderNameOf(state.onboarding))}
                     <span className="mt-1 block text-[11px] font-normal text-white/55">
-                      리포트 상단 문장 — 체크가 끝나면 사진 · 15초 영상 메시지와 함께 나갑니다
+                      리포트 상단 문장: 체크가 끝나면 사진, 15초 영상 메시지와 함께 나갑니다
                     </span>
                   </div>
 
@@ -1644,13 +1638,13 @@ function ConciergePage() {
                                     <button
                                       onClick={() => dispatch({ type: "visitCheck", key, done: !on })}
                                       disabled={!!lock}
-                                      title={requiredNames.has(i.k) ? "필수 점검 — 빠지면 리포트를 제출할 수 없습니다" : undefined}
+                                      title={requiredNames.has(i.k) ? "필수 점검: 빠지면 리포트를 제출할 수 없습니다" : undefined}
                                       className={`btn-press btn-inline btn-chip shrink-0 rounded-full border px-2.5 py-1.5 text-[12px] font-bold ${
                                         on ? "border-green/40 bg-green/10 text-green" : "border-navy/15 text-muted"
                                       }`}
                                     >
                                       {on ? "✓ " : ""}
-                                      {i.k}
+                                      {tidyName(i.k)}
                                       {/* 필수 — 빠지면 제출할 수 없다 (관제 검수와 같은 기준 · 2026-10-19 점검 C-01) */}
                                       {/* 이름은 항목 그대로 두고(읽기 · 찾기), '필수'는 보이는 표시 + 설명(title)으로 */}
                                       {requiredNames.has(i.k) && (
@@ -1674,12 +1668,12 @@ function ConciergePage() {
                                           {grade}
                                         </span>
                                       )}
-                                      {itemNote[key] || (grade ? "" : requiredNames.has(i.k) ? "필수 · 내용 적기" : "내용 적기")}
+                                      {itemNote[key] || (grade ? "" : requiredNames.has(i.k) ? "필수, 내용 적기" : "내용 적기")}
                                     </button>
                                   </div>
                                   {/* 상태 — 컨시어지가 고른 것만 리포트에 간다 (2026-10-02). 고르지 않아도 된다 */}
                                   {open && (
-                                    <div className="animate-tickIn mt-1.5 flex flex-wrap items-center gap-1.5" role="group" aria-label={`${i.k} 상태`}>
+                                    <div className="animate-tickIn mt-1.5 flex flex-wrap items-center gap-1.5" role="group" aria-label={`${tidyName(i.k)} 상태`}>
                                       <span className="text-[11px] font-bold text-muted">상태 (선택)</span>
                                       {VISIT_GRADES.map((g) => (
                                         <button
@@ -1709,7 +1703,7 @@ function ConciergePage() {
                                       onChange={(e) => setItemDraft((s) => ({ ...s, [key]: e.target.value }))}
                                       onBlur={() => saveItemNote(key)}
                                       readOnly={!!lock}
-                                      placeholder={`${i.k} — ${i.w}`}
+                                      placeholder={`${tidyName(i.k)}: ${i.w}`}
                                       className="animate-tickIn mt-1.5 w-full resize-none rounded-lg border border-gold/50 px-2.5 py-2 text-[13px] leading-[1.6] outline-none"
                                     />
                                   )}
@@ -1724,7 +1718,7 @@ function ConciergePage() {
                   </div>
                   {/* 총평 메모 + 사진 — 항목별 기록 아래에 전체를 본 소감 (실무진 2026-08-12) */}
                   <div className="mt-3.5 rounded-xl border border-navy/12 p-3.5">
-                    <SectionLabel>총평 — 전체적으로 본 것</SectionLabel>
+                    <SectionLabel>총평: 전체적으로 본 것</SectionLabel>
                     <textarea
                       rows={3}
                       value={summaryNote}
@@ -1762,7 +1756,7 @@ function ConciergePage() {
                   </div>
                   {/* 제출하면 관제가 검수한 뒤 보호자에게 간다 — '자동 발행'이 아니다 (2026-10-24 설계서 v3 §3-6) */}
                   <p className="mt-2.5 text-[12px] leading-[1.65] text-muted">
-                    필수 5개를 채우고 총평을 적으면 제출할 수 있어요 — 관제가 검수한 뒤 사진과 함께 보호자에게 갑니다.
+                    필수 5개를 채우고 총평을 적으면 제출할 수 있어요. 관제가 검수한 뒤 사진과 함께 보호자에게 갑니다.
                     점수가 아니라 지난달과 달라진 것을 적습니다.
                   </p>
                   </>
@@ -1788,14 +1782,14 @@ function ConciergePage() {
                       A4 인쇄본
                     </Link>
                     <span className="chip-gold rounded-full px-2.5 py-1 text-[11px] font-bold">
-                      {live ? "AI 초안 예시 · 음성 기록 연동 전" : "AI 초안 · 음성 기록 기반"}
+                      {live ? "AI 초안 예시, 음성 기록 연동 전" : "AI 초안, 음성 기록 기반"}
                     </span>
                   </div>
                   <div
                     className="mt-3 rounded-xl p-3.5 text-[15px] leading-[1.75] text-ink"
                     style={{
-                      background: "linear-gradient(180deg, rgba(253,252,249,.98), rgba(250,248,243,.94))",
-                      boxShadow: "inset 0 1px 0 rgba(255,255,255,1), inset 0 0 0 1px rgba(10,31,60,.075)",
+                      background: "#FDFCF9",
+                      boxShadow: "inset 0 0 0 1px rgba(10,31,60,.1)",
                     }}
                   >
                     {AI_REPORT.draft}
@@ -1812,12 +1806,12 @@ function ConciergePage() {
                     {lock && !escort.sentAt && (
                       <p role="status" className="mb-2 rounded-lg bg-amber/10 px-3 py-2 text-[12px] font-bold leading-[1.6] text-amber">
                         {lock === "sent"
-                          ? "이번 방문 리포트는 보호자에게 보냈습니다 — 다음 동행 기록은 '다음 방문 시작' 뒤에 적습니다."
-                          : "방문 리포트를 제출해 관제가 검수 중입니다 — 동행 기록은 지금 고칠 수 없습니다 (반려되어 돌아오면 고칩니다)."}
+                          ? "이번 방문 리포트는 보호자에게 보냈습니다. 다음 동행 기록은 '다음 방문 시작' 뒤에 적습니다."
+                          : "방문 리포트를 제출해 관제가 검수 중입니다. 동행 기록은 지금 고칠 수 없습니다 (반려되어 돌아오면 고칩니다)."}
                       </p>
                     )}
                     <div className="flex flex-wrap items-center gap-2">
-                      <SectionLabel>동행 기록 — 직접 작성</SectionLabel>
+                      <SectionLabel>동행 기록: 직접 작성</SectionLabel>
                       {/* 테스트 가구에서는 예시 초안을 불러오지 않는다 — 그대로 보내면 지어낸 동행이 보호자에게 실제 기록으로 간다 */}
                       {!live && !escortShowSaved && (
                         <button
@@ -1881,7 +1875,7 @@ function ConciergePage() {
                       >
                         ✓
                       </span>
-                      {escortRecorded ? "영상 녹화함 — 방문기록에 연결됨" : "이번 동행에서 영상을 녹화했습니까?"}
+                      {escortRecorded ? "영상 녹화함: 방문기록에 연결됨" : "이번 동행에서 영상을 녹화했습니까?"}
                     </button>
                     <p className="mt-2 text-[11px] leading-[1.6] text-muted">
                       녹화하지 않았다면 체크하지 마세요. 없는 영상을 있다고 표시하면 분쟁 때 더
@@ -1896,7 +1890,7 @@ function ConciergePage() {
                         });
                         push(
                           "리포트",
-                          `${escortEditing ? "동행 기록 수정" : "동행 기록 저장"} — 사진 ${escortPhotos.length}장${escortRecorded ? " · 영상 있음" : ""}`,
+                          `${escortEditing ? "동행 기록 수정" : "동행 기록 저장"}: 사진 ${escortPhotos.length}장${escortRecorded ? ", 영상 있음" : ""}`,
                           "#8FA9CC"
                         );
                         setEscortEditing(false);
@@ -1906,7 +1900,7 @@ function ConciergePage() {
                         escortShowSaved ? "border-green/30 bg-green/10 text-green" : "border-navy/20 text-navy"
                       }`}
                     >
-                      {escortShowSaved ? (escort.sentAt ? "✓ 동행 기록 — 보호자에게 전달됨" : "✓ 동행 기록 저장됨") : escortEditing ? "고친 동행 기록 저장" : "동행 기록 저장"}
+                      {escortShowSaved ? (escort.sentAt ? "✓ 동행 기록: 보호자에게 전달됨" : "✓ 동행 기록 저장됨") : escortEditing ? "고친 동행 기록 저장" : "동행 기록 저장"}
                     </button>
                     {/* 고치기 — 리포트를 내기 전까지 (냈으면 관제 반려로 돌아왔을 때). 보호자에게 간 뒤에는 증명 기록이라 잠근다 */}
                     {escortShowSaved && !escort.sentAt && !aiSent && (
@@ -1938,7 +1932,7 @@ function ConciergePage() {
                       pdfIssued ? "border-green/30 bg-green/10 text-green" : "border-navy/20 text-navy"
                     }`}
                   >
-                    {pdfIssued ? "✓ 증빙 보고서 발행됨 (데모)" : "증빙 보고서 발행 · PDF"}
+                    {pdfIssued ? "✓ 증빙 보고서 발행됨 (데모)" : "증빙 보고서 발행, PDF"}
                   </button>
                 </Card>
 
@@ -1966,20 +1960,20 @@ function ConciergePage() {
                   {!aiSent && missingRequired.length > 0 && (
                     <p className="text-[12px] leading-[1.6] text-[#8A5D12]">
                       {escortOnly
-                        ? "방문 점검 없이 동행만 한 날 — 동행 기록만 제출되고, 관제가 동행 리포트를 따로 보냅니다. 방문 점검을 시작하면 필수 점검을 모두 채워야 제출됩니다."
-                        : `필수 점검 ${missingRequired.length}개가 남았습니다 (${missingRequired.join(" · ")}) — 관제 검수와 같은 기준이라 채워야 제출됩니다.`}
+                        ? "방문 점검 없이 동행만 한 날: 동행 기록만 제출되고, 관제가 동행 리포트를 따로 보냅니다. 방문 점검을 시작하면 필수 점검을 모두 채워야 제출됩니다."
+                        : `필수 점검 ${missingRequired.length}개가 남았습니다 (${missingRequired.join(", ")}). 관제 검수와 같은 기준이라 채워야 제출됩니다.`}
                     </p>
                   )}
                   {!aiSent && missingRequired.length === 0 && (meetMode ? !meetReady : !hasSummary) && (
                     <p className="text-[12px] leading-[1.6] text-[#8A5D12]">
                       {meetMode
-                        ? "보호자에게 갈 총평이 비어 있습니다 — 위 종합 칸에 이번 주를 한두 줄 적어 주세요."
-                        : "보호자에게 갈 총평(또는 동행 기록)이 비어 있습니다 — 위 총평 칸에 오늘 본 것을 한두 줄 적어 주세요."}
+                        ? "보호자에게 갈 총평이 비어 있습니다. 위 종합 칸에 이번 주를 한두 줄 적어 주세요."
+                        : "보호자에게 갈 총평(또는 동행 기록)이 비어 있습니다. 위 총평 칸에 오늘 본 것을 한두 줄 적어 주세요."}
                     </p>
                   )}
                   {sendStage !== "open" && (
                     <p className="text-[12px] leading-[1.6] text-muted">
-                      {sendStage === "sent" ? "보호자 앱 · 어르신 홈에 갔습니다 — 보낸 리포트는 증명 기록이라 고치지 않습니다." : "관제가 검수하면 보호자 앱으로 갑니다 — 검수 중에는 고칠 수 없어요."}
+                      {sendStage === "sent" ? "보호자 앱, 어르신 홈에 갔습니다. 보낸 리포트는 증명 기록이라 고치지 않습니다." : "관제가 검수하면 보호자 앱으로 갑니다. 검수 중에는 고칠 수 없어요."}
                     </p>
                   )}
                 </div>
@@ -1996,7 +1990,7 @@ function ConciergePage() {
                             <span className="text-[13px] font-bold text-navy">{r.by}</span>
                             <span className="font-num text-[11px] text-muted">
                               {new Date(r.at).toLocaleDateString("ko-KR", { month: "numeric", day: "numeric" })}
-                              {" · 특이 "}
+                              {", 특이 "}
                               {r.flagged}건
                             </span>
                             <span className="ml-auto flex gap-1">
@@ -2011,7 +2005,7 @@ function ConciergePage() {
                             </span>
                           </div>
                           <p className="mt-1 text-[13px] leading-[1.65] text-ink">
-                            {mine || r.shared ? r.note || r.kind || "" : "비공개 리포트 — 작성자만 열람"}
+                            {mine || r.shared ? r.note || r.kind || "" : "비공개 리포트: 작성자만 열람"}
                           </p>
                           {mine && r.secretNote && (
                             <p className="mt-1 rounded-lg bg-navy/[.05] px-2.5 py-1.5 text-[12px] text-muted">
@@ -2035,7 +2029,7 @@ function ConciergePage() {
                 {/* 제안 받을 사람 · 제안 일정 — 아래 모든 제안에 같이 붙는다 (2026-10-05 "승인대상자는 컨시어지가 정한다") */}
                 <Card className="p-4">
                   <div className="text-[15px] font-black text-navy">제안 보내기 설정</div>
-                  <p className="mt-0.5 text-[11.5px] leading-[1.6] text-muted">누가 수락할지, 언제 해 드릴지 정하고 아래에서 제안하세요. 수락되면 확정됩니다 (금액이 있으면 수락한 분이 결제한 뒤 — 어르신은 가족에게 결제를 부탁할 수도 있어요).</p>
+                  <p className="mt-0.5 text-[11.5px] leading-[1.6] text-muted">누가 수락할지, 언제 해 드릴지 정하고 아래에서 제안하세요. 수락되면 확정됩니다 (금액이 있으면 수락한 분이 결제한 뒤. 어르신은 가족에게 결제를 부탁할 수도 있어요).</p>
                   <div className="mt-2.5 flex gap-1.5" role="radiogroup" aria-label="수락할 분">
                     {[["guardian", "보호자"], ["elder", "어르신"]].map(([k, l]) => (
                       <button
@@ -2063,13 +2057,13 @@ function ConciergePage() {
                     <p className="mt-2 text-[11.5px] leading-[1.6] text-muted">어르신이 수락하면 결제 대기로 넘어가고, 어르신이 직접 결제하시거나 '가족에게 결제 부탁'을 누르시면 가족이 결제합니다.</p>
                   )}
                   <label className="mt-2 block text-[11px] font-bold text-muted">
-                    2인 1조 서비스의 짝 (든든 병원동행 · 함께가요)
+                    2인 1조 서비스의 짝 (든든 병원동행, 함께가요)
                     <select
                       value={propPartner}
                       onChange={(e) => setPropPartner(e.target.value)}
                       className="mt-1 w-full rounded-lg border border-navy/15 bg-white px-2.5 py-2 text-[14px] text-ink outline-none focus:border-gold"
                     >
-                      <option value="">{propMates.length ? "짝을 고르세요 — 2인 서비스 제안에만 붙습니다" : "함께 갈 컨시어지가 없습니다"}</option>
+                      <option value="">{propMates.length ? "짝을 고르세요. 2인 서비스 제안에만 붙습니다" : "함께 갈 컨시어지가 없습니다"}</option>
                       {propMates.map((n) => (
                         <option key={n} value={n}>
                           {n}
@@ -2085,7 +2079,7 @@ function ConciergePage() {
                 {center && (
                   <Card className="p-4">
                     <p className="text-[13px] leading-[1.7] text-muted">
-                      아직 근거가 될 관찰 기록이 없습니다 — 안심방문 리포트에 관찰이 쌓이면 근거를 달아 제안할 수 있습니다. 아래 서비스 · 복지혜택 제안은 지금도 보낼 수 있습니다.
+                      아직 근거가 될 관찰 기록이 없습니다. 안심방문 리포트에 관찰이 쌓이면 근거를 달아 제안할 수 있습니다. 아래 서비스·복지혜택 제안은 지금도 보낼 수 있습니다.
                     </p>
                   </Card>
                 )}
@@ -2119,7 +2113,7 @@ function ConciergePage() {
                             proof: null,
                           }),
                         });
-                        push("제안", `케어 제안 전송 · ${sg.item} (근거 동반) — ${propLabel} 수락 대기`, "#B08D57");
+                        push("제안", `케어 제안 전송, ${sg.item} (근거 동반), ${propLabel} 수락 대기`, "#B08D57");
                       }}
                       disabled={!!suggested[sg.item]}
                       className={`btn-press mt-2.5 w-full rounded-xl border py-2.5 text-[13px] font-bold ${
@@ -2134,13 +2128,13 @@ function ConciergePage() {
                 ))}
                 <p className="px-1 text-[11px] leading-[1.7] text-muted">
                   근거 없는 제안은 보낼 수 없습니다. 제안·판매 실적은 평가와 보상에 반영되지
-                  않습니다 (원칙 1).
+                  않습니다.
                 </p>
 
                 {/* 복지혜택 제안 — 나라·지자체 지원 (2026-09-04 시트 앱 전체 3번).
                     관제가 자동 매칭한 것을 현장에서 확인해 보호자에게 제안한다. 판매가
                     아니라 공공지원 우선 연결이라 실적과 무관하다 (04_정책분류 우선연결 원칙). */}
-                <SectionLabel>복지혜택 제안 — {ELDER.name} 님 댁</SectionLabel>
+                <SectionLabel>복지혜택 제안: {ELDER.name} 님 댁</SectionLabel>
                 <Card className="p-4">
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                     {/* 47 이 어디서 왔는지 같이 적는다 — 판정 79건 중 '낮음'을 뺀 것 (2026-10-02 QA "47 vs 79") */}
@@ -2150,8 +2144,8 @@ function ConciergePage() {
                     </span>
                   </div>
                   <p className="mt-1 text-[12px] leading-[1.6] text-muted">
-                    소득·수급·주거는 보호자가 답해야 확정됩니다 — 방문 때 여쭤보고 보호자 앱에서 답하시게 안내하세요.
-                    공공지원을 먼저 잇고, 없을 때 해주세요 PLUS · 민간 순서입니다.
+                    소득·수급·주거는 보호자가 답해야 확정됩니다. 방문 때 여쭤보고 보호자 앱에서 답하시게 안내하세요.
+                    공공지원을 먼저 잇고, 없을 때 해주세요 PLUS·민간 순서입니다.
                   </p>
                   <div className="mt-3">
                     <WelfareList
@@ -2166,19 +2160,19 @@ function ConciergePage() {
                           payload: withProposal({
                             id: `rq-${Date.now()}`,
                             type: `복지혜택 제안 · ${m.policy.name}`,
-                            detail: `${m.policy.summary} — ${m.policy.value}. ${m.verdict} · 확인할 것: ${m.checks}. 신청: ${m.policy.apply}`,
+                            detail: `${m.policy.summary}: ${m.policy.value}. ${m.verdict}, 확인할 것: ${m.checks}. 신청: ${m.policy.apply}`,
                             amount: 0,
                             preferredDate: null,
                             urgency: "normal",
                             assignee: ME,
                             photos: [],
                             status: "requested",
-                            history: [{ at: Date.now(), status: "requested", note: "컨시어지 현장 제안 · 공공지원 우선" }],
+                            history: [{ at: Date.now(), status: "requested", note: "컨시어지 현장 제안, 공공지원 우선" }],
                             proof: null,
                           }),
                         });
                         dispatch({ type: "welfareStatus", id: m.policy.id, status: "자격확인", by: "컨시어지" });
-                        push("복지", `복지혜택 제안 — ${m.policy.name} (${m.verdict})`, "#F0D9A8");
+                        push("복지", `복지혜택 제안: ${m.policy.name} (${m.verdict})`, "#F0D9A8");
                       }}
                       sendLabel={`${propLabel}에게 제안`}
                       sent={welfareSent}
@@ -2188,7 +2182,7 @@ function ConciergePage() {
 
                 {/* 안전용품 제안 — 보호자·어르신 스토어와 같은 카탈로그(lib/store.js)를 그대로 쓴다.
                     스토어는 생활안전용품만 판다 (2026-10-02 운영 결정) — 분류를 고르는 줄은 두지 않는다. */}
-                <SectionLabel>안전용품 제안 — 스토어 전 품목</SectionLabel>
+                <SectionLabel>안전용품 제안: 스토어 전 품목</SectionLabel>
                 <Card className="p-4">
                   <div className="space-y-3">
                     {shop.status !== "ready" ? (
@@ -2241,7 +2235,7 @@ function ConciergePage() {
                       return (
                         <div className="mt-3 rounded-xl border border-green/25 bg-green/5 p-3">
                           <p className="text-[13px] font-bold text-green">
-                            {propLabel}에게 제안을 보냈습니다 — 수락 · 결제되면 확정되고, 오늘 탭 &lsquo;확정된 것&rsquo;에서 진행합니다. 수락 전에는
+                            {propLabel}에게 제안을 보냈습니다. 수락·결제되면 확정되고, 오늘 탭 &lsquo;확정된 것&rsquo;에서 진행합니다. 수락 전에는
                             오늘 탭 &lsquo;보낸 제안&rsquo;에서 고치거나 철회할 수 있습니다.
                           </p>
                           <button
@@ -2273,31 +2267,31 @@ function ConciergePage() {
                             payload: withProposal({
                               id: `rq-${Date.now()}`,
                               type: "안전용품 제안",
-                              detail: `안전용품: ${items.map((i) => i.name).join(", ")} — 결제가 끝나면 다음 방문 때 가져다 드립니다 (배송비 무료).`,
+                              detail: `안전용품: ${items.map((i) => i.name).join(", ")}, 결제가 끝나면 다음 방문 때 가져다 드립니다 (배송비 무료).`,
                               amount: est,
                               preferredDate: null,
                               urgency: "normal",
                               assignee: ME,
                               photos: [],
-                              history: [{ at: Date.now(), status: "requested", note: `안전용품 제안 · 예상 금액 ${fmtWon(est)}` }],
+                              history: [{ at: Date.now(), status: "requested", note: `안전용품 제안, 예상 금액 ${fmtWon(est)}` }],
                               proof: null,
                             }),
                           });
                           dispatch({
                             type: "audit",
-                            event: { kind: "request", label: `안전용품 결제 승인 요청 · ${items.length}개 품목` },
+                            event: { kind: "request", label: `안전용품 결제 승인 요청, ${items.length}개 품목` },
                           });
-                          push("구매", `안전용품 ${items.length}건 제안 · ${fmtWon(est)} — ${propLabel} 수락 대기`, "#B08D57");
+                          push("구매", `안전용품 ${items.length}건 제안, ${fmtWon(est)}, ${propLabel} 수락 대기`, "#B08D57");
                         }}
-                        className="btn-press btn-dark mt-3 w-full rounded-xl bg-navy py-3 text-[15px] font-bold text-white"
+                        className="btn-press mt-3 w-full rounded-xl bg-navy py-3 text-[15px] font-bold text-white"
                       >
-                        {propLabel}에게 제안 · 예상 {fmtWon(est)}
+                        {propLabel}에게 제안, 예상 {fmtWon(est)}
                       </button>
                     );
                   })()}
                   {purchasing.length > 0 && (
                     <div className="mt-3 border-t border-navy/10 pt-3">
-                      <SectionLabel>구매 진행중 — 완료사진</SectionLabel>
+                      <SectionLabel>구매 진행중: 완료사진</SectionLabel>
                       {purchasing.map((r) => (
                         <div key={r.id} className="mt-2 flex items-center gap-2">
                           <span className="flex-1 text-[13px] font-bold text-ink">{svcTitle(r.type)}</span>
@@ -2307,7 +2301,7 @@ function ConciergePage() {
                                 type: "transitionRequest",
                                 id: r.id,
                                 to: "done",
-                                note: "구매 완료 · 완료사진 첨부 (데모)",
+                                note: "구매 완료, 완료사진 첨부 (데모)",
                               });
                               dispatch({
                                 type: "audit",
@@ -2327,7 +2321,7 @@ function ConciergePage() {
                 {/* 해주세요 제안 — 전 품목 (2026-08-21 시트 컨시어지 제안 1번).
                     현장에서 필요한 서비스를 보호자에게 그대로 제안한다. 단가는
                     해주세요 카탈로그(lib/requests.js)가 유일한 출처다. */}
-                <SectionLabel>해주세요 제안 — 전 품목</SectionLabel>
+                <SectionLabel>해주세요 제안: 전 품목</SectionLabel>
                 <Card className="p-4">
                   <div className="space-y-1.5">
                     {SERVICE_MENU.map((m) => {
@@ -2345,7 +2339,7 @@ function ConciergePage() {
                               payload: withProposal({
                                 id: `rq-${Date.now()}`,
                                 type: m.name,
-                                detail: `컨시어지 제안 — ${m.scope}`,
+                                detail: `컨시어지 제안: ${m.scope}`,
                                 amount: m.amount ?? null,
                                 // 이용 시간이 있는 서비스는 기본 시간으로 제안한다 — 금액이 기본 금액과 맞게 (2026-10-22 · lib/booking.js)
                                 ...(m.dur ? { durationMin: m.dur.min } : {}),
@@ -2361,7 +2355,7 @@ function ConciergePage() {
                                 proof: null,
                               }),
                             });
-                            push("제안", `${m.name} 제안 — ${propLabel} 수락 대기`, "#B08D57");
+                            push("제안", `${m.name} 제안: ${propLabel} 수락 대기`, "#B08D57");
                           }}
                           className={`btn-press flex w-full items-center gap-2.5 rounded-xl border p-2.5 text-left disabled:opacity-60 ${
                             on ? "border-green/30 bg-green/5" : "border-navy/12"
@@ -2371,11 +2365,11 @@ function ConciergePage() {
                             <span className="block text-[13px] font-bold text-ink">{m.title || m.name}</span>
                             <span className="mt-0.5 block text-[11.5px] leading-[1.5] text-muted">
                               {m.active ? m.priceLabel : "곧 시작합니다"}
-                              {m.active && two ? (propPartner ? ` · 짝 ${propPartner}` : " · 위에서 짝을 먼저 고르세요") : ""}
+                              {m.active && two ? (propPartner ? `, 짝 ${propPartner}` : ", 위에서 짝을 먼저 고르세요") : ""}
                             </span>
                           </span>
                           <span className="shrink-0 text-[11.5px] font-bold text-green">
-                            {on ? "제안됨 · 수락 대기" : ""}
+                            {on ? "제안됨, 수락 대기" : ""}
                           </span>
                         </button>
                       );
@@ -2383,7 +2377,7 @@ function ConciergePage() {
                   </div>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
                     제안은 위에서 고른 분({propLabel})이 수락해야 진행됩니다. 수락 전에는 오늘 탭 &lsquo;해주세요 › 보낸 제안&rsquo;에서 고치거나 철회할 수
-                    있습니다. 판매 실적은 평가에 넣지 않습니다 (원칙 1).
+                    있습니다. 판매 실적은 평가에 넣지 않습니다.
                   </p>
                 </Card>
 
@@ -2391,7 +2385,7 @@ function ConciergePage() {
                     "컨시어지 요청"으로 뜬다 (2026-08-12 실무진). 프리셋 칩(요청 예시)은
                     같은 요청으로 삭제했다 — 현장에서 직접 쓰는 편이 정확하다.
                     시트 제안 2번 "제안 하단에 컨시어지 요청은 꼭 남겨주세요" — 그대로 둔다. */}
-                <SectionLabel>컨시어지 요청 — 보호자 홈에 표시</SectionLabel>
+                <SectionLabel>컨시어지 요청: 보호자 홈에 표시</SectionLabel>
                 <Card className="p-4">
                   <textarea
                     rows={3}
@@ -2434,7 +2428,7 @@ function ConciergePage() {
                   </button>
                   {reqSent && (
                     <p role="status" className="mt-2 rounded-xl border border-green/25 bg-green/5 p-2.5 text-[12.5px] font-bold text-green">
-                      ✓ {propLabel}에게 전달했습니다 — 수락 전에는 오늘 탭 &lsquo;해주세요 › 보낸 제안&rsquo;에서 고치거나 철회할 수 있습니다.
+                      ✓ {propLabel}에게 전달했습니다. 수락 전에는 오늘 탭 &lsquo;해주세요 › 보낸 제안&rsquo;에서 고치거나 철회할 수 있습니다.
                     </p>
                   )}
                   <p className="mt-3 text-[11px] leading-[1.6] text-muted">
@@ -2450,21 +2444,16 @@ function ConciergePage() {
             {false && tab === "pay" && (
               <>
                 <div className="px-1">
-                  <div className="font-num text-[11px] font-bold tracking-[.18em] text-gold">
-                    MY EARNINGS · {EARNINGS.week}
+                  <div className="font-num text-[11px] font-bold text-gold">
+                    내 정산, {EARNINGS.week}
                   </div>
                 </div>
 
                 {/* 주간 확정 수익 — 네이비 카드 */}
                 <div
-                  className="card-navy border-grad-dark rounded-card bg-navy p-[18px] text-white"
-                  style={{
-                    backgroundImage: "linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,0))",
-                    boxShadow:
-                      "inset 0 1px 0 rgba(255,255,255,.16), inset 0 0 0 1px rgba(255,255,255,.05), 0 18px 36px -24px rgba(10,31,60,.8)",
-                  }}
+                  className="border-grad-dark rounded-card bg-navy p-[18px] text-white"
                 >
-                  <div className="text-[12px] font-bold tracking-[.1em] text-gold-soft">
+                  <div className="text-[12px] font-bold text-gold-soft">
                     이번 주 확정 수익
                   </div>
                   <div className="mt-1.5 flex items-baseline gap-1.5">
@@ -2509,7 +2498,7 @@ function ConciergePage() {
                   <div className="flex items-center justify-between">
                     <span className="text-[17px] font-black text-navy">시니어 승급 로드맵</span>
                     <Badge fg="#7A5C28" bg="rgba(176,141,87,.15)">
-                      다음 등급: 시니어 · 수당 +15%
+                      다음 등급: 시니어, 수당 +15%
                     </Badge>
                   </div>
                   <div className="mt-3 space-y-3">
@@ -2528,7 +2517,7 @@ function ConciergePage() {
                     ))}
                   </div>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                    승급 기준은 케어 품질 · 자격뿐입니다 — 판매 실적은 반영되지 않습니다 (원칙 1).
+                    승급 기준은 케어 품질, 자격뿐입니다. 판매 실적은 반영되지 않습니다.
                   </p>
                 </Card>
 
@@ -2545,13 +2534,13 @@ function ConciergePage() {
                       <div key={t.from} className="border-t border-navy/[.07] pt-3 first:border-t-0 first:pt-0">
                         <p className="text-[14px] leading-[1.7] text-ink">"{t.text}"</p>
                         <div className="mt-1 text-[11px] text-muted">
-                          {t.from} · {t.at}
+                          {t.from}, {t.at}
                         </div>
                       </div>
                     ))}
                   </div>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                    감사 메시지는 평점과 별개로 그대로 전달됩니다 — 케어하는 사람을 케어하는 것부터.
+                    감사 메시지는 평점과 별개로 그대로 전달됩니다. 케어하는 사람을 케어하는 것부터.
                   </p>
                 </Card>
 
@@ -2563,7 +2552,7 @@ function ConciergePage() {
                   </div>
                   {voiceSent ? (
                     <div className="mt-3 rounded-xl bg-green/10 px-4 py-3">
-                      <div className="text-[14px] font-bold text-green">접수했습니다 — 고맙습니다</div>
+                      <div className="text-[14px] font-bold text-green">접수했습니다. 고맙습니다</div>
                       <p className="mt-1 text-[12px] leading-[1.6] text-muted">
                         48시간 안에 답변드리고, 반영되면 무엇이 바뀌었는지 알려드립니다.
                       </p>
@@ -2592,7 +2581,7 @@ function ConciergePage() {
                         </div>
                         {voiceMood === "지쳐요" && (
                           <p className="mt-2 rounded-xl border border-amber/30 bg-[#FFF7E8] px-3 py-2 text-[12px] leading-[1.6] text-[#5A4A22]">
-                            지친 날은 말해주셔서 고맙습니다 — 매니저가 배차 조정 여부를 먼저 살펴봅니다.
+                            지친 날은 말해주셔서 고맙습니다. 매니저가 배차 조정 여부를 먼저 살펴봅니다.
                           </p>
                         )}
                       </div>
@@ -2618,7 +2607,7 @@ function ConciergePage() {
                           value={voiceText}
                           onChange={(e) => setVoiceText(e.target.value)}
                           rows={3}
-                          placeholder="불편했던 점, 바꾸면 좋을 점, 어르신 관련 제안 — 무엇이든 편하게요."
+                          placeholder="불편했던 점, 바꾸면 좋을 점, 어르신 관련 제안. 무엇이든 편하게요."
                           className="mt-2 w-full rounded-xl border border-navy/15 bg-white/80 px-3.5 py-3 text-[14px] leading-[1.6] text-ink outline-none placeholder:text-muted/60 focus:border-gold"
                         />
                         <button
@@ -2641,19 +2630,19 @@ function ConciergePage() {
                           setVoiceSent(true);
                           push(
                             "메시지",
-                            `현장의 소리 접수 — ${voiceType} (${voiceAnon ? "익명" : ME})${
-                              voiceMood === "지쳐요" ? " · 마음 체크인: 지침 — 배차 조정 검토" : ""
+                            `현장의 소리 접수: ${voiceType} (${voiceAnon ? "익명" : ME})${
+                              voiceMood === "지쳐요" ? ", 마음 체크인: 지침, 배차 조정 검토" : ""
                             }`,
                             "#8FA9CC"
                           );
                         }}
                         disabled={!voiceText.trim() || !voiceType}
-                        className="btn-press btn-dark mt-3 w-full rounded-xl bg-navy py-3.5 text-[15px] font-bold text-white disabled:opacity-40"
+                        className="btn-press mt-3 w-full rounded-xl bg-navy py-3.5 text-[15px] font-bold text-white disabled:opacity-40"
                       >
                         보내기
                       </button>
                       <p className="mt-2.5 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                        목소리는 평가·평점에 반영되지 않습니다 — 개선에만 사용됩니다. 익명 제출은 관리자도
+                        목소리는 평가·평점에 반영되지 않습니다. 개선에만 사용됩니다. 익명 제출은 관리자도
                         작성자를 볼 수 없습니다.
                       </p>
                     </>
@@ -2686,13 +2675,13 @@ function ConciergePage() {
                                   : "border-navy/20 text-navy"
                               }`}
                             >
-                              {eapBooked ? "예약됨 · 문자 안내" : w.action}
+                              {eapBooked ? "예약됨, 문자 안내" : w.action}
                             </button>
                           )}
                         </div>
                         {w.eap && eapBooked && (
                           <p className="mt-2 rounded-xl bg-green/10 px-3 py-2 text-[12px] leading-[1.6] text-green">
-                            외부 상담기관에서 직접 연락드립니다. 이 예약은 회사 기록 · 감사 로그 어디에도
+                            외부 상담기관에서 직접 연락드립니다. 이 예약은 회사 기록·감사 로그 어디에도
                             남지 않습니다.
                           </p>
                         )}
@@ -2700,7 +2689,7 @@ function ConciergePage() {
                     ))}
                   </div>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                    상담 내용은 회사에 공유되지 않습니다 (이용 건수만 익명 집계) · 복지는 평가 · 등급과
+                    상담 내용은 회사에 공유되지 않습니다 (이용 건수만 익명 집계), 복지는 평가, 등급과
                     무관하게 전원 동일 적용됩니다.
                   </p>
                 </Card>
@@ -2751,7 +2740,7 @@ function ConciergePage() {
                       className="h-full rounded-full"
                       style={{
                         width: `${EARNINGS.tier.pct}%`,
-                        background: "linear-gradient(90deg, #C9A46B, #B08D57)",
+                        background: "#B08D57",
                       }}
                     />
                   </div>
@@ -2759,7 +2748,7 @@ function ConciergePage() {
                 </Card>
 
                 {/* 수락 현황 — "놓친 수익" 프레임 대신 취소 권한 보장 (원칙 유지) */}
-                <div className="rounded-card border border-amber/30 bg-gradient-to-b from-[#FFF7E8] to-[#FBEFD8] p-4">
+                <div className="rounded-card border border-amber/30 bg-[#FDF3E0] p-4">
                   <div className="text-[15px] font-bold text-amber">이번 주 수락 현황</div>
                   <p className="mt-1 text-[13px] leading-[1.75] text-[#5A4A22]">
                     {EARNINGS.declinedNote}
@@ -2771,14 +2760,14 @@ function ConciergePage() {
                   onClick={() => {
                     if (earlyPay) return;
                     setEarlyPay(true);
-                    push("정산", `${ME} 조기 지급 신청 · 한도 내 승인 대기`, "#8FA9CC");
+                    push("정산", `${ME} 조기 지급 신청, 한도 내 승인 대기`, "#8FA9CC");
                   }}
                   disabled={earlyPay}
-                  className={`btn-press btn-dark w-full rounded-xl py-3.5 text-[16px] font-bold text-white ${
+                  className={`btn-press w-full rounded-xl py-3.5 text-[16px] font-bold text-white ${
                     earlyPay ? "bg-green" : "bg-navy"
                   }`}
                 >
-                  {earlyPay ? "✓ 조기 지급 신청됨 · 한도 내 승인 대기" : "조기 지급 신청 (수수료 1%)"}
+                  {earlyPay ? "✓ 조기 지급 신청됨, 한도 내 승인 대기" : "조기 지급 신청 (수수료 1%)"}
                 </button>
                 <p className="px-1 text-center text-[11px] text-muted">{EARNINGS.earlyPayNote}</p>
               </>
@@ -2788,7 +2777,7 @@ function ConciergePage() {
           {/* 하단 탭 — 컨시어지 하루 순서 5개.
               grid-cols-4 로 고정돼 있어서 탭이 5개가 되자 마지막 하나가 다음 줄로
               접혔다. 개수에 맞춰 나눈다. */}
-          <nav className="fixed bottom-0 left-1/2 z-30 w-full max-w-[430px] -translate-x-1/2 border-t border-navy/10 bg-white/95 backdrop-blur">
+          <nav className="fixed bottom-0 left-1/2 z-30 w-full max-w-[430px] -translate-x-1/2 border-t border-navy/10 bg-white">
             <div className="grid" style={{ gridTemplateColumns: `repeat(${TABS.length}, minmax(0, 1fr))` }}>
               {TABS.map((t) => {
                 const active = tab === t.key;
@@ -2862,7 +2851,7 @@ function ConciergePage() {
                             <span className="block text-[15px] font-bold text-navy">
                               {j.client}{j.age ? <span className="text-[12px] font-medium text-muted"> ({j.age})</span> : null}
                             </span>
-                            <span className="block font-num text-[12px] text-muted">{[j.time, j.where].filter(Boolean).join(" · ")}</span>
+                            <span className="block font-num text-[12px] text-muted">{[j.time, j.where].filter(Boolean).join(", ")}</span>
                           </span>
                           <span
                             aria-hidden
@@ -2877,14 +2866,14 @@ function ConciergePage() {
                             <div className={j.cancelled ? "line-through decoration-navy/30" : ""}>{j.detail}</div>
                             {j.cancelled && (
                               <div className="mt-1 font-bold text-navy">
-                                취소됨 — {j.cancelled.by || "취소"}
-                                {j.cancelled.at ? ` · ${new Date(j.cancelled.at).getMonth() + 1}/${new Date(j.cancelled.at).getDate()} ${hm(j.cancelled.at)}` : ""}
-                                {j.cancelled.reason ? ` · ${j.cancelled.reason}` : ""} · 나가지 않습니다
+                                취소됨: {j.cancelled.by || "취소"}
+                                {j.cancelled.at ? `, ${new Date(j.cancelled.at).getMonth() + 1}/${new Date(j.cancelled.at).getDate()} ${hm(j.cancelled.at)}` : ""}
+                                {j.cancelled.reason ? `, ${j.cancelled.reason}` : ""}, 나가지 않습니다
                               </div>
                             )}
-                            {j.changing && <div className="mt-1 font-bold text-gold">변경 확인 중 — 관제가 바뀐 내용을 확인하고 있어요. 지금 보이는 것이 확정된 원래 일정입니다.</div>}
+                            {j.changing && <div className="mt-1 font-bold text-gold">변경 확인 중: 관제가 바뀐 내용을 확인하고 있어요. 지금 보이는 것이 확정된 원래 일정입니다.</div>}
                             {!j.cancelled && <div className="mt-1 text-[12px] text-muted">배차 {j.crew}</div>}
-                            {j.memo && <div className="mt-1 text-[12px] text-muted">메모 · {j.memo}</div>}
+                            {j.memo && <div className="mt-1 text-[12px] text-muted">메모, {j.memo}</div>}
                           </div>
                         )}
                       </div>
@@ -2893,8 +2882,8 @@ function ConciergePage() {
                 </div>
               )}
               <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                내가 나가는 일정만 보입니다 — 병원동행 · 일상동행 · 해주세요 · 안심방문.
-                고객과 보호자가 함께 쓰는 캘린더(배송 · 개인일정 · 가족이벤트 · 동행 없는 일정 포함)는
+                내가 나가는 일정만 보입니다. 병원동행·일상동행·해주세요·안심방문.
+                고객과 보호자가 함께 쓰는 캘린더(배송·개인일정·가족이벤트·동행 없는 일정 포함)는
                 고객 탭에서 이름을 눌러 &lsquo;공유 일정&rsquo;에서 보십시오.
               </p>
             </Sheet>
@@ -2910,14 +2899,14 @@ function ConciergePage() {
                 if (urgentSteps[k]) return;
                 setUrgentSteps((s) => ({ ...s, [k]: true }));
                 const step = CONCIERGE_URGENT.steps.find((x) => x.k === k);
-                push("대응", `${CONCIERGE_URGENT.client} 긴급확인 · ${step.label} 완료 — 관제 전달`, "#FF8A80");
+                push("대응", `${CONCIERGE_URGENT.client} 긴급확인, ${step.label} 완료, 관제 전달`, "#FF8A80");
               }}
             />
           )}
 
           {/* 발행 전 미리보기 — 보호자 리포트(A4) · 어르신 앱 · 관제 (2026-10-24 설계서 v3 §3-5). 내부 메모는 관제 탭에만 */}
           {preview && reportView && (
-            <Sheet title={`발행 전 미리보기 · ${reportKind}`} onClose={() => setPreview(false)}>
+            <Sheet title={`발행 전 미리보기, ${reportKind}`} onClose={() => setPreview(false)}>
               <ReportPreview
                 r={reportView}
                 period={meetSpan}
@@ -2937,7 +2926,7 @@ function ConciergePage() {
           {opsMsgOpen && (
             <Sheet title="관제에 알리기" onClose={() => setOpsMsgOpen(false)}>
               <p className="text-[13px] leading-[1.7] text-muted">
-                현장에서 관제에 바로 전합니다. 급한 것은 전화가 빠릅니다 — 이 창은 기록이 남는
+                현장에서 관제에 바로 전합니다. 급한 것은 전화가 빠릅니다. 이 창은 기록이 남는
                 연락입니다.
               </p>
               <div className="mt-3 space-y-2">
@@ -2963,7 +2952,7 @@ function ConciergePage() {
                 <button
                   onClick={() => sendOpsMsg(opsMsgText.trim())}
                   disabled={!opsMsgText.trim()}
-                  className="btn-press btn-dark shrink-0 rounded-xl bg-navy px-4 text-[14px] font-bold text-white disabled:opacity-40"
+                  className="btn-press shrink-0 rounded-xl bg-navy px-4 text-[14px] font-bold text-white disabled:opacity-40"
                 >
                   보내기
                 </button>
@@ -2981,7 +2970,7 @@ function ConciergePage() {
                             {m.ackAt ? `관제 확인 ${hm(m.ackAt)}` : "확인 전"}
                           </span>
                         </div>
-                        {m.reply && <div className="mt-1 text-[12.5px] font-bold text-navy">관제 답 — {m.reply}</div>}
+                        {m.reply && <div className="mt-1 text-[12.5px] font-bold text-navy">관제 답: {m.reply}</div>}
                       </li>
                     ))}
                   </ul>
@@ -3045,10 +3034,10 @@ function ConciergeApptRow({ e, me, onSave, onRemove }) {
               <div className="font-num text-[12px] text-muted">
                 {d0.toLocaleString("ko-KR", { month: "numeric", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false })}
                 {/* 다른 사람(보호자 등)이 바꾼 것은 누가 바꿨는지 — 전에는 '수정됨'만 보여 보호자가 옮긴 것을 몰랐다 (2026-10-26 점검) */}
-                {e.editedAt ? (e.editedBy && e.editedBy !== me ? ` · ${josa(e.editedBy, "이", "가")} 바꿈` : " · 수정됨") : ""}
+                {e.editedAt ? (e.editedBy && e.editedBy !== me ? `, ${josa(e.editedBy, "이", "가")} 바꿈` : ", 수정됨") : ""}
               </div>
             </div>
-            {mode === "view" && past && <span className="shrink-0 text-[11.5px] text-muted">지난 예약 · 기록</span>}
+            {mode === "view" && past && <span className="shrink-0 text-[11.5px] text-muted">지난 예약, 기록</span>}
             {mode === "view" && !past && (
               <div className="flex shrink-0 gap-1.5">
                 {/* 열 때마다 지금 값으로 — 그사이 보호자가 고친 것을 옛 값으로 덮지 않게 */}
@@ -3064,7 +3053,7 @@ function ConciergeApptRow({ e, me, onSave, onRemove }) {
           {mode === "confirm" && (
             <div className="mt-2 rounded-lg bg-navy/[.04] p-2.5">
               <div className="text-[13px] font-bold text-navy">이 예약을 캘린더에서 지울까요?</div>
-              <div className="text-[12px] text-muted">보호자 · 어르신 캘린더에서도 빠집니다.</div>
+              <div className="text-[12px] text-muted">보호자·어르신 캘린더에서도 빠집니다.</div>
               <div className="mt-2 flex gap-1.5">
                 <button onClick={() => setMode("view")} className="btn-press min-h-[40px] flex-1 rounded-lg border border-navy/15 text-[13px] font-bold text-muted">
                   그대로 두기

@@ -25,8 +25,8 @@ export const VISIT_REPORT = {
     visitedAt: "2026.09.09",
     prevAt: "2026.08.26",
     concierge: "박지현",
-    tags: "청력저하 · 보행보조 필요",
-    verdict: "종합 · 관찰 필요",
+    tags: "청력저하·보행보조 필요",
+    verdict: "종합 관찰 필요",
     stamp: { line1: "방문확인", line2: "09.09" },
   },
   // 총평 — 사람이 쓴 문장. 진단어는 쓰지 않는다 (의료 행위 아님)
@@ -37,7 +37,6 @@ export const VISIT_REPORT = {
   axes: [
     {
       axis: "몸",
-      en: "BODY",
       icon: "user",
       items: [
         {
@@ -68,7 +67,6 @@ export const VISIT_REPORT = {
     },
     {
       axis: "마음",
-      en: "MIND",
       icon: "heart",
       items: [
         { k: "말수", trend: "down", state: "관찰", scale: 2, note: "이전보다 가라앉으시고 말수 줄어듦." },
@@ -82,7 +80,6 @@ export const VISIT_REPORT = {
     },
     {
       axis: "집",
-      en: "HOME",
       icon: "home",
       items: [
         { k: "냉장고", tag: "조치함", state: "주의", scale: 3, note: "상한 반찬 2가지 정리, 반찬 조금 부족." },
@@ -96,10 +93,10 @@ export const VISIT_REPORT = {
   ],
   // 보호자께서 꼭 확인해 주세요 — 분류 태그 + 한 줄. 리포트에서 유일하게 행동을 요구하는 자리다.
   guardianTodos: [
-    { tag: "복약", text: "오전 혈압약 이틀 미복용, 삼성병원 약도 저녁만 드심 — 오늘 복약 여부 확인 요망" },
-    { tag: "건강", text: "혈압 148/95, 미열 37.8℃ 이틀째 지속 — 병원 내원 권장" },
-    { tag: "정서", text: "말수·외출·식욕 동반 감소 — 안부 전화 권장" },
-    { tag: "주거", text: "현관 조명 불안정 — LED 전구 교체 필요" },
+    { tag: "복약", text: "오전 혈압약 이틀 미복용, 삼성병원 약도 저녁만 드심, 오늘 복약 여부 확인 요망" },
+    { tag: "건강", text: "혈압 148/95, 미열 37.8℃ 이틀째 지속, 병원 내원 권장" },
+    { tag: "정서", text: "말수·외출·식욕 동반 감소: 안부 전화 권장" },
+    { tag: "주거", text: "현관 조명 불안정: LED 전구 교체 필요" },
     { tag: "생활", text: "전기세·수도세 고지서 납부 필요" },
   ],
 };
@@ -127,8 +124,8 @@ export const MEET_DEMO = {
   body: {
     worn: [0, 1, 0, 0, 0, 1, 0], // 월~일 착용한 날
     days: [
-      ["화요일", "수면 6.4 · 걸음 3,900 · 심박 71"],
-      ["토요일", "수면 5.8 · 걸음 2,700 · 심박 73"],
+      ["화요일", "수면 6.4, 걸음 3,900, 심박 71"],
+      ["토요일", "수면 5.8, 걸음 2,700, 심박 73"],
     ],
   },
 };

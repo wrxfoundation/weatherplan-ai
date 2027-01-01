@@ -145,7 +145,7 @@ export default async function handler(req, res) {
       }
       forgetMember(loginId); // 지웠던 아이디를 다시 만든 경우 — 기억해 둔 옛 상태를 버린다
       await audit({ center_id: center.id, account_id: loginId, actor_id: user.id, action: "add-shop", before: null, after: { role: SHOP_ROLE, status: "active" } });
-      await activityLine(center.household, user.id, user.role, "memberAdmin", `쇼핑몰 담당 계정 만듦 — ${name} (${loginId})`);
+      await activityLine(center.household, user.id, user.role, "memberAdmin", `쇼핑몰 담당 계정 만듦: ${name} (${loginId})`);
       const m = await getMember(loginId);
       return res.status(201).json({ member: m ? view(m, center) : null, tempPassword: temp });
     }
@@ -189,7 +189,7 @@ export default async function handler(req, res) {
         forgetMember(m.id);
         if (!n) return res.status(409).json({ error: "bad-state", message: "지금 상태에서는 할 수 없는 일입니다" });
         await audit({ center_id: center.id, account_id: m.id, actor_id: user.id, action: "delete", before: { role: m.role, status: m.status, name: m.name }, after: null });
-        await activityLine(homeOf(m, center) || center.household, user.id, user.role, "memberAdmin", `${ACTION_TEXT.delete} — ${m.name} (${m.login_id || m.id}) · ${ROLE_LABEL[m.role]}`);
+        await activityLine(homeOf(m, center) || center.household, user.id, user.role, "memberAdmin", `${ACTION_TEXT.delete}: ${m.name} (${m.login_id || m.id}), ${ROLE_LABEL[m.role]}`);
         return res.status(200).json({ member: null, deleted: m.id });
       }
 
@@ -202,13 +202,13 @@ export default async function handler(req, res) {
         forgetMember(m.id);
         if (!after) return res.status(409).json({ error: "bad-state", message: "지금 상태에서는 할 수 없는 일입니다" });
         await audit({ center_id: center.id, account_id: m.id, actor_id: user.id, action: "password-reset", before: null, after: null });
-        await activityLine(homeOf(m, center) || center.household, user.id, user.role, "memberAdmin", `${ACTION_TEXT.password} — ${m.name} (${m.login_id || m.id}) · ${ROLE_LABEL[m.role]}`);
+        await activityLine(homeOf(m, center) || center.household, user.id, user.role, "memberAdmin", `${ACTION_TEXT.password}: ${m.name} (${m.login_id || m.id}), ${ROLE_LABEL[m.role]}`);
         return res.status(200).json({ member: view(after, center), tempPassword: temp });
       }
 
       // 가족 옮기기 — 어르신 · 보호자만, 이 센터의 가족으로만
       if (action === "move") {
-        if (!isFamilyRole(m.role)) return res.status(400).json({ error: "not-family-role", message: "가족은 어르신 · 보호자만 옮길 수 있습니다" });
+        if (!isFamilyRole(m.role)) return res.status(400).json({ error: "not-family-role", message: "가족은 어르신·보호자만 옮길 수 있습니다" });
         const from = homeOf(m, center);
         if (typeof household !== "string" || centerOfHousehold(household)?.id !== center.id) return res.status(400).json({ error: "bad-family" });
         if (household === from) return res.status(400).json({ error: "same-family", message: "이미 그 가족입니다" });
@@ -219,9 +219,9 @@ export default async function handler(req, res) {
         forgetMember(m.id);
         forgetFamilyAccess();
         await audit({ center_id: center.id, account_id: m.id, actor_id: user.id, action: "move", before: { household: from }, after: { household } });
-        const line = `${ACTION_TEXT.move} — ${m.name} (${m.login_id || m.id}) · ${ROLE_LABEL[m.role]}`;
-        await activityLine(from, user.id, user.role, "memberAdmin", `${line} · 다른 가족으로 나감`);
-        await activityLine(household, user.id, user.role, "memberAdmin", `${line} · 이 가족으로 들어옴`);
+        const line = `${ACTION_TEXT.move}: ${m.name} (${m.login_id || m.id}), ${ROLE_LABEL[m.role]}`;
+        await activityLine(from, user.id, user.role, "memberAdmin", `${line}, 다른 가족으로 나감`);
+        await activityLine(household, user.id, user.role, "memberAdmin", `${line}, 이 가족으로 들어옴`);
         return res.status(200).json({ member: moved ? view(moved, center) : null });
       }
 
@@ -251,9 +251,9 @@ export default async function handler(req, res) {
         before: { role: m.role, status: m.status },
         after: { role: after?.role ?? nextRole, status: after?.status ?? fields.status ?? m.status },
       });
-      const roleNote = nextRole !== m.role ? ` · ${ROLE_LABEL[m.role]} → ${ROLE_LABEL[nextRole]}` : ` · ${ROLE_LABEL[nextRole]}`;
+      const roleNote = nextRole !== m.role ? `, ${ROLE_LABEL[m.role]} → ${ROLE_LABEL[nextRole]}` : `, ${ROLE_LABEL[nextRole]}`;
       // 어르신 · 보호자의 일은 그 가족의 기록에, 직원의 일은 센터 첫 가족의 기록에 남긴다
-      await activityLine(homeOf(m, center) || center.household, user.id, user.role, "memberAdmin", `${ACTION_TEXT[action]} — ${m.name} (${m.login_id || m.id})${roleNote}`);
+      await activityLine(homeOf(m, center) || center.household, user.id, user.role, "memberAdmin", `${ACTION_TEXT[action]}: ${m.name} (${m.login_id || m.id})${roleNote}`);
       return res.status(200).json({ member: after ? view(after, center) : null });
     }
 

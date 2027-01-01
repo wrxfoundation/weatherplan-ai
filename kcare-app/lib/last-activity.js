@@ -33,7 +33,7 @@ export function useLastActivity(role, enabled = true, everyMs = 30000) {
 const KST = 9 * 3600 * 1000;
 export const lastText = (last) =>
   last.status === "ok" && last.at
-    ? `${new Date(last.at + KST).toISOString().slice(5, 16).replace("T", " ")} · ${last.summary}`
+    ? `${new Date(last.at + KST).toISOString().slice(5, 16).replace("T", " ")}, ${last.summary}`
     : last.status === "none"
       ? "아직 기록 없음"
       : last.status === "error"

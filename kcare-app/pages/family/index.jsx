@@ -101,10 +101,10 @@ export default function FamilyHome() {
   // 급파받은 · 수락한 컨시어지 이름 — 센터 첫 컨시어지 이름으로 적던 것을 실제로 보낸 사람으로 (2026-10-26 점검)
   const sosWho = state.ops?.sosAcceptedBy || state.ops?.sosDispatchedTo || LIVE_CONCIERGE;
   const sosStage = state.ops?.sosAcceptedAt
-    ? `${sosWho} 컨시어지가 출동을 수락해 이동 중입니다 · 관제센터 대응 중`
+    ? `${sosWho} 컨시어지가 출동을 수락해 이동 중입니다. 관제센터 대응 중`
     : state.ops?.sosDispatched
-      ? `관제센터가 ${sosWho} 컨시어지를 급파했습니다 · 수락 대기`
-      : "관제센터가 확인하고 있습니다 — 곧 연락드립니다";
+      ? `관제센터가 ${sosWho} 컨시어지를 급파했습니다. 수락 대기`
+      : "관제센터가 확인하고 있습니다. 곧 연락드립니다";
   // '지금 어디쯤' 지도 (2026-08-31 요청) — 오늘 오시는 주 동행이 어디까지 왔는지. 좌표는 lib/console.js (관제 지도와 같은 값)
   const [liveMap, setLiveMap] = useState(false);
   const liveTeam = CARE_TEAM.members[0];
@@ -139,7 +139,7 @@ export default function FamilyHome() {
   const [elderVoicesAll, setElderVoicesAll] = useState(false);
   const checkinAt = (state.visit.audit || []).find((e) => e.kind === "gps")?.at;
   const checkinHm = checkinAt ? new Date(checkinAt).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false }) : null;
-  const visitStage = live ? `이번 방문 — ${STAGE_LABEL[visitReportOf(state).stage]}` : "";
+  const visitStage = live ? `이번 방문: ${STAGE_LABEL[visitReportOf(state).stage]}` : "";
   const subj = subjectLabel(track, ob); // 화면에서 이용자를 부르는 말 — 트랙마다 다르다
   const honor = honorific(ob); // 고객 호칭 — 전부 "~~님" 으로 통일 (2026-08-12 시트)
   const anomaly = state.demo.anomaly;
@@ -164,10 +164,10 @@ export default function FamilyHome() {
     setAskAi({ ...qa, loading: true });
     try {
       const ctx = [
-        `주간 요약: ${WEEKLY.map((w) => `${w.name} ${w.value} (${w.last})`).join(" · ")}`,
-        `실시간: ${VITALS.map((vt) => `${vt.name} ${vt.value}${vt.unit} (${vt.status})`).join(" · ")}`,
-        `다가오는 일정: ${upcoming.map((e) => e.title).join(" · ")}`,
-        "안부 전화: '어지러움' 발언 2회 · '무릎이 조금 아프다' 1회 — 진료 질문 목록 반영됨",
+        `주간 요약: ${WEEKLY.map((w) => `${w.name} ${w.value} (${w.last})`).join(", ")}`,
+        `실시간: ${VITALS.map((vt) => `${vt.name} ${vt.value}${vt.unit} (${vt.status})`).join(", ")}`,
+        `다가오는 일정: ${upcoming.map((e) => e.title).join(", ")}`,
+        "안부 전화: '어지러움' 발언 2회, '무릎이 조금 아프다' 1회, 진료 질문 목록 반영됨",
       ].join("\n");
       const r = await fetch("/api/ai", {
         method: "POST",
@@ -176,7 +176,7 @@ export default function FamilyHome() {
       });
       if (!r.ok) throw new Error("ai-unavailable");
       const d = await r.json();
-      setAskAi({ q: qa.q, a: d.answer, src: "실시간 AI 응답 · 케어 기록 기반", loading: false });
+      setAskAi({ q: qa.q, a: d.answer, src: "실시간 AI 응답, 케어 기록 기반", loading: false });
     } catch (_) {
       setAskAi({ ...qa, loading: false }); // 데모 폴백 — 기록 기반 준비 답변
     }
@@ -207,7 +207,7 @@ export default function FamilyHome() {
       clay: "moon",
       tone: "blue",
       value: live ? (bandDay ? (bandDay.sleep === null ? "기록 전" : `${bandDay.sleep}시간`) : noBand) : `${today.sleep}시간`,
-      note: live ? (bandDay ? "어젯밤 · 밴드 기록" : noBandNote) : `${sleepDiff < 0 ? "▼" : "▲"} ${Math.abs(sleepDiff)} 평소보다`,
+      note: live ? (bandDay ? "어젯밤, 밴드 기록" : noBandNote) : `${sleepDiff < 0 ? "▼" : "▲"} ${Math.abs(sleepDiff)} 평소보다`,
       warn: !live && sleepDiff < 0,
     },
     {
@@ -216,7 +216,7 @@ export default function FamilyHome() {
       clay: "steps",
       tone: "green",
       value: live ? (bandDay ? (bandDay.steps === null ? "기록 전" : `${bandDay.steps.toLocaleString("ko-KR")}걸음`) : noBand) : `${today.steps.toLocaleString("ko-KR")}걸음`,
-      note: live ? (bandDay ? "오늘 지금까지 · 밴드 기록" : noBandNote) : `${lastWeekSteps?.delta?.startsWith("-") ? "▼" : "▲"} ${String(lastWeekSteps?.delta || "").replace(/^[-+]/, "")} 지난주보다`,
+      note: live ? (bandDay ? "오늘 지금까지, 밴드 기록" : noBandNote) : `${lastWeekSteps?.delta?.startsWith("-") ? "▼" : "▲"} ${String(lastWeekSteps?.delta || "").replace(/^[-+]/, "")} 지난주보다`,
       warn: !live && lastWeekSteps?.delta?.startsWith("-"),
     },
     {
@@ -225,7 +225,7 @@ export default function FamilyHome() {
       clay: "pillHeart",
       tone: "purple",
       value: medPlan.length ? (live ? `${medDone.length}/${medPlan.length}` : `${med7.taken}/${med7.total}`) : "등록 전",
-      note: !medPlan.length ? "선생님이 방문 때 등록" : live ? "오늘 드신 것 · 어르신 앱 기록" : `${medDiff < 0 ? "▼" : "▲"} ${Math.abs(medDiff)} 지난주보다`,
+      note: !medPlan.length ? "선생님이 방문 때 등록" : live ? "오늘 드신 것, 어르신 앱 기록" : `${medDiff < 0 ? "▼" : "▲"} ${Math.abs(medDiff)} 지난주보다`,
       warn: !live && medDiff < 0,
     },
     {
@@ -234,8 +234,8 @@ export default function FamilyHome() {
       clay: "cloudSun",
       tone: "beige",
       value: `${repScore}점`,
-      note: "주의 · 미세먼지 나쁨",
-      src: "케이웨더 · 예시",
+      note: "주의, 미세먼지 나쁨",
+      src: "케이웨더, 예시",
     },
   ];
 
@@ -253,7 +253,7 @@ export default function FamilyHome() {
   return (
     <>
       <Head>
-        <title>가족 앱 — K-CARE</title>
+        <title>가족 앱 | K-CARE</title>
       </Head>
       <FamilyLayout
         title={headline.split("\n").map((l, i) => (
@@ -268,12 +268,12 @@ export default function FamilyHome() {
         {/* SOS 배너 — 조건부, 최상단. 빨강은 여기 쓴다 (위험 신호) */}
         {state.demo.sos && sosAck === sosKey && (
           <div role="status" className="rounded-[22px] px-4 py-3 text-[14px] font-extrabold" style={{ background: TONE.danger.bg, color: TONE.danger.fg }}>
-            SOS 대응 중 · {sosStage}
+            SOS 대응 중, {sosStage}
           </div>
         )}
         {state.demo.sos && sosAck !== sosKey && (
           <div className="animate-sosPulse rounded-[28px] p-[18px] text-white" style={{ background: "#C0392B" }}>
-            <div className="text-[13px] font-extrabold tracking-[.1em] opacity-85">긴급 · SOS 수신</div>
+            <div className="text-[13px] font-extrabold opacity-85">긴급, SOS 수신</div>
             <div className="mt-1 text-[21px] font-black">{josa(subj, "이", "가")} 도움을 요청했습니다</div>
             <div className="mt-0.5 text-[14px] opacity-90">{sosStage}</div>
             <WhiteBtn h={56} r={18} sh="#8E2A1F" color="#C0392B" className="mt-3 w-full text-[17px]" onClick={ackSosHere}>
@@ -288,7 +288,7 @@ export default function FamilyHome() {
                   dispatch({ type: "addVoice", payload: { from: "보호자", to: honor, secs, context: "긴급", clip } });
                   dispatch({
                     type: "pushEvent",
-                    payload: { kind: "음성", text: `보호자 긴급 안부 음성 ${secs}초 — ${honor} 앱으로 전달`, color: "#FF8A80" },
+                    payload: { kind: "음성", text: `보호자 긴급 안부 음성 ${secs}초: ${honor} 앱으로 전달`, color: "#FF8A80" },
                   });
                 }}
               />
@@ -303,8 +303,8 @@ export default function FamilyHome() {
             <span className="min-w-0 flex-1">
               <b className="block text-[17px] font-extrabold">SOS 대응이 끝났어요</b>
               <span className="text-[14px] leading-[1.55]" style={{ color: "#5E6270" }}>
-                {new Date(sosLast.closedAt).toLocaleTimeString("ko-KR", { hour: "numeric", minute: "2-digit" })} · 관제센터 결과: {sosLast.result}
-                {sosLast.dispatchedTo ? ` · ${sosLast.dispatchedTo} 컨시어지 출동` : ""}
+                {new Date(sosLast.closedAt).toLocaleTimeString("ko-KR", { hour: "numeric", minute: "2-digit" })}, 관제센터 결과: {sosLast.result}
+                {sosLast.dispatchedTo ? `, ${sosLast.dispatchedTo} 컨시어지 출동` : ""}
               </span>
             </span>
             <WhiteBtn h={46} r={14} sh="#E3DED3" color="#3A3F50" className="flex-none px-4 text-[15px]" onClick={ackSosDone}>
@@ -324,7 +324,7 @@ export default function FamilyHome() {
             x={xSel}
             r={(state.requests || []).find((q) => q.id === xSel.reqId) || null}
             demo={!live}
-            onPay={(x) => router.push(payHref({ kind: "extra", amount: x.amount, orderName: `추가 이용 금액 · ${svcTitle(x.service)}`, ref: x.id, back: "/family" }))}
+            onPay={(x) => router.push(payHref({ kind: "extra", amount: x.amount, orderName: `추가 이용 금액, ${svcTitle(x.service)}`, ref: x.id, back: "/family" }))}
             onClose={() => setXOpen(null)}
           />
         )}
@@ -339,7 +339,7 @@ export default function FamilyHome() {
             <span className="min-w-0 flex-1">
               <b className="block text-[17px] font-extrabold">안심방문 리포트가 도착했어요</b>
               <span className="text-[14px]" style={{ color: "#5E6270" }}>
-                관제 검수를 마친 이번 방문 기록 · 눌러서 보기
+                관제 검수를 마친 이번 방문 기록, 눌러서 보기
               </span>
             </span>
             <Line name="chevR" size={22} />
@@ -351,7 +351,7 @@ export default function FamilyHome() {
             <span className="min-w-0 flex-1">
               <b className="block text-[17px] font-extrabold">동행 리포트가 도착했어요</b>
               <span className="text-[14px]" style={{ color: "#5E6270" }}>
-                컨시어지가 적은 병원 동행 기록 · 눌러서 보기
+                컨시어지가 적은 병원 동행 기록, 눌러서 보기
               </span>
             </span>
             <Line name="chevR" size={22} />
@@ -370,11 +370,11 @@ export default function FamilyHome() {
               </b>
               <span className="text-[14px] leading-[1.55]" style={{ color: "#3B5A44" }}>
                 {/* 실제 체크인 시각 — 고정 '13:50 출발'은 체크인 시각과 어긋났다 (2026-10-02 QA) */}
-                {checkinHm ? `${checkinHm} 체크인` : "체크인"} · 방문을 마치고 관제 검수가 끝나면 리포트가 도착합니다
+                {checkinHm ? `${checkinHm} 체크인` : "체크인"}, 방문을 마치고 관제 검수가 끝나면 리포트가 도착합니다
                 {/* 관제 중간 알림 — 방문 도중 관제가 보낸 진행 소식 (2026-10-19 점검 L-05) */}
                 {state.visit.ops?.interimAt && (
                   <b className="mt-1 block" style={{ color: "#2A4D33" }}>
-                    관제 중간 알림 {state.visit.ops.interimAt} · 점검 {state.visit.ops.interimDone ?? "—"}/{state.visit.ops.interimTotal ?? 21} 진행 중
+                    관제 중간 알림 {state.visit.ops.interimAt}, 점검 {state.visit.ops.interimDone ?? "—"}/{state.visit.ops.interimTotal ?? 21} 진행 중
                   </b>
                 )}
               </span>
@@ -389,7 +389,7 @@ export default function FamilyHome() {
               <Clay name="sirenAlert" size={46} />
               <div>
                 <div className="text-[14px] font-extrabold" style={{ color: TONE.danger.fg }}>
-                  확인이 필요해요 · AI 감지
+                  확인이 필요해요. AI 감지
                 </div>
                 <div className="text-[22px] font-black" style={{ color: TONE.danger.title }}>
                   새벽 3:12 낙상 의심
@@ -426,9 +426,9 @@ export default function FamilyHome() {
                   dispatch({ type: "demo", payload: { anomaly: "sent" } });
                   dispatch({
                     type: "addOpsMessage",
-                    payload: { from: `보호자 ${meAs(authUser, "guardian")}`, role: "guardian", kind: "check", text: `${honor} 낙상 의심 알림(새벽 3:12) — 확인 전화 요청` },
+                    payload: { from: `보호자 ${meAs(authUser, "guardian")}`, role: "guardian", kind: "check", text: `${honor} 낙상 의심 알림(새벽 3:12), 확인 전화 요청` },
                   });
-                  dispatch({ type: "pushEvent", payload: { kind: "보호자", text: `보호자 확인 요청 — ${honor} 낙상 의심 알림`, color: "#FF8A80" } });
+                  dispatch({ type: "pushEvent", payload: { kind: "보호자", text: `보호자 확인 요청: ${honor} 낙상 의심 알림`, color: "#FF8A80" } });
                 }}
               >
                 지금 확인 요청
@@ -536,7 +536,7 @@ export default function FamilyHome() {
                   <div key={v.id} className="flex flex-col gap-1.5 rounded-[16px] px-3 py-2" style={{ background: "#F3F1EC" }}>
                     <div className="flex items-center gap-2">
                       <span className="ds-num min-w-0 flex-1 text-[14px]">
-                        {new Date(v.at).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false })} · {Number(v.secs) || 0}초{v.context ? ` · ${v.context}` : ""}
+                        {new Date(v.at).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false })}, {Number(v.secs) || 0}초{v.context ? `, ${v.context}` : ""}
                       </span>
                       {unsendAsk !== v.id && (
                         <button type="button" onClick={() => setUnsendAsk(v.id)} className="min-h-[40px] flex-none text-[14px] font-extrabold underline underline-offset-2" style={{ color: "#5E6270" }}>
@@ -580,8 +580,8 @@ export default function FamilyHome() {
                   : band.failed
                     ? "밴드 기록을 불러오지 못했습니다. 연결을 확인하고 다시 열어 주세요."
                     : band.ready
-                      ? "아직 밴드를 연결하지 않아 수면 · 걸음은 보이지 않습니다."
-                      : "워치 · 센서 없이 테스트 중이라 수면 · 걸음 같은 건강 수치는 받지 않습니다."}
+                      ? "아직 밴드를 연결하지 않아 수면·걸음은 보이지 않습니다."
+                      : "워치·센서 없이 테스트 중이라 수면·걸음 같은 건강 수치는 받지 않습니다."}
               </p>
             )}
           </R>
@@ -602,7 +602,7 @@ export default function FamilyHome() {
                   <div className="text-[19px] font-extrabold leading-[1.3]">{todayEv.title}</div>
                   <div className="text-[15px]" style={{ color: "#5E6270" }}>
                     {todayEv.note || EVENT_KINDS[todayEv.kind]?.label || "일정"}
-                    {todayEv.approval === "pending" ? " · 승인 대기" : ""}
+                    {todayEv.approval === "pending" ? ", 승인 대기" : ""}
                   </div>
                 </div>
               </div>
@@ -612,7 +612,7 @@ export default function FamilyHome() {
             {/* 테스트 가구 — 실제로 앱을 쓰는 컨시어지만. 경력 · 방문 횟수 같은 예시 이력은 쓰지 않는다 */}
             {(() => {
               const team = live
-                ? [{ name: LIVE_CONCIERGE, initials: avatarText(LIVE_CONCIERGE), role: "주 담당", career: "안심방문 · 동행", relation: visitStage }]
+                ? [{ name: LIVE_CONCIERGE, initials: avatarText(LIVE_CONCIERGE), role: "주 담당", career: "안심방문·동행", relation: visitStage }]
                 : CARE_TEAM.members;
               return (
                 <div className="flex items-center gap-2.5">
@@ -622,9 +622,9 @@ export default function FamilyHome() {
                     ))}
                   </span>
                   <span className="min-w-0 text-[15px] font-bold leading-[1.4]" style={{ color: "#3A3F50" }}>
-                    {team.map((m) => m.name).join(" · ")} 선생님
+                    {team.map((m) => m.name).join(", ")} 선생님
                     <span className="block text-[13px] font-medium" style={{ color: "#5E6270" }}>
-                      {live ? (centerNow() ? `${LIVE_TAG} 담당 · ${visitStage}` : `테스트 컨시어지 계정 · ${visitStage}`) : `${team[0].career} · ${team[0].relation}`}
+                      {live ? (centerNow() ? `${LIVE_TAG} 담당, ${visitStage}` : `테스트 컨시어지 계정, ${visitStage}`) : `${team[0].career}, ${team[0].relation}`}
                     </span>
                   </span>
                 </div>
@@ -632,7 +632,7 @@ export default function FamilyHome() {
             })()}
             {live ? (
               <p className="text-[14px] leading-[1.6]" style={{ color: "#5E6270" }}>
-                실시간 위치는 베타에서 받지 않습니다 — 컨시어지가 체크인하면 홈 위쪽에 방문 중 안내가 뜹니다.
+                실시간 위치는 베타에서 받지 않습니다. 컨시어지가 체크인하면 홈 위쪽에 방문 중 안내가 뜹니다.
               </p>
             ) : (
               <>
@@ -652,7 +652,7 @@ export default function FamilyHome() {
                   </div>
                 )}
                 <Btn tone="green" fill={false} h={54} r={16} px={4} className="text-[16px]" style={{ color: "#2A4D33" }} onClick={() => setLiveMap(true)}>
-                  위치 보기 — {liveTeam?.name} 선생님
+                  위치 보기: {liveTeam?.name} 선생님
                 </Btn>
               </>
             )}
@@ -673,11 +673,11 @@ export default function FamilyHome() {
             </span>
             <span className="min-w-0 flex-1">
               <b className="block text-[19px] font-extrabold" style={{ color: "#5E4A1E" }}>
-                결제 · 수락 대기 {pendingList.length}건
+                결제, 수락 대기 {pendingList.length}건
               </b>
               <span className="block truncate text-[15px] font-semibold" style={{ color: TONE.gold.sub }}>
                 {svcTitle(pendingList[0].type)}
-                {pendingList[0].amount > 0 ? ` · ${fmtWon(pendingList[0].amount)}` : ""}
+                {pendingList[0].amount > 0 ? `, ${fmtWon(pendingList[0].amount)}` : ""}
               </span>
             </span>
             <Line name="chevR" size={22} style={{ color: "#5E4A1E" }} />
@@ -689,12 +689,12 @@ export default function FamilyHome() {
           <VoiceNote
             to={honor}
             title={`${subj}께 목소리 보내기`}
-            sub={`받은 음성 ${fromElder.length}개${unheardFromElder ? ` · 새 음성 ${unheardFromElder}개` : ""}`}
+            sub={`받은 음성 ${fromElder.length}개${unheardFromElder ? `, 새 음성 ${unheardFromElder}개` : ""}`}
             onSend={(secs, clip) => {
               dispatch({ type: "addVoice", payload: { from: "보호자", to: honor, secs, context: "안부", clip } });
               dispatch({
                 type: "pushEvent",
-                payload: { kind: "음성", text: `보호자 안부 음성 ${secs}초 — 어르신 화면 가족 탭으로 전달`, color: "#8FE3C0" },
+                payload: { kind: "음성", text: `보호자 안부 음성 ${secs}초: 어르신 화면 가족 탭으로 전달`, color: "#8FE3C0" },
               });
             }}
           />
@@ -738,7 +738,7 @@ export default function FamilyHome() {
                       <tr key={v.id} style={{ borderTop: "1px solid #F0ECE4" }}>
                         <td className="ds-num whitespace-nowrap py-2.5 pr-2 align-middle font-extrabold">{whenLabel(v.at)}</td>
                         <td className="py-2.5 pr-2 align-middle">
-                          목소리 {v.secs}초{v.to === "가족 모두" ? " · 가족 모두에게" : ""}
+                          목소리 {v.secs}초{v.to === "가족 모두" ? ", 가족 모두에게" : ""}
                           {!heardIt && (
                             <span className="ml-1.5 rounded-full px-1.5 py-0.5 text-[11px] font-extrabold" style={{ background: TONE.gold.bg, color: TONE.gold.fg }}>
                               새
@@ -746,7 +746,7 @@ export default function FamilyHome() {
                           )}
                           {/* 신고 — 받은 음성이 불쾌하면 관제에 (lib/report.js · 구글 플레이 사용자 생성 콘텐츠 정책) */}
                           <span className="mt-0.5 block">
-                            <ReportButton refId={`voice-${v.id}`} what={`${honor}이 보낸 목소리 · ${whenLabel(v.at)}`} who={`보호자 ${authUser?.name || "보호자"}`} role="guardian" canBlock />
+                            <ReportButton refId={`voice-${v.id}`} what={`${honor}이 보낸 목소리, ${whenLabel(v.at)}`} who={`보호자 ${authUser?.name || "보호자"}`} role="guardian" canBlock />
                           </span>
                         </td>
                         <td className="py-2 text-right align-middle">
@@ -796,7 +796,7 @@ export default function FamilyHome() {
                     <div key={v.id} className="flex items-center gap-2 pt-1 text-[13px]">
                       <span className="ds-num font-extrabold">{new Date(v.at).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false })}</span>
                       <span className="min-w-0 flex-1" style={{ color: "#5E6270" }}>
-                        {v.from} → {v.to} · {v.secs}초{v.context === "긴급" ? " · 긴급" : ""}
+                        {v.from} → {v.to}, {v.secs}초{v.context === "긴급" ? ", 긴급" : ""}
                       </span>
                       <span className="font-extrabold" style={{ color: TONE.green.title }}>
                         전달됨
@@ -806,7 +806,7 @@ export default function FamilyHome() {
               </div>
             )}
             <p className="text-[12px] leading-[1.5]" style={{ color: "#5E6270" }}>
-              {live ? "녹음은 30일 동안 보관하고, 같은 가구(센터) 계정만 들을 수 있습니다. 녹음 기능 전에 남은 기록은 길이만 보입니다." : "데모 — 이 기기에서 방금 녹음한 것만 소리가 납니다 (새로고침하면 사라집니다)."}
+              {live ? "녹음은 30일 동안 보관하고, 같은 가구(센터) 계정만 들을 수 있습니다. 녹음 기능 전에 남은 기록은 길이만 보입니다." : "데모: 이 기기에서 방금 녹음한 것만 소리가 납니다 (새로고침하면 사라집니다)."}
             </p>
           </Card>
         </R>
@@ -817,7 +817,7 @@ export default function FamilyHome() {
             <div className="flex items-center justify-between pb-1.5 pt-3">
               <h2 className="m-0 text-[18px] font-extrabold">다가오는 일정</h2>
               <Link href="/family/calendar" className="flex min-h-[44px] items-center text-[14px] font-bold" style={{ color: "#5E6270" }}>
-                전체 ›
+                전체
               </Link>
             </div>
             {laterEvents.length === 0 ? (
@@ -839,7 +839,7 @@ export default function FamilyHome() {
                     <div className="min-w-0 flex-1">
                       <div className="truncate text-[17px] font-extrabold">{e.title}</div>
                       <div className="truncate text-[14px]" style={{ color: "#5E6270" }}>
-                        {d.toTimeString().slice(0, 5)} · {e.note || EVENT_KINDS[e.kind]?.label || "일정"}
+                        {d.toTimeString().slice(0, 5)}, {e.note || EVENT_KINDS[e.kind]?.label || "일정"}
                       </div>
                     </div>
                     {e.approval === "pending" && (
@@ -862,7 +862,7 @@ export default function FamilyHome() {
                 <Line name="bell" size={20} style={{ color: TONE.beige.fg }} />
               </span>
               <span className="tt">
-                우리 동네 소식 <span className="text-[14px] font-bold" style={{ color: "#5E6270" }}>{NEIGHBORHOOD_FEED.length}건 · 예시</span>
+                우리 동네 소식 <span className="text-[14px] font-bold" style={{ color: "#5E6270" }}>{NEIGHBORHOOD_FEED.length}건, 예시</span>
               </span>
               <span className="cv">
                 <Line name="chevD" size={22} />
@@ -873,7 +873,7 @@ export default function FamilyHome() {
                 onApply={(item) =>
                   dispatch({
                     type: "pushEvent",
-                    payload: { kind: "정책", text: `${item.title} — 신청 대행 요청 접수`, color: "#F0D9A8" },
+                    payload: { kind: "정책", text: `${item.title}: 신청 대행 요청 접수`, color: "#F0D9A8" },
                   })
                 }
               />
@@ -895,7 +895,7 @@ export default function FamilyHome() {
             </summary>
             <div className="ds-accbody">
               <p className="text-[13px]" style={{ color: "#5E6270" }}>
-                수집된 기록에서만 답합니다 · 의료 판단이 아닙니다
+                수집된 기록에서만 답합니다. 의료 판단이 아닙니다
               </p>
               <EvenGrid labels={AI_ASSISTANT_QA.map((qa) => qa.q)}>
                 {AI_ASSISTANT_QA.map((qa) => (
@@ -924,13 +924,13 @@ export default function FamilyHome() {
                         근거: {askAi.src}
                       </p>
                       {/* AI 답변 신고 (구글 플레이 AI 생성 콘텐츠 정책) */}
-                      <ReportButton refId={`ai-${askAi.q}`} what={`AI 답변 — "${askAi.q}"`} who={`보호자 ${authUser?.name || "보호자"}`} role="guardian" label="답변 신고" />
+                      <ReportButton refId={`ai-${askAi.q}`} what={`AI 답변: "${askAi.q}"`} who={`보호자 ${authUser?.name || "보호자"}`} role="guardian" label="답변 신고" />
                     </>
                   )}
                 </div>
               )}
               <p className="text-[12px]" style={{ color: "#5E6270" }}>
-                이상 징후는 사람이 확인 후 알립니다 (8.4)
+                이상 징후는 사람이 확인한 뒤 알립니다
               </p>
             </div>
           </details>
@@ -953,7 +953,7 @@ export default function FamilyHome() {
                       type: "pushEvent",
                       payload: state.demo.sos
                         ? { kind: "SOS", text: "SOS 알림 끔 (시연 컨트롤)", color: "#8FA9CC" }
-                        : { kind: "SOS", text: `${elderWho()} SOS 발신 (시연 컨트롤) · 가족·관제 동시 점등`, color: "#FF8A80" },
+                        : { kind: "SOS", text: `${elderWho()} SOS 발신 (시연 컨트롤), 가족·관제 동시 점등`, color: "#FF8A80" },
                     });
                   }}
                   className="min-h-[40px] rounded-[12px] bg-white px-3 text-[13px] font-bold"
@@ -979,7 +979,7 @@ export default function FamilyHome() {
           open={liveMap}
           onClose={() => setLiveMap(false)}
           title={`${liveTeam?.name} 선생님, 지금 어디쯤`}
-          sub={`${CARE_TEAM.dateLabel} · ${livePos?.state === "이동중" ? "댁으로 오는 중입니다" : livePos?.state}`}
+          sub={`${CARE_TEAM.dateLabel}, ${livePos?.state === "이동중" ? "댁으로 오는 중입니다" : livePos?.state}`}
           points={
             livePos && liveHome
               ? [
@@ -1005,7 +1005,7 @@ function NeighborhoodFeed({ onApply }) {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-[13px] leading-[1.6]" style={{ color: "#5E6270" }}>
-        자동 수집 연동 대기 — 현재는 관제가 확인한 공고만 게시합니다
+        자동 수집 연동 대기: 현재는 관제가 확인한 공고만 게시합니다
       </p>
       {NEIGHBORHOOD_FEED.map((n, i) => (
         <div key={n.id} className="pt-3" style={i ? { borderTop: "1px solid #E3DED3" } : { paddingTop: 0 }}>
@@ -1033,13 +1033,13 @@ function NeighborhoodFeed({ onApply }) {
               className="ds-press mt-2 min-h-[44px] rounded-[14px] px-3.5 text-[14px] font-bold"
               style={applied[n.id] ? { background: TONE.green.bg, color: "#2A4D33" } : { background: "#FFFFFF", color: "#1B2340", boxShadow: "0 3px 0 #E3DED3" }}
             >
-              {applied[n.id] ? "요청됨 — 컨시어지가 서류까지 대행합니다" : n.action}
+              {applied[n.id] ? "요청됨: 컨시어지가 서류까지 대행합니다" : n.action}
             </button>
           )}
         </div>
       ))}
       <p className="text-[12px] leading-[1.7]" style={{ color: "#5E6270" }}>
-        행정안전부 재난문자 · 구청 복지 공고 기준 — 해당하는 것만 골라 알려드립니다.
+        행정안전부 재난문자, 구청 복지 공고 기준. 해당하는 것만 골라 알려드립니다.
       </p>
     </div>
   );

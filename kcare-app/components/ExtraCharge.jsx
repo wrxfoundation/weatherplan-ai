@@ -57,7 +57,7 @@ export function ExtraChargeCard({ x, big = false, onOpen }) {
           </b>
         </div>
         <div style={{ fontSize: fs(big, 17, 15), color: g.sub }}>
-          {svcTitle(x.service)} · {durText(x.usedMin - x.bookedMin)} 더
+          {svcTitle(x.service)}, {durText(x.usedMin - x.bookedMin)} 더
         </div>
         <div className="mt-1 font-extrabold" style={{ fontSize: fs(big, 16, 14), color: g.fg }}>
           {dateLabel(extraDueYmd(x.sentAt))}까지
@@ -97,7 +97,7 @@ export function ExtraChargeSheet({ x, r, big = false, demo = false, onPay, onClo
       <SheetTitle sub="추가 이용 금액" title={svcTitle(x.service)} />
       {(when || place) && (
         <div className="font-bold" style={{ fontSize: fs(big, 17, 15), color: "#5E6270" }}>
-          {[when, place].filter(Boolean).join(" · ")}
+          {[when, place].filter(Boolean).join(", ")}
         </div>
       )}
       <div className="rounded-[20px] bg-white px-4 py-1" style={{ fontSize: text }}>
@@ -131,7 +131,7 @@ export function ExtraChargeSheet({ x, r, big = false, demo = false, onPay, onClo
               결제 방법
             </div>
             <div className="mt-1 font-bold" style={{ fontSize: fs(big, 16, 14), color: "#5E6270" }}>
-              {demo ? "데모 — 실제 결제 없이 가상 승인해요" : "카드 · 간편결제 — 결제 창에서 골라요"}
+              {demo ? "데모: 실제 결제 없이 가상 승인해요" : "카드·간편결제: 결제 창에서 골라요"}
             </div>
           </div>
           <Btn tone="gold" h={fs(big, 66, 58)} className="w-full font-extrabold" style={{ fontSize: fs(big, 20, 18) }} onClick={() => onPay(x)}>

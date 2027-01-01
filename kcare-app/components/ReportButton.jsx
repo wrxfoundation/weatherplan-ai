@@ -25,7 +25,7 @@ export default function ReportButton({ refId, what, who, role, canBlock = false,
   if (done) {
     return (
       <span className={`inline-flex items-center ${h} ${fs} font-bold`} style={{ color: done.ackAt ? TONE.green.title : TONE.gold.fg }}>
-        {done.ackAt ? "신고 · 관제 확인함" : "신고함 · 관제 확인 전"}
+        {done.ackAt ? "신고, 관제 확인함" : "신고함, 관제 확인 전"}
       </span>
     );
   }
@@ -46,13 +46,13 @@ export default function ReportButton({ refId, what, who, role, canBlock = false,
     if (!reason) return;
     const payload = reportPayload({ who, role, ref: refId, what, reason, block: canBlock && block });
     dispatch({ type: "addOpsMessage", payload });
-    dispatch({ type: "pushEvent", payload: { kind: "신고", text: `${payload.from} — ${payload.text}`, color: "#B08D57" } });
+    dispatch({ type: "pushEvent", payload: { kind: "신고", text: `${payload.from}: ${payload.text}`, color: "#B08D57" } });
     setOpen(false);
   };
   return (
     <div role="group" aria-label={`${what} 신고`} className={`flex w-full flex-col gap-2 rounded-[16px] p-3 ${fs}`} style={{ background: TONE.stone.bg }}>
       <p className="font-extrabold leading-[1.45]" style={{ color: TONE.stone.title }}>
-        관제에 신고합니다 — 무엇이 문제인가요?
+        관제에 신고합니다. 무엇이 문제인가요?
       </p>
       <div className="flex flex-wrap gap-1.5">
         {reasons.map((r) => (

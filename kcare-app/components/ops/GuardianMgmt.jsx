@@ -29,7 +29,7 @@ const ROLES = ["주", "부", "비상"];
 const F = { role: "전체 역할", where: "거주지역", rep: "보고서", pay: "결제권한", contact: "연락상태" };
 // 결제 권한 (2026-10-22 시제품 v17) — 한 가족 그룹이면 누구나 금액 제한 없이 결제한다. 어르신 하루 한도 · 보호자 승인 단계는 없앴다.
 // 관제는 '결제 가능(가족 그룹)'과 '열람 전용'만 나눈다
-const PAY_TEXT = (g) => (g.payer ? "결제 가능 · 금액 제한 없이" : "열람 전용");
+const PAY_TEXT = (g) => (g.payer ? "결제 가능, 금액 제한 없이" : "열람 전용");
 const isUnread = (g) => g.report.includes("미열람");
 const isAbroad = (g) => g.tz != null;
 const rank = (g) => (g.contact !== "정상" ? 0 : isUnread(g) ? 1 : 2);
@@ -147,18 +147,18 @@ export default function GuardianMgmt({ openProfile }) {
     );
   const cols = [
     { k: "name", label: "보호자", render: (g) => <span className="flex items-center gap-2"><Avatar name={g.name} size={30} tone="info" /><span className="font-bold text-navy">{g.name}</span>{g.live ? <Pill tone="ok">실제</Pill> : liveOn ? <span className="text-[11px] text-muted">예시</span> : null}</span> },
-    { k: "rel", label: "관계 · 역할", render: (g) => <span className="inline-flex items-center gap-1">{g.rel} <Pill tone={ROLE_TONE[g.role]}>{g.role}</Pill></span> },
+    { k: "rel", label: "관계·역할", render: (g) => <span className="inline-flex items-center gap-1">{g.rel} <Pill tone={ROLE_TONE[g.role]}>{g.role}</Pill></span> },
     { k: "elders", label: "담당 어르신", render: (g) => g.elders.map(elderBtn) },
-    { k: "where", label: "거주 · 현지시간", render: (g) => <><span style={isAbroad(g) ? { color: TONE.info.fg, fontWeight: 700 } : undefined}>{g.region}</span> · <span className="font-num">{localClock(now, g.tz)}</span></> },
+    { k: "where", label: "거주, 현지시간", render: (g) => <><span style={isAbroad(g) ? { color: TONE.info.fg, fontWeight: 700 } : undefined}>{g.region}</span>, <span className="font-num">{localClock(now, g.tz)}</span></> },
     { k: "report", label: "보고서", render: (g) => <span className={isUnread(g) ? "font-bold text-gold" : ""}>{g.report}</span> },
-    { k: "pay", label: "결제 · 연락", render: (g) => <><span className="block text-[12px]">{PAY_TEXT(g)}</span><Pill tone={CONTACT_TONE[g.contact]}>{g.contact}</Pill></> },
+    { k: "pay", label: "결제·연락", render: (g) => <><span className="block text-[12px]">{PAY_TEXT(g)}</span><Pill tone={CONTACT_TONE[g.contact]}>{g.contact}</Pill></> },
   ];
 
   // 기본정보 [편집] 저장 — 가구 기록에 남기고 바뀐 칸마다 수정 이력 한 줄 (lib/state.js setGuardianInfo)
   const saveInfo = (patch, fields, reason, extra) => {
     app.dispatch({ type: "setGuardianInfo", name: cur.name, patch, fields, reason, prev: extra?.prev, by: operator.includes("관제") ? operator : `${operator} (관제)`, role: "ops" });
     setEditInfo(false);
-    setMsg(`${cur.name} 보호자 기본정보 저장 — 바뀐 ${fields.length}칸이 사유와 함께 수정 이력에 남았습니다${extra?.notify ? " · 수신동의 변경은 보호자 앱에 알렸습니다" : ""}`);
+    setMsg(`${cur.name} 보호자 기본정보 저장: 바뀐 ${fields.length}칸이 사유와 함께 수정 이력에 남았습니다${extra?.notify ? ", 수신동의 변경은 보호자 앱에 알렸습니다" : ""}`);
   };
   // 예시 명부 줄의 권한 · 수신방법 — 기본정보(연락처 · 거주 · 연락시간 · 야간 · 순위 · 역할 · 수신동의)는 기본정보 [편집]으로 옮겼다
   const editFields = cur
@@ -172,7 +172,7 @@ export default function GuardianMgmt({ openProfile }) {
   const onEdit = (fd, after, reason) => {
     update(cur.id, (g) => log(fd.apply(g, after), fd.label, String(fd.value), after, reason));
     setEdit(false);
-    setMsg(`${cur.name} 보호자 ${fd.label} 수정 · 사유와 함께 이력 저장`);
+    setMsg(`${cur.name} 보호자 ${fd.label} 수정, 사유와 함께 이력 저장`);
   };
   const register = () => {
     const e = splitElder(form.elder);
@@ -181,24 +181,24 @@ export default function GuardianMgmt({ openProfile }) {
       id: `G-${Date.now()}`, name: form.name.trim(), rel: form.rel, role: form.role, elders: [{ ...e, role: form.role }],
       region: form.region.trim() || form.tz.split(" ")[0], tz: TZ[form.tz], tel: tel.length >= 10 ? `${tel.slice(0, 3)}-${tel.slice(3, -4)}-${tel.slice(-4)}` : "미입력",
       hours: "08:00–22:00", night: form.night, consent: { call: form.call, sms: form.sms, push: form.push }, sosOrder: Number(form.sos), scope: form.scope, reportVia: form.via,
-      report: "발송 전", payer: form.payer, payLimit: null, contact: "정상", app: { state: "초대 발송 · 가입 대기", last: "—" },
-      emergency: form.role === "주" ? "119 신고 · 현장출동 동의 (서명 대기)" : "열람 동의", requests: [], complaints: [], reports: [], payments: [],
+      report: "발송 전", payer: form.payer, payLimit: null, contact: "정상", app: { state: "초대 발송, 가입 대기", last: "—" },
+      emergency: form.role === "주" ? "119 신고·현장출동 동의 (서명 대기)" : "열람 동의", requests: [], complaints: [], reports: [], payments: [],
       log: [{ at: clock(), ch: "문자", text: "보호자 앱 초대 발송", state: "sent" }],
-      history: [logEntry({ field: "신규 보호자 등록", before: "—", after: `${form.name.trim()} · ${e.name} ${form.role} 보호자`, reason: "신규 등록" })],
+      history: [logEntry({ field: "신규 보호자 등록", before: "—", after: `${form.name.trim()}, ${e.name} ${form.role} 보호자`, reason: "신규 등록" })],
     };
     setRows((rs) => [g, ...rs]);
     setSel(g.id);
     setTab("기본정보");
     setReg(false);
     setForm(EMPTY_FORM);
-    setMsg(`${g.name} 보호자 등록 · 앱 초대 발송`);
+    setMsg(`${g.name} 보호자 등록, 앱 초대 발송`);
   };
   const runLink = () => {
     if (!link.reason?.trim()) return setLink({ ...link, err: true });
     const e = splitElder(link.elder);
-    update(cur.id, (g) => log({ ...g, elders: [...g.elders, { ...e, role: link.role }] }, "어르신 연결", g.elders.map((x) => x.name).join(" · "), [...g.elders.map((x) => x.name), e.name].join(" · "), link.reason));
+    update(cur.id, (g) => log({ ...g, elders: [...g.elders, { ...e, role: link.role }] }, "어르신 연결", g.elders.map((x) => x.name).join(", "), [...g.elders.map((x) => x.name), e.name].join(", "), link.reason));
     setLink(null);
-    setMsg(`${e.name} 님을 ${cur.name} 보호자에 연결 · 이력 저장`);
+    setMsg(`${e.name} 님을 ${cur.name} 보호자에 연결, 이력 저장`);
   };
 
   const renderTab = () => {
@@ -206,15 +206,15 @@ export default function GuardianMgmt({ openProfile }) {
     if (tab === "기본정보")
       return (
         <div>
-          <TabBar auto="앱 계정 · 연결 어르신(가입 · 초대로만) · 보호자 요청사항(기록)" canEdit={canEdit} onEdit={() => setEditInfo(true)} />
+          <TabBar auto="앱 계정, 연결 어르신(가입·초대로만), 보호자 요청사항(기록)" canEdit={canEdit} onEdit={() => setEditInfo(true)} />
           <Sec title="연락 및 거주정보">
             <KV k="휴대전화" v={<PhoneLink phone={cur.tel} source={cur.telSource} />} />
-            <KV k="거주지역" v={`${cur.region}${isAbroad(cur) ? ` · 해외 (${tzText(cur.tz)})` : ""}`} />
-            {isAbroad(cur) && <KV k="현지시간" v={<span className="font-num">{localClock(now, cur.tz)} <span className="text-muted">(KST {localClock(now, 0)} · 시차 {cur.tz > 0 ? "+" : ""}{cur.tz}h)</span></span>} />}
+            <KV k="거주지역" v={`${cur.region}${isAbroad(cur) ? `, 해외 (${tzText(cur.tz)})` : ""}`} />
+            {isAbroad(cur) && <KV k="현지시간" v={<span className="font-num">{localClock(now, cur.tz)} <span className="text-muted">(KST {localClock(now, 0)}, 시차 {cur.tz > 0 ? "+" : ""}{cur.tz}h)</span></span>} />}
             <KV k="연락 가능시간" v={cur.hours} />
-            <KV k="야간 연락" v={cur.night ? "가능 (22:00 이후 포함)" : "불가 — 야간에는 다음 순위로"} tone={cur.night ? "ok" : "warn"} />
-            <KV k="연락 우선순위 · 역할" v={`${cur.sosOrder}순위 · ${cur.role} 보호자`} />
-            <KV k="앱 계정" v={cur.live ? <span>{cur.app.state} · 마지막 사용 {lastText(guardianLast)}</span> : <span>{cur.app.state} · <Stamp at={cur.app.last} prefix="마지막 접속" /></span>} />
+            <KV k="야간 연락" v={cur.night ? "가능 (22:00 이후 포함)" : "불가: 야간에는 다음 순위로"} tone={cur.night ? "ok" : "warn"} />
+            <KV k="연락 우선순위, 역할" v={`${cur.sosOrder}순위, ${cur.role} 보호자`} />
+            <KV k="앱 계정" v={cur.live ? <span>{cur.app.state}, 마지막 사용 {lastText(guardianLast)}</span> : <span>{cur.app.state}, <Stamp at={cur.app.last} prefix="마지막 접속" /></span>} />
           </Sec>
           <Sec title="연락 수신동의">
             <div className="flex flex-wrap gap-1.5">
@@ -222,7 +222,7 @@ export default function GuardianMgmt({ openProfile }) {
             </div>
           </Sec>
           {/* 실제 가구 · 센터 회원 줄은 가입 · 초대로 연결된다 — 여기서 누르면 화면에만 붙고 저장되지 않아 버튼을 두지 않는다 (2026-10-18) */}
-          <Sec title="연결 어르신 (복수 연결)" right={cur.live || center ? <span className="text-[11px] text-muted">가입 · 초대로 연결됩니다</span> : <Btn small ghost onClick={() => setLink({ elder: ELDERS[0], role: "부", reason: "" })}>+ 어르신 연결</Btn>}>
+          <Sec title="연결 어르신 (복수 연결)" right={cur.live || center ? <span className="text-[11px] text-muted">가입·초대로 연결됩니다</span> : <Btn small ghost onClick={() => setLink({ elder: ELDERS[0], role: "부", reason: "" })}>+ 어르신 연결</Btn>}>
             <ul className="space-y-1">
               {cur.elders.map((e) => <li key={e.name} className="flex items-center gap-2 text-[13px]"><Pill tone={ROLE_TONE[e.role]}>{e.role} 보호자</Pill>{elderBtn(e)}</li>)}
             </ul>
@@ -237,12 +237,12 @@ export default function GuardianMgmt({ openProfile }) {
         <div>
           <KV k="고객정보 열람범위" v={cur.scope} />
           <KV k="보고서 수신" v={cur.reportVia} />
-          <KV k="결제 권한" v={cur.payer ? "가족 그룹 — 금액 제한 없이 결제 (보호자 승인 단계 없음)" : "권한 없음 (열람 전용)"} tone={cur.payer ? "ok" : undefined} />
+          <KV k="결제 권한" v={cur.payer ? "가족 그룹: 금액 제한 없이 결제 (보호자 승인 단계 없음)" : "권한 없음 (열람 전용)"} tone={cur.payer ? "ok" : undefined} />
           <KV k="긴급조치 동의" v={cur.emergency} />
           <KV k="SOS 연락 우선순위" v={`${cur.sosOrder}순위`} />
           <KV k="야간 연락 가능" v={cur.night ? "예" : "아니오"} />
-          <KV k="수신동의" v={`전화 ${cur.consent.call ? "동의" : "거부"} · 문자 ${cur.consent.sms ? "동의" : "거부"} · 앱 푸시 ${cur.consent.push ? "동의" : "거부"}`} />
-          <div className="mt-3"><Note>연락 수신동의 · 야간 연락 · 연락 우선순위는 기본정보 [편집]에서 사유와 함께 저장됩니다 (보호자 앱에 알림) — 이전 값은 이력으로 보존.</Note></div>
+          <KV k="수신동의" v={`전화 ${cur.consent.call ? "동의" : "거부"}, 문자 ${cur.consent.sms ? "동의" : "거부"}, 앱 푸시 ${cur.consent.push ? "동의" : "거부"}`} />
+          <div className="mt-3"><Note>연락 수신동의, 야간 연락, 연락 우선순위는 기본정보 [편집]에서 사유와 함께 저장됩니다 (보호자 앱에 알림), 이전 값은 이력으로 보존.</Note></div>
         </div>
       );
     if (tab === "연락이력")
@@ -250,19 +250,19 @@ export default function GuardianMgmt({ openProfile }) {
         <div>
           <div className="flex flex-wrap gap-1.5">{Object.keys(NOTIFY_STATE).map((k) => <NotifyPill key={k} s={k} />)}</div>
           <div className="mt-2">
-            <Table dense cols={[{ k: "at", label: "일시", render: (l) => <span className="font-num whitespace-nowrap">{l.at}</span> }, { k: "ch", label: "채널" }, { k: "text", label: "내용" }, { k: "state", label: "상태", render: (l) => <NotifyPill s={l.state} /> }]} rows={cur.log} rowKey={(l, i) => `${l.at}-${i}`} empty="연락 · 통보 이력이 없습니다." />
+            <Table dense cols={[{ k: "at", label: "일시", render: (l) => <span className="font-num whitespace-nowrap">{l.at}</span> }, { k: "ch", label: "채널" }, { k: "text", label: "내용" }, { k: "state", label: "상태", render: (l) => <NotifyPill s={l.state} /> }]} rows={cur.log} rowKey={(l, i) => `${l.at}-${i}`} empty="연락·통보 이력이 없습니다." />
           </div>
           {/* 실제 보호자 줄의 연락이력은 앱에서 실제로 오간 것만 — 여기서 '보냄'을 지어 넣지 않는다 (예전에는 눌러도 저장되지 않은 채 '기록'이라고 떴다 · 2026-10-18) */}
           {cur.live || center ? (
             <p className="mt-2 text-[11px] leading-[1.6] text-muted">실제 보호자 줄은 앱에서 실제로 오간 연락만 쌓입니다. 전화는 휴대폰으로 걸고, 결과는 어르신 관리 › 상담·관제메모에 남겨 주세요.</p>
           ) : (
             <div className="mt-2 flex flex-wrap gap-2">
-              <Btn small ghost onClick={() => { addLog(cur.id, { ch: "전화", text: "관제사 확인 전화 시도", state: "called" }); setMsg("전화 시도 기록 · 결과(연결·미연결)는 통화 후 갱신"); }}>전화 연결 기록</Btn>
+              <Btn small ghost onClick={() => { addLog(cur.id, { ch: "전화", text: "관제사 확인 전화 시도", state: "called" }); setMsg("전화 시도 기록·결과(연결·미연결)는 통화 후 갱신"); }}>전화 연결 기록</Btn>
               <Btn small ghost onClick={() => addLog(cur.id, { ch: "앱 푸시", text: "확인 요청 재알림", state: "sent" })}>재알림 발송</Btn>
             </div>
           )}
-          <Sec title="상담 · 민원 이력">
-            {cur.complaints.length ? <Table dense cols={[{ k: "at", label: "일자" }, { k: "type", label: "구분" }, { k: "text", label: "내용" }, { k: "state", label: "처리", render: (c) => <Pill tone="ok">{c.state}</Pill> }]} rows={cur.complaints} rowKey={(c, i) => `${c.at}-${i}`} /> : <Empty>상담 · 민원 이력이 없습니다.</Empty>}
+          <Sec title="상담·민원 이력">
+            {cur.complaints.length ? <Table dense cols={[{ k: "at", label: "일자" }, { k: "type", label: "구분" }, { k: "text", label: "내용" }, { k: "state", label: "처리", render: (c) => <Pill tone="ok">{c.state}</Pill> }]} rows={cur.complaints} rowKey={(c, i) => `${c.at}-${i}`} /> : <Empty>상담·민원 이력이 없습니다.</Empty>}
           </Sec>
         </div>
       );
@@ -272,15 +272,15 @@ export default function GuardianMgmt({ openProfile }) {
           <KV k="수신방법" v={cur.reportVia} />
           <KV k="최근 열람" v={cur.report} tone={isUnread(cur) ? "warn" : "ok"} />
           <div className="mt-2"><Table dense cols={[{ k: "at", label: "일자", render: (r) => <span className="font-num">{r.at}</span> }, { k: "title", label: "보고서" }, { k: "state", label: "열람 상태", render: (r) => <NotifyPill s={r.state} /> }]} rows={cur.reports} rowKey={(r, i) => `${r.at}-${i}`} empty="발송된 보고서가 없습니다." /></div>
-          {isUnread(cur) && !(cur.live || center) && <div className="mt-2"><Btn small ghost tone="warn" onClick={() => { addLog(cur.id, { ch: "보고서", text: "미열람 보고서 재발송", state: "sent" }); setMsg("보고서 재발송 · 열람되면 상태가 바뀝니다"); }}>미열람 보고서 재발송</Btn></div>}
-          {isUnread(cur) && (cur.live || center) && <p className="mt-2 text-[11px] text-muted">아직 열어 보지 않았습니다 — 보호자 앱 홈에 리포트가 그대로 떠 있습니다.</p>}
+          {isUnread(cur) && !(cur.live || center) && <div className="mt-2"><Btn small ghost tone="warn" onClick={() => { addLog(cur.id, { ch: "보고서", text: "미열람 보고서 재발송", state: "sent" }); setMsg("보고서 재발송, 열람되면 상태가 바뀝니다"); }}>미열람 보고서 재발송</Btn></div>}
+          {isUnread(cur) && (cur.live || center) && <p className="mt-2 text-[11px] text-muted">아직 열어 보지 않았습니다. 보호자 앱 홈에 리포트가 그대로 떠 있습니다.</p>}
         </div>
       );
     return (
       <div>
         <KV k="결제 권한" v={PAY_TEXT(cur)} />
         <div className="mt-2"><Table dense cols={[{ k: "at", label: "일자" }, { k: "item", label: "항목" }, { k: "amount", label: "금액", align: "right", render: (p) => fmtWon(p.amount) }, { k: "state", label: "상태", render: (p) => <NotifyPill s={p.state} /> }]} rows={cur.payments} rowKey={(p, i) => `${p.at}-${i}`} empty="결제 승인 이력이 없습니다." /></div>
-        <div className="mt-2 text-[11px] text-muted">금액은 서비스 메뉴 가격 기준 · 요금 확정 전 항목은 "별도 산정"으로 표시됩니다.</div>
+        <div className="mt-2 text-[11px] text-muted">금액은 서비스 메뉴 가격 기준, 요금 확정 전 항목은 "별도 산정"으로 표시됩니다.</div>
       </div>
     );
   };
@@ -290,10 +290,10 @@ export default function GuardianMgmt({ openProfile }) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="text-[22px] font-bold text-navy">보호자 관리</h2>
-          <p className="mt-0.5 text-[13px] text-muted">연락 우선순위 · 알림 · 보고서 · 결제권한 및 소통이력을 관리합니다.</p>
+          <p className="mt-0.5 text-[13px] text-muted">연락 우선순위·알림·보고서·결제권한 및 소통이력을 관리합니다.</p>
         </div>
         <div className="flex gap-2">
-          <Btn ghost onClick={() => setMsg("엑셀 다운로드는 권한 확인 후 제공됩니다 · 다운로드는 감사로그에 기록")}><span className="inline-flex items-center gap-1"><Icon name="download" size={14} /> 엑셀 다운로드</span></Btn>
+          <Btn ghost onClick={() => setMsg("엑셀 다운로드는 권한 확인 후 제공됩니다. 다운로드는 감사로그에 기록")}><span className="inline-flex items-center gap-1"><Icon name="download" size={14} /> 엑셀 다운로드</span></Btn>
           {!center && <Btn onClick={() => setReg(true)}><span className="inline-flex items-center gap-1"><Icon name="plus" size={14} /> 신규 보호자 등록</span></Btn>}
         </div>
       </div>
@@ -304,7 +304,7 @@ export default function GuardianMgmt({ openProfile }) {
 
       <Panel className="!p-3">
         <div className="grid gap-2 sm:grid-cols-3 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr_1fr]">
-          <Field id="g-q" label="검색" value={q} onChange={setQ} placeholder="보호자 · 어르신 · 연락처" />
+          <Field id="g-q" label="검색" value={q} onChange={setQ} placeholder="보호자·어르신·연락처" />
           <Field id="g-role" label="역할" value={f.role} onChange={setFl("role")} options={[F.role, ...ROLES]} />
           <Field id="g-where" label="거주지역" value={f.where} onChange={setFl("where")} options={[F.where, "국내", "해외"]} />
           <Field id="g-rep" label="보고서" value={f.rep} onChange={setFl("rep")} options={[F.rep, "열람", "미열람"]} />
@@ -316,7 +316,7 @@ export default function GuardianMgmt({ openProfile }) {
       {msg && <Note tone="ok">{msg}</Note>}
       {liveOn && (
         <Note tone="ok">
-          <b>{LIVE_TAG}</b> — {center ? (shown.length ? `${shown.map((g) => g.name).join(" · ")} 님은 이 센터에 가입한 보호자입니다` : "아직 가입한 보호자가 없습니다 — 가입 화면(/join)에서 들어옵니다") : `${LIVE_GUARDIAN} 님 줄은 테스트 가구의 실제 기록입니다`} (가입 상담 연락처 · 관계 · 결제권한, 보낸 해주세요).
+          <b>{LIVE_TAG}</b>: {center ? (shown.length ? `${shown.map((g) => g.name).join(", ")} 님은 이 센터에 가입한 보호자입니다` : "아직 가입한 보호자가 없습니다. 가입 화면(/join)에서 들어옵니다") : `${LIVE_GUARDIAN} 님 줄은 테스트 가구의 실제 기록입니다`} (가입 상담 연락처, 관계, 결제권한, 보낸 해주세요).
           {shown.find((g) => g.live)?.onboarded ? "" : " 보호자가 가입 상담을 마치면 연락처가 실제 값으로 바뀝니다."} {center ? "예시 명부는 보이지 않습니다." : "나머지 보호자는 예시입니다."}
         </Note>
       )}
@@ -325,7 +325,7 @@ export default function GuardianMgmt({ openProfile }) {
         <Panel>
           <div className="flex items-center justify-between">
             <h2 className="text-[15px] font-bold text-navy">보호자 명부</h2>
-            <span className="text-[12px] text-muted">확인 필요 · 미열람 우선</span>
+            <span className="text-[12px] text-muted">확인 필요, 미열람 우선</span>
           </div>
           <div className="mt-2"><Table cols={cols} rows={list} onRow={(g) => setSel(g.id)} rowKey={(g) => g.id} selected={cur?.id} /></div>
           <div className="mt-2 text-right font-num text-[11px] text-muted">1–{list.length} / {cs.total}명</div>
@@ -343,13 +343,13 @@ export default function GuardianMgmt({ openProfile }) {
                   <Pill tone="gold">{cur.sosOrder}순위 연락</Pill>
                   <Pill tone={CONTACT_TONE[cur.contact]}>{cur.contact}</Pill>
                 </div>
-                <div className="mt-0.5 text-[12px] text-muted">{cur.elders.map((e) => `${e.name} 고객의 ${cur.rel}`).join(" · ")} · {cur.region}{isAbroad(cur) ? ` · 현지 ${localClock(now, cur.tz)}` : ""}</div>
+                <div className="mt-0.5 text-[12px] text-muted">{cur.elders.map((e) => `${e.name} 고객의 ${cur.rel}`).join(", ")}, {cur.region}{isAbroad(cur) ? `, 현지 ${localClock(now, cur.tz)}` : ""}</div>
               </div>
               {/* 기본정보는 탭의 [편집] (가구 기록 · 보호자 앱 마이와 같은 값). 테스트 가구 보호자의 나머지는 앱 가입 상담 · 마이 값이라 여기서 고치지 않는다 */}
               {cur.live ? (
-                <span className="text-[11px] text-muted">기본정보는 [편집] · 그 밖의 값은 보호자 앱에서 바뀝니다</span>
+                <span className="text-[11px] text-muted">기본정보는 [편집], 그 밖의 값은 보호자 앱에서 바뀝니다</span>
               ) : canEdit ? (
-                <Btn small ghost onClick={() => setEdit(true)}>권한 · 수신방법 수정</Btn>
+                <Btn small ghost onClick={() => setEdit(true)}>권한·수신방법 수정</Btn>
               ) : null}
             </div>
             <Tabs className="mt-3" tabs={GUARDIAN_TABS.map((t) => [t, t, t === "연락이력" ? cur.log.length : undefined])} value={tab} onChange={setTab} />
@@ -360,7 +360,7 @@ export default function GuardianMgmt({ openProfile }) {
 
       <Note>건강·센서 데이터는 참고자료이며 의료진의 진단을 대신하지 않습니다.</Note>
 
-      {edit && cur && <EditDrawer title={`${cur.name} 보호자 정보 수정`} sub="수정 사유 필수 · 이전 값은 이력으로 보존" fields={editFields} onClose={() => setEdit(false)} onSave={onEdit} />}
+      {edit && cur && <EditDrawer title={`${cur.name} 보호자 정보 수정`} sub="수정 사유 필수, 이전 값은 이력으로 보존" fields={editFields} onClose={() => setEdit(false)} onSave={onEdit} />}
 
       <Confirm open={Boolean(link)} title="어르신을 추가로 연결합니다" onCancel={() => setLink(null)} onConfirm={runLink} confirmLabel="연결">
         {link && (
@@ -378,7 +378,7 @@ export default function GuardianMgmt({ openProfile }) {
         open={reg}
         onClose={() => setReg(false)}
         title="신규 보호자 등록"
-        sub="연결 어르신 · 우선순위 · 수신동의 · 보고서 · 결제권한 · 열람범위"
+        sub="연결 어르신, 우선순위, 수신동의, 보고서, 결제권한, 열람범위"
         width={560}
         footer={<div className="flex justify-end gap-2"><Btn ghost tone="muted" onClick={() => setReg(false)}>취소</Btn><Btn disabled={!form.name.trim()} onClick={register}>등록</Btn></div>}
       >
@@ -386,7 +386,7 @@ export default function GuardianMgmt({ openProfile }) {
           <div className="grid gap-3 sm:grid-cols-3">
             <Field id="gr-name" label="이름" value={form.name} onChange={setF("name")} required />
             <Field id="gr-rel" label="관계" value={form.rel} onChange={setF("rel")} options={RELS} />
-            <Field id="gr-role" label="역할" value={form.role} onChange={setF("role")} options={ROLES} hint="주 · 부 · 비상 우선순위" />
+            <Field id="gr-role" label="역할" value={form.role} onChange={setF("role")} options={ROLES} hint="주·부·비상 우선순위" />
           </div>
           <Field id="gr-elder" label="연결 어르신" value={form.elder} onChange={setF("elder")} options={ELDERS} hint="등록 후 [+ 어르신 연결]로 복수 연결" />
           <div className="grid gap-3 sm:grid-cols-3">
@@ -404,7 +404,7 @@ export default function GuardianMgmt({ openProfile }) {
             <Field id="gr-sos" label="SOS 연락 우선순위" value={form.sos} onChange={setF("sos")} options={["1", "2", "3"]} />
             <Field id="gr-via" label="보고서 수신방법" value={form.via} onChange={setF("via")} options={REPORT_VIA} />
           </div>
-          <Row id="gr-payer" label="결제 권한" hint="가족 그룹 — 해주세요 · 스토어 · 추가 이용 금액을 금액 제한 없이 결제" on={form.payer} onChange={setF("payer")} />
+          <Row id="gr-payer" label="결제 권한" hint="가족 그룹: 해주세요·스토어·추가 이용 금액을 금액 제한 없이 결제" on={form.payer} onChange={setF("payer")} />
           <Field id="gr-scope" label="고객정보 열람범위" value={form.scope} onChange={setF("scope")} options={SCOPES} />
         </div>
       </Drawer>

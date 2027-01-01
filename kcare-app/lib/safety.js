@@ -69,7 +69,7 @@ export const SAFETY_SECTIONS = [
   },
   {
     id: "habit",
-    name: "생활습관 · 낙상 위험",
+    name: "생활습관·낙상 위험",
     max: 15,
     items: [
       { no: 26, q: "최근 1년 내 집 안에서 넘어질 뻔한 적이 없다", pts: 5, fix: null },

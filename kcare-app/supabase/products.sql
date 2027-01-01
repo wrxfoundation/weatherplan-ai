@@ -38,12 +38,12 @@ create index if not exists store_product_log_idx on public.store_product_log (pr
 
 -- 지금까지 앱에 있던 6개 — 처음 한 번만 옮긴다
 insert into public.store_products (id, name, effect, price, status, sort, maker, origin, volume, contact) values
-  ('mat', '논슬립 욕실 미끄럼 방지 매트 (2.3m × 2.3m)', '욕실 바닥 미끄럼 · 낙상 예방', 80000, 'sale', 10, '수지매트', '대한민국', '2.3m × 2.3m · 20피스 (재질 확인 중)', '02-2135-7751'),
+  ('mat', '논슬립 욕실 미끄럼 방지 매트 (2.3m × 2.3m)', '욕실 바닥 미끄럼, 낙상 예방', 80000, 'sale', 10, '수지매트', '대한민국', '2.3m × 2.3m, 20피스 (재질 확인 중)', '02-2135-7751'),
   ('slippers', '논슬립 실내 안전 슬리퍼', '실내 이동 시 미끄러짐 예방', 25000, 'sale', 20, '만잠', '대한민국', null, '02-2135-7751'),
-  ('grabBar', '다용도 보조 안전바', '샤워 · 목욕 시 균형 유지, 이동 보조', 120000, 'sale', 30, '더 카리브', '중국(믿음제조사)', null, '02-2135-7751'),
+  ('grabBar', '다용도 보조 안전바', '샤워, 목욕 시 균형 유지, 이동 보조', 120000, 'sale', 30, '더 카리브', '중국(믿음제조사)', null, '02-2135-7751'),
   ('sensorLight', '동작 인식 LED 센서등 (1m)', '야간 화장실 이동 시 시야 확보', 20000, 'stopped', 40, null, null, null, null),
-  ('magnifier', 'LED 확대경', '작은 글씨 · 약 봉투 확인 시력 보조', 40000, 'sale', 50, '아이루페', '대만', null, '02-2135-7751'),
-  ('swivel', '회전 좌석 쿠션', '차량 · 의자 회전 시 허리 · 무릎 부담 감소', 20000, 'stopped', 60, null, null, null, null)
+  ('magnifier', 'LED 확대경', '작은 글씨, 약 봉투 확인 시력 보조', 40000, 'sale', 50, '아이루페', '대만', null, '02-2135-7751'),
+  ('swivel', '회전 좌석 쿠션', '차량, 의자 회전 시 허리, 무릎 부담 감소', 20000, 'stopped', 60, null, null, null, null)
 on conflict (id) do nothing;
 
 -- 잠그기 — 서버 비밀 키만 읽고 쓴다 (브라우저용 키로는 못 본다)

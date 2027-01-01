@@ -52,7 +52,7 @@ export default async function handler(req, res) {
     }
     const state = user?.household ? await householdState(user.household) : null;
     if (state && !canPayRole(user.role)) {
-      return res.status(403).json({ error: "FAMILY_ONLY", message: "결제는 가족(보호자 · 어르신) 계정에서 합니다." });
+      return res.status(403).json({ error: "FAMILY_ONLY", message: "결제는 가족(보호자·어르신) 계정에서 합니다." });
     }
     if (kind === "extra") {
       if (!refId) return res.status(400).json({ error: "REF_MISSING", message: "어떤 청구의 결제인지 빠졌습니다." });
@@ -72,7 +72,7 @@ export default async function handler(req, res) {
       // 이 계정이 담은 장바구니로 — 가구 기록 한 칸을 같이 쓰면 다른 가족이 방금 담은 물건으로 금액이 정해졌다 (2026-10-26 점검)
       const picked = state ? pendingFor(state, cartOwner(user))?.items : items;
       value = orderTotal(picked, catalogOf((await readCatalog()).products).index);
-      if (value == null) return res.status(409).json({ error: "ORDER_NOT_FOUND", message: "담은 물건을 확인하지 못했습니다. 그 사이 판매가 끝난 상품일 수 있습니다 — 스토어에서 다시 담아 주세요." });
+      if (value == null) return res.status(409).json({ error: "ORDER_NOT_FOUND", message: "담은 물건을 확인하지 못했습니다. 그 사이 판매가 끝난 상품일 수 있습니다. 스토어에서 다시 담아 주세요." });
       cart = cartKey(picked);
     } else if (state) {
       if (!refId) return res.status(400).json({ error: "REF_MISSING", message: "어떤 요청의 결제인지 빠졌습니다." });

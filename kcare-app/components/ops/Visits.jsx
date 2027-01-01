@@ -77,13 +77,13 @@ export default function Visits({ openProfile }) {
 
   const register = () => {
     const like = VISITS.find((v) => v.pri === form.pri) || VISITS[0];
-    const nv = visitDetail({ id: `V-NEW-${Date.now()}`, time: form.time, name: form.name, team: like.team, region: like.region, memo: form.confirmed ? "신규 등록 · 일정 확정" : "신규 등록 · 확정 전", status: "planned", followup: false, pri: form.pri, sub: form.sub });
+    const nv = visitDetail({ id: `V-NEW-${Date.now()}`, time: form.time, name: form.name, team: like.team, region: like.region, memo: form.confirmed ? "신규 등록, 일정 확정" : "신규 등록, 확정 전", status: "planned", followup: false, pri: form.pri, sub: form.sub });
     const full = { ...nv, date: form.date, cycle: form.cycle, nextDate: form.date, confirmed: form.confirmed, notified: form.notify };
     setVisits((vs) => [...vs, full]);
     setDate(form.date);
     setSel(full.id);
     setReg(false);
-    setMsg(`${form.name} 님 방문 일정 등록 · ${form.date} ${form.time} · 주 ${form.pri} · 부 ${form.sub} · ${form.notify ? "보호자 통보 발송" : "보호자 통보 보류"} · ${stampNow()}`);
+    setMsg(`${form.name} 님 방문 일정 등록, ${form.date} ${form.time}, 주 ${form.pri}, 부 ${form.sub}, ${form.notify ? "보호자 통보 발송" : "보호자 통보 보류"}, ${stampNow()}`);
   };
 
   return (
@@ -91,7 +91,7 @@ export default function Visits({ openProfile }) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="text-[22px] font-bold text-navy">방문관리</h2>
-          <p className="mt-0.5 text-[13px] text-muted">월 1회 2인 1조 방문 일정부터 21가지 점검 · 결과보고까지 관리합니다.</p>
+          <p className="mt-0.5 text-[13px] text-muted">월 1회 2인 1조 방문 일정부터 21가지 점검·결과보고까지 관리합니다.</p>
         </div>
         {!center && (
           <Btn onClick={() => setReg(true)}>
@@ -108,7 +108,7 @@ export default function Visits({ openProfile }) {
 
       <Panel className="!p-3">
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr_auto] lg:items-end">
-          <Field id="visit-q" label="검색" value={q} onChange={setQ} placeholder="고객명 · 컨시어지 · 팀" />
+          <Field id="visit-q" label="검색" value={q} onChange={setQ} placeholder="고객명·컨시어지·팀" />
           <Field id="visit-date" label="날짜" type="date" value={date} onChange={setDate} />
           <Field id="visit-status" label="상태" value={status} onChange={setStatus} options={[ALL_STATUS, "완료", "진행", "예정", "후속"]} />
           <Field id="visit-region" label="권역" value={region} onChange={setRegion} options={[ALL_REGION, ...VISIT_REGIONS]} />
@@ -123,7 +123,7 @@ export default function Visits({ openProfile }) {
       {msg && <Note tone="ok">{msg}</Note>}
       {liveOn && (
         <Note tone="ok">
-          <b>{LIVE_TAG}</b> — {LIVE_ELDER} 님 방문은 실제 기록입니다: 컨시어지 앱의 체크인 · 21가지 점검 · 총평 · 사진, 관제의 검수 · 보호자 발송.
+          <b>{LIVE_TAG}</b>: {LIVE_ELDER} 님 방문은 실제 기록입니다: 컨시어지 앱의 체크인, 21가지 점검, 총평, 사진, 관제의 검수, 보호자 발송.
           점검은 컨시어지 앱에서 하고, 여기서는 실시간으로 봅니다. {center ? "예시 방문은 보이지 않습니다." : "나머지 방문은 예시입니다."}
         </Note>
       )}
@@ -132,7 +132,7 @@ export default function Visits({ openProfile }) {
         <Panel>
           <PanelHead title={date === TODAY ? "오늘의 방문 일정" : "방문 일정"} sub={date === TODAY ? TODAY_LABEL : date} right={<span className="font-num text-[13px] font-bold text-navy">{list.length}건</span>} />
           <div className="mt-3 space-y-1">
-            {list.length === 0 && <Empty>{date === TODAY ? "조건에 맞는 방문이 없습니다." : "선택한 날짜의 일정은 연동 대기입니다 — 이 화면에서 등록한 일정만 표시됩니다."}</Empty>}
+            {list.length === 0 && <Empty>{date === TODAY ? "조건에 맞는 방문이 없습니다." : "선택한 날짜의 일정은 연동 대기입니다. 이 화면에서 등록한 일정만 표시됩니다."}</Empty>}
             {list.map((v) => {
               const pk = visitPill(v);
               const on = cur && cur.id === v.id;
@@ -153,7 +153,7 @@ export default function Visits({ openProfile }) {
                       {v.live ? <Pill tone="ok">실제</Pill> : liveOn ? <span className="text-[11px] font-medium text-muted">예시</span> : null}
                     </span>
                     <span className="block truncate text-[12px] text-muted">
-                      {v.team} · {v.live ? v.memoLine : v.status === "active" ? `점검 ${done}/${v.keys.length}${v.loc === "hospital" ? " · 요양병원" : ""}` : v.memo}
+                      {v.team}, {v.live ? v.memoLine : v.status === "active" ? `점검 ${done}/${v.keys.length}${v.loc === "hospital" ? ", 요양병원" : ""}` : v.memo}
                     </span>
                   </span>
                   <Pill tone={VISIT_STATE[pk].tone}>{VISIT_STATE[pk].label}</Pill>
@@ -181,7 +181,7 @@ export default function Visits({ openProfile }) {
       {/* 보관된 지난 방문 — 컨시어지가 '다음 방문 기록 시작'을 누르면 보낸 리포트는 여기로 (증명 기록 · 고치지 않는다 · 2026-10-18) */}
       {liveOn && (appState?.visitHistory || []).length > 0 && (
         <Panel>
-          <PanelHead title="보관된 지난 방문" sub="보호자에게 발송한 리포트 — 고치지 않는 기록입니다" right={<Link href="/report/visit" className="text-[12px] font-bold text-navy underline underline-offset-2">가장 최근 보낸 리포트 (A4)</Link>} />
+          <PanelHead title="보관된 지난 방문" sub="보호자에게 발송한 리포트: 고치지 않는 기록입니다" right={<Link href="/report/visit" className="text-[12px] font-bold text-navy underline underline-offset-2">가장 최근 보낸 리포트 (A4)</Link>} />
           <ul className="mt-2 space-y-1.5">
             {appState.visitHistory.map((h, i) => {
               const o = h.visit?.ops || {};
@@ -192,7 +192,7 @@ export default function Visits({ openProfile }) {
                   <span>{h.visit?.loc === "meet" ? "미팅 리포트" : `점검 ${checks}`}</span>
                   <span>{o.viewed === "열람 완료" ? "보호자 열람" : "보호자 미열람"}</span>
                   {h.escort?.sentAt && <span>동행 리포트 함께</span>}
-                  <span className="ml-auto text-[11px] text-muted">{new Date(h.closedAt).toLocaleDateString("ko-KR", { month: "numeric", day: "numeric" })} 보관 · {h.by || "컨시어지"}</span>
+                  <span className="ml-auto text-[11px] text-muted">{new Date(h.closedAt).toLocaleDateString("ko-KR", { month: "numeric", day: "numeric" })} 보관, {h.by || "컨시어지"}</span>
                 </li>
               );
             })}
@@ -206,7 +206,7 @@ export default function Visits({ openProfile }) {
         open={reg}
         onClose={() => setReg(false)}
         title="방문 일정 등록"
-        sub="월 1회 2인 1조 — 주·부 컨시어지가 서로 달라야 합니다"
+        sub="월 1회 2인 1조: 주·부 컨시어지가 서로 달라야 합니다"
         footer={
           <div className="flex justify-end gap-2">
             <Btn ghost tone="muted" onClick={() => setReg(false)}>취소</Btn>
@@ -228,10 +228,10 @@ export default function Visits({ openProfile }) {
             <Toggle id="reg-confirmed" on={form.confirmed} onChange={setF("confirmed")} label="일정 확정" />
           </div>
           <div className="flex items-center justify-between rounded-xl bg-navy/[.04] px-3 py-2.5">
-            <label htmlFor="reg-notify" className="text-[13px] font-medium text-ink">보호자 통보 <span className="block text-[11px] text-muted">등록 즉시 주 보호자에게 일정 알림 · 발송 상태는 보호자 관리 연락이력에</span></label>
+            <label htmlFor="reg-notify" className="text-[13px] font-medium text-ink">보호자 통보 <span className="block text-[11px] text-muted">등록 즉시 주 보호자에게 일정 알림, 발송 상태는 보호자 관리 연락이력에</span></label>
             <Toggle id="reg-notify" on={form.notify} onChange={setF("notify")} label="보호자 통보" />
           </div>
-          <Note>등록된 일정은 배차로 끝나지 않습니다 — 방문 수행 · 결과입력 · 관제검수 · 보호자 보고까지 이 화면에서 이어집니다.</Note>
+          <Note>등록된 일정은 배차로 끝나지 않습니다. 방문 수행, 결과입력, 관제검수, 보호자 보고까지 이 화면에서 이어집니다.</Note>
         </div>
       </Drawer>
     </div>

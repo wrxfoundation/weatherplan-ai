@@ -16,7 +16,7 @@ import BandConsent from "../../components/BandConsent";
 // 동의 철회 (2026-10-18) — '언제든 바꿀 수 있어요'라고 적어 두고 무를 화면이 없었다. 규칙은 lib/lifecycle.js CONSENT_WITHDRAW 그대로:
 // 접수 즉시 효력 · 못 하게 되는 것을 먼저 알리고 다시 묻는다 · 지난 기록 파기는 따로 고른다 · 재동의를 조르지 않는다.
 // 철회하면 못 하게 되는 것 — 그 표의 문장을 그대로 쓴다 (지어내지 않는다)
-const WITHDRAW_ROW = { "위치 정보 (동행 중)": "위치 정보 (실종 대응)", "방문기록 영상 (요약 30초)": "방문 영상 기록", "건강 신호 (워치)": "웨어러블 착용 · 활동 수집" };
+const WITHDRAW_ROW = { "위치 정보 (동행 중)": "위치 정보 (실종 대응)", "방문기록 영상 (요약 30초)": "방문 영상 기록", "건강 신호 (워치)": "웨어러블 착용, 활동 수집" };
 const effectOf = (k) => CONSENT_WITHDRAW.items.find((i) => i.k === WITHDRAW_ROW[k])?.effect || null;
 const md = (t) => new Date(t).toLocaleDateString("ko-KR", { month: "long", day: "numeric" });
 
@@ -45,7 +45,7 @@ export default function ConsentPage() {
       payload: {
         from: `보호자 ${me.name}`,
         role: "guardian",
-        text: `동의 철회 — ${title}${purge === "delete" ? " · 지난 기록 파기 요청" : " · 지난 기록 보관"}${effect && /서면/.test(effect) ? " · 서면 확인 필요" : ""}`,
+        text: `동의 철회: ${title}${purge === "delete" ? ", 지난 기록 파기 요청" : ", 지난 기록 보관"}${effect && /서면/.test(effect) ? ", 서면 확인 필요" : ""}`,
       },
     });
     dispatch({ type: "pushEvent", payload: { kind: "설정", text: `${title} 동의 철회 접수`, color: "#8FA9CC" } });
@@ -60,7 +60,7 @@ export default function ConsentPage() {
   return (
     <>
       <Head>
-        <title>정보 동의 — K-CARE</title>
+        <title>정보 동의 | K-CARE</title>
       </Head>
       <FamilyLayout back="/family/my" backLabel="마이로 돌아가기" sub="마이" title="정보 동의">
         <div className="ds-gcard ds-r" style={{ "--d": "40ms", background: TONE.blue.bg }}>
@@ -89,7 +89,7 @@ export default function ConsentPage() {
                   {off ? (
                     <span className="flex flex-none items-center gap-2">
                       <span className="text-[14px] font-extrabold" style={{ color: "#5E6270" }}>
-                        {mine?.on === false ? `철회 · ${md(mine.at)}` : "동의 안 함"}
+                        {mine?.on === false ? `철회, ${md(mine.at)}` : "동의 안 함"}
                       </span>
                       {isPrimary && (
                         <WhiteBtn
@@ -128,7 +128,7 @@ export default function ConsentPage() {
                     </span>
                   ) : (
                     <span className="flex-none text-right text-[14px] font-extrabold" style={{ color: c.on ? TONE.blue.fg : "#5E6270" }}>
-                      {c.expiring && renewedAt ? `갱신 완료 · ${nextYear(c.until)}까지` : c.until !== "—" ? `${c.until}까지` : c.state}
+                      {c.expiring && renewedAt ? `갱신 완료, ${nextYear(c.until)}까지` : c.until !== "—" ? `${c.until}까지` : c.state}
                     </span>
                   )}
                   {canWithdraw && asking !== c.k && (
@@ -148,14 +148,14 @@ export default function ConsentPage() {
                   {canWithdraw && asking === c.k && (
                     <div role="group" aria-label={`${title} 동의 철회`} className="flex basis-full flex-col gap-2.5 rounded-[18px] bg-white p-3.5">
                       <p className="text-[15px] leading-[1.6]">
-                        철회하면 달라지는 것 — <b>{effect}</b>. 철회는 바로 효력이 생기고, 기본 케어는 그대로입니다.
+                        철회하면 달라지는 것: <b>{effect}</b>. 철회는 바로 효력이 생기고, 기본 케어는 그대로입니다.
                         {/서면/.test(effect) ? " 서면 확인이 필요한 항목이라 관제가 확인 연락을 드립니다." : ""}
                       </p>
                       <fieldset className="flex flex-col gap-1.5">
                         <legend className="mb-1 text-[14px] font-extrabold">지금까지 모은 기록은</legend>
                         {[
                           ["keep", "보관합니다 (기본)"],
-                          ["delete", "파기를 요청합니다 — 관제가 처리하고 알려 드립니다"],
+                          ["delete", "파기를 요청합니다. 관제가 처리하고 알려 드립니다"],
                         ].map(([v, l]) => (
                           <label key={v} className="flex min-h-[40px] items-center gap-2 text-[14px]">
                             <input type="radio" name={`purge-${c.k}`} value={v} checked={purge === v} onChange={() => setPurge(v)} className="h-[18px] w-[18px]" />
@@ -192,9 +192,9 @@ export default function ConsentPage() {
               {ACCESS_LOG.map((l, i) => (
                 <li key={i} className="ds-row">
                   <span className="ds-k">
-                    <b>{l.who.replace(/\s*\(([^)]*)\)/, " · $1")}</b>
+                    <b>{l.who.replace(/\s*\(([^)]*)\)/, ", $1")}</b>
                     <small>
-                      {l.what} · {l.why}
+                      {l.what}, {l.why}
                     </small>
                   </span>
                   <span className="ds-num flex-none text-[14px] font-extrabold">{l.at}</span>
@@ -206,7 +206,7 @@ export default function ConsentPage() {
 
         <div className="ds-r flex flex-col gap-2.5" style={{ "--d": "120ms" }}>
           <h2 className="ds-lab m-0" style={{ color: "#3A3F50" }}>
-            약관 · 정책
+            약관·정책
           </h2>
           {POLICIES.map((p) => (
             <PolicyAcc key={p.id} id={`policy-${p.id}`} policy={p} />
@@ -219,7 +219,7 @@ export default function ConsentPage() {
         </div>
 
         <p className="ds-r px-1 text-[14px] font-bold leading-[1.6]" style={{ "--d": "140ms", color: "#5E6270" }}>
-          {isPrimary ? "언제든 바꿀 수 있어요" : "동의 · 철회 · 갱신은 주 보호자가 해요"} · 만료 30일 전 미리 알려 드려요 · 철회해도 기본 케어는 그대로 · 탈퇴하면 지체 없이 삭제
+          {isPrimary ? "언제든 바꿀 수 있어요" : "동의·철회·갱신은 주 보호자가 해요"}, 만료 30일 전 미리 알려 드려요. 철회해도 기본 케어는 그대로, 탈퇴하면 지체 없이 삭제
         </p>
       </FamilyLayout>
     </>

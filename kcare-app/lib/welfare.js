@@ -215,31 +215,31 @@ export const WELFARE_PROFILES = {
     ...UNKNOWN,
     name: "이영호", sido: "서울특별시", sigungu: "송파구", age: 81,
     ltc: "Y", careNeed: "Y",
-    basisNote: "장기요양 4등급 · 국가유공자(참전). 소득·독거·질환은 미확인.",
+    basisNote: "장기요양 4등급, 국가유공자(참전). 소득·독거·질환은 미확인.",
   },
   박말순: {
     ...UNKNOWN,
     name: "박말순", sido: "서울특별시", sigungu: "강동구", age: 83,
     disabled: "Y", ltc: "Y", careNeed: "Y",
-    basisNote: "장애(청각) · 장기요양 2등급 · 낙상 이력 2회. 거동은 미확인으로 둔다.",
+    basisNote: "장애(청각), 장기요양 2등급, 낙상 이력 2회. 거동은 미확인으로 둔다.",
   },
   한복자: {
     ...UNKNOWN,
     name: "한복자", sido: "서울특별시", sigungu: "강동구", age: 79,
     disabled: "Y", ltc: "Y", chronic: "Y", careNeed: "Y",
-    basisNote: "장애(신장) · 장기요양 3등급 · 주 3회 투석(만성질환).",
+    basisNote: "장애(신장), 장기요양 3등급, 주 3회 투석(만성질환).",
   },
   오태식: {
     ...UNKNOWN,
     name: "오태식", sido: "서울특별시", sigungu: "강남구", age: 77,
     ltc: "Y", dementia: "Y", careNeed: "Y",
-    basisNote: "인지지원등급(경증 치매) · 보훈보상대상자 유족. 소득·독거는 미확인.",
+    basisNote: "인지지원등급(경증 치매), 보훈보상대상자 유족. 소득·독거는 미확인.",
   },
   최정자: {
     ...UNKNOWN,
     name: "최정자", sido: "서울특별시", sigungu: "서초구", age: 75,
     ltc: "Y", chronic: "Y", careNeed: "Y",
-    basisNote: "장기요양 4등급 · 세브란스 투석 주 3회(만성질환).",
+    basisNote: "장기요양 4등급, 세브란스 투석 주 3회(만성질환).",
   },
 };
 
@@ -248,15 +248,15 @@ export const WELFARE_PROFILES = {
 export const ASK_GUARDIAN = [
   { key: "pension", q: "기초연금을 받고 계세요?", why: "통신요금 감면 등 4건이 이 답에 달려 있습니다" },
   { key: "basic", q: "기초생활수급 가구인가요?", why: "의료급여 본인부담 지원 등" },
-  { key: "nearPoor", q: "차상위 계층에 해당하세요?", why: "본인부담 경감 · 바우처" },
-  { key: "housing", q: "지금 사시는 집은?", options: ["자가", "전세·월세", "무주택", "시설·기타"], why: "주택연금 · 매입임대주택" },
+  { key: "nearPoor", q: "차상위 계층에 해당하세요?", why: "본인부담 경감, 바우처" },
+  { key: "housing", q: "지금 사시는 집은?", options: ["자가", "전세·월세", "무주택", "시설·기타"], why: "주택연금, 매입임대주택" },
 ];
 
 // 이름 → 프로필 (없으면 김순자 데모 가구). 보호자 답을 얹어서 돌려준다.
 // 관제 센터 공간은 예시 인물 프로필을 빌리지 않는다 — 모르는 값은 전부 미확인으로 시작한다 (2026-10-06 점검)
 export function profileFor(name, answers) {
   const base = centerNow()
-    ? { ...UNKNOWN, disabled: "미확인", crisis: "미확인", name: name || "어르신", sido: null, sigungu: null, age: null, basisNote: "케어 프로필이 아직 없습니다 — 나이 · 주소 · 자격은 보호자 답과 방문 확인으로 채웁니다." }
+    ? { ...UNKNOWN, disabled: "미확인", crisis: "미확인", name: name || "어르신", sido: null, sigungu: null, age: null, basisNote: "케어 프로필이 아직 없습니다. 나이·주소·자격은 보호자 답과 방문 확인으로 채웁니다." }
     : WELFARE_PROFILES[name] || WELFARE_PROFILES.김순자;
   return applyAnswers(base, answers);
 }

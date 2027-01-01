@@ -34,7 +34,7 @@ function StateChip({ state, label = "" }) {
   return (
     <span className="inline-flex flex-none items-center gap-1 rounded-full px-2.5 py-1 text-[13px] font-extrabold" style={{ background: t.bg, color: t.fg }}>
       <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full" style={{ background: t.dot }} />
-      {label ? `${label} · ` : ""}
+      {label ? `${label}, ` : ""}
       {state}
     </span>
   );
@@ -96,9 +96,9 @@ function MeetReport({ r }) {
     <>
       <div className="ds-hero ds-r text-white" style={{ "--d": "40ms", background: "#1B2340" }}>
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[13px] font-extrabold text-white/70">K-CARE 보호자 리포트 · 미팅</span>
+          <span className="text-[13px] font-extrabold text-white/70">K-CARE 보호자 리포트, 미팅</span>
           <span className="flex-none rounded-full bg-white px-2.5 py-1 text-[13px] font-extrabold" style={{ color: "#1B2340" }}>
-            종합 · {m.level}
+            종합 {m.level}
           </span>
         </div>
         <div className="flex items-baseline gap-2">
@@ -106,9 +106,9 @@ function MeetReport({ r }) {
           <span className="text-[15px] text-white/80">어르신</span>
         </div>
         <div className="text-[14px] leading-[1.6] text-white/80">
-          {p.range} · 만남 {p.meetDay} · {MEET_PLACE}
+          {p.range}, 만남 {p.meetDay}, {MEET_PLACE}
           <br />
-          담당 컨시어지 {r.concierge.pri} · 관제 검수 {r.reviewedAt || "—"} · 발송 {r.sentAt}
+          담당 컨시어지 {r.concierge.pri}, 관제 검수 {r.reviewedAt || "—"}, 발송 {r.sentAt}
         </div>
       </div>
 
@@ -121,7 +121,7 @@ function MeetReport({ r }) {
           <StateChip state={m.talk} label="만나서 나눈 이야기" />
           {m.sensors && <StateChip state={m.life} label="생활 반응" />}
           <span className="inline-flex items-center rounded-full px-2.5 py-1 text-[13px] font-extrabold" style={{ background: "#EEEDEA", color: "#5E5A52" }}>
-            몸 신호 · {bodyChip(m.sensors, band)}
+            몸 신호, {bodyChip(m.sensors, band)}
           </span>
         </div>
       </Card>
@@ -129,7 +129,7 @@ function MeetReport({ r }) {
       <Card className="ds-r flex flex-col gap-1.5" style={{ "--d": "120ms" }}>
         {head("만나서 나눈 이야기", <StateChip state={m.talk} />)}
         <div className="text-[13px]" style={{ color: "#5E6270" }}>
-          대화 기록 · {MEET_PLACE}
+          대화 기록, {MEET_PLACE}
         </div>
         {m.said && <SubLabel>어르신 말씀</SubLabel>}
         {m.said && <Bullets text={m.said} />}
@@ -149,7 +149,7 @@ function MeetReport({ r }) {
       <Card className="ds-r flex flex-col gap-1.5" style={{ "--d": "160ms" }}>
         {head("생활 반응", m.sensors ? <StateChip state={m.life} /> : null)}
         <div className="text-[13px]" style={{ color: "#5E6270" }}>
-          모션 감지 센서 · 비접촉 · 자동
+          모션 감지 센서, 비접촉, 자동
         </div>
         <LifeBody sensors={m.sensors} />
         <p className="m-0 rounded-[14px] px-3.5 py-2.5 text-[14px] leading-[1.55]" style={{ background: "#F3F1EC", color: "#3A4558" }}>
@@ -181,7 +181,7 @@ function MeetReport({ r }) {
       <AskBlock text={r.ask} d="240ms" />
       <PdfButton />
       <p className="px-1 text-[13px] leading-[1.6]" style={{ color: "#5E6270" }}>
-        집 안 21가지 점검 없이 · 만남 · 센서 · 밴드 기록으로 만든 리포트입니다 · 컨시어지 기록 → 관제 검수 → 보호자 발송 · 관찰 기록이며 진단 · 판단이 아닙니다
+        집 안 21가지 점검 없이, 만남, 센서, 밴드 기록으로 만든 리포트입니다. 컨시어지 기록 → 관제 검수 → 보호자 발송, 관찰 기록이며 진단·판단이 아닙니다
       </p>
     </>
   );
@@ -207,7 +207,7 @@ function DemoReport() {
     <>
       <div className="ds-hero ds-r text-white" style={{ "--d": "40ms", background: "#1B2340" }}>
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[13px] font-extrabold text-white/70">K-CARE 보호자 리포트 · 베타 · 예시</span>
+          <span className="text-[13px] font-extrabold text-white/70">K-CARE 보호자 리포트, 베타, 예시</span>
           <span className="flex-none rounded-full bg-white px-2.5 py-1 text-[13px] font-extrabold" style={{ color: "#1B2340" }}>
             {H.verdict}
           </span>
@@ -215,13 +215,13 @@ function DemoReport() {
         <div className="flex items-baseline gap-2">
           <span className="text-[32px] font-black leading-[1.2]">{H.client}</span>
           <span className="text-[15px] text-white/80">
-            {H.honorific} · {H.age}세
+            {H.honorific}, {H.age}세
           </span>
         </div>
         <div className="text-[14px] leading-[1.6] text-white/80">
-          {H.visitedAt} 방문 · {H.round}회차 (지난 방문 {H.prevAt})
+          {H.visitedAt} 방문, {H.round}회차 (지난 방문 {H.prevAt})
           <br />
-          담당 컨시어지 {H.concierge} · {H.tags}
+          담당 컨시어지 {H.concierge}, {H.tags}
         </div>
         <div className="flex flex-wrap gap-3 text-[12px] font-bold text-white/75">
           {STATE_ORDER.map((s) => (
@@ -238,12 +238,12 @@ function DemoReport() {
           <b>총평 </b>
           {VISIT_REPORT.summary}
         </p>
-        <EvenGrid labels={VISIT_REPORT.axes.map((a) => `${a.axis} · ${worst(a.items)}`)} gap={6}>
+        <EvenGrid labels={VISIT_REPORT.axes.map((a) => `${a.axis}, ${worst(a.items)}`)} gap={6}>
           {VISIT_REPORT.axes.map((a) => {
             const w = worst(a.items);
             return (
               <span key={a.axis} className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[13px] font-extrabold" style={{ background: RESULT_TONE[w].bg, color: RESULT_TONE[w].fg }}>
-                {a.axis} · {w}
+                {a.axis} {w}
               </span>
             );
           })}
@@ -286,12 +286,12 @@ function DemoReport() {
           <Line name="watch" size={24} />
           <h2 className="m-0 flex-1 text-[19px] font-extrabold">몸 신호</h2>
           <span className="text-[13px] font-bold" style={{ color: "#5E6270" }}>
-            {FIT3_INFO.device} · 예시
+            {FIT3_INFO.device}, 예시
           </span>
         </div>
         <div className="text-[14px] font-extrabold">요일별 수면 (시간)</div>
         <WeekBars label="최근 7일 수면" days={week.map((d) => ({ label: d.label, value: d.sleep, text: d.sleep.toFixed(1) }))} color="#1B2340" dark={(v) => v < 6} max={8} />
-        <div className="ds-src">진한 막대는 6시간 아래로 내려간 날이에요 · 생활 참고용 수치이며 의료 판단이 아닙니다</div>
+        <div className="ds-src">진한 막대는 6시간 아래로 내려간 날이에요. 생활 참고용 수치이며 의료 판단이 아닙니다</div>
       </Card>
 
       {/* 보호자께 꼭 — 리포트에서 유일하게 행동을 요구하는 자리 (시안 순서대로 맨 아래, PDF 바로 위) */}
@@ -304,7 +304,7 @@ function DemoReport() {
                 {i + 1}
               </span>
               <span>
-                <b className="text-white/70">{t.tag} · </b>
+                <b className="text-white/70">{t.tag}, </b>
                 {t.text}
               </span>
             </li>
@@ -314,7 +314,7 @@ function DemoReport() {
 
       <PdfButton />
       <p className="px-1 text-[13px] leading-[1.6]" style={{ color: "#5E6270" }}>
-        관찰 기록이며 진단 · 판단이 아닙니다 · 데모 예시 리포트 (실무진 시안 2026-08-28)
+        관찰 기록이며 진단·판단이 아닙니다. 예시 리포트입니다.
       </p>
     </>
   );
@@ -340,7 +340,7 @@ function LiveReport() {
           컨시어지가 방문을 마치면 관제가 기록을 검수한 뒤 보내 드립니다.
           <br />
           지금 단계: <b style={{ color: "#1B2340" }}>{STAGE_LABEL[r.stage]}</b>
-          {r.stage === "active" && r.total ? ` · 점검 ${r.done}/${r.total}` : ""}
+          {r.stage === "active" && r.total ? `, 점검 ${r.done}/${r.total}` : ""}
         </p>
       </Card>
     );
@@ -350,15 +350,15 @@ function LiveReport() {
   return (
     <>
       <div className="ds-hero ds-r text-white" style={{ "--d": "40ms", background: "#1B2340" }}>
-        <span className="text-[13px] font-extrabold text-white/70">K-CARE 보호자 리포트 · 실제 방문 기록</span>
+        <span className="text-[13px] font-extrabold text-white/70">K-CARE 보호자 리포트, 실제 방문 기록</span>
         <div className="flex items-baseline gap-2">
           <span className="text-[32px] font-black leading-[1.2]">{r.client}</span>
           <span className="text-[15px] text-white/80">어르신</span>
         </div>
         <div className="text-[14px] leading-[1.6] text-white/80">
-          {ymd(r.visitedTs)} 방문 · 담당 컨시어지 {r.concierge.pri}
+          {ymd(r.visitedTs)} 방문, 담당 컨시어지 {r.concierge.pri}
           <br />
-          관제 검수 {r.reviewedAt || "—"} · 발송 {r.sentAt}
+          관제 검수 {r.reviewedAt || "—"}, 발송 {r.sentAt}
         </div>
       </div>
 
@@ -378,7 +378,7 @@ function LiveReport() {
           {r.memo || "컨시어지가 남긴 총평이 없습니다."}
         </p>
         <p className="text-[13px]" style={{ color: "#5E6270" }}>
-          현장 사진 {r.photos}장 · 사진 파일은 베타에서 저장하지 않습니다
+          현장 사진 {r.photos}장, 사진 파일은 베타에서 저장하지 않습니다
         </p>
       </Card>
 
@@ -417,7 +417,7 @@ function LiveReport() {
       <AskBlock text={r.ask} />
       <PdfButton />
       <p className="px-1 text-[13px] leading-[1.6]" style={{ color: "#5E6270" }}>
-        컨시어지 방문 기록 → 관제 검수 → 보호자 발송 · 관찰 기록이며 진단 · 판단이 아닙니다 · 확인하지 않은 항목은 이번 방문에서 보지 않은 것입니다
+        컨시어지 방문 기록 → 관제 검수 → 보호자 발송, 관찰 기록이며 진단·판단이 아닙니다. 확인하지 않은 항목은 이번 방문에서 보지 않은 것입니다
       </p>
     </>
   );
@@ -428,7 +428,7 @@ export default function GuardianReportPage() {
   return (
     <>
       <Head>
-        <title>방문 리포트 — K-CARE</title>
+        <title>방문 리포트 | K-CARE</title>
       </Head>
       <FamilyLayout back="/family/my" backLabel="마이로 돌아가기" sub="마이" title="방문 리포트">
         {live ? <LiveReport /> : <DemoReport />}

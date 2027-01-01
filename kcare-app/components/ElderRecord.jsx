@@ -82,7 +82,7 @@ export default function ElderRecord({ label, to, sentTitle = "보냈습니다", 
         <Title color="#2A4D33">{sentTitle}</Title>
         {sentBody && <Sub color="#3B5A44">{sentBody}</Sub>}
         {autoSent && <Sub color="#3B5A44">{autoSent === "ended" ? "마이크가 끊겨 거기까지 보냈습니다." : "1분이 차서 거기까지 보냈습니다."}</Sub>}
-        {!server && <Sub color="#3B5A44">데모 — 이 기기에서만 들을 수 있습니다.</Sub>}
+        {!server && <Sub color="#3B5A44">데모: 이 기기에서만 들을 수 있습니다.</Sub>}
         <Btn autoFocus tone="navy" h={70} r={22} className={`${wide} mt-auto text-[22px]`} onClick={onClose}>
           닫기
         </Btn>

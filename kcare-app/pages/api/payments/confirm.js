@@ -78,7 +78,7 @@ export default async function handler(req, res) {
   const cartId = kind === "store" ? String(cart || "").slice(0, 2400) : ""; // 스토어 — 결제를 시작할 때 담겨 있던 것 (lib/store.js cartKey)
   if (!verifyOrder(orderId, value, sig, orderScope(kind, cartId || refId))) {
     // 결제창에서 돌아온 금액 · 종류 · 요청 번호 · 담은 물건이 결제 요청 때 서버가 서명한 것과 다르다
-    return res.status(400).json({ error: "AMOUNT_MISMATCH", message: "결제 금액 · 주문 정보가 주문과 일치하지 않습니다." });
+    return res.status(400).json({ error: "AMOUNT_MISMATCH", message: "결제 금액·주문 정보가 주문과 일치하지 않습니다." });
   }
   // 승인이 끝나면 — 서버 결제 표에 남기고, 가구 기록에도 바로 남긴다(결제한 폰의 결과 화면이 살아 있지 않아도 · 2026-10-26 점검).
   // 가구 기록 반영이 실패해도 승인 응답은 그대로 돌려준다 (돈은 이미 승인됐다 — 결과 화면이 같은 동작을 남긴다)

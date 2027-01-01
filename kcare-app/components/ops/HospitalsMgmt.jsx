@@ -66,7 +66,7 @@ export default function HospitalsMgmt() {
   const save = () => {
     const v = form.values;
     if (!v.name.trim() || !v.dept.trim()) return;
-    const next = { ...v, name: v.name.trim(), dept: v.dept.trim(), partner: v.partner === "제휴", booking: { status: v.bookingStatus, next: v.bookingNext }, fast: v.fast === "가능", escorts: v.escorts || [], verified: v.verified || "관제 입력 · 확인 중" };
+    const next = { ...v, name: v.name.trim(), dept: v.dept.trim(), partner: v.partner === "제휴", booking: { status: v.bookingStatus, next: v.bookingNext }, fast: v.fast === "가능", escorts: v.escorts || [], verified: v.verified || "관제 입력, 확인 중" };
     delete next.bookingStatus;
     delete next.bookingNext;
     if (form.mode === "add") {
@@ -108,7 +108,7 @@ export default function HospitalsMgmt() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="text-[22px] font-bold text-navy">병원 관리</h2>
-          <p className="mt-0.5 text-[13px] text-muted">제휴 · 고객 주 이용 병원의 접근성 · 예약 · 동행이력 · 유의사항을 관리합니다</p>
+          <p className="mt-0.5 text-[13px] text-muted">제휴, 고객 주 이용 병원의 접근성, 예약, 동행이력, 유의사항을 관리합니다</p>
         </div>
         <Btn onClick={() => setForm({ mode: "add", values: blank() })}><Icon name="plus" size={14} /> 병원 등록</Btn>
       </div>
@@ -118,13 +118,13 @@ export default function HospitalsMgmt() {
         <Stat label="제휴 병원" value={stats.partner} unit="곳" active={statF === "partner"} onClick={() => setStatF(statF === "partner" ? "" : "partner")} />
         <Stat label="응급실 운영" value={stats.er} unit="곳" tone="ok" active={statF === "er"} onClick={() => setStatF(statF === "er" ? "" : "er")} />
         <Stat label="고객 주 이용 등록" value={stats.main} unit="곳" tone="info" active={statF === "main"} onClick={() => setStatF(statF === "main" ? "" : "main")} />
-        <Stat label="예약 진행 · 확정" value={stats.booking} unit="곳" tone="gold" active={statF === "booking"} onClick={() => setStatF(statF === "booking" ? "" : "booking")} />
+        <Stat label="예약 진행, 확정" value={stats.booking} unit="곳" tone="gold" active={statF === "booking"} onClick={() => setStatF(statF === "booking" ? "" : "booking")} />
         <Stat label="정보 확인 중" value={stats.pending} unit="곳" tone="warn" active={statF === "pending"} onClick={() => setStatF(statF === "pending" ? "" : "pending")} />
       </div>
 
       <Panel className="!py-3">
         <div className="flex flex-wrap items-end gap-3">
-          <div className="min-w-[200px] flex-1"><Field id="hp-q" label="검색" value={q} onChange={setQ} placeholder="병원명 · 진료과 · 고객 · 유의사항" /></div>
+          <div className="min-w-[200px] flex-1"><Field id="hp-q" label="검색" value={q} onChange={setQ} placeholder="병원명·진료과·고객·유의사항" /></div>
           <div className="w-[150px]"><Field id="hp-dept" label="진료과" value={dept} onChange={setDept} options={depts} /></div>
           <div className="w-[130px]"><Field id="hp-partner" label="제휴 여부" value={partner} onChange={setPartner} options={["전체", "제휴", "비제휴"]} /></div>
           <div className="w-[130px]"><Field id="hp-er" label="응급실" value={er} onChange={setEr} options={["전체", ...ER_OPTIONS]} /></div>
@@ -134,19 +134,19 @@ export default function HospitalsMgmt() {
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_440px]">
         <Panel>
-          <PanelHead title="병원 명부" sub="예약 진행 · 정보 확인 중인 곳 먼저" />
+          <PanelHead title="병원 명부" sub="예약 진행, 정보 확인 중인 곳 먼저" />
           <div className="mt-3">
             <Table dense rows={rows} selected={cur?.id} onRow={(h) => setSelId(h.id)} cols={[
-              { k: "name", label: "병원명", render: (h) => <div className="min-w-[150px]"><div className="flex flex-wrap items-center gap-1.5 font-bold text-navy">{h.name}{h.fast && <Pill tone="gold">빠른 예약</Pill>}</div><div className="text-[11px] text-muted">{h.partner ? "제휴" : "비제휴 · 고객 등록"}</div></div> },
+              { k: "name", label: "병원명", render: (h) => <div className="min-w-[150px]"><div className="flex flex-wrap items-center gap-1.5 font-bold text-navy">{h.name}{h.fast && <Pill tone="gold">빠른 예약</Pill>}</div><div className="text-[11px] text-muted">{h.partner ? "제휴" : "비제휴, 고객 등록"}</div></div> },
               { k: "dept", label: "진료과" },
-              { k: "mainFor", label: "주 이용 고객", render: (h) => (h.mainFor.length ? h.mainFor.join(" · ") : <span className="text-muted">—</span>) },
+              { k: "mainFor", label: "주 이용 고객", render: (h) => (h.mainFor.length ? h.mainFor.join(", ") : <span className="text-muted">—</span>) },
               { k: "er", label: "응급실", render: (h) => <Pill tone={h.er === "운영" ? "ok" : h.er === "미운영" ? "muted" : "warn"}>{h.er}</Pill> },
               { k: "booking", label: "예약정보", render: (h) => <div className="min-w-[140px] text-[12px]"><Pill tone={h.booking?.status === "예약 확정" ? "ok" : h.booking?.status === "예약 진행 중" ? "gold" : h.booking?.status === "대기" ? "warn" : "muted"}>{h.booking?.status || "—"}</Pill>{h.booking?.next && <div className="mt-0.5 text-muted">{h.booking.next}</div>}</div> },
               { k: "pending", label: "확인 중", render: (h) => (pendingCount(h) ? <Pill tone="warn">{pendingCount(h)}항목</Pill> : <Pill tone="ok">완료</Pill>) },
             ]} empty="조건에 맞는 병원이 없습니다." />
           </div>
           {removed.length > 0 && (
-            <div className="mt-3 text-[11px] text-muted">삭제 이력 · {removed.map((r, i) => <span key={i} className="font-num">{i > 0 && " / "}{fmtDT(r.at)} {r.name}({r.dept}) — {r.by}</span>)}</div>
+            <div className="mt-3 text-[11px] text-muted">삭제 이력, {removed.map((r, i) => <span key={i} className="font-num">{i > 0 && " / "}{fmtDT(r.at)} {r.name}({r.dept}), {r.by}</span>)}</div>
           )}
         </Panel>
 
@@ -155,14 +155,14 @@ export default function HospitalsMgmt() {
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2 text-[16px] font-bold text-navy">{cur.name}<Pill tone={cur.partner ? "gold" : "muted"}>{cur.partner ? "제휴" : "비제휴"}</Pill></div>
-                <div className="text-[12px] text-muted">{cur.dept} · {cur.verified}</div>
+                <div className="text-[12px] text-muted">{cur.dept}, {cur.verified}</div>
               </div>
               <div className="flex gap-1.5">
                 <Btn small ghost onClick={() => setForm({ mode: "edit", id: cur.id, values: toForm(cur) })}><Icon name="pencil" size={13} /> 수정</Btn>
                 <Btn small ghost tone="muted" onClick={() => setDel(cur.id)}>삭제</Btn>
               </div>
             </div>
-            <Tabs className="mt-3" value={tab} onChange={setTab} tabs={[["basic", "기본정보"], ["access", "접근 · 이동"], ["booking", "예약 · 동행", cur.escorts.length], ["note", "유의사항 · 이력", cur.changes?.length || 0]]} />
+            <Tabs className="mt-3" value={tab} onChange={setTab} tabs={[["basic", "기본정보"], ["access", "접근·이동"], ["booking", "예약·동행", cur.escorts.length], ["note", "유의사항·이력", cur.changes?.length || 0]]} />
             {tab === "basic" && (
               <div className="mt-2">
                 <KV k="주소" v={cur.address} tone={cur.address.startsWith("확인 중") ? "warn" : undefined} />
@@ -170,9 +170,9 @@ export default function HospitalsMgmt() {
                 <KV k="진료과" v={cur.dept} />
                 <KV k="진료시간" v={cur.hours} />
                 <KV k="응급실 운영" v={<Pill tone={cur.er === "운영" ? "ok" : cur.er === "미운영" ? "muted" : "warn"}>{cur.er}</Pill>} />
-                <KV k="제휴 여부" v={cur.partner ? `제휴${cur.fast ? " · 빠른 예약 가능" : ""}` : "비제휴 — 고객이 다니는 병원으로 등록"} />
+                <KV k="제휴 여부" v={cur.partner ? `제휴${cur.fast ? ", 빠른 예약 가능" : ""}` : "비제휴: 고객이 다니는 병원으로 등록"} />
                 <KV k="가용 슬롯" v={cur.slots || "—"} />
-                <KV k="주 이용 고객" v={cur.mainFor.length ? cur.mainFor.map((n) => `${n}${elderOf(n) ? ` (${elderOf(n).district})` : ""}`).join(" · ") : "—"} />
+                <KV k="주 이용 고객" v={cur.mainFor.length ? cur.mainFor.map((n) => `${n}${elderOf(n) ? ` (${elderOf(n).district})` : ""}`).join(", ") : "—"} />
               </div>
             )}
             {tab === "access" && (
@@ -193,7 +193,7 @@ export default function HospitalsMgmt() {
                 <div>
                   <div className="mb-1 text-[12px] font-bold text-muted">동행이력</div>
                   {cur.escorts.length === 0 ? <Empty>동행 이력이 없습니다.</Empty> : (
-                    <ul className="space-y-1">{cur.escorts.map((s, i) => <li key={i} className="flex gap-3 text-[12px]"><span className="w-[80px] shrink-0 font-num text-muted">{s.at}</span><span className="text-ink"><b>{s.elder}</b> · {s.concierge} · {s.note}</span></li>)}</ul>
+                    <ul className="space-y-1">{cur.escorts.map((s, i) => <li key={i} className="flex gap-3 text-[12px]"><span className="w-[80px] shrink-0 font-num text-muted">{s.at}</span><span className="text-ink"><b>{s.elder}</b>, {s.concierge}, {s.note}</span></li>)}</ul>
                   )}
                 </div>
               </div>
@@ -206,8 +206,8 @@ export default function HospitalsMgmt() {
                 </div>
                 <div>
                   <div className="mb-1 text-[12px] font-bold text-muted">변경 이력 (덮어쓰지 않음)</div>
-                  {(cur.changes || []).length === 0 ? <Empty>변경 이력이 없습니다 — 기본 명부 그대로입니다.</Empty> : (
-                    <ul className="space-y-1">{cur.changes.map((c, i) => <li key={i} className="text-[12px]"><span className="font-num text-muted">{fmtDT(c.at)}</span> · {c.by} · <b className="text-ink">{c.field}</b> <span className="text-muted line-through">{String(c.before)}</span> → <span className="text-green">{String(c.after)}</span></li>)}</ul>
+                  {(cur.changes || []).length === 0 ? <Empty>변경 이력이 없습니다. 기본 명부 그대로입니다.</Empty> : (
+                    <ul className="space-y-1">{cur.changes.map((c, i) => <li key={i} className="text-[12px]"><span className="font-num text-muted">{fmtDT(c.at)}</span>, {c.by}, <b className="text-ink">{c.field}</b> <span className="text-muted line-through">{String(c.before)}</span> → <span className="text-green">{String(c.after)}</span></li>)}</ul>
                   )}
                 </div>
               </div>
@@ -220,24 +220,24 @@ export default function HospitalsMgmt() {
         <PanelHead title="SOS 상황 병원 표시" sub="고객의 주 이용 병원과 가장 가까운 응급실을 구분해 보여줍니다" right={<div className="w-[150px]"><Field id="hp-sos-elder" label="고객" value={sosElder} onChange={setSosElder} options={centerNow() ? [LIVE_ELDER] : ELDER_NAMES} /></div>} />
         <div className="mt-3 grid gap-3 md:grid-cols-2">
           <div className="rounded-xl p-3" style={{ background: "rgba(59,92,138,.08)" }}>
-            <div className="flex items-center gap-1.5 text-[12px] font-bold" style={{ color: "#3B5C8A" }}><Icon name="hospital" size={14} /> 주 이용 병원 · {sosElder}</div>
-            {mainHospitals.length === 0 ? <div className="mt-1 text-[13px] text-muted">등록된 주 이용 병원이 없습니다 — 명부에서 지정하세요.</div> : mainHospitals.map((h) => (
-              <div key={h.id} className="mt-1.5 text-[13px] text-ink"><b className="text-navy">{h.name}</b> · {h.dept} · 응급실 {h.er} · {h.travel}</div>
+            <div className="flex items-center gap-1.5 text-[12px] font-bold" style={{ color: "#3B5C8A" }}><Icon name="hospital" size={14} /> 주 이용 병원, {sosElder}</div>
+            {mainHospitals.length === 0 ? <div className="mt-1 text-[13px] text-muted">등록된 주 이용 병원이 없습니다. 명부에서 지정하세요.</div> : mainHospitals.map((h) => (
+              <div key={h.id} className="mt-1.5 text-[13px] text-ink"><b className="text-navy">{h.name}</b>, {h.dept}, 응급실 {h.er}, {h.travel}</div>
             ))}
           </div>
           <div className="rounded-xl p-3" style={{ background: "rgba(192,57,43,.08)" }}>
-            <div className="flex items-center gap-1.5 text-[12px] font-bold text-danger"><Icon name="alert" size={14} /> 가장 가까운 응급실 · {sosE?.district || "—"}</div>
+            <div className="flex items-center gap-1.5 text-[12px] font-bold text-danger"><Icon name="alert" size={14} /> 가장 가까운 응급실, {sosE?.district || "—"}</div>
             <div className="mt-1.5 text-[13px] font-bold text-navy">{nearestEr}</div>
-            <div className="mt-0.5 text-[11px] text-muted"><Stamp at={TODAY} prefix="자치구 매핑 기준" /> · 실시간 거리 계산은 지도 연동 후</div>
+            <div className="mt-0.5 text-[11px] text-muted"><Stamp at={TODAY} prefix="자치구 매핑 기준" />, 실시간 거리 계산은 지도 연동 후</div>
           </div>
         </div>
         <p className="mt-3 rounded-xl px-3.5 py-2.5 text-[12px] font-bold leading-[1.7]" style={{ background: "rgba(10,31,60,.06)", color: "#0A1F3C" }}>실제 이송병원은 119와 의료진의 판단에 따라 변경될 수 있습니다.</p>
       </Panel>
 
-      <Note>건강 · 센서 데이터는 참고자료이며 의료진의 진단을 대신하지 않습니다. 병원 정보 중 "확인 중"은 실무진 명부 수령 후 반영합니다.</Note>
+      <Note>건강, 센서 데이터는 참고자료이며 의료진의 진단을 대신하지 않습니다. 병원 정보 중 "확인 중"은 새 명부를 받으면 반영합니다.</Note>
 
       {form && (
-        <Drawer open onClose={() => setForm(null)} title={form.mode === "add" ? "병원 등록" : `${form.values.name} 수정`} sub="확인되지 않은 값은 '확인 중'으로 두세요 — 지어 넣지 않습니다" width={560}
+        <Drawer open onClose={() => setForm(null)} title={form.mode === "add" ? "병원 등록" : `${form.values.name} 수정`} sub="확인되지 않은 값은 '확인 중'으로 두세요. 지어 넣지 않습니다" width={560}
           footer={<div className="flex justify-end gap-2"><Btn ghost tone="muted" onClick={() => setForm(null)}>취소</Btn><Btn onClick={save} disabled={!form.values.name.trim() || !form.values.dept.trim()}>{form.mode === "add" ? "등록" : "변경 저장"}</Btn></div>}>
           <div className="grid gap-3 sm:grid-cols-2">
             {HOSPITAL_FIELDS.map(([k, label, req]) => (
@@ -248,7 +248,7 @@ export default function HospitalsMgmt() {
             <Field id="hp-f-partner" label="제휴 여부" value={form.values.partner} options={["제휴", "비제휴"]} onChange={(v) => setForm((f) => ({ ...f, values: { ...f.values, partner: v } }))} />
             {/* 보호자 예약 › 제휴 병원에 보이는 값 — 빠른 예약 표시 · 가용 슬롯 (2026-10-28 요청 2) */}
             <Field id="hp-f-fast" label="빠른 예약" value={form.values.fast} options={["가능", "아니오"]} onChange={(v) => setForm((f) => ({ ...f, values: { ...f.values, fast: v } }))} />
-            <Field id="hp-f-slots" label="가용 슬롯 (보호자 화면에 보임)" value={form.values.slots} onChange={(v) => setForm((f) => ({ ...f, values: { ...f.values, slots: v } }))} placeholder="예: 내일 오전 2 · 비우면 안 보임" />
+            <Field id="hp-f-slots" label="가용 슬롯 (보호자 화면에 보임)" value={form.values.slots} onChange={(v) => setForm((f) => ({ ...f, values: { ...f.values, slots: v } }))} placeholder="예: 내일 오전 2, 비우면 안 보임" />
             <Field id="hp-f-er" label="응급실 운영 여부" value={form.values.er} options={ER_OPTIONS} onChange={(v) => setForm((f) => ({ ...f, values: { ...f.values, er: v } }))} />
             <Field id="hp-f-bstatus" label="예약 상태" value={form.values.bookingStatus} options={BOOKING_OPTIONS} onChange={(v) => setForm((f) => ({ ...f, values: { ...f.values, bookingStatus: v } }))} />
             <Field id="hp-f-bnext" label="다음 예약" value={form.values.bookingNext} onChange={(v) => setForm((f) => ({ ...f, values: { ...f.values, bookingNext: v } }))} placeholder="예: 2026-10-02 10:30 내과" />
@@ -265,7 +265,7 @@ export default function HospitalsMgmt() {
         </Drawer>
       )}
 
-      <Confirm open={!!del} title="병원을 명부에서 삭제합니다" body={`${list.find((h) => h.id === del)?.name || ""} — 삭제 이력은 남지만 명부에서는 사라집니다. 고객 주 이용 병원 지정도 함께 해제됩니다.`} confirmLabel="삭제" tone="navy" onCancel={() => setDel(null)} onConfirm={remove} />
+      <Confirm open={!!del} title="병원을 명부에서 삭제합니다" body={`${list.find((h) => h.id === del)?.name || ""}: 삭제 이력은 남지만 명부에서는 사라집니다. 고객 주 이용 병원 지정도 함께 해제됩니다.`} confirmLabel="삭제" tone="navy" onCancel={() => setDel(null)} onConfirm={remove} />
     </div>
   );
 }

@@ -18,11 +18,11 @@ export const INITIAL_EVENTS = [
   {
     id: "ev1",
     kind: "hospital",
-    title: "순환기내과 진료 · 서울아산병원",
+    title: "순환기내과 진료, 서울아산병원",
     // 오늘 13:50 — 관제 배차 · 컨시어지 오늘 일정의 김순자 동행과 같은 건 (2026-10-02 QA "화면마다 다름")
     at: daysFromNow(0, 13, 50),
     source: "컨시어지 등록",
-    note: "박지현 · 서다인 선생님 동행 · 13:50 댁에서 출발 (차량)",
+    note: "박지현, 서다인 선생님 동행, 13:50 댁에서 출발 (차량)",
   },
   {
     id: "ev2",
@@ -30,7 +30,7 @@ export const INITIAL_EVENTS = [
     title: "K-CARE 안심방문 (월 1회)",
     at: daysFromNow(3, 14, 0),
     source: "관제 배정",
-    note: "박지현 · 서다인 2인 방문",
+    note: "박지현, 서다인 2인 방문",
   },
   // ev4 "아침 혈압약"(복약 알림)은 뺐다 (2026-09-04 시트 어르신 전체 2번) —
   // 약 복용은 일정 알람이 아니라 복용 시간에 뜨는 약 미션 팝업이 맡는다 (elder.jsx).
@@ -96,9 +96,9 @@ export const INITIAL_REQUESTS = [
 
 // 실시간 접수 티커 초기값 — 이후 이벤트는 전 화면 액션이 state.events로 push
 export const SEED_EVENTS = [
-  { kind: "리포트", text: "오태식 (77) 케어 리포트 검수 확정 · 가족 앱 전달", color: "#8FA9CC", minAgo: 8 },
-  { kind: "체크인", text: "박지현 · 오태식 (77) 동행 완료 처리", color: "#4ADE80", minAgo: 21 },
-  { kind: "배차", text: "AI 배정안 3건 준비 · 승인 대기", color: "#B08D57", minAgo: 34 },
+  { kind: "리포트", text: "오태식 (77) 케어 리포트 검수 확정, 가족 앱 전달", color: "#8FA9CC", minAgo: 8 },
+  { kind: "체크인", text: "박지현, 오태식 (77) 동행 완료 처리", color: "#4ADE80", minAgo: 21 },
+  { kind: "배차", text: "AI 배정안 3건 준비, 승인 대기", color: "#B08D57", minAgo: 34 },
   { kind: "보험", text: "실손 청구 접수 C-260726-118", color: "#8FA9CC", minAgo: 52 },
 ];
 

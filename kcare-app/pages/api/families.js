@@ -22,7 +22,7 @@ const MAX_FAMILIES = 300; // 한 센터 — 실수로 끝없이 만드는 것을
 const made = makeLimiter({ windowMs: 10 * 60 * 1000, max: 60 });
 const WHY = {
   first: "첫 가족은 지울 수 없습니다",
-  "has-members": "구성원이나 가입 신청(승인 대기 · 거절 포함)이 남아 있는 가족은 지울 수 없습니다 — 계정 · 권한에서 다른 가족으로 옮기거나 삭제한 뒤에 지워 주세요",
+  "has-members": "구성원이나 가입 신청(승인 대기, 거절 포함)이 남아 있는 가족은 지울 수 없습니다. 계정·권한에서 다른 가족으로 옮기거나 삭제한 뒤에 지워 주세요",
   "has-records": "기록이 있는 가족은 지울 수 없습니다",
 };
 
@@ -58,7 +58,7 @@ export default async function handler(req, res) {
       const row = await createFamily(center.id, { label: req.body?.label, by: user.id });
       const title = familyTitle({ label: row.label });
       await audit({ center_id: center.id, account_id: null, actor_id: user.id, action: "family-add", before: null, after: { household: row.id, label: row.label || null } });
-      await activityLine(center.household, user.id, user.role, "memberAdmin", `가족 추가 — ${title} (가족 가입 코드 발급)`);
+      await activityLine(center.household, user.id, user.role, "memberAdmin", `가족 추가: ${title} (가족 가입 코드 발급)`);
       return res.status(201).json({ family: { id: row.id, first: false, label: row.label || null, title, code: row.join_code, elders: [], guardians: [], members: 0, pending: 0, saved: false } });
     }
 
@@ -72,13 +72,13 @@ export default async function handler(req, res) {
       if (action === "rename") {
         const after = await renameFamily(id, label);
         await audit({ center_id: center.id, account_id: null, actor_id: user.id, action: "family-rename", before: { household: id, label: row.label || null }, after: { household: id, label: after?.label || null } });
-        await activityLine(center.household, user.id, user.role, "memberAdmin", `가족 이름 바꿈 — ${before} → ${familyTitle({ label: after?.label, first: centerOfHousehold(id)?.household === id })}`);
+        await activityLine(center.household, user.id, user.role, "memberAdmin", `가족 이름 바꿈: ${before} → ${familyTitle({ label: after?.label, first: centerOfHousehold(id)?.household === id })}`);
         return res.status(200).json({ id, label: after?.label || null });
       }
       if (action === "code") {
         const after = await rotateFamilyCode(id);
         await audit({ center_id: center.id, account_id: null, actor_id: user.id, action: "family-code", before: null, after: { household: id } });
-        await activityLine(center.household, user.id, user.role, "memberAdmin", `가족 가입 코드를 새로 만듦 — ${before} (옛 코드는 더 쓸 수 없음)`);
+        await activityLine(center.household, user.id, user.role, "memberAdmin", `가족 가입 코드를 새로 만듦: ${before} (옛 코드는 더 쓸 수 없음)`);
         return res.status(200).json({ id, code: after?.join_code || null });
       }
       // delete — 되돌릴 수 없어 센터 관리자만. 구성원 · 기록이 없는 가족만
@@ -87,7 +87,7 @@ export default async function handler(req, res) {
       if (!r.ok) return res.status(409).json({ error: r.why, message: WHY[r.why] || "지울 수 없습니다" });
       forgetFamilyAccess();
       await audit({ center_id: center.id, account_id: null, actor_id: user.id, action: "family-delete", before: { household: id, label: row.label || null }, after: null });
-      await activityLine(center.household, user.id, user.role, "memberAdmin", `빈 가족 지움 — ${before}`);
+      await activityLine(center.household, user.id, user.role, "memberAdmin", `빈 가족 지움: ${before}`);
       return res.status(200).json({ deleted: id });
     }
 

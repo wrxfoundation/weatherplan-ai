@@ -51,7 +51,7 @@ export default function OutingPage() {
   const rows = [
     { k: "미세먼지", v: dust, minus: true },
     { k: "자외선", v: uv, minus: true },
-    { k: "기온", v: `${ELDER_NOW.tempLabel} · ${ELDER_NOW.feelsLabel.split("·")[0].trim()}`, minus: true },
+    { k: "기온", v: `${ELDER_NOW.tempLabel}, ${ELDER_NOW.feelsLabel.split(/[·,]/)[0].trim()}`, minus: true },
     ...(live
       ? []
       : [
@@ -71,12 +71,12 @@ export default function OutingPage() {
   return (
     <>
       <Head>
-        <title>외출 컨디션 — K-CARE</title>
+        <title>외출 컨디션 | K-CARE</title>
       </Head>
       <FamilyLayout
         back="/family"
         backLabel="홈으로 돌아가기"
-        sub={live ? "오늘 · 예시 날씨" : `오늘 · ${OUTING.legs[0].place.replace(/\s*자택$/, "")}`}
+        sub={live ? "오늘, 예시 날씨" : `오늘, ${OUTING.legs[0].place.replace(/\s*자택$/, "")}`}
         title="외출 컨디션"
       >
         <div className="ds-hero ds-r items-center" style={{ "--d": "40ms", background: BROWN.bg }}>
@@ -103,7 +103,7 @@ export default function OutingPage() {
             )}
           </div>
           <p className="text-center text-[13px] font-bold leading-[1.6]" style={{ color: BROWN.fg }}>
-            {OUTING.legs.map((l) => `${l.tag} ${l.place} ${l.score}`).join(" · ")} — 낮은 쪽 점수예요
+            {OUTING.legs.map((l) => `${l.tag} ${l.place} ${l.score}`).join(", ")}: 낮은 쪽 점수예요
           </p>
         </div>
 
@@ -160,7 +160,7 @@ export default function OutingPage() {
                   {h}
                   <span className="sr-only">
                     시 {HOUR_LABEL[lv]}
-                    {h === hospHour ? " · 병원 가는 시간" : ""}
+                    {h === hospHour ? ", 병원 가는 시간" : ""}
                   </span>
                 </span>
               </li>
@@ -178,7 +178,7 @@ export default function OutingPage() {
 
         <div className="ds-gcard ds-r" style={{ "--d": "160ms", background: TONE.blue.bg }}>
           <h2 className="ds-lab m-0" style={{ color: TONE.blue.fg }}>
-            챙길 것 · {subj} 화면에도 보여요
+            챙길 것, {subj} 화면에도 보여요
           </h2>
           <EvenGrid labels={OUTING.kit}>
             {OUTING.kit.map((x) => (
@@ -193,7 +193,7 @@ export default function OutingPage() {
         </div>
 
         <div className="ds-src ds-r text-right" style={{ "--d": "180ms" }}>
-          날씨 · 케이웨더 · 예시{live ? "" : ` · 몸 신호 · ${FIT3_INFO.device}`}
+          날씨, 케이웨더, 예시{live ? "" : `, 몸 신호, ${FIT3_INFO.device}`}
         </div>
       </FamilyLayout>
     </>

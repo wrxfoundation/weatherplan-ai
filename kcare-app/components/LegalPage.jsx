@@ -96,7 +96,7 @@ export default function LegalPage({ id, doc }) {
   return (
     <>
       <Head>
-        <title>{`${policy.title} — K-CARE`}</title>
+        <title>{`${policy.title} | K-CARE`}</title>
         <meta name="description" content={policy.lead} />
         <link rel="canonical" href={`${SITE.origin}${policy.path}`} />
       </Head>

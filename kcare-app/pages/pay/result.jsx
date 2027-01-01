@@ -63,7 +63,7 @@ export default function PayResult() {
         dispatch({ type: "setBilling", payload: { ...data.billing, at: Date.now() } });
         dispatch({
           type: "pushEvent",
-          payload: { kind: "결제", text: `월 구독 자동결제 카드 등록 — ${fmtCard(data.billing)}`, color: "#8FE3C0" },
+          payload: { kind: "결제", text: `월 구독 자동결제 카드 등록: ${fmtCard(data.billing)}`, color: "#8FE3C0" },
         });
         return;
       }
@@ -124,14 +124,14 @@ export default function PayResult() {
         setPhase("waiting");
         dispatch({
           type: "pushEvent",
-          payload: { kind: "결제", text: `${meta.label} ${fmtWon(payment.amount)} 입금 대기 (가상계좌) — 입금 확인 전`, color: "#F2C14E" },
+          payload: { kind: "결제", text: `${meta.label} ${fmtWon(payment.amount)} 입금 대기 (가상계좌), 입금 확인 전`, color: "#F2C14E" },
         });
         return;
       }
       setPhase("done");
       dispatch({
         type: "pushEvent",
-        payload: { kind: "결제", text: `${meta.label} ${fmtWon(payment.amount)} 결제 완료 — ${payment.method || "카드"}`, color: "#8FE3C0" },
+        payload: { kind: "결제", text: `${meta.label} ${fmtWon(payment.amount)} 결제 완료: ${payment.method || "카드"}`, color: "#8FE3C0" },
       });
       // 결제가 끝나야 다음 단계가 선다 — 해주세요는 담당 컨시어지 승인 대기로(이미 승인 · 수락된 것은 확정), 스토어는 주문·배송 요청으로.
       // 낸 금액을 같이 넘긴다 — 요청 요금과 다르면 확정하지 않고 환불 대기로 (state.js requestPaid)
@@ -172,7 +172,7 @@ export default function PayResult() {
   return (
     <>
       <Head>
-        <title>결제 결과 — K-CARE</title>
+        <title>결제 결과 | K-CARE</title>
       </Head>
       <div className="min-h-screen bg-nav">
         <main className="mx-auto flex min-h-screen w-full max-w-[430px] flex-col bg-paper px-4 pb-10 pt-8">
@@ -197,16 +197,16 @@ export default function PayResult() {
               {phase === "unknown" && "결제 결과를 확인하지 못했습니다"}
             </h1>
             <p className="mt-1.5 text-[13.5px] leading-[1.7] text-muted">
-              {phase === "working" && "승인 요청 중입니다 — 창을 닫지 말아 주세요."}
+              {phase === "working" && "승인 요청 중입니다. 창을 닫지 말아 주세요."}
               {phase === "done" && !b && kind === "request" &&
-                (next.next === "confirmed" ? "결제했어요. 일정이 확정됐어요." : `결제하고 요청했어요. ${AFTER_PAY_TEXT[next.next]} — 확정되지 않으면 전액 환불돼요.`)}
+                (next.next === "confirmed" ? "결제했어요. 일정이 확정됐어요." : `결제하고 요청했어요. ${AFTER_PAY_TEXT[next.next]}: 확정되지 않으면 전액 환불돼요.`)}
               {phase === "done" && !b && kind === "extra" && "추가 이용 금액을 결제했어요. 담당 컨시어지와 관제에 바로 전해졌어요."}
               {phase === "done" && !b && kind !== "request" && kind !== "extra" && "영수증은 아래에서 확인하실 수 있습니다."}
               {phase === "done" && b && "카드 등록을 확인했습니다. 이 앱은 아직 매월 자동 청구를 하지 않습니다."}
               {phase === "waiting" && "가상계좌 입금은 앱에서 아직 자동으로 확인되지 않습니다. 입금하신 뒤 관제센터에 알려 주시면 확인 후 진행합니다."}
-              {phase === "already" && "같은 결제를 다시 청구하지 않았습니다. 앱 결제 내역에 보이지 않으면 관제센터에 알려 주세요 — 결제된 금액을 확인해 처리합니다."}
+              {phase === "already" && "같은 결제를 다시 청구하지 않았습니다. 앱 결제 내역에 보이지 않으면 관제센터에 알려 주세요. 결제된 금액을 확인해 처리합니다."}
               {phase === "failed" && "금액은 청구되지 않았습니다. 다시 시도하시거나 다른 결제수단을 선택해 주세요."}
-              {phase === "unknown" && "연결이 끊겨 결제가 끝났는지 확인하지 못했어요. 다시 결제하기 전에 '다시 확인'을 눌러 주세요 — 이미 결제됐으면 그대로 기록하고, 같은 결제를 두 번 청구하지 않습니다."}
+              {phase === "unknown" && "연결이 끊겨 결제가 끝났는지 확인하지 못했어요. 다시 결제하기 전에 '다시 확인'을 눌러 주세요. 이미 결제됐으면 그대로 기록하고, 같은 결제를 두 번 청구하지 않습니다."}
             </p>
           </div>
 
@@ -266,7 +266,7 @@ export default function PayResult() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="text-[15px] font-bold text-navy">{fmtCard(b)}</div>
-                  <div className="mt-0.5 text-[12px] text-muted">{b.method || "카드"} · 자동결제</div>
+                  <div className="mt-0.5 text-[12px] text-muted">{b.method || "카드"}, 자동결제</div>
                 </div>
               </div>
               <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11.5px] leading-[1.7] text-muted">

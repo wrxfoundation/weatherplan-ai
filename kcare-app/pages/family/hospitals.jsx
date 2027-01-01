@@ -43,7 +43,7 @@ function MyHospitalRow({ h, onSave, onRemove }) {
         </label>
         <input id={`mh-name-${k}`} value={f.name} onChange={(e) => setF((x) => ({ ...x, name: e.target.value }))} className={inputCls} />
         <label htmlFor={`mh-dept-${k}`} className="text-[14px] font-extrabold" style={{ color: "#3A3F50" }}>
-          진료과 · 담당의 (선택)
+          진료과·담당의 (선택)
         </label>
         <input id={`mh-dept-${k}`} value={f.dept} onChange={(e) => setF((x) => ({ ...x, dept: e.target.value }))} className={inputCls} />
         <label htmlFor={`mh-note-${k}`} className="text-[14px] font-extrabold" style={{ color: "#3A3F50" }}>
@@ -73,8 +73,8 @@ function MyHospitalRow({ h, onSave, onRemove }) {
         <span className="min-w-0 flex-1">
           <b className="block text-[16px] font-extrabold">{h.name}</b>
           <span className="block text-[13px] leading-[1.6]" style={{ color: "#5E6270" }}>
-            {[h.dept, h.note].filter(Boolean).join(" · ") || "진료과 미입력"}
-            {h.editedAt ? " · 고침" : ""}
+            {[h.dept, h.note].filter(Boolean).join(", ") || "진료과 미입력"}
+            {h.editedAt ? ", 고침" : ""}
           </span>
         </span>
         {mode === "view" && (
@@ -92,7 +92,7 @@ function MyHospitalRow({ h, onSave, onRemove }) {
         <div className="rounded-[14px] bg-white p-3">
           <p className="text-[15px] font-extrabold">이 병원을 목록에서 지울까요?</p>
           <p className="mt-0.5 text-[13px] leading-[1.6]" style={{ color: "#5E6270" }}>
-            이미 잡힌 일정 · 해주세요 요청은 그대로 남습니다.
+            이미 잡힌 일정·해주세요 요청은 그대로 남습니다.
           </p>
           <div className="mt-2 grid grid-cols-2 gap-2">
             <button type="button" onClick={() => setMode("view")} className={smallBtn} style={{ background: "#F3F1EC", color: "#1B2340", boxShadow: "0 3px 0 #E3DED3" }}>
@@ -118,7 +118,7 @@ export default function HospitalsPage() {
   const requested = Object.fromEntries(
     partners.filter((h) =>
       (state.requests || []).some(
-        (r) => r.type === "병원 예약 확인해 주세요" && !CLOSED.includes(r.status) && (r.hospital === h.name || String(r.detail || "").startsWith(`${h.dept} · ${h.name} `))
+        (r) => r.type === "병원 예약 확인해 주세요" && !CLOSED.includes(r.status) && (r.hospital === h.name || [`${h.dept}, ${h.name} `, `${h.dept}, ${h.name} `].some((x) => String(r.detail || "").startsWith(x)))
       )
     ).map((h) => [h.name, true])
   );
@@ -140,7 +140,7 @@ export default function HospitalsPage() {
         id: `rq-${Date.now()}`,
         dir: "fromGuardian",
         type: "병원 예약 확인해 주세요",
-        detail: `${h.dept} · ${h.name} 동행 예약을 요청합니다.`,
+        detail: `${h.dept}, ${h.name} 동행 예약을 요청합니다.`,
         hospital: h.name,
         amount: null,
         preferredDate: null,
@@ -167,27 +167,27 @@ export default function HospitalsPage() {
     });
     dispatch({
       type: "pushEvent",
-      payload: { kind: "병원", text: `기존 이용 병원 등록 — ${name}`, color: "#8FA9CC" },
+      payload: { kind: "병원", text: `기존 이용 병원 등록: ${name}`, color: "#8FA9CC" },
     });
     setForm({ name: "", dept: "", note: "" });
-    setSaved("등록했습니다 — 다음 방문 때 컨시어지가 진료 일정을 함께 확인합니다");
+    setSaved("등록했습니다. 다음 방문 때 컨시어지가 진료 일정을 함께 확인합니다");
   };
   const editHospital = (h, f) => {
     const patch = { name: f.name.trim(), dept: f.dept.trim(), note: f.note.trim() };
     dispatch({ type: "editMyHospital", key: hospitalKey(h), patch });
-    dispatch({ type: "pushEvent", payload: { kind: "병원", text: `다니시던 병원 수정 — ${patch.name}`, color: "#8FA9CC" } });
+    dispatch({ type: "pushEvent", payload: { kind: "병원", text: `다니시던 병원 수정: ${patch.name}`, color: "#8FA9CC" } });
     setSaved(`'${patch.name}' 정보를 고쳤습니다`);
   };
   const removeHospital = (h) => {
     dispatch({ type: "removeMyHospital", key: hospitalKey(h), name: h.name });
-    dispatch({ type: "pushEvent", payload: { kind: "병원", text: `다니시던 병원 삭제 — ${h.name}`, color: "#8FA9CC" } });
+    dispatch({ type: "pushEvent", payload: { kind: "병원", text: `다니시던 병원 삭제: ${h.name}`, color: "#8FA9CC" } });
     setSaved(`'${h.name}'을(를) 목록에서 지웠습니다`);
   };
 
   return (
     <>
       <Head>
-        <title>제휴병원 예약 및 상담 — K-CARE</title>
+        <title>제휴병원 예약 및 상담 | K-CARE</title>
       </Head>
       <FamilyLayout back="/family/calendar" backLabel="예약으로 돌아가기" sub="예약" title="제휴 병원">
         <p className="ds-r px-1 text-[15px] leading-[1.7]" style={{ color: "#5E6270" }}>
@@ -225,9 +225,9 @@ export default function HospitalsPage() {
           </div>
           <div className="flex flex-col gap-1.5">
             <label htmlFor="myhos-dept" className="text-[14px] font-extrabold" style={{ color: "#3A3F50" }}>
-              진료과 · 담당의 (선택)
+              진료과·담당의 (선택)
             </label>
-            <input id="myhos-dept" value={form.dept} onChange={(e) => setForm((f) => ({ ...f, dept: e.target.value }))} placeholder="예: 내과 · 김정호 원장" className={inputCls} />
+            <input id="myhos-dept" value={form.dept} onChange={(e) => setForm((f) => ({ ...f, dept: e.target.value }))} placeholder="예: 내과·김정호 원장" className={inputCls} />
           </div>
           <div className="flex flex-col gap-1.5">
             <label htmlFor="myhos-note" className="text-[14px] font-extrabold" style={{ color: "#3A3F50" }}>
@@ -289,7 +289,7 @@ export default function HospitalsPage() {
                 style={requested[h.name] ? { background: "#FFFFFF", color: TONE.green.fg, boxShadow: "none" } : { background: TONE.green.solid, color: "#FFFFFF", boxShadow: `0 4px 0 ${TONE.green.solidSh}` }}
               >
                 {requested[h.name] && <Line name="check" size={20} />}
-                {requested[h.name] ? "요청됨 · 해주세요에서 확인" : "예약 · 상담 요청"}
+                {requested[h.name] ? "요청됨, 해주세요에서 확인" : "예약·상담 요청"}
               </button>
             </div>
           );

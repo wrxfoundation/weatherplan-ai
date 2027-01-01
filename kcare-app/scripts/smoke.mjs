@@ -83,7 +83,7 @@ const IGNORE_ERR = /favicon|fonts\.googleapis|fonts\.gstatic|ERR_CONNECTION_RESE
 const STEPS = {
   "/concierge": [
     { label: "고객 상세", clicks: [["button", "고객"], ["button", /^김순자 \(/]] },
-    { label: "방문 리포트 · 자택", clicks: [["button", "방문 · 리포트"]] },
+    { label: "방문 리포트 · 자택", clicks: [["button", "방문·리포트"]] },
     { label: "방문 리포트 · 미팅", clicks: [["button", "미팅"]] },
     { label: "발행 전 미리보기", clicks: [["button", "미리보기"]] },
     { label: "미리보기 · 관제", clicks: [["button", "관제"]] },

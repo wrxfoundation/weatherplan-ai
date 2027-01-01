@@ -9,8 +9,8 @@ import { SaveBar, useSave } from "./StaffEdit";
 import { CONSENT_ITEMS, GUARDIAN_ROLES_EDIT, WHERE, tzText } from "../../../lib/ops-records";
 
 const blank = (v) => (v && v !== "—" && !/미입력|등록 필요/.test(String(v)) ? String(v) : "");
-const consentText = (c) => CONSENT_ITEMS.map(([k, l]) => `${l} ${c[k] ? "받음" : "안 받음"}`).join(" · ");
-const placeText = (x) => `${x.where} · ${x.city || "도시 미입력"}${x.where === "해외" ? ` · ${tzText(x.tz === "" ? null : Number(x.tz))}` : ""}`;
+const consentText = (c) => CONSENT_ITEMS.map(([k, l]) => `${l} ${c[k] ? "받음" : "안 받음"}`).join(", ");
+const placeText = (x) => `${x.where}, ${x.city || "도시 미입력"}${x.where === "해외" ? `, ${tzText(x.tz === "" ? null : Number(x.tz))}` : ""}`;
 
 function Switch({ id, label, hint, on, onChange }) {
   return (
@@ -58,7 +58,7 @@ export function GuardianInfoForm({ g, onSave, onCancel }) {
       t.tel && (!/^[0-9+\-() ]+$/.test(t.tel) || digits < 8)
         ? "휴대전화 번호를 확인해 주세요 (숫자 8자리 이상)."
         : t.where === "해외" && (t.tz === "" || !Number.isFinite(tzN) || Math.abs(tzN) > 24)
-          ? "해외 거주면 시차를 적어 주세요 — KST 기준 시간 (예: LA −16, 시드니 1)."
+          ? "해외 거주면 시차를 적어 주세요. KST 기준 시간 (예: LA −16, 시드니 1)."
           : "";
     const fields = [
       ["휴대전화", init.tel, t.tel],
@@ -87,22 +87,22 @@ export function GuardianInfoForm({ g, onSave, onCancel }) {
 
   return (
     <div className="space-y-3">
-      <p className="text-[11px] text-muted">앱 계정 · 연결 어르신(가입 · 초대로만) · 보호자 요청사항(기록)은 고치지 않습니다.</p>
+      <p className="text-[11px] text-muted">앱 계정, 연결 어르신(가입·초대로만), 보호자 요청사항(기록)은 고치지 않습니다.</p>
       <div className="grid gap-3 sm:grid-cols-2">
         <Field id="gi-tel" label="휴대전화" type="tel" value={f.tel} onChange={set("tel")} placeholder="010-0000-0000" />
-        <Field id="gi-hours" label="연락 가능시간" value={f.hours} onChange={set("hours")} placeholder="예) 08:00–22:00 · 현지 09:00–21:00" />
+        <Field id="gi-hours" label="연락 가능시간" value={f.hours} onChange={set("hours")} placeholder="예) 08:00–22:00, 현지 09:00–21:00" />
       </div>
       <div className="grid gap-3 sm:grid-cols-3">
         <Field id="gi-where" label="거주" value={f.where} onChange={set("where")} options={WHERE} />
-        <Field id="gi-city" label="도시 · 지역" value={f.city} onChange={set("city")} placeholder={f.where === "해외" ? "예) LA · 시드니" : "예) 서울 강남구"} />
+        <Field id="gi-city" label="도시·지역" value={f.city} onChange={set("city")} placeholder={f.where === "해외" ? "예) LA·시드니" : "예) 서울 강남구"} />
         {f.where === "해외" ? (
-          <Field id="gi-tz" label="시차 (KST 기준 · 시간)" type="number" value={f.tz} onChange={set("tz")} placeholder="예) -16" hint={f.tz !== "" && Number.isFinite(Number(f.tz)) ? tzText(Number(f.tz)) : "현지시간 계산에 씁니다"} />
+          <Field id="gi-tz" label="시차 (KST 기준, 시간)" type="number" value={f.tz} onChange={set("tz")} placeholder="예) -16" hint={f.tz !== "" && Number.isFinite(Number(f.tz)) ? tzText(Number(f.tz)) : "현지시간 계산에 씁니다"} />
         ) : (
-          <div className="self-end pb-2 text-[11px] text-muted">국내 — 시차 없음</div>
+          <div className="self-end pb-2 text-[11px] text-muted">국내: 시차 없음</div>
         )}
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
-        <Field id="gi-order" label="연락 우선순위" value={f.sosOrder} onChange={set("sosOrder")} options={["1", "2", "3", "4", "5"]} hint="SOS · 긴급 연락 때 몇 번째로 거는지" />
+        <Field id="gi-order" label="연락 우선순위" value={f.sosOrder} onChange={set("sosOrder")} options={["1", "2", "3", "4", "5"]} hint="SOS·긴급 연락 때 몇 번째로 거는지" />
         {locked ? (
           <div>
             <KV k="역할" v="주 보호자 (잠금)" />
@@ -122,7 +122,7 @@ export function GuardianInfoForm({ g, onSave, onCancel }) {
         </div>
         {consentMoved && (
           <div className="mt-2">
-            <Note tone="warn">수신동의 · 야간 연락은 보호자 본인의 동의 항목입니다 — 사유에 보호자 요청(전화 · 날짜) 등을 꼭 적어 주세요. 바꾼 사실은 저장할 때 보호자 앱에 알림으로 갑니다.</Note>
+            <Note tone="warn">수신동의, 야간 연락은 보호자 본인의 동의 항목입니다. 사유에 보호자 요청(전화, 날짜) 등을 꼭 적어 주세요. 바꾼 사실은 저장할 때 보호자 앱에 알림으로 갑니다.</Note>
           </div>
         )}
       </div>

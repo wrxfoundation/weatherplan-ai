@@ -98,7 +98,7 @@ export default function WelfareList({
                     )}
                   </div>
                   <div className="mt-0.5 text-[12px] leading-[1.55] text-muted">
-                    {regionLabel(p)} · {p.cat} · {p.summary}
+                    {regionLabel(p)}, {p.cat}, {p.summary}
                   </div>
                   <div className="mt-0.5 text-[12px] font-bold text-gold">{p.value}</div>
                 </div>
@@ -118,22 +118,22 @@ export default function WelfareList({
                 <div className="border-t border-navy/[.07] px-3 pb-3 pt-2.5 text-[12px] leading-[1.6]">
                   <div className="space-y-1">
                     <div><span className="font-bold text-gold">요건 </span><span className="text-ink">{p.req}</span></div>
-                    <div><span className="font-bold text-gold">신청 </span><span className="text-ink">{p.apply} · {p.org} · {p.contact}</span></div>
-                    <div><span className="font-bold text-gold">판정 </span><span className="text-ink">{m.basis} · 확인할 것: {m.checks}</span></div>
+                    <div><span className="font-bold text-gold">신청 </span><span className="text-ink">{p.apply}, {p.org}, {p.contact}</span></div>
+                    <div><span className="font-bold text-gold">판정 </span><span className="text-ink">{m.basis}, 확인할 것: {m.checks}</span></div>
                     {m.missing.length > 0 && (
                       <div>
                         <span className="font-bold text-amber">미확인 </span>
-                        <span className="text-ink">{m.missing.map((k) => FIELD_LABEL[k] || k).join(" · ")}</span>
+                        <span className="text-ink">{m.missing.map((k) => FIELD_LABEL[k] || k).join(", ")}</span>
                       </div>
                     )}
                     {m.failed.length > 0 && (
                       <div>
                         <span className="font-bold text-muted">불일치 </span>
-                        <span className="text-muted">{m.failed.map((k) => FIELD_LABEL[k] || k).join(" · ")}</span>
+                        <span className="text-muted">{m.failed.map((k) => FIELD_LABEL[k] || k).join(", ")}</span>
                       </div>
                     )}
                     <div className="text-muted">
-                      무료 {p.free === "Y" ? "예" : "조건부"} · 검증 {p.confidence} ({WELFARE_COMMON.verifiedAt}) ·{" "}
+                      무료 {p.free === "Y" ? "예" : "조건부"}, 검증 {p.confidence} ({WELFARE_COMMON.verifiedAt}),{" "}
                       {/* .tap — 글자 크기는 두고 누르는 높이만 확보 (QA 실측 33px → 모바일 44px) */}
                       <a href={sourceUrl(p)} target="_blank" rel="noreferrer" className="tap underline underline-offset-2">
                         공식 출처
@@ -181,7 +181,7 @@ export default function WelfareList({
           onClick={() => setShown((n) => n + pageSize)}
           className="btn-press mt-2 w-full rounded-xl border border-navy/15 py-2.5 text-[13px] font-bold text-navy"
         >
-          더 보기 · 남은 {rows.length - shown}건
+          더 보기, 남은 {rows.length - shown}건
         </button>
       )}
       <p className="mt-2.5 text-[11px] leading-[1.6] text-muted">{WELFARE_COMMON.disclaimer}</p>

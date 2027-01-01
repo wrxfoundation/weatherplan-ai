@@ -52,7 +52,7 @@ export default function MobileSectionNav({ groups, current, onSelect, badges = {
             return (
               <div key={group} className="mb-1 last:mb-0">
                 {!single && (
-                  <div className="px-3 pb-1 pt-2 text-[10px] font-bold tracking-[.14em] text-muted">{group}</div>
+                  <div className="px-3 pb-1 pt-2 text-[10px] font-bold text-muted">{group}</div>
                 )}
                 {vis.map(([k, label, icon]) => (
                   <button

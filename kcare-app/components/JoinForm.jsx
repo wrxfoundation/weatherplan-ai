@@ -23,31 +23,31 @@ const TEL = { label: "고객센터 02-2135-7751", href: "tel:0221357751" };
 const ROLE_DESC = {
   guardian: "부모님의 가족",
   elder: "서비스 받는 분",
-  concierge: "방문 · 동행 · 해주세요 현장 담당",
-  sales: "가입 상담 · 추천 코드",
-  ops: "관제 센터 — SOS · 요청 · 회원 관리",
+  concierge: "방문, 동행, 해주세요 현장 담당",
+  sales: "가입 상담, 추천 코드",
+  ops: "관제 센터: SOS·요청·회원 관리",
 };
 // 영역 · 역할마다 덧붙이는 칸 (profile)
 const EXTRA = {
-  guardian: [["rel", "어르신과의 관계", "예: 아들 · 딸 · 배우자"]],
+  guardian: [["rel", "어르신과의 관계", "예: 아들, 딸, 배우자"]],
   elder: [],
-  concierge: [["region", "활동 지역", "예: 강남 · 서초"]],
-  sales: [["org", "소속 · 지점", "예: 강남 지점"]],
-  ops: [["org", "소속 · 직책", "예: 관제 1센터 · 관제사"]],
+  concierge: [["region", "활동 지역", "예: 강남·서초"]],
+  sales: [["org", "소속, 지점", "예: 강남 지점"]],
+  ops: [["org", "소속, 직책", "예: 관제 1센터, 관제사"]],
 };
 const INVITE_ERR = {
-  "bad-invite": "초대 링크가 맞지 않습니다 — 링크를 다시 받아 주세요.",
-  "invite-expired": "초대 링크의 기간(7일)이 지났습니다 — 새 링크를 받아 주세요.",
-  "invite-used-up": "이 초대 링크로 가입할 수 있는 인원(5명)이 다 찼습니다 — 새 링크를 받아 주세요.",
-  "invite-revoked": "이 초대 링크는 더 쓸 수 없습니다 — 보내 준 분께 새 링크를 받아 주세요.",
+  "bad-invite": "초대 링크가 맞지 않습니다. 링크를 다시 받아 주세요.",
+  "invite-expired": "초대 링크의 기간(7일)이 지났습니다. 새 링크를 받아 주세요.",
+  "invite-used-up": "이 초대 링크로 가입할 수 있는 인원(5명)이 다 찼습니다. 새 링크를 받아 주세요.",
+  "invite-revoked": "이 초대 링크는 더 쓸 수 없습니다. 보내 준 분께 새 링크를 받아 주세요.",
 };
 // 이용자 입구 — 서버 설정 이름(파일 · 환경변수) 대신 고객센터로 안내한다
 const CLOSED = `지금은 가입 신청을 받을 수 없습니다. ${TEL.label}로 문의해 주세요.`;
 const SERVER_ERR_USER = { "member-not-configured": CLOSED, "schema-missing": CLOSED, "pending-full": `지금은 가입 신청이 많아 잠시 받을 수 없습니다. ${TEL.label}로 문의해 주세요.` };
 const SERVER_ERR = {
   ...INVITE_ERR,
-  "member-not-configured": "회원 가입은 서버 저장 연결 뒤에 켜집니다 (DEPLOY.md).",
-  "schema-missing": "서버 표가 아직 준비되지 않았습니다 — 관리자가 supabase/schema.sql 을 다시 실행해야 합니다.",
+  "member-not-configured": "지금은 회원 가입을 할 수 없습니다. 서버 연결이 끝나면 켜집니다.",
+  "schema-missing": "서버 표가 아직 준비되지 않았습니다. 관리자가 supabase/schema.sql 을 다시 실행해야 합니다.",
   "too-many": "잠시 뒤 다시 시도해 주세요.",
   "pending-full": "이 센터에 승인을 기다리는 가입이 많습니다. 센터 관제가 정리한 뒤 다시 신청해 주세요.",
 };
@@ -77,7 +77,7 @@ const FIELD_ORDER = [["code", "code"], ["role", "join-role-first"], ["name", "j-
 // 다른 종류의 가입 코드를 적었을 때 (2026-11-12 — 가족마다 가입 코드가 따로다 · pages/api/join.js)
 const WRONG_CODE = {
   user: (giver) => `직원 가입용 코드입니다. ${giver}에게 가족 가입 코드를 받아 적어 주세요`,
-  staff: "가족 가입 코드입니다. 컨시어지 · 파트너 · 관제는 센터 가입 코드로 가입합니다",
+  staff: "가족 가입 코드입니다. 컨시어지·파트너·관제는 센터 가입 코드로 가입합니다",
 };
 
 export default function JoinForm({ area, onSent }) {
@@ -205,8 +205,8 @@ export default function JoinForm({ area, onSent }) {
     return (
       <div role="status">
         <p className="text-[14px] leading-[1.75] text-ink">
-          {big ? "" : `${done.center.name} · `}
-          {JOIN_ROLE_LABEL[role]} · 아이디 <b className="font-num">{myId}</b>
+          {big ? "" : `${done.center.name}, `}
+          {JOIN_ROLE_LABEL[role]}, 아이디 <b className="font-num">{myId}</b>
           {!pending && (
             <>
               <br />
@@ -216,7 +216,7 @@ export default function JoinForm({ area, onSent }) {
         </p>
         {pending && (
           <>
-            <Link href={`${a.login}?id=${encodeURIComponent(myId)}`} className="btn-press btn-dark mt-4 block w-full rounded-xl bg-navy py-3.5 text-center text-[15px] font-bold text-white">
+            <Link href={`${a.login}?id=${encodeURIComponent(myId)}`} className="btn-press mt-4 block w-full rounded-xl bg-navy py-3.5 text-center text-[15px] font-bold text-white">
               로그인 화면으로
             </Link>
             <Link href="/" className="btn-press mt-3 flex w-full items-center justify-center rounded-xl border border-navy/[.16] py-3 text-[14.5px] font-bold text-navy">
@@ -329,9 +329,9 @@ export default function JoinForm({ area, onSent }) {
           {invite.state === "checking" && "초대 링크를 확인하고 있습니다…"}
           {invite.state === "ok" && (
             <>
-              <b className="text-navy">{invite.from || "가족"} 님</b>({invite.fromRole === "guardian" ? "보호자" : "어르신"})이 보낸 초대입니다 —{" "}
+              <b className="text-navy">{invite.from || "가족"} 님</b>({invite.fromRole === "guardian" ? "보호자" : "어르신"})이 보낸 초대입니다.{" "}
               <b>보호자</b>로 가입 신청합니다. 가입 코드는 적지 않아도 됩니다.
-              {invite.exp ? <span className="mt-0.5 block text-[12.5px] text-muted">링크는 {new Date(invite.exp).toLocaleDateString("ko-KR", { month: "long", day: "numeric" })}까지{invite.left != null ? ` · ${invite.left}명 더 가입할 수 있습니다` : ""}</span> : null}
+              {invite.exp ? <span className="mt-0.5 block text-[12.5px] text-muted">링크는 {new Date(invite.exp).toLocaleDateString("ko-KR", { month: "long", day: "numeric" })}까지{invite.left != null ? `, ${invite.left}명 더 가입할 수 있습니다` : ""}</span> : null}
             </>
           )}
           {invite.state === "error" && (
@@ -512,7 +512,7 @@ export default function JoinForm({ area, onSent }) {
         </p>
       )}
 
-      <button type="submit" disabled={busy} className="btn-press btn-dark mt-4 w-full rounded-xl bg-navy py-3.5 text-[15px] font-bold text-white disabled:opacity-50">
+      <button type="submit" disabled={busy} className="btn-press mt-4 w-full rounded-xl bg-navy py-3.5 text-[15px] font-bold text-white disabled:opacity-50">
         {busy ? "가입 중…" : a.approval ? "가입 신청" : "가입하고 시작하기"}
       </button>
       {a.approval && <p className="mt-2.5 text-center text-[13px] leading-[1.6] text-muted">확인이 끝나면 로그인하실 수 있습니다.</p>}

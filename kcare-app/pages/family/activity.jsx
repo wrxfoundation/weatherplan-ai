@@ -53,9 +53,9 @@ export default function ActivityPage() {
   return (
     <>
       <Head>
-        <title>활동 — K-CARE</title>
+        <title>활동 | K-CARE</title>
       </Head>
-      <FamilyLayout back="/family" backLabel="홈으로 돌아가기" sub={live ? subj : `${subj} · ${FIT3_INFO.device}`} title="활동">
+      <FamilyLayout back="/family" backLabel="홈으로 돌아가기" sub={live ? subj : `${subj}, ${FIT3_INFO.device}`} title="활동">
         {live ? (
           band.elders.length ? <LiveActivity elders={band.elders} /> : !band.loading && <NoWatch what="걸음" tone="green" ready={band.ready} failed={band.failed} />
         ) : (
@@ -92,7 +92,7 @@ export default function ActivityPage() {
             <div className="ds-gcard ds-r" style={{ "--d": "80ms", background: TONE.green.bg }}>
               <div className="flex items-center justify-between gap-2">
                 <span className="ds-lab" style={{ color: TONE.green.fg }}>
-                  {per === 7 ? `최근 7일 · 평균 ${weekAvg.toLocaleString("ko-KR")}걸음` : `30일 · 평균 ${avg(month).toLocaleString("ko-KR")}걸음`}
+                  {per === 7 ? `최근 7일, 평균 ${weekAvg.toLocaleString("ko-KR")}걸음` : `30일, 평균 ${avg(month).toLocaleString("ko-KR")}걸음`}
                 </span>
                 <Tog value={per} onChange={setPer} label="기간" options={[{ v: 7, label: "7일" }, { v: 30, label: "30일" }]} />
               </div>
@@ -119,14 +119,14 @@ export default function ActivityPage() {
               )}
               <div className="ds-src">
                 {per === 7
-                  ? `${week[0].md} – ${week[6].md} · 진한 막대 평균 이상`
-                  : `진한 막대 ${LAST_WEEK_STEPS.toLocaleString("ko-KR")}걸음 이상 · 오늘은 지금까지`}
+                  ? `${week[0].md} – ${week[6].md}, 진한 막대 평균 이상`
+                  : `진한 막대 ${LAST_WEEK_STEPS.toLocaleString("ko-KR")}걸음 이상, 오늘은 지금까지`}
               </div>
             </div>
 
             <div className="ds-gcard ds-r" style={{ "--d": "120ms", background: TONE.green.bg }}>
               <span className="ds-lab" style={{ color: TONE.green.fg }}>
-                몸 신호 · 오늘
+                몸 신호, 오늘
               </span>
               <div className="ds-tile3">
                 <div>
@@ -155,7 +155,7 @@ export default function ActivityPage() {
         {seen ? (
           <div className="ds-gcard ds-r" style={{ "--d": "160ms", background: TONE.beige.bg }}>
             <span className="ds-lab" style={{ color: TONE.beige.fg }}>
-              컨시어지가 본 것 · {seen.when}
+              컨시어지가 본 것, {seen.when}
             </span>
             <p className="text-[16px] font-bold leading-[1.6]" style={{ color: "#3A3F50" }}>
               {seen.text}
@@ -170,11 +170,11 @@ export default function ActivityPage() {
           </div>
         ) : (
           <Card tone="stone" shadow={false} pad={14} className="ds-r text-[14px] leading-[1.6]" style={{ "--d": "160ms", color: "#5E6270" }}>
-            안심방문 때 컨시어지가 &lsquo;걸음 · 균형&rsquo;을 보고 리포트에 적습니다. 관제가 리포트를 보내면 그 메모가 여기 보입니다.
+            안심방문 때 컨시어지가 &lsquo;걸음, 균형&rsquo;을 보고 리포트에 적습니다. 관제가 리포트를 보내면 그 메모가 여기 보입니다.
           </Card>
         )}
 
-        {!live && <div className="ds-src ds-r text-right">{FIT3_INFO.device} · 연동 전 예시 수치 · 생활 참고용</div>}
+        {!live && <div className="ds-src ds-r text-right">{FIT3_INFO.device}, 연동 전 예시 수치, 생활 참고용</div>}
       </FamilyLayout>
     </>
   );

@@ -87,7 +87,7 @@ export const SUPPLEMENTS = [
   },
   {
     id: "sp3",
-    name: "칼슘 · 마그네슘",
+    name: "칼슘·마그네슘",
     slot: "저녁",
     slotConfirmed: false,
     perDay: 1,
@@ -104,13 +104,13 @@ export const SUPPLEMENTS = [
 export function supplementSlotNote(sups = SUPPLEMENTS) {
   const open = sups.filter((s) => !s.slotConfirmed);
   if (!open.length) return null;
-  const list = open.map((s) => `${s.name.split(" ")[0]} ${s.slot}`).join(" · ");
-  return `영양제 복용 시간대 (${list}) — 자료에 없어 가정값 · ${SUPPLEMENT_SLOT_RULE}`;
+  const list = open.map((s) => `${s.name.split(" ")[0]} ${s.slot}`).join(", ");
+  return `영양제 복용 시간대 (${list}): 자료에 없어 가정값, ${SUPPLEMENT_SLOT_RULE}`;
 }
 
 export const MED_REGISTRY = {
   registeredBy: "박지현 컨시어지",
-  registeredAt: "첫 안심방문 · 7월 12일",
+  registeredAt: "첫 안심방문, 7월 12일",
 };
 
 // 복약 미션 — 참고 영상(2026-08-26 'senior mission alarm')의 상호작용을 데이터로.
@@ -221,7 +221,7 @@ function cleanSlot(d) {
         .slice(0, 10)
     : [];
   if (!slot || !time || !items.length) return null;
-  return { slot: slot.slice(0, 10), time, elderLabel: String(d.elderLabel || "").trim().slice(0, 20) || items.map((i) => i.name.replace(/\s*\([^)]*\)\s*$/, "")).join(" · "), items };
+  return { slot: slot.slice(0, 10), time, elderLabel: String(d.elderLabel || "").trim().slice(0, 20) || items.map((i) => i.name.replace(/\s*\([^)]*\)\s*$/, "")).join(", "), items };
 }
 export const sortSlots = (plan) => [...plan].sort((a, b) => slotHour(a.time) - slotHour(b.time));
 
@@ -258,7 +258,7 @@ export { cleanSupplement };
 // 아직 아무도 등록하지 않았을 때 — 데모 · 테스트 가구는 예시 목록, 관제 센터 공간은 빈 목록 (예시를 실제처럼 보이지 않는다)
 const defaultSupplements = () => (centerNow() ? [] : SUPPLEMENTS);
 // '비타민D 2000IU — 아침 1정' (관제 · 컨시어지 · 수정이력 한 줄)
-export const supplementLine = (s) => `${s.name} — ${s.slot} ${s.perDay || 1}${s.unit || "정"}`;
+export const supplementLine = (s) => `${s.name}: ${s.slot} ${s.perDay || 1}${s.unit || "정"}`;
 // 어르신 화면의 짧은 이름 — '비타민D 2000IU' → '비타민D'
 export const supplementShort = (s) => String(s.name || "").split(" ")[0];
 
@@ -290,7 +290,7 @@ export function missionPlan(health) {
   for (const slot of MED_SLOTS) {
     if (plan.some((d) => d.slot === slot)) continue;
     const list = sups.filter((s) => s.slot === slot);
-    if (list.length) plan.push({ slot, time: SLOT_TIME[slot], elderLabel: list.map(supplementShort).join(" · "), items: [], supplements: list, suppOnly: true });
+    if (list.length) plan.push({ slot, time: SLOT_TIME[slot], elderLabel: list.map(supplementShort).join(", "), items: [], supplements: list, suppOnly: true });
   }
   return sortSlots(plan);
 }
@@ -304,7 +304,7 @@ export function medSummary(plan = MED_PLAN) {
       by.get(i.name).slots.push(d.slot);
     }
   }
-  return [...by.values()].map((m) => `${m.name}${m.dose ? ` ${m.dose}` : ""} — ${m.slots.join(" · ")}`);
+  return [...by.values()].map((m) => `${m.name}${m.dose ? ` ${m.dose}` : ""}: ${m.slots.join(", ")}`);
 }
 // 서로 다른 약 이름 (성분명 포함) — 케어 프로필 '복약 n종'
 export const medDrugs = (plan = MED_PLAN) => [...new Set(plan.flatMap((d) => d.items.map((i) => i.name)))];

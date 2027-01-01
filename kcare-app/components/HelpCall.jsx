@@ -25,7 +25,7 @@ const hm = (t) => new Date(t).toLocaleTimeString("ko-KR", { hour: "2-digit", min
 
 export const HELP_STAGE = {
   requested: "관제 확인 전화 중",
-  confirmed: "관제 확인 · 출동 준비",
+  confirmed: "관제 확인, 출동 준비",
   inProgress: "컨시어지 출동",
   done: "해결 완료",
   cancelled: "종료",
@@ -35,7 +35,7 @@ export const HELP_STAGE = {
 
 // 해주세요 '응급 대응'의 '관제와 통화하기'로 온 것 (2026-10-14) — 같은 처리 흐름, 이름만 다르게 보인다
 const isEmergency = (r) => r?.via === "응급 대응";
-export const helpLabel = (r) => (isEmergency(r) ? "응급 상황 대응 · 관제와 통화 요청" : "도와줘요 · 즉시 방문 요청");
+export const helpLabel = (r) => (isEmergency(r) ? "응급 상황 대응, 관제와 통화 요청" : "도와줘요, 즉시 방문 요청");
 const pressed = (r) => (isEmergency(r) ? "응급 상황 대응을 요청했습니다 (관제와 통화)" : "도와줘요를 눌렀습니다");
 
 export function helpCalls(requests, now = Date.now()) {
@@ -74,7 +74,7 @@ function Timeline({ r, from = 0 }) {
       {(r.history || []).map((h, i) => (
         <li key={i} className={`flex gap-2 text-[13px] leading-[1.5] ${i >= from ? "font-bold text-navy" : "text-muted"}`}>
           <span className="shrink-0 font-num">{hm(h.at)}</span>
-          <span className="min-w-0">{i === 0 ? `${ELDER.name} 님 ${isEmergency(r) ? "응급 상황 대응 — 관제와 통화 요청" : "도와줘요 — 즉시 방문 요청"}` : h.note || HELP_STAGE[h.status]}</span>
+          <span className="min-w-0">{i === 0 ? `${ELDER.name} 님 ${isEmergency(r) ? "응급 상황 대응: 관제와 통화 요청" : "도와줘요: 즉시 방문 요청"}` : h.note || HELP_STAGE[h.status]}</span>
         </li>
       ))}
     </ol>
@@ -107,9 +107,9 @@ export function HelpCallPopup({ role, onGo }) {
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[rgba(8,23,45,.55)] p-4">
       <div role="alertdialog" aria-modal="true" aria-label="도와줘요 알림" className="w-full max-w-[400px] rounded-[22px] bg-white p-5 shadow-xl" style={{ borderTop: "6px solid #B08D57" }}>
-        <div className="text-[12px] font-bold tracking-[.12em] text-[#8A5D12]">{helpLabel(pending)}</div>
+        <div className="text-[12px] font-bold text-[#8A5D12]">{helpLabel(pending)}</div>
         <div className="mt-1 text-[19px] font-black leading-[1.4] text-navy">
-          {first ? `${ELDER.name} 님이 ${pressed(pending)}` : `${isEmergency(pending) ? "응급 대응" : "도와줘요"} — ${HELP_STAGE[pending.status] || "진행"}`}
+          {first ? `${ELDER.name} 님이 ${pressed(pending)}` : `${isEmergency(pending) ? "응급 대응" : "도와줘요"}: ${HELP_STAGE[pending.status] || "진행"}`}
         </div>
         <div className="mt-3 rounded-xl bg-[#FBF6EC] p-3">
           <Timeline r={pending} from={first ? 0 : from} />
@@ -118,7 +118,7 @@ export function HelpCallPopup({ role, onGo }) {
           {pending.status === "done"
             ? "관제센터가 해결 완료로 닫았습니다."
             : mine
-              ? "출동 지시를 받았습니다 — 오늘 탭 '도와줘요' 카드에서 도착 · 처리 완료를 눌러 주세요."
+              ? "출동 지시를 받았습니다. 오늘 탭 '도와줘요' 카드에서 도착·처리 완료를 눌러 주세요."
               : role === "concierge"
                 ? "관제센터가 대응하고 있습니다. 출동 지시가 오면 다시 알려 드립니다."
                 : "관제센터가 대응하고 있습니다. 진행될 때마다 알려 드립니다."}
@@ -170,7 +170,7 @@ export function HelpCallCard({ role, me = LIVE_CONCIERGE }) {
         return (
           <section key={r.id} aria-label="도와줘요 진행" className="rounded-[18px] border border-gold/40 bg-[#FBF6EC] p-4">
             <div className="flex items-center gap-2">
-              <span className="text-[15px] font-black text-navy">도와줘요 · {ELDER.name} 님</span>
+              <span className="text-[15px] font-black text-navy">도와줘요, {ELDER.name} 님</span>
               <span className={`ml-auto rounded-full px-2 py-[2px] text-[11px] font-bold ${open ? "bg-gold/20 text-[#8A5D12]" : "bg-green/10 text-green"}`}>
                 {HELP_STAGE[r.status] || "진행"}
               </span>
@@ -181,7 +181,7 @@ export function HelpCallCard({ role, me = LIVE_CONCIERGE }) {
             {mine &&
               (closing === r.id ? (
                 <div className="mt-3 rounded-xl border border-green/30 bg-white p-3">
-                  <p className="text-[13px] leading-[1.6] text-ink">처리 완료로 닫습니다. 닫은 뒤에는 되돌릴 수 없고 관제 · 보호자 화면에 완료로 보입니다.</p>
+                  <p className="text-[13px] leading-[1.6] text-ink">처리 완료로 닫습니다. 닫은 뒤에는 되돌릴 수 없고 관제·보호자 화면에 완료로 보입니다.</p>
                   <div className="mt-2 flex gap-2">
                     <button onClick={() => setClosing(null)} className="btn-press flex-1 rounded-xl border border-navy/20 py-2.5 text-[13px] font-bold text-navy">
                       아니요
@@ -258,7 +258,7 @@ export function HelpCallOps({ openId, onClose }) {
     dispatch({ type: "helpCall", id: r.id, step, by, note: memo.trim(), ...extra });
     dispatch({
       type: "pushEvent",
-      payload: { kind: "대응", text: `도와줘요 ${ELDER.name} — ${{ call: "확인 전화", dispatch: `${extra.assignee || ""} 출동 지시`, resolve: "해결 완료" }[step]}${extra.result === "fine" ? " · 전화로 해결" : extra.result === "visit" ? " · 방문 필요" : extra.result === "noanswer" ? " · 미연결" : ""}`, color: "#E8C88A" },
+      payload: { kind: "대응", text: `도와줘요 ${ELDER.name}: ${{ call: "확인 전화", dispatch: `${extra.assignee || ""} 출동 지시`, resolve: "해결 완료" }[step]}${extra.result === "fine" ? ", 전화로 해결" : extra.result === "visit" ? ", 방문 필요" : extra.result === "noanswer" ? ", 미연결" : ""}`, color: "#E8C88A" },
     });
     setMemo("");
   };
@@ -267,19 +267,19 @@ export function HelpCallOps({ openId, onClose }) {
     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-[rgba(8,23,45,.55)] p-4">
       <div role="alertdialog" aria-modal="true" aria-label="도와줘요 대응" className="max-h-[92vh] w-full max-w-[560px] overflow-y-auto rounded-[22px] bg-white p-6 shadow-xl" style={{ borderTop: "6px solid #B08D57" }}>
         <div className="flex items-center gap-2">
-          <span className="text-[12px] font-bold tracking-[.12em] text-[#8A5D12]">{helpLabel(r)}</span>
+          <span className="text-[12px] font-bold text-[#8A5D12]">{helpLabel(r)}</span>
           <span className="ml-auto rounded-full bg-gold/20 px-2.5 py-[3px] text-[12px] font-bold text-[#8A5D12]">{HELP_STAGE[r.status]}</span>
         </div>
         <div className="mt-1 text-[22px] font-black text-navy">
           {elderWho(" ")} 님이 {pressed(r)}
         </div>
-        <p className="mt-1 text-[13px] text-muted">어르신 화면 · {hm(r.history[0].at)} 접수 — 확인 전화부터. 어느 단계에서든 해결되면 해결 완료로 닫습니다.</p>
+        <p className="mt-1 text-[13px] text-muted">어르신 화면, {hm(r.history[0].at)} 접수: 확인 전화부터. 어느 단계에서든 해결되면 해결 완료로 닫습니다.</p>
         {elderTel ? (
           <a href={elderTel} className="btn-press mt-2 inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-navy/20 px-3.5 text-[14px] font-bold text-navy">
-            어르신께 전화 · <span className="font-num">{elderPhone}</span>
+            어르신께 전화, <span className="font-num">{elderPhone}</span>
           </a>
         ) : (
-          <p className="mt-2 text-[12.5px] font-bold text-amber">어르신 번호가 아직 없습니다 — 가입 상담에서 번호를 받으면 여기서 바로 겁니다</p>
+          <p className="mt-2 text-[12.5px] font-bold text-amber">어르신 번호가 아직 없습니다. 가입 상담에서 번호를 받으면 여기서 바로 겁니다</p>
         )}
 
         <div className="mt-4 rounded-xl bg-[#FBF6EC] p-3.5">
@@ -289,11 +289,11 @@ export function HelpCallOps({ openId, onClose }) {
         {!done && (
           <>
             <label className="mt-4 block text-[12px] font-bold text-muted">
-              메모 (보호자 · 컨시어지에게 그대로 보입니다)
+              메모 (보호자·컨시어지에게 그대로 보입니다)
               <input
                 value={memo}
                 onChange={(e) => setMemo(e.target.value)}
-                placeholder="예: 어지러워 누워 계심 · 물 드시고 괜찮다 하심"
+                placeholder="예: 어지러워 누워 계심, 물 드시고 괜찮다 하심"
                 className="mt-1 w-full rounded-lg border border-navy/15 px-3 py-2.5 text-[14px] text-ink outline-none focus:border-gold"
               />
             </label>
@@ -301,7 +301,7 @@ export function HelpCallOps({ openId, onClose }) {
             {closing ? (
               <div role="group" aria-label="해결 완료 확인" className="mt-4 rounded-xl border border-green/30 bg-green/5 p-3.5">
                 <p className="text-[13px] leading-[1.6] text-ink">
-                  도와줘요를 <b>{closing.label}</b>(으)로 닫습니다. 닫은 뒤에는 되돌리거나 고칠 수 없고, 보호자 · 컨시어지 화면에 완료로 보입니다.
+                  도와줘요를 <b>{closing.label}</b>(으)로 닫습니다. 닫은 뒤에는 되돌리거나 고칠 수 없고, 보호자·컨시어지 화면에 완료로 보입니다.
                 </p>
                 <div className="mt-2.5 flex gap-2">
                   <button onClick={() => setClosing(null)} className="btn-press flex-1 rounded-xl border border-navy/20 py-2.5 text-[13px] font-bold text-navy">
@@ -324,10 +324,10 @@ export function HelpCallOps({ openId, onClose }) {
               <div className="text-[13px] font-black text-navy">1. 확인 전화</div>
               <div className="mt-2 grid grid-cols-3 gap-2">
                 <button onClick={() => setClosing({ step: "call", extra: { result: "fine" }, label: "전화로 해결" })} className="btn-press rounded-xl border border-green/40 py-2.5 text-[13px] font-bold text-green">
-                  연결 · 전화로 해결
+                  연결, 전화로 해결
                 </button>
                 <button onClick={() => act("call", { result: "visit" })} className="btn-press rounded-xl border border-navy/20 py-2.5 text-[13px] font-bold text-navy">
-                  연결 · 방문 필요
+                  연결, 방문 필요
                 </button>
                 <button onClick={() => act("call", { result: "noanswer" })} className="btn-press rounded-xl border border-navy/20 py-2.5 text-[13px] font-bold text-muted">
                   미연결
@@ -362,7 +362,7 @@ export function HelpCallOps({ openId, onClose }) {
                 </button>
               </div>
               {!choices.length && (
-                <p className="mt-1.5 text-[12px] leading-[1.6] text-muted">이 센터에 승인된 컨시어지가 없습니다 — 회원 · 권한에서 승인하면 고를 수 있습니다.</p>
+                <p className="mt-1.5 text-[12px] leading-[1.6] text-muted">이 센터에 승인된 컨시어지가 없습니다. 회원·권한에서 승인하면 고를 수 있습니다.</p>
               )}
             </div>
 

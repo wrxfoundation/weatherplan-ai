@@ -19,8 +19,8 @@ const fmtAt = (t) =>
 export function HealthSummary({ health, compact = false }) {
   const meds = medSummary(health.meds);
   const rows = [
-    ["질환", health.conditions.length ? health.conditions.join(" · ") : "등록 없음"],
-    ["알레르기", health.allergies.length ? health.allergies.join(" · ") : "등록 없음"],
+    ["질환", health.conditions.length ? health.conditions.join(", ") : "등록 없음"],
+    ["알레르기", health.allergies.length ? health.allergies.join(", ") : "등록 없음"],
   ];
   return (
     <div className={compact ? "text-[12.5px]" : "text-[13.5px]"}>
@@ -32,7 +32,7 @@ export function HealthSummary({ health, compact = false }) {
       ))}
       <div className="flex gap-3 border-b border-navy/[.06] py-1.5">
         <span className="w-[64px] shrink-0 text-muted">건강식품</span>
-        <span className="min-w-0 flex-1 font-medium text-ink">{(health.supplements || []).length ? health.supplements.map(supplementLine).join(" · ") : "등록 없음"}</span>
+        <span className="min-w-0 flex-1 font-medium text-ink">{(health.supplements || []).length ? health.supplements.map(supplementLine).join(", ") : "등록 없음"}</span>
       </div>
       <div className="flex gap-3 py-1.5">
         <span className="w-[64px] shrink-0 text-muted">복용약</span>
@@ -49,7 +49,7 @@ export function HealthSummary({ health, compact = false }) {
         </span>
       </div>
       <div className="mt-1 text-[11px] leading-[1.6] text-muted">
-        {health.custom && health.at ? `마지막 수정 ${fmtAt(health.at)}${health.by ? ` · ${health.by}` : ""}` : "첫 안심방문 등록값 — 아직 고친 사람 없음"}
+        {health.custom && health.at ? `마지막 수정 ${fmtAt(health.at)}${health.by ? `, ${health.by}` : ""}` : "첫 안심방문 등록값: 아직 고친 사람 없음"}
       </div>
     </div>
   );
@@ -81,7 +81,7 @@ export function HealthEditor({ health, onSave, onCancel, requireReason = false }
       .map((x) => ({ ...x, items: x.items.filter((i) => i.name.trim()) }))
       .filter((x) => x.items.length);
     if (meds.some((x) => !/^([01]\d|2[0-3]):[0-5]\d$/.test(x.time))) return setErr("복용 시각을 08:00 처럼 적어 주세요.");
-    if (new Set(meds.map((x) => x.slot)).size !== meds.length) return setErr("같은 때(아침 · 점심 …)가 두 번 있습니다.");
+    if (new Set(meds.map((x) => x.slot)).size !== meds.length) return setErr("같은 때(아침·점심 …)가 두 번 있습니다.");
     const now = Date.now();
     const supplements = sups
       .filter((x) => x.name.trim())
@@ -97,7 +97,7 @@ export function HealthEditor({ health, onSave, onCancel, requireReason = false }
         expiry: x.expiry || null,
       }));
     if (supplements.some((x) => x.remain != null && !(x.remain >= 0))) return setErr("건강식품 남은 양은 숫자로 적어 주세요.");
-    if (requireReason && reason.trim().length < 4) return setErr("수정 사유를 4자 이상 적어 주세요 — 어르신 수정이력에 남습니다.");
+    if (requireReason && reason.trim().length < 4) return setErr("수정 사유를 4자 이상 적어 주세요. 어르신 수정이력에 남습니다.");
     setErr("");
     onSave({ meds, conditions: splitList(cond), allergies: splitList(alg), supplements }, reason.trim());
   };
@@ -120,7 +120,7 @@ export function HealthEditor({ health, onSave, onCancel, requireReason = false }
         <input id={`${uid}-alg`} value={alg} onChange={(e) => setAlg(e.target.value)} className={`${input} mt-1`} />
       </div>
       <div>
-        <div className="text-[12px] font-bold text-muted">복용약 — 때마다 약봉투에 적힌 대로</div>
+        <div className="text-[12px] font-bold text-muted">복용약: 때마다 약봉투에 적힌 대로</div>
         <div className="mt-1.5 space-y-2.5">
           {slots.map((x, si) => (
             <fieldset key={si} className="rounded-xl border border-navy/[.1] bg-white/70 p-2.5">
@@ -203,7 +203,7 @@ export function HealthEditor({ health, onSave, onCancel, requireReason = false }
         </div>
       </div>
       <div>
-        <div className="text-[12px] font-bold text-muted">건강식품 — 통에 적힌 대로 (같은 때의 약과 함께 복약 미션에 들어갑니다)</div>
+        <div className="text-[12px] font-bold text-muted">건강식품: 통에 적힌 대로 (같은 때의 약과 함께 복약 미션에 들어갑니다)</div>
         <div className="mt-1.5 space-y-2">
           {sups.map((x, i) => (
             <fieldset key={i} className="rounded-xl border border-navy/[.1] bg-white/70 p-2.5">
@@ -275,9 +275,9 @@ export function HealthEditor({ health, onSave, onCancel, requireReason = false }
       {requireReason && (
         <div>
           <label htmlFor={`${uid}-why`} className="text-[12px] font-bold text-muted">
-            수정 사유 (필수 · 4자 이상 — 어르신 수정이력에 남습니다)
+            수정 사유 (필수, 4자 이상. 어르신 수정이력에 남습니다)
           </label>
-          <textarea id={`${uid}-why`} rows={2} value={reason} onChange={(ev) => setReason(ev.target.value)} placeholder="예) 보호자 전화 — 비타민D 추가 · 약봉투 확인" className={`${input} mt-1 py-2`} />
+          <textarea id={`${uid}-why`} rows={2} value={reason} onChange={(ev) => setReason(ev.target.value)} placeholder="예) 보호자 전화: 비타민D 추가, 약봉투 확인" className={`${input} mt-1 py-2`} />
         </div>
       )}
       {err && <p className="text-[12px] font-bold text-amber">{err}</p>}
@@ -285,8 +285,8 @@ export function HealthEditor({ health, onSave, onCancel, requireReason = false }
         <button type="button" onClick={onCancel} className="min-h-[40px] flex-1 rounded-xl border border-navy/15 text-[13px] font-bold text-muted">
           취소
         </button>
-        <button type="button" onClick={save} className="btn-dark min-h-[40px] flex-[2] rounded-xl bg-navy text-[13px] font-bold text-white">
-          저장 — 어르신 · 보호자 · 관제 화면에 같이 바뀝니다
+        <button type="button" onClick={save} className="min-h-[40px] flex-[2] rounded-xl bg-navy text-[13px] font-bold text-white">
+          저장: 어르신·보호자·관제 화면에 같이 바뀝니다
         </button>
       </div>
     </div>

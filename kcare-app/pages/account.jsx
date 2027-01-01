@@ -113,7 +113,7 @@ function PasswordForm({ account, must }) {
       <Field id="a-new2" label="새 비밀번호 확인" error={errors.again}>
         <input id="a-new2" type="password" value={f.again} onChange={set("again")} autoComplete="new-password" aria-invalid={!!errors.again} aria-describedby={errors.again ? "a-new2-err" : undefined} className={inputCls(errors.again)} />
       </Field>
-      <button type="submit" disabled={busy} className="btn-press btn-dark mt-4 w-full rounded-xl bg-navy py-3.5 text-[16px] font-bold text-white disabled:opacity-50">
+      <button type="submit" disabled={busy} className="btn-press mt-4 w-full rounded-xl bg-navy py-3.5 text-[16px] font-bold text-white disabled:opacity-50">
         {busy ? "바꾸는 중…" : must ? "새 비밀번호로 정하기" : "비밀번호 바꾸기"}
       </button>
       <p className="lp-bal mt-2 text-[13.5px] leading-[1.6] text-muted">바꾸면 이 아이디로 로그인한 모든 기기에서 다시 로그인해야 합니다.</p>
@@ -263,13 +263,13 @@ export default function AccountPage() {
       ) : !signedIn ? (
         <div>
           <p className="text-[15px] leading-[1.7] text-ink">로그인한 뒤에 볼 수 있습니다.</p>
-          <Link href="/login?callbackUrl=%2Faccount" className="btn-press btn-dark mt-4 block w-full rounded-xl bg-navy py-3.5 text-center text-[15px] font-bold text-white">
+          <Link href="/login?callbackUrl=%2Faccount" className="btn-press mt-4 block w-full rounded-xl bg-navy py-3.5 text-center text-[15px] font-bold text-white">
             로그인
           </Link>
           <p className="mt-3 text-[13.5px] leading-[1.6] text-muted">
-            컨시어지 · 파트너는{" "}
+            컨시어지·파트너는{" "}
             <Link href="/partner/login?callbackUrl=%2Faccount" className="tap inline-block py-[3px] font-bold text-navy underline underline-offset-2">
-              현장 · 영업 로그인
+              현장·영업 로그인
             </Link>
             , 관제는{" "}
             <Link href="/ops/login?callbackUrl=%2Faccount" className="tap inline-block py-[3px] font-bold text-navy underline underline-offset-2">
@@ -283,7 +283,7 @@ export default function AccountPage() {
           <p className="text-[15px] font-bold leading-[1.7] text-amber">
             {data.error === "password-changed" ? "비밀번호가 바뀌었습니다. 새 비밀번호로 다시 로그인해 주세요." : errText(data.error, "계정 정보를 불러오지 못했습니다. 다시 로그인해 주세요.")}
           </p>
-          <button type="button" onClick={() => logout((AREAS[data.area] || AREAS[area]).login, { force: true })} className="btn-press btn-dark mt-4 w-full rounded-xl bg-navy py-3.5 text-[15px] font-bold text-white">
+          <button type="button" onClick={() => logout((AREAS[data.area] || AREAS[area]).login, { force: true })} className="btn-press mt-4 w-full rounded-xl bg-navy py-3.5 text-[15px] font-bold text-white">
             다시 로그인
           </button>
         </div>
@@ -317,7 +317,7 @@ export default function AccountPage() {
                 <KeepTel text={isFamilyRole(account.role) ? `이름이나 연락처를 고치려면 ${CS}로 알려 주세요.` : "이름이나 연락처를 고치려면 센터 관제에 알려 주세요."} />
               </p>
             ) : (
-              <p className="lp-bal mt-2 text-[13.5px] leading-[1.6] text-muted">테스트 계정 · 센터 관리자 계정은 가입한 아이디가 아니라, 비밀번호 바꾸기와 탈퇴를 여기서 하지 않습니다.</p>
+              <p className="lp-bal mt-2 text-[13.5px] leading-[1.6] text-muted">테스트 계정, 센터 관리자 계정은 가입한 아이디가 아니라, 비밀번호 바꾸기와 탈퇴를 여기서 하지 않습니다.</p>
             )}
           </section>
 

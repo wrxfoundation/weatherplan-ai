@@ -33,7 +33,7 @@ function rowsOf(state) {
       ch: "voice",
       from: v.from === "컨시어지" ? `컨시어지 ${LIVE_CONCIERGE}` : v.from,
       to: v.to === "컨시어지" ? `컨시어지 ${LIVE_CONCIERGE}` : v.to,
-      text: `${VOICE_CONTEXT[v.context] || v.context || "음성"} · ${Number(v.secs) || 0}초${v.title && v.title !== "선생님께 보낸 목소리" ? ` · ${v.title}` : ""}`,
+      text: `${VOICE_CONTEXT[v.context] || v.context || "음성"}, ${Number(v.secs) || 0}초${v.title && v.title !== "선생님께 보낸 목소리" ? `, ${v.title}` : ""}`,
       clip: v.clip || null, // 실제 녹음 (2026-10-14) — 관제도 들을 수 있다
       state: toElder ? (played[v.id] ? "어르신 청취" : "미청취") : toGuardian ? (guardianHeard[v.id] ? "보호자 청취" : "보호자 미청취") : "전달됨",
       tone: (toElder && !played[v.id]) || (toGuardian && !guardianHeard[v.id]) ? "warn" : "ok",
@@ -60,7 +60,7 @@ function rowsOf(state) {
       ch: "ask",
       from: `${ELDER.name} 님`,
       to: "관제",
-      text: `${svcTitle(r.type)}${r.summary?.text ? ` — "${r.summary.text}" (${r.summary.by || "컨시어지"} 정리)` : r.detail ? ` — ${r.detail}` : ""}`,
+      text: `${svcTitle(r.type)}${r.summary?.text ? `, "${r.summary.text}" (${r.summary.by || "컨시어지"} 정리)` : r.detail ? `, ${r.detail}` : ""}`,
       state: STATUS[r.status]?.label || r.status,
       tone: r.status === "requested" ? "warn" : "ok",
     }));
@@ -78,7 +78,7 @@ function Reply({ msgId, onAck }) {
         placeholder="답장 (선택)"
         className="card-glass min-w-0 flex-1 rounded-[8px] px-2.5 py-1.5 text-[12px] text-navy outline-none focus:ring-1 focus:ring-gold"
       />
-      <Btn small tone="ok" onClick={() => onAck(msgId, text.trim())}>{text.trim() ? "답장 · 확인" : "확인"}</Btn>
+      <Btn small tone="ok" onClick={() => onAck(msgId, text.trim())}>{text.trim() ? "답장, 확인" : "확인"}</Btn>
     </div>
   );
 }
@@ -93,7 +93,7 @@ export default function LiveComms() {
   const ack = (id, reply) => {
     dispatch({ type: "ackOpsMessage", id, by: "관제", reply });
     const m = (state.opsMessages || []).find((x) => x.id === id);
-    dispatch({ type: "pushEvent", payload: { kind: "관제", text: `관제 연락 확인 — ${m?.from || "컨시어지"}${reply ? ` · 답: ${reply}` : ""}`, color: "#8FA9CC" } });
+    dispatch({ type: "pushEvent", payload: { kind: "관제", text: `관제 연락 확인: ${m?.from || "컨시어지"}${reply ? `, 답: ${reply}` : ""}`, color: "#8FA9CC" } });
   };
   const stats = [
     ["", "오늘 연락", rows.filter((r) => day(r.at) === today).length, "navy"],
@@ -111,10 +111,10 @@ export default function LiveComms() {
         ))}
       </div>
       <Panel>
-        <PanelHead title={`통합 이력 — ${LIVE_TAG}`} sub="최근 순 · 보호자 · 어르신 · 컨시어지가 앱에서 주고받은 실제 연락. 관제 연락은 여기서 확인 · 답장합니다" right={<span className="font-num text-[13px] font-bold text-navy">{list.length}건</span>} />
+        <PanelHead title={`통합 이력: ${LIVE_TAG}`} sub="최근 순, 보호자, 어르신·컨시어지가 앱에서 주고받은 실제 연락. 관제 연락은 여기서 확인, 답장합니다" right={<span className="font-num text-[13px] font-bold text-navy">{list.length}건</span>} />
         <div className="mt-3">
           {rows.length === 0 ? (
-            <Empty>아직 연락이 없습니다 — 보호자 안부 음성, 어르신 마음사서함, 컨시어지 '관제에 알리기'가 여기에 쌓입니다.</Empty>
+            <Empty>아직 연락이 없습니다. 보호자 안부 음성, 어르신 마음사서함, 컨시어지 '관제에 알리기'가 여기에 쌓입니다.</Empty>
           ) : (
             <Table
               dense
@@ -138,7 +138,7 @@ export default function LiveComms() {
                         </span>
                       )}
                       {player.failed?.key === r.id && <div role="alert" className="mt-0.5 text-[11px] font-bold text-amber">{playErrorText(player.failed.code)}</div>}
-                      {r.reply && <div className="mt-0.5 font-bold text-navy">관제 답 — {r.reply}</div>}
+                      {r.reply && <div className="mt-0.5 font-bold text-navy">관제 답: {r.reply}</div>}
                       {r.open && <Reply msgId={r.msgId} onAck={ack} />}
                     </div>
                   ),
@@ -150,7 +150,7 @@ export default function LiveComms() {
           )}
         </div>
       </Panel>
-      <Note>음성은 실제 녹음입니다 (2026-10-14부터 · 30일 보관 · 같은 센터 계정만 들을 수 있음). 그 전에 남은 기록은 길이 · 보낸 사람만 있습니다. 어르신 부탁의 처리는 해주세요 관리에서 합니다.</Note>
+      <Note>음성은 실제 녹음입니다 (2026-10-14부터, 30일 보관, 같은 센터 계정만 들을 수 있음). 그 전에 남은 기록은 길이·보낸 사람만 있습니다. 어르신 부탁의 처리는 해주세요 관리에서 합니다.</Note>
     </div>
   );
 }

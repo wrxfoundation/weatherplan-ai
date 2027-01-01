@@ -33,7 +33,7 @@ const diff = (pairs) => pairs.filter(([, a, b]) => a !== b).map(([field, before,
 export function TabBar({ auto, canEdit, onEdit, label = "편집" }) {
   return (
     <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
-      <span className="min-w-0 flex-1 text-[11px] text-muted">{auto ? `자동(편집 안 함) — ${auto}` : ""}</span>
+      <span className="min-w-0 flex-1 text-[11px] text-muted">{auto ? `자동(편집 안 함). ${auto}` : ""}</span>
       {canEdit ? <Btn small onClick={onEdit}>{label}</Btn> : <span className="text-[11px] text-muted">{VIEW_ONLY_NOTE}</span>}
     </div>
   );
@@ -49,7 +49,7 @@ export function useSave(onSave) {
   };
   const save = (patch, fields, check, extra) => {
     if (check) return setErr(check);
-    if (!fields.length) return setErr("바뀐 내용이 없습니다 — 고친 칸이 있어야 저장됩니다.");
+    if (!fields.length) return setErr("바뀐 내용이 없습니다. 고친 칸이 있어야 저장됩니다.");
     if (!reasonOk(reason)) return setErr("수정 사유를 4자 이상 적어야 저장됩니다.");
     onSave(patch, fields, reason.trim(), extra);
   };
@@ -59,7 +59,7 @@ export function useSave(onSave) {
 export function SaveBar({ id, s, onCancel, onSave, hint = "사유 없이는 저장되지 않습니다. 저장하면 바뀐 칸마다 평가·이력 › 수정이력에 남습니다." }) {
   return (
     <div className="mt-4 space-y-2 border-t border-navy/[.08] pt-3">
-      <Field id={`${id}-reason`} label="수정 사유" type="textarea" value={s.reason} onChange={s.setReason} placeholder="누가 왜 요청했는지 · 근거 (4자 이상)" required hint={hint} />
+      <Field id={`${id}-reason`} label="수정 사유" type="textarea" value={s.reason} onChange={s.setReason} placeholder="누가 왜 요청했는지, 근거 (4자 이상)" required hint={hint} />
       {s.err && <Note tone="warn">{s.err}</Note>}
       <div className="flex justify-end gap-2">
         <Btn ghost tone="muted" onClick={onCancel}>취소</Btn>
@@ -107,13 +107,13 @@ export function WorkForm({ c, onSave, onCancel }) {
     const fields = diff([
       ["소속 지점", init.branch, t.branch],
       ["담당 가능지역", init.region, t.region],
-      ["근무 요일 · 시간", init.workDays, t.workDays],
+      ["근무 요일·시간", init.workDays, t.workDays],
       ["차량 보유", yn(init.vehicle), yn(t.vehicle)],
       ["운전 가능", yn(init.drive), yn(t.drive)],
       ["주·부 담당 역할", init.roleType, t.roleType],
       ["긴급출동 가능", yn(init.emergency), yn(t.emergency)],
       ["계약상태", init.contract, t.contract],
-      ["휴무 · 휴가", leaveTextOf(init), leaveTextOf(t)],
+      ["휴무·휴가", leaveTextOf(init), leaveTextOf(t)],
       ["휴식시간", init.rest, t.rest],
       ["연락처", init.tel, t.tel],
     ]);
@@ -125,8 +125,8 @@ export function WorkForm({ c, onSave, onCancel }) {
     <div className="space-y-3">
       <div className="grid gap-3 sm:grid-cols-2">
         <Field id="sw-branch" label="소속 지점" value={f.branch} onChange={set("branch")} />
-        <Field id="sw-region" label="담당 가능지역" value={f.region} onChange={set("region")} placeholder="예) 강남 · 서초" />
-        <Field id="sw-work" label="근무 요일 · 시간" value={f.workDays} onChange={set("workDays")} placeholder="예) 월–금 09:00–18:00" />
+        <Field id="sw-region" label="담당 가능지역" value={f.region} onChange={set("region")} placeholder="예) 강남·서초" />
+        <Field id="sw-work" label="근무 요일·시간" value={f.workDays} onChange={set("workDays")} placeholder="예) 월–금 09:00–18:00" />
         <Field id="sw-role" label="주·부 담당 역할" value={f.roleType} onChange={set("roleType")} options={STAFF_ROLES} />
         <Field id="sw-contract" label="계약상태" value={f.contract} onChange={set("contract")} options={contracts} />
         <Field id="sw-tel" label="연락처" type="tel" value={f.tel} onChange={set("tel")} placeholder="010-0000-0000" />
@@ -137,9 +137,9 @@ export function WorkForm({ c, onSave, onCancel }) {
         <Switch id="sw-emg" label="긴급출동 가능" on={f.emergency} onChange={set("emergency")} />
       </div>
       <div className="grid gap-3 sm:grid-cols-3">
-        <Field id="sw-leave-from" label="휴무 · 휴가 시작" type="date" value={f.leaveFrom} onChange={set("leaveFrom")} />
-        <Field id="sw-leave-to" label="휴무 · 휴가 끝" type="date" value={f.leaveTo} onChange={set("leaveTo")} />
-        <Field id="sw-leave-note" label="휴무 · 휴가 메모" value={f.leaveNote} onChange={set("leaveNote")} placeholder="예) 매주 수요일 휴무" />
+        <Field id="sw-leave-from" label="휴무·휴가 시작" type="date" value={f.leaveFrom} onChange={set("leaveFrom")} />
+        <Field id="sw-leave-to" label="휴무·휴가 끝" type="date" value={f.leaveTo} onChange={set("leaveTo")} />
+        <Field id="sw-leave-note" label="휴무·휴가 메모" value={f.leaveNote} onChange={set("leaveNote")} placeholder="예) 매주 수요일 휴무" />
       </div>
       <Field id="sw-rest" label="휴식시간" value={f.rest} onChange={set("rest")} placeholder="예) 점심 12:00–13:00" />
       <SaveBar id="sw" s={s} onCancel={onCancel} onSave={submit} />
@@ -174,13 +174,13 @@ export function WeekForm({ c, onSave, onCancel }) {
   };
   return (
     <div>
-      <p className="text-[11px] text-muted">현재 위치(체크인 GPS) · 오늘 일정(배차)은 앱 기록이라 여기서 고치지 않습니다.</p>
+      <p className="text-[11px] text-muted">현재 위치(체크인 GPS), 오늘 일정(배차)은 앱 기록이라 여기서 고치지 않습니다.</p>
       <ul className="mt-2 space-y-2">
         {rows.map((r) => (
           <li key={r.id} className="grid items-end gap-2 rounded-xl bg-navy/[.04] p-2.5 sm:grid-cols-[90px_1fr_1.4fr_auto]">
             <Field id={`wk-day-${r.id}`} label="요일" value={r.day} onChange={upd(r.id, "day")} options={WEEK_DAYS} />
             <Field id={`wk-time-${r.id}`} label="시간" value={r.time} onChange={upd(r.id, "time")} placeholder="예) 09:00–18:00" />
-            <Field id={`wk-memo-${r.id}`} label="메모" value={r.memo} onChange={upd(r.id, "memo")} placeholder="예) 방문 2건 · 오후 동행" />
+            <Field id={`wk-memo-${r.id}`} label="메모" value={r.memo} onChange={upd(r.id, "memo")} placeholder="예) 방문 2건, 오후 동행" />
             <Btn small ghost tone="muted" onClick={() => setRows((rs) => rs.filter((x) => x.id !== r.id))} aria-label={`${r.day}요일 일정 삭제`}>삭제</Btn>
           </li>
         ))}
@@ -217,7 +217,7 @@ export function CertForm({ c, onSave, onCancel }) {
     // 손대지 않은 빈 줄(오늘 날짜만 채워진 것)은 뺀다
     const ts = added.map((t) => ({ ...t, name: t.name.trim(), hours: Number(t.hours) || 0 })).filter((t) => t.name || t.hours || (t.date && t.date !== todayYmd()));
     const bad = cs.some((x) => !x.name)
-      ? "자격명이 빈 줄이 있습니다 — 자격명을 적거나 그 줄을 삭제해 주세요."
+      ? "자격명이 빈 줄이 있습니다. 자격명을 적거나 그 줄을 삭제해 주세요."
       : cs.some((x) => x.issued && x.until && x.issued > x.until)
         ? "발급일이 유효기간보다 늦은 자격이 있습니다."
         : ts.some((t) => !t.name)
@@ -302,30 +302,30 @@ export function EvalForm({ c, onSave, onCancel }) {
     const sc = Object.fromEntries(EVAL_ITEMS.map((k) => [k, String(scores[k] || "").trim()]).filter(([, v]) => v));
     const is = added.map((x) => ({ ...x, text: x.text.trim() })).filter((x) => x.text || x.at !== todayYmd());
     const fields = diff([
-      ...EVAL_ITEMS.map((k) => [`내부평가 · ${k}`, initScores[k] || "", sc[k] || ""]),
+      ...EVAL_ITEMS.map((k) => [`내부평가, ${k}`, initScores[k] || "", sc[k] || ""]),
       ["평가 코멘트", initNote, note.trim()],
-      ...(is.length ? [["민원 · 사고 기록 추가", "", is.map(issueLine).join(" / ")]] : []),
+      ...(is.length ? [["민원·사고 기록 추가", "", is.map(issueLine).join(" / ")]] : []),
     ]);
-    s.save({ evalScores: sc, evalNote: note.trim(), complaints: [...initIssues, ...is] }, fields, is.some((x) => !x.text) ? "내용이 빈 민원 · 사고 기록이 있습니다." : "");
+    s.save({ evalScores: sc, evalNote: note.trim(), complaints: [...initIssues, ...is] }, fields, is.some((x) => !x.text) ? "내용이 빈 민원·사고 기록이 있습니다." : "");
   };
   return (
     <div>
       <h3 className="text-[13px] font-bold text-navy">내부평가 (5항목)</h3>
-      <p className="mt-0.5 text-[11px] text-muted">센터가 쓰는 점수 방식 그대로 적습니다 (예: 점수 · 등급 · 건수).</p>
+      <p className="mt-0.5 text-[11px] text-muted">센터가 쓰는 점수 방식 그대로 적습니다 (예: 점수·등급·건수).</p>
       <div className="mt-2 grid gap-2 sm:grid-cols-5">
         {EVAL_ITEMS.map((k, i) => (
           <Field key={k} id={`ev-${i}`} label={k} value={scores[k] || ""} onChange={(v) => { setScores((x) => ({ ...x, [k]: v })); s.setErr(""); }} placeholder="점수" />
         ))}
       </div>
       <div className="mt-3">
-        <Field id="ev-note" label="평가 코멘트" type="textarea" value={note} onChange={(v) => { setNote(v); s.setErr(""); }} placeholder="내부평가 코멘트 — 관제 · 센터만 봅니다" />
+        <Field id="ev-note" label="평가 코멘트" type="textarea" value={note} onChange={(v) => { setNote(v); s.setErr(""); }} placeholder="내부평가 코멘트: 관제·센터만 봅니다" />
       </div>
 
-      <h3 className="mt-5 text-[13px] font-bold text-navy">민원 · 사고 기록</h3>
+      <h3 className="mt-5 text-[13px] font-bold text-navy">민원·사고 기록</h3>
       <ul className="mt-1.5 list-disc space-y-0.5 pl-4 text-[13px] text-ink">
         {initIssues.map((x) => <li key={x.id}>{issueLine(x)}</li>)}
       </ul>
-      {!initIssues.length && <p className="mt-1 text-[12px] text-muted">민원 · 사고 기록이 없습니다.</p>}
+      {!initIssues.length && <p className="mt-1 text-[12px] text-muted">민원·사고 기록이 없습니다.</p>}
       <ul className="mt-2 space-y-2">
         {added.map((x) => (
           <li key={x.id} className="grid items-end gap-2 rounded-xl bg-navy/[.04] p-2.5 sm:grid-cols-[1fr_90px_2fr_auto]">
@@ -337,9 +337,9 @@ export function EvalForm({ c, onSave, onCancel }) {
         ))}
       </ul>
       <div className="mt-2">
-        <Btn small ghost onClick={() => setAdded((rs) => [...rs, { id: newId("x"), at: todayYmd(), kind: ISSUE_KINDS[0], text: "" }])}>민원 · 사고 기록 추가</Btn>
+        <Btn small ghost onClick={() => setAdded((rs) => [...rs, { id: newId("x"), at: todayYmd(), kind: ISSUE_KINDS[0], text: "" }])}>민원·사고 기록 추가</Btn>
       </div>
-      <p className="mt-3 text-[11px] text-muted">미수락 · 지각 · 취소 횟수, SOS 출동이력, 수정이력은 앱 기록이라 고치지 않습니다.</p>
+      <p className="mt-3 text-[11px] text-muted">미수락·지각·취소 횟수, SOS 출동이력, 수정이력은 앱 기록이라 고치지 않습니다.</p>
       <SaveBar id="ev" s={s} onCancel={onCancel} onSave={submit} />
     </div>
   );
@@ -370,14 +370,14 @@ export function StaffChange({ title, intro, elders, start, choices, onCancel, on
   const subOpts = [...new Set([NO_STAFF, ...(v.sub && v.sub !== NO_STAFF ? [v.sub] : []), ...choices])];
   const run = () => {
     if (!e) return onCancel();
-    if (!v.pri || v.pri === NO_STAFF) return setErr("주 담당을 골라 주세요 — 주 담당이 없으면 실행되지 않습니다.");
-    if (v.pri === v.sub) return setErr("주 · 부가 같을 수 없습니다 — 한 사람이 두 자리를 맡으면 2인 1조가 깨집니다.");
-    if (v.pri === e.pri && v.sub === (e.sub || NO_STAFF)) return setErr("지금 담당과 같습니다 — 바꿀 담당을 골라 주세요.");
+    if (!v.pri || v.pri === NO_STAFF) return setErr("주 담당을 골라 주세요. 주 담당이 없으면 실행되지 않습니다.");
+    if (v.pri === v.sub) return setErr("주·부가 같을 수 없습니다. 한 사람이 두 자리를 맡으면 2인 1조가 깨집니다.");
+    if (v.pri === e.pri && v.sub === (e.sub || NO_STAFF)) return setErr("지금 담당과 같습니다. 바꿀 담당을 골라 주세요.");
     if (!reasonOk(reason)) return setErr("사유를 4자 이상 적어야 실행됩니다.");
     onSave({ e, pri: v.pri, sub: v.sub || NO_STAFF, reason: reason.trim() });
   };
   return (
-    <Confirm open title={title} onCancel={onCancel} onConfirm={run} confirmLabel="확인 · 실행">
+    <Confirm open title={title} onCancel={onCancel} onConfirm={run} confirmLabel="확인, 실행">
       <div className="mt-3 space-y-2">
         {intro && <p className="text-[13px] text-ink">{intro}</p>}
         {!e ? (
@@ -388,16 +388,16 @@ export function StaffChange({ title, intro, elders, start, choices, onCancel, on
               <Field id="sc-elder" label="어르신" value={e.name} onChange={pick} options={elders.map((x) => x.name)} />
             ) : null}
             <p className="text-[12px] text-muted">
-              {e.name} 님 지금 담당 — 주 {e.pri || NO_STAFF} · 부 {e.sub || NO_STAFF}
+              {e.name} 님 지금 담당: 주 {e.pri || NO_STAFF}, 부 {e.sub || NO_STAFF}
             </p>
-            {!choices.length && <Note tone="warn">이 센터에 승인된 컨시어지가 없습니다 — 계정·권한에서 컨시어지를 먼저 승인합니다.</Note>}
+            {!choices.length && <Note tone="warn">이 센터에 승인된 컨시어지가 없습니다. 계정·권한에서 컨시어지를 먼저 승인합니다.</Note>}
             <div className="grid gap-2 sm:grid-cols-2">
               <Field id="sc-pri" label="주 담당" value={v.pri || ""} onChange={set("pri")} options={priOpts.length ? priOpts : [""]} />
               <Field id="sc-sub" label="부 담당" value={v.sub || NO_STAFF} onChange={set("sub")} options={subOpts} hint={`${NO_STAFF} 는 부 담당 없음`} />
             </div>
           </>
         )}
-        <Field id="sc-reason" label="사유" type="textarea" value={reason} onChange={(x) => { setReason(x); setErr(""); }} placeholder="누가 왜 요청했는지 (4자 이상)" required hint="실행 내용과 사유가 어르신 · 컨시어지 수정이력과 감사로그에 남습니다" />
+        <Field id="sc-reason" label="사유" type="textarea" value={reason} onChange={(x) => { setReason(x); setErr(""); }} placeholder="누가 왜 요청했는지 (4자 이상)" required hint="실행 내용과 사유가 어르신·컨시어지 수정이력과 감사로그에 남습니다" />
         {err && <Note tone="warn">{err}</Note>}
       </div>
     </Confirm>

@@ -52,5 +52,5 @@ export function askDoneText(a) {
   const when = a.doneAt ? md(a.doneAt) : "";
   if (a.status === "cancelled") return `${a.doneRole === "elder" ? "어르신" : a.doneBy || ROLE_WORD[a.doneRole] || ""} 취소${when ? ` ${when}` : ""}`.trim();
   const who = a.doneRole === "elder" ? "어르신" : a.doneBy || ROLE_WORD[a.doneRole] || "";
-  return [`해결${who ? ` · ${who}` : ""}${when ? ` ${when}` : ""}`, a.memo].filter(Boolean).join(" · ");
+  return [`해결${who ? `, ${who}` : ""}${when ? ` ${when}` : ""}`, a.memo].filter(Boolean).join(", ");
 }

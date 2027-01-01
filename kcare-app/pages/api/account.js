@@ -128,16 +128,16 @@ export default async function handler(req, res) {
     if (home) {
       const text =
         left === 0
-          ? `회원 탈퇴 — ${who}. 이 가족에 남은 앱 회원이 없습니다 — 서비스 해지 여부와 기록 정리를 확인해 주세요`
-          : `회원 탈퇴 — ${who}${left != null ? ` · 이 가족에 남은 앱 회원 ${left}명` : ""}. 월 구독(서비스 이용계약)은 그대로입니다`;
+          ? `회원 탈퇴: ${who}. 이 가족에 남은 앱 회원이 없습니다. 서비스 해지 여부와 기록 정리를 확인해 주세요`
+          : `회원 탈퇴: ${who}${left != null ? `, 이 가족에 남은 앱 회원 ${left}명` : ""}. 월 구독(서비스 이용계약)은 그대로입니다`;
       try {
-        await applyToHousehold(home, [{ type: "memberLeft", name: m.name, from: `${ROLE_LABEL[m.role] || "회원"} ${m.name}`, role: m.role, text, _at: Date.now(), _op: `left${Date.now().toString(36)}${m.id}`.slice(0, 40) }], `회원 탈퇴 · ${m.name}`);
+        await applyToHousehold(home, [{ type: "memberLeft", name: m.name, from: `${ROLE_LABEL[m.role] || "회원"} ${m.name}`, role: m.role, text, _at: Date.now(), _op: `left${Date.now().toString(36)}${m.id}`.slice(0, 40) }], `회원 탈퇴, ${m.name}`);
       } catch (e) {
         console.error("[account] 가족 기록 정리 실패", dbErrorCode(e));
       }
     }
     await audit({ center_id: center.id, account_id: m.id, actor_id: m.id, action: "self-delete", before: { role: m.role, status: m.status, name: m.name }, after: null });
-    await activityLine(home || center.household, m.id, m.role, "memberAdmin", `본인 탈퇴 — ${m.name} (${m.login_id || m.id}) · ${ROLE_LABEL[m.role] || m.role}`);
+    await activityLine(home || center.household, m.id, m.role, "memberAdmin", `본인 탈퇴: ${m.name} (${m.login_id || m.id}), ${ROLE_LABEL[m.role] || m.role}`);
     return res.status(200).json({ ok: true, area: areaOfRole(m.role) });
   } catch (e) {
     const code = dbErrorCode(e);

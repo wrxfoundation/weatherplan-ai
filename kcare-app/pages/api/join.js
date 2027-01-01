@@ -72,7 +72,7 @@ const WRONG_KIND = {
   // 어르신 · 보호자가 센터(직원) 코드를 적었다
   user: "직원 가입용 코드입니다. 관제에서 가족마다 따로 드리는 가족 가입 코드를 적어 주세요",
   // 직원이 가족 코드를 적었다
-  staff: "가족 가입 코드입니다. 컨시어지 · 파트너 · 관제는 센터 가입 코드로 가입해 주세요",
+  staff: "가족 가입 코드입니다. 컨시어지·파트너·관제는 센터 가입 코드로 가입해 주세요",
 };
 
 export default async function handler(req, res) {
@@ -207,7 +207,7 @@ export default async function handler(req, res) {
         loginId,
         role,
         "memberSignup",
-        `회원 가입 · ${ROLE_LABEL[role]} ${name}${invite ? ` · ${invite.fromName || "회원"} 님 초대` : ""}${status === "pending" ? " (관제 승인 대기)" : ""}`
+        `회원 가입, ${ROLE_LABEL[role]} ${name}${invite ? `, ${invite.fromName || "회원"} 님 초대` : ""}${status === "pending" ? " (관제 승인 대기)" : ""}`
       );
       return res.status(201).json({ status, center: { id: center.id, name: center.name }, role, area });
     }

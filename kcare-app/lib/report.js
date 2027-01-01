@@ -10,8 +10,8 @@ export const REPORT_KIND = "report";
 
 export const REPORT_REASONS = [
   { k: "offensive", label: "불쾌하거나 부적절한 내용" },
-  { k: "harass", label: "괴롭힘 · 위협" },
-  { k: "fraud", label: "사칭 · 사기 의심" },
+  { k: "harass", label: "괴롭힘·위협" },
+  { k: "fraud", label: "사칭·사기 의심" },
   { k: "wrong", label: "틀리거나 위험한 안내" },
   { k: "other", label: "기타" },
 ];
@@ -21,14 +21,14 @@ const reasonLabel = (k) => REPORT_REASONS.find((r) => r.k === k)?.label || "기�
 // 관제 연락 한 줄 — addOpsMessage 의 payload. what 은 '무엇을'(예: "아들 민수 님이 보낸 목소리 · 12월 1일 08:10")
 // block 은 그 사람의 음성을 더 받지 않게 해 달라는 요청 (AI 답변에는 없다)
 export function reportPayload({ who, role, ref, what, reason, block = false }) {
-  const parts = [`신고 — ${String(what || "내용").slice(0, 80)}`, reasonLabel(reason)];
+  const parts = [`신고: ${String(what || "내용").slice(0, 80)}`, reasonLabel(reason)];
   if (block) parts.push("이 사람의 음성 그만 받기(차단) 요청");
   return {
     from: String(who || "이용자").slice(0, 60),
     role: role || null,
     kind: REPORT_KIND,
     ref: String(ref || "").slice(0, 80) || null,
-    text: parts.join(" · ").slice(0, 200),
+    text: parts.join(", ").slice(0, 200),
   };
 }
 

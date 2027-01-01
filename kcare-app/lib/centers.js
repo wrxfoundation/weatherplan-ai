@@ -44,8 +44,8 @@ export const familyTitle = (f) => {
 };
 
 export const AREAS = {
-  user: { key: "user", label: "이용자", desc: "어르신 · 보호자", roles: ["guardian", "elder"], join: "/join", login: "/login", approval: true },
-  partner: { key: "partner", label: "현장 · 영업", desc: "컨시어지 · 파트너", roles: ["concierge", "sales"], join: "/partner/join", login: "/partner/login", approval: true },
+  user: { key: "user", label: "이용자", desc: "어르신·보호자", roles: ["guardian", "elder"], join: "/join", login: "/login", approval: true },
+  partner: { key: "partner", label: "현장·영업", desc: "컨시어지·파트너", roles: ["concierge", "sales"], join: "/partner/join", login: "/partner/login", approval: true },
   ops: { key: "ops", label: "관제", desc: "관제 관리자", roles: ["ops"], join: "/ops/join", login: "/ops/login", approval: true },
 };
 // 쇼핑몰 담당 (2027-01-01) — 쇼핑몰 관리(/store-admin) 한 화면만 쓰는 계정. 고객 · 가족 · 건강 기록은 전혀 보지 못한다.
@@ -56,7 +56,7 @@ export const areaOfRole = (role) => (role === SHOP_ROLE ? "ops" : Object.values(
 // 요청 값으로 영역을 고를 때 — 'constructor' 같은 객체 기본 이름이 영역으로 읽히지 않게
 export const isArea = (v) => typeof v === "string" && Object.prototype.hasOwnProperty.call(AREAS, v);
 export const ALL_ROLES = ["guardian", "elder", "concierge", "sales", "ops"];
-export const roleText = (role) => `${ROLE_LABEL[role] || role || "—"} · ${AREAS[areaOfRole(role)]?.label || "—"}`;
+export const roleText = (role) => `${ROLE_LABEL[role] || role || "—"}, ${AREAS[areaOfRole(role)]?.label || "—"}`;
 
 export const MEMBER_STATUS = {
   pending: { label: "승인 대기", tone: "warn" },
@@ -71,8 +71,8 @@ const RESERVED = /^(test-|ops\d|admin|root|kcare|system|google)/;
 export function checkLoginId(v) {
   const s = String(v || "").trim().toLowerCase();
   if (!s) return "아이디를 적어 주세요";
-  if (!LOGIN_ID_RE.test(s)) return "영문 소문자로 시작하는 4~20자 (소문자 · 숫자 · . _ -)";
-  if (RESERVED.test(s)) return "쓸 수 없는 아이디입니다 (테스트 · 관리용 이름)";
+  if (!LOGIN_ID_RE.test(s)) return "영문 소문자로 시작하는 4~20자 (소문자, 숫자. _ -)";
+  if (RESERVED.test(s)) return "쓸 수 없는 아이디입니다 (테스트·관리용 이름)";
   return null;
 }
 export function checkPassword(pw, id) {

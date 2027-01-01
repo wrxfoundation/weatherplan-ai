@@ -30,7 +30,7 @@ export default function SidePanels({ inc, now, api, role }) {
     if (rec.tries?.length) return { label: `시도 ${rec.tries.length}회`, tone: "info" };
     return { label: "대기", tone: "muted" };
   };
-  const logGuardian = (g, ch) => api.setStep(inc.id, STEP_OF_ROLE[g.role], { try: { result: "dialing", note: `${ch} · ${g.name}` } }, { advance: false });
+  const logGuardian = (g, ch) => api.setStep(inc.id, STEP_OF_ROLE[g.role], { try: { result: "dialing", note: `${ch}, ${g.name}` } }, { advance: false });
   return (
     <div className="space-y-4">
       <Panel>
@@ -40,20 +40,20 @@ export default function SidePanels({ inc, now, api, role }) {
           <KV k="현재 위치" v={<span>{h.location.v} <FeedPill feed={h.location.feed} /></span>} />
           <KV k="마지막 수신" v={<Stamp at={stamp(h.lastRx)} prefix="" />} mono />
           <KV k="자택 주소" v={c.address} />
-          <KV k="주요 질환" v={c.conditions.join(" · ")} />
-          <KV k="복용약" v={c.meds.join(" · ")} />
-          <KV k="알레르기" v={c.allergies.join(" · ")} />
+          <KV k="주요 질환" v={c.conditions.join(", ")} />
+          <KV k="복용약" v={c.meds.join(", ")} />
+          <KV k="알레르기" v={c.allergies.join(", ")} />
           <KV k="의식·통화" v={consciousness(inc)} />
           <KV k="출입 동의" v={c.consent.entry} />
           <KV k="출입 정보" v={c.consent.door} />
-          <KV k="담당 컨시어지" v={`주 ${c.concierge.main} · 부 ${c.concierge.sub}`} />
+          <KV k="담당 컨시어지" v={`주 ${c.concierge.main}, 부 ${c.concierge.sub}`} />
         </div>
       </Panel>
 
       <Panel>
         <PanelHead title="보호자 연락" sub="전화·알림 버튼은 시도 횟수와 시각을 자동 기록" />
         {c.guardians.length === 0 ? (
-          <div className="mt-2 text-[13px] text-muted">등록된 보호자가 없습니다 — 등록 확인 필요.</div>
+          <div className="mt-2 text-[13px] text-muted">등록된 보호자가 없습니다. 등록 확인 필요.</div>
         ) : (
           <ul className="mt-2 divide-y divide-navy/[.06]">
             {c.guardians.map((g) => {
@@ -64,12 +64,12 @@ export default function SidePanels({ inc, now, api, role }) {
                     <span className="flex flex-wrap items-center gap-1.5 text-[13px]">
                       <Pill tone="ok">{RANK[g.role] || g.role}</Pill>
                       <span className="font-bold text-navy">{g.name}</span>
-                      <span className="text-muted">{g.rel} · {g.role} 보호자</span>
+                      <span className="text-muted">{g.rel}, {g.role} 보호자</span>
                     </span>
                     <Pill tone={st.tone}>{st.label}</Pill>
                   </div>
                   <div className="mt-0.5 text-[12px] text-muted">
-                    {g.place}{g.tz ? ` · 현지시각 ${fmtLocal(now, g.tz)}` : ""} · <PhoneLink phone={g.phone} source={g.phoneSource} />{g.note ? ` · ${g.note}` : ""}
+                    {g.place}{g.tz ? `, 현지시각 ${fmtLocal(now, g.tz)}` : ""}, <PhoneLink phone={g.phone} source={g.phoneSource} />{g.note ? `, ${g.note}` : ""}
                   </div>
                   <div className="mt-1.5 flex gap-1.5">
                     <Btn small tone="navy" disabled={ro} onClick={() => logGuardian(g, "전화")}>전화</Btn>
@@ -84,7 +84,7 @@ export default function SidePanels({ inc, now, api, role }) {
       </Panel>
 
       <Panel>
-        <PanelHead title="현장 출동 추천" sub={`${c.district} 기준 가까운 순 · 파견은 관제사 승인 후 실행`} />
+        <PanelHead title="현장 출동 추천" sub={`${c.district} 기준 가까운 순, 파견은 관제사 승인 후 실행`} />
         <div className="mt-2"><DispatchForm inc={inc} c={c} api={api} ro={ro} compact /></div>
       </Panel>
 

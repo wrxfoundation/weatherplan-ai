@@ -7,6 +7,39 @@
     "no-undef": "error",
     "no-unused-vars": ["warn", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }],
     "react/jsx-key": "error",
-    "react/no-unescaped-entities": "off"
-  }
+    "react/no-unescaped-entities": "off",
+    "no-restricted-syntax": [
+      "error",
+      {
+        "selector": "JSXText[value=/\\s[·—](\\s|$)|^[·—]\\s*\\S/]",
+        "message": "화면 글은 ' · ' 나 ' — ' 로 잇지 않습니다. 쉼표나 마침표를 쓰세요 (docs/DESIGN-RULES.md)."
+      },
+      {
+        "selector": "Literal[value=/\\S\\s[·—]\\s/]",
+        "message": "화면 글은 ' · ' 나 ' — ' 로 잇지 않습니다. 쉼표나 마침표를 쓰세요 (docs/DESIGN-RULES.md)."
+      },
+      {
+        "selector": "TemplateElement[value.raw=/^(?!케어 제안 · |복지혜택 (제안|안내|신청 도움) · )[^]*\\s[·—]\\s/]",
+        "message": "화면 글은 ' · ' 나 ' — ' 로 잇지 않습니다. 쉼표나 마침표를 쓰세요 (docs/DESIGN-RULES.md)."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "lib/policies.js",
+        "lib/company.js",
+        "lib/health.js",
+        "components/BandConsent.jsx",
+        "lib/welfare-data.js",
+        "lib/checkup.js",
+        "lib/ops-mgmt.js",
+        "lib/requests.js",
+        "lib/text.js",
+        "pages/family/activity.jsx",
+        "pages/api/**"
+      ],
+      "rules": { "no-restricted-syntax": "off" }
+    }
+  ]
 }

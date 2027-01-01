@@ -9,18 +9,18 @@ import { useAppState } from "../lib/state";
 // 서약은 도메인 원칙 그대로 — 배차 규칙 · 진단어 금지 · 취소 권한 · 비밀 유지.
 
 const REGIONS = ["강남", "서초", "송파", "강동", "분당"];
-const CERTS = ["요양보호사", "간호사 · 간호조무사", "사회복지사", "해당 없음 (교육 예정)"];
+const CERTS = ["요양보호사", "간호사·간호조무사", "사회복지사", "해당 없음 (교육 예정)"];
 const PLEDGES = [
   ["배차 규칙 준수", "2인 배차로 지정된 방문은 짝이 도착하기 전에 혼자 들어가지 않습니다."],
-  ["진단어 금지", "리포트에 의료 소견 · 진단명을 쓰지 않습니다 — 관찰한 사실만 기록합니다."],
+  ["진단어 금지", "리포트에 의료 소견·진단명을 쓰지 않습니다. 관찰한 사실만 기록합니다."],
   ["취소 권한", "어르신 컨디션이 무리라고 판단되면 일정을 중단할 수 있고, 불이익이 없습니다."],
-  ["비밀 유지", "어르신 · 가족의 정보를 외부에 말하지 않습니다. 모든 열람은 기록됩니다."],
+  ["비밀 유지", "어르신·가족의 정보를 외부에 말하지 않습니다. 모든 열람은 기록됩니다."],
 ];
 
 export default function ConciergeOnboarding() {
   const router = useRouter();
   const { dispatch } = useAppState();
-  const steps = ["초대 확인", "기본 정보", "자격 · 서류", "동의 · 서약", "완료"];
+  const steps = ["초대 확인", "기본 정보", "자격·서류", "동의·서약", "완료"];
   const [step, setStep] = useState(0);
   const [code, setCode] = useState("");
   const [name, setName] = useState("");
@@ -51,7 +51,7 @@ export default function ConciergeOnboarding() {
       type: "pushEvent",
       payload: {
         kind: "가입",
-        text: `컨시어지 등록 완료 — ${name.trim()} (수습 · ${region}) · 교육 배정 대기`,
+        text: `컨시어지 등록 완료: ${name.trim()} (수습, ${region}), 교육 배정 대기`,
         color: "#8FE3C0",
       },
     });
@@ -61,14 +61,12 @@ export default function ConciergeOnboarding() {
   return (
     <>
       <Head>
-        <title>컨시어지 등록 — K-CARE</title>
+        <title>컨시어지 등록 | K-CARE</title>
       </Head>
       {/* 랜드마크 — 스모크 테스트가 이 화면들에서 잡아냈다 (region · landmark-one-main) */}
       <div role="main" className="min-h-screen bg-paper px-5 py-8">
         <div className="mx-auto w-full max-w-[430px]">
-          <div className="font-num text-[13px] font-bold tracking-[.18em] text-gold">
-            CONCIERGE ONBOARDING
-          </div>
+          <div className="text-[15px] font-bold text-navy">컨시어지 등록</div>
           {/* 진행 표시 */}
           <div className="mt-3 flex gap-1.5">
             {steps.map((label, i) => (
@@ -102,7 +100,7 @@ export default function ConciergeOnboarding() {
                   className="mt-2 w-full rounded-xl border border-navy/15 bg-white px-3.5 py-3 font-num text-[17px] tracking-[.06em] outline-none focus:border-gold"
                 />
                 <p className="mt-2 text-[12px] leading-[1.6] text-muted">
-                  코드가 없다면 채용 담당자에게 문의해 주세요 — 심사 · 채용 절차는 앱이 아니라
+                  코드가 없다면 채용 담당자에게 문의해 주세요. 심사·채용 절차는 앱이 아니라
                   회사에서 진행됩니다.
                 </p>
               </Card>
@@ -151,7 +149,7 @@ export default function ConciergeOnboarding() {
                   </div>
                 </div>
                 <p className="mt-4 rounded-xl bg-navy/5 p-3 text-[12px] leading-[1.7] text-muted">
-                  시작 역할은 <b className="text-navy">수습 · 부 동행</b>입니다 — 부 동행 12건 +
+                  시작 역할은 <b className="text-navy">수습, 부 동행</b>입니다. 부 동행 12건 +
                   가족 만족 4.5 이상이면 일반으로 전환되고, 투석 등 고난도 배차가 열립니다.
                 </p>
               </Card>
@@ -170,7 +168,7 @@ export default function ConciergeOnboarding() {
           {step === 2 && (
             <section className="mt-6 space-y-4 animate-tickIn">
               <Card className="p-[18px]">
-                <SectionLabel>보유 자격 — 중복 선택 가능</SectionLabel>
+                <SectionLabel>보유 자격: 중복 선택 가능</SectionLabel>
                 <div className="mt-2 space-y-2">
                   {CERTS.map((c) => {
                     const on = certs.includes(c);
@@ -203,7 +201,7 @@ export default function ConciergeOnboarding() {
                         className="flex items-center justify-between rounded-xl border border-dashed border-navy/25 px-4 py-3"
                       >
                         <span className="text-[14px] text-ink">{d}</span>
-                        <PendingTag>사진 제출 — 연동 대기</PendingTag>
+                        <PendingTag>사진 제출: 연동 대기</PendingTag>
                       </div>
                     ))}
                   </div>
@@ -244,8 +242,8 @@ export default function ConciergeOnboarding() {
                 <SectionLabel>필수 동의</SectionLabel>
                 <div className="mt-2 space-y-3">
                   {[
-                    [privacy, setPrivacy, "개인정보 · 어르신 정보 처리 동의", "케어 수행 목적으로만 사용 · 모든 열람은 기록되어 가족에게 공개됩니다."],
-                    [gps, setGps, "근무 중 위치정보 수집 동의", "GPS 체크인 · 동행 중에만 수집 — 근무 외 시간에는 수집하지 않습니다."],
+                    [privacy, setPrivacy, "개인정보·어르신 정보 처리 동의", "케어 수행 목적으로만 사용, 모든 열람은 기록되어 가족에게 공개됩니다."],
+                    [gps, setGps, "근무 중 위치정보 수집 동의", "GPS 체크인, 동행 중에만 수집. 근무 외 시간에는 수집하지 않습니다."],
                   ].map(([val, set, label, desc]) => (
                     <button key={label} onClick={() => set(!val)} className="flex w-full items-start gap-2 text-left">
                       <span
@@ -266,7 +264,7 @@ export default function ConciergeOnboarding() {
                 </div>
               </Card>
               <Card className="border border-gold/30 p-[18px]">
-                <SectionLabel>케어 서약 — 하나씩 읽고 약속해 주세요</SectionLabel>
+                <SectionLabel>케어 서약: 하나씩 읽고 약속해 주세요</SectionLabel>
                 <div className="mt-2 space-y-3">
                   {PLEDGES.map(([t, d]) => (
                     <button
@@ -294,7 +292,7 @@ export default function ConciergeOnboarding() {
                   이전
                 </GhostButton>
                 <PrimaryButton disabled={!allPledged} onClick={finish} className="flex-[2]">
-                  {allPledged ? "서약하고 등록 완료" : "동의 · 서약을 완료해 주세요"}
+                  {allPledged ? "서약하고 등록 완료" : "동의·서약을 완료해 주세요"}
                 </PrimaryButton>
               </div>
             </section>
@@ -315,9 +313,9 @@ export default function ConciergeOnboarding() {
                 <SectionLabel>다음 단계</SectionLabel>
                 <ol className="mt-3 space-y-4">
                   {[
-                    ["기본 교육 배정", "치매 케어 · 응급처치 · 앱 사용 (2일 · 유급)"],
+                    ["기본 교육 배정", "치매 케어, 응급처치, 앱 사용 (2일, 유급)"],
                     ["워치 수령", "첫 출근일 관제센터에서 전달"],
-                    ["수습 시작 — 부 동행 12건", `시니어 코치와 페어 · ${region || "강남"} 권역 우선 배차`],
+                    ["수습 시작: 부 동행 12건", `시니어 코치와 페어, ${region || "강남"} 권역 우선 배차`],
                   ].map(([t, d], i) => (
                     <li key={t} className="flex items-start gap-3">
                       <span className="mt-[1px] inline-flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-navy font-num text-[12px] font-bold text-white">
@@ -331,7 +329,7 @@ export default function ConciergeOnboarding() {
                   ))}
                 </ol>
                 <p className="mt-4 border-t border-navy/[.08] pt-3 text-[12px] leading-[1.7] text-muted">
-                  평가는 케어 품질만 봅니다 — 판매 실적은 없습니다. 현장의 소리 · 심리상담 · 복지는
+                  평가는 케어 품질만 봅니다. 판매 실적은 없습니다. 현장의 소리·심리상담·복지는
                   앱 정산 탭에서 언제든 확인하세요.
                 </p>
               </Card>

@@ -21,7 +21,7 @@ export default function GuardianNotices({ me }) {
             관제가 연락 수신동의를 바꿨어요
           </b>
           <span className="text-[14px]" style={{ color: TONE.gold.sub }}>
-            {when(n.at)} · {n.by || "관제"}
+            {when(n.at)}, {n.by || "관제"}
           </span>
         </span>
       </div>
@@ -29,7 +29,7 @@ export default function GuardianNotices({ me }) {
         {n.text}
         {n.reason && (
           <span className="mt-1 block text-[14px]" style={{ color: "#5E6270" }}>
-            사유 — {n.reason}
+            사유: {n.reason}
           </span>
         )}
       </p>

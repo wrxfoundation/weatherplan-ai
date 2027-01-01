@@ -35,7 +35,7 @@ export default function SafetyCheckPage() {
       type: "pushEvent",
       payload: {
         kind: "안전진단",
-        text: `첫 방문 홈 안전진단 ${earned}점 (${grade.grade}등급) — 안전용품 ${goods.length}종 장바구니 담김`,
+        text: `첫 방문 홈 안전진단 ${earned}점 (${grade.grade}등급), 안전용품 ${goods.length}종 장바구니 담김`,
         color: "#F0D9A8",
       },
     });
@@ -44,7 +44,7 @@ export default function SafetyCheckPage() {
   return (
     <>
       <Head>
-        <title>홈 안전진단 — K-CARE</title>
+        <title>홈 안전진단 | K-CARE</title>
       </Head>
       <div className="min-h-screen bg-nav">
         <div className="mx-auto min-h-screen w-full max-w-[430px] bg-paper px-4 pb-16 pt-5">
@@ -61,12 +61,12 @@ export default function SafetyCheckPage() {
               </Link>
             </div>
             <p className="mt-1.5 text-[13px] leading-[1.7] text-muted">
-              첫 방문에서 집안 전체를 30항목 · 100점으로 봅니다. 결과는 첫 방문 리포트에
+              첫 방문에서 집안 전체를 30항목, 100점으로 봅니다. 결과는 첫 방문 리포트에
               실리고, 부족한 곳의 안전용품이 스토어 장바구니에 자동으로 담깁니다.
             </p>
 
             {/* 진행 현황 — 고정 요약 */}
-            <Card className="sticky top-3 z-10 mt-4 flex items-center gap-3 p-3.5 shadow-[0_10px_26px_-16px_rgba(10,31,60,.45)]">
+            <Card className="sticky top-3 z-10 mt-4 flex items-center gap-3 p-3.5 border border-navy/10">
               <div className="flex-1">
                 <div className="text-[11px] font-bold text-muted">
                   응답 {answered} / 30
@@ -136,17 +136,17 @@ export default function SafetyCheckPage() {
               <Card className="mt-4 overflow-hidden">
                 <div className="bg-navy p-5 text-white">
                   <SectionLabel>
-                    <span className="text-gold-soft">진단 결과 — 이 집의 등급</span>
+                    <span className="text-gold-soft">진단 결과: 이 집의 등급</span>
                   </SectionLabel>
                   <div className="mt-2 flex items-baseline gap-2.5">
                     <span className="font-num text-[40px] font-bold leading-none">{done.earned}</span>
                     <span className="text-[13px] opacity-70">/ 100점</span>
                     <Badge fg={grade.fg} bg="rgba(255,255,255,.92)">
-                      {grade.grade}등급 · {grade.label}
+                      {grade.grade}등급, {grade.label}
                     </Badge>
                   </div>
                   <p className="mt-2.5 text-[12.5px] leading-[1.7] opacity-75">
-                    점수는 집의 상태입니다 — 어르신의 점수가 아닙니다. 결과는 첫 방문
+                    점수는 집의 상태입니다. 어르신의 점수가 아닙니다. 결과는 첫 방문
                     리포트에 실려 보호자께 전달됩니다.
                   </p>
                 </div>
@@ -171,7 +171,7 @@ export default function SafetyCheckPage() {
                         ))}
                       </div>
                       <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[12px] leading-[1.7] text-muted">
-                        결제는 보호자가 스토어에서 확인 후 진행합니다 — 자동으로 결제되지
+                        결제는 보호자가 스토어에서 확인 후 진행합니다. 자동으로 결제되지
                         않습니다. 빼는 것도 보호자 자유입니다.
                       </p>
                       <Link
@@ -187,7 +187,7 @@ export default function SafetyCheckPage() {
                         ? "스토어 상품을 불러오지 못해 안전용품을 담지 못했습니다. 필요한 용품은 보호자께 직접 안내해 주세요."
                         : done.need
                           ? "'아니오' 항목에 맞는 용품이 지금 스토어에서 판매 중이 아니어서 담지 않았습니다."
-                          : "모든 항목이 ‘예’입니다. 담을 안전용품이 없습니다 — 이 상태 그대로 리포트에 기록합니다."}
+                          : "모든 항목이 ‘예’입니다. 담을 안전용품이 없습니다. 이 상태 그대로 리포트에 기록합니다."}
                     </p>
                   )}
                 </div>
@@ -196,8 +196,8 @@ export default function SafetyCheckPage() {
               <div className="mt-4">
                 <PrimaryButton disabled={!allAnswered} onClick={finish}>
                   {allAnswered
-                    ? "진단 완료 — 리포트 반영 · 장바구니 담기"
-                    : `30항목 중 ${answered}개 응답됨 — 전부 확인해 주세요`}
+                    ? "진단 완료: 리포트 반영, 장바구니 담기"
+                    : `30항목 중 ${answered}개 응답됨. 전부 확인해 주세요`}
                 </PrimaryButton>
               </div>
             )}

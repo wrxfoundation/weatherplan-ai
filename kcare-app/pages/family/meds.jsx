@@ -50,9 +50,9 @@ export default function MedsPage() {
   return (
     <>
       <Head>
-        <title>복약 미션 — K-CARE</title>
+        <title>복약 미션 | K-CARE</title>
       </Head>
-      <FamilyLayout back="/family" backLabel="홈으로 돌아가기" sub={`${subj} · 컨시어지 등록 일정`} title="복약 미션">
+      <FamilyLayout back="/family" backLabel="홈으로 돌아가기" sub={`${subj}, 컨시어지 등록 일정`} title="복약 미션">
         {!plan.length ? (
           <Card tone="purple" shadow={false} pad={22} className="text-center text-[16px] font-bold leading-[1.6]" style={{ color: TONE.purple.fg }}>
             아직 등록된 약이 없어요. 첫 안심방문 때 컨시어지가 약봉투를 보고 등록합니다.
@@ -88,7 +88,7 @@ export default function MedsPage() {
                 </p>
               ) : (
                 <span className="ds-gchip self-start" style={{ color: TONE.purple.fg }}>
-                  30일 {t30.taken} / {t30.total}번 · {t30.pct}%
+                  30일 {t30.taken} / {t30.total}번, {t30.pct}%
                 </span>
               )}
             </div>
@@ -117,7 +117,7 @@ export default function MedsPage() {
                       </span>
                       <span className="ds-k">
                         <b>{d.slot} {spoken(d.time)}</b>
-                        <small>{[...d.items.map((x) => x.name.replace(/\s*\([^)]*\)\s*$/, "")), ...(d.supplements || []).map((x) => x.name)].join(" · ")}</small>
+                        <small>{[...d.items.map((x) => x.name.replace(/\s*\([^)]*\)\s*$/, "")), ...(d.supplements || []).map((x) => x.name)].join(", ")}</small>
                       </span>
                       <span className="flex-none text-[14px] font-extrabold" style={{ color: done ? TONE.green.fg : waiting ? TONE.gold.fg : "#5E5670" }}>
                         {done ? "다 먹었어요" : waiting ? "기다리는 중" : "예정"}
@@ -147,7 +147,7 @@ export default function MedsPage() {
                         <span className="ds-k">
                           <b>{x.name}</b>
                           <small>
-                            {[`${x.slot} ${x.perDay}${x.unit}`, remainNow(x) != null ? `${remainNow(x)}${x.unit} 남음 · ${left}일치` : null, x.expiry ? `유통기한 ${x.expiry}` : null].filter(Boolean).join(" · ")}
+                            {[`${x.slot} ${x.perDay}${x.unit}`, remainNow(x) != null ? `${remainNow(x)}${x.unit} 남음, ${left}일치` : null, x.expiry ? `유통기한 ${x.expiry}` : null].filter(Boolean).join(", ")}
                           </small>
                         </span>
                         {alert && (
@@ -166,7 +166,7 @@ export default function MedsPage() {
               <div className="ds-gcard ds-r" style={{ "--d": "120ms", background: TONE.purple.bg }}>
                 <div className="flex items-center justify-between gap-2">
                   <h2 className="ds-lab m-0" style={{ color: TONE.purple.fg }}>
-                    {per === 7 ? "지난 7일" : `30일 · ${days[0].md} – ${days[29].md}`}
+                    {per === 7 ? "지난 7일" : `30일, ${days[0].md} – ${days[29].md}`}
                   </h2>
                   <Tog value={per} onChange={setPer} label="기간" options={[{ v: 7, label: "7일" }, { v: 30, label: "30일" }]} />
                 </div>
@@ -223,7 +223,7 @@ export default function MedsPage() {
                           <div
                             key={d.md}
                             role="listitem"
-                            aria-label={`${d.md}${isToday ? " 오늘" : ""} — ${n} / ${d.slots.length}번`}
+                            aria-label={`${d.md}${isToday ? " 오늘" : ""}: ${n} / ${d.slots.length}번`}
                             style={isToday ? { outline: "2px solid #1B2340" } : undefined}
                           >
                             <small>{d.date.getDate()}</small>
@@ -265,7 +265,7 @@ export default function MedsPage() {
           약이 바뀌었어요
         </Link>
         <div className="ds-src ds-r text-center" style={{ "--d": "170ms" }}>
-          {live ? `${honor}께서 앱에서 ‘다 먹었어요’를 누른 기록이에요` : `${honor}께서 앱에서 ‘다 먹었어요’를 누른 기록이에요 · 지난 기록은 예시`}
+          {live ? `${honor}께서 앱에서 ‘다 먹었어요’를 누른 기록이에요` : `${honor}께서 앱에서 ‘다 먹었어요’를 누른 기록이에요. 지난 기록은 예시`}
         </div>
       </FamilyLayout>
     </>

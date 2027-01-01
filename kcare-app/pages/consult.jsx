@@ -81,7 +81,7 @@ export default function ConsultPage() {
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content="K-CARE" />
       <meta property="og:url" content={`${SITE.origin}/consult`} />
-      <meta property="og:title" content="가입 상담 신청 — K-CARE" />
+      <meta property="og:title" content="가입 상담 신청 | K-CARE" />
       <meta property="og:description" content={META.description} />
       <meta property="og:image" content={`${SITE.origin}${META.ogImage}`} />
     </>
@@ -90,7 +90,7 @@ export default function ConsultPage() {
   if (done) {
     return (
       <AreaShell bare title="상담 신청이 접수되었습니다" lead="담당자가 남겨 주신 연락처로 연락드립니다." head={head} below={null}>
-        <Link href="/" className="btn-press btn-dark block w-full rounded-xl bg-navy py-3.5 text-center text-[15.5px] font-bold text-white">
+        <Link href="/" className="btn-press block w-full rounded-xl bg-navy py-3.5 text-center text-[15.5px] font-bold text-white">
           K-CARE 서비스 소개
         </Link>
       </AreaShell>
@@ -214,7 +214,7 @@ export default function ConsultPage() {
           </p>
         )}
 
-        <button type="submit" disabled={busy} className="btn-press btn-dark mt-[18px] w-full rounded-xl bg-navy py-3.5 text-[15.5px] font-bold text-white disabled:opacity-50">
+        <button type="submit" disabled={busy} className="btn-press mt-[18px] w-full rounded-xl bg-navy py-3.5 text-[15.5px] font-bold text-white disabled:opacity-50">
           {busy ? "보내는 중…" : "상담 신청"}
         </button>
       </form>

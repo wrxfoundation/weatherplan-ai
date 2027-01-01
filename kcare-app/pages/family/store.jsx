@@ -91,7 +91,7 @@ export default function StorePage() {
   return (
     <>
       <Head>
-        <title>스토어 — K-CARE</title>
+        <title>스토어 | K-CARE</title>
       </Head>
       <FamilyLayout sub={`${honor} 댁에 필요한 물건`} title={tab === "orders" ? "주문내역" : "스토어"} action={ordersBtn}>
         {tab === "orders" ? (
@@ -102,9 +102,9 @@ export default function StorePage() {
               const what = o.items.length === 1 ? o.items[0].name : `${o.items[0]?.name || "물품"} 외 ${o.items.length - 1}건`;
               dispatch({
                 type: "addOpsMessage",
-                payload: { from: `보호자 ${auth.user?.name || "보호자"}`, role: "guardian", kind: "order", orderId: o.id, topic, text: `스토어 주문 ${topic} 문의 — ${what} (${new Date(o.at).toLocaleDateString("ko-KR", { month: "numeric", day: "numeric" })} 주문)` },
+                payload: { from: `보호자 ${auth.user?.name || "보호자"}`, role: "guardian", kind: "order", orderId: o.id, topic, text: `스토어 주문 ${topic} 문의: ${what} (${new Date(o.at).toLocaleDateString("ko-KR", { month: "numeric", day: "numeric" })} 주문)` },
               });
-              dispatch({ type: "pushEvent", payload: { kind: "주문", text: `보호자 스토어 주문 ${topic} 문의 — ${what}`, color: "#8FA9CC" } });
+              dispatch({ type: "pushEvent", payload: { kind: "주문", text: `보호자 스토어 주문 ${topic} 문의: ${what}`, color: "#8FA9CC" } });
             }}
           />
         ) : (
@@ -115,7 +115,7 @@ export default function StorePage() {
               <p className="text-[14px] font-bold leading-[1.55]" style={{ color: TONE.green.fg }}>
                 {safetyCart.length > 0 ? (
                   <>
-                    첫 방문 홈 안전진단에서 &lsquo;아니오&rsquo;가 나온 항목의 용품 {safetyCart.length}개를 담아 두었어요. 빼셔도 됩니다 — 필요한 것만 결제하세요.
+                    첫 방문 홈 안전진단에서 &lsquo;아니오&rsquo;가 나온 항목의 용품 {safetyCart.length}개를 담아 두었어요. 빼셔도 됩니다. 필요한 것만 결제하세요.
                   </>
                 ) : (
                   active?.note
@@ -175,7 +175,7 @@ export default function StorePage() {
                       type="button"
                       disabled={off}
                       onClick={() => setDetail(i)}
-                      aria-label={on ? `${i.name} — 담았어요 · 빼려면 상품 정보에서` : `${i.name} 담기 — 상품 정보를 먼저 봅니다`}
+                      aria-label={on ? `${i.name}: 담았어요. 빼려면 상품 정보에서` : `${i.name} 담기: 상품 정보를 먼저 봅니다`}
                       className="ds-press ds-btn3d flex h-11 items-center justify-center rounded-[14px] text-[15px] disabled:opacity-50"
                       style={on ? solid("green", 3) : { background: "#F3F1EC", boxShadow: "0 3px 0 #E3DED3", color: "#1B2340" }}
                     >
@@ -211,7 +211,7 @@ export default function StorePage() {
                   <Line name="chevR" size={22} />
                 </button>
                 <p className="text-center text-[13px]" style={{ color: "#5E6270" }}>
-                  배송비 무료 · 다음 안심방문 또는 택배로 배송됩니다 · 받은 날부터 7일 안에 취소 · 반품 문의
+                  배송비 무료, 다음 안심방문 또는 택배로 배송됩니다. 받은 날부터 7일 안에 취소·반품 문의
                 </p>
               </div>
             ) : (
@@ -249,7 +249,7 @@ function OrderHistory({ orders, asks = [], onAsk }) {
           <div className="min-w-0">
             <div className="ds-num text-[15px] font-extrabold">{new Date(o.at).toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric" })}</div>
             <div className="truncate text-[13px]" style={{ color: "#5E6270" }}>
-              {o.by} · {o.channel}
+              {o.by}, {o.channel}
             </div>
           </div>
           <span className="flex-none rounded-full px-2.5 py-1 text-[13px] font-extrabold" style={st.style}>
@@ -269,13 +269,13 @@ function OrderHistory({ orders, asks = [], onAsk }) {
         </ul>
         <div className="flex items-baseline justify-between border-t pt-2.5" style={{ borderColor: "#F0ECE4" }}>
           <span className="text-[13px]" style={{ color: "#5E6270" }}>
-            물품 {fmtWon(goods)} · {o.ship ? `배송 ${fmtWon(o.ship)}` : "배송 무료"}
+            물품 {fmtWon(goods)}, {o.ship ? `배송 ${fmtWon(o.ship)}` : "배송 무료"}
           </span>
           <span className="ds-num text-[18px] font-black">{fmtWon(goods + (o.ship || 0))}</span>
         </div>
         {o.receipt && (
           <p className="rounded-[14px] px-3 py-2 text-[13px] leading-[1.6]" style={{ background: "#F3F1EC", color: "#5E6270" }}>
-            구매대행 영수증 — {o.receipt}
+            구매대행 영수증: {o.receipt}
           </p>
         )}
         {o.note && (
@@ -288,13 +288,13 @@ function OrderHistory({ orders, asks = [], onAsk }) {
           if (ask)
             return (
               <p className="rounded-[14px] px-3 py-2 text-[13px] font-bold leading-[1.6]" style={{ background: TONE.blue.bg, color: TONE.blue.fg }}>
-                {ask.topic || "취소 · 반품"} 문의함 · {ask.ackAt ? "관제 확인 — 연락드립니다" : "관제 확인 전"}
+                {ask.topic || "취소·반품"} 문의함, {ask.ackAt ? "관제 확인: 연락드립니다" : "관제 확인 전"}
               </p>
             );
           if (!onAsk) return null;
           return asking === o.id ? (
             <div className="flex flex-col gap-2 rounded-[14px] p-3" style={{ background: "#F3F1EC" }}>
-              <p className="text-[14px] leading-[1.6]">무엇을 문의할까요? 관제가 확인하고 연락드립니다 — 문의만으로 결제가 취소되지는 않습니다.</p>
+              <p className="text-[14px] leading-[1.6]">무엇을 문의할까요? 관제가 확인하고 연락드립니다. 문의만으로 결제가 취소되지는 않습니다.</p>
               <div className="grid grid-cols-3 gap-2">
                 {["취소", "반품", "교환"].map((t) => (
                   <Btn
@@ -317,7 +317,7 @@ function OrderHistory({ orders, asks = [], onAsk }) {
             </div>
           ) : (
             <button type="button" onClick={() => setAsking(o.id)} className="min-h-[40px] self-start text-[14px] font-extrabold underline underline-offset-2" style={{ color: "#5E6270" }}>
-              취소 · 반품 문의
+              취소·반품 문의
             </button>
           );
         })()}

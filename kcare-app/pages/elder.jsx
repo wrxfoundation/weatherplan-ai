@@ -78,7 +78,7 @@ const ASK_TILES = [
   { no: 2, label: "든든 병원동행", sub: "선생님 두 분", clay: "escort2", tone: "purple" },
   { no: 4, label: "요양병원", sub: "안심케어", clay: "careHospital", tone: "green" },
   { no: 5, label: "안심방문", sub: "추가 방문", clay: "safeVisit", tone: "blue" },
-  { no: 6, label: "함께 해요", sub: "장보기 · 말벗", clay: "together", tone: "blue" },
+  { no: 6, label: "함께 해요", sub: "장보기·말벗", clay: "together", tone: "blue" },
   { no: 15, label: "함께가요", sub: "근교 나들이", clay: "outing", tone: "blue" },
   { no: 7, label: "청소", clay: "broom", tone: "gray" },
   { no: 9, label: "복지 혜택", clay: "welfare", tone: "beige" },
@@ -91,7 +91,7 @@ const ASK_TILES = [
 const PLUS_TILES = [
   { key: "handyman", label: "핸디맨", sub: "간단 수리", clay: "wrench", tone: "beige" },
   { key: "builder", label: "공사맨", sub: "견적", clay: "cloche", tone: "beige" },
-  { key: "rental", label: "가전 렌탈", sub: "정수기 · 청정기", clay: "purifier", tone: "blue" },
+  { key: "rental", label: "가전 렌탈", sub: "정수기·청정기", clay: "purifier", tone: "blue" },
 ];
 const plusItem = (p) => ({
   no: `plus-${p.key}`,
@@ -163,7 +163,7 @@ function medDoseNames(slot, medPlan) {
   const rx = plan?.suppOnly ? [] : plan?.elderLabel ? [plan.elderLabel] : (plan?.items || []).map((i) => stripIngredient(i.name));
   // 건강식품 — 컨시어지 · 관제가 등록한 것(가구 기록). 아직 등록 전이면 데모 · 테스트 가구는 예시, 센터는 없음 (2026-10-28 요청 5)
   const sup = (plan?.supplements || []).map(supplementShort);
-  return [...rx, ...sup].join(" · ");
+  return [...rx, ...sup].join(", ");
 }
 
 // "혈압약 (아모잘탄)" → "혈압약" — 괄호 안 성분명은 어르신 화면에서 뺀다 (건강 2번)
@@ -338,16 +338,16 @@ function ElderHome() {
   const [askCancelId, setAskCancelId] = useState(null); // 취소를 묻고 있는 부탁 id
   const closeAsk = (a, to) => {
     dispatch({ type: "closeAsk", id: a.id, to, by: "어르신", role: "elder" });
-    dispatch({ type: "pushEvent", payload: { kind: "어르신", text: `${ELDER.name} 님 부탁 ${to === "resolved" ? "해결됐다고 알림" : "취소"} — ${a.text}`, color: "#8FA9CC" } });
+    dispatch({ type: "pushEvent", payload: { kind: "어르신", text: `${ELDER.name} 님 부탁 ${to === "resolved" ? "해결됐다고 알림" : "취소"}: ${a.text}`, color: "#8FA9CC" } });
     setAskCancelId(null);
-    toast(to === "resolved" ? "해결됐다고 선생님께 알렸어요" : "부탁을 취소했어요 · 선생님께 알렸어요");
+    toast(to === "resolved" ? "해결됐다고 선생님께 알렸어요" : "부탁을 취소했어요. 선생님께 알렸어요");
   };
   const xSel = (state.extraCharges || []).find((x) => x.id === xOpen) || null;
-  const payExtra = (x) => router.push(payHref({ kind: "extra", amount: x.amount, orderName: `추가 이용 금액 · ${svcTitle(x.service)}`, ref: x.id, back: "/elder" }));
+  const payExtra = (x) => router.push(payHref({ kind: "extra", amount: x.amount, orderName: `추가 이용 금액, ${svcTitle(x.service)}`, ref: x.id, back: "/elder" }));
   const askFamilyPay = (r) => {
     if (r.payAsk) return;
     dispatch({ type: "askPrimaryPay", id: r.id, by: `${ELDER.name} 님` });
-    dispatch({ type: "pushEvent", payload: { kind: "해주세요", text: `${ELDER.name} 가족에게 결제 부탁 — ${reqTitle(r)} · ${fmtWon(r.amount)}`, color: "#B08D57" } });
+    dispatch({ type: "pushEvent", payload: { kind: "해주세요", text: `${ELDER.name} 가족에게 결제 부탁: ${reqTitle(r)}, ${fmtWon(r.amount)}`, color: "#B08D57" } });
   };
   // 내 부탁 + 내가 수락한 선생님 제안 (수락한 뒤에도 보이고 취소할 수 있게)
   const myRequests = (state.requests || []).filter((r) => r.dir === "fromElder" || (approverOf(r) === "elder" && r.status !== "requested"));
@@ -414,18 +414,18 @@ function ElderHome() {
     dispatch({
       type: "pushEvent",
       payload: cancel
-        ? { kind: "일정", text: `어르신 일정 취소 — ${cleanTitle(e.title)} · 동행 · 차량 정리 필요`, color: "#F0D9A8" }
-        : { kind: "일정", text: `${e.approval === "pending" ? "어르신 일정요청 철회" : "어르신 일정 삭제"} — ${cleanTitle(e.title)}`, color: "#8FA9CC" },
+        ? { kind: "일정", text: `어르신 일정 취소: ${cleanTitle(e.title)}, 동행·차량 정리 필요`, color: "#F0D9A8" }
+        : { kind: "일정", text: `${e.approval === "pending" ? "어르신 일정요청 철회" : "어르신 일정 삭제"}: ${cleanTitle(e.title)}`, color: "#8FA9CC" },
     });
     setEvConfirm(null);
-    toast(cancel ? "취소했어요 · 관제에 알렸어요" : "지웠어요");
+    toast(cancel ? "취소했어요. 관제에 알렸어요" : "지웠어요");
   };
   const saveMyEvent = (e, at) => {
     const moved = e.approval === "approved" && at !== e.at; // 확정된 일정의 시간을 바꾸면 관제 재승인 (리듀서가 승인 대기로 돌린다)
     dispatch({ type: "updateEvent", id: e.id, patch: { at }, by: "어르신", role: "elder", title: e.title });
-    if (moved) dispatch({ type: "pushEvent", payload: { kind: "일정", text: `어르신 일정 변경 — ${cleanTitle(e.title)} · 관제 재승인 대기`, color: "#B08D57" } });
+    if (moved) dispatch({ type: "pushEvent", payload: { kind: "일정", text: `어르신 일정 변경: ${cleanTitle(e.title)}, 관제 재승인 대기`, color: "#B08D57" } });
     setEvEdit(null);
-    toast(moved ? "바꿨어요 · 관제가 다시 확인해요" : "바꿨어요");
+    toast(moved ? "바꿨어요. 관제가 다시 확인해요" : "바꿨어요");
   };
 
   // 오늘 약 — 첫 안심방문에서 등록한 복약 계획(lib/meds.js)을 어르신이 직접 체크한다.
@@ -475,18 +475,18 @@ function ElderHome() {
   // 확정 일정을 바꿨는데 관제가 반려해 원래대로 돌아간 것도 — '지금 할 일' 카드가 아닐 때에도 알 수 있게 (2026-10-18)
   const approvalWord = (ev) =>
     ev?.changePending
-      ? "가족이 바꾸는 중 — 관제가 확인할 때까지 이대로입니다"
+      ? "가족이 바꾸는 중: 관제가 확인할 때까지 이대로입니다"
       : ev?.approval === "pending"
       ? "관제 확인 중"
       : ev?.approval === "rejected"
         ? "관제에서 다시 연락드립니다"
         : ev?.approval === "approved" && ev.changeRejected && (ev.reBy || ev.by) === "elder"
-          ? "바꾼 날짜 · 시간은 어려워 원래대로입니다"
+          ? "바꾼 날짜·시간은 어려워 원래대로입니다"
           : "";
   const taskLabel = (t) =>
     t.kind === "med"
-      ? `${t.slot} ${spokenClock(t.time)} · ${medDoseNames(t.slot, medPlan)}`
-      : `${t.kind === "later" ? `${shortDay(t.at, now)} ` : ""}${spokenTime(t.at)} · ${cleanTitle(t.ev.title)}`;
+      ? `${t.slot} ${spokenClock(t.time)}, ${medDoseNames(t.slot, medPlan)}`
+      : `${t.kind === "later" ? `${shortDay(t.at, now)} ` : ""}${spokenTime(t.at)}, ${cleanTitle(t.ev.title)}`;
 
   // 오늘 여쭤볼 것 — 가구 기록(state.askDoctor). 데모만 예시 질문으로 시작하고,
   // 테스트 가구 · 관제 센터 공간은 빈 목록이다 (lib/state.js freshState). 해결한 것은 아래로 접어 둔다.
@@ -515,8 +515,8 @@ function ElderHome() {
   };
   const tellMood = () => {
     if (moodToday?.told) return;
-    dispatch({ type: "addOpsMessage", payload: { from: `어르신 ${ELDER.name}`, role: "elder", text: "오늘 기분이 안 좋다고 알려 주셨습니다 — 안부 확인 부탁드립니다" } });
-    dispatch({ type: "pushEvent", payload: { kind: "어르신", text: `${elderWho()} 오늘 기분 '안 좋아요' — 관제에 알림`, color: "#B08D57" } });
+    dispatch({ type: "addOpsMessage", payload: { from: `어르신 ${ELDER.name}`, role: "elder", text: "오늘 기분이 안 좋다고 알려 주셨습니다. 안부 확인 부탁드립니다" } });
+    dispatch({ type: "pushEvent", payload: { kind: "어르신", text: `${elderWho()} 오늘 기분 '안 좋아요'. 관제에 알림`, color: "#B08D57" } });
     dispatch({ type: "elderPatch", patch: { moods: { ...moods, [todayK]: { ...moodToday, told: true } } } });
     toast("관제센터에 알렸어요");
   };
@@ -567,9 +567,9 @@ function ElderHome() {
     if (sosMistakeSent || !state.demo.sos) return;
     dispatch({
       type: "addOpsMessage",
-      payload: { from: `어르신 ${ELDER.name}`, role: "elder", kind: "sosMistake", sosAt: state.demo.sosAt || null, text: "SOS 를 잘못 눌렀다고 하셨습니다 — 확인 전화 후 SOS 센터에서 종료해 주세요" },
+      payload: { from: `어르신 ${ELDER.name}`, role: "elder", kind: "sosMistake", sosAt: state.demo.sosAt || null, text: "SOS 를 잘못 눌렀다고 하셨습니다. 확인 전화 후 SOS 센터에서 종료해 주세요" },
     });
-    dispatch({ type: "pushEvent", payload: { kind: "SOS", text: `${elderWho()} '잘못 눌렀어요' — 관제 확인 필요`, color: "#B08D57" } });
+    dispatch({ type: "pushEvent", payload: { kind: "SOS", text: `${elderWho()} '잘못 눌렀어요'. 관제 확인 필요`, color: "#B08D57" } });
   };
 
   // 선생님께 전화 — 앱에 선생님 번호가 없어 직접 걸 수는 없다. '연결 중입니다'라고 지어내지 않고, 관제센터에
@@ -584,9 +584,9 @@ function ElderHome() {
     }
     dispatch({
       type: "addOpsMessage",
-      payload: { from: `어르신 ${ELDER.name}`, role: "elder", kind: "callBack", text: `${TEACHER.name} 선생님 전화를 부탁하셨습니다 — 오늘 방문 관련` },
+      payload: { from: `어르신 ${ELDER.name}`, role: "elder", kind: "callBack", text: `${TEACHER.name} 선생님 전화를 부탁하셨습니다. 오늘 방문 관련` },
     });
-    dispatch({ type: "pushEvent", payload: { kind: "어르신", text: `${elderWho()} ${TEACHER.name} 선생님 전화 부탁 — 관제 전달`, color: "#8FA9CC" } });
+    dispatch({ type: "pushEvent", payload: { kind: "어르신", text: `${elderWho()} ${TEACHER.name} 선생님 전화 부탁, 관제 전달`, color: "#8FA9CC" } });
     setCalling(true);
     clearTimeout(callTimer.current);
     callTimer.current = setTimeout(() => setCalling(false), 4000);
@@ -647,7 +647,7 @@ function ElderHome() {
         id,
         dir: "fromElder",
         type: "말로 남기신 부탁",
-        detail: `어르신이 음성으로 남긴 부탁 (${clip.secs}초) — 담당 컨시어지가 듣고 정리합니다`,
+        detail: `어르신이 음성으로 남긴 부탁 (${clip.secs}초). 담당 컨시어지가 듣고 정리합니다`,
         amount: null,
         preferredDate: null,
         urgency: "normal",
@@ -663,7 +663,7 @@ function ElderHome() {
     dispatch({ type: "addVoice", payload: { from: `${ELDER.name} 님`, to: "컨시어지", secs: clip.secs, context: "말로 부탁", title: "말로 남기신 부탁", clip, reqId: id } });
     dispatch({
       type: "pushEvent",
-      payload: { kind: "부탁", text: `${ELDER.name} 말로 부탁 ${clip.secs}초 접수 — 담당 컨시어지 확인 대기`, color: "#B08D57" },
+      payload: { kind: "부탁", text: `${ELDER.name} 말로 부탁 ${clip.secs}초 접수, 담당 컨시어지 확인 대기`, color: "#B08D57" },
     });
   };
   // 오늘 여쭤볼 것 — 말로 남긴 질문은 목록에 들어가고, 진료에 동행할 컨시어지 마음사서함에도 같은 목소리가 간다
@@ -672,11 +672,11 @@ function ElderHome() {
     else dispatch({ type: "askDoctorAdd", payload: { clip } });
     dispatch({
       type: "addVoice",
-      payload: { from: `${ELDER.name} 님`, to: "컨시어지", secs: clip.secs, context: "여쭤볼 것", title: editId ? "진료 때 여쭤볼 것 — 다시 말씀하심" : "진료 때 여쭤볼 것", clip },
+      payload: { from: `${ELDER.name} 님`, to: "컨시어지", secs: clip.secs, context: "여쭤볼 것", title: editId ? "진료 때 여쭤볼 것: 다시 말씀하심" : "진료 때 여쭤볼 것", clip },
     });
     dispatch({
       type: "pushEvent",
-      payload: { kind: "어르신", text: `진료 질문 ${editId ? "다시 말씀하심" : "1건 추가"} (${clip.secs}초) · 컨시어지 전달`, color: "#B08D57" },
+      payload: { kind: "어르신", text: `진료 질문 ${editId ? "다시 말씀하심" : "1건 추가"} (${clip.secs}초), 컨시어지 전달`, color: "#B08D57" },
     });
   };
   // 목소리 듣기 — 녹음이 있으면 그것을, 데모 씨앗은 예시 소리를, 녹음 기능 전 기록은 들은 표시만
@@ -764,7 +764,7 @@ function ElderHome() {
     dispatch({ type: "elderMark", key: "medSlots", id: slot });
     dispatch({
       type: "pushEvent",
-      payload: { kind: "복약", text: `${ELDER.name} ${slot} 복약 완료 · 가족 앱 준수율 갱신`, color: "#4ADE80" },
+      payload: { kind: "복약", text: `${ELDER.name} ${slot} 복약 완료, 가족 앱 준수율 갱신`, color: "#4ADE80" },
     });
     setMedPop(null);
     setPillDone(slot);
@@ -827,22 +827,22 @@ function ElderHome() {
         dir: "fromElder",
         type: "즉시 방문 요청",
         detail: emergency
-          ? "응급 상황 대응 — 관제와 통화하고 싶습니다 (어르신 해주세요 '응급 대응') — 관제가 먼저 전화로 확인합니다"
-          : "지금 와 주셨으면 합니다 (어르신 화면 즉시방문요청) — 관제가 먼저 전화로 확인합니다",
+          ? "응급 상황 대응: 관제와 통화하고 싶습니다 (어르신 해주세요 '응급 대응'). 관제가 먼저 전화로 확인합니다"
+          : "지금 와 주셨으면 합니다 (어르신 화면 즉시방문요청). 관제가 먼저 전화로 확인합니다",
         amount: null,
         preferredDate: null,
         urgency: "urgent",
         assignee: "", // 관제가 확인 전화 뒤 정한다
         photos: [],
         status: "requested",
-        history: [{ at: Date.now(), status: "requested", note: emergency ? "어르신 응급 대응 · 관제 통화 요청" : "어르신 즉시방문요청" }],
+        history: [{ at: Date.now(), status: "requested", note: emergency ? "어르신 응급 대응, 관제 통화 요청" : "어르신 즉시방문요청" }],
         proof: null,
         ...(emergency ? { via } : {}),
       },
     });
     dispatch({
       type: "pushEvent",
-      payload: { kind: "방문", text: emergency ? `${elderWho()} 응급 상황 대응 — 관제 통화 요청` : `${elderWho()} 즉시 방문 요청 · 관제 확인 전화 발신`, color: "#B08D57" },
+      payload: { kind: "방문", text: emergency ? `${elderWho()} 응급 상황 대응: 관제 통화 요청` : `${elderWho()} 즉시 방문 요청, 관제 확인 전화 발신`, color: "#B08D57" },
     });
   };
   // 도와줘요 (2026-10-15 시안) — 누르면 '도움을 요청하고 있어요'가 뜨고, 잘못 누르셨으면 그 사이에 취소한다.
@@ -874,12 +874,12 @@ function ElderHome() {
     setHelpPhase(null);
   };
   const helpLabel = !visitOpen
-    ? "도와줘요 — 즉시 방문 요청"
+    ? "도와줘요: 즉시 방문 요청"
     : visitOpen.status === "requested"
-      ? "도와줘요 — 요청을 보냈습니다 · 관제 전화 대기"
+      ? "도와줘요: 요청을 보냈습니다. 관제 전화 대기"
       : visitOpen.status === "inProgress"
-        ? `도와줘요 — ${visitOpen.assignee || "선생님"} 선생님이 가고 있습니다`
-        : "도와줘요 — 관제가 확인했습니다";
+        ? `도와줘요: ${visitOpen.assignee || "선생님"} 선생님이 가고 있습니다`
+        : "도와줘요: 관제가 확인했습니다";
   const helpStatus = !visitOpen
     ? null
     : visitOpen.status === "requested"
@@ -915,12 +915,12 @@ function ElderHome() {
       return { text: r.payAsk ? "가족 결제를 기다리고 있어요" : next === "confirmed" ? "결제하시면 확정돼요" : next === "ops" ? "결제하시면 관제 승인 뒤 확정돼요" : "결제하시면 선생님이 일정을 확인해요", tone: "gold", icon: "clock" };
     }
     if (r.status === "requested" && approverOf(r) === "concierge")
-      return { text: r.voice && !r.summary?.text ? "선생님이 듣고 정리하고 있습니다" : "확정 대기 · 선생님이 일정을 확인하고 있어요", tone: "gold", icon: "clock" };
-    if (r.status === "requested") return { text: "선생님 제안 · 수락하시면 진행돼요", tone: "gold", icon: "clock" };
-    if (r.status === "opsReview") return { text: "확정 대기 · 관제에서 일정을 승인하고 있어요", tone: "gold", icon: "clock" };
+      return { text: r.voice && !r.summary?.text ? "선생님이 듣고 정리하고 있습니다" : "확정 대기, 선생님이 일정을 확인하고 있어요", tone: "gold", icon: "clock" };
+    if (r.status === "requested") return { text: "선생님 제안, 수락하시면 진행돼요", tone: "gold", icon: "clock" };
+    if (r.status === "opsReview") return { text: "확정 대기, 관제에서 일정을 승인하고 있어요", tone: "gold", icon: "clock" };
     if (r.status === "confirmed") return { text: when ? `${when}에 해 드립니다` : "선생님이 하기로 했습니다", tone: "green", icon: "check" };
     if (r.status === "cancelRequested") return { text: "취소를 관제에서 확인하고 있습니다", tone: "gold", icon: "clock" };
-    if (r.status === "needsAdmin") return { text: "확정 대기 · 관제에서 확인하고 있어요", tone: "gold", icon: "clock" };
+    if (r.status === "needsAdmin") return { text: "확정 대기, 관제에서 확인하고 있어요", tone: "gold", icon: "clock" };
     if (r.status === "done") return { text: "끝났습니다", tone: "gray", icon: "check" };
     if (r.status === "rejected") return { text: "이번에는 어렵다고 합니다", tone: "gray", icon: "clock" };
     if (r.status === "cancelled")
@@ -931,13 +931,14 @@ function ElderHome() {
   const [reqDateEdit, setReqDateEdit] = useState(null);
   const saveReqDate = (r, ymd, hm) => {
     const whenText = spokenDateTime(ymd, hm);
-    const detail = /희망: [^·]*/.test(r.detail || "")
-      ? String(r.detail).replace(/희망: [^·]*/, `희망: ${whenText} `).replace(/\s+·/g, " ·").trim()
+    // 예전 부탁은 가운뎃점으로, 2027-01-01 뒤로는 쉼표로 이어져 있다 — 둘 다 읽는다
+    const detail = /희망: [^·,]*/.test(r.detail || "")
+      ? String(r.detail).replace(/희망: [^·,]*/, `희망: ${whenText} `).replace(/\s+([·,])/g, (m, c) => (c === "," ? "," : " ·")).trim()
       : String(r.detail || "").replace("일정은 선생님이 연락드려 정함", `희망: ${whenText}`);
     dispatch({ type: "editRequest", id: r.id, patch: { preferredDate: ymd, preferredTime: hm, preferredWhen: whenText, detail }, by: "어르신", title: svcTitle(r.type) });
-    dispatch({ type: "pushEvent", payload: { kind: "해주세요", text: `${ELDER.name} 해주세요 날짜 바꿈 — ${svcTitle(r.type)} · 희망 ${whenText}`, color: "#B08D57" } });
+    dispatch({ type: "pushEvent", payload: { kind: "해주세요", text: `${ELDER.name} 해주세요 날짜 바꿈: ${svcTitle(r.type)}, 희망 ${whenText}`, color: "#B08D57" } });
     setReqDateEdit(null);
-    toast("날짜를 바꿨어요 · 선생님이 보고 정해 드려요");
+    toast("날짜를 바꿨어요. 선생님이 보고 정해 드려요");
   };
 
   const famTargets = inCenter() ? voiceTargetsCenter() : VOICE_TO;
@@ -988,7 +989,7 @@ function ElderHome() {
           }
           to={
             recFor.kind === "ask"
-              ? `부탁하실 일을 말씀하세요 · ${TEACHER.name} 선생님에게 갑니다`
+              ? `부탁하실 일을 말씀하세요. ${TEACHER.name} 선생님에게 갑니다`
               : recFor.kind === "teacher"
                 ? `${TEACHER.name} 선생님에게 전송됩니다`
                 : "진료 때 여쭤볼 것을 말씀하세요"
@@ -1175,7 +1176,7 @@ function ElderHome() {
                 {helpPhase === "already" ? (
                   <>
                     이미 알려 두었어요
-                    {helpStatus ? ` · ${helpStatus}` : ""}
+                    {helpStatus ? `, ${helpStatus}` : ""}
                     <br />
                   </>
                 ) : null}
@@ -1204,7 +1205,7 @@ function ElderHome() {
             {state.demo.sos && (
               <div role="status" className="flex flex-col gap-2.5 rounded-[24px] px-5 py-4" style={{ background: "#1B2340", color: "#FFFFFF" }}>
                 <div className="text-[21px] font-black leading-[1.4]">
-                  {state.ops.sosDispatched ? "도움 요청을 받았어요 · 선생님이 오고 있습니다" : "도움 요청을 받았어요 · 관제센터가 확인하고 있습니다"}
+                  {state.ops.sosDispatched ? "도움 요청을 받았어요. 선생님이 오고 있습니다" : "도움 요청을 받았어요. 관제센터가 확인하고 있습니다"}
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <button type="button" onClick={() => setSosPhase("sent")} className="ds-press min-h-[52px] flex-1 rounded-[16px] bg-white px-4 text-[18px] font-extrabold" style={{ color: "#1B2340" }}>
@@ -1224,7 +1225,7 @@ function ElderHome() {
             )}
             {/* 브랜드 · 계정 — 폰 여러 대로 테스트할 때 지금 어느 계정인지 (2026-09-30). 글자 하한 15px */}
             <div className="-mb-2 flex items-center justify-between">
-              <span className="text-[15px] font-extrabold tracking-[.16em]" style={{ color: "#B79B52" }}>
+              <span className="text-[15px] font-extrabold" style={{ color: "#B79B52" }}>
                 K-CARE
               </span>
               <ModeLink className="tap text-[15px] font-bold" />
@@ -1250,7 +1251,7 @@ function ElderHome() {
               <p role="note" className="rounded-[18px] px-4 py-3 text-[16px] leading-[1.6]" style={{ background: "#FBF1DA", color: "#5E4A1E" }}>
                 {/* 2026-11-12 — '무슨 뜻이냐'는 문의가 있어 풀어 썼다. 같은 날 가족마다 기록을 나눴다 (lib/families.js) —
                     이 안내는 한 가족에 어르신이 두 분 가입했을 때만 뜬다 (기록은 먼저 가입한 어르신 기준 · lib/people.js) */}
-                한 가족의 기록은 어르신 한 분 기준으로 보입니다. 이 가족은 <b>{mainElder} 님</b> 기록이라, 여기 보이는 약 · 일정 · 부탁 · 마음사서함은 {mainElder} 님 것입니다.
+                한 가족의 기록은 어르신 한 분 기준으로 보입니다. 이 가족은 <b>{mainElder} 님</b> 기록이라, 여기 보이는 약·일정·부탁·마음사서함은 {mainElder} 님 것입니다.
                 따로 쓰시려면 담당 파트너나 관제에 말씀해 주세요. 가족을 나눠 드립니다.
               </p>
             )}
@@ -1265,7 +1266,7 @@ function ElderHome() {
                 style={{ background: TONE.help.bg, boxShadow: `0 3px 0 ${TONE.help.sh}`, color: TONE.help.fg }}
               >
                 <span className="ds-recdot" style={{ width: 10, height: 10, background: "#E2703A" }} />
-                요청됨 · {helpStatus}
+                요청됨, {helpStatus}
               </R>
             )}
             {/* 선생님 소식 — 안 들은 목소리가 있을 때 (시트 전체 5번). 없으면 그 자리에 다음 일정 한 줄 */}
@@ -1275,7 +1276,7 @@ function ElderHome() {
                 as="button"
                 type="button"
                 onClick={() => setTab("teacher")}
-                aria-label={`${TEACHER.name} 선생님이 마음을 보냈어요 — 안 들은 목소리 ${unreadMsgs.length}개`}
+                aria-label={`${TEACHER.name} 선생님이 마음을 보냈어요. 안 들은 목소리 ${unreadMsgs.length}개`}
                 className="ds-press flex h-[52px] max-w-full items-center gap-2 self-start rounded-full pl-[6px] pr-[14px] text-left"
                 style={{ background: TONE.green.bg, boxShadow: `0 3px 0 ${TONE.green.sh}` }}
               >
@@ -1299,10 +1300,10 @@ function ElderHome() {
                   <Line name="clock" size={20} />
                   <span className="min-w-0 truncate text-[16px] font-extrabold">
                     {shortDay(next.at, now)} {spokenTime(next.at)} {cleanTitle(next.title)}
-                    {next.approval === "pending" && " · 확인 중"}
-                    {next.approval === "rejected" && " · 다시 연락드림"}
+                    {next.approval === "pending" && ", 확인 중"}
+                    {next.approval === "rejected" && ", 다시 연락드림"}
                     {/* 어르신이 바꾼 것만 — 보호자가 바꾼 것이 반려돼도 어르신께 '원래대로'라고 하지 않는다 (2026-10-26 점검) */}
-                    {next.approval === "approved" && next.changeRejected && (next.reBy || next.by) === "elder" && " · 원래대로"}
+                    {next.approval === "approved" && next.changeRejected && (next.reBy || next.by) === "elder" && ", 원래대로"}
                   </span>
                   <Line name="chevR" size={20} />
                 </R>
@@ -1379,7 +1380,7 @@ function ElderHome() {
                   as="button"
                   type="button"
                   onClick={() => setTab(t.key)}
-                  aria-label={t.key === "today" && newSchedule ? "오늘 — 새 일정이 있습니다" : undefined}
+                  aria-label={t.key === "today" && newSchedule ? "오늘: 새 일정이 있습니다" : undefined}
                   className="ds-tap relative flex flex-col items-start justify-end rounded-[30px] p-[18px] text-left"
                   style={{ background: TONE[t.tone].bg }}
                 >
@@ -1452,7 +1453,7 @@ function ElderHome() {
                     <div className="flex flex-col gap-3.5 rounded-[28px] p-5" style={{ background: tn.bg, color: "#1B2340" }}>
                       {nowTask.kind === "later" && (
                         <span className="text-[16px] font-extrabold" style={{ color: tn.fg }}>
-                          오늘 할 일은 다 하셨어요 · 다음 일정
+                          오늘 할 일은 다 하셨어요. 다음 일정
                         </span>
                       )}
                       <div className="flex items-center gap-3.5">
@@ -1478,7 +1479,7 @@ function ElderHome() {
                       {ev.approval === "pending" && <p className="text-[17px] font-bold leading-[1.5]" style={{ color: tn.fg }}>관제에서 확인하고 있습니다. 정해지면 선생님이 알려드립니다.</p>}
                       {ev.approval === "rejected" && <p className="text-[17px] font-bold leading-[1.5]" style={{ color: tn.fg }}>이대로는 어렵습니다. 관제에서 다시 연락드립니다.</p>}
                       {ev.changeRejected && ev.approval === "approved" && (ev.reBy || ev.by) === "elder" && (
-                        <p className="text-[17px] font-bold leading-[1.5]" style={{ color: tn.fg }}>바꾼 날짜 · 시간은 어렵다고 해서 원래대로입니다. 관제에서 연락드립니다.</p>
+                        <p className="text-[17px] font-bold leading-[1.5]" style={{ color: tn.fg }}>바꾼 날짜·시간은 어렵다고 해서 원래대로입니다. 관제에서 연락드립니다.</p>
                       )}
                       {ev.note && <p className="text-[17px] leading-[1.5]" style={{ color: tn.sub }}>{ev.note}</p>}
                       {/* 오늘 찾아뵙는 분 — 방문일에만. 문 열기 전 얼굴 확인은 방문 사기 방어라 남긴다 */}
@@ -1491,7 +1492,7 @@ function ElderHome() {
                               ))}
                             </span>
                             <span className="text-[17px] font-bold leading-[1.4]">
-                              {visitors.map((v) => v.displayName).join(" · ")}
+                              {visitors.map((v) => v.displayName).join(", ")}
                               <br />
                               댁으로 와요
                             </span>
@@ -1560,7 +1561,7 @@ function ElderHome() {
             >
               <Clay name="calendarBlue" size={40} className="ds-ico" />
               <span className="flex-1 text-[19px]" style={{ color: TONE.blue.fg }}>
-                이번 달 일정 · 달력{monthEvents.length ? ` (${monthEvents.length}건)` : ""}
+                이번 달 일정, 달력{monthEvents.length ? ` (${monthEvents.length}건)` : ""}
               </span>
               <Line name="chevR" size={22} style={{ color: TONE.blue.fg }} />
             </R>
@@ -1573,7 +1574,7 @@ function ElderHome() {
                     밖이 많이 더워요
                   </div>
                   <div className="text-[16px]" style={{ color: TONE.beige.sub }}>
-                    {ELDER_NOW.tempLabel} · {ELDER_NOW.factors[0].label} {ELDER_NOW.factors[0].value}
+                    {ELDER_NOW.tempLabel}, {ELDER_NOW.factors[0].label} {ELDER_NOW.factors[0].value}
                   </div>
                 </div>
               </div>
@@ -1584,7 +1585,7 @@ function ElderHome() {
                   </span>
                 ))}
               </EvenGrid>
-              <div className="ds-src text-right">날씨 · 케이웨더 · 예시</div>
+              <div className="ds-src text-right">날씨, 케이웨더, 예시</div>
             </R>
           </Screen>
 
@@ -1613,7 +1614,7 @@ function ElderHome() {
                         ? "밴드 기록을 확인하고 있어요."
                         : band.failed
                           ? "밴드 기록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요."
-                          : `${band.ready ? "밴드를" : "워치를"} 연결하지 않아 걸음 · 잠 · 맥박이 나오지 않습니다.`}
+                          : `${band.ready ? "밴드를" : "워치를"} 연결하지 않아 걸음·잠·맥박이 나오지 않습니다.`}
                     </div>
                   )}
                   <div className="rounded-[20px] bg-white px-4 py-3 text-[17px] font-bold">
@@ -1706,7 +1707,7 @@ function ElderHome() {
                     다음 약
                   </span>
                   <span className="min-w-0 flex-1 text-right text-[17px] font-extrabold" style={{ color: "#3A3F50" }}>
-                    {medAfter.slot} {spokenClock(medAfter.time)} · {medDoseNames(medAfter.slot, medPlan)}
+                    {medAfter.slot} {spokenClock(medAfter.time)}, {medDoseNames(medAfter.slot, medPlan)}
                   </span>
                 </div>
               )}
@@ -1789,8 +1790,8 @@ function ElderHome() {
               {[
                 { k: "meds", label: "드시는 약", sub: medPlan.length ? `하루 ${medPlan.length}번` : "등록 전", clay: "pill", tone: "purple" },
                 { k: "supp", label: "건강식품", sub: supplements.length ? `${supplements.length}가지 챙기기` : "등록 전", clay: "jar", tone: "beige", badge: supAlerts.length ? `살 것 ${supAlerts.length}` : null },
-                { k: "ask", label: "병원에 여쭤볼 것", sub: `${askList.length}가지${askDone.length ? ` · 해결 ${askDone.length}` : ""}`, clay: "question", tone: "green" },
-                { k: "weather", label: "우리 동네", sub: `${ELDER_NOW.tempLabel} · ${ELDER_NOW.factors[0].label} ${ELDER_NOW.factors[0].value}`, clay: "sunNow", tone: "blue" },
+                { k: "ask", label: "병원에 여쭤볼 것", sub: `${askList.length}가지${askDone.length ? `, 해결 ${askDone.length}` : ""}`, clay: "question", tone: "green" },
+                { k: "weather", label: "우리 동네", sub: `${ELDER_NOW.tempLabel}, ${ELDER_NOW.factors[0].label} ${ELDER_NOW.factors[0].value}`, clay: "sunNow", tone: "blue" },
               ].map((t) => (
                 <button
                   key={t.k}
@@ -1859,7 +1860,7 @@ function ElderHome() {
                   const askingPay = elderConfirm?.id === r.id && elderConfirm.kind === "accept";
                   const accept = () => {
                     dispatch({ type: "respondProposal", id: r.id, accept: true, role: "elder" });
-                    dispatch({ type: "pushEvent", payload: { kind: "해주세요", text: `${ELDER.name} 선생님 제안 수락 — ${svcTitle(r.type)}`, color: "#8FE3C0" } });
+                    dispatch({ type: "pushEvent", payload: { kind: "해주세요", text: `${ELDER.name} 선생님 제안 수락: ${svcTitle(r.type)}`, color: "#8FE3C0" } });
                     setElderConfirm(null);
                   };
                   return (
@@ -1867,7 +1868,7 @@ function ElderHome() {
                       <div className="text-[19px] font-extrabold leading-[1.35]">{svcTitle(r.type)}</div>
                       {r.detail && <p className="mt-1 text-[16px] leading-[1.5]" style={{ color: "#3A3F50" }}>{r.detail}</p>}
                       <p className="mt-1.5 text-[17px] font-extrabold leading-[1.45]" style={{ color: TONE.gold.fg }}>
-                        {fmtScheduled(r) ? `${fmtScheduled(r)} · ` : ""}
+                        {fmtScheduled(r) ? `${fmtScheduled(r)}, ` : ""}
                         {r.amount > 0 ? fmtWon(r.amount) : r.amount === 0 ? "돈 안 드는 것" : "요금은 선생님이 알려드려요"}
                       </p>
                       {asking ? (
@@ -1883,7 +1884,7 @@ function ElderHome() {
                               className="text-[18px]"
                               onClick={() => {
                                 dispatch({ type: "respondProposal", id: r.id, accept: false, role: "elder" });
-                                dispatch({ type: "pushEvent", payload: { kind: "해주세요", text: `${ELDER.name} 선생님 제안 거절 — ${svcTitle(r.type)}`, color: "#8FA9CC" } });
+                                dispatch({ type: "pushEvent", payload: { kind: "해주세요", text: `${ELDER.name} 선생님 제안 거절: ${svcTitle(r.type)}`, color: "#8FA9CC" } });
                                 setElderConfirm(null);
                               }}
                             >
@@ -2015,7 +2016,7 @@ function ElderHome() {
                         </span>
                         <span className="min-w-0 flex-1">
                           <b className="block text-[18px] font-extrabold leading-[1.35]" style={{ color: tn.title }}>
-                            {r.via === "응급 대응" ? "응급 상황 대응 — 관제와 통화" : reqTitle(r)}
+                            {r.via === "응급 대응" ? "응급 상황 대응: 관제와 통화" : reqTitle(r)}
                           </b>
                           <span className="text-[16px] font-bold" style={{ color: tn.fg }}>
                             {look.text}
@@ -2040,7 +2041,7 @@ function ElderHome() {
                               style={{ color: TONE.green.title }}
                             >
                               <Line name={player.playing === vkey ? "pause" : "speaker"} size={20} />
-                              {player.playing === vkey ? "멈추기" : `내 목소리 다시 듣기 · ${clock(r.voice.clip.secs || 0)}`}
+                              {player.playing === vkey ? "멈추기" : `내 목소리 다시 듣기, ${clock(r.voice.clip.secs || 0)}`}
                             </button>
                           )}
                           {player.failed?.key === vkey && (
@@ -2058,7 +2059,7 @@ function ElderHome() {
                           </Btn>
                           {r.payAsk ? (
                             <p className="text-center text-[16px] font-bold" style={{ color: TONE.gold.fg }}>
-                              가족에게 결제를 부탁했어요 · 가족이 내면 바로 진행돼요
+                              가족에게 결제를 부탁했어요. 가족이 내면 바로 진행돼요
                             </p>
                           ) : (
                             <WhiteBtn h={54} className="text-[17px]" onClick={() => askFamilyPay(r)}>
@@ -2089,7 +2090,7 @@ function ElderHome() {
                                   dispatch({ type: "cancelRequest", id: r.id, by: "어르신", ...(storeAsk ? { reason: "어르신이 물건 승인 부탁을 거둠" } : {}) });
                                   dispatch({
                                     type: "pushEvent",
-                                    payload: { kind: "해주세요", text: `${ELDER.name} ${storeAsk ? "물건 승인 부탁 거둠" : rule.mode === "ops" ? "취소 요청 (관제 승인 필요)" : "취소"} — ${svcTitle(r.type)}`, color: "#B08D57" },
+                                    payload: { kind: "해주세요", text: `${ELDER.name} ${storeAsk ? "물건 승인 부탁 거둠" : rule.mode === "ops" ? "취소 요청 (관제 승인 필요)" : "취소"}: ${svcTitle(r.type)}`, color: "#B08D57" },
                                   });
                                   setElderConfirm(null);
                                 }}
@@ -2137,7 +2138,7 @@ function ElderHome() {
                       {a.text}
                     </b>
                     <span className="text-[16px] font-bold" style={{ color: TONE.gray.fg }}>
-                      {a.status === "resolved" ? "해결됐어요" : "취소했어요"} · 선생님께 하신 부탁
+                      {a.status === "resolved" ? "해결됐어요" : "취소했어요"}, 선생님께 하신 부탁
                     </span>
                   </span>
                 </div>
@@ -2210,7 +2211,7 @@ function ElderHome() {
                         setStoreSent(null);
                         setStoreDetail(i);
                       }}
-                      aria-label={on ? `${i.name} — 담았어요 · 빼려면 누르세요` : `${i.name} 담기 — 상품 정보를 먼저 봅니다`}
+                      aria-label={on ? `${i.name}: 담았어요. 빼려면 누르세요` : `${i.name} 담기: 상품 정보를 먼저 봅니다`}
                       className="ds-press ds-btn3d min-h-[52px] rounded-[16px] text-[17px] disabled:opacity-50"
                       style={on ? solid("green", 4) : { background: "#FFFFFF", boxShadow: "0 4px 0 rgba(0,0,0,.08)", color: tn.fg }}
                     >
@@ -2243,7 +2244,7 @@ function ElderHome() {
                   <span className="ds-num text-[22px] font-black">{fmtWon(storeTotal)}</span>
                 </div>
                 <div className="text-[15px]" style={{ color: TONE.gold.sub }}>
-                  {storeItems.map((i) => i.name).join(" · ")}
+                  {storeItems.map((i) => i.name).join(", ")}
                 </div>
                 {/* 직접 결제는 한 번 더 묻는다 — 한 번 눌러 바로 결제창이 뜨지 않게 (2026-10-19 점검 E09) */}
                 {storeAsk && (
@@ -2313,14 +2314,14 @@ function ElderHome() {
                           payAsk: { by: `${ELDER.name} 님`, at: Date.now() },
                           history: [
                             { at: Date.now(), status: "requested", note: "어르신 스토어" },
-                            { at: Date.now(), status: "awaitingPayment", note: `가족에게 결제 부탁 · ${fmtWon(storeTotal)}` },
+                            { at: Date.now(), status: "awaitingPayment", note: `가족에게 결제 부탁, ${fmtWon(storeTotal)}` },
                           ],
                           proof: null,
                         },
                       });
                       dispatch({
                         type: "pushEvent",
-                        payload: { kind: "장바구니", text: `${ELDER.name} 스토어 ${storeItems.length}건 · 가족에게 결제 부탁 (${fmtWon(storeTotal)})`, color: "#B08D57" },
+                        payload: { kind: "장바구니", text: `${ELDER.name} 스토어 ${storeItems.length}건, 가족에게 결제 부탁 (${fmtWon(storeTotal)})`, color: "#B08D57" },
                       });
                     }}
                   >
@@ -2356,7 +2357,7 @@ function ElderHome() {
             </R>
             {calling && (
               <p className="-mt-2 text-center text-[16px] font-bold" style={{ color: TONE.green.fg }} role="status">
-                관제센터에 전했어요 — {TEACHER.name} 선생님이 곧 전화드려요
+                관제센터에 전했어요. {TEACHER.name} 선생님이 곧 전화드려요
               </p>
             )}
             <R d={90} className="flex flex-col gap-3">
@@ -2376,7 +2377,7 @@ function ElderHome() {
                   const err = player.failed?.key === pkey ? player.failed.code : null;
                   // 녹음 기능 전에 남은 기록 · 데모 씨앗이 아닌 테스트 기록에는 소리가 없다 — 들은 표시만 한다
                   const silent = !m.clip && !(m.seed && !liveHH);
-                  const dayOf = (x) => (isToday(x.at) ? "오늘" : isYesterday(x.at) ? `어제 · ${new Date(x.at).getMonth() + 1}월 ${new Date(x.at).getDate()}일` : spokenDay(x.at));
+                  const dayOf = (x) => (isToday(x.at) ? "오늘" : isYesterday(x.at) ? `어제, ${new Date(x.at).getMonth() + 1}월 ${new Date(x.at).getDate()}일` : spokenDay(x.at));
                   const newDay = i === 0 || dayOf(teacherMsgs[i - 1]) !== dayOf(m);
                   const tn = mine ? TONE.purple : TONE.green;
                   return (
@@ -2384,7 +2385,7 @@ function ElderHome() {
                       {newDay && (
                         <span className="self-center rounded-full px-3 py-1 text-[14px] font-extrabold" style={{ background: "#EEEDEA", color: "#5E5A52" }}>
                           {dayOf(m)}
-                          {i === 0 ? " · 24시간 보관" : ""}
+                          {i === 0 ? ", 24시간 보관" : ""}
                         </span>
                       )}
                       <div className={`flex flex-col gap-1 ${mine ? "items-end" : "items-start"}`}>
@@ -2399,7 +2400,7 @@ function ElderHome() {
                           type="button"
                           onClick={() => playClip(pkey, { clip: m.clip, seed: m.seed }, () => !mine && markPlayed(m.id))}
                           aria-pressed={on}
-                          aria-label={`${mine ? "내가 보낸 목소리" : m.text}${fresh ? " · 새 목소리" : ""} · ${on ? "멈추기" : heard || mine ? "다시 듣기" : "듣기"}`}
+                          aria-label={`${mine ? "내가 보낸 목소리" : m.text}${fresh ? ", 새 목소리" : ""}, ${on ? "멈추기" : heard || mine ? "다시 듣기" : "듣기"}`}
                           className="ds-press flex h-[62px] w-[80%] items-center gap-2.5 px-3.5"
                           style={{
                             background: tn.bg,
@@ -2418,13 +2419,13 @@ function ElderHome() {
                         {mine ? (
                           <span className="text-[14px] font-bold" style={{ color: "#6B6658" }}>
                             {spokenTime(m.at)}
-                            {silent ? " · 소리 없는 예전 기록" : ""}
+                            {silent ? ", 소리 없는 예전 기록" : ""}
                           </span>
                         ) : (
                           <span className="flex items-center gap-2">
                             <span className="text-[14px] font-bold" style={{ color: "#6B6658" }}>
                               {spokenTime(m.at)}
-                              {player.busy === pkey ? " · 받는 중" : silent ? " · 소리 없는 예전 기록" : ""}
+                              {player.busy === pkey ? ", 받는 중" : silent ? ", 소리 없는 예전 기록" : ""}
                             </span>
                             {/* 내려받기는 받은 메시지에만. 파일명은 ASCII (한글 download 속성은 크롬이 버린다 · 실측) */}
                             {(m.clip || (m.seed && !liveHH)) && (
@@ -2569,7 +2570,7 @@ function ElderHome() {
                 type="button"
                 onClick={() => setTab(t.key)}
                 aria-current={active ? "page" : undefined}
-                aria-label={n ? `${t.label} — 안 들은 메시지 ${n}개` : undefined}
+                aria-label={n ? `${t.label}: 안 들은 메시지 ${n}개` : undefined}
               >
                 {n > 0 && (
                   <span
@@ -2627,7 +2628,7 @@ function ElderHome() {
                 type="button"
                 onClick={() => setCalSel((s) => (s === c.day ? null : c.day))}
                 aria-pressed={calSel === c.day}
-                aria-label={`${c.day}일${c.today ? " 오늘" : ""}${c.count ? ` · 일정 ${c.count}건` : ""}`}
+                aria-label={`${c.day}일${c.today ? " 오늘" : ""}${c.count ? `, 일정 ${c.count}건` : ""}`}
                 style={calSel === c.day ? { background: "#1B2340", color: "#FFFFFF" } : c.today ? { background: TONE.beige.bg, borderColor: "#C9A064" } : undefined}
               >
                 <span>{c.day}</span>
@@ -2670,11 +2671,11 @@ function ElderHome() {
               {cancelledEvents.map((x) => (
                 <p key={`${x.id}-${x.removed.at}`} className="rounded-[20px] px-4 py-3 text-[17px] leading-[1.5]" style={{ background: TONE.gray.bg, color: TONE.gray.fg }}>
                   <b className="block line-through decoration-[#5E5A52]/50">
-                    {spokenDay(x.at)} · {cleanTitle(x.title)}
+                    {spokenDay(x.at)}, {cleanTitle(x.title)}
                   </b>
                   <span className="block text-[16px]">
                     {cancelWho(x.removed.by)}
-                    {x.removed.reason ? ` · ${x.removed.reason}` : ""}
+                    {x.removed.reason ? `, ${x.removed.reason}` : ""}
                   </span>
                 </p>
               ))}
@@ -2714,7 +2715,7 @@ function ElderHome() {
                 </b>
                 <span className="block text-[17px] font-extrabold">{d.elderLabel}</span>
                 <span className="text-[15px]" style={{ color: "#5E6270" }}>
-                  {d.suppOnly ? "건강식품" : [...d.items.map((i) => stripIngredient(i.name)), ...(d.supplements || []).map(supplementShort)].join(" · ")}
+                  {d.suppOnly ? "건강식품" : [...d.items.map((i) => stripIngredient(i.name)), ...(d.supplements || []).map(supplementShort)].join(", ")}
                 </span>
               </span>
             </Card>
@@ -2736,7 +2737,7 @@ function ElderHome() {
         {supplements.map((s) => {
           const left = daysLeft(s);
           // 재구매 부탁 — 그 요청이 취소 · 거절되면 다시 부탁할 수 있게 요청 상태로 읽는다 (요청이 없는 옛 표시는 그대로)
-          const ask = (state.requests || []).find((r) => r.type === "건강식품 재구매" && String(r.detail || "").startsWith(`${s.name} —`));
+          const ask = (state.requests || []).find((r) => r.type === "건강식품 재구매" && [`${s.name} —`, `${s.name}:`].some((x) => String(r.detail || "").startsWith(x)));
           const done = ask ? !["cancelled", "rejected"].includes(ask.status) : !!reordered[s.id];
           return (
             <Card key={s.id} r={20} pad={14} className="flex flex-col gap-2.5" style={{ boxShadow: "0 3px 0 #E6E2DA" }}>
@@ -2746,11 +2747,11 @@ function ElderHome() {
                   <span className="text-[15px]" style={{ color: "#5E6270" }}>
                     {[
                       `${s.slot} ${s.perDay || 1}${s.unit || "정"}`,
-                      remainNow(s) != null ? `${remainNow(s)}${s.unit || "정"} 남음 · ${left}일치` : null,
+                      remainNow(s) != null ? `${remainNow(s)}${s.unit || "정"} 남음, ${left}일치` : null,
                       s.expiry ? `유통기한 ${s.expiry}` : null,
                     ]
                       .filter(Boolean)
-                      .join(" · ")}
+                      .join(", ")}
                   </span>
                 </span>
                 {s.alert && (
@@ -2781,7 +2782,7 @@ function ElderHome() {
                           id: `rq-${Date.now()}`,
                           dir: "fromElder",
                           type: "건강식품 재구매",
-                          detail: `${s.name} — ${s.alert} (${[left != null ? `${left}일치 남음` : null, s.expiry ? `유통기한 ${s.expiry}` : null].filter(Boolean).join(" · ")})`,
+                          detail: `${s.name}: ${s.alert} (${[left != null ? `${left}일치 남음` : null, s.expiry ? `유통기한 ${s.expiry}` : null].filter(Boolean).join(", ")})`,
                           amount: null,
                           preferredDate: null,
                           urgency: "normal",
@@ -2794,7 +2795,7 @@ function ElderHome() {
                       });
                       dispatch({
                         type: "pushEvent",
-                        payload: { kind: "구매", text: `${ELDER.name} 건강식품 재구매 요청 — ${s.name}`, color: "#B08D57" },
+                        payload: { kind: "구매", text: `${ELDER.name} 건강식품 재구매 요청: ${s.name}`, color: "#B08D57" },
                       });
                     }}
                   >
@@ -2873,7 +2874,7 @@ function ElderHome() {
 
       {/* 지금 우리 동네 — 실외. 아직 예시 날씨 (2026-10-02 QA). REQ-01 — 보호자가 고른 우선 항목이 앞으로 */}
       <Sheet open={infoSheet === "weather"} onClose={() => setInfoSheet(null)} label="지금 우리 동네">
-        <SheetTitle sub={`${ELDER.dong || "우리 동네"} · 날씨 케이웨더 · 예시`} title="지금 우리 동네" />
+        <SheetTitle sub={`${ELDER.dong || "우리 동네"}, 날씨 케이웨더, 예시`} title="지금 우리 동네" />
         <div className="ds-g2" style={{ gap: 8 }}>
           {[
             { label: "지금", value: ELDER_NOW.tempLabel, level: "neutral" },
@@ -2885,7 +2886,7 @@ function ElderHome() {
               <div key={f.label} className="rounded-[18px] p-3.5" style={{ background: warn ? TONE.brown.bg : "#FFFFFF", boxShadow: "0 3px 0 #E6E2DA" }}>
                 <div className="text-[14px] font-extrabold" style={{ color: "#5E6270" }}>
                   {f.label}
-                  {state.priority.factors.includes(f.label) ? " · 먼저 볼 것" : ""}
+                  {state.priority.factors.includes(f.label) ? ", 먼저 볼 것" : ""}
                 </div>
                 <div className="text-[21px] font-black" style={{ color: warn ? TONE.brown.fg : "#1B2340" }}>
                   {f.value}
@@ -2924,11 +2925,11 @@ function ElderHome() {
               type: "pushEvent",
               payload:
                 ev.approval === "pending"
-                  ? { kind: "일정", text: `어르신 일정등록 요청 — ${ev.title}${ev.escort ? " · 동행 필요" : ""} · 관제 검토 대기`, color: "#B08D57" }
-                  : { kind: "일정", text: `어르신 간단등록 · ${ev.title}`, color: "#8FA9CC" },
+                  ? { kind: "일정", text: `어르신 일정등록 요청: ${ev.title}${ev.escort ? ", 동행 필요" : ""}, 관제 검토 대기`, color: "#B08D57" }
+                  : { kind: "일정", text: `어르신 간단등록, ${ev.title}`, color: "#8FA9CC" },
             });
             setEventSheet(false);
-            toast(ev.approval === "pending" ? "남겼어요 · 관제가 확인하면 확정돼요" : "일정을 남겼어요 · 가족에게도 보여요");
+            toast(ev.approval === "pending" ? "남겼어요. 관제가 확인하면 확정돼요" : "일정을 남겼어요. 가족에게도 보여요");
           }}
         />
       )}
@@ -2979,7 +2980,7 @@ function ElderHome() {
               id: `rq-${now0}`,
               dir: "fromElder",
               type: askSel.name,
-              detail: [askSel.scope, whenSaid ? `희망: ${whenSaid}` : "일정은 선생님이 연락드려 정함", appt ? `다음 외래 동행: ${appt.title || "진료"}` : hospital ? `병원: ${hospital}` : null].filter(Boolean).join(" · "),
+              detail: [askSel.scope, whenSaid ? `희망: ${whenSaid}` : "일정은 선생님이 연락드려 정함", appt ? `다음 외래 동행: ${appt.title || "진료"}` : hospital ? `병원: ${hospital}` : null].filter(Boolean).join(", "),
               amount,
               preferredDate: ymd || null,
               preferredTime: hm || null,
@@ -2994,8 +2995,8 @@ function ElderHome() {
               status: paid ? "awaitingPayment" : "requested",
               ...(paid && pay === "family" ? { payAsk: { by: `${ELDER.name} 님`, at: now0 } } : {}),
               history: [
-                { at: now0, status: "requested", note: `어르신 해주세요 · 희망 ${whenSaid || "선생님과 정함"}${appt ? " · 다음 외래 동행" : hospital ? ` · ${hospital}` : ""}` },
-                ...(paid ? [{ at: now0, status: "awaitingPayment", note: pay === "family" ? `가족에게 결제 부탁 · ${fmtWon(amount)}` : `어르신 결제 · ${fmtWon(amount)}` }] : []),
+                { at: now0, status: "requested", note: `어르신 해주세요, 희망 ${whenSaid || "선생님과 정함"}${appt ? ", 다음 외래 동행" : hospital ? `, ${hospital}` : ""}` },
+                ...(paid ? [{ at: now0, status: "awaitingPayment", note: pay === "family" ? `가족에게 결제 부탁, ${fmtWon(amount)}` : `어르신 결제, ${fmtWon(amount)}` }] : []),
               ],
               proof: null,
             };
@@ -3004,7 +3005,7 @@ function ElderHome() {
               type: "pushEvent",
               payload: {
                 kind: "부탁",
-                text: `${ELDER.name} 해주세요 — ${reqTitle(req)} · ${!paid ? (amount === 0 ? "무료" : "요금 확인 후 안내") : pay === "family" ? `가족에게 결제 부탁 ${fmtWon(amount)}` : `어르신 결제 ${fmtWon(amount)}`}`,
+                text: `${ELDER.name} 해주세요: ${reqTitle(req)}, ${!paid ? (amount === 0 ? "무료" : "요금 확인 후 안내") : pay === "family" ? `가족에게 결제 부탁 ${fmtWon(amount)}` : `어르신 결제 ${fmtWon(amount)}`}`,
                 color: "#B08D57",
               },
             });
@@ -3031,20 +3032,20 @@ function ElderHome() {
                 id: `rq-${Date.now()}`,
                 dir: "fromElder",
                 type: "복지혜택 안내 부탁",
-                detail: `받을 수 있는 나라 혜택 확인 부탁 — 가능 ${welfareN.high}건 · 확인 필요 ${welfareN.check}건 (어르신 해주세요)`,
+                detail: `받을 수 있는 나라 혜택 확인 부탁. 가능 ${welfareN.high}건, 확인 필요 ${welfareN.check}건 (어르신 해주세요)`,
                 amount: 0,
                 preferredDate: null,
                 urgency: "normal",
                 assignee: assigneeNow() || "",
                 photos: [],
                 status: "requested",
-                history: [{ at: Date.now(), status: "requested", note: "어르신 해주세요 · 복지 혜택" }],
+                history: [{ at: Date.now(), status: "requested", note: "어르신 해주세요, 복지 혜택" }],
                 proof: null,
               },
             });
             dispatch({
               type: "pushEvent",
-              payload: { kind: "복지", text: `${ELDER.name} 복지혜택 안내 부탁 — 자동 매칭 ${welfareN.high + welfareN.check}건`, color: "#B08D57" },
+              payload: { kind: "복지", text: `${ELDER.name} 복지혜택 안내 부탁: 자동 매칭 ${welfareN.high + welfareN.check}건`, color: "#B08D57" },
             });
           }}
         />
@@ -3063,7 +3064,7 @@ function ElderHome() {
           dispatch({ type: "demo", payload: { sos: true, sosAt: Date.now() } });
           dispatch({
             type: "pushEvent",
-            payload: { kind: "SOS", text: `${elderWho()} SOS 발신 · 가족·관제 동시 점등`, color: "#FF8A80" },
+            payload: { kind: "SOS", text: `${elderWho()} SOS 발신, 가족·관제 동시 점등`, color: "#FF8A80" },
           });
         }}
       />
@@ -3110,7 +3111,7 @@ function MyEventRow({ e, today = false, month = false, approvalWord, confirming,
           <div className="text-[17px] font-extrabold leading-[1.35]">{cleanTitle(e.title)}</div>
           <div className="text-[15px]" style={{ color: "#4A4F5E" }}>
             {spokenTime(e.at)}
-            {approvalWord(e) && ` · ${approvalWord(e)}`}
+            {approvalWord(e) && `, ${approvalWord(e)}`}
           </div>
         </div>
         {today && <Pill bg="#1B2340" fg="#FFFFFF">오늘</Pill>}
@@ -3187,9 +3188,9 @@ function ElderEventSheet({ onClose, onCreate, initial = null }) {
       <p className="-mt-1 text-[16px] leading-[1.5]" style={{ color: "#5E6270" }}>
         {initial
           ? initial.approval === "approved"
-            ? "관제가 확정한 일정이라, 날짜 · 시간을 바꾸면 관제가 다시 확인해요."
-            : "날짜 · 시간만 바꿀 수 있어요. 다른 일로 바꾸시려면 지우고 다시 남겨 주세요."
-          : "병원 · 부탁할 일은 관제가 확인한 뒤 확정됩니다."}
+            ? "관제가 확정한 일정이라, 날짜·시간을 바꾸면 관제가 다시 확인해요."
+            : "날짜·시간만 바꿀 수 있어요. 다른 일로 바꾸시려면 지우고 다시 남겨 주세요."
+          : "병원, 부탁할 일은 관제가 확인한 뒤 확정됩니다."}
       </p>
       {initial ? (
         <div className="text-[19px] font-extrabold">
@@ -3209,7 +3210,7 @@ function ElderEventSheet({ onClose, onCreate, initial = null }) {
       )}
       <ElderDateTime ymd={when.ymd} hm={when.hm} onChange={setWhen} title="언제인가요?" />
       <Btn tone={ready && changed ? "navy" : "stone"} h={64} r={22} px={5} disabled={!ready || !changed} onClick={save} className="text-[20px]" style={ready && changed ? undefined : { background: "#D8D3C7", boxShadow: "0 5px 0 #C4BEB1", color: "#5E5A52" }}>
-        {!ready ? (!kind ? "무슨 일인지 골라 주세요" : "날짜 · 시간을 골라 주세요") : !changed ? "바꿀 날짜 · 시간을 골라 주세요" : initial ? "바꾸기" : "남기기"}
+        {!ready ? (!kind ? "무슨 일인지 골라 주세요" : "날짜·시간을 골라 주세요") : !changed ? "바꿀 날짜·시간을 골라 주세요" : initial ? "바꾸기" : "남기기"}
       </Btn>
       <WhiteBtn className="text-[18px]" onClick={onClose}>
         닫기
@@ -3238,12 +3239,12 @@ function AskDoctorRow({ q, n, done = false, player, playClip, confirming, onAskR
         </span>
         <div className="min-w-0 flex-1">
           <b className="block text-[17px] font-extrabold leading-[1.45]" style={{ color: done ? "#5E5A52" : "#1B2340" }}>
-            {q.text || `말로 남기신 질문${q.secs ? ` · ${clock(q.secs)}` : ""}`}
+            {q.text || `말로 남기신 질문${q.secs ? `, ${clock(q.secs)}` : ""}`}
           </b>
           <span className="text-[15px] font-bold" style={{ color: tn.fg }}>
             {q.sourceLabel}
-            {q.editedAt ? " · 다시 말씀하심" : ""}
-            {done ? " · 해결했어요" : ""}
+            {q.editedAt ? ", 다시 말씀하심" : ""}
+            {done ? ", 해결했어요" : ""}
           </span>
         </div>
       </div>
@@ -3365,7 +3366,7 @@ function FamilyVoices({ targets, sel, onSelect, threadFor, onPlay, onSend, serve
     if (!active || id !== selId) {
       recorder.cancel();
       setRecId(null);
-      setProblem({ id, text: active ? "다른 분을 고르셔서 녹음을 멈췄어요 — 보내지 않았어요" : "화면을 옮기셔서 녹음을 멈췄어요 — 보내지 않았어요" });
+      setProblem({ id, text: active ? "다른 분을 고르셔서 녹음을 멈췄어요. 보내지 않았어요" : "화면을 옮기셔서 녹음을 멈췄어요. 보내지 않았어요" });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active, selId]);
@@ -3397,14 +3398,14 @@ function FamilyVoices({ targets, sel, onSelect, threadFor, onPlay, onSend, serve
           const isOn = sel === i;
           const unread = threadFor(t).filter((m) => m.dir === "in" && !m.played).length;
           const p = t.tz ? localPart(t.tz) : null;
-          const note = unread > 0 ? "새 목소리" : t.tz ? `${t.sub}${p ? ` · ${p}` : ""}` : t.id === "all" ? "모두에게" : t.sub;
+          const note = unread > 0 ? "새 목소리" : t.tz ? `${t.sub}${p ? `, ${p}` : ""}` : t.id === "all" ? "모두에게" : t.sub;
           return (
             <button
               key={t.id}
               type="button"
               onClick={() => onSelect(i)}
               aria-pressed={isOn}
-              aria-label={`${t.name}${unread ? ` — 새 목소리 ${unread}개` : ""}`}
+              aria-label={`${t.name}${unread ? `, 새 목소리 ${unread}개` : ""}`}
               className="ds-tap flex items-center gap-2.5 rounded-[24px] p-3 text-left"
               style={{ background: c.bg, border: `3px solid ${isOn ? c.title : "transparent"}` }}
             >
@@ -3444,7 +3445,7 @@ function FamilyVoices({ targets, sel, onSelect, threadFor, onPlay, onSend, serve
               <div key={m.id} className={`flex flex-col gap-1 ${mine ? "items-end" : "items-start"}`}>
                 <span className="flex items-center gap-1 text-[14px] font-bold" style={{ color: "#5E6270" }}>
                   {fresh && <span className="ds-dot" aria-hidden="true" style={{ width: 8, height: 8 }} />}
-                  {mine ? m.text : v.name} · {isToday(m.at) ? "" : `${spokenDay(m.at)} `}
+                  {mine ? m.text : v.name}, {isToday(m.at) ? "" : `${spokenDay(m.at)} `}
                   {spokenTime(m.at)}
                 </span>
                 {/* 듣기 — 말풍선 자체가 듣기 버튼. 듣는 중에 다시 누르면 멈춘다. 보낸 것은 녹음이 있을 때만 */}
@@ -3453,7 +3454,7 @@ function FamilyVoices({ targets, sel, onSelect, threadFor, onPlay, onSend, serve
                   onClick={() => onPlay(m)}
                   disabled={mine && !m.clip}
                   aria-pressed={playing}
-                  aria-label={`${mine ? "내가 보낸 목소리" : `${v.name}의 목소리`}${fresh ? " · 새 목소리" : ""} · ${playing ? "멈추기" : m.played || mine ? "다시 듣기" : "듣기"}`}
+                  aria-label={`${mine ? "내가 보낸 목소리" : `${v.name}의 목소리`}${fresh ? ", 새 목소리" : ""}, ${playing ? "멈추기" : m.played || mine ? "다시 듣기" : "듣기"}`}
                   className="ds-press flex h-[60px] w-[80%] items-center gap-2.5 px-3.5 disabled:cursor-default"
                   style={{ background: mine ? TONE.purple.bg : tn.bg, boxShadow: `0 3px 0 ${c.sh}`, borderRadius: mine ? "20px 20px 6px 20px" : "20px 20px 20px 6px" }}
                 >
@@ -3467,7 +3468,7 @@ function FamilyVoices({ targets, sel, onSelect, threadFor, onPlay, onSend, serve
                 </button>
                 {m.text && !mine && <p className="max-w-[86%] text-[16px] leading-[1.5]">{m.text}</p>}
                 {/* 받은 목소리 신고 · 차단 요청 — 관제에 (lib/report.js · 구글 플레이 사용자 생성 콘텐츠 정책) */}
-                {!mine && <ReportButton big refId={`voice-${m.id}`} what={`${v.name}의 목소리 · ${spokenTime(m.at)}`} who={reporter} role="elder" canBlock />}
+                {!mine && <ReportButton big refId={`voice-${m.id}`} what={`${v.name}의 목소리, ${spokenTime(m.at)}`} who={reporter} role="elder" canBlock />}
               </div>
             );
           })
@@ -3591,7 +3592,7 @@ function ElderWelfareSheet({ matches, counts, asked, onAsk, onClose }) {
         </div>
       ) : (
         <Btn tone="navy" h={66} r={22} px={5} className="text-[19px]" onClick={onAsk}>
-          선생님이 알려 드려요 · 부탁하기
+          선생님이 알려 드려요. 부탁하기
         </Btn>
       )}
       <WhiteBtn className="text-[18px]" onClick={onClose}>
@@ -3632,7 +3633,7 @@ function ElderReqDateSheet({ req, onClose, onSave }) {
             style={ready ? undefined : { background: "#D8D3C7", boxShadow: "0 4px 0 #C4BEB1", color: "#5E5A52" }}
             onClick={() => ready && onSave(req, when.ymd, when.hm)}
           >
-            {ready ? "이 날짜로 바꾸기" : "바꿀 날짜 · 시간을 골라 주세요"}
+            {ready ? "이 날짜로 바꾸기" : "바꿀 날짜·시간을 골라 주세요"}
           </Btn>
         </>
       ) : (
@@ -3800,12 +3801,12 @@ function ElderAskSheet({ item, sent, approver, onAsk, onCallOps, onClose, hospit
                           {dateLabel(kstYmd(appt.at))} {clock12(kstHm(appt.at))}
                         </span>
                         <span className="block text-[17px] font-bold" style={{ color: "#5E6270" }}>
-                          다음 외래 · {appt.title} · {clock12(nextApptStart(item.name, appt))} {d.nextApptMeet || "시작"}
+                          다음 외래, {appt.title}, {clock12(nextApptStart(item.name, appt))} {d.nextApptMeet || "시작"}
                         </span>
                       </button>
                     )}
                     <button type="button" aria-pressed={pick === "direct"} onClick={() => setPick("direct")} className="ds-press rounded-[20px] px-4 py-3.5 text-left" style={optStyle(pick === "direct")}>
-                      <span className="block text-[19px] font-extrabold">병원 · 날짜 직접 고르기</span>
+                      <span className="block text-[19px] font-extrabold">병원, 날짜 직접 고르기</span>
                       {!appt && (
                         <span className="block text-[17px] font-bold" style={{ color: "#5E6270" }}>
                           등록된 다음 외래가 없어요
@@ -3843,7 +3844,7 @@ function ElderAskSheet({ item, sent, approver, onAsk, onCallOps, onClose, hospit
                     <button type="button" aria-pressed={pay === "self"} onClick={() => setPay("self")} className="ds-press rounded-[20px] px-4 py-3.5 text-left" style={optStyle(pay === "self")}>
                       <span className="block text-[19px] font-extrabold">제가 결제할게요</span>
                       <span className="block text-[16px] font-bold" style={{ color: "#5E6270" }}>
-                        카드 · 계좌이체 (결제창이 열려요)
+                        카드·계좌이체 (결제창이 열려요)
                       </span>
                     </button>
                     <button type="button" aria-pressed={pay === "family"} onClick={() => setPay("family")} className="ds-press rounded-[20px] px-4 py-3.5 text-left" style={optStyle(pay === "family")}>

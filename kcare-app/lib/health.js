@@ -4,6 +4,7 @@
 
 // 민감정보 동의 안내문. 글을 바꾸면 version 도 바꾼다 — 동의 기록에는 이 판 이름이 남는다.
 // 보유 기간 · 문장은 회사(법률 검토)가 확정한다.
+// 동의를 받은 문안 그대로 둔다: 문장 부호만 바꿔도 기록된 판(version)과 달라진다 (docs/DESIGN-RULES.md)
 export const HEALTH_CONSENT = {
   version: "2026-12-22",
   title: "건강정보 수집 · 이용 동의",
@@ -116,7 +117,7 @@ export function bandWeekText(b) {
   if (b.loading) return "확인 중";
   if (b.failed) return "불러오지 못함";
   if (!b.people.length) return "밴드 연결 전";
-  return b.people.map((p) => `${b.people.length > 1 ? `${p.name} 님 ` : ""}7일 중 ${p.days.length}일 기록`).join(" · ");
+  return b.people.map((p) => `${b.people.length > 1 ? `${p.name} 님 ` : ""}7일 중 ${p.days.length}일 기록`).join(", ");
 }
 export const avgOf = (days, key) => {
   const v = days.map((d) => d[key]).filter((x) => x !== null && x !== undefined);
@@ -163,7 +164,7 @@ export function cleanCheck(v) {
   return VALUES.some((k) => r[k] !== "none") ? r : null;
 }
 export const resultText = (k, r) => (k === "app" && r === "none" ? "안 봄" : CHECK_RESULT[r]);
-export const checkText = (r) => CHECK_ITEMS.map(([k, label]) => `${label} ${resultText(k, r[k])}`).join(" · ");
+export const checkText = (r) => CHECK_ITEMS.map(([k, label]) => `${label} ${resultText(k, r[k])}`).join(", ");
 
 // 어르신 한 분의 단계 — row: { link, askedAt, check } (pages/api/health/center.js)
 export function linkStage(row, now = Date.now()) {

@@ -62,7 +62,7 @@ const SECTIONS = [
       { no: 5, label: "추가 안심방문", clay: "safeVisit" },
       { no: 6, label: "함께 해요", clay: "together" },
       { no: 15, label: "함께가요", clay: "outing" },
-      { no: 14, label: "자녀 · 손주 동행", clay: "escort2" },
+      { no: 14, label: "자녀·손주 동행", clay: "escort2" },
       { no: 12, label: "응급 대응", clay: "siren", tone: "danger" },
     ],
   },
@@ -77,9 +77,9 @@ const INACTIVE = SERVICE_MENU.filter((s) => !s.active);
 const MED_CHANGE = {
   no: "med-change",
   name: "약이 바뀌었어요",
-  priceLabel: "무료 · 담당 컨시어지가 새 약봉투를 보고 복약 일정을 고칩니다",
+  priceLabel: "무료, 담당 컨시어지가 새 약봉투를 보고 복약 일정을 고칩니다",
   amount: 0,
-  detail: "바뀐 약 이름 · 먹는 때(아침 · 점심 · 저녁) · 바뀐 날을 적어 주세요.",
+  detail: "바뀐 약 이름·먹는 때(아침·점심·저녁), 바뀐 날을 적어 주세요.",
 };
 
 // 요청 그림 — 제목에서 짐작한다 (없으면 문서)
@@ -158,19 +158,19 @@ export default function RequestsPage() {
         id: `rq-${Date.now()}`,
         dir: "fromGuardian",
         type: `복지혜택 신청 도움 · ${m.policy.name}`,
-        detail: `${m.policy.summary} — ${m.policy.value}. 신청 경로: ${m.policy.apply} (${m.policy.org} · ${m.policy.contact}). 확인할 것: ${m.checks}`,
+        detail: `${m.policy.summary}: ${m.policy.value}. 신청 경로: ${m.policy.apply} (${m.policy.org}, ${m.policy.contact}). 확인할 것: ${m.checks}`,
         amount: 0,
         preferredDate: null,
         urgency: "normal",
         assignee: assigneeNow() || "", // 가구 담당 컨시어지가 승인한다 (2026-10-05)
         photos: [],
         status: "requested",
-        history: [{ at: Date.now(), status: "requested", note: "보호자 앱 · 복지혜택 신청 도움 요청" }],
+        history: [{ at: Date.now(), status: "requested", note: "보호자 앱, 복지혜택 신청 도움 요청" }],
         proof: null,
       },
     });
     dispatch({ type: "welfareStatus", id: m.policy.id, status: "신청예정", by: "보호자" });
-    dispatch({ type: "pushEvent", payload: { kind: "복지", text: `보호자 복지혜택 신청 도움 요청 — ${m.policy.name}`, color: "#F0D9A8" } });
+    dispatch({ type: "pushEvent", payload: { kind: "복지", text: `보호자 복지혜택 신청 도움 요청: ${m.policy.name}`, color: "#F0D9A8" } });
   };
   const welfareItem = SERVICE_MENU.find((s) => s.no === 9);
 
@@ -187,7 +187,7 @@ export default function RequestsPage() {
   return (
     <>
       <Head>
-        <title>해주세요 — K-CARE</title>
+        <title>해주세요 | K-CARE</title>
       </Head>
       <FamilyLayout sub="해주세요" title="무엇을 부탁드릴까요?" face={false}>
         {/* 보호자가 할 일 — 결제 · 수락 대기 (시안 맨 위 큰 카드) */}
@@ -302,7 +302,7 @@ export default function RequestsPage() {
                     onClick={() => {
                       if (sent) return;
                       setWanted((w) => ({ ...w, [s.no]: true }));
-                      dispatch({ type: "pushEvent", payload: { kind: "수요", text: `미개시 서비스 수요 신호 — ${s.name}`, color: "#8FA9CC" } });
+                      dispatch({ type: "pushEvent", payload: { kind: "수요", text: `미개시 서비스 수요 신호: ${s.name}`, color: "#8FA9CC" } });
                     }}
                     className="ds-press inline-flex min-h-[40px] items-center gap-1 rounded-full px-3.5 text-[15px] font-bold"
                     style={sent ? { background: TONE.green.bg, color: TONE.green.fg } : { background: "#EEEDEA", color: "#5E5A52" }}
@@ -314,7 +314,7 @@ export default function RequestsPage() {
               })}
             </EvenGrid>
             <p className="text-[13px]" style={{ color: "#5E6270" }}>
-              {Object.keys(wanted).length ? "알려 주셔서 감사합니다 — 열리면 먼저 안내드릴게요." : "필요하시면 눌러서 알려 주세요 — 열리면 먼저 안내드려요."}
+              {Object.keys(wanted).length ? "알려 주셔서 감사합니다. 열리면 먼저 안내드릴게요." : "필요하시면 눌러서 알려 주세요. 열리면 먼저 안내드려요."}
             </p>
           </div>
         )}
@@ -333,7 +333,7 @@ export default function RequestsPage() {
               className="ds-press flex min-h-[48px] items-center justify-between rounded-[18px] px-4 text-[16px] font-extrabold"
               style={{ background: "#F3F1EC" }}
             >
-              완료 · 종결 {closed.length}건
+              완료, 종결 {closed.length}건
               <span style={{ transform: closedOpen ? "rotate(180deg)" : undefined }}>
                 <Line name="chevD" size={20} />
               </span>
@@ -350,13 +350,13 @@ export default function RequestsPage() {
         {/* 나라 지원 혜택 — 질문 · 판정 목록 · 신청 도움 요청 */}
         {welfareOpen && (
           <Sheet onClose={() => setWelfareOpen(false)} label="나라 지원 혜택">
-            <SheetTitle sub={`높음 ${welfareN.high} · 확인 ${welfareN.check}`} title="나라 지원 혜택" />
+            <SheetTitle sub={`높음 ${welfareN.high}, 확인 ${welfareN.check}`} title="나라 지원 혜택" />
             <p className="text-[14px] leading-[1.6]" style={{ color: "#5E6270" }}>
-              {honor} 정보로 정책 79건을 자동 판정했습니다 · 무료 회원도 이용 · 2026-09-04 검증
+              {honor} 정보로 정책 79건을 자동 판정했습니다. 무료 회원도 이용, 2026-09-04 검증
             </p>
             {/* 미확인 항목 — 보호자가 답하면 '추가확인'이 '높음'으로 바뀐다 (시트의 노란 입력칸) */}
             <div className="flex flex-col gap-2.5 rounded-[20px] bg-white p-3.5" style={{ boxShadow: "0 3px 0 #E6E2DA" }}>
-              <div className="text-[15px] font-extrabold">몇 가지만 확인해 주세요 — 답할수록 판정이 정확해집니다</div>
+              <div className="text-[15px] font-extrabold">몇 가지만 확인해 주세요. 답할수록 판정이 정확해집니다</div>
               {ASK_GUARDIAN.map((q) => {
                 const cur = answers[q.key];
                 const opts = q.options || ["Y", "N"];
@@ -382,7 +382,7 @@ export default function RequestsPage() {
                         type="button"
                         onClick={() => cur != null && dispatch({ type: "welfareAnswer", key: q.key, value: null })}
                         aria-pressed={cur == null}
-                        aria-label={`${q.q} — 모름`}
+                        aria-label={`${q.q}: 모름`}
                         className="ds-press min-h-[40px] rounded-[12px] px-3 text-[14px] font-extrabold"
                         style={cur == null ? { background: "#5E6270", color: "#FFFFFF" } : { background: "#F3F1EC", color: "#3A3F50" }}
                       >
@@ -393,7 +393,7 @@ export default function RequestsPage() {
                 );
               })}
               <p className="text-[12px] leading-[1.6]" style={{ color: "#5E6270" }}>
-                답은 관제·담당 컨시어지에게만 보이고, 자동판정에만 씁니다. 모르시면 &lsquo;모름&rsquo;으로 두세요 — 방문 때 확인합니다. 잘못 누른 답도 &lsquo;모름&rsquo;을 누르면 지워집니다.
+                답은 관제·담당 컨시어지에게만 보이고, 자동판정에만 씁니다. 모르시면 &lsquo;모름&rsquo;으로 두세요. 방문 때 확인합니다. 잘못 누른 답도 &lsquo;모름&rsquo;을 누르면 지워집니다.
               </p>
             </div>
             <div className="rounded-[20px] bg-white p-3" style={{ boxShadow: "0 3px 0 #E6E2DA" }}>
@@ -436,7 +436,7 @@ export default function RequestsPage() {
               dispatch({ type: "addRequest", payload: req });
               dispatch({
                 type: "pushEvent",
-                payload: { kind: "해주세요", text: `보호자 해주세요 — ${reqTitle(req)}${req.status === "awaitingPayment" ? ` · 결제 ${fmtWon(req.amount)} 후 컨시어지 확인 · 관제 승인` : " · 컨시어지 확인 · 관제 승인 대기"}`, color: "#8FA9CC" },
+                payload: { kind: "해주세요", text: `보호자 해주세요: ${reqTitle(req)}${req.status === "awaitingPayment" ? `, 결제 ${fmtWon(req.amount)} 후 컨시어지 확인, 관제 승인` : ", 컨시어지 확인, 관제 승인 대기"}`, color: "#8FA9CC" },
               });
               // 결제는 요청할 때 먼저 — 가족 누구나 바로 결제창으로 (2026-10-22 · 전에는 주 보호자만). 무료 요청은 시트가 완료 화면을 보인다
               if (req.status === "awaitingPayment") {
@@ -459,7 +459,7 @@ export default function RequestsPage() {
               onClose={() => setEditing(null)}
               onSave={(patch) => {
                 dispatch({ type: "editRequest", id: cur.id, patch, by: "보호자", title: svcTitle(cur.type) });
-                dispatch({ type: "pushEvent", payload: { kind: "해주세요", text: `보호자 해주세요 내용 수정 — ${svcTitle(cur.type)} · 담당 컨시어지 확인 전`, color: "#8FA9CC" } });
+                dispatch({ type: "pushEvent", payload: { kind: "해주세요", text: `보호자 해주세요 내용 수정: ${svcTitle(cur.type)}, 담당 컨시어지 확인 전`, color: "#8FA9CC" } });
                 setEditing(null);
               }}
             />
@@ -473,7 +473,7 @@ export default function RequestsPage() {
 // 진행 단계 — 보호자 · 어르신 요청: 결제 → 컨시어지 확인 → 관제 승인 → 일정 확정 → 완료 (2026-10-22).
 // 컨시어지 제안: 제안 → 수락(결제) → 확정 → 진행 → 완료. 금액이 없는 것은 첫 단계를 '요청'으로 부른다.
 const STEPS_ASK = ["결제", "컨시어지 확인", "관제 승인", "일정 확정", "완료"];
-const STEPS_PROPOSAL = ["제안", "수락 · 결제", "확정", "진행", "완료"];
+const STEPS_PROPOSAL = ["제안", "수락·결제", "확정", "진행", "완료"];
 function stepOf(r) {
   if ((CLOSED.includes(r.status) && r.status !== "done") || isVisitCall(r) || isStoreOrder(r)) return -1;
   if (approverOf(r) !== "concierge") {
@@ -532,7 +532,7 @@ function useReq(req, onboarding, payments) {
     ? `${honor} → 관제`
     : {
         fromConcierge: approver === "elder" ? `컨시어지 제안 → ${honor} 승인` : "컨시어지 제안 → 보호자 승인",
-        fromElder: req.status === "awaitingPayment" ? `${honor} 부탁 · ${payerOf(req) === "elder" ? "직접 결제" : "가족 결제 대기"}` : `${honor} → 담당 컨시어지 → 관제`,
+        fromElder: req.status === "awaitingPayment" ? `${honor} 부탁, ${payerOf(req) === "elder" ? "직접 결제" : "가족 결제 대기"}` : `${honor} → 담당 컨시어지 → 관제`,
         fromGuardian: "보호자 → 담당 컨시어지 → 관제",
         fromOps: "관제 → 보호자", // 복지혜택 안내 (2026-09-04)
       }[req.dir];
@@ -555,7 +555,7 @@ function useReq(req, onboarding, payments) {
   const goPay = () => router.push(payHref({ kind: "request", amount: req.amount, orderName: reqTitle(req), ref: req.id }));
   // 어르신이 말로 남긴 부탁은 담당 컨시어지가 듣고 정리한 한 줄을 보인다 — 어르신 · 관제 화면처럼 (전에는 보호자 화면만
   // '담당 컨시어지가 듣고 정리합니다'에 머물렀다 · 2026-10-26 점검)
-  const detail = req.summary?.text ? `“${req.summary.text}” — ${req.summary.by ? `${req.summary.by} 선생님` : "선생님"}이 듣고 정리` : req.detail;
+  const detail = req.summary?.text ? `“${req.summary.text}”: ${req.summary.by ? `${req.summary.by} 선생님` : "선생님"}이 듣고 정리` : req.detail;
   return { honor, st, approver, proposal, stepIdx, steps, pay, rule, scheduled, visitCall, route, who, canAnswer, canPay, canCancel, canEdit, storeAsk, goPay, detail };
 }
 
@@ -566,7 +566,7 @@ function EditLockedNote({ req, onClose }) {
       <SheetTitle sub={req?.type || "해주세요"} title="이제 고칠 수 없어요" />
       <p className="text-[15px] leading-[1.6]" style={{ color: "#3A3F50" }}>
         {req && ["confirmed", "inProgress", "awaitingPayment", "opsReview"].includes(req.status)
-          ? "담당 컨시어지가 방금 확인했습니다. 확인된 내용은 기록으로 남습니다 — 바꾸시려면 취소하고 다시 부탁해 주세요."
+          ? "담당 컨시어지가 방금 확인했습니다. 확인된 내용은 기록으로 남습니다. 바꾸시려면 취소하고 다시 부탁해 주세요."
           : "이 요청은 이미 끝났습니다. 끝난 요청의 내용은 기록으로 남습니다."}
       </p>
       <Btn tone="navy" h={54} className="text-[16px]" onClick={onClose}>
@@ -579,7 +579,7 @@ function EditLockedNote({ req, onClose }) {
 // 단계 막대 — 지난 단계 초록 · 지금 금색 · 남은 것 옅게
 function Steps({ steps, at, track = "#EAD9AC" }) {
   return (
-    <ol className="m-0 grid list-none gap-1 p-0" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }} aria-label={at >= steps.length ? "진행 단계 — 모두 끝남" : `진행 단계 — 지금 ${steps[at]}`}>
+    <ol className="m-0 grid list-none gap-1 p-0" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }} aria-label={at >= steps.length ? "진행 단계: 모두 끝남" : `진행 단계: 지금 ${steps[at]}`}>
       {steps.map((l, i) => (
         <li key={l} className="flex flex-col items-center gap-1" aria-current={i === at ? "step" : undefined}>
           <span className="block h-2 w-full rounded-[4px]" style={{ background: i < at ? TONE.green.solid : i === at ? TONE.gold.solid : track }} />
@@ -608,7 +608,7 @@ function Actions({ req, x, dispatch, big, onEdit }) {
           className="ds-press flex min-h-[44px] items-center gap-1.5 self-start px-1 text-[15px] font-extrabold underline underline-offset-4"
           style={{ color: "#3A3F50" }}
         >
-          내용 고치기 <span className="font-bold no-underline" style={{ color: "#5E6270" }}>· 승인 전까지</span>
+          내용 고치기 <span className="font-bold no-underline" style={{ color: "#5E6270" }}>승인 전까지</span>
         </button>
       )}
       {!confirming && (canPay || canAnswer || canCancel) && (
@@ -626,11 +626,11 @@ function Actions({ req, x, dispatch, big, onEdit }) {
               className="text-[17px]"
               onClick={() => {
                 dispatch({ type: "respondProposal", id: req.id, accept: true, role: "guardian" });
-                dispatch({ type: "pushEvent", payload: { kind: "해주세요", text: `보호자 컨시어지 제안 수락 — ${svcTitle(req.type)}`, color: "#8FE3C0" } });
+                dispatch({ type: "pushEvent", payload: { kind: "해주세요", text: `보호자 컨시어지 제안 수락: ${svcTitle(req.type)}`, color: "#8FE3C0" } });
                 if (req.amount > 0) goPay();
               }}
             >
-              {req.amount > 0 ? `수락 · ${fmtWon(req.amount)} 결제` : "수락"}
+              {req.amount > 0 ? `수락, ${fmtWon(req.amount)} 결제` : "수락"}
             </Btn>
           )}
           {canAnswer && (
@@ -667,12 +667,12 @@ function Actions({ req, x, dispatch, big, onEdit }) {
               onClick={() => {
                 if (confirming === "decline") {
                   dispatch({ type: "respondProposal", id: req.id, accept: false, role: "guardian" });
-                  dispatch({ type: "pushEvent", payload: { kind: "해주세요", text: `보호자 컨시어지 제안 거절 — ${svcTitle(req.type)}`, color: "#8FA9CC" } });
+                  dispatch({ type: "pushEvent", payload: { kind: "해주세요", text: `보호자 컨시어지 제안 거절: ${svcTitle(req.type)}`, color: "#8FA9CC" } });
                 } else {
                   dispatch({ type: "cancelRequest", id: req.id, by: "보호자", ...(storeAsk ? { reason: "보호자가 이번에는 사지 않기로 함" } : {}) });
                   dispatch({
                     type: "pushEvent",
-                    payload: { kind: "해주세요", text: `보호자 ${storeAsk ? "물건 승인 부탁 — 사지 않기" : rule.mode === "ops" ? "취소 요청 (관제 승인 필요)" : cancelLabel === "거절" ? "제안 거절" : "취소"} — ${svcTitle(req.type)}`, color: "#B08D57" },
+                    payload: { kind: "해주세요", text: `보호자 ${storeAsk ? "물건 승인 부탁: 사지 않기" : rule.mode === "ops" ? "취소 요청 (관제 승인 필요)" : cancelLabel === "거절" ? "제안 거절" : "취소"}: ${svcTitle(req.type)}`, color: "#B08D57" },
                   });
                 }
                 setConfirming(null);
@@ -716,7 +716,7 @@ function Details({ req, x }) {
         {Number(req.durationMin) > 0 && (
           <span>
             이용 <b className="ds-num" style={{ color: "#1B2340" }}>{durText(req.durationMin)}</b>
-            {(req.scheduledTime || req.preferredTime) && ` · 끝 ${clock12(addMin(req.scheduledTime || req.preferredTime, req.durationMin))}`}
+            {(req.scheduledTime || req.preferredTime) && `, 끝 ${clock12(addMin(req.scheduledTime || req.preferredTime, req.durationMin))}`}
           </span>
         )}
         {Number(req.extraPeople) > 0 && <span>인원 {Number(req.extraPeople) + 1}명 (추가 {req.extraPeople}명)</span>}
@@ -730,12 +730,12 @@ function Details({ req, x }) {
         <div className="text-[13px] font-extrabold">
           {pay?.refund ? (
             <span style={{ color: pay.refund.status === "done" ? TONE.green.fg : TONE.gold.fg }}>
-              {pay.refund.status === "done" ? `환불 완료 ${fmtWon(pay.refund.amount)}` : `환불 대기 ${fmtWon(pay.refund.amount)} — 관제가 처리합니다`}
+              {pay.refund.status === "done" ? `환불 완료 ${fmtWon(pay.refund.amount)}` : `환불 대기 ${fmtWon(pay.refund.amount)}: 관제가 처리합니다`}
             </span>
           ) : pay ? (
             <span style={{ color: TONE.green.fg }}>
               결제 완료 {fmtWon(pay.amount)}
-              {pay.demo ? " (데모 · 실제 결제 없음)" : ""}
+              {pay.demo ? " (데모, 실제 결제 없음)" : ""}
             </span>
           ) : (
             <span style={{ color: "#5E6270" }}>{honor} 직접 결제</span>
@@ -762,7 +762,7 @@ function Details({ req, x }) {
       </div>
       {req.proof && (
         <div className="rounded-[14px] px-3 py-2.5 text-[13px] font-bold" style={{ background: TONE.green.bg, color: TONE.green.fg }}>
-          완료증빙 첨부됨 · {req.proof}
+          완료증빙 첨부됨, {req.proof}
         </div>
       )}
     </div>
@@ -800,7 +800,7 @@ function TodoCard({ req, open, onToggle, onboarding, dispatch, payments, onEdit,
       {req.status === "awaitingPayment" && req.payAsk && (
         <div className="rounded-[14px] bg-white px-3 py-2 text-[14px] font-bold">
           {/* by 는 '김순자 님'처럼 '님'까지 들어 있다 — '김순자 님 님이'가 되지 않게 한 번만 붙인다 (2026-10-26) */}
-          {String(req.payAsk.by || "가족").replace(/\s*님$/, "")} 님이 결제를 부탁했어요 · {new Date(req.payAsk.at).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" })}
+          {String(req.payAsk.by || "가족").replace(/\s*님$/, "")} 님이 결제를 부탁했어요. {new Date(req.payAsk.at).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" })}
         </div>
       )}
       <Actions req={req} x={x} dispatch={dispatch} big onEdit={onEdit} />
@@ -819,15 +819,15 @@ function RequestRow({ req, open, onToggle, onboarding, dispatch, payments, onEdi
   const lastNote = [...(req.history || [])].reverse().find((h) => h.note)?.note || "";
   const sub =
     req.status === "cancelRequested"
-      ? "취소 요청 — 관제가 확인하고 있습니다"
+      ? "취소 요청: 관제가 확인하고 있습니다"
       : ["cancelled", "rejected"].includes(req.status)
         ? lastNote || (req.status === "cancelled" ? "취소됨" : "거절됨")
         : req.status === "requested" && x.approver === "concierge" && !x.visitCall
         ? req.opsReturn
-          ? `관제가 일정을 다시 맞추고 있어요 — ${req.opsReturn.reason}`
+          ? `관제가 일정을 다시 맞추고 있어요. ${req.opsReturn.reason}`
           : `${req.assignee || "담당 컨시어지"} 컨시어지가 일정을 확인하고 관제가 승인하면 확정돼요`
         : req.status === "opsReview" || req.status === "needsAdmin"
-          ? "컨시어지 확인 완료 · 관제 승인을 기다려요"
+          ? "컨시어지 확인 완료, 관제 승인을 기다려요"
         : req.status === "requested" && x.approver === "elder"
           ? `${x.honor}이 수락하시면 진행됩니다`
           : req.status === "awaitingPayment" && payerOf(req) === "elder"
@@ -871,7 +871,7 @@ const DATED = new Set([1, 2, 3, 4, 5, 6, 13, 14, 15, "plus-handyman"]);
 // 직접 적어서 부탁하기 · 요금 확정 전 · 무료는 '요청하기', 금액이 있으면 'N원 결제하고 요청' (2026-10-22)
 const detailHint = (p) =>
   p?.detail ||
-  (p?.no === 2 || p?.no === 3 ? "예: 무릎이 불편하셔서 천천히 걸으세요 · 처방전 챙겨 주세요" : p?.no === 15 ? "예: 강가 산책을 좋아하세요 · 휠체어가 필요해요" : "선생님께 전할 말이 있으면 적어 주세요");
+  (p?.no === 2 || p?.no === 3 ? "예: 무릎이 불편하셔서 천천히 걸으세요. 처방전 챙겨 주세요" : p?.no === 15 ? "예: 강가 산책을 좋아하세요. 휠체어가 필요해요" : "선생님께 전할 말이 있으면 적어 주세요");
 
 // initial 이 있으면 '내용 고치기' — 종류 · 금액 · 이용 시간 · 인원 · 사진은 그대로 두고 내용 · 희망 일시 · 병원 · 긴급도만 (2026-10-18)
 const ymdOfPreferred = (v) => (typeof v === "number" && Number.isFinite(v) ? kstYmd(v) : /^\d{4}-\d{2}-\d{2}$/.test(String(v || "")) ? v : "");
@@ -911,7 +911,7 @@ function CreateRequestSheet({ preset, initial = null, onClose, onCreate, onSave,
       : needsDate && !(ymd && start)
         ? "날짜와 시작 시간을 골라 주세요"
         : escort && !useNext && !hospital.trim()
-          ? "병원 · 진료과를 적어 주세요"
+          ? "병원·진료과를 적어 주세요"
           : d?.people && people == null
             ? "누가 가는지 골라 주세요"
             : custom && !detail.trim()
@@ -962,7 +962,7 @@ function CreateRequestSheet({ preset, initial = null, onClose, onCreate, onSave,
       )}
       {editing ? (
         <p className="text-[14px] leading-[1.6]" style={{ color: "#5E6270" }}>
-          담당 컨시어지가 확인하기 전까지 고칠 수 있습니다. 고친 내용은 컨시어지 · 관제 화면에 바로 보이고 처리 이력에 남습니다. 서비스 종류 · 금액 · 이용 시간은 그대로입니다 — 바꾸시려면 취소하고 다시 부탁해 주세요.
+          담당 컨시어지가 확인하기 전까지 고칠 수 있습니다. 고친 내용은 컨시어지·관제 화면에 바로 보이고 처리 이력에 남습니다. 서비스 종류·금액·이용 시간은 그대로입니다. 바꾸시려면 취소하고 다시 부탁해 주세요.
         </p>
       ) : (
         <p className="text-[14px] leading-[1.6]" style={{ color: "#5E6270" }}>
@@ -978,7 +978,7 @@ function CreateRequestSheet({ preset, initial = null, onClose, onCreate, onSave,
       )}
       {!editing && (preset?.scope || preset?.note) && (
         <p className="text-[14px] leading-[1.6]" style={{ color: "#3A3F50" }}>
-          {[preset.scope, preset.note].filter(Boolean).join(" · ")}
+          {[preset.scope, preset.note].filter(Boolean).join(", ")}
         </p>
       )}
 
@@ -1009,10 +1009,10 @@ function CreateRequestSheet({ preset, initial = null, onClose, onCreate, onSave,
             >
               <span className="min-w-0 flex-1">
                 <b className="block text-[16px]" style={{ color: TONE.green.fg }}>
-                  {dateLabel(kstYmd(appt.at))} {clock12(kstHm(appt.at))} · {appt.title}
+                  {dateLabel(kstYmd(appt.at))} {clock12(kstHm(appt.at))}, {appt.title}
                 </b>
                 <small className="block text-[13px] font-bold" style={{ color: "#5E6270" }}>
-                  다음 외래 · {clock12(nextApptStart(type, appt))} {d.nextApptMeet || "시작"}
+                  다음 외래, {clock12(nextApptStart(type, appt))} {d.nextApptMeet || "시작"}
                 </small>
               </span>
             </button>
@@ -1026,7 +1026,7 @@ function CreateRequestSheet({ preset, initial = null, onClose, onCreate, onSave,
           >
             <span className="min-w-0 flex-1">
               <b className="block text-[16px]" style={{ color: TONE.green.fg }}>
-                병원 · 날짜 직접 고르기
+                병원, 날짜 직접 고르기
               </b>
               <small className="block text-[13px] font-bold" style={{ color: "#5E6270" }}>
                 {appt ? "다음 외래가 아닌 진료" : "등록된 다음 외래가 없어요"}
@@ -1039,7 +1039,7 @@ function CreateRequestSheet({ preset, initial = null, onClose, onCreate, onSave,
       {hospitalAsk && (!escort || apptPick === "direct") && (
         <div className="flex flex-col gap-2">
           <label htmlFor="rq-hospital" className="text-[15px] font-extrabold">
-            병원 · 진료과{escort ? "" : " (선택)"}
+            병원, 진료과{escort ? "" : " (선택)"}
           </label>
           <input id="rq-hospital" list="req-hospitals" value={hospital} onChange={(e) => setHospital(e.target.value)} placeholder="예: 서울아산병원 정형외과" className={`${fieldCls} min-h-[50px]`} />
           <datalist id="req-hospitals">
@@ -1052,7 +1052,7 @@ function CreateRequestSheet({ preset, initial = null, onClose, onCreate, onSave,
 
       {/* 날짜 · 시작 시간 — 내일부터 1년 뒤까지 · 오전 7:00 ~ 오후 8:00 30분 간격. 다음 외래를 고르면 정해져 있다 */}
       {(editing || needsDate || custom) && !useNext && (!escort || apptPick === "direct") && (
-        <BookingPicker ymd={when.ymd} hm={when.hm} onChange={setWhen} optional={!needsDate} title={needsDate ? "날짜 · 시작 시간" : "희망 날짜 · 시간"} />
+        <BookingPicker ymd={when.ymd} hm={when.hm} onChange={setWhen} optional={!needsDate} title={needsDate ? "날짜·시작 시간" : "희망 날짜·시간"} />
       )}
 
       {/* 이용 시간 — 30분씩. 금액과 끝나는 시간이 바로 바뀐다. 정해진 시간 서비스는 끝나는 시간만 */}
@@ -1159,7 +1159,7 @@ function CreateRequestSheet({ preset, initial = null, onClose, onCreate, onSave,
                 photos: photo ? ["첨부사진.jpg"] : [],
                 status: payNow ? "awaitingPayment" : "requested",
                 history: [
-                  { at: now, status: "requested", note: `보호자 요청${useNext ? " · 다음 외래 동행" : ""}` },
+                  { at: now, status: "requested", note: `보호자 요청${useNext ? ", 다음 외래 동행" : ""}` },
                   ...(payNow ? [{ at: now, status: "awaitingPayment", note: `요청과 함께 결제 ${fmtWon(amount)}` }] : []),
                 ],
                 proof: null,

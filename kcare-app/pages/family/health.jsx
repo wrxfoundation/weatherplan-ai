@@ -34,12 +34,12 @@ export default function HealthPage() {
       if (!row.slots.includes(d.slot)) row.slots.push(d.slot);
     }
   }
-  const who = health.custom && health.at ? `${new Date(health.at).toLocaleDateString("ko-KR", { month: "numeric", day: "numeric" })} 수정${health.by ? ` · ${health.by}` : ""}` : "첫 방문 때 등록";
+  const who = health.custom && health.at ? `${new Date(health.at).toLocaleDateString("ko-KR", { month: "numeric", day: "numeric" })} 수정${health.by ? `, ${health.by}` : ""}` : "첫 방문 때 등록";
 
   return (
     <>
       <Head>
-        <title>{subj} 건강 — K-CARE</title>
+        <title>{subj} 건강 | K-CARE</title>
       </Head>
       <FamilyLayout back="/family/my" backLabel="마이로 돌아가기" sub="마이" title={`${subj} 건강`}>
         <div className="ds-gcard ds-r" style={{ "--d": "40ms", background: PINK.bg }}>
@@ -64,7 +64,7 @@ export default function HealthPage() {
               알레르기
             </span>
             <span className="text-right text-[15px] font-bold" style={{ color: "#5E3A4E" }}>
-              {health.allergies.length ? health.allergies.join(" · ") : "등록 없음"}
+              {health.allergies.length ? health.allergies.join(", ") : "등록 없음"}
             </span>
           </div>
         </div>
@@ -109,7 +109,7 @@ export default function HealthPage() {
             약이 바뀌었어요
           </Link>
           <p className="text-[13px] leading-[1.6]" style={{ color: TONE.purple.sub }}>
-            담당 컨시어지 · 관제가 고치면 {honor} 복약 알림도 같이 바뀝니다.
+            담당 컨시어지·관제가 고치면 {honor} 복약 알림도 같이 바뀝니다.
           </p>
         </div>
 
@@ -132,7 +132,7 @@ export default function HealthPage() {
           <p className="text-[14px] leading-[1.6]" style={{ color: "#4A5068" }}>
             고른 날씨가 {honor} 화면 &lsquo;지금 우리 동네&rsquo;에 먼저 보입니다. 병력에 맞춰 사람이 직접 고르며, 건강정보로 자동 추천하지 않습니다.
           </p>
-          <div className="ds-src">날씨 · 케이웨더</div>
+          <div className="ds-src">날씨, 케이웨더</div>
           {isPrimary ? (
             <WhiteBtn h={54} sh={TONE.blue.sh} color={TONE.blue.fg} className="text-[17px]" onClick={() => setSettingOpen(true)}>
               바꾸기
@@ -150,8 +150,8 @@ export default function HealthPage() {
             current={state.priority}
             onClose={() => setSettingOpen(false)}
             onSave={(factors) => {
-              dispatch({ type: "setPriority", payload: { factors, source: `보호자 설정${ob?.rel ? ` · ${ob.rel}` : ""}` } });
-              dispatch({ type: "pushEvent", payload: { kind: "설정", text: `우선 날씨 요소 변경 · ${factors.join(" · ")}`, color: "#8FA9CC" } });
+              dispatch({ type: "setPriority", payload: { factors, source: `보호자 설정${ob?.rel ? `, ${ob.rel}` : ""}` } });
+              dispatch({ type: "pushEvent", payload: { kind: "설정", text: `우선 날씨 요소 변경, ${factors.join(", ")}`, color: "#8FA9CC" } });
               setSettingOpen(false);
             }}
           />

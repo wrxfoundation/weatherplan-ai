@@ -3,7 +3,7 @@
 // 데이터에서 자동으로 후속조치 목록으로 뽑는다 (사람이 옮기지 않는다).
 import { useMemo, useState } from "react";
 import Icon from "../icons";
-import { Panel, PanelHead, Stat, Pill, Btn, Tabs, Table, Avatar, Note, Empty, SevBar, Field } from "./ui";
+import { Panel, PanelHead, Stat, Pill, Btn, Tabs, Table, Avatar, Note, Empty, Field } from "./ui";
 import { COMMS, COMM_CHANNELS, COMM_STATUS, ELDERS, NOW, TODAY, daysBetween, elderOf, fmtDT, fmtRel } from "../../lib/ops-admin";
 import LiveComms from "./LiveComms";
 import { LiveToggle, useLiveView } from "./LiveToggle";
@@ -40,7 +40,7 @@ export default function CommsMgmt() {
     <div className="space-y-4">
       <div>
         <h2 className="text-[22px] font-bold text-navy">커뮤니케이션 관리</h2>
-        <p className="mt-0.5 text-[13px] text-muted">어르신 · 보호자 · 컨시어지가 앱에서 주고받은 음성 · 관제 연락 · 부탁을 시간순으로 봅니다</p>
+        <p className="mt-0.5 text-[13px] text-muted">어르신, 보호자·컨시어지가 앱에서 주고받은 음성, 관제 연락, 부탁을 시간순으로 봅니다</p>
       </div>
       {toggle}
       {liveOn ? <LiveComms /> : <Note>테스트 계정으로 로그인하면 테스트 가구의 실제 연락이 여기에 뜹니다.</Note>}
@@ -92,22 +92,22 @@ function DemoComms() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="text-[22px] font-bold text-navy">커뮤니케이션 관리</h2>
-          <p className="mt-0.5 text-[13px] text-muted">어르신 · 보호자 · 컨시어지와 주고받은 통화 · 푸시 · 문자 · 음성 · 업무지시 · 보고서 · 자동알림을 고객별 시간순으로 봅니다</p>
+          <p className="mt-0.5 text-[13px] text-muted">어르신, 보호자·컨시어지와 주고받은 통화, 푸시, 문자, 음성, 업무지시, 보고서, 자동알림을 고객별 시간순으로 봅니다</p>
         </div>
         <div className="text-[12px] text-muted">기준 {TODAY}</div>
       </div>
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
-        <Stat label="오늘 발송 · 연락" value={stats.today} unit="건" />
+        <Stat label="오늘 발송, 연락" value={stats.today} unit="건" />
         <Stat label="미열람" value={stats.unread} unit="건" tone="warn" active={status === "미열람"} onClick={() => setStatus(status === "미열람" ? "전체" : "미열람")} />
         <Stat label="발송 실패" value={stats.failed} unit="건" tone="warn" active={status === "발송 실패"} onClick={() => setStatus(status === "발송 실패" ? "전체" : "발송 실패")} />
-        <Stat label="후속조치" value={stats.follow} unit="건" tone="info" sub="자동 전환 · 미처리" />
+        <Stat label="후속조치" value={stats.follow} unit="건" tone="info" sub="자동 전환, 미처리" />
         <Stat label="SOS 연락" value={stats.sos} unit="건" tone="danger" active={tab === "sos"} onClick={() => setTab(tab === "sos" ? "general" : "sos")} />
       </div>
 
       <Panel className="!py-3">
         <div className="flex flex-wrap items-end gap-3">
-          <div className="min-w-[200px] flex-1"><Field id="cm-q" label="검색" value={q} onChange={setQ} placeholder="고객 · 수신자 · 내용" /></div>
+          <div className="min-w-[200px] flex-1"><Field id="cm-q" label="검색" value={q} onChange={setQ} placeholder="고객·수신자·내용" /></div>
           <div className="w-[160px]"><Field id="cm-elder" label="고객" value={elder} onChange={setElder} options={["전체", ...ELDERS.map((e) => e.name)]} /></div>
           <div className="w-[150px]"><Field id="cm-status" label="상태" value={status} onChange={setStatus} options={["전체", ...Array.from(new Set(Object.values(COMM_STATUS).map((s) => s.label)))]} /></div>
         </div>
@@ -127,7 +127,7 @@ function DemoComms() {
 
       <div className="grid gap-4 xl:grid-cols-[380px_minmax(0,1fr)]">
         <Panel className="self-start">
-          <PanelHead title="고객별 현황" sub="후속조치 · 미열람 · 실패 · 미응답 많은 순" />
+          <PanelHead title="고객별 현황" sub="후속조치·미열람·실패·미응답 많은 순" />
           <div className="mt-3">
             <Table dense rows={roster} rowKey={(r) => r.name} selected={elder === "전체" ? null : elder} onRow={(r) => setElder(elder === r.name ? "전체" : r.name)} cols={[
               { k: "name", label: "고객", render: (r) => <div className="flex items-center gap-2"><Avatar name={r.name} size={28} /><div><div className="font-bold text-navy">{r.name}</div><div className="text-[11px] text-muted">보호자 {r.guardian}</div></div></div> },
@@ -138,7 +138,7 @@ function DemoComms() {
         </Panel>
 
         <Panel>
-          <PanelHead title={elder === "전체" ? "통합 이력 (전체 고객)" : `${elder} 통합 이력`} sub={tab === "sos" ? "SOS 관련 연락 — 일반 상담과 분리해 표시합니다" : "채널 8종 · 시간순"} right={<span className="font-num">{timeline.length}건</span>} />
+          <PanelHead title={elder === "전체" ? "통합 이력 (전체 고객)" : `${elder} 통합 이력`} sub={tab === "sos" ? "SOS 관련 연락: 일반 상담과 분리해 표시합니다" : "채널 8종, 시간순"} right={<span className="font-num">{timeline.length}건</span>} />
           <Tabs className="mt-2" value={tab} onChange={setTab} tabs={[["general", "일반 상담", COMMS.filter((m) => !m.sos).length], ["sos", "SOS 관련 연락", COMMS.filter((m) => m.sos).length]]} />
           <ol className="mt-3 space-y-1.5">
             {timeline.length === 0 && <li><Empty>조건에 맞는 이력이 없습니다.</Empty></li>}
@@ -149,12 +149,11 @@ function DemoComms() {
               return (
                 // 휴대폰에서는 시각 · 채널을 위로 접어 본문 칸이 한 글자씩 꺾이지 않게 (2026-10-19 점검 OPS-12)
                 <li key={m.id} className="flex flex-wrap items-stretch gap-x-3 gap-y-1 rounded-xl px-2 py-2 hover:bg-navy/[.03] sm:flex-nowrap">
-                  {m.sos ? <SevBar sev="sev1" /> : <span className="w-[4px] shrink-0 rounded-full" style={{ background: m.status === "unread" || m.status === "failed" || m.status === "noAnswer" ? "#C9862B" : "rgba(10,31,60,.08)" }} aria-hidden />}
                   <span className="w-[86px] shrink-0 pt-0.5 font-num text-[11px] text-muted">{fmtDT(m.at)}</span>
                   <span className="flex w-[130px] shrink-0 items-center gap-1 self-start rounded-full px-2 py-[2px] text-[11px] font-bold text-navy" style={{ background: "rgba(10,31,60,.06)" }}><Icon name={ch.icon} size={12} /> {ch.label}</span>
                   <div className="min-w-0 basis-full sm:flex-1 sm:basis-auto">
-                    <div className="text-[13px] text-ink"><b className="text-navy">{m.elder}</b>{m.to !== m.elder && <span className="text-muted"> → {m.to}</span>} · {m.text}</div>
-                    {m.fail && <div className="text-[11px] text-muted">실패 사유: {m.fail}{wasResent ? ` · 재발송 완료 ${fmtRel(wasResent)}` : ""}</div>}
+                    <div className="text-[13px] text-ink"><b className="text-navy">{m.elder}</b>{m.to !== m.elder && <span className="text-muted"> → {m.to}</span>}, {m.text}</div>
+                    {m.fail && <div className="text-[11px] text-muted">실패 사유: {m.fail}{wasResent ? `, 재발송 완료 ${fmtRel(wasResent)}` : ""}</div>}
                   </div>
                   <div className="flex shrink-0 items-start gap-1.5">
                     {wasResent ? <Pill tone="ok">재발송 완료</Pill> : <Pill tone={st.tone}>{st.label}</Pill>}
@@ -168,7 +167,7 @@ function DemoComms() {
       </div>
 
       <Panel>
-        <PanelHead title="후속조치 목록 (자동 전환)" sub="미열람 보고서 24시간 이상 · 7일 내 보호자 통화 2회 이상 미응답 · 어르신 통화 연속 미응답 7일 이상" right={<Pill tone="info">{stats.follow}건 미처리</Pill>} />
+        <PanelHead title="후속조치 목록 (자동 전환)" sub="미열람 보고서 24시간 이상, 7일 내 보호자 통화 2회 이상 미응답, 어르신 통화 연속 미응답 7일 이상" right={<Pill tone="info">{stats.follow}건 미처리</Pill>} />
         <div className="mt-3">
           <Table dense rows={followups} rowKey={(f) => f.key} cols={[
             { k: "kind", label: "구분", render: (f) => <Pill tone={f.tone}>{f.kind}</Pill> },
@@ -178,7 +177,7 @@ function DemoComms() {
             { k: "since", label: "경과", render: (f) => <span className="font-num text-[12px] text-muted">{f.since}</span> },
             { k: "act", label: "조치 (1회)", render: (f) => {
               const a = acted[f.key];
-              if (a) return <Pill tone="ok">{a.action}{a.target ? ` → ${a.target}` : ""} · {fmtRel(a.at)}</Pill>;
+              if (a) return <Pill tone="ok">{a.action}{a.target ? ` → ${a.target}` : ""}, {fmtRel(a.at)}</Pill>;
               const mgr = elderOf(f.elder)?.manager || "담당";
               return (
                 <span className="flex flex-wrap gap-1">
@@ -192,7 +191,7 @@ function DemoComms() {
         </div>
       </Panel>
 
-      <Note>건강 · 센서 데이터는 참고자료이며 의료진의 진단을 대신하지 않습니다. 통화 내용은 요약만 기록하고 녹취는 저장하지 않습니다.</Note>
+      <Note>건강, 센서 데이터는 참고자료이며 의료진의 진단을 대신하지 않습니다. 통화 내용은 요약만 기록하고 녹취는 저장하지 않습니다.</Note>
     </div>
   );
 }

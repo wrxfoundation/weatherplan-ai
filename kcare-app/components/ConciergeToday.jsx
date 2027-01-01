@@ -56,12 +56,12 @@ export function TodayHeader({ name, now, today, urgentCount, reportDue }) {
   const hour = now.getHours();
   const greet = hour < 11 ? "좋은 아침입니다" : hour < 17 ? "오늘도 수고 많으십니다" : "오늘 하루 고생하셨습니다";
   const date = `${now.getMonth() + 1}월 ${now.getDate()}일 ${["일", "월", "화", "수", "목", "금", "토"][now.getDay()]}요일`;
-  const mix = Object.entries(today.mix).map(([k, v]) => `${k} ${v}`).join(" · ");
+  const mix = Object.entries(today.mix).map(([k, v]) => `${k} ${v}`).join(", ");
   return (
     <>
       <div className="px-1">
         <h2 className="text-[22px] font-black leading-[1.35] text-navy">{greet}, {name}님</h2>
-        <p className="mt-0.5 text-[13px] leading-[1.6] text-muted">{date} · 오늘 만나야 할 고객과 업무입니다.</p>
+        <p className="mt-0.5 text-[13px] leading-[1.6] text-muted">{date}, 오늘 만나야 할 고객과 업무입니다.</p>
       </div>
       <Card className="p-[18px]">
         <div className="flex items-end gap-4">
@@ -86,7 +86,7 @@ export function TodayHeader({ name, now, today, urgentCount, reportDue }) {
         </div>
         <div className="mt-3 border-t border-navy/[.08] pt-2.5 text-[12px] text-muted">
           {mix}
-          {reportDue ? ` · 미작성 보고서 ${reportDue}` : ""}
+          {reportDue ? `, 미작성 보고서 ${reportDue}` : ""}
         </div>
       </Card>
     </>
@@ -105,13 +105,13 @@ export function UrgentBanner({ u, done, onOpen }) {
       <div className="flex flex-wrap items-center gap-2">
         <Badge fg="#FFFFFF" bg={done ? "#1E7A5A" : "#8A5D12"}>{done ? "확인 완료" : "긴급확인"}</Badge>
         <span className="text-[15px] font-bold text-navy">
-          {u.client} 고객 · {u.title}
+          {u.client} 고객, {u.title}
         </span>
       </div>
-      <p className="mt-1.5 text-[12.5px] leading-[1.6] text-muted">{u.facts.join(" · ")}</p>
+      <p className="mt-1.5 text-[12.5px] leading-[1.6] text-muted">{u.facts.join(", ")}</p>
       <button
         onClick={onOpen}
-        className={`btn-press btn-dark mt-3 w-full rounded-xl py-3 text-[15px] font-bold text-white ${done ? "bg-green" : "bg-amber"}`}
+        className={`btn-press mt-3 w-full rounded-xl py-3 text-[15px] font-bold text-white ${done ? "bg-green" : "bg-amber"}`}
       >
         {done ? "처리 내용 보기" : "긴급업무 열기"}
       </button>
@@ -127,7 +127,7 @@ export function UrgentSheet({ u, steps, onStep, onClose }) {
       <div className="max-h-[92vh] w-full max-w-[430px] overflow-y-auto rounded-t-3xl bg-white p-6 pb-8">
         <div className="mx-auto mb-4 h-[4px] w-[38px] rounded-full bg-navy/15" />
         <div className="flex items-center gap-2">
-          <div className="min-w-0 flex-1 text-[19px] font-black text-navy">긴급확인 · {u.client} 고객</div>
+          <div className="min-w-0 flex-1 text-[19px] font-black text-navy">긴급확인, {u.client} 고객</div>
           <button onClick={onClose} className="btn-press shrink-0 rounded-[10px] border border-navy/20 px-3 py-1.5 text-[13px] font-bold text-muted">
             닫기
           </button>
@@ -135,9 +135,9 @@ export function UrgentSheet({ u, steps, onStep, onClose }) {
         <div className="mt-3 rounded-xl border border-navy/10 bg-paper p-3">
           <div className="text-[14px] font-bold text-navy">{u.title}</div>
           <div className="mt-1 text-[12.5px] leading-[1.7] text-muted">
-            {u.age}세 · {u.where}
+            {u.age}세, {u.where}
             <br />
-            {u.by} 요청 {u.requestedAt} · {u.facts.join(" · ")}
+            {u.by} 요청 {u.requestedAt}, {u.facts.join(", ")}
           </div>
         </div>
         <div className="mt-3 space-y-2">
@@ -168,8 +168,8 @@ export function UrgentSheet({ u, steps, onStep, onClose }) {
         </div>
         <p className="mt-3 rounded-xl bg-navy/[.04] p-3 text-[11.5px] leading-[1.7] text-muted">
           {all
-            ? "세 단계를 모두 마쳤습니다 — 결과가 관제로 전달되어 무감지 대응이 종료됩니다."
-            : "통화가 안 되면 체크하지 마세요. 안 된 것도 관제가 알아야 할 정보입니다. 결과는 정상 확인 · 방문 필요 · 관제 이관 중 하나로 보고합니다."}
+            ? "세 단계를 모두 마쳤습니다. 결과가 관제로 전달되어 무감지 대응이 종료됩니다."
+            : "통화가 안 되면 체크하지 마세요. 안 된 것도 관제가 알아야 할 정보입니다. 결과는 정상 확인, 방문 필요, 관제 이관 중 하나로 보고합니다."}
         </p>
       </div>
     </div>
@@ -185,8 +185,8 @@ export function NowCard({ job, checkDone, checkTotal, onOps, onGo }) {
   const pct = checkTotal ? Math.round((checkDone / checkTotal) * 100) : 0;
   return (
     <Card className="p-[18px]" style={{ borderColor: live ? "rgba(30,122,90,.35)" : "rgba(10,31,60,.1)" }}>
-      <div className="text-[12px] font-bold tracking-[.08em] text-muted">
-        {live ? "현재 진행 중" : job.state === "done" ? "오늘의 중심 업무 · 완료" : "오늘의 중심 업무"}
+      <div className="text-[12px] font-bold text-muted">
+        {live ? "현재 진행 중" : job.state === "done" ? "오늘의 중심 업무, 완료" : "오늘의 중심 업무"}
       </div>
       <div className="mt-1.5 flex flex-wrap items-center gap-2">
         <Badge fg={k.color} bg={`${k.color}1A`}>{k.label}</Badge>
@@ -197,7 +197,7 @@ export function NowCard({ job, checkDone, checkTotal, onOps, onGo }) {
       </div>
       <div className="mt-2 text-[21px] font-black text-navy">{job.client} 고객</div>
       <div className="mt-0.5 text-[12.5px] leading-[1.6] text-muted">
-        {job.where} · {job.crew}
+        {job.where}, {job.crew}
       </div>
       {job.memo && <div className="mt-0.5 text-[12.5px] leading-[1.6] text-muted">{job.memo}</div>}
       {job.chips?.length > 0 && (
@@ -221,7 +221,7 @@ export function NowCard({ job, checkDone, checkTotal, onOps, onGo }) {
             <span className="font-num font-bold text-navy">{checkDone} / {checkTotal} 완료</span>
           </div>
           <div className="mt-1.5 h-[7px] w-full overflow-hidden rounded-full bg-navy/[.08]">
-            <span className="block h-full rounded-full transition-[width] duration-500" style={{ width: `${pct}%`, background: "linear-gradient(90deg,#1E7A5A,#2E9B72)" }} />
+            <span className="block h-full rounded-full transition-[width] duration-500" style={{ width: `${pct}%`, background: "#1E7A5A" }} />
           </div>
         </>
       )}
@@ -229,7 +229,7 @@ export function NowCard({ job, checkDone, checkTotal, onOps, onGo }) {
         <button onClick={onOps} className="btn-press flex-1 rounded-xl border border-navy/20 py-3 text-[14px] font-bold text-navy">
           관제센터 연락
         </button>
-        <button onClick={onGo} className="btn-press btn-dark flex-[1.4] rounded-xl bg-green py-3 text-[14px] font-bold text-white">
+        <button onClick={onGo} className="btn-press flex-[1.4] rounded-xl bg-green py-3 text-[14px] font-bold text-white">
           {checkDone > 0 ? "점검 계속하기" : "방문 화면 열기"}
         </button>
       </div>
@@ -261,13 +261,13 @@ export function TodaySchedule({ rows, activeId, onOpen }) {
               <span className="min-w-0 flex-1">
                 <span className="block text-[15px] font-bold text-navy">{j.client}</span>
                 <span className="block text-[12.5px] leading-[1.5]" style={{ color: k.color }}>
-                  {k.label} · {j.detail.split("·")[0].trim()}
+                  {k.label}, {j.detail.split(/\s*[·,(]\s*/)[0]}
                 </span>
                 <span className="block text-[11.5px] text-muted">{j.where}</span>
               </span>
               <span className="shrink-0 text-right">
                 <Badge fg={st.fg} bg={st.bg}>{st.label}</Badge>
-                <span className="mt-1 block text-[11.5px] font-bold text-muted">상세 보기 ›</span>
+                <span className="mt-1 block text-[11.5px] font-bold text-muted">상세 보기</span>
               </span>
             </button>
           );
@@ -282,13 +282,13 @@ export function WrapUp({ client, onWrite }) {
   if (!client) return null;
   return (
     <div className="rounded-2xl border border-amber/30 bg-[#FFF7E8] p-4">
-      <div className="text-[12px] font-bold tracking-[.08em] text-amber">마무리 필요</div>
+      <div className="text-[12px] font-bold text-amber">마무리 필요</div>
       <div className="mt-1 flex items-center gap-3">
         <p className="min-w-0 flex-1 text-[14px] leading-[1.6] text-[#5A4A22]">
           {client} 고객 방문 결과보고서가 아직 작성되지 않았습니다.
         </p>
         <button onClick={onWrite} className="btn-press shrink-0 rounded-xl border border-amber/40 bg-white/70 px-3 py-2.5 text-[13px] font-bold text-amber">
-          작성하기 ›
+          작성하기
         </button>
       </div>
     </div>

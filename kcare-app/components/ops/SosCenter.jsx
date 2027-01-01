@@ -2,7 +2,7 @@
 // 설명형 프로토콜을 실행형 콘솔로: 왼쪽 사건 목록 / 가운데 사건 상세·단계 기록 / 오른쪽 고객·보호자·출동·119.
 // 사건 상태는 lib/ops-sos 의 공유 저장소에 있어 새로고침·메뉴 이동 뒤에도 남는다.
 import { useEffect, useRef, useState } from "react";
-import { Avatar, Btn, Drawer, Empty, Field, Note, Panel, PanelHead, Pill, SevBar, SevPill, StatePill, TONE, useOperator } from "./ui";
+import { Avatar, Btn, Drawer, Empty, Field, Note, Panel, PanelHead, Pill, SevPill, StatePill, TONE, useOperator } from "./ui";
 import { centerNow } from "../../lib/people-store";
 import { useIncidents } from "../../lib/ops-sos";
 import { CUSTOMERS } from "../../lib/ops-health";
@@ -26,7 +26,6 @@ function IncidentCard({ inc, now, selected, flash, onSelect }) {
         className={`btn-press flex w-full gap-2.5 rounded-xl px-3 py-2.5 text-left ${flash ? "animate-escalateGlow" : ""}`}
         style={{ background: selected ? "rgba(176,141,87,.14)" : unread ? TONE.danger.bg : "rgba(10,31,60,.03)", boxShadow: unread ? "inset 0 0 0 1.5px rgba(192,57,43,.55)" : undefined }}
       >
-        <SevBar sev={inc.sev} />
         <Avatar name={inc.customer} size={36} tone={inc.sev === "sev1" || inc.sev === "danger" ? "danger" : "warn"} />
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-center gap-1.5">
@@ -35,12 +34,12 @@ function IncidentCard({ inc, now, selected, flash, onSelect }) {
             {unread && <Pill tone="danger" dot>미확인</Pill>}
             {!inc.controller && <Pill tone="warn">담당자 없음</Pill>}
           </span>
-          <span className="mt-0.5 block truncate text-[12px] text-ink">{inc.cause} · {inc.value}</span>
+          <span className="mt-0.5 block truncate text-[12px] text-ink">{inc.cause}, {inc.value}</span>
           <span className="mt-0.5 flex flex-wrap items-center justify-between gap-1 text-[11px] text-muted">
-            <span className="font-num">{inc.id} · 발생 {fmtClock(inc.startedAt)}{(inc.alerts || 0) > 1 ? ` · 알림 ${inc.alerts}건 병합` : ""}</span>
+            <span className="font-num">{inc.id}, 발생 {fmtClock(inc.startedAt)}{(inc.alerts || 0) > 1 ? `, 알림 ${inc.alerts}건 병합` : ""}</span>
             <StatePill state={inc.state} />
           </span>
-          <span className="mt-0.5 block text-[11px] text-muted">{stepTitle(inc.step)} · {inc.controller || "미배정"}</span>
+          <span className="mt-0.5 block text-[11px] text-muted">{stepTitle(inc.step)}, {inc.controller || "미배정"}</span>
         </span>
         <span className="font-num shrink-0 self-start rounded-lg px-1.5 py-0.5 text-[13px] font-bold" style={{ background: TONE.danger.bg, color: TONE.danger.fg }}>
           {now ? fmtElapsed(now - inc.startedAt) : "--:--"}
@@ -92,7 +91,7 @@ export default function SosCenter({ focusId }) {
     <div className="space-y-4">
       <PanelHead
         title="SOS 긴급대응 센터"
-        sub="진행 중 사건을 고객별로 분리하여 대응·기록합니다 · 팝업을 닫아도 사건은 종료되지 않습니다"
+        sub="진행 중 사건을 고객별로 분리하여 대응·기록합니다. 팝업을 닫아도 사건은 종료되지 않습니다"
         right={
           <>
             <span className="card-glass rounded-xl px-3 py-1.5" style={open.length ? { boxShadow: "inset 0 0 0 1.5px rgba(192,57,43,.55)" } : undefined}>
@@ -143,7 +142,7 @@ export default function SosCenter({ focusId }) {
                         <Avatar name={inc.customer} size={28} tone="muted" />
                         <span className="min-w-0 flex-1">
                           <span className="block text-[13px] font-bold text-navy">{inc.customer} <span className="font-num text-[11px] font-normal text-muted">{inc.id}</span></span>
-                          <span className="block truncate text-[11px] text-muted">{inc.closed?.result} · {inc.closed?.reason}</span>
+                          <span className="block truncate text-[11px] text-muted">{inc.closed?.result}, {inc.closed?.reason}</span>
                         </span>
                         <span className="font-num text-[11px] text-muted">{fmtClock(inc.closed?.at)}</span>
                       </button>
@@ -156,9 +155,9 @@ export default function SosCenter({ focusId }) {
 
           {/* 기존 프로토콜 설명은 접이식 한 칸으로만 */}
           <details className="card-glass rounded-[14px] px-4 py-3">
-            <summary className="cursor-pointer text-[13px] font-bold text-navy">대응 원칙 (3콜 · 보호자 · 119 · 현장 합류)</summary>
+            <summary className="cursor-pointer text-[13px] font-bold text-navy">대응 원칙 (3콜, 보호자, 119, 현장 합류)</summary>
             <ol className="mt-2 list-decimal space-y-1 pl-5 text-[12px] leading-[1.7] text-ink">
-              <li>이상징후 확인 후 어르신께 1·2·3차 전화 — 2차 미연결 시 3차가 자동으로 열립니다.</li>
+              <li>이상징후 확인 후 어르신께 1·2·3차 전화. 2차 미연결 시 3차가 자동으로 열립니다.</li>
               <li>본인 미연결 시 주 보호자 → 부 보호자 순으로 연락하고, 조치 예정을 통보합니다.</li>
               <li>의식·통화 불가가 의심되면 119 전달용 요약을 읽고 신고하며 접수번호를 기록합니다.</li>
               <li>가장 가까운 출동 가능 컨시어지를 추천하되 파견은 관제사가 승인합니다. 현장 도착·조치·병원 동행을 기록합니다.</li>
@@ -174,7 +173,7 @@ export default function SosCenter({ focusId }) {
           ) : (
             <Panel>
               <PanelHead title="사건을 선택하세요" sub="왼쪽 목록의 사건을 누르면 상세와 단계별 대응 기록이 열립니다." />
-              <div className="mt-3"><Empty>진행 중 사건 {open.length}건 · 종료 사건 {closed.length}건. 닫은 팝업의 사건도 목록에서 다시 열 수 있습니다.</Empty></div>
+              <div className="mt-3"><Empty>진행 중 사건 {open.length}건, 종료 사건 {closed.length}건. 닫은 팝업의 사건도 목록에서 다시 열 수 있습니다.</Empty></div>
             </Panel>
           )}
         </div>
@@ -203,7 +202,7 @@ export default function SosCenter({ focusId }) {
       >
         <div className="space-y-3">
           <Field id="sos-manual-name" label="고객" value={mName} onChange={setMName} options={Object.keys(CUSTOMERS)} required />
-          <Field id="sos-manual-cause" label="발생 원인" value={mCause} onChange={setMCause} placeholder="예: 보호자 요청 확인 · 전화 불통" required />
+          <Field id="sos-manual-cause" label="발생 원인" value={mCause} onChange={setMCause} placeholder="예: 보호자 요청 확인, 전화 불통" required />
           <Note>같은 고객의 진행 중 사건이 이미 있으면 새 사건을 만들지 않고 그 사건에 추가 이상징후로 붙습니다. 현재 시각 {now ? fmtTime(now) : "—"}.</Note>
         </div>
       </Drawer>

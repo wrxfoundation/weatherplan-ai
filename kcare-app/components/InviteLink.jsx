@@ -68,7 +68,7 @@ export default function InviteLink({ variant = "guardian", fromName = "" }) {
     return (
       <div>
         <label htmlFor="invite-url" className={`block font-extrabold ${elder ? "text-[17px]" : "text-[14px]"}`} style={{ color: TONE.green.fg }}>
-          초대 링크 — {until}까지 · {link.uses}명까지
+          초대 링크: {until}까지, {link.uses}명까지
         </label>
         <input
           id="invite-url"
@@ -89,7 +89,7 @@ export default function InviteLink({ variant = "guardian", fromName = "" }) {
           </button>
         </div>
         <p className={`mt-2 leading-[1.55] ${elder ? "text-[16px]" : "text-[13px]"}`} style={{ color: "#5E6270" }} role="status">
-          {copied ? "복사했습니다 — 카카오톡이나 문자에 붙여 넣어 보내세요. " : ""}자녀가 링크에서 가입하면 관제가 확인한 뒤 함께 보실 수 있습니다.
+          {copied ? "복사했습니다. 카카오톡이나 문자에 붙여 넣어 보내세요. " : ""}자녀가 링크에서 가입하면 관제가 확인한 뒤 함께 보실 수 있습니다.
         </p>
       </div>
     );

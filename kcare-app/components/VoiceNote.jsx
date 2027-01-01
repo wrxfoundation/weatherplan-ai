@@ -56,7 +56,7 @@ export default function VoiceNote({ to, tone = "light", title, sub, onSend }) {
     if (stage === "sent")
       return (
         <div className="rounded-[16px] bg-white/15 px-4 py-3.5 text-[15px] font-bold text-white">
-          음성을 전달했습니다 · {sentSecs}초 — {to}께 알림이 갑니다
+          음성을 전달했습니다. {sentSecs}초: {to}께 알림이 갑니다
           <button type="button" onClick={() => setStage("idle")} className="mt-1 block min-h-[32px] text-[13px] underline underline-offset-2 text-white/85">
             하나 더 남기기
           </button>
@@ -74,7 +74,7 @@ export default function VoiceNote({ to, tone = "light", title, sub, onSend }) {
             style={recording ? { background: "#E8B54A", color: "#1B2340" } : { background: "rgba(255,255,255,.14)", color: "#FFFFFF", boxShadow: "inset 0 0 0 1.5px rgba(255,255,255,.35)" }}
           >
             <Line name="mic" size={20} />
-            {stage === "sending" ? "보내는 중…" : rec.phase === "asking" ? "마이크 켜는 중…" : rec.phase === "rec" ? `녹음 중 ${clock(rec.secs)} · 눌러서 보내기` : "눌러서 녹음"}
+            {stage === "sending" ? "보내는 중…" : rec.phase === "asking" ? "마이크 켜는 중…" : rec.phase === "rec" ? `녹음 중 ${clock(rec.secs)}, 눌러서 보내기` : "눌러서 녹음"}
           </button>
           {recording && (
             <button type="button" onClick={() => rec.cancel()} className="min-h-[52px] rounded-[16px] px-4 text-[15px] font-bold text-white/85" style={{ boxShadow: "inset 0 0 0 1.5px rgba(255,255,255,.3)" }}>
@@ -100,10 +100,10 @@ export default function VoiceNote({ to, tone = "light", title, sub, onSend }) {
         </span>
         <span className="min-w-0 flex-1">
           <span className="block text-[19px] font-extrabold" style={{ color: "#2A4D33" }}>
-            목소리를 보냈어요 · {sentSecs}초
+            목소리를 보냈어요. {sentSecs}초
           </span>
           <span className="block text-[14px]" style={{ color: "#3B5A44" }}>
-            {to}께 알림이 갑니다{!server ? " · 데모 — 이 기기에서만 들을 수 있습니다" : ""}
+            {to}께 알림이 갑니다{!server ? ", 데모: 이 기기에서만 들을 수 있습니다" : ""}
           </span>
           <button type="button" onClick={() => setStage("idle")} className="mt-0.5 min-h-[32px] text-[14px] font-extrabold underline underline-offset-2" style={{ color: TONE.green.title }}>
             하나 더 남기기

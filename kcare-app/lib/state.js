@@ -239,7 +239,7 @@ const SEED_BY_ID = Object.fromEntries(INITIAL_EVENTS.map((e) => [e.id, e]));
 const REMOVED_SEED_IDS = new Set(["ev4", "ev3"]);
 // 바뀐 씨앗 — 저장된 옛 모양이면 새 씨앗으로 갈아 끼운다. ev1(순환기내과)은 '일주일 뒤 10:00'이었다가
 // 관제 · 컨시어지 화면의 '오늘 13:50 동행'과 맞췄다 (2026-10-02 QA).
-const LEGACY_SEED_NOTES = { ev1: "박지현 선생님 동행 · 픽업 09:10" };
+const LEGACY_SEED_NOTES = { ev1: "박지현 선생님 동행, 픽업 09:10" };
 function rebaseSeedEvents(events) {
   return events
     .filter((e) => !REMOVED_SEED_IDS.has(e.id))
@@ -283,7 +283,7 @@ const reqEvent = (r) => ({
   id: `ev-${r.id}`,
   reqId: r.id,
   kind: "request",
-  title: `해주세요 · ${svcTitle(r.type)}`,
+  title: `해주세요, ${svcTitle(r.type)}`,
   at: reqTs(r.scheduledDate, r.scheduledTime),
   source: r.dir === "fromConcierge" ? "컨시어지 제안 수락" : "컨시어지 승인",
   note: r.assignee ? `${r.assignee} 담당` : "",
@@ -315,8 +315,8 @@ function logEdits(state, rows, action, target) {
 // 건강 정보 앞뒤로 바뀐 칸 — 질환 · 알레르기 · 복용약 · 건강식품
 function healthDiff(a, b) {
   const pairs = [
-    ["질환", a.conditions.join(" · "), b.conditions.join(" · ")],
-    ["알레르기", a.allergies.join(" · "), b.allergies.join(" · ")],
+    ["질환", a.conditions.join(", "), b.conditions.join(", ")],
+    ["알레르기", a.allergies.join(", "), b.allergies.join(", ")],
     ["복용약", medSummary(a.meds).join(" / "), medSummary(b.meds).join(" / ")],
     ["건강식품", a.supplements.map(supplementLine).join(" / "), b.supplements.map(supplementLine).join(" / ")],
   ];
@@ -574,7 +574,7 @@ export function reducer(state, action) {
       const now = (n) => staffRoleOf(next, n);
       const touched = [...new Set([prev.pri, prev.sub, pri, sub])].filter((n) => n && n !== NO_STAFF && was(n) !== now(n));
       const rows = [
-        { kind: "elder", name: elder, key, field: "담당 컨시어지", before: `주 ${prev.pri} · 부 ${prev.sub}`, after: `주 ${pri} · 부 ${sub}` },
+        { kind: "elder", name: elder, key, field: "담당 컨시어지", before: `주 ${prev.pri}, 부 ${prev.sub}`, after: `주 ${pri}, 부 ${sub}` },
         ...touched.map((n) => ({ kind: "concierge", name: n, field: "담당 고객", before: was(n) ? `${elder} ${was(n)} 담당` : "—", after: now(n) ? `${elder} ${now(n)} 담당` : `${elder} 담당 해제` })),
       ];
       return {
@@ -617,7 +617,7 @@ export function reducer(state, action) {
         ...(patch.consent && was.consent ? CONSENT_ITEMS.filter(([k]) => !!was.consent[k] !== patch.consent[k]).map(([k, l]) => `${l} ${onOff(was.consent[k])} → ${onOff(patch.consent[k])}`) : []),
         ...("night" in patch && typeof was.night === "boolean" && was.night !== patch.night ? [`야간 연락 ${was.night ? "가능" : "안 함"} → ${patch.night ? "가능" : "안 함"}`] : []),
       ];
-      const notice = changed.length ? { id: idOf("gn", action), at, to: name, kind: "consent", text: changed.join(" · "), reason, by, seenAt: null } : null;
+      const notice = changed.length ? { id: idOf("gn", action), at, to: name, kind: "consent", text: changed.join(", "), reason, by, seenAt: null } : null;
       return {
         ...state,
         guardianInfo: { ...all, [name]: { ...prev, ...patch, by, at } },
@@ -696,7 +696,7 @@ export function reducer(state, action) {
         calls: { elder: false, guardian: false },
         gpsAt: null,
         recordingAt: null,
-        trail: [{ at, status: "draft", note: "월 정기 안심방문 — 다음 방문", actor: by || "컨시어지" }],
+        trail: [{ at, status: "draft", note: "월 정기 안심방문: 다음 방문", actor: by || "컨시어지" }],
       };
       return {
         ...state,
@@ -719,7 +719,7 @@ export function reducer(state, action) {
           reportSent: false,
           returned: ret,
           returns: [ret, ...(v.returns || [])].slice(0, 10),
-          ops: { ...(v.ops || {}), review: "반려 — 컨시어지 수정 중", stepIdx: 1, reviewedAt: null, reviewedTs: null },
+          ops: { ...(v.ops || {}), review: "반려: 컨시어지 수정 중", stepIdx: 1, reviewedAt: null, reviewedTs: null },
         },
       };
     }
@@ -789,7 +789,7 @@ export function reducer(state, action) {
       const by = txt(action.by, 30);
       next.editedAt = at;
       next.editedBy = by;
-      next.history = [...(r.history || []), { at, status: r.status, note: `${by || "요청자"} 내용 수정 — ${said.join(" · ")}`, by }];
+      next.history = [...(r.history || []), { at, status: r.status, note: `${by || "요청자"} 내용 수정: ${said.join(", ")}`, by }];
       return { ...state, requests: state.requests.map((x) => (x.id === r.id ? next : x)) };
     }
     case "transitionRequest": {
@@ -818,7 +818,7 @@ export function reducer(state, action) {
           ...state,
           payments: (state.payments || []).map((p) =>
             hit(p)
-              ? { ...p, refund: { status: p.demo ? "done" : "pending", amount: p.amount, reason: `결제 금액(${paidAmt.toLocaleString("ko-KR")}원)이 요금(${Number(r.amount).toLocaleString("ko-KR")}원)과 다름 — 환불`, at, by: "자동", ...(p.demo ? { doneAt: at, doneBy: "데모 (실제 결제 없음)" } : {}) } }
+              ? { ...p, refund: { status: p.demo ? "done" : "pending", amount: p.amount, reason: `결제 금액(${paidAmt.toLocaleString("ko-KR")}원)이 요금(${Number(r.amount).toLocaleString("ko-KR")}원)과 다름, 환불`, at, by: "자동", ...(p.demo ? { doneAt: at, doneBy: "데모 (실제 결제 없음)" } : {}) } }
               : p
           ),
         };
@@ -830,7 +830,7 @@ export function reducer(state, action) {
         const late = CLOSED_REQ.includes(r.status) ? mine : mine.slice(0, Math.max(0, mine.length - 1));
         if (!late.length) return state;
         const ids = new Set(late.map((p) => p.id));
-        const why = CLOSED_REQ.includes(r.status) ? "결제 전에 요청이 끝남 — 환불" : "같은 요청 두 번 결제 — 환불";
+        const why = CLOSED_REQ.includes(r.status) ? "결제 전에 요청이 끝남. 환불" : "같은 요청 두 번 결제: 환불";
         return { ...state, payments: state.payments.map((p) => (ids.has(p.id) ? { ...p, refund: { status: p.demo ? "done" : "pending", amount: p.amount, reason: why, at, by: "자동" } } : p)) };
       }
       const at = nowOf(action);
@@ -841,7 +841,7 @@ export function reducer(state, action) {
       const base = approved && !r.approvedAt ? { ...r, approvedAt: at, approvedBy: payer } : r;
       // 짝이 없는 2인 해주세요(규칙 전에 만든 제안 등)는 확정하지 않고 관제 확인으로 — 짝을 정한 뒤 관제가 확정한다
       if (approved && !crewReady(base)) {
-        return withRequest(state, transition(base, "needsAdmin", `${action.note || "결제 완료"} · 2인 짝 배정 필요 — 관제 확인`, at, { by: payer }), false);
+        return withRequest(state, transition(base, "needsAdmin", `${action.note || "결제 완료"}, 2인 짝 배정 필요: 관제 확인`, at, { by: payer }), false);
       }
       // 결제 뒤 — 아직 컨시어지 확인 전이면 승인 대기, 컨시어지가 확인한 요청(요금을 정하고 결제로 보낸 것)이면 관제 승인 대기,
       // 수락한 제안이면 확정 (2026-10-22 · 결제 → 컨시어지 확인 → 관제 승인 → 일정 확정)
@@ -875,7 +875,7 @@ export function reducer(state, action) {
       const next = transition(
         base,
         to,
-        `${by} 확인${partner && crewOf(r) === 2 ? ` · 짝 ${partner}` : ""}${when ? ` · ${when}` : ""}${to === "awaitingPayment" ? ` · 결제 대기 ${amount.toLocaleString("ko-KR")}원` : " · 관제 승인 대기"}`,
+        `${by} 확인${partner && crewOf(r) === 2 ? `, 짝 ${partner}` : ""}${when ? `, ${when}` : ""}${to === "awaitingPayment" ? `, 결제 대기 ${amount.toLocaleString("ko-KR")}원` : ", 관제 승인 대기"}`,
         at,
         { by }
       );
@@ -889,7 +889,7 @@ export function reducer(state, action) {
       if (!r || r.status !== "opsReview" || !crewReady(r)) return state;
       const at = nowOf(action);
       const by = String(action.by || "관제").slice(0, 30);
-      const next = transition({ ...r, opsApprovedAt: at, opsApprovedBy: by }, "confirmed", `관제 승인 (${by}) · 일정 확정${action.note ? ` — ${String(action.note).slice(0, 200)}` : ""}`, at, { by });
+      const next = transition({ ...r, opsApprovedAt: at, opsApprovedBy: by }, "confirmed", `관제 승인 (${by}), 일정 확정${action.note ? `, ${String(action.note).slice(0, 200)}` : ""}`, at, { by });
       return withRequest(state, next, true);
     }
     // 관제가 일정을 다시 맞추게 한다 — 컨시어지 확인으로 돌아간다. 사유는 컨시어지 확인 칸 · 요청한 분 이력에 보인다. 결제는 그대로.
@@ -901,7 +901,7 @@ export function reducer(state, action) {
       const at = nowOf(action);
       const by = String(action.by || "관제").slice(0, 30);
       const back = { ...r, approvedAt: null, approvedBy: null, scheduledDate: null, scheduledTime: "", opsReturn: { by, at, reason } };
-      const next = transition(back, "requested", `관제가 일정을 다시 맞추게 함 (${by}) — ${reason}`, at, { by });
+      const next = transition(back, "requested", `관제가 일정을 다시 맞추게 함 (${by}), ${reason}`, at, { by });
       return withRequest(state, next, false);
     }
     // ── 추가 이용 금액 (2026-10-22) ──
@@ -935,7 +935,7 @@ export function reducer(state, action) {
         to: { role, name: String(p.to?.name || "").trim().slice(0, 40) },
         status: "pending",
       };
-      const line = { at, status: r.status, note: `${x.by} 추가 이용 금액 청구 ${amount.toLocaleString("ko-KR")}원 (예약 ${durText(bookedMin)} → 실제 ${durText(usedMin)}) — 받는 분 ${extraToText(x)}`, by: x.by };
+      const line = { at, status: r.status, note: `${x.by} 추가 이용 금액 청구 ${amount.toLocaleString("ko-KR")}원 (예약 ${durText(bookedMin)} → 실제 ${durText(usedMin)}), 받는 분 ${extraToText(x)}`, by: x.by };
       return {
         ...state,
         extraCharges: [x, ...(state.extraCharges || [])].slice(0, 200),
@@ -957,9 +957,9 @@ export function reducer(state, action) {
         ),
       });
       const thisOne = (p) => !action.orderId || p.orderId === action.orderId;
-      if (x.status === "cancelled") return refund(thisOne, "취소된 추가 이용 금액에 결제 — 환불");
-      if (x.status === "paid") return refund((p) => p.orderId !== x.orderId && thisOne(p), "같은 추가 이용 금액 두 번 결제 — 환불");
-      if (!Number.isFinite(paidAmt) || paidAmt !== Number(x.amount)) return refund(thisOne, `결제 금액(${paidAmt.toLocaleString("ko-KR")}원)이 청구(${Number(x.amount).toLocaleString("ko-KR")}원)와 다름 — 환불`);
+      if (x.status === "cancelled") return refund(thisOne, "취소된 추가 이용 금액에 결제: 환불");
+      if (x.status === "paid") return refund((p) => p.orderId !== x.orderId && thisOne(p), "같은 추가 이용 금액 두 번 결제: 환불");
+      if (!Number.isFinite(paidAmt) || paidAmt !== Number(x.amount)) return refund(thisOne, `결제 금액(${paidAmt.toLocaleString("ko-KR")}원)이 청구(${Number(x.amount).toLocaleString("ko-KR")}원)와 다름, 환불`);
       const next = { ...x, status: "paid", paidAt: at, payer: String(action.by || x.to?.name || "").slice(0, 40), method: String(action.method || "카드").slice(0, 30), auto: false, demo: !!action.demo, orderId: action.orderId || null };
       return { ...state, extraCharges: state.extraCharges.map((c) => (c.id === x.id ? next : c)) };
     }
@@ -979,13 +979,13 @@ export function reducer(state, action) {
           at,
           kind: "extra",
           ref: x.id,
-          orderName: `추가 이용 금액 · ${svcTitle(x.service)} (등록 카드)`,
+          orderName: `추가 이용 금액, ${svcTitle(x.service)} (등록 카드)`,
           amount: x.amount,
           method: "등록 카드 (관제 기록)",
           status: "done",
           cardRecord: true,
           by,
-          refund: { status: "pending", amount: x.amount, reason: "앱에서 이미 결제된 추가 이용 금액을 등록 카드로 또 받음 — 환불", at, by: "자동" },
+          refund: { status: "pending", amount: x.amount, reason: "앱에서 이미 결제된 추가 이용 금액을 등록 카드로 또 받음. 환불", at, by: "자동" },
         };
         return { ...state, payments: [card, ...(state.payments || [])].slice(0, 200) };
       }
@@ -1020,7 +1020,7 @@ export function reducer(state, action) {
       const r = state.requests.find((x) => x.id === action.id);
       if (!r || r.status !== "requested" || approverOf(r) !== "concierge") return state;
       const by = String(action.by || r.assignee || "");
-      return closeRequest(state, r, "rejected", `${by} 거절${action.reason ? ` — ${action.reason}` : ""}`, nowOf(action), by);
+      return closeRequest(state, r, "rejected", `${by} 거절${action.reason ? `, ${action.reason}` : ""}`, nowOf(action), by);
     }
     // 컨시어지 제안 — 컨시어지가 정한 승인 대상(보호자 · 어르신)만 수락 · 거절한다
     case "respondProposal": {
@@ -1028,12 +1028,12 @@ export function reducer(state, action) {
       if (!r || r.status !== "requested" || approverOf(r) !== action.role) return state;
       const at = nowOf(action);
       const who = action.role === "elder" ? "어르신" : "보호자";
-      if (!action.accept) return closeRequest(state, r, "rejected", `${who} 거절${action.reason ? ` — ${action.reason}` : ""}`, at, who);
+      if (!action.accept) return closeRequest(state, r, "rejected", `${who} 거절${action.reason ? `, ${action.reason}` : ""}`, at, who);
       // 금액이 있으면 결제 대기 — 수락한 분이든 가족 누구든 결제하면 확정 (2026-10-22 · 어르신 하루 한도는 없앴다)
       let to = r.amount > 0 ? "awaitingPayment" : "confirmed";
       // 짝 없는 2인 제안(규칙 전에 보낸 것) — 수락은 받되 확정하지 않고 관제 확인으로 (결제가 있으면 결제 뒤에)
       if (to === "confirmed" && !crewReady(r)) to = "needsAdmin";
-      const next = transition({ ...r, approvedAt: at, approvedBy: who }, to, `${who} 수락${to === "awaitingPayment" ? " · 결제 대기" : to === "needsAdmin" ? " · 2인 짝 배정 필요 — 관제 확인" : ""}`, at, { by: who });
+      const next = transition({ ...r, approvedAt: at, approvedBy: who }, to, `${who} 수락${to === "awaitingPayment" ? ", 결제 대기" : to === "needsAdmin" ? ", 2인 짝 배정 필요: 관제 확인" : ""}`, at, { by: who });
       return withRequest(state, next, to === "confirmed");
     }
     // 취소 — 확정 전이거나 서비스일 3일 이상 남았으면 바로, 그 안(2일 전 · 전날 · 당일 · 진행 중)은 관제 승인 요청
@@ -1042,11 +1042,11 @@ export function reducer(state, action) {
       if (!r) return state;
       const at = nowOf(action);
       const who = String(action.by || "");
-      const why = action.reason ? ` — ${action.reason}` : "";
+      const why = action.reason ? `, ${action.reason}` : "";
       const rule = cancelRule(r, at);
       if (rule.mode === "free") return closeRequest(state, r, "cancelled", `${who} 취소${why}`, at, who);
       if (rule.mode !== "ops") return state;
-      const next = transition(r, "cancelRequested", `${who} 취소 요청${why} — 관제 승인 대기`, at, { by: who });
+      const next = transition(r, "cancelRequested", `${who} 취소 요청${why}: 관제 승인 대기`, at, { by: who });
       return withRequest(state, next === r ? r : { ...next, cancelReq: { by: who, reason: action.reason || "", at, from: r.status } }, false);
     }
     // 관제 — 취소 요청 승인(취소 · 환불 대기) 또는 반려(원래 상태로)
@@ -1055,7 +1055,7 @@ export function reducer(state, action) {
       if (!r || r.status !== "cancelRequested") return state;
       const at = nowOf(action);
       const by = String(action.by || "관제");
-      const why = action.note ? ` — ${action.note}` : "";
+      const why = action.note ? `, ${action.note}` : "";
       if (action.approve) return closeRequest(state, r, "cancelled", `관제 취소 승인 (${by})${why}`, at, by);
       const back = r.cancelReq?.from === "inProgress" ? "inProgress" : "confirmed";
       const { cancelReq: _gone, ...rest } = transition(r, back, `관제 취소 반려 (${by})${why}`, at, { by }); // eslint-disable-line no-unused-vars
@@ -1075,14 +1075,14 @@ export function reducer(state, action) {
       if (!r || CLOSED_REQ.includes(r.status)) return state;
       const at = nowOf(action);
       const by = String(action.by || "관제");
-      const memo = action.note ? ` — ${action.note}` : "";
+      const memo = action.note ? `, ${action.note}` : "";
       const line = (status, note, extra = {}) => ({ ...r, ...extra, status, history: [...(r.history || []), { at, status, note, by }] });
       let next = null;
       if (action.step === "call") {
-        if (action.result === "fine") next = line("done", `확인 전화 연결 · 전화로 해결 (${by})${memo}`, { resolvedAt: at, resolvedBy: by });
+        if (action.result === "fine") next = line("done", `확인 전화 연결, 전화로 해결 (${by})${memo}`, { resolvedAt: at, resolvedBy: by });
         // 이미 출동 중이면 상태는 그대로 두고 기록만 (출동한 컨시어지 화면의 도착 · 완료 버튼이 사라지지 않게)
-        else if (action.result === "visit") next = line(r.status === "requested" ? "confirmed" : r.status, `확인 전화 연결 · 방문 필요 (${by})${memo}`);
-        else next = line(r.status, `확인 전화 미연결 — 다시 걸거나 바로 출동 (${by})${memo}`);
+        else if (action.result === "visit") next = line(r.status === "requested" ? "confirmed" : r.status, `확인 전화 연결, 방문 필요 (${by})${memo}`);
+        else next = line(r.status, `확인 전화 미연결: 다시 걸거나 바로 출동 (${by})${memo}`);
       } else if (action.step === "dispatch") {
         const who = String(action.assignee || r.assignee || "");
         next = line("inProgress", `${who} 컨시어지 출동 지시 (${by})${memo}`, { assignee: who });
@@ -1098,7 +1098,7 @@ export function reducer(state, action) {
       const r = state.requests.find((x) => x.id === action.id);
       if (!r) return state;
       const by = String(action.by || "관제");
-      return closeRequest(state, r, "cancelled", `관제 강제 취소 (${by})${action.reason ? ` — ${action.reason}` : ""}`, nowOf(action), by);
+      return closeRequest(state, r, "cancelled", `관제 강제 취소 (${by})${action.reason ? `, ${action.reason}` : ""}`, nowOf(action), by);
     }
     // 관제 — 토스 상점관리자에서 환불한 뒤 '환불 완료'로 닫는다
     case "refundDone":
@@ -1338,7 +1338,7 @@ export function reducer(state, action) {
         ...state,
         guardianInfo: info,
         opsMessages: [
-          { id: idOf("om", action), at: nowOf(action), ackAt: null, from: String(action.from || name).slice(0, 60), role: action.role || null, kind: "left", text: String(action.text || `회원 탈퇴 — ${name} 님`).slice(0, 200) },
+          { id: idOf("om", action), at: nowOf(action), ackAt: null, from: String(action.from || name).slice(0, 60), role: action.role || null, kind: "left", text: String(action.text || `회원 탈퇴: ${name} 님`).slice(0, 200) },
           ...(state.opsMessages || []),
         ].slice(0, 60),
       };
@@ -1461,7 +1461,7 @@ export function reducer(state, action) {
           ...state,
           payments: (state.payments || []).map((p) =>
             p.orderId === pay.orderId && !p.refund
-              ? { ...p, refund: { status: p.demo ? "done" : "pending", amount: p.amount, reason: "결제한 장바구니를 찾지 못함 — 환불", at: now, by: "자동", ...(p.demo ? { doneAt: now, doneBy: "데모 (실제 결제 없음)" } : {}) } }
+              ? { ...p, refund: { status: p.demo ? "done" : "pending", amount: p.amount, reason: "결제한 장바구니를 찾지 못함. 환불", at: now, by: "자동", ...(p.demo ? { doneAt: now, doneBy: "데모 (실제 결제 없음)" } : {}) } }
               : p
           ),
         };
@@ -1478,7 +1478,7 @@ export function reducer(state, action) {
           ...state,
           payments: (state.payments || []).map((p) =>
             pay.orderId && p.orderId === pay.orderId && !p.refund
-              ? { ...p, refund: { status: p.demo ? "done" : "pending", amount: p.amount, reason: signed === false ? "결제를 시작한 뒤 담은 물건이 바뀜 — 환불" : `결제 금액이 주문 합계(${want.toLocaleString("ko-KR")}원)와 다름 — 환불`, at: now, by: "자동" } }
+              ? { ...p, refund: { status: p.demo ? "done" : "pending", amount: p.amount, reason: signed === false ? "결제를 시작한 뒤 담은 물건이 바뀜, 환불" : `결제 금액이 주문 합계(${want.toLocaleString("ko-KR")}원)와 다름, 환불`, at: now, by: "자동" } }
               : p
           ),
         };
@@ -1505,7 +1505,7 @@ export function reducer(state, action) {
             type: elderOrder ? "물건을 담았어요" : "물품 전달해 주세요",
             storeOrder: true, // 스토어 주문 표시 — 보호자가 직접 적는 '물품 전달해 주세요' 부탁과 구분한다 (lib/requests.js isStoreOrder)
             // 담당은 관제가 정한다 (2026-10-02 QA — 박지현으로 미리 박지 않는다)
-            detail: `${elderOrder ? "어르신" : "보호자"} 주문: ${po.items.map((i) => i.name).join(", ")} — 다음 배송일에 전달해 주세요.`,
+            detail: `${elderOrder ? "어르신" : "보호자"} 주문: ${po.items.map((i) => i.name).join(", ")}. 다음 배송일에 전달해 주세요.`,
             amount: pay.amount != null ? Number(pay.amount) : po.total, // 실제로 낸 금액
             preferredDate: null,
             urgency: "normal",
@@ -1515,7 +1515,7 @@ export function reducer(state, action) {
             history: [
               { at: now, status: "requested", note: "스토어 주문" },
               { at: now, status: "confirmed", note: "" },
-              { at: now, status: "inProgress", note: `${elderOrder ? "어르신" : "보호자"} 결제 완료 · ${pay.method || "카드"}` },
+              { at: now, status: "inProgress", note: `${elderOrder ? "어르신" : "보호자"} 결제 완료, ${pay.method || "카드"}` },
             ],
             proof: null,
           },
@@ -2257,7 +2257,7 @@ function NoFamily() {
           관제에서 담당을 지정하면 이 화면이 저절로 열립니다.
         </p>
         <p className="mt-3 text-[13px] leading-[1.6] text-muted">
-          {user?.name ? `${user.name} 님 · ` : ""}
+          {user?.name ? `${user.name} 님, ` : ""}
           {centerOfHousehold(user?.household)?.name || "관제 센터"}
         </p>
         <div className="mt-5 flex gap-2">
@@ -2355,21 +2355,21 @@ export function useSync() {
 export function storageText(sync) {
   if (sync.mode === "server") {
     if (sync.status === "error") {
-      if (ACCOUNT_NOTICE[sync.error]) return `저장 멈춤 — ${ACCOUNT_NOTICE[sync.error].title}`;
+      if (ACCOUNT_NOTICE[sync.error]) return `저장 멈춤: ${ACCOUNT_NOTICE[sync.error].title}`;
       return sync.error === "login-required"
-        ? "로그인이 만료됐습니다 — 다시 로그인하면 이어서 저장됩니다"
-        : "서버 저장 재시도 중 — 연결을 확인해 주세요";
+        ? "로그인이 만료됐습니다. 다시 로그인하면 이어서 저장됩니다"
+        : "서버 저장 재시도 중: 연결을 확인해 주세요";
     }
     const at = sync.savedAt ? new Date(sync.savedAt).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" }) : "";
-    return `서버에 저장 (Supabase)${at ? ` · 마지막 저장 ${at}` : ""}`;
+    return `서버에 저장 (Supabase)${at ? `, 마지막 저장 ${at}` : ""}`;
   }
   if (sync.mode === "local") {
     if (sync.error === "no-record") return "가족 기록을 쓰지 않는 화면입니다";
     return sync.error && sync.error !== "db-not-configured"
-      ? `서버 저장 오류 (${sync.error}) — 지금은 이 기기에만 저장`
-      : "이 기기에만 저장 — 서버 저장 설정 전";
+      ? `서버 저장 오류 (${sync.error}): 지금은 이 기기에만 저장`
+      : "이 기기에만 저장: 서버 저장 설정 전";
   }
-  return "데모 (시뮬레이션) — 이 브라우저에만 저장";
+  return "데모 (시뮬레이션): 이 브라우저에만 저장";
 }
 
 // 결제권한 판정(REQ-07 · 어르신 하루 누적 한도 → 보호자 승인)은 2026-10-22에 없앴다 — 한 가족 그룹(어르신 · 주 보호자 ·

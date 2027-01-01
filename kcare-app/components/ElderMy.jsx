@@ -22,8 +22,8 @@ import { hcMode } from "../lib/app-mode";
 import { useHealth } from "../lib/health-client";
 
 const md = (t) => new Date(t).toLocaleDateString("ko-KR", { month: "long", day: "numeric" });
-const CHANGE_TOPICS = ["이용료 · 요금제", "결제일", "결제 방법", "방문 날짜 · 시간", "그 밖의 것"];
-const CANCEL_REASONS = ["이용료가 부담돼요", "서비스가 맞지 않아요", "시설 · 병원에 들어가요", "그 밖의 이유"];
+const CHANGE_TOPICS = ["이용료·요금제", "결제일", "결제 방법", "방문 날짜·시간", "그 밖의 것"];
+const CANCEL_REASONS = ["이용료가 부담돼요", "서비스가 맞지 않아요", "시설·병원에 들어가요", "그 밖의 이유"];
 
 // 고르는 칸 — 큰 글씨 · 고르면 남색 테두리
 function Pick({ on, onClick, children }) {
@@ -58,7 +58,7 @@ export default function ElderMy({ elderName, right }) {
   const [sent, setSent] = useState(null); // 방금 보낸 요청 글
   const group = payGroup(elderName);
   const who = `어르신 ${elderName}`;
-  const region = ob ? `${ob.district} · ${ob.tier === 2 ? "2급지" : "1급지"}` : null;
+  const region = ob ? `${ob.district}, ${ob.tier === 2 ? "2급지" : "1급지"}` : null;
   // 이 가구의 요금제 — 관제가 지정한 값 (지정 전이면 null · 시연 화면은 전담 케어 예시)
   const plan = planFor(state, auth.user);
   const couple = ob?.household === "couple";
@@ -74,7 +74,7 @@ export default function ElderMy({ elderName, right }) {
   };
   const askOps = (kind, text) => {
     dispatch({ type: "addOpsMessage", payload: { from: who, role: "elder", kind, text } });
-    dispatch({ type: "pushEvent", payload: { kind: "설정", text: `${who} — ${text}`, color: "#8FA9CC" } });
+    dispatch({ type: "pushEvent", payload: { kind: "설정", text: `${who}: ${text}`, color: "#8FA9CC" } });
     setSent(text);
   };
   const mini = "ds-press ds-btn3d flex h-12 flex-none items-center gap-1 rounded-[14px] bg-white px-3.5 text-[17px] font-extrabold";
@@ -108,7 +108,7 @@ export default function ElderMy({ elderName, right }) {
                   </span>
                   {off ? (
                     <span className="flex-none text-[16px] font-extrabold" style={{ color: "#5E6270" }}>
-                      {mine?.on === false ? `철회 · ${md(mine.at)}` : "동의 안 함"}
+                      {mine?.on === false ? `철회, ${md(mine.at)}` : "동의 안 함"}
                     </span>
                   ) : renewable ? (
                     <span className="flex flex-none items-center gap-2">
@@ -124,7 +124,7 @@ export default function ElderMy({ elderName, right }) {
                         onClick={() => {
                           // 보호자 정보 동의와 같은 값 — 보호자 화면의 '갱신 1' 배지도 같이 꺼진다
                           dispatch({ type: "guardianPatch", patch: { consentRenewedAt: Date.now() } });
-                          dispatch({ type: "pushEvent", payload: { kind: "설정", text: `${title} 동의 갱신 완료 (1년 연장) — 어르신 화면`, color: "#8FA9CC" } });
+                          dispatch({ type: "pushEvent", payload: { kind: "설정", text: `${title} 동의 갱신 완료 (1년 연장), 어르신 화면`, color: "#8FA9CC" } });
                         }}
                       >
                         갱신
@@ -153,9 +153,9 @@ export default function ElderMy({ elderName, right }) {
               {ACCESS_LOG.map((l, i) => (
                 <li key={i} className="ds-row">
                   <span className="ds-k">
-                    <b className="!text-[18px]">{l.who.replace(/\s*\(([^)]*)\)/, " · $1")}</b>
+                    <b className="!text-[18px]">{l.who.replace(/\s*\(([^)]*)\)/, ", $1")}</b>
                     <small className="!text-[15px]">
-                      {l.what} · {l.why}
+                      {l.what}, {l.why}
                     </small>
                   </span>
                   <span className="ds-num flex-none text-[15px] font-extrabold">{l.at}</span>
@@ -166,14 +166,14 @@ export default function ElderMy({ elderName, right }) {
         </div>
         <div className="ds-r ds-accbig flex flex-col gap-2.5" style={{ "--d": "110ms" }}>
           <h2 className="ds-lab m-0 pl-1" style={{ color: "#1B2340", fontSize: 18 }}>
-            약관 · 정책
+            약관·정책
           </h2>
           {POLICIES.map((p) => (
             <PolicyAcc key={p.id} id={`elder-policy-${p.id}`} policy={p} />
           ))}
         </div>
         <p className="ds-r m-0 text-center text-[15px] font-bold leading-[1.6]" style={{ "--d": "130ms", color: "#5E6270" }}>
-          언제든 바꿀 수 있어요 · 철회해도 기본 케어는 그대로 · {live ? "밴드는 여기서 바로 끊고, 다른 동의 철회는" : "동의 철회는"} 주 보호자 화면에서 해요
+          언제든 바꿀 수 있어요. 철회해도 기본 케어는 그대로, {live ? "밴드는 여기서 바로 끊고, 다른 동의 철회는" : "동의 철회는"} 주 보호자 화면에서 해요
         </p>
       </>
     );
@@ -186,7 +186,7 @@ export default function ElderMy({ elderName, right }) {
       <div className="ds-gcard ds-r" style={{ "--d": "40ms", background: TONE.beige.bg }}>
         <div className="flex items-center justify-between gap-2">
           <span className="min-w-0 text-[17px] font-extrabold" style={{ color: TONE.beige.fg }}>
-            요금제{plan ? ` · ${plan.name}` : ""}
+            요금제{plan ? `, ${plan.name}` : ""}
           </span>
           {region && (
             <span className="ds-gchip flex-none" style={{ color: TONE.beige.fg }}>
@@ -198,14 +198,14 @@ export default function ElderMy({ elderName, right }) {
           {plan && !couple ? `월 ${planPrice(plan)}` : planPrice(plan, { couple })}
         </div>
         <div className="text-[17px] font-bold leading-[1.55]" style={{ color: "#6B5A35" }}>
-          {plan ? `${plan.term} · 설치비 ${won(FEE.install)} (처음 한 번)` : PLAN_PENDING_NOTE}
+          {plan ? `${plan.term}, 설치비 ${won(FEE.install)} (처음 한 번)` : PLAN_PENDING_NOTE}
         </div>
       </div>
 
       <MemberPayCard value={memberPay} big onOpen={() => setSheet("pay")}>
         {/* 자동 결제 등록은 관제가 연락해 안내한다 — 앱에서 바로 빠져나가는 줄 아시지 않게 적는다 (2026-10-19 결정 #8 · 2026-11-10) */}
         <div className="text-[15px] font-bold leading-[1.55]" style={{ color: TONE.gold.sub }}>
-          매달 내는 이용료예요 · 자동 결제 등록은 관제가 연락드려 도와드려요
+          매달 내는 이용료예요. 자동 결제 등록은 관제가 연락드려 도와드려요
         </div>
       </MemberPayCard>
 
@@ -222,7 +222,7 @@ export default function ElderMy({ elderName, right }) {
           <li className="ds-row">
             <span className="ds-k">
               <b className="!text-[19px]">설치비</b>
-              <small className="!text-[15px]">센서 설치 · 갤럭시 핏 · 앱 설치</small>
+              <small className="!text-[15px]">센서 설치, 갤럭시 핏, 앱 설치</small>
             </span>
             <span className="flex-none text-right text-[16px] font-extrabold" style={{ color: TONE.green.fg }}>
               {entryPaid ? "결제 완료" : won(FEE.install)}
@@ -230,8 +230,8 @@ export default function ElderMy({ elderName, right }) {
           </li>
           <li className="ds-row">
             <span className="ds-k">
-              <b className="!text-[19px]">정보 동의 · 약관</b>
-              <small className="!text-[15px]">방문 영상 · 위치 · 건강 신호</small>
+              <b className="!text-[19px]">정보 동의, 약관</b>
+              <small className="!text-[15px]">방문 영상, 위치, 건강 신호</small>
             </span>
             <button type="button" onClick={() => setView("consent")} className={mini} style={{ boxShadow: `0 3px 0 ${TONE.green.sh}`, color: TONE.green.fg }}>
               보기 <Line name="chevR" size={18} />
@@ -251,7 +251,7 @@ export default function ElderMy({ elderName, right }) {
               {auth.user && (
                 <small className="!text-[15px]">
                   {auth.user.name}
-                  {auth.user.provider ? ` · ${PROVIDER_LABEL[auth.user.provider] || auth.user.provider}` : ""}
+                  {auth.user.provider ? `, ${PROVIDER_LABEL[auth.user.provider] || auth.user.provider}` : ""}
                 </small>
               )}
             </span>
@@ -277,7 +277,7 @@ export default function ElderMy({ elderName, right }) {
             <li className="ds-row">
               <span className="ds-k">
                 <b className="!text-[19px]">밴드 연결</b>
-                <small className="!text-[15px]">{myBand ? (myBand.link.status === "ok" ? "연결됨 · 걸음 · 수면 · 심박" : "확인이 필요합니다") : "걸음 · 수면 · 심박을 가족과 나누기"}</small>
+                <small className="!text-[15px]">{myBand ? (myBand.link.status === "ok" ? "연결됨. 걸음·수면·심박을 나누고 있어요" : "확인이 필요합니다") : "걸음·수면·심박을 가족과 나누기"}</small>
               </span>
               <Link href="/band" className={mini} style={{ boxShadow: `0 3px 0 ${TONE.green.sh}`, color: TONE.green.fg }}>
                 열기
@@ -289,7 +289,7 @@ export default function ElderMy({ elderName, right }) {
             <li className="ds-row">
               <span className="ds-k">
                 <b className="!text-[19px]">내 정보 관리</b>
-                <small className="!text-[15px]">비밀번호 바꾸기 · 회원 탈퇴</small>
+                <small className="!text-[15px]">비밀번호 바꾸기, 회원 탈퇴</small>
               </span>
               <Link href="/account" className={mini} style={{ boxShadow: `0 3px 0 ${TONE.green.sh}`, color: TONE.green.fg }}>
                 열기
@@ -326,9 +326,9 @@ export default function ElderMy({ elderName, right }) {
           onClose={close}
           onSave={({ who: payer, how }) => {
             dispatch({ type: "setMemberPay", who: payer, how, by: who });
-            dispatch({ type: "pushEvent", payload: { kind: "설정", text: `멤버십 이용료 결제 방법 — ${payer} · ${PAY_HOW[how]} (어르신 화면)`, color: "#8FA9CC" } });
+            dispatch({ type: "pushEvent", payload: { kind: "설정", text: `멤버십 이용료 결제 방법: ${payer}, ${PAY_HOW[how]} (어르신 화면)`, color: "#8FA9CC" } });
             // 어떤 방법이든 자동 결제 등록은 관제가 연락해 안내한다 — 지금 처리할 일로 (2026-11-10)
-            dispatch({ type: "addOpsMessage", payload: { from: who, role: "elder", kind: "memberPay", text: `이용료 결제 방법 — ${payer} · ${PAY_HOW[how]} · 안내 연락 부탁드립니다` } });
+            dispatch({ type: "addOpsMessage", payload: { from: who, role: "elder", kind: "memberPay", text: `이용료 결제 방법: ${payer}, ${PAY_HOW[how]}, 안내 연락 부탁드립니다` } });
             close();
           }}
         />
@@ -353,7 +353,7 @@ export default function ElderMy({ elderName, right }) {
           <SheetTitle sub="상담 요청" title="무엇을 바꿀까요" />
           {sent ? (
             <p role="status" className="m-0 rounded-[18px] px-4 py-3.5 text-[18px] font-extrabold" style={{ background: TONE.green.bg, color: TONE.green.fg }}>
-              상담을 요청했어요 · 관제센터가 연락드려요
+              상담을 요청했어요. 관제센터가 연락드려요
             </p>
           ) : (
             <>
@@ -369,7 +369,7 @@ export default function ElderMy({ elderName, right }) {
                   </Pick>
                 ))}
               </div>
-              <Btn tone="navy" h={66} className="w-full text-[20px] font-extrabold" disabled={!topic} onClick={() => askOps("membership", `멤버십 변경 상담 요청 — ${topic} · 연락 부탁드립니다`)}>
+              <Btn tone="navy" h={66} className="w-full text-[20px] font-extrabold" disabled={!topic} onClick={() => askOps("membership", `멤버십 변경 상담 요청: ${topic}, 연락 부탁드립니다`)}>
                 상담 요청하기
               </Btn>
             </>
@@ -385,7 +385,7 @@ export default function ElderMy({ elderName, right }) {
           <SheetTitle sub="멤버십" title="해지 신청" />
           {sent ? (
             <p role="status" className="m-0 rounded-[18px] px-4 py-3.5 text-[18px] font-extrabold" style={{ background: TONE.green.bg, color: TONE.green.fg }}>
-              {/상담/.test(sent) ? "상담을 요청했어요" : "해지 신청을 받았어요"} · 관제센터가 연락드려요
+              {/상담/.test(sent) ? "상담을 요청했어요" : "해지 신청을 받았어요"}, 관제센터가 연락드려요
             </p>
           ) : (
             <>
@@ -407,10 +407,10 @@ export default function ElderMy({ elderName, right }) {
                   </Pick>
                 ))}
               </div>
-              <Btn tone="green" h={64} className="w-full text-[19px] font-extrabold" onClick={() => askOps("membership", `멤버십 해지 상담 요청${reason ? ` — ${reason}` : ""} · 연락 부탁드립니다`)}>
+              <Btn tone="green" h={64} className="w-full text-[19px] font-extrabold" onClick={() => askOps("membership", `멤버십 해지 상담 요청${reason ? `, ${reason}` : ""}, 연락 부탁드립니다`)}>
                 상담 먼저 받아 볼게요
               </Btn>
-              <WhiteBtn h={58} className="w-full text-[18px] font-extrabold" onClick={() => askOps("membership", `멤버십 해지 신청${reason ? ` — ${reason}` : ""} · 연락 부탁드립니다`)}>
+              <WhiteBtn h={58} className="w-full text-[18px] font-extrabold" onClick={() => askOps("membership", `멤버십 해지 신청${reason ? `, ${reason}` : ""}, 연락 부탁드립니다`)}>
                 해지 신청하기
               </WhiteBtn>
             </>
@@ -426,7 +426,7 @@ export default function ElderMy({ elderName, right }) {
           <SheetTitle sub="K-CARE" title="고객센터" />
           {sent ? (
             <p role="status" className="m-0 rounded-[18px] px-4 py-3.5 text-[18px] font-extrabold" style={{ background: TONE.green.bg, color: TONE.green.fg }}>
-              전화 부탁을 남겼어요 · 관제센터가 전화드려요
+              전화 부탁을 남겼어요. 관제센터가 전화드려요
             </p>
           ) : (
             <>
@@ -438,7 +438,7 @@ export default function ElderMy({ elderName, right }) {
                   {md(openAsk("cs").at)}에 남긴 전화 부탁을 관제가 확인하고 있어요
                 </p>
               ) : (
-                <Btn tone="navy" h={66} className="w-full text-[20px] font-extrabold" onClick={() => askOps("cs", "고객센터 — 전화 부탁드립니다")}>
+                <Btn tone="navy" h={66} className="w-full text-[20px] font-extrabold" onClick={() => askOps("cs", "고객센터: 전화 부탁드립니다")}>
                   전화 부탁하기
                 </Btn>
               )}

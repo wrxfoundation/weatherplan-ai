@@ -18,9 +18,9 @@ const T = {
     // 슬로건은 예방·변화 감지로 확립 — 병원 동행은 연 1회 포함분이라
     // 간판으로 걸면 서비스의 무게중심(매월 안심방문 + 생활 요청)을 가린다.
     h1: "부모님의 작은 변화를,\n가장 먼저 알아채는 사람",
-    sub: "몸만이 아니라 마음도 봅니다. 매월 같은 사람이 같은 기준으로 몸·마음·집 21항목을 보고, 지난달과 달라진 점을 기록합니다. 말수가 줄고 외출이 없어지는 것이 혈압보다 먼저 오기 때문입니다. 위험도 기반 배차 · 24시간 관제 · 구독 멤버십.",
+    sub: "몸만이 아니라 마음도 봅니다. 매월 같은 사람이 같은 기준으로 몸·마음·집 21항목을 보고, 지난달과 달라진 점을 기록합니다. 말수가 줄고 외출이 없어지는 것이 혈압보다 먼저 오기 때문입니다. 위험도 기반 배차, 24시간 관제, 구독 멤버십.",
     demoState: "DEMO 상태",
-    idle: "대기 — 시연 준비 완료",
+    idle: "대기: 시연 준비 완료",
     reset: "↺ 시연 초기화",
     resetAcct: "↺ 테스트 가구 기록 비우기",
     resetConfirm: "테스트 가구의 기록(요청·일정·주문·음성 등)을 모두 비웁니다. 같은 가구의 다른 계정 화면에서도 사라집니다. 계속할까요?",
@@ -29,35 +29,35 @@ const T = {
     modeLogin: "테스트 계정으로 로그인",
     modeLoginSub: "실제 저장",
     modeTest: "테스트 계정",
-    modeAccount: "계정 · 로그아웃",
-    myScreen: (r) => `내 화면으로 — ${r}`,
+    modeAccount: "계정·로그아웃",
+    myScreen: (r) => `내 화면으로: ${r}`,
     acctState: "테스트 가구 상태",
-    acctGuide: "테스트 순서는 'K-CARE 베타테스트 안내'를 따릅니다 — 폰 하나에 계정 하나. 다른 역할 화면은 그 역할 계정으로 들어갑니다.",
-    flowTitle: "시연 동선 — 15분 데모 가이드",
-    flowHint: "순서대로 클릭 · 하나의 케어 루프",
-    closing: "클로징 3원칙 — 구조가 해자 (동의 · 접근 기록 전면 공개) · 사람이 최종 판단 (L4) · 케어가 지표 (판매액 없는 평가)",
+    acctGuide: "테스트 순서는 'K-CARE 베타테스트 안내'를 따릅니다. 폰 하나에 계정 하나. 다른 역할 화면은 그 역할 계정으로 들어갑니다.",
+    flowTitle: "시연 동선: 15분 데모 가이드",
+    flowHint: "순서대로 클릭, 하나의 케어 루프",
+    closing: "동의와 접근 기록을 모두 공개합니다. 마지막 판단은 사람이 합니다. 평가에 판매액을 넣지 않습니다.",
     join: "가입 상담 시작하기",
     rejoin: "가입 정보 다시 입력",
-    footer: "데모 빌드입니다 — 결제 · 웨어러블 · 병원 연동은 “연동 대기”로 표기됩니다.",
-    joinedChip: (name) => `가입 완료 · ${name}님 가구`,
-    sosChip: (d) => (d ? "SOS · 급파 중" : "SOS 진행 중"),
+    footer: "데모 빌드입니다. 결제·웨어러블·병원 연동은 “연동 대기”로 표기됩니다.",
+    joinedChip: (name) => `가입 완료, ${name}님 가구`,
+    sosChip: (d) => (d ? "SOS·급파 중" : "SOS 진행 중"),
     visitChip: "동행 중 (체크인)",
     npsChip: "NPS 회복 콜 대기",
     roles: [["/", "서비스 소개 (대외)"], ["/family", "가족 앱"], ["/elder", "어르신 화면"], ["/concierge-onboarding", "컨시어지 등록"], ["/concierge", "컨시어지"], ["/sales", "영업자"], ["/dispatch", "관제 콘솔"], ["/admin", "경영 콘솔"], ["/care-profile", "케어 프로필"]],
     steps: [
-      { n: "01", role: "어르신", href: "/elder", text: "즉시 방문 요청 · 오늘 나는(어제 비교) · 복약 진행바 — SOS 는 바탕화면 바로가기로" },
-      { n: "02", role: "보호자", href: "/family", text: "시연 컨트롤로 SOS 발생 → 배너 확인 · NPS 4점 제출 (회복 플로우)" },
-      { n: "03", role: "관제", href: "/dispatch", text: "상태 필 · 급파 지시 → 액션 큐에 NPS 회복 콜 자동 등장" },
-      { n: "04", role: "컨시어지", href: "/concierge", text: "긴급 급파 배너 수락 · 선호 카드 · 오늘의 한 끗" },
-      { n: "05", role: "감사 로그", href: "/dispatch?menu=comms", text: "커뮤니케이션 메뉴 티커 — 전 역할의 액션이 실시간 기록 (열람도 공개)" },
-      { n: "06", role: "경영", href: "/admin", text: "사람 KPI · CRM 라이프사이클 · NPS 루프 · 신뢰 거버넌스로 클로징" },
+      { n: "01", role: "어르신", href: "/elder", text: "즉시 방문 요청, 오늘 나는(어제 비교), 복약 진행바, SOS 는 바탕화면 바로가기로" },
+      { n: "02", role: "보호자", href: "/family", text: "시연 컨트롤로 SOS 발생 → 배너 확인, NPS 4점 제출 (회복 플로우)" },
+      { n: "03", role: "관제", href: "/dispatch", text: "상태 필, 급파 지시 → 액션 큐에 NPS 회복 콜 자동 등장" },
+      { n: "04", role: "컨시어지", href: "/concierge", text: "긴급 급파 배너 수락, 선호 카드, 오늘의 한 끗" },
+      { n: "05", role: "감사 로그", href: "/dispatch?menu=comms", text: "커뮤니케이션 메뉴 티커: 전 역할의 액션이 실시간 기록 (열람도 공개)" },
+      { n: "06", role: "경영", href: "/admin", text: "사람 KPI, CRM 라이프사이클, NPS 루프, 신뢰 거버넌스로 클로징" },
     ],
   },
   en: {
     h1: "The first to notice\nthe small changes",
-    sub: "We watch the mind as closely as the body. The same person visits every month, checks the same 21 items across body, mind and home, and records what changed — because fewer words and fewer outings come long before blood pressure does. Two-person teams · 24/7 dispatch · subscription membership.",
+    sub: "We watch the mind as closely as the body. The same person visits every month, checks the same 21 items across body, mind and home, and records what changed, because fewer words and fewer outings come long before blood pressure does. Two-person teams, 24/7 dispatch, subscription membership.",
     demoState: "DEMO STATE",
-    idle: "Idle — ready to present",
+    idle: "Idle: ready to present",
     reset: "↺ Reset demo",
     resetAcct: "↺ Clear test household",
     resetConfirm: "This clears every record (requests, schedule, orders, voice) of the test household for all of its accounts. Continue?",
@@ -66,28 +66,28 @@ const T = {
     modeLogin: "Sign in with a test account",
     modeLoginSub: "real storage",
     modeTest: "Test account",
-    modeAccount: "Account · sign out",
-    myScreen: (r) => `Go to my screen — ${r}`,
+    modeAccount: "Account, sign out",
+    myScreen: (r) => `Go to my screen: ${r}`,
     acctState: "TEST HOUSEHOLD",
-    acctGuide: "Follow the beta test guide — one account per device. Other role screens open with that role's account.",
-    flowTitle: "Demo flow — 15-minute guide",
-    flowHint: "Click in order · one care loop",
-    closing: "Closing principles — Trust is the moat (consent & access log fully disclosed) · Humans make the final call (L4) · Care is the metric (no sales-based evaluation)",
+    acctGuide: "Follow the beta test guide, one account per device. Other role screens open with that role's account.",
+    flowTitle: "Demo flow: 15-minute guide",
+    flowHint: "Click in order, one care loop",
+    closing: "Consent and access logs are fully disclosed. People make the final call. Sales figures are never used in evaluation.",
     join: "Start enrollment",
     rejoin: "Re-enter enrollment info",
-    footer: "Demo build — payments, wearables and hospital integrations are marked as “pending”.",
-    joinedChip: (name) => `Enrolled · ${name}'s household`,
-    sosChip: (d) => (d ? "SOS · dispatching" : "SOS active"),
+    footer: "Demo build: payments, wearables and hospital integrations are marked as “pending”.",
+    joinedChip: (name) => `Enrolled, ${name}'s household`,
+    sosChip: (d) => (d ? "SOS, dispatching" : "SOS active"),
     visitChip: "Visit in progress",
     npsChip: "NPS recovery call queued",
     roles: [["/", "Service site"], ["/family", "Family app"], ["/elder", "Elder screen"], ["/concierge-onboarding", "Concierge signup"], ["/concierge", "Concierge"], ["/sales", "Sales rep"], ["/dispatch", "Dispatch console"], ["/admin", "Executive console"], ["/care-profile", "Care profile"]],
     steps: [
-      { n: "01", role: "Elder", href: "/elder", text: "Immediate visit request · today-vs-yesterday · medication progress — SOS lives on the home-screen shortcut" },
-      { n: "02", role: "Family", href: "/family", text: "Trigger SOS from demo controls → banner · submit NPS 4 (recovery flow)" },
-      { n: "03", role: "Dispatch", href: "/dispatch", text: "Status pill · dispatch order → NPS recovery call appears in the action queue" },
-      { n: "04", role: "Concierge", href: "/concierge", text: "Accept the emergency dispatch banner · preference card · today's one detail" },
-      { n: "05", role: "Audit log", href: "/dispatch?menu=comms", text: "Comms-menu ticker — every role's action recorded live (views disclosed too)" },
-      { n: "06", role: "Executive", href: "/admin", text: "People KPIs · CRM lifecycle · NPS loop · close with trust governance" },
+      { n: "01", role: "Elder", href: "/elder", text: "Immediate visit request, today-vs-yesterday, medication progress, SOS lives on the home-screen shortcut" },
+      { n: "02", role: "Family", href: "/family", text: "Trigger SOS from demo controls → banner, submit NPS 4 (recovery flow)" },
+      { n: "03", role: "Dispatch", href: "/dispatch", text: "Status pill, dispatch order → NPS recovery call appears in the action queue" },
+      { n: "04", role: "Concierge", href: "/concierge", text: "Accept the emergency dispatch banner, preference card, today's one detail" },
+      { n: "05", role: "Audit log", href: "/dispatch?menu=comms", text: "Comms-menu ticker: every role's action recorded live (views disclosed too)" },
+      { n: "06", role: "Executive", href: "/admin", text: "People KPIs, CRM lifecycle, NPS loop, close with trust governance" },
     ],
   },
 };
@@ -167,7 +167,7 @@ export default function Home() {
                     {t.modeTest}
                   </span>
                   <span className="rounded-full border border-white/20 px-3.5 py-2 text-[14px] font-bold text-white/90">
-                    {auth.user.name} · {householdName(auth.user.household)}
+                    {auth.user.name}, {householdName(auth.user.household)}
                   </span>
                   <span
                     className={`rounded-full border px-3.5 py-2 text-[14px] font-bold ${
@@ -181,9 +181,9 @@ export default function Home() {
                   {ROLE_HOME[auth.user.role] && (
                     <Link
                       href={ROLE_HOME[auth.user.role]}
-                      className="btn-press inline-flex items-center justify-center rounded-xl bg-green px-5 py-2.5 text-[15px] font-bold text-white shadow-[0_6px_18px_rgba(30,122,90,.35)]"
+                      className="btn-press inline-flex items-center justify-center rounded-xl bg-green px-5 py-2.5 text-[15px] font-bold text-white"
                     >
-                      {t.myScreen(ROLE_LABEL[auth.user.role])} <span aria-hidden className="ml-1">→</span>
+                      {t.myScreen(ROLE_LABEL[auth.user.role])}
                     </Link>
                   )}
                   <Link
@@ -211,10 +211,10 @@ export default function Home() {
                   // 폰에서는 두 줄(문구 · '실제 저장' 알약)로 쌓고, 넓은 화면에서는 한 줄로
                   <Link
                     href="/login/test"
-                    className="btn-press flex flex-col items-center justify-center gap-1 rounded-xl bg-green px-5 py-3 font-bold text-white shadow-[0_6px_18px_rgba(30,122,90,.35)] hover:brightness-110 sm:ml-auto sm:shrink-0 sm:flex-row sm:gap-2.5 sm:py-3.5"
+                    className="btn-press flex flex-col items-center justify-center gap-1 rounded-xl bg-green px-5 py-3 font-bold text-white hover:brightness-110 sm:ml-auto sm:shrink-0 sm:flex-row sm:gap-2.5 sm:py-3.5"
                   >
                     <span className="whitespace-nowrap text-[16px]">
-                      {t.modeLogin} <span aria-hidden>→</span>
+                      {t.modeLogin}
                     </span>
                     <span className="whitespace-nowrap rounded-full bg-white/20 px-2.5 py-0.5 text-[13px]">{t.modeLoginSub}</span>
                   </Link>
@@ -231,7 +231,7 @@ export default function Home() {
 
           {/* 라이브 데모 상태 + 초기화 */}
           <div className="mt-6 flex flex-wrap items-center gap-2">
-            <span className="text-[12px] font-bold tracking-[.12em] text-white/40">{account ? t.acctState : t.demoState}</span>
+            <span className="text-[12px] font-bold text-white/40">{account ? t.acctState : t.demoState}</span>
             {live.length === 0 && (
               <span className="rounded-full bg-white/10 px-3 py-1 text-[12px] font-bold text-white/60">{t.idle}</span>
             )}
@@ -294,7 +294,7 @@ export default function Home() {
             {(!account || auth.user.role === "guardian") && (
             <Link
               href="/demo-onboarding"
-              className="btn-press block rounded-2xl bg-gold py-3.5 text-center text-[15px] font-bold text-nav shadow-[inset_0_1px_0_rgba(255,255,255,.35)]"
+              className="btn-press block rounded-2xl bg-gold py-3.5 text-center text-[15px] font-bold text-nav"
             >
               {joined ? t.rejoin : t.join}
             </Link>

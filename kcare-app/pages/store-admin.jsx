@@ -17,7 +17,7 @@ export default function StoreAdminPage() {
   return (
     <RoleGate role={["ops", SHOP_ROLE]} title="쇼핑몰 관리">
       <Head>
-        <title>쇼핑몰 관리 — K-CARE</title>
+        <title>쇼핑몰 관리 | K-CARE</title>
       </Head>
       <div className="console-bg min-h-screen text-ink">
         <header className="flex flex-wrap items-center gap-x-4 gap-y-2 bg-navy px-5 py-3.5">

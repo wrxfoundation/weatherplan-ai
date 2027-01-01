@@ -4,13 +4,13 @@
 export const POLICY = { name: "K-CARE 표준 관제기준", version: "v2.4", state: "적용 중", scope: "전체 고객 300명", updatedAt: "2026-09-15 18:20", updatedBy: "이수정" };
 
 export const CATEGORIES = [
-  { k: "vital", label: "생체정보", sub: "심박수 · 산소포화도", tone: "danger" },
-  { k: "fall", label: "낙상·충격", sub: "Fit · 센서 복합판정", tone: "warn" },
-  { k: "inactive", label: "무감지·생활", sub: "mmWave · 음성 · 통화", tone: "device" },
-  { k: "geo", label: "위치·안심구역", sub: "GPS · 이탈시간", tone: "info" },
-  { k: "sleep", label: "수면·활동", sub: "수면 · 걸음 · 변화율", tone: "ok" },
-  { k: "device", label: "장비·통신", sub: "배터리 · 미수신 · 오프라인", tone: "muted" },
-  { k: "response", label: "알림·대응 절차", sub: "팝업 · 콜 · 보호자 · 119", tone: "navy" },
+  { k: "vital", label: "생체정보", sub: "심박수·산소포화도", tone: "danger" },
+  { k: "fall", label: "낙상·충격", sub: "Fit, 센서 복합판정", tone: "warn" },
+  { k: "inactive", label: "무감지·생활", sub: "mmWave, 음성, 통화", tone: "device" },
+  { k: "geo", label: "위치·안심구역", sub: "GPS·이탈시간", tone: "info" },
+  { k: "sleep", label: "수면·활동", sub: "수면·걸음·변화율", tone: "ok" },
+  { k: "device", label: "장비·통신", sub: "배터리·미수신·오프라인", tone: "muted" },
+  { k: "response", label: "알림·대응 절차", sub: "팝업, 콜, 보호자, 119", tone: "navy" },
 ];
 
 export const ACTIONS = ["강조+팝업", "팝업+소리", "강조+팝업+소리", "알림 생성", "알림 생성+안부 콜", "팝업+보호자 알림", "알림 생성+보호자 알림", "알림 생성+점검 배정", "알림 생성+어르신 워치 알림"];
@@ -55,7 +55,7 @@ export const CHANNEL_RULES = [
   { id: "ch-popup", name: "관제 팝업", warn: "화면 강조", danger: "팝업 + 소리", note: "동일 사건 반복 알림은 병합" },
   { id: "ch-call", name: "고객 콜", warn: "안부 콜 1회", danger: "3회 콜 (3분 내)", note: "2차 미연결 시 3차 자동 활성" },
   { id: "ch-guardian", name: "보호자 알림", warn: "앱 푸시", danger: "앱 푸시 + 전화", note: "주 → 부 보호자 순" },
-  { id: "ch-119", name: "119 신고", warn: "—", danger: "관제사 판단 · 전달용 요약 제공", note: "신고 후 접수번호 기록" },
+  { id: "ch-119", name: "119 신고", warn: "—", danger: "관제사 판단, 전달용 요약 제공", note: "신고 후 접수번호 기록" },
   { id: "ch-dispatch", name: "현장 파견", warn: "—", danger: "최근접 컨시어지 추천", note: "관제사 승인 후 파견" },
 ];
 
@@ -69,17 +69,17 @@ export const SAFEGUARDS = [
 // 고객별 개별값 (4절 "기본값과 개별값 분리") — 고령자마다 기저질환·평상시 수치가 다르다
 export const EXCEPTION_TOTAL = 24;
 export const EXCEPTIONS = [
-  { id: "ex-kim", customer: "김순자", age: 78, ruleId: "hr-high", ruleName: "심박수 상한", condition: "심부전 · 고혈압", base: "주의 110 / 위험 130 bpm", personal: "주의 105 / 위험 120 bpm", reason: "심부전으로 안정시 심박이 낮아 표준 기준으로는 늦게 감지됨 — 주치의 소견 반영", by: "이수정 (관리자)", at: "2026-08-02 10:15" },
-  { id: "ex-lee", customer: "이영호", age: 81, ruleId: "spo2-low", ruleName: "혈중산소 하한", condition: "만성 폐질환", base: "주의 93% / 위험 90%", personal: "주의 92% / 위험 89%", reason: "평소 93~95% 유지 — 표준 기준으로는 주의 경보가 하루 수십 건 발생", by: "이수정 (관리자)", at: "2026-08-20 14:40" },
-  { id: "ex-oh", customer: "오태식", age: 80, ruleId: "no-motion", ruleName: "일정 시간 이상 움직임 없음", condition: "경도 인지장애 · 낮잠 습관", base: "주의 2시간 / 위험 4시간", personal: "주의 3시간 / 위험 4시간 (주간만)", reason: "오후 낮잠이 2시간 30분 이상 — 야간 기준은 표준 유지", by: "이수정 (관리자)", at: "2026-09-03 09:30" },
+  { id: "ex-kim", customer: "김순자", age: 78, ruleId: "hr-high", ruleName: "심박수 상한", condition: "심부전·고혈압", base: "주의 110 / 위험 130 bpm", personal: "주의 105 / 위험 120 bpm", reason: "심부전으로 안정시 심박이 낮아 표준 기준으로는 늦게 감지됨. 주치의 소견 반영", by: "이수정 (관리자)", at: "2026-08-02 10:15" },
+  { id: "ex-lee", customer: "이영호", age: 81, ruleId: "spo2-low", ruleName: "혈중산소 하한", condition: "만성 폐질환", base: "주의 93% / 위험 90%", personal: "주의 92% / 위험 89%", reason: "평소 93~95% 유지: 표준 기준으로는 주의 경보가 하루 수십 건 발생", by: "이수정 (관리자)", at: "2026-08-20 14:40" },
+  { id: "ex-oh", customer: "오태식", age: 80, ruleId: "no-motion", ruleName: "일정 시간 이상 움직임 없음", condition: "경도 인지장애, 낮잠 습관", base: "주의 2시간 / 위험 4시간", personal: "주의 3시간 / 위험 4시간 (주간만)", reason: "오후 낮잠이 2시간 30분 이상: 야간 기준은 표준 유지", by: "이수정 (관리자)", at: "2026-09-03 09:30" },
 ];
 
 // 변경 이력 (4절 감사기록) — 변경 전·후·사유·계정·일시. 덮어쓰지 않고 쌓는다.
 export const HISTORY = [
   { id: "h1", at: "2026-09-15 18:20", by: "이수정 (관리자)", target: "전체 기본값", rule: "혈중산소 하한", field: "반복 횟수", before: "1시간 내 2회", after: "1시간 내 3회", reason: "단일 측정 오차로 인한 주의 경보 과다 (주 40건 → 12건 예상)", status: "승인" },
   { id: "h2", at: "2026-09-15 18:20", by: "이수정 (관리자)", target: "전체 기본값", rule: "심박수 상한", field: "지속 조건", before: "1분 지속", after: "2분 지속", reason: "계단 이동 직후 일시 상승 오경보 방지", status: "승인" },
-  { id: "h3", at: "2026-09-21 16:05", by: "김태영 (관제사)", target: "전체 기본값", rule: "워치 미착용 시간", field: "주의 기준", before: "2시간", after: "1시간", reason: "미착용 상태에서 낙상 미감지 사례 발생 — 조기 안부 콜", status: "승인 대기" },
-  { id: "h4", at: "2026-09-22 09:12", by: "김태영 (관제사)", target: "김순자 개별값", rule: "심박수 상한", field: "위험 기준", before: "125 bpm", after: "120 bpm", reason: "최근 2주 안정시 심박 68~72 유지 · 주치의 권고", status: "승인 대기" },
+  { id: "h3", at: "2026-09-21 16:05", by: "김태영 (관제사)", target: "전체 기본값", rule: "워치 미착용 시간", field: "주의 기준", before: "2시간", after: "1시간", reason: "미착용 상태에서 낙상 미감지 사례 발생, 조기 안부 콜", status: "승인 대기" },
+  { id: "h4", at: "2026-09-22 09:12", by: "김태영 (관제사)", target: "김순자 개별값", rule: "심박수 상한", field: "위험 기준", before: "125 bpm", after: "120 bpm", reason: "최근 2주 안정시 심박 68~72 유지, 주치의 권고", status: "승인 대기" },
 ];
 
 export const ALERTS_TODAY = 37;

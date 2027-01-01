@@ -2,5 +2,5 @@
 import JoinScreen from "../components/JoinScreen";
 
 export default function JoinPage() {
-  return <JoinScreen area="user" title="어르신 · 보호자 회원가입" lead="담당 파트너에게 받은 가입 코드로 가입 신청합니다." />;
+  return <JoinScreen area="user" title="어르신·보호자 회원가입" lead="담당 파트너에게 받은 가입 코드로 가입 신청합니다." />;
 }

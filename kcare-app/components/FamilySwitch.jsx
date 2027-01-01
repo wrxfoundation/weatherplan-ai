@@ -32,7 +32,7 @@ function Flags({ f, role }) {
 }
 
 const whoLine = (f) => {
-  const parts = [f.elders.length ? `어르신 ${f.elders.join(" · ")}` : null, f.guardians.length ? `보호자 ${f.guardians.join(" · ")}` : null].filter(Boolean);
+  const parts = [f.elders.length ? `어르신 ${f.elders.join(", ")}` : null, f.guardians.length ? `보호자 ${f.guardians.join(", ")}` : null].filter(Boolean);
   return parts.length ? parts.join(" / ") : "아직 가입한 구성원이 없습니다";
 };
 
@@ -85,7 +85,7 @@ export function FamilySwitch({ className = "", onManage = null }) {
         onClick={() => setOpen((v) => !v)}
         className="btn-press flex min-h-[44px] w-full items-center gap-2 rounded-xl border border-navy/15 bg-white px-3 py-2 text-left"
       >
-        <span className="shrink-0 text-[11px] font-bold tracking-[.06em] text-muted">가족</span>
+        <span className="shrink-0 text-[11px] font-bold text-muted">가족</span>
         <span className="min-w-0 flex-1 truncate text-[15px] font-bold text-navy">{now ? now.title : "가족을 골라 주세요"}</span>
         {alerts > 0 && <span className="shrink-0 rounded-full bg-[#FFF1D6] px-1.5 py-[1px] text-[11px] font-bold text-[#8A5A00]">다른 가족 {alerts}</span>}
         <span className="shrink-0 text-[12px] font-bold text-muted">
@@ -126,7 +126,7 @@ export function FamilySwitch({ className = "", onManage = null }) {
               }}
               className="btn-press mt-1 min-h-[44px] w-full rounded-lg border border-navy/15 px-3 py-2 text-[13px] font-bold text-navy"
             >
-              가족 관리 — 가족 추가 · 가입 코드
+              가족 관리: 가족 추가, 가입 코드
             </button>
           )}
         </div>
@@ -162,10 +162,10 @@ export function OtherFamilyAlerts({ className = "" }) {
             className={`btn-press flex min-h-[48px] w-full items-center gap-2 rounded-xl px-3.5 py-2.5 text-left ${f.sos ? "animate-sosPulse bg-danger text-white" : "border border-amber/40 bg-[#FFF7E8] text-[#5A4A22]"}`}
           >
             <span className="min-w-0 flex-1 text-[14px] font-bold leading-[1.5]">
-              {f.sos ? "SOS" : `도와줘요 ${f.help}건`} — {f.title}
-              <span className="block text-[12px] font-medium opacity-90">지금 보고 있는 가족이 아닙니다 · 누르면 그 가족으로 갑니다</span>
+              {f.sos ? "SOS" : `도와줘요 ${f.help}건`}: {f.title}
+              <span className="block text-[12px] font-medium opacity-90">지금 보고 있는 가족이 아닙니다. 누르면 그 가족으로 갑니다</span>
             </span>
-            <span className="shrink-0 text-[13px] font-bold">열기 ›</span>
+            <span className="shrink-0 text-[13px] font-bold">열기</span>
           </button>
       ))}
     </div>

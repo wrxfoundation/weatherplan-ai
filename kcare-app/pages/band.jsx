@@ -101,7 +101,7 @@ function Linked({ me, mode, reload }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(null);
   const t = daySeries(me.days, 1)[0];
-  const from = [...new Set(me.link.sources.map(sourceName))].join(" · ");
+  const from = [...new Set(me.link.sources.map(sourceName))].join(", ");
   const rows = [
     ["상태", LINK_STATUS[me.link.status]?.label || "확인 필요"],
     ["마지막 측정", atText(me.link.lastDataAt)],
@@ -138,7 +138,7 @@ function Linked({ me, mode, reload }) {
       {err && <p role="alert" className="mt-3 text-[16px] font-bold text-amber">{err}</p>}
       {ask ? (
         <div className="mt-4 rounded-2xl bg-navy/[.05] p-4">
-          <p className="text-[17px] font-bold leading-[1.6] text-navy">연결을 끊으면 지금까지 받은 걸음 · 수면 · 심박 · 산소포화도 기록이 모두 지워집니다. 되돌릴 수 없습니다.</p>
+          <p className="text-[17px] font-bold leading-[1.6] text-navy">연결을 끊으면 지금까지 받은 걸음·수면·심박·산소포화도 기록이 모두 지워집니다. 되돌릴 수 없습니다.</p>
           <button type="button" disabled={busy} onClick={cut} className={`${big} mt-3 bg-navy text-white disabled:opacity-40`}>{busy ? "지우는 중…" : "끊고 기록 지우기"}</button>
           <button type="button" onClick={() => setAsk(false)} className="mt-2 min-h-[48px] w-full text-[17px] font-bold text-navy">그대로 두기</button>
         </div>
@@ -181,7 +181,7 @@ export default function BandPage() {
     <AreaShell
       bare
       title="밴드 연결"
-      lead="밴드가 잰 걸음 · 수면 · 심박 · 산소포화도를 가족과 K-CARE 관제가 함께 봅니다."
+      lead="밴드가 잰 걸음·수면·심박·산소포화도를 가족과 K-CARE 관제가 함께 봅니다."
       below={<ShellLinks links={[[ROLE_HOME[user?.role] || "/login", user ? "내 화면으로 돌아가기" : "로그인 화면으로"]]} center />}
     >
       {body}

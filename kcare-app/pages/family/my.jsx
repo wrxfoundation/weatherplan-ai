@@ -95,7 +95,7 @@ export default function MyPage() {
     {
       key: "health",
       label: `${subj} 건강`,
-      sub: `질환 ${health.conditions.length} · 약 ${drugs.length}`,
+      sub: `질환 ${health.conditions.length}, 약 ${drugs.length}`,
       clay: "heartPulse",
       // 건강은 위험 신호가 아니다 — 시안의 산호색 대신 분홍 (빨강은 SOS · 낙상 전용)
       tone: { bg: "#F6E3EC", title: "#8A3A62", sub: "#7A4A62" },
@@ -112,7 +112,7 @@ export default function MyPage() {
     {
       key: "members",
       label: "가족",
-      sub: `${family.length}명${isPrimary ? " · 초대하기" : ""}`,
+      sub: `${family.length}명${isPrimary ? ", 초대하기" : ""}`,
       faces: family.slice(0, 3).map((g) => shortName(g.name)),
       tone: TONE.green,
       href: "/family/members",
@@ -131,7 +131,7 @@ export default function MyPage() {
   return (
     <>
       <Head>
-        <title>마이 — K-CARE</title>
+        <title>마이 | K-CARE</title>
       </Head>
       <FamilyLayout
         sub={`${me.name} 님`}
@@ -218,12 +218,12 @@ export default function MyPage() {
             <dl className="mt-2">
               {[
                 ["휴대전화", info.tel ? maskTel(info.tel) : "—"],
-                ["거주", `${info.where || "국내"} · ${info.city || "—"}${info.where === "해외" ? ` · ${tzText(info.tz)}` : ""}`],
+                ["거주", `${info.where || "국내"}, ${info.city || "—"}${info.where === "해외" ? `, ${tzText(info.tz)}` : ""}`],
                 ["연락 가능시간", info.hours || "—"],
                 ["야간 연락", "night" in info ? (info.night ? "가능 (22:00 이후 포함)" : "안 함") : "—"],
                 ["연락 순서", info.sosOrder ? `${info.sosOrder}순위` : "—"],
                 ...(info.role ? [["역할", `${info.role} 보호자`]] : []),
-                ["연락 수신동의", info.consent ? CONSENT_ITEMS.map(([k, l]) => `${l} ${info.consent[k] ? "받음" : "안 받음"}`).join(" · ") : "—"],
+                ["연락 수신동의", info.consent ? CONSENT_ITEMS.map(([k, l]) => `${l} ${info.consent[k] ? "받음" : "안 받음"}`).join(", ") : "—"],
               ].map(([k, v]) => (
                 <div key={k} className="flex gap-3 border-t py-2 first:border-t-0" style={{ borderColor: "#EEEDEA" }}>
                   <dt className="w-[96px] flex-none text-[14px] font-bold" style={{ color: "#5E6270" }}>
@@ -254,7 +254,7 @@ export default function MyPage() {
               {planLine(planFor(state, auth.user), { couple: ob?.household === "couple" })}
             </span>
             <span className="block text-[14px] font-bold" style={{ color: state.memberPay ? TONE.green.title : TONE.gold.fg }}>
-              {state.memberPay ? `${PAY_HOW[state.memberPay.how] || state.memberPay.how} — 등록은 관제가 안내드려요` : "결제 방법을 정해 주세요"}
+              {state.memberPay ? `${PAY_HOW[state.memberPay.how] || state.memberPay.how}: 등록은 관제가 안내드려요` : "결제 방법을 정해 주세요"}
             </span>
           </span>
           <Line name="chevR" size={22} style={{ color: TONE.beige.fg }} />
@@ -288,11 +288,11 @@ export default function MyPage() {
             onClose={() => setReviewOpen(false)}
             onSend={(text) => {
               dispatch({ type: "addReview", payload: { by: me.name, score: rating?.score ?? null, text } });
-              dispatch({ type: "pushEvent", payload: { kind: "CS", text: `보호자 후기 등록 — ${text.slice(0, 24)}…`, color: "#C9A46B" } });
+              dispatch({ type: "pushEvent", payload: { kind: "CS", text: `보호자 후기 등록: ${text.slice(0, 24)}…`, color: "#C9A46B" } });
             }}
             onEdit={(r, text) => {
               dispatch({ type: "editReview", id: r.id, text });
-              dispatch({ type: "pushEvent", payload: { kind: "CS", text: `보호자 후기 수정 — ${text.slice(0, 24)}…`, color: "#C9A46B" } });
+              dispatch({ type: "pushEvent", payload: { kind: "CS", text: `보호자 후기 수정: ${text.slice(0, 24)}…`, color: "#C9A46B" } });
             }}
             onRemove={(r) => {
               dispatch({ type: "removeReview", id: r.id, text: r.text });
@@ -326,9 +326,9 @@ function RateCard({ when, rating, onRate, onEvent, onDetractor, onWriteReview })
             {rating.score}점, 고맙습니다
           </div>
           <div className="text-[14px] leading-[1.5]" style={{ color: TONE.purple.sub }}>
-            {rating.prev?.length ? "고친 점수예요 · " : ""}
+            {rating.prev?.length ? "고친 점수예요. " : ""}
             {rating.score <= 6
-              ? "24시간 안에 담당 매니저가 연락드립니다 — 조치 결과를 다시 알려 드려요"
+              ? "24시간 안에 담당 매니저가 연락드립니다. 조치 결과를 다시 알려 드려요"
               : rating.score >= 9
                 ? "주변에 비슷한 고민을 하는 가족이 있다면 소개해 주세요"
                 : "의견은 서비스 개선에 반영됩니다"}
@@ -427,8 +427,8 @@ function RateCard({ when, rating, onRate, onEvent, onDetractor, onWriteReview })
             if (score <= 6) onDetractor?.(score, reason);
             onEvent(
               score <= 6
-                ? `만족도 ${score}점 ${again ? "고침" : "접수"} — 회복 플로우 시작 (${reason || "사유 미선택"} · 24h 내 연락)`
-                : `만족도 ${score}점 ${again ? "고침" : "접수 — 감사 인사 발송"}`,
+                ? `만족도 ${score}점 ${again ? "고침" : "접수"}: 회복 플로우 시작 (${reason || "사유 미선택"}, 24h 내 연락)`
+                : `만족도 ${score}점 ${again ? "고침" : "접수: 감사 인사 발송"}`,
               score <= 6 ? "#FF8A80" : "#8FE3C0"
             );
           }}
@@ -456,9 +456,9 @@ function ReviewItem({ r, mine, onEdit, onRemove }) {
   return (
     <div>
       <div className="text-[13px] font-bold" style={{ color: "#5E6270" }}>
-        {r.by} · {new Date(r.at).toLocaleDateString("ko-KR", { month: "numeric", day: "numeric" })}
-        {r.score != null && ` · ${r.score}점`}
-        {r.editedAt ? " · 고침" : ""}
+        {r.by}, {new Date(r.at).toLocaleDateString("ko-KR", { month: "numeric", day: "numeric" })}
+        {r.score != null && `, ${r.score}점`}
+        {r.editedAt ? ", 고침" : ""}
       </div>
       {mode === "edit" ? (
         <div className="mt-1 flex flex-col gap-2">
@@ -492,7 +492,7 @@ function ReviewItem({ r, mine, onEdit, onRemove }) {
       )}
       {mode === "remove" && (
         <div className="mt-1.5 flex flex-col gap-2 rounded-[14px] p-3" style={{ background: "#F3F1EC" }}>
-          <p className="text-[14px] leading-[1.5]">이 후기를 지울까요? 컨시어지 · 관제 화면에서도 빠집니다.</p>
+          <p className="text-[14px] leading-[1.5]">이 후기를 지울까요? 컨시어지·관제 화면에서도 빠집니다.</p>
           <div className="grid grid-cols-[1fr_2fr] gap-2">
             <WhiteBtn h={46} className="text-[15px]" onClick={() => setMode(null)}>
               그대로 두기
@@ -543,12 +543,12 @@ function ReviewSheet({ reviews, me, onClose, onSend, onEdit, onRemove }) {
       <SheetTitle sub="지난 동행" title="후기 쓰기" />
       {sent ? (
         <p role="status" className="rounded-[16px] px-3.5 py-3 text-[15px] font-bold" style={{ background: TONE.green.bg, color: TONE.green.fg }}>
-          후기를 남겼습니다 — 담당 컨시어지와 관제에 함께 전달됩니다
+          후기를 남겼습니다. 담당 컨시어지와 관제에 함께 전달됩니다
         </p>
       ) : (
         <>
           <label htmlFor="review-memo" className="text-[15px] font-extrabold">
-            코멘트 · 후기
+            코멘트·후기
           </label>
           <textarea
             id="review-memo"
@@ -601,20 +601,20 @@ function EscortReportSheet({ onClose, live = false, escort = null }) {
         {e.sentAt ? (
           <>
             <div className="text-[14px]" style={{ color: "#5E6270" }}>
-              {day(e.savedAt || e.sentAt)} 병원 동행 · 담당 컨시어지 {e.by || "—"} · 전달 {hm(e.sentAt)}
+              {day(e.savedAt || e.sentAt)} 병원 동행, 담당 컨시어지 {e.by || "—"}, 전달 {hm(e.sentAt)}
             </div>
             <p className="line-clamp-6 whitespace-pre-wrap rounded-[18px] bg-white px-3.5 py-3 text-[15px] leading-[1.7]">{e.note}</p>
             <div className="text-[13px]" style={{ color: "#5E6270" }}>
-              현장 사진 {e.photos || 0}장 · 영상 {e.recorded ? "녹화함" : "녹화하지 않음"}
+              현장 사진 {e.photos || 0}장, 영상 {e.recorded ? "녹화함" : "녹화하지 않음"}
             </div>
             <Link href="/report/escort?from=family" className="ds-press ds-btn3d flex min-h-[54px] items-center justify-center rounded-[18px] text-[16px] text-white" style={{ background: "#1B2340", boxShadow: "0 4px 0 #0E1428" }}>
-              리포트 전체 보기 · PDF 저장
+              리포트 전체 보기, PDF 저장
             </Link>
           </>
         ) : (
           <p className="rounded-[18px] bg-white px-3.5 py-3 text-[15px] leading-[1.7]">
             아직 받은 동행 리포트가 없습니다. 병원 동행을 마치면 컨시어지가 적은 기록을 확인한 뒤 여기로 보내 드립니다.
-            {e.savedAt ? " (컨시어지가 기록을 저장했습니다 — 관제 검수 뒤 전달)" : ""}
+            {e.savedAt ? " (컨시어지가 기록을 저장했습니다. 관제 검수 뒤 전달)" : ""}
           </p>
         )}
         <WhiteBtn className="text-[16px]" onClick={onClose}>
@@ -625,9 +625,9 @@ function EscortReportSheet({ onClose, live = false, escort = null }) {
   }
   return (
     <Sheet label="동행 리포트" onClose={onClose}>
-      <SheetTitle sub={`${CARE_TEAM.dateLabel} · 서울아산 순환기내과`} title="동행 리포트" />
+      <SheetTitle sub={`${CARE_TEAM.dateLabel}, 서울아산 순환기내과`} title="동행 리포트" />
       <div className="text-[14px]" style={{ color: "#5E6270" }}>
-        {CARE_TEAM.members.map((m) => m.name).join(" · ")} 컨시어지
+        {CARE_TEAM.members.map((m) => m.name).join(", ")} 컨시어지
       </div>
       <p className="rounded-[18px] bg-white px-3.5 py-3 text-[15px] leading-[1.7]">{AI_REPORT.draft}</p>
       <span className="self-start rounded-full px-3 py-1 text-[13px] font-extrabold" style={{ background: TONE.green.bg, color: TONE.green.fg }}>
@@ -640,7 +640,7 @@ function EscortReportSheet({ onClose, live = false, escort = null }) {
       )}
       <Btn tone={issued ? "green" : "navy"} h={54} className="text-[16px]" disabled={issued} onClick={() => setIssued(true)}>
         {issued && <Line name="check" size={20} />}
-        {issued ? "발급 요청됨 — PDF 생성 연동 대기" : "PDF로 발급"}
+        {issued ? "발급 요청됨: PDF 생성 연동 대기" : "PDF로 발급"}
       </Btn>
       <Link href="/report/care" className="ds-press flex min-h-[48px] items-center justify-center rounded-[16px] bg-white text-[15px] font-extrabold" style={{ boxShadow: "0 3px 0 #E3DED3" }}>
         월간 케어 리포트 보기 (A4)
@@ -665,7 +665,7 @@ function EditProfileSheet({ me, live, guardian, onClose, onSave }) {
       <SheetTitle sub="마이" title="내 정보" />
       {[
         ["이름", me.name],
-        ["생년월일", "가입 상담에서 등록 — 아직 없음"],
+        ["생년월일", "가입 상담에서 등록: 아직 없음"],
         ["휴대전화 번호", live ? "가입 때 등록한 번호 (화면에 보이지 않게 가림)" : "010-****-1234"],
       ].map(([k, v]) => (
         <div key={k} className="flex flex-col gap-1.5">

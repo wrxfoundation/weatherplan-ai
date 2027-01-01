@@ -23,13 +23,13 @@ function WatchCard({ dev, now }) {
     <div className="card-glass rounded-xl p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-[11px] font-bold text-muted">기본 웨어러블</span>
-        <span className="flex gap-1"><Pill tone="ok">필수 · 연결</Pill><FeedPill feed={feed} /></span>
+        <span className="flex gap-1"><Pill tone="ok">필수, 연결</Pill><FeedPill feed={feed} /></span>
       </div>
       <div className="mt-1 text-[16px] font-bold text-navy">{w.type}</div>
       <div className="mt-1">
         <KV k="기기 종류" v={`${w.type} (${w.model})`} />
         <KV k="기기번호" v={w.id} mono />
-        <KV k="연결 고객" v={`${dev.name} · ${dev.age}세 · 담당 ${dev.concierge}`} />
+        <KV k="연결 고객" v={`${dev.name}, ${dev.age}세, 담당 ${dev.concierge}`} />
         <KV k="등록일" v={w.registered} mono />
         <KV k="마지막 수신" v={<span><Stamp at={stampOf(now, w.rxAgoSec)} prefix="" /> <span className="text-muted">({now ? fmtAgo(w.rxAgoSec * 1000) : "—"})</span></span>} />
         <KV k="배터리" v={<span className="flex items-center gap-2"><span className="font-num w-[40px]" style={{ color: TONE[battTone].fg }}>{w.battery}%</span><span className="w-[120px]"><Bar value={w.battery} tone={battTone} /></span>{dev.cause === "battery" && <Pill tone="device">방전 추정</Pill>}</span>} />
@@ -103,7 +103,7 @@ export function RealtimeTab({ dev, now }) {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] text-muted">
-        <span>실시간 수신 데이터 · <Stamp at={now ? fmtTime(now) : "—"} prefix="기준" /></span>
+        <span>실시간 수신 데이터, <Stamp at={now ? fmtTime(now) : "—"} prefix="기준" /></span>
         <FeedPill feed={feed} />
       </div>
       <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
@@ -127,7 +127,7 @@ export function RealtimeTab({ dev, now }) {
           <div className="mt-0.5 text-[13px] font-semibold text-ink">{dev.diagnosis || "모든 장비가 정상 수신 중입니다."}</div>
         </div>
         <div className="card-glass rounded-xl px-3 py-2.5 lg:col-span-3">
-          <div className="text-[11px] font-bold text-muted">수신 이상 원인 분류 — “미수신” 하나로 뭉개지 않습니다</div>
+          <div className="text-[11px] font-bold text-muted">수신 이상 원인 분류: “미수신” 하나로 뭉개지 않습니다</div>
           <div className="mt-1.5 flex flex-wrap gap-1.5">
             {CAUSE_KEYS.map((k) => {
               const on = dev.cause === k;
@@ -147,7 +147,7 @@ export function TimelineTab({ dev, now }) {
   if (events.length === 0) return <Empty>이벤트가 없습니다.</Empty>;
   return (
     <div>
-      <div className="text-[12px] text-muted">갤럭시워치와 mmWave 센서 이벤트를 한 시간축에 — 최신순</div>
+      <div className="text-[12px] text-muted">갤럭시워치와 mmWave 센서 이벤트를 한 시간축에, 최신순</div>
       <ol className="mt-2 divide-y divide-navy/[.06]">
         {events.map((e, i) => (
           <li key={`${e.agoSec}-${i}`} className="flex items-center gap-3 py-2 text-[13px]">

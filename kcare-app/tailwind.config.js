@@ -32,7 +32,8 @@ module.exports = {
           "Malgun Gothic",
           "sans-serif",
         ],
-        num: ["Montserrat", "Noto Sans KR", "sans-serif"],
+        // 숫자용 글꼴을 따로 두지 않는다 — 본문과 같은 글꼴에 자릿수만 맞춘다 (globals.css .font-num)
+        num: ["Noto Sans KR", "-apple-system", "BlinkMacSystemFont", "system-ui", "Apple SD Gothic Neo", "Malgun Gothic", "sans-serif"],
       },
       borderRadius: {
         card: "18px",

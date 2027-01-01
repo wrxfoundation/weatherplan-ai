@@ -42,7 +42,7 @@ const GAP_STYLE = {
 const FEAT_STYLE = {
   구현: { fg: "#1E7A5A", bg: "rgba(30,122,90,.1)" },
   부분: { fg: "#8A5D12", bg: "rgba(138,93,18,.12)" },
-  "Phase 2": { fg: "#5C5A54", bg: "rgba(10,31,60,.06)" },
+  "준비 중": { fg: "#5C5A54", bg: "rgba(10,31,60,.06)" },
 };
 
 function Panel({ children, className = "" }) {
@@ -63,7 +63,7 @@ export default function CareProfile() {
   const [briefSent, setBriefSent] = useState(false);
   // 복약 줄은 가구 상태의 건강 정보(관제 · 컨시어지가 고친 값)를 그대로 쓴다 — lib/meds.js healthOf
   const drugs = medDrugs(healthOf(state).meds);
-  const attrs = CP_ATTRS.map((a) => (a.k === "복약" ? { ...a, v: drugs.length ? `${drugs.join(" · ")} ${drugs.length}종` : "등록 없음" } : a));
+  const attrs = CP_ATTRS.map((a) => (a.k === "복약" ? { ...a, v: drugs.length ? `${drugs.join(", ")} ${drugs.length}종` : "등록 없음" } : a));
   const [crisisRun, setCrisisRun] = useState(false);
 
   const push = (kind, text, color) => dispatch({ type: "pushEvent", payload: { kind, text, color } });
@@ -71,7 +71,7 @@ export default function CareProfile() {
   return (
     <>
       <Head>
-        <title>케어 프로필 — K-CARE</title>
+        <title>케어 프로필 | K-CARE</title>
       </Head>
       {/* 랜드마크 — 이 화면은 헤더도 본문 안에 있어 래퍼 전체가 본문이다 */}
       <div role="main" className="console-bg min-h-screen px-4 pb-10 pt-7 text-ink sm:px-8">
@@ -82,13 +82,12 @@ export default function CareProfile() {
               본문 안에 배너가 중첩된 것으로 보고된다 (axe: landmark-banner-is-top-level). */}
           <div>
             <div className="flex items-center gap-3">
-              <span className="text-[12px] font-bold tracking-[.16em] text-muted">확장 / F7 진화형 케어 프로필 · F11-1 AI 안부콜</span>
               <Link href="/demo" className="tap text-[12px] font-bold text-muted/60 underline-offset-2 hover:underline">데모 홈</Link>
-              <Link href="/dispatch?menu=elder" className="tap text-[12px] font-bold text-muted/60 underline-offset-2 hover:underline">관제 · 어르신</Link>
+              <Link href="/dispatch?menu=elder" className="tap text-[12px] font-bold text-muted/60 underline-offset-2 hover:underline">관제·어르신</Link>
             </div>
-            <h1 className="mt-0.5 text-[29px] font-bold tracking-[-.01em] text-navy">쓸수록 깊어지는 프로필</h1>
+            <h1 className="mt-0.5 text-[29px] font-bold tracking-[-.01em] text-navy">케어 프로필</h1>
             <p className="mt-1.5 max-w-[84ch] text-[15px] leading-[1.75] text-muted">
-              모델이 바뀌어도 남는 자산 — 프로필은 특정 AI에 종속되지 않게 저장합니다.
+              대화와 방문에서 알게 된 것을 어르신 한 분의 기록으로 모읍니다.
             </p>
           </div>
 
@@ -121,11 +120,11 @@ export default function CareProfile() {
           <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(360px, 100%), 1fr))" }}>
             {/* 케어 프로필 테이블 */}
             <Panel className="min-w-0">
-              <PanelHead title="김순자 (78) 케어 프로필" right="자동 병합 · 출처 표기" />
+              <PanelHead title="김순자 (78) 케어 프로필" right="자동 병합, 출처 표기" />
               {/* 기본 속성 칩 — 성별 · 장애 정도 · 보훈 · 장기요양 */}
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {[
-                  [`${ELDER_TAGS.김순자.sex} · ${ELDER_TAGS.김순자.age}세`, TAG_TONE.sex],
+                  [`${ELDER_TAGS.김순자.sex}, ${ELDER_TAGS.김순자.age}세`, TAG_TONE.sex],
                   [ELDER_TAGS.김순자.disability, TAG_TONE.disability],
                   [ELDER_TAGS.김순자.veteran, TAG_TONE.veteran],
                   [ELDER_TAGS.김순자.ltc, TAG_TONE.ltc],
@@ -143,7 +142,7 @@ export default function CareProfile() {
                     <tr className="whitespace-nowrap border-b-2 border-navy/20 text-[11px] font-bold text-muted">
                       <th className="py-2 pr-3">속성</th>
                       <th className="py-2 pr-3">값</th>
-                      <th className="py-2">수집 출처 · 신뢰도</th>
+                      <th className="py-2">수집 출처·신뢰도</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -161,13 +160,13 @@ export default function CareProfile() {
                 </table>
               </div>
               <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                대화·리포트·웨어러블에서 자동 추출해 병합합니다 (F7-1) · 낮은 신뢰도 항목은 다음 상담에서 자연스럽게 재확인합니다.
+                대화·리포트·웨어러블에서 자동 추출해 병합합니다. 신뢰도가 낮은 항목은 다음 상담에서 자연스럽게 재확인합니다.
               </p>
             </Panel>
 
             {/* AI 안부콜 */}
             <Panel className="min-w-0">
-              <PanelHead title={<><span className="mr-2 rounded-md bg-gold px-1.5 py-0.5 text-[11px] font-bold tracking-[.1em] text-navy">AI</span>AI 안부콜 <span className="ml-1 font-num text-[11px] font-medium text-muted">F11-1</span></>} right="주 3회 · 화·목·토 10:00" />
+              <PanelHead title={<><span className="mr-2 rounded-md bg-gold px-1.5 py-0.5 text-[11px] font-bold text-navy">AI</span>AI 안부콜</>} right="주 3회, 화·목·토 10:00" />
               <div className="mt-3 space-y-2">
                 {CP_CALLS.map((c) => (
                   <div key={c.d} className="rounded-xl border border-navy/[.06] bg-white/60 px-3.5 py-2.5">
@@ -181,7 +180,7 @@ export default function CareProfile() {
                 ))}
               </div>
               <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                대화 뉘앙스·단어·목소리 톤에서 우울·불안·인지 이상 신호를 관측합니다 — 진단은 하지 않습니다.
+                대화 뉘앙스·단어·목소리 톤에서 우울·불안·인지 이상 신호를 관측합니다. 진단은 하지 않습니다.
               </p>
 
               {/* 위기 감지 가드레일 */}
@@ -208,7 +207,7 @@ export default function CareProfile() {
                   onClick={() => {
                     if (crisisRun) return;
                     setCrisisRun(true);
-                    push("긴급", "위기 프로토콜 시연 — 109 안내 · 가족 배너 · 관제 티커 동시 점등", "#FF8D7E");
+                    push("긴급", "위기 프로토콜 시연: 109 안내, 가족 배너, 관제 티커 동시 점등", "#FF8D7E");
                   }}
                   disabled={crisisRun}
                   className="btn-press mt-2.5 rounded-[10px] border border-danger/40 px-3.5 py-2 text-[12px] font-bold text-danger disabled:opacity-50"
@@ -216,7 +215,7 @@ export default function CareProfile() {
                   {crisisRun ? "위기 프로토콜 실행됨 (시연)" : "위기 프로토콜 실행 (시연)"}
                 </button>
                 <p className="mt-2 border-t border-navy/[.08] pt-2 text-[10px] leading-[1.6] text-muted">
-                  위기 신호 시 상담 창구 안내와 가족·관제 동시 전파만 수행합니다 · 진단·처방·치료 방침 판단은 차단 (9.4)
+                  위기 신호 시 상담 창구 안내와 가족·관제 동시 전파만 수행합니다. 진단·처방·치료 방침 판단은 차단 (9.4)
                 </p>
               </div>
             </Panel>
@@ -258,19 +257,19 @@ export default function CareProfile() {
                 onClick={() => {
                   if (briefSent) return;
                   setBriefSent(true);
-                  push("발송", "동행 전 5분 브리프 발송 — 김순자 (78) · 박지현 + 서다인 (2인 모두)", "#8FA9CC");
+                  push("발송", "동행 전 5분 브리프 발송: 김순자 (78), 박지현 + 서다인 (2인 모두)", "#8FA9CC");
                 }}
                 disabled={briefSent}
                 className="btn-press mt-3 w-full rounded-[10px] py-2.5 text-[13px] font-bold text-white disabled:opacity-60"
                 style={{ background: NAVY }}
               >
-                {briefSent ? "브리프 발송됨 ✓ (감사 로그 기록)" : "박지현 · 서다인에게 브리프 발송"}
+                {briefSent ? "브리프 발송됨 ✓ (감사 로그 기록)" : "박지현, 서다인에게 브리프 발송"}
               </button>
             </Panel>
 
             {/* 변화 타임라인 */}
             <Panel className="min-w-0">
-              <PanelHead title="프로필 변화 타임라인 · 12주" right="스냅샷이 아니라 변화가 신호입니다" />
+              <PanelHead title="프로필 변화 타임라인, 12주" right="스냅샷이 아니라 변화가 신호입니다" />
               <div className="mt-3 space-y-2.5">
                 {CP_TIMELINE.map((r) => (
                   <div key={r.d + r.k} className="flex gap-3 border-t border-navy/[.06] pt-2.5 first:border-t-0 first:pt-0">
@@ -293,7 +292,7 @@ export default function CareProfile() {
               <PanelHead title="쓸수록 알아 갑니다" right="가입 개월에 따라 할 수 있는 일이 달라집니다" />
               <p className="mt-2 text-[12px] leading-[1.75] text-muted">
                 프로필은 처음부터 완성되지 않습니다. 같은 서비스라도 1개월째와 14개월째에 할 수 있는 일이
-                다릅니다 — 아래는 이 가구에서 실제로 늘어난 것입니다.
+                다릅니다. 아래는 이 가구에서 실제로 늘어난 것입니다.
               </p>
               <div className="mt-3 space-y-2">
                 {CP_TENURE.map((t) => {
@@ -325,7 +324,7 @@ export default function CareProfile() {
                       </ul>
                       {t.cant && (
                         <p className="mt-1.5 border-t border-navy/[.06] pt-1.5 text-[11px] leading-[1.6] text-muted">
-                          아직 못 하는 것 — {t.cant}
+                          아직 못 하는 것: {t.cant}
                         </p>
                       )}
                     </div>
@@ -334,13 +333,13 @@ export default function CareProfile() {
               </div>
               <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
                 이 가구의 기록은 이 가구에만 쓰입니다. 다른 가구로 넘어가는 것은 동의받은 집계 통계뿐이며,
-                모델을 바꿔도 프로필은 그대로 남습니다 (원칙 9.4).
+                AI를 바꿔도 프로필은 그대로 남습니다.
               </p>
             </Panel>
 
             {/* 결측 · 재확인 큐 */}
             <Panel className="min-w-0">
-              <PanelHead title="결측 · 재확인 큐" right="물어보지 않고 대화에서 채웁니다" />
+              <PanelHead title="결측·재확인 큐" right="물어보지 않고 대화에서 채웁니다" />
               <div className="mt-3 space-y-2">
                 {CP_GAPS.map((g) => (
                   <div key={g.k} className="rounded-xl border border-navy/[.06] bg-white/60 px-3.5 py-2.5">
@@ -360,11 +359,10 @@ export default function CareProfile() {
 
             {/* F7 기능 상태 */}
             <Panel className="min-w-0">
-              <PanelHead title="F7 기능 커버리지" right="구현 상태" />
+              <PanelHead title="지금 되는 것" right="구현 상태" />
               <div className="mt-3 space-y-2">
                 {CP_FEATURES.map((f) => (
-                  <div key={f.id} className="flex items-start gap-2.5 rounded-xl border border-navy/[.06] bg-white/60 px-3.5 py-2.5">
-                    <span className="mt-0.5 shrink-0 font-num text-[11px] font-bold text-muted">{f.id}</span>
+                  <div key={f.k} className="flex items-start gap-2.5 rounded-xl border border-navy/[.06] bg-white/60 px-3.5 py-2.5">
                     <div className="min-w-0 flex-1">
                       <div className="text-[13px] font-bold text-navy">{f.k}</div>
                       <div className="text-[11px] leading-[1.6] text-muted">{f.note}</div>
@@ -392,7 +390,7 @@ export default function CareProfile() {
               ))}
             </div>
             <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-              공개 제도 설명만 담고 특정 진단·처방 해석은 넣지 않습니다 — 의료 판단은 AI도 사전도 하지 않습니다 (9.4).
+              공개 제도 설명만 담고 특정 진단·처방 해석은 넣지 않습니다. 의료 판단은 AI도 사전도 하지 않습니다 (9.4).
             </p>
           </Panel>
         </div>

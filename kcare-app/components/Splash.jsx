@@ -32,7 +32,7 @@ const SERVICE = {
     fg: "#FFFFFF",
     accent: "#C9A46B", // gold-soft
     ring: "rgba(201,164,107,.34)",
-    eyebrow: "FAMILY MEMBERSHIP",
+    eyebrow: "보호자",
     title: "멀리 있어도, 매일 곁에",
     big: false,
     hold: 950,
@@ -42,7 +42,7 @@ const SERVICE = {
     fg: "#FFFFFF",
     accent: "#B08D57",
     ring: "rgba(176,141,87,.30)",
-    eyebrow: "CONCIERGE",
+    eyebrow: "컨시어지",
     title: "오늘의 방문을 준비합니다",
     big: false,
     hold: 950,

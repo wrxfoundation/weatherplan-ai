@@ -46,7 +46,7 @@ function NoteRow({ n, ops }) {
     <li className="rounded-xl bg-navy/[.04] px-3 py-2 text-[12px]">
       <div className="flex justify-between gap-2 text-[11px] text-muted">
         <span>{n.who}</span>
-        <span className="font-num">{n.at}{n.edited ? ` · 고침 ${n.edited}` : ""}</span>
+        <span className="font-num">{n.at}{n.edited ? `, 고침 ${n.edited}` : ""}</span>
       </div>
       {mode === "edit" ? (
         <div className="mt-1.5 flex flex-col gap-1.5">
@@ -99,13 +99,13 @@ export default function ElderTabs({ e, tab, onChange }) {
   const [memo, setMemo] = useState("");
   const visits = VISITS.filter((v) => v.name === e.name);
   // 지난 방문 예시 — 관제 센터 공간의 어르신(e.live · 새로 시작)에게는 지어낸 이력을 붙이지 않는다 (2026-10-06 점검)
-  const past = centerNow() ? [] : [{ id: "past-1", when: "08-19 14:00", team: `${e.branch} 팀`, memo: "8월 정기방문 · 21/21 · 검수 완료 · 보호자 열람", status: "done", followup: false }];
+  const past = centerNow() ? [] : [{ id: "past-1", when: "08-19 14:00", team: `${e.branch} 팀`, memo: "8월 정기방문, 21/21, 검수 완료, 보호자 열람", status: "done", followup: false }];
 
   switch (tab) {
     case "기본정보":
       return (
         <div>
-          <KV k="이름" v={`${e.name} (${e.sex} · ${e.age}세 · ${e.born}년생)`} />
+          <KV k="이름" v={`${e.name} (${e.sex}, ${e.age}세, ${e.born}년생)`} />
           {e.appliedName && <KV k="가입 상담 이름" v={e.appliedName} />}
           <KV k="휴대폰" v={<PhoneLink phone={e.phone} source={e.phoneSource} />} />
           <KV k="지점" v={e.branch} />
@@ -114,10 +114,10 @@ export default function ElderTabs({ e, tab, onChange }) {
           <KV k="장애 정도" v={e.disability} />
           <KV k="보훈" v={e.veteran} />
           <KV k="장기요양" v={e.ltc} />
-          <KV k="등록 · 서비스 시작" v={`${e.regDate} · ${e.service.since}`} mono />
+          <KV k="등록·서비스 시작" v={`${e.regDate}, ${e.service.since}`} mono />
           <KV k="서비스 상품" v={e.service.product} />
           <KV k="결제상태" v={e.service.pay} tone={e.service.pay.startsWith("정상") ? "ok" : "warn"} />
-          <KV k="월 방문일정" v={`${e.service.visitDay} · ${e.service.cycle}`} />
+          <KV k="월 방문일정" v={`${e.service.visitDay}, ${e.service.cycle}`} />
           <KV k="긴급연락 우선순위" v={<ol className="list-decimal pl-4">{e.priority.map((p) => <li key={p}>{p}</li>)}</ol>} />
         </div>
       );
@@ -131,7 +131,7 @@ export default function ElderTabs({ e, tab, onChange }) {
             onSave={(payload, reason) => {
               // 관제가 고친 것은 사유와 함께 어르신 수정이력에 (2026-10-28 요청 6 · lib/state.js setHealth)
               app.dispatch({ type: "setHealth", payload, by: operator.includes("관제") ? operator : `${operator} (관제)`, reason, role: "ops", elder: e.name });
-              app.dispatch({ type: "pushEvent", payload: { kind: "건강", text: `건강 정보 수정 — ${e.name} · 복용 ${payload.meds.length}번 · 건강식품 ${payload.supplements.length}가지 · 질환 ${payload.conditions.length}가지`, color: "#8FA9CC" } });
+              app.dispatch({ type: "pushEvent", payload: { kind: "건강", text: `건강 정보 수정: ${e.name}, 복용 ${payload.meds.length}번, 건강식품 ${payload.supplements.length}가지, 질환 ${payload.conditions.length}가지`, color: "#8FA9CC" } });
               setHealthEdit(false);
             }}
           />
@@ -141,19 +141,19 @@ export default function ElderTabs({ e, tab, onChange }) {
           {shared && (
             <div className="mb-2 flex items-center justify-between gap-2">
               <span className="text-[12px] text-muted">
-                어르신 · 보호자 · 컨시어지 · SOS 신고 정보와 같은 값
-                {shared.custom && shared.at ? ` · 마지막 수정 ${new Date(shared.at).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false })}${shared.by ? ` · ${shared.by}` : ""}` : " · 첫 안심방문 등록값"}
+                어르신·보호자·컨시어지·SOS 신고 정보와 같은 값
+                {shared.custom && shared.at ? `, 마지막 수정 ${new Date(shared.at).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false })}${shared.by ? `, ${shared.by}` : ""}` : ", 첫 안심방문 등록값"}
               </span>
-              {canEdit ? <Btn small onClick={() => setHealthEdit(true)}>복용약 · 질환 · 건강식품 수정</Btn> : <span className="text-[11px] text-muted">{VIEW_ONLY_NOTE}</span>}
+              {canEdit ? <Btn small onClick={() => setHealthEdit(true)}>복용약·질환·건강식품 수정</Btn> : <span className="text-[11px] text-muted">{VIEW_ONLY_NOTE}</span>}
             </div>
           )}
           <KV k="주요 질환" v={<span className="flex flex-wrap gap-1">{(shared ? shared.conditions : e.health.dx).map((d) => <Pill key={d} tone="info">{d}</Pill>)}{shared && !shared.conditions.length && "등록 없음"}</span>} />
-          <KV k="복용약" v={shared ? (shared.meds.length ? <span className="block">{medSummary(shared.meds).map((m) => <span key={m} className="block">{m}</span>)}</span> : "등록 없음") : e.health.meds.join(" · ")} />
-          {shared && <KV k="건강식품" v={shared.supplements.length ? <span className="block">{shared.supplements.map((x) => <span key={x.id} className="block">{supplementLine(x)}{x.expiry ? ` · 유통기한 ${x.expiry}` : ""}</span>)}</span> : "등록 없음"} />}
-          <KV k="알레르기" v={shared ? shared.allergies.join(" · ") || "등록 없음" : e.health.allergy} />
+          <KV k="복용약" v={shared ? (shared.meds.length ? <span className="block">{medSummary(shared.meds).map((m) => <span key={m} className="block">{m}</span>)}</span> : "등록 없음") : e.health.meds.join(", ")} />
+          {shared && <KV k="건강식품" v={shared.supplements.length ? <span className="block">{shared.supplements.map((x) => <span key={x.id} className="block">{supplementLine(x)}{x.expiry ? `, 유통기한 ${x.expiry}` : ""}</span>)}</span> : "등록 없음"} />}
+          <KV k="알레르기" v={shared ? shared.allergies.join(", ") || "등록 없음" : e.health.allergy} />
           <KV k="주 이용 병원" v={e.health.hospital} />
           <KV k="관찰 메모" v={e.health.note} />
-          <div className="mt-3"><Note>건강·센서 데이터는 참고자료이며 의료진의 진단을 대신하지 않습니다. 기록은 관찰 내용 · 변화 징후 · 추가 확인 필요로만 씁니다.</Note></div>
+          <div className="mt-3"><Note>건강·센서 데이터는 참고자료이며 의료진의 진단을 대신하지 않습니다. 기록은 관찰 내용, 변화 징후, 추가 확인 필요로만 씁니다.</Note></div>
         </div>
       );
     case "보호자":
@@ -167,13 +167,13 @@ export default function ElderTabs({ e, tab, onChange }) {
               { k: "role", label: "역할", render: (g) => <Pill tone={roleTone(g.role)}>{g.role}</Pill> },
               { k: "region", label: "거주" },
               { k: "tel", label: "연락", render: (g) => <PhoneLink phone={g.tel} source={g.live ? "가입 상담" : null} /> },
-              { k: "consent", label: "수신동의", render: (g) => <span className="text-[11px] text-muted">{[g.consent.call && "전화", g.consent.sms && "문자", g.consent.push && "앱 푸시"].filter(Boolean).join(" · ") || "—"}</span> },
+              { k: "consent", label: "수신동의", render: (g) => <span className="text-[11px] text-muted">{[g.consent.call && "전화", g.consent.sms && "문자", g.consent.push && "앱 푸시"].filter(Boolean).join(", ") || "—"}</span> },
             ]}
             rows={e.guardians}
             rowKey={(g) => g.name}
-            empty="연결된 보호자가 없습니다 — 상단 [보호자 연결]"
+            empty="연결된 보호자가 없습니다. 상단 [보호자 연결]"
           />
-          <div className="mt-2 text-[11px] text-muted">복수 보호자 연결 · 주·부·비상 우선순위 · 결제 권한 상세는 보호자 관리에서. 연결·변경은 상단 [보호자 연결] (확인 절차 · 이력 기록).</div>
+          <div className="mt-2 text-[11px] text-muted">복수 보호자 연결, 주·부·비상 우선순위, 결제 권한 상세는 보호자 관리에서. 연결·변경은 상단 [보호자 연결] (확인 절차, 이력 기록).</div>
         </div>
       );
     case "담당 컨시어지":
@@ -183,10 +183,10 @@ export default function ElderTabs({ e, tab, onChange }) {
             <div key={r} className="rounded-xl bg-navy/[.04] p-3">
               <div className="text-[11px] font-bold text-muted">{r}</div>
               <div className="mt-1 text-[15px] font-bold text-navy">{n === "—" ? <span className="text-gold">미배정</span> : n}</div>
-              {n !== "—" && <div className="font-num text-[11px] text-muted">연락 {demoTel(n)} · {e.branch}</div>}
+              {n !== "—" && <div className="font-num text-[11px] text-muted">연락 {demoTel(n)}, {e.branch}</div>}
             </div>
           ))}
-          <div className="text-[11px] text-muted sm:col-span-2">2인 1가구 짝 원칙 — 부 담당이 없으면 주 담당 부재 시 대체가 안 됩니다. 변경은 상단 [담당 컨시어지 변경] (확인 절차 · 이력 기록).</div>
+          <div className="text-[11px] text-muted sm:col-span-2">2인 1가구 짝 원칙: 부 담당이 없으면 주 담당 부재 시 대체가 안 됩니다. 변경은 상단 [담당 컨시어지 변경] (확인 절차, 이력 기록).</div>
         </div>
       );
     case "워치·센서": {
@@ -197,9 +197,9 @@ export default function ElderTabs({ e, tab, onChange }) {
           {(e.live || centerNow()) && <OpsBand />}
           {/* 실제 가구에는 관제가 등록한 실시간 워치가 없다 — 바로 위 밴드 기록과 '워치 없음'이 같이 보이던 것을 뺐다 (2026-12-29) */}
           {!(e.live || centerNow()) && <Sec title="워치" right={<FeedPill feed={w.feed} />}>
-            <KV k="기기" v={`${w.model} · ${w.id}`} />
+            <KV k="기기" v={`${w.model}, ${w.id}`} />
             <KV k="마지막 수신" v={<Stamp at={w.at} />} />
-            <KV k="배터리 · 착용" v={`${w.battery} · ${w.worn}`} />
+            <KV k="배터리·착용" v={`${w.battery}, ${w.worn}`} />
             <KV k="경보 임계값" v={w.threshold} tone={w.threshold.startsWith("개별") ? "info" : undefined} />
           </Sec>}
           <Sec title="센서">
@@ -211,7 +211,7 @@ export default function ElderTabs({ e, tab, onChange }) {
               empty="설치된 센서가 없습니다."
             />
           </Sec>
-          <div className="mt-2 text-[11px] text-muted">기기 등록 · 교체 · 장애이력은 웨어러블·센서 관리에서. 워치·센서 연결 변경은 [정보 수정] (사유 필수).</div>
+          <div className="mt-2 text-[11px] text-muted">기기 등록·교체·장애이력은 웨어러블·센서 관리에서. 워치·센서 연결 변경은 [정보 수정] (사유 필수).</div>
         </div>
       );
     }
@@ -225,17 +225,17 @@ export default function ElderTabs({ e, tab, onChange }) {
               cols={[{ k: "m", label: "항목" }, { k: "v", label: RANGES[range], render: (r) => <span className="font-num font-bold text-navy">{r.vals[range]}</span> }, { k: "s", label: "수신", render: () => <Stamp at={e.devices.watch.at} /> }]}
               rows={e.trend.map((t) => ({ m: t[0], vals: t.slice(1) }))}
               rowKey={(r) => r.m}
-              empty={e.live || centerNow() ? "실시간 워치 · 센서가 없습니다. 연결한 밴드의 걸음 · 수면 · 심박은 워치·센서 탭에서 봅니다." : "워치 · 센서 수신이 없어 건강 변화 기록이 없습니다."}
+              empty={e.live || centerNow() ? "실시간 워치·센서가 없습니다. 연결한 밴드의 걸음·수면·심박은 워치·센서 탭에서 봅니다." : "워치·센서 수신이 없어 건강 변화 기록이 없습니다."}
             />
           </div>
-          <div className="mt-2"><Note>변화 그래프 연동 대기 — 최근 1시간 · 오늘 · 최근 7일 · 최근 30일 단위. 값은 참고자료이며 의료진의 진단을 대신하지 않습니다.</Note></div>
+          <div className="mt-2"><Note>변화 그래프 연동 대기: 최근 1시간, 오늘, 최근 7일, 최근 30일 단위. 값은 참고자료이며 의료진의 진단을 대신하지 않습니다.</Note></div>
         </div>
       );
     case "방문관리":
       return (
         <div>
-          <KV k="방문 주기 · 일정" v={`${e.service.cycle} · ${e.service.visitDay}`} />
-          <KV k="담당 2인 1조" v={`주 ${e.pri} · 부 ${e.sub === "—" ? "미배정" : e.sub}`} />
+          <KV k="방문 주기, 일정" v={`${e.service.cycle}, ${e.service.visitDay}`} />
+          <KV k="담당 2인 1조" v={`주 ${e.pri}, 부 ${e.sub === "—" ? "미배정" : e.sub}`} />
           <div className="mt-2">
             <Table
               dense
@@ -249,7 +249,7 @@ export default function ElderTabs({ e, tab, onChange }) {
               rowKey={(v) => v.id}
             />
           </div>
-          <div className="mt-2 text-[11px] text-muted">21항목 점검 · 사진 · 보호자 리포트 · 관제 검수는 방문관리 메뉴에서 이어집니다.</div>
+          <div className="mt-2 text-[11px] text-muted">21항목 점검, 사진, 보호자 리포트, 관제 검수는 방문관리 메뉴에서 이어집니다.</div>
         </div>
       );
     case "해주세요":
@@ -270,7 +270,7 @@ export default function ElderTabs({ e, tab, onChange }) {
           <KV k="다음 확인일" v={t.nextCheck} mono />
           <KV k="보호자 공유" v={t.shared} />
           <KV k="내부 비공개 메모" v={<span className="text-muted">{t.memo}</span>} />
-          <div className="mt-3"><Note>정서상태는 진단이 아닙니다 — 관찰 내용 · 변화 징후 · 추가 확인 필요로만 기록합니다.</Note></div>
+          <div className="mt-3"><Note>정서상태는 진단이 아닙니다. 관찰 내용, 변화 징후, 추가 확인 필요로만 기록합니다.</Note></div>
         </div>
       );
     }
@@ -281,9 +281,9 @@ export default function ElderTabs({ e, tab, onChange }) {
           <KV k="위험도" v={<SevPill sev={sevOf(e.risk)} />} />
           <div className="mt-2">
             {e.sos.length ? (
-              <Table dense cols={[{ k: "no", label: "사건번호", render: (s) => <span className="font-num font-bold text-navy">{s.no}</span> }, num("at", "발생"), { k: "cause", label: "발생원인 · 측정값 · 기준값" }, { k: "result", label: "결과" }]} rows={e.sos} rowKey={(s) => s.no} />
+              <Table dense cols={[{ k: "no", label: "사건번호", render: (s) => <span className="font-num font-bold text-navy">{s.no}</span> }, num("at", "발생"), { k: "cause", label: "발생원인·측정값·기준값" }, { k: "result", label: "결과" }]} rows={e.sos} rowKey={(s) => s.no} />
             ) : (
-              <Empty>최근 90일 SOS · 이상징후 사건이 없습니다.</Empty>
+              <Empty>최근 90일 SOS·이상징후 사건이 없습니다.</Empty>
             )}
           </div>
         </div>
@@ -294,7 +294,7 @@ export default function ElderTabs({ e, tab, onChange }) {
       return (
         <div>
           <Table dense cols={[{ k: "name", label: "서류" }, num("at", "일자"), { k: "state", label: "상태", render: (d) => <Pill tone={docTone(d.state)}>{d.state}</Pill> }]} rows={e.docs} rowKey={(d) => d.name} />
-          <div className="mt-2 text-[11px] text-muted">긴급조치(119 신고 · 병원 이송) · 출입(도어락) 동의가 없으면 SOS 대응 시 현장 진입이 지연됩니다.</div>
+          <div className="mt-2 text-[11px] text-muted">긴급조치(119 신고, 병원 이송), 출입(도어락) 동의가 없으면 SOS 대응 시 현장 진입이 지연됩니다.</div>
         </div>
       );
     case "상담·관제메모": {
@@ -314,19 +314,19 @@ export default function ElderTabs({ e, tab, onChange }) {
       return (
         <div>
           <div className="flex gap-2">
-            <input id={`memo-${e.name}`} aria-label="상담 · 관제메모" value={memo} onChange={(ev) => setMemo(ev.target.value)} placeholder="상담 · 관제 메모 (관찰 사실만)" className={input} />
+            <input id={`memo-${e.name}`} aria-label="상담·관제메모" value={memo} onChange={(ev) => setMemo(ev.target.value)} placeholder="상담·관제 메모 (관찰 사실만)" className={input} />
             <Btn small disabled={!memo.trim() || !ops} onClick={() => { ops?.add(memo.trim()); setMemo(""); }}>메모 추가</Btn>
           </div>
           <p className="mt-1.5 text-[11px] text-muted">고치면 이전 글이 아래에 남고, 지우면 목록에서 빠지되 감사로그에 글이 남습니다.</p>
           <ul className="mt-3 space-y-2">
-            {e.notes.length === 0 && <li><Empty>상담 · 관제 메모가 없습니다.</Empty></li>}
+            {e.notes.length === 0 && <li><Empty>상담·관제 메모가 없습니다.</Empty></li>}
             {e.notes.map((n, i) => (
               <NoteRow key={n.id || `${n.at}-${i}`} n={n} ops={ops} />
             ))}
           </ul>
           {/* 어르신 부탁 — 미팅 리포트 '부탁하신 것' 한 줄 = 한 건. 컨시어지 해결 · 어르신 해결 · 취소가 같은 기록으로 보인다 (2026-10-28 요청 1) */}
           {e.live && (
-            <Sec title={`어르신 부탁 (미팅 리포트) · 열림 ${asksOf(app?.state).filter(isOpenAsk).length}건`}>
+            <Sec title={`어르신 부탁 (미팅 리포트), 열림 ${asksOf(app?.state).filter(isOpenAsk).length}건`}>
               {asksOf(app?.state).length === 0 ? (
                 <Empty>미팅 리포트로 받은 부탁이 없습니다.</Empty>
               ) : (
@@ -335,7 +335,7 @@ export default function ElderTabs({ e, tab, onChange }) {
                   cols={[
                     { k: "text", label: "부탁" },
                     { k: "by", label: "받은 컨시어지", render: (a) => a.by || "—" },
-                    { k: "status", label: "처리", render: (a) => (isOpenAsk(a) ? <Pill tone="warn">{a.shownAt ? "열림 · 어르신 앱에 보임" : "열림 · 발송 전"}</Pill> : <span className="text-[12px] text-muted">{askDoneText(a)}</span>) },
+                    { k: "status", label: "처리", render: (a) => (isOpenAsk(a) ? <Pill tone="warn">{a.shownAt ? "열림, 어르신 앱에 보임" : "열림, 발송 전"}</Pill> : <span className="text-[12px] text-muted">{askDoneText(a)}</span>) },
                   ]}
                   rows={asksOf(app?.state)}
                   rowKey={(a) => a.id}

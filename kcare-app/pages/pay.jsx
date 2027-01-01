@@ -87,9 +87,9 @@ export default function PayPage() {
       ? !req
         ? "결제할 요청을 찾지 못했습니다. 해주세요 탭에서 다시 열어 주세요."
         : paidAlready && !paidAlready.refund
-          ? `이미 결제한 요청입니다 — ${fmtWon(paidAlready.amount)}${paidAlready.demo ? " (데모)" : ""}. 두 번 결제하지 않습니다.`
+          ? `이미 결제한 요청입니다. ${fmtWon(paidAlready.amount)}${paidAlready.demo ? " (데모)" : ""}. 두 번 결제하지 않습니다.`
           : req.status !== "awaitingPayment"
-            ? "결제할 단계가 아닌 요청입니다 (승인 · 취소 등으로 상태가 바뀌었습니다)."
+            ? "결제할 단계가 아닌 요청입니다 (승인·취소 등으로 상태가 바뀌었습니다)."
             : payerRole === "guardian" && payerOf(req) === "elder"
               ? "어르신이 직접 결제하기로 한 요청입니다. 어르신 화면에서 '가족에게 결제 부탁'을 누르시면 여기서 결제할 수 있어요."
               : null
@@ -97,7 +97,7 @@ export default function PayPage() {
         ? !xc
           ? "결제할 추가 이용 금액을 찾지 못했습니다. 홈에서 다시 열어 주세요."
           : xc.status === "paid"
-            ? `이미 결제된 추가 이용 금액입니다 — ${fmtWon(xc.amount)}. 두 번 결제하지 않습니다.`
+            ? `이미 결제된 추가 이용 금액입니다. ${fmtWon(xc.amount)}. 두 번 결제하지 않습니다.`
             : xc.status !== "pending"
               ? "결제할 수 없는 청구입니다 (취소되었습니다)."
               : !extraIsFor(xc, payerRole, buyerName)
@@ -105,7 +105,7 @@ export default function PayPage() {
                 : null
         : kind === "store" && !shopWait && !expected
           ? fit?.gone.length
-            ? `담은 물건 가운데 지금 살 수 없는 상품이 있습니다 — ${fit.gone.join(" · ")}. 스토어에서 다시 담아 주세요.`
+            ? `담은 물건 가운데 지금 살 수 없는 상품이 있습니다. ${fit.gone.join(", ")}. 스토어에서 다시 담아 주세요.`
             : "담은 물건이 없습니다. 스토어에서 다시 담아 주세요."
           : null;
 
@@ -221,9 +221,9 @@ export default function PayPage() {
   const askPay = () => {
     if (payAsk) return;
     const who = `${payerRole === "elder" ? "어르신" : "보호자"} ${buyerName}`.trim();
-    const text = `결제 안내 요청 — ${meta.label} · ${String(orderName).slice(0, 60)} · ${fmtWon(value)}`;
+    const text = `결제 안내 요청: ${meta.label}, ${String(orderName).slice(0, 60)}, ${fmtWon(value)}`;
     dispatch({ type: "addOpsMessage", payload: { from: who, role: payerRole, kind: "payAsk", ref: askRef, text } });
-    dispatch({ type: "pushEvent", payload: { kind: "결제", text: `${who} — ${text}`, color: "#F0D9A8" } });
+    dispatch({ type: "pushEvent", payload: { kind: "결제", text: `${who}: ${text}`, color: "#F0D9A8" } });
   };
 
   // ── 데모 가상 승인 — 토스를 부르지 않는다. 결제 기록에 '데모 · 실제 결제 없음'을 남기고,
@@ -253,11 +253,11 @@ export default function PayPage() {
   return (
     <>
       <Head>
-        <title>결제 — K-CARE</title>
+        <title>결제 | K-CARE</title>
       </Head>
       <div className="min-h-screen bg-nav">
         <div className="mx-auto flex min-h-screen w-full max-w-[430px] flex-col bg-paper">
-          <header className="sticky top-0 z-20 border-b border-navy/10 bg-paper/95 px-5 pb-3 pt-4 backdrop-blur">
+          <header className="sticky top-0 z-20 border-b border-navy/10 bg-paper px-5 pb-3 pt-4">
             <div className="flex items-center gap-2">
               <Link href={backTo} aria-label="뒤로" className="tap -ml-1 flex min-h-[44px] min-w-[44px] shrink-0 items-center rounded-lg px-2 text-[18px] font-bold text-muted">
                 ‹
@@ -277,7 +277,7 @@ export default function PayPage() {
               {!isBilling(kind) && (
                 <div className="mt-2 flex items-baseline gap-1.5">
                   <span className="font-num text-[26px] font-black text-navy">{shopWait ? "확인 중" : fmtWon(value)}</span>
-                  {kind === "entry" && <span className="text-[13px] text-muted">최초 1회 · 부가세 포함</span>}
+                  {kind === "entry" && <span className="text-[13px] text-muted">최초 1회, 부가세 포함</span>}
                 </div>
               )}
               {/* 담은 뒤에 값이 바뀐 상품 — 결제하기 전에 먼저 알린다 */}
@@ -286,7 +286,7 @@ export default function PayPage() {
                   <b>담은 뒤 가격이 바뀌었습니다.</b>
                   {priceNote.map((c) => (
                     <div key={c.name}>
-                      {c.name} — {fmtWon(c.before)} → <b>{fmtWon(c.after)}</b>
+                      {c.name}: {fmtWon(c.before)} → <b>{fmtWon(c.after)}</b>
                     </div>
                   ))}
                 </div>
@@ -316,7 +316,7 @@ export default function PayPage() {
                 </p>
                 {payAsk ? (
                   <p role="status" className="mt-3 rounded-xl px-3 py-2.5 text-[14px] font-bold leading-[1.6] text-[#1E7A5A]" style={{ background: "rgba(30,122,90,.1)" }}>
-                    결제 안내를 요청했습니다 — 관제가 확인한 뒤 연락드립니다.
+                    결제 안내를 요청했습니다. 관제가 확인한 뒤 연락드립니다.
                   </p>
                 ) : (
                   <PrimaryButton onClick={askPay} className="mt-3">
@@ -370,10 +370,10 @@ export default function PayPage() {
                   <Badge fg="#1E7A5A" bg="rgba(30,122,90,.12)">승인 처리됨</Badge>
                 </div>
                 <p className="mt-2 text-[13px] leading-[1.7] text-ink">
-                  {fmtWon(demoDone.amount)} — 실제 결제는 없습니다. 결제가 끝났을 때와 같이 다음 단계가 진행됩니다.
+                  {fmtWon(demoDone.amount)}: 실제 결제는 없습니다. 결제가 끝났을 때와 같이 다음 단계가 진행됩니다.
                   {/* 결제한 뒤 갈 곳은 요청의 지금 상태로 — 수락한 제안은 확정 · 요금을 정해 보낸 것은 관제 승인 (2026-10-26 점검) */}
                   {kind === "request" && (afterPay(req).next === "confirmed" ? " 일정이 확정됐어요." : ` ${AFTER_PAY_TEXT[afterPay(req).next]}. 확정되지 않으면 전액 환불돼요.`)}
-                  {kind === "extra" && " 추가 이용 금액을 결제했어요 — 담당 컨시어지와 관제에 바로 전해졌어요."}
+                  {kind === "extra" && " 추가 이용 금액을 결제했어요. 담당 컨시어지와 관제에 바로 전해졌어요."}
                 </p>
                 {/* 확정 단계 — 결제 → 컨시어지 확인 → 관제 승인 → 일정 확정 (2026-10-22) */}
                 {kind === "request" && afterPay(req).next !== "confirmed" && (
@@ -412,12 +412,12 @@ export default function PayPage() {
               {/* 월 요금 안내 화면에는 토스 결제 안내를 붙이지 않는다 */}
               {!isBilling(kind) && !keyMissing && PAY_NOTICE.map((n) => (
                 <p key={n} className="mt-1.5 text-[11.5px] leading-[1.7] text-muted">
-                  · {n}
+                  {n}
                 </p>
               ))}
               {testMode && (
                 <p className="mt-2 rounded-xl bg-amber/10 px-3 py-2 text-[11.5px] font-bold leading-[1.7] text-amber">
-                  테스트 키로 연결돼 있습니다 — 실제로 청구되지 않습니다.
+                  테스트 키로 연결돼 있습니다. 실제로 청구되지 않습니다.
                 </p>
               )}
             </div>

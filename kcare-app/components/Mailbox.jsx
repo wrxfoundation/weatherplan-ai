@@ -78,7 +78,7 @@ function Progress({ counts }) {
       <div className="flex items-baseline gap-2">
         <span className="text-[15px] font-black text-navy">오늘의 마음안부</span>
         <span className="ml-auto font-num text-[12px] text-muted">
-          담당 {counts.total}명{counts.excluded > 0 ? ` · 오늘 제외 ${counts.excluded}` : ""}
+          담당 {counts.total}명{counts.excluded > 0 ? `, 오늘 제외 ${counts.excluded}` : ""}
         </span>
       </div>
       <div className="mt-2 flex items-end gap-4">
@@ -106,12 +106,12 @@ function Progress({ counts }) {
       <div className="mt-1.5 h-[7px] w-full overflow-hidden rounded-full bg-navy/[.08]">
         <span
           className="block h-full rounded-full transition-[width] duration-500"
-          style={{ width: `${pct}%`, background: "linear-gradient(90deg,#1E7A5A,#2E9B72)" }}
+          style={{ width: `${pct}%`, background: "#1E7A5A" }}
         />
       </div>
       {counts.failed > 0 && (
         <p className="mt-2.5 rounded-xl border border-amber/30 bg-[#FFF7E8] px-3 py-2 text-[12px] font-bold leading-[1.6] text-amber">
-          발송 실패 {counts.failed}건 — 실패한 건은 완료로 넘어가지 않습니다. 목록에서 다시 보내세요.
+          발송 실패 {counts.failed}건: 실패한 건은 완료로 넘어가지 않습니다. 목록에서 다시 보내세요.
         </p>
       )}
     </Card>
@@ -133,19 +133,19 @@ function InboxCard({ m, client, onPlay, onOpen, onOps, playing = false, busy = f
             {m.topic && <Badge fg="#7A5C28" bg="rgba(176,141,87,.16)">{m.topic}</Badge>}
           </div>
           <div className="mt-0.5 font-num text-[12px] text-muted">
-            {whenLabel(m.at)} · 음성 {m.secs}초
-            {client?.sent?.status === "sent" && ` · 내 발송 ${agoLabel((Date.now() - client.sent.at) / 60000)}`}
+            {whenLabel(m.at)}, 음성 {m.secs}초
+            {client?.sent?.status === "sent" && `, 내 발송 ${agoLabel((Date.now() - client.sent.at) / 60000)}`}
           </div>
         </div>
       </div>
       {error && <p role="alert" className="mt-2 text-[12px] font-bold leading-[1.5] text-amber">{playErrorText(error)}</p>}
-      {m.live && !m.clip && <p className="mt-1 text-[11.5px] text-muted">녹음 기능 전에 남은 기록 — 소리는 없습니다.</p>}
+      {m.live && !m.clip && <p className="mt-1 text-[11.5px] text-muted">녹음 기능 전에 남은 기록: 소리는 없습니다.</p>}
       {/* 청취 메모 — 들은 뒤에만. STT 가 아니라 컨시어지가 적은 한 줄이다 */}
       {m.memo ? (
         <p className="mt-2 rounded-lg bg-navy/[.04] px-2.5 py-1.5 text-[12.5px] leading-[1.6] text-ink">{m.memo}</p>
       ) : (
         <p className="mt-2 text-[12px] leading-[1.6] text-muted">
-          {m.status === "unheard" ? "아직 듣지 않았습니다 — 들으면 답장 필요로 넘어갑니다." : "청취 메모가 없습니다 — 대화에서 적을 수 있습니다."}
+          {m.status === "unheard" ? "아직 듣지 않았습니다. 들으면 답장 필요로 넘어갑니다." : "청취 메모가 없습니다. 대화에서 적을 수 있습니다."}
         </p>
       )}
       <div className="mt-2.5 flex gap-2">
@@ -159,7 +159,7 @@ function InboxCard({ m, client, onPlay, onOpen, onOps, playing = false, busy = f
         </button>
         <button
           onClick={onOpen}
-          className="btn-press btn-dark flex-1 rounded-xl bg-green py-2.5 text-[13px] font-bold text-white"
+          className="btn-press flex-1 rounded-xl bg-green py-2.5 text-[13px] font-bold text-white"
         >
           음성 답장
         </button>
@@ -189,25 +189,25 @@ function UnsentCard({ c, onSend, onOpen }) {
         <button onClick={onOpen} className="btn-press btn-inline min-w-0 flex-1 text-left">
           <span className="flex flex-wrap items-center gap-1.5">
             <span className="text-[15px] font-bold text-navy">{c.name} 고객</span>
-            <span className="font-num text-[11px] text-muted">{[c.age ? `${c.age}세` : null, c.where].filter(Boolean).join(" · ")}</span>
+            <span className="font-num text-[11px] text-muted">{[c.age ? `${c.age}세` : null, c.where].filter(Boolean).join(", ")}</span>
             {c.role === "부" && <Badge fg="#5C5A54" bg="rgba(10,31,60,.06)">부 담당</Badge>}
           </span>
           <span className="mt-0.5 block font-num text-[12px] text-muted">
-            마지막 발송 {agoLabel(c.lastSentMin)} · 최근 응답 {agoLabel(c.lastReplyMin)}
-            {c.noReplyDays > 0 && <span className="font-bold text-amber"> · 연속 미응답 {c.noReplyDays}일</span>}
+            마지막 발송 {agoLabel(c.lastSentMin)}, 최근 응답 {agoLabel(c.lastReplyMin)}
+            {c.noReplyDays > 0 && <span className="font-bold text-amber">, 연속 미응답 {c.noReplyDays}일</span>}
           </span>
         </button>
       </div>
-      {c.opsNote && <p className="mt-1.5 text-[12px] leading-[1.6] text-muted">관제 · {c.opsNote}</p>}
+      {c.opsNote && <p className="mt-1.5 text-[12px] leading-[1.6] text-muted">관제, {c.opsNote}</p>}
       {failed && (
         <p className="mt-1.5 text-[12.5px] font-bold leading-[1.6] text-amber">
-          발송 실패 — 고객 기기가 꺼져 있습니다. 완료로 넘기지 않았습니다.
+          발송 실패: 고객 기기가 꺼져 있습니다. 완료로 넘기지 않았습니다.
         </p>
       )}
       <button
         onClick={onSend}
         disabled={sending}
-        className={`btn-press btn-dark mt-2.5 w-full rounded-xl py-2.5 text-[14px] font-bold text-white disabled:opacity-70 ${
+        className={`btn-press mt-2.5 w-full rounded-xl py-2.5 text-[14px] font-bold text-white disabled:opacity-70 ${
           failed ? "bg-amber" : "bg-green"
         }`}
       >
@@ -231,8 +231,8 @@ function AlertCard({ c, onOps, onOpen, telOf }) {
       </div>
       <p className="mt-1 text-[12.5px] leading-[1.6] text-[#5A4A22]">
         음성 답장 {c.noReplyDays}일 없음
-        {c.callMissed > 0 && ` · 통화 ${c.callMissed}회 미연결`}
-        {c.opsNote && ` · ${c.opsNote}`}
+        {c.callMissed > 0 && `, 통화 ${c.callMissed}회 미연결`}
+        {c.opsNote && `, ${c.opsNote}`}
       </p>
       <div className="mt-2.5 flex gap-2">
         {tel ? (
@@ -250,7 +250,7 @@ function AlertCard({ c, onOps, onOpen, telOf }) {
         <button
           onClick={onOps}
           disabled={!!c.opsSentAt}
-          className="btn-press btn-dark flex-1 rounded-xl bg-navy py-2.5 text-[13px] font-bold text-white disabled:opacity-60"
+          className="btn-press flex-1 rounded-xl bg-navy py-2.5 text-[13px] font-bold text-white disabled:opacity-60"
         >
           {c.opsSentAt ? "전달됨" : "관제 전달"}
         </button>
@@ -322,8 +322,8 @@ function AllClients({ clients, onOpen }) {
                 {c.name} {c.age ? <span className="font-num text-[11px] text-muted">{c.age}세</span> : null}
               </span>
               <span className="block font-num text-[11.5px] text-muted">
-                발송 {agoLabel(c.lastSentMin)} · 응답 {agoLabel(c.lastReplyMin)}
-                {c.nextVisit ? ` · 다음 방문 ${c.nextVisit}` : ""}
+                발송 {agoLabel(c.lastSentMin)}, 응답 {agoLabel(c.lastReplyMin)}
+                {c.nextVisit ? `, 다음 방문 ${c.nextVisit}` : ""}
               </span>
             </span>
             {c.excluded ? (
@@ -340,7 +340,7 @@ function AllClients({ clients, onOpen }) {
         ))}
       </div>
       <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-        오늘 제외는 입원 · 여행 · 서비스 일시정지 · 관제 제외 처리입니다. 대면으로 만난 고객도
+        오늘 제외는 입원, 여행, 서비스 일시정지, 관제 제외 처리입니다. 대면으로 만난 고객도
         음성 안부는 보내는 운영정책이라 방문만으로는 빠지지 않습니다.
       </p>
     </Card>
@@ -381,7 +381,7 @@ export function VoiceThread({ client, thread, onClose, onRecord, onPlay, onMemo,
             <div className="min-w-0 flex-1">
               <div className="text-[17px] font-bold leading-tight">{client.name} 고객</div>
               <div className="mt-0.5 font-num text-[11.5px] text-white/75">
-                {[client.age ? `${client.age}세` : null, client.where, `최근 응답 ${agoLabel(client.lastReplyMin)}`].filter(Boolean).join(" · ")}
+                {[client.age ? `${client.age}세` : null, client.where, `최근 응답 ${agoLabel(client.lastReplyMin)}`].filter(Boolean).join(", ")}
               </div>
             </div>
             <button
@@ -448,7 +448,7 @@ export function VoiceThread({ client, thread, onClose, onRecord, onPlay, onMemo,
                         {player?.failed?.key === `mb-${m.id}` && (
                           <p role="alert" className="mt-1.5 text-[12px] font-bold text-amber">{playErrorText(player.failed.code)}</p>
                         )}
-                        {m.live && !m.clip && <p className="mt-1 text-[11px] text-muted">녹음 기능 전에 남은 기록 — 소리는 없습니다.</p>}
+                        {m.live && !m.clip && <p className="mt-1 text-[11px] text-muted">녹음 기능 전에 남은 기록: 소리는 없습니다.</p>}
                         {m.text ? (
                           <p className="mt-2 text-[13.5px] leading-[1.6] text-ink">{m.text}</p>
                         ) : (
@@ -461,7 +461,7 @@ export function VoiceThread({ client, thread, onClose, onRecord, onPlay, onMemo,
                         <div className="mt-1.5 flex items-center gap-2">
                           <span className="font-num text-[11px] text-muted">
                             {whenLabel(m.at).replace(/^오늘 /, "")}
-                            {mine && (m.status === "sending" ? " · 발송 중" : " · 전송 완료")}
+                            {mine && (m.status === "sending" ? ", 발송 중" : ", 전송 완료")}
                           </span>
                           {!mine && (
                             <>
@@ -487,7 +487,7 @@ export function VoiceThread({ client, thread, onClose, onRecord, onPlay, onMemo,
                           <div className="mt-2 border-t border-navy/[.08] pt-2">
                             <label htmlFor={`memo-${m.id}`} className="text-[11px] font-bold text-muted">
                               {m.reqId
-                                ? "무엇을 부탁하셨는지 한 줄로 — 어르신 '부탁해 둔 것'에 이 글이 그대로 보입니다"
+                                ? "무엇을 부탁하셨는지 한 줄로: 어르신 '부탁해 둔 것'에 이 글이 그대로 보입니다"
                                 : "들은 내용을 한 줄로 (자동 변환이 아니라 직접 적습니다)"}
                             </label>
                             <textarea
@@ -496,7 +496,7 @@ export function VoiceThread({ client, thread, onClose, onRecord, onPlay, onMemo,
                               onChange={(e) => setMemoText(e.target.value)}
                               rows={2}
                               className="mt-1 w-full rounded-lg border border-navy/15 px-2.5 py-2 text-[13px] text-ink outline-none focus:border-gold"
-                              placeholder="예: 무릎이 불편하다고 하심 · 방문 때 확인"
+                              placeholder="예: 무릎이 불편하다고 하심, 방문 때 확인"
                             />
                             <div className="mt-1.5 flex gap-2">
                               <button
@@ -510,7 +510,7 @@ export function VoiceThread({ client, thread, onClose, onRecord, onPlay, onMemo,
                                   onMemo(m.inboxId || m.id, memoText.trim());
                                   setMemoFor(null);
                                 }}
-                                className="btn-press btn-dark flex-1 rounded-lg bg-navy py-2 text-[12.5px] font-bold text-white"
+                                className="btn-press flex-1 rounded-lg bg-navy py-2 text-[12.5px] font-bold text-white"
                               >
                                 메모 저장
                               </button>
@@ -531,7 +531,7 @@ export function VoiceThread({ client, thread, onClose, onRecord, onPlay, onMemo,
         <div className="shrink-0 border-t border-navy/10 bg-white px-4 py-3">
           {sendState === "failed" && (
             <p className="mb-2 rounded-lg border border-amber/30 bg-[#FFF7E8] px-3 py-2 text-[12.5px] font-bold text-amber">
-              발송 실패 — 다시 녹음해 보내 주세요. 실패한 건은 완료로 넘기지 않았습니다.
+              발송 실패: 다시 녹음해 보내 주세요. 실패한 건은 완료로 넘기지 않았습니다.
             </p>
           )}
           <button
@@ -605,7 +605,7 @@ export function RecordSheet({ client, onClose, onSend }) {
     setSendErr(null);
     try {
       const clip = await saveClip(rec.result, { server });
-      onSend({ secs: clip.secs, category: cat, title: title.trim() || `${cat} · 음성 ${clip.secs}초`, shareGuardian: share, opsLog: ops, clip });
+      onSend({ secs: clip.secs, category: cat, title: title.trim() || `${cat}, 음성 ${clip.secs}초`, shareGuardian: share, opsLog: ops, clip });
     } catch (e) {
       setSendErr(e.code || "network");
       setSending(false);
@@ -645,9 +645,9 @@ export function RecordSheet({ client, onClose, onSend }) {
                   <div className="font-num text-[22px] font-black leading-none text-navy">{fmtSecs(secs)}</div>
                   <div className="mt-1 text-[12px] text-muted" aria-live="polite">
                     {rec.phase === "asking"
-                      ? "마이크를 켜는 중 — 브라우저가 묻으면 '허용'을 눌러 주세요"
+                      ? "마이크를 켜는 중: 브라우저가 묻으면 '허용'을 눌러 주세요"
                       : rec.phase === "paused"
-                        ? "일시정지 — 이어서 녹음할 수 있습니다"
+                        ? "일시정지: 이어서 녹음할 수 있습니다"
                         : rec.phase === "rec"
                           ? "녹음 중 (최대 2분)"
                           : "눌러서 녹음을 시작하세요"}
@@ -661,7 +661,7 @@ export function RecordSheet({ client, onClose, onSend }) {
               )}
               <div className="mt-3 flex gap-2">
                 {!recording ? (
-                  <button onClick={() => rec.start()} className="btn-press btn-dark flex-1 rounded-xl bg-green py-3 text-[15px] font-bold text-white">
+                  <button onClick={() => rec.start()} className="btn-press flex-1 rounded-xl bg-green py-3 text-[15px] font-bold text-white">
                     녹음 시작
                   </button>
                 ) : (
@@ -676,7 +676,7 @@ export function RecordSheet({ client, onClose, onSend }) {
                     <button
                       onClick={() => rec.stop()}
                       disabled={rec.phase === "asking"}
-                      className="btn-press btn-dark flex-1 rounded-xl bg-navy py-3 text-[15px] font-bold text-white disabled:opacity-40"
+                      className="btn-press flex-1 rounded-xl bg-navy py-3 text-[15px] font-bold text-white disabled:opacity-40"
                     >
                       녹음 종료
                     </button>
@@ -694,7 +694,7 @@ export function RecordSheet({ client, onClose, onSend }) {
                 <span className="shrink-0 font-num text-[13px] font-bold text-muted">{fmtSecs(secs)}</span>
               </button>
               <div className="mt-2 flex items-center justify-between text-[11.5px]">
-                <span className="text-muted">{previewing ? "미리듣는 중 — 다시 누르면 멈춥니다" : "눌러서 녹음 미리듣기"}</span>
+                <span className="text-muted">{previewing ? "미리듣는 중: 다시 누르면 멈춥니다" : "눌러서 녹음 미리듣기"}</span>
                 <span className="font-bold text-green">녹음 완료</span>
               </div>
             </>
@@ -721,13 +721,13 @@ export function RecordSheet({ client, onClose, onSend }) {
             })}
           </div>
           <label htmlFor="rec-title" className="mt-3 block text-[12px] font-bold text-muted">
-            한 줄 제목 (고객 화면 목록에 이 글이 보입니다 · 자동 변환 아님)
+            한 줄 제목 (고객 화면 목록에 이 글이 보입니다. 자동 변환 아님)
           </label>
           <input
             id="rec-title"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder={`예: ${cat} · 오늘 오후에 뵙겠습니다`}
+            placeholder={`예: ${cat}, 오늘 오후에 뵙겠습니다`}
             className="mt-1 w-full rounded-xl border border-navy/15 px-3.5 py-2.5 text-[14px] text-navy outline-none placeholder:text-muted/60 focus:border-gold"
           />
         </div>
@@ -761,7 +761,7 @@ export function RecordSheet({ client, onClose, onSend }) {
 
         {sendErr && (
           <p role="alert" className="mt-3 rounded-lg border border-amber/30 bg-[#FFF7E8] px-3 py-2 text-[12.5px] font-bold leading-[1.6] text-amber">
-            {sendErrorText(sendErr)} 녹음은 그대로 있습니다 — 다시 발송을 눌러 주세요.
+            {sendErrorText(sendErr)} 녹음은 그대로 있습니다. 다시 발송을 눌러 주세요.
           </p>
         )}
         <div className="mt-4 flex gap-2">
@@ -775,7 +775,7 @@ export function RecordSheet({ client, onClose, onSend }) {
           <button
             onClick={send}
             disabled={!done || sending}
-            className="btn-press btn-dark flex-[1.6] rounded-xl bg-green py-3.5 text-[15px] font-bold text-white disabled:opacity-40"
+            className="btn-press flex-[1.6] rounded-xl bg-green py-3.5 text-[15px] font-bold text-white disabled:opacity-40"
           >
             {sending ? "발송 중… (서버 확인 대기)" : sendErr ? "다시 발송" : "고객에게 음성 발송"}
           </button>
@@ -784,7 +784,7 @@ export function RecordSheet({ client, onClose, onSend }) {
           정상 발송이 확인되면 오늘 미발송 목록에서 자동으로 제외됩니다. 실패하면 목록에 남고
           실패로 표시됩니다.
           <br />
-          받은 음성과 내가 보낸 음성은 고객별 대화기록에 함께 보관됩니다{server ? " (녹음 30일 보관)" : " — 데모는 이 기기에서만 들립니다"}.
+          받은 음성과 내가 보낸 음성은 고객별 대화기록에 함께 보관됩니다{server ? " (녹음 30일 보관)" : ", 데모는 이 기기에서만 들립니다"}.
         </p>
       </div>
     </div>
@@ -812,7 +812,7 @@ export default function Mailbox({ mb, onEvent, onSent, onToOps, onMemoSync, telO
     // 관제가 실제로 받아 처리할 수 있게 '관제 연락'으로 넘긴다 (관제 지금 처리할 일 · 커뮤니케이션).
     // 전에는 티커에만 '확인 요청'이 남아 관제가 처리할 방법이 없었다 (2026-10-02 QA)
     if (onToOps) onToOps(name, byName[name]?.open?.find((m) => m.id === inboxId)?.memo || "");
-    else onEvent?.("관제", `${name} 고객 음성 · 관제 전달 — 확인 요청`, "#8FA9CC");
+    else onEvent?.("관제", `${name} 고객 음성, 관제 전달: 확인 요청`, "#8FA9CC");
   };
   // 발송은 서버 확인이 온 뒤에 끝난다 — 성공해야 고객 화면(어르신 마음사서함)에 꽂히고
   // 미발송 목록에서 빠진다. 실패는 티커에도 실패로 남긴다.
@@ -823,8 +823,8 @@ export default function Mailbox({ mb, onEvent, onSent, onToOps, onMemoSync, telO
       onEvent?.(
         "음성",
         result === "sent"
-          ? `${name} 고객에게 안부 음성 ${payload.secs}초 발송 — 정상 확인`
-          : `${name} 고객 음성 발송 실패 — 기기 미수신 · 재발송 필요`,
+          ? `${name} 고객에게 안부 음성 ${payload.secs}초 발송, 정상 확인`
+          : `${name} 고객 음성 발송 실패: 기기 미수신, 재발송 필요`,
         result === "sent" ? "#8FE3C0" : "#F0D9A8"
       );
     });
@@ -918,7 +918,7 @@ export default function Mailbox({ mb, onEvent, onSent, onToOps, onMemoSync, telO
             </div>
             <p className="mt-3 text-[11px] leading-[1.7] text-muted">
               2일 이상 답장이 없거나 통화가 두 번 연결되지 않으면 여기 올라옵니다. 3일 이상 모든
-              소통이 끊기면 관제 확인 필요로 자동 전환됩니다 — 무감지 대응정책과 같은 기준입니다.
+              소통이 끊기면 관제 확인 필요로 자동 전환됩니다. 무감지 대응정책과 같은 기준입니다.
             </p>
           </Card>
         )}

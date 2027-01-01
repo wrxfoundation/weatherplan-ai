@@ -31,10 +31,10 @@ export const SAFETY_GOODS = [
     name: "논슬립 욕실 미끄럼 방지 매트 (2.3m × 2.3m)",
     price: 80000,
     ship: 0,
-    effect: "욕실 바닥 미끄럼 · 낙상 예방",
+    effect: "욕실 바닥 미끄럼, 낙상 예방",
     maker: "수지매트",
     origin: "대한민국",
-    volume: "2.3m × 2.3m · 20피스 (재질 확인 중)",
+    volume: "2.3m × 2.3m, 20피스 (재질 확인 중)",
     contact: CS,
   },
   {
@@ -52,7 +52,7 @@ export const SAFETY_GOODS = [
     name: "다용도 보조 안전바",
     price: 120000,
     ship: 0,
-    effect: "샤워 · 목욕 시 균형 유지, 이동 보조",
+    effect: "샤워, 목욕 시 균형 유지, 이동 보조",
     maker: "더 카리브",
     origin: "중국(믿음제조사)",
     contact: CS,
@@ -70,7 +70,7 @@ export const SAFETY_GOODS = [
     name: "LED 확대경",
     price: 40000,
     ship: 0,
-    effect: "작은 글씨 · 약 봉투 확인 시력 보조",
+    effect: "작은 글씨, 약 봉투 확인 시력 보조",
     maker: "아이루페",
     origin: "대만",
     contact: CS,
@@ -80,7 +80,7 @@ export const SAFETY_GOODS = [
     name: "회전 좌석 쿠션",
     price: 20000,
     ship: 0,
-    effect: "차량 · 의자 회전 시 허리 · 무릎 부담 감소",
+    effect: "차량, 의자 회전 시 허리, 무릎 부담 감소",
     stopped: true,
   },
 ];
@@ -90,10 +90,10 @@ export const SAFETY_GOODS = [
 export const PRODUCT_STATUS = { sale: "판매 중", stopped: "판매 중지", hidden: "숨김" };
 // 상품 정보 고시 — 전자상거래법 표시 항목 (components/ProductSheet.jsx 의 생활안전용품 줄과 같은 칸)
 export const PRODUCT_FACTS = [
-  ["maker", "제조사 · 수입자"],
+  ["maker", "제조사·수입자"],
   ["origin", "원산지"],
-  ["volume", "규격 · 재질"],
-  ["usage", "설치 · 사용 방법"],
+  ["volume", "규격·재질"],
+  ["usage", "설치·사용 방법"],
   ["caution", "주의사항"],
   ["contact", "소비자상담"],
 ];
@@ -120,7 +120,7 @@ export const STORE_CATEGORY = {
   icon: "shield",
   badge: "안전진단 연동",
   note: "첫 방문 홈 안전진단에서 '아니오'가 나온 항목의 용품이 자동으로 담깁니다.",
-  group: "낙상 예방 · 생활 안전",
+  group: "낙상 예방, 생활 안전",
 };
 
 // 상품 한 줄 → 고객 화면이 쓰는 모양.

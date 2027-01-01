@@ -92,7 +92,7 @@ export const PLAN_PENDING_NOTE = "가입 상담에서 정한 요금제를 관제
 // 한 줄 표기 — "전담 케어 · 월 55,000원" / 두 분이면 금액 대신 상담 안내 / 지정 전이면 확인 중
 export function planLine(plan, { couple = false } = {}) {
   if (!plan) return PLAN_PENDING;
-  return couple ? `${plan.name} · 두 분 요금은 상담에서 안내` : `${plan.name} · 월 ${won(plan.monthly)}`;
+  return couple ? `${plan.name}, 두 분 요금은 상담에서 안내` : `${plan.name}, 월 ${won(plan.monthly)}`;
 }
 // 금액만 — 큰 숫자 자리
 export const planPrice = (plan, { couple = false } = {}) => (!plan ? PLAN_PENDING : couple ? "상담에서 안내" : won(plan.monthly));

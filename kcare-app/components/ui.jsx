@@ -18,7 +18,7 @@ export function Card({ children, className = "", onClick }) {
 
 export function SectionLabel({ children }) {
   return (
-    <div className="text-[12px] font-bold tracking-[.14em] text-muted/90 uppercase">
+    <div className="text-[13px] font-bold text-muted">
       {children}
     </div>
   );
@@ -27,7 +27,7 @@ export function SectionLabel({ children }) {
 export function Badge({ fg, bg, children, className = "" }) {
   return (
     <span
-      className={`inline-block rounded-full px-2 py-[3px] text-[11px] font-bold font-num tracking-[.06em] ${className}`}
+      className={`inline-block rounded-full px-2 py-[3px] text-[11px] font-bold font-num ${className}`}
       style={{ color: fg, background: bg }}
     >
       {children}
@@ -40,7 +40,7 @@ export function PrimaryButton({ children, onClick, className = "", disabled }) {
     <button
       onClick={onClick}
       disabled={disabled}
-      className={`btn-press btn-dark w-full rounded-xl bg-navy py-3.5 text-[16px] font-bold text-white disabled:opacity-40 ${className}`}
+      className={`btn-press w-full rounded-xl bg-navy py-3.5 text-[16px] font-bold text-white disabled:opacity-40 ${className}`}
     >
       {children}
     </button>

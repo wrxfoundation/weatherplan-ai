@@ -43,7 +43,7 @@ export default function FamilyLayout({ children, title, sub, action, back, backL
   // 정기 케어는 "김순자 님 가족", 나머지 트랙은 "병원 동행 · 이정민" — 무엇으로 쓰고 있는지가 제목에 드러나야 한다.
   // 옆의 '주 보호자' 배지가 이름에 붙어 '김순자 님 · 주 보호자'로 읽히지 않게 — '김순자 님 가족' (2026-10-02 QA)
   const track = trackOf(state.onboarding?.track);
-  const family = track.id === "elder" ? `${honorific(state.onboarding)} 가족` : `${track.short} · ${elderName}`;
+  const family = track.id === "elder" ? `${honorific(state.onboarding)} 가족` : `${track.short}, ${elderName}`;
   const today = new Date().toLocaleDateString("ko-KR", { month: "long", day: "numeric", weekday: "long" });
   const current = tab || TAB_OF[router.pathname] || (router.pathname === "/family" ? "/family" : `/family/${router.pathname.split("/")[2] || ""}`);
 
@@ -54,8 +54,8 @@ export default function FamilyLayout({ children, title, sub, action, back, backL
     <button
       type="button"
       onClick={() => dispatch({ type: "demo", payload: { guardianRole: role === "primary" ? "secondary" : "primary" } })}
-      title="시연 — 주/부 보호자 전환"
-      aria-label={`${role === "primary" ? "주 보호자" : "부 보호자"} — 눌러서 ${role === "primary" ? "부" : "주"} 보호자 화면 보기 (시연)`}
+      title="시연: 주/부 보호자 전환"
+      aria-label={`${role === "primary" ? "주 보호자" : "부 보호자"}: 눌러서 ${role === "primary" ? "부" : "주"} 보호자 화면 보기 (시연)`}
       className="relative ml-1.5 inline-flex min-h-[26px] items-center rounded-full px-2.5 text-[12px] font-extrabold align-middle before:absolute before:-inset-x-1 before:-inset-y-[9px] before:content-['']"
       style={chipStyle}
     >
@@ -96,7 +96,7 @@ export default function FamilyLayout({ children, title, sub, action, back, backL
               <div className="ds-r flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="ds-hsub">
-                    {sub || `${today} · ${family}`}
+                    {sub || `${today}, ${family}`}
                     {roleChip}
                   </div>
                   <h1 className="ds-h1" style={{ marginTop: 10, fontSize: h1Size }}>
@@ -115,8 +115,8 @@ export default function FamilyLayout({ children, title, sub, action, back, backL
             {state.demo.sos && router.pathname !== "/family" && (
               <Link href="/family" role="alert" className="ds-press animate-sosPulse flex items-center gap-3 rounded-[22px] p-4 text-white" style={{ background: "#C0392B" }}>
                 <span className="min-w-0 flex-1">
-                  <b className="block text-[17px] font-black">긴급 · {honorific(state.onboarding)}이 도움을 요청했습니다</b>
-                  <span className="text-[14px] opacity-90">관제센터가 대응하고 있습니다 · 눌러서 홈에서 보기</span>
+                  <b className="block text-[17px] font-black">긴급, {honorific(state.onboarding)}이 도움을 요청했습니다</b>
+                  <span className="text-[14px] opacity-90">관제센터가 대응하고 있습니다. 눌러서 홈에서 보기</span>
                 </span>
                 <Line name="chevR" size={22} />
               </Link>

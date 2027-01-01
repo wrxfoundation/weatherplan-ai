@@ -220,35 +220,35 @@ const MENU_GROUPS = [
     ["dash", "대시보드", "home"],
     ["branches", "지점 현황", "pin"],
   ]],
-  ["주간 · 사람", [
+  ["주간·사람", [
     ["staffmgmt", "인원 관리", "user"],
     ["staff", "컨시어지 분석", "heart"],
   ]],
-  ["주간 · 고객", [
-    ["crm", "CRM · 라이프사이클", "activity"],
-    ["cs", "CS · 문의", "megaphone"],
-    ["family", "보호자 · 가구", "users"],
+  ["주간·고객", [
+    ["crm", "CRM, 라이프사이클", "activity"],
+    ["cs", "CS·문의", "megaphone"],
+    ["family", "보호자·가구", "users"],
   ]],
-  ["월간 · 성장 · 돈", [
-    ["growth", "그로스 · 바이럴", "trend"],
-    ["pricing", "가격 · 상품", "bag"],
+  ["월간·성장·돈", [
+    ["growth", "그로스·바이럴", "trend"],
+    ["pricing", "가격·상품", "bag"],
     ["cash", "자금 흐름", "coin"],
-    ["pl", "예산 · 손익", "chart"],
+    ["pl", "예산·손익", "chart"],
   ]],
-  ["월간 · 품질 · 제휴", [
+  ["월간·품질·제휴", [
     ["care", "케어 성과", "plus"],
-    ["partners", "파트너 · 제휴", "diamond"],
-    ["product", "제품 · 로드맵", "box"],
+    ["partners", "파트너·제휴", "diamond"],
+    ["product", "제품·로드맵", "box"],
   ]],
-  ["분기 · 전략 · 거버넌스", [
-    ["strategy", "전략 · OKR", "target"],
-    ["risk", "리스크 · 컴플라이언스", "alert"],
-    ["security", "보안 · 데이터", "shield"],
-    ["lifecycle", "생애주기 · 법정절차", "heart"],
+  ["분기·전략·거버넌스", [
+    ["strategy", "전략·OKR", "target"],
+    ["risk", "리스크·컴플라이언스", "alert"],
+    ["security", "보안·데이터", "shield"],
+    ["lifecycle", "생애주기·법정절차", "heart"],
   ]],
   ["상시 조회", [
     ["roster", "명부", "doc"],
-    ["ir", "투자 · IR", "chart", true],
+    ["ir", "투자·IR", "chart", true],
   ]],
 ];
 const GROUP_OF = Object.fromEntries(MENU_GROUPS.flatMap(([g, items]) => items.map(([k]) => [k, g])));
@@ -425,14 +425,14 @@ function AdminConsole() {
   return (
     <>
       <Head>
-        <title>경영 콘솔 — K-CARE</title>
+        <title>경영 콘솔 | K-CARE</title>
       </Head>
       <div className="console-bg min-h-screen text-ink lg:flex">
         {/* 전고 사이드바 — 화면 전체 높이 고정 · 헤더 아래 매립형 아님 (다크 네이비) */}
         <aside className="sticky top-0 hidden h-screen w-[232px] shrink-0 flex-col lg:flex" style={{ background: NAVY }}>
           <div className="px-5 pt-5">
             <Logo height={30} tone="onDark" beta />
-            <div className="mt-1 text-[11px] font-bold tracking-[.14em] text-white/40">경영 콘솔 · 사람 관리</div>
+            <div className="mt-1 text-[12px] font-bold text-white/55">경영 콘솔</div>
           </div>
           <nav className="mt-3 min-h-0 flex-1 space-y-1 overflow-y-auto px-3 pb-3">
             <button
@@ -454,7 +454,7 @@ function AdminConsole() {
                   <button
                     onClick={() => setNavOpen((o) => ({ ...o, [group]: !open }))}
                     aria-expanded={open}
-                    className="flex w-full items-center gap-1.5 rounded-[8px] px-3 py-1.5 text-[10px] font-bold tracking-[.14em] text-white/25 hover:bg-white/[.05] hover:text-white/50"
+                    className="flex w-full items-center gap-1.5 rounded-[8px] px-3 py-1.5 text-[10px] font-bold text-white/25 hover:bg-white/[.05] hover:text-white/50"
                   >
                     <span className="min-w-0 flex-1 truncate text-left">{group}</span>
                     {!open && here && <span className="h-[5px] w-[5px] shrink-0 rounded-full bg-gold" />}
@@ -468,11 +468,11 @@ function AdminConsole() {
                         <button
                           key={k}
                           onClick={() => setTab(k)}
-                          className="btn-press flex w-full items-center gap-2.5 rounded-[10px] border-l-[3px] px-3 py-[7px] text-left text-[13px] font-bold"
+                          className="btn-press flex w-full items-center gap-2.5 rounded-[10px] px-3 py-[7px] text-left text-[13px] font-bold"
                           style={
                             tab === k
-                              ? { background: "rgba(255,255,255,.1)", color: "#FFFFFF", borderColor: "#B08D57" }
-                              : { color: "rgba(255,255,255,.55)", borderColor: "transparent" }
+                              ? { background: "rgba(255,255,255,.14)", color: "#FFFFFF" }
+                              : { color: "rgba(255,255,255,.62)" }
                           }
                         >
                           <Icon name={icon} size={16} />
@@ -487,7 +487,7 @@ function AdminConsole() {
             })}
           </nav>
           <div className="border-t border-white/10 px-5 py-3">
-            <p className="text-[10px] leading-[1.5] text-white/35">집계 전용 콘솔 — 개별 사건 개입은 관제 · CS 소관</p>
+            <p className="text-[10px] leading-[1.5] text-white/35">집계 전용 콘솔: 개별 사건 개입은 관제, CS 소관</p>
             <Link href="/demo" className="btn-press mt-2.5 block rounded-[10px] border border-white/20 py-2 text-center text-[12px] font-bold text-white/80">데모 홈</Link>
           </div>
         </aside>
@@ -504,17 +504,14 @@ function AdminConsole() {
               본문 안에 배너가 중첩된 것으로 보고된다 (axe: landmark-banner-is-top-level). */}
           <div>
             <div className="flex items-center gap-3">
-              <span className="text-[12px] font-bold tracking-[.16em] text-muted">
-                역할 05 / 관리자 · 경영
-              </span>
               <Link href="/demo" className="tap text-[12px] font-bold text-muted/60 underline-offset-2 hover:underline">
                 데모 홈
               </Link>
             </div>
-            <h1 className="mt-0.5 text-[29px] font-bold tracking-[-.01em] text-navy">사람 · 경영 총괄</h1>
+            <h1 className="mt-0.5 text-[29px] font-bold tracking-[-.01em] text-navy">사람·경영 총괄</h1>
             {/* 이 화면의 숫자는 경영 화면 설계용 예시다 — 확정 가격(월 구독 55,000원)과 다른 매출 · 원가 · LTV 를 실제처럼 읽지 않게 (2026-10-19 점검 OPS-14) */}
             <p role="note" className="mt-2 max-w-[84ch] rounded-xl border border-gold/40 bg-gold/[.08] px-3.5 py-2.5 text-[13px] font-bold leading-[1.6] text-ink">
-              예시 화면입니다 — 매출 · ARPU · LTV · 손익 · 인원 숫자는 설계용 예시이며 실제 실적이나 확정 가격이 아닙니다 (확정 가격: 1인 월 구독 55,000원 · 부부 77,000원).
+              예시 화면입니다. 매출, ARPU, LTV, 손익, 인원 숫자는 설계용 예시이며 실제 실적이나 확정 가격이 아닙니다 (확정 가격: 1인 월 구독 55,000원, 부부 77,000원).
             </p>
           </div>
 
@@ -527,15 +524,15 @@ function AdminConsole() {
           {tab === "dash" && (
             <div className="space-y-4">
               <p className="max-w-[84ch] text-[14px] leading-[1.75] text-muted">
-                관제가 현장을 본다면, 경영은 사람을 봅니다 — 컨시어지 · 보호자 · 어르신의 관리와 분석.
-                이 화면은 집계만 봅니다. 개별 SOS · 사건은 관제 소관이며 실시간 티커를 두지 않습니다 —
+                관제가 현장을 본다면, 경영은 사람을 봅니다. 컨시어지, 보호자·어르신의 관리와 분석.
+                이 화면은 집계만 봅니다. 개별 SOS·사건은 관제 소관이며 실시간 티커를 두지 않습니다.
                 경영이 개별 사건에 개입하지 않기 위한 설계입니다.
               </p>
               {/* 이번 주 챙길 일 — 전 섹션 긴급 항목을 한 곳에 (긴급도 순) */}
               <Panel className="min-w-0">
                 <PanelHead
                   title="이번 주 챙길 일"
-                  right={<span className="text-[12px] text-muted">전 섹션 긴급 항목 통합 · 클릭하면 해당 섹션으로</span>}
+                  right={<span className="text-[12px] text-muted">전 섹션 긴급 항목 통합, 클릭하면 해당 섹션으로</span>}
                 />
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {["now", "soon", "watch"].map((u) => (
@@ -561,13 +558,13 @@ function AdminConsole() {
                       <span className="min-w-0 w-full text-[12px] leading-[1.5] text-muted sm:w-auto sm:flex-1">{x.why}</span>
                       <span className="flex w-full items-center gap-2 sm:contents">
                         <span className="shrink-0 text-[11px] font-bold text-muted">{x.who}</span>
-                        <span className="ml-auto shrink-0 text-[11px] font-bold text-gold sm:ml-0">{x.label} →</span>
+                        <span className="ml-auto shrink-0 text-[11px] font-bold text-gold sm:ml-0">{x.label}</span>
                       </span>
                     </button>
                   ))}
                 </div>
                 <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                  좌측 메뉴는 확인 주기 순입니다 — 매일(대시보드 · 지점) → 주간(사람 · 고객) → 월간(성장 · 돈 · 품질) → 분기(전략 · 거버넌스).
+                  좌측 메뉴는 확인 주기 순입니다. 매일(대시보드, 지점) → 주간(사람·고객) → 월간(성장·돈·품질) → 분기(전략·거버넌스).
                 </p>
               </Panel>
 
@@ -587,7 +584,7 @@ function AdminConsole() {
           {/* ── 주간 AI 브리핑 — 능동형 (집계 전용 · 개별 사건 없음) ── */}
           <Panel>
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="rounded-md bg-gold px-1.5 py-0.5 text-[11px] font-bold tracking-[.1em] text-navy">AI</span>
+              <span className="rounded-md bg-gold px-1.5 py-0.5 text-[11px] font-bold text-navy">AI</span>
               <h2 className="text-[15px] font-bold text-navy">주간 경영 브리핑</h2>
               <span className="font-num text-[12px] text-muted">{EXEC_BRIEF.date}</span>
               <Link
@@ -639,10 +636,9 @@ function AdminConsole() {
           {tab === "branches" && (
             <div className="space-y-4">
               <div>
-                <div className="text-[11px] font-bold tracking-[.14em] text-muted">경영 / 다지점 관리</div>
-                <h2 className="mt-0.5 text-[17px] font-bold text-navy">지점 통합 현황</h2>
+                <h2 className="text-[17px] font-bold text-navy">지점 통합 현황</h2>
                 <p className="mt-1 text-[13px] leading-[1.7] text-muted">
-                  지점 비교는 케어 품질 · 안전 · 수급 지표만 봅니다 — 판매액 순위를 만들지 않습니다 (원칙 1).
+                  지점 비교는 케어 품질·안전·수급 지표만 봅니다. 판매액 순위를 만들지 않습니다.
                 </p>
               </div>
               <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(180px, 100%), 1fr))" }}>
@@ -658,15 +654,15 @@ function AdminConsole() {
               {/* AI 사람 신호 — 교차 감지는 AI, 인사 결정은 사람 (L4 인사 원칙) */}
               <Panel className="min-w-0">
                 <PanelHead
-                  title={<><span className="mr-2 rounded-md bg-gold px-1.5 py-0.5 text-[11px] font-bold tracking-[.1em] text-navy">AI</span>사람 신호 — 교차 감지</>}
-                  right={<span className="text-[12px] text-muted">AI는 신호 교차·제안까지 · 면담·배정·징계는 항상 사람 (L4 인사)</span>}
+                  title={<><span className="mr-2 rounded-md bg-gold px-1.5 py-0.5 text-[11px] font-bold text-navy">AI</span>사람 신호: 교차 감지</>}
+                  right={<span className="text-[12px] text-muted">AI는 신호 교차·제안까지, 면담·배정·징계는 항상 사람이 합니다</span>}
                 />
                 <div className="mt-3 grid gap-2.5" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))" }}>
                   {AI_PEOPLE_SIGNALS.map((sg) => (
                     <div key={sg.id} className="rounded-xl border border-navy/[.06] bg-white/60 px-3.5 py-3">
                       <div className="text-[13px] font-bold text-navy">{sg.who}</div>
                       <p className="mt-1 text-[12px] leading-[1.6] text-muted">{sg.cross}</p>
-                      <p className="mt-1 text-[12px] font-bold leading-[1.6] text-ink">제안 — {sg.suggest}</p>
+                      <p className="mt-1 text-[12px] font-bold leading-[1.6] text-ink">제안: {sg.suggest}</p>
                       <div className="mt-2 flex flex-wrap items-center gap-1.5">
                         <button
                           onClick={() => setPsDone((v) => ({ ...v, [sg.id]: true }))}
@@ -679,7 +675,7 @@ function AdminConsole() {
                           onClick={() => setTab(sg.menu)}
                           className="btn-press rounded-[10px] px-2.5 py-1.5 text-[11px] font-bold text-muted hover:text-navy"
                         >
-                          {sg.menuLabel} →
+                          {sg.menuLabel}
                         </button>
                       </div>
                     </div>
@@ -690,7 +686,7 @@ function AdminConsole() {
                     <div className="text-[11px] font-bold text-gold">AI가 돕는 것</div>
                     <ul className="mt-1 space-y-0.5">
                       {AI_PEOPLE_SPLIT.ai.map((x) => (
-                        <li key={x} className="text-[12px] leading-[1.6] text-ink">· {x}</li>
+                        <li key={x} className="ml-4 list-disc text-[12px] leading-[1.6] text-ink">{x}</li>
                       ))}
                     </ul>
                   </div>
@@ -698,7 +694,7 @@ function AdminConsole() {
                     <div className="text-[11px] font-bold text-navy">사람이 정하는 것</div>
                     <ul className="mt-1 space-y-0.5">
                       {AI_PEOPLE_SPLIT.human.map((x) => (
-                        <li key={x} className="text-[12px] leading-[1.6] text-ink">· {x}</li>
+                        <li key={x} className="ml-4 list-disc text-[12px] leading-[1.6] text-ink">{x}</li>
                       ))}
                     </ul>
                   </div>
@@ -707,7 +703,7 @@ function AdminConsole() {
 
               {/* 사람 관리 체계 맵 — 흩어진 사람 기능의 단계별 정돈 (메뉴 점프) */}
               <Panel className="min-w-0">
-                <PanelHead title="사람 관리 체계 맵" right={<span className="text-[12px] text-muted">채용 → 온보딩 → 운영 → 성장 → 보호 · 클릭하면 담당 화면으로</span>} />
+                <PanelHead title="사람 관리 체계 맵" right={<span className="text-[12px] text-muted">채용 → 온보딩 → 운영 → 성장 → 보호, 클릭하면 담당 화면으로</span>} />
                 <div className="mt-3 grid gap-2" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(200px, 100%), 1fr))" }}>
                   {PEOPLE_MAP.map((m, i) => (
                     <button
@@ -720,12 +716,12 @@ function AdminConsole() {
                         <span className="text-[13px] font-bold text-navy">{m.stage}</span>
                       </div>
                       <p className="mt-1.5 text-[11px] leading-[1.6] text-muted">{m.what}</p>
-                      <div className="mt-1.5 text-[11px] font-bold text-gold">{m.label} →</div>
+                      <div className="mt-1.5 text-[11px] font-bold text-gold">{m.label}</div>
                     </button>
                   ))}
                 </div>
                 <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                  전 단계 공통 — 판매액 지표 없음 · 모든 열람 기록 공개 · 인사 결정은 사람. 배차·현장 개입은 관제 콘솔 소관입니다.
+                  전 단계 공통: 판매액 지표 없음, 모든 열람 기록 공개, 인사 결정은 사람. 배차·현장 개입은 관제 콘솔 소관입니다.
                 </p>
               </Panel>
 
@@ -748,7 +744,7 @@ function AdminConsole() {
                         {b.state}
                       </span>
                     </div>
-                    <div className="mt-0.5 text-[11px] text-muted">{b.area} · 오픈 {b.open}</div>
+                    <div className="mt-0.5 text-[11px] text-muted">{b.area}, 오픈 {b.open}</div>
                     {b.state !== "오픈 준비" ? (
                       <div className="mt-2.5 grid grid-cols-3 gap-1.5">
                         {[["가구", b.homes], ["컨시어지", b.staff], ["가동률", b.load], ["평점", b.rate], ["NPS", b.nps], ["오늘 배차", b.jobs]].map(([k, v]) => (
@@ -760,7 +756,7 @@ function AdminConsole() {
                       </div>
                     ) : (
                       <div className="mt-2.5 rounded-lg bg-navy/[.04] px-3 py-2.5 text-[12px] font-bold text-navy">
-                        컨시어지 채용 8/12 · 병원 제휴 2/4 · 10월 오픈 목표
+                        컨시어지 채용 8/12, 병원 제휴 2/4, 10월 오픈 목표
                       </div>
                     )}
                     <p className="mt-2 border-t border-navy/[.06] pt-2 text-[11px] leading-[1.6] text-muted">{b.issue}</p>
@@ -770,7 +766,7 @@ function AdminConsole() {
 
               {/* 지점 비교 테이블 */}
               <Panel className="min-w-0">
-                <PanelHead title="지점 비교" right={<span className="text-[12px] text-muted">케어 품질 · 안전 · 수급 — 판매액 컬럼 없음</span>} />
+                <PanelHead title="지점 비교" right={<span className="text-[12px] text-muted">케어 품질, 안전, 수급: 판매액 컬럼 없음</span>} />
                 <div className="mt-3 overflow-x-auto">
                   <table className="w-full min-w-[760px] text-left text-[12px]">
                     <thead>
@@ -816,14 +812,14 @@ function AdminConsole() {
                   </table>
                 </div>
                 <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                  권역 × 요일 수급 갭 상세는 인원 관리 메뉴에서 — 지점별 개별 사건은 각 지점 관제 소관이며 여기는 집계만 봅니다.
+                  권역 × 요일 수급 갭 상세는 인원 관리 메뉴에서. 지점별 개별 사건은 각 지점 관제 소관이며 여기는 집계만 봅니다.
                 </p>
               </Panel>
 
               <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(360px, 100%), 1fr))" }}>
                 {/* 지점 이슈 · 액션 */}
                 <Panel className="min-w-0">
-                  <PanelHead title="지점 이슈 · 액션" right={<span className="text-[12px] text-muted">이번 주 집계</span>} />
+                  <PanelHead title="지점 이슈, 액션" right={<span className="text-[12px] text-muted">이번 주 집계</span>} />
                   <div className="mt-3 space-y-2.5">
                     {BRANCH_ALERTS.map((a) => (
                       <div key={a.branch + a.text} className="rounded-xl border border-navy/[.06] bg-white/60 px-3.5 py-2.5">
@@ -849,7 +845,7 @@ function AdminConsole() {
 
                 {/* 오픈 파이프라인 */}
                 <Panel className="min-w-0">
-                  <PanelHead title="신규 지점 오픈 파이프라인 — 일산·고양" right={<span className="text-[12px] font-bold text-amber">10월 오픈 목표</span>} />
+                  <PanelHead title="신규 지점 오픈 파이프라인: 일산·고양" right={<span className="text-[12px] font-bold text-amber">10월 오픈 목표</span>} />
                   <ol className="mt-3 space-y-2.5">
                     {BRANCH_OPEN_STEPS.map(([k, st, note], i) => (
                       <li key={k} className="flex items-start gap-3">
@@ -870,7 +866,7 @@ function AdminConsole() {
                     ))}
                   </ol>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                    오픈 게이트 — 컨시어지 12명 · 병원 제휴 4곳 · 경계선 교육 100% 미충족 시 오픈을 연기합니다 (원칙이 확장 속도보다 우선).
+                    오픈 게이트: 컨시어지 12명, 병원 제휴 4곳, 경계선 교육 100% 미충족 시 오픈을 연기합니다 (원칙이 확장 속도보다 우선).
                   </p>
                 </Panel>
 
@@ -886,14 +882,14 @@ function AdminConsole() {
                     ))}
                   </div>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                    크로스 지원도 배차 규칙 · 페어 순환을 그대로 따릅니다 — 장거리 지원자의 피로 누적은 이탈 위험 예측(인원 관리)과 연동해 상한을 겁니다.
+                    크로스 지원도 배차 규칙·페어 순환을 그대로 따릅니다. 장거리 지원자의 피로 누적은 이탈 위험 예측(인원 관리)과 연동해 상한을 겁니다.
                   </p>
                 </Panel>
               </div>
 
               {/* ── 지점장 보드 — 지점을 맡은 사람을 관리한다 ── */}
               <Panel className="min-w-0">
-                <PanelHead title="지점장 보드" right={<span className="text-[12px] text-muted">지점장 평가도 사람 지표만 — 팀 유지율 · 팀 평점 · 소리 응답 SLA · 2인 배차 원칙 준수</span>} />
+                <PanelHead title="지점장 보드" right={<span className="text-[12px] text-muted">지점장 평가도 사람 지표만: 팀 유지율, 팀 평점, 소리 응답 SLA, 2인 배차 원칙 준수</span>} />
                 <div className="mt-3 grid gap-2.5" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))" }}>
                   {BRANCH_MANAGERS.map((m) => (
                     <div key={m.name} className="rounded-xl border border-navy/[.06] bg-white/60 px-3.5 py-3">
@@ -913,7 +909,7 @@ function AdminConsole() {
                               {m.state}
                             </span>
                           </div>
-                          <div className="truncate text-[11px] text-muted">{m.branch} · {m.career}</div>
+                          <div className="truncate text-[11px] text-muted">{m.branch}, {m.career}</div>
                         </div>
                       </div>
                       <div className="mt-2.5 grid grid-cols-3 gap-1.5">
@@ -926,10 +922,10 @@ function AdminConsole() {
                       </div>
                       <div className="mt-1.5 flex gap-1.5 text-[10px] text-muted">
                         <span>재직 {m.tenure}</span>
-                        <span>· 소리 응답 {m.sla}</span>
+                        <span>소리 응답 {m.sla}</span>
                       </div>
                       <p className="mt-1.5 border-t border-navy/[.06] pt-1.5 text-[11px] leading-[1.6] text-ink">
-                        <span className="font-bold text-gold">이번 주 — </span>{m.focus}
+                        <span className="font-bold text-gold">이번 주: </span>{m.focus}
                       </p>
                     </div>
                   ))}
@@ -940,7 +936,7 @@ function AdminConsole() {
                     <div className="mt-2 space-y-1.5">
                       {MGR_RHYTHM.map(([k, v]) => (
                         <div key={k} className="text-[12px] leading-[1.6] text-ink">
-                          <span className="font-bold text-navy">{k}</span> <span className="text-muted">— {v}</span>
+                          <span className="font-bold text-navy">{k}</span> <span className="text-muted">{v}</span>
                         </div>
                       ))}
                     </div>
@@ -963,7 +959,7 @@ function AdminConsole() {
                   </div>
                 </div>
                 <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                  지점장 권한도 시스템이 강제합니다 — 평점 수정·단독 배차 예외·EAP 기록 열람은 권한 자체가 없습니다.
+                  지점장 권한도 시스템이 강제합니다. 평점 수정·단독 배차 예외·EAP 기록 열람은 권한 자체가 없습니다.
                   내부 승격(분당 최윤희)이 기본 경로입니다: 시니어 → 코치 → 지점장.
                 </p>
               </Panel>
@@ -974,10 +970,9 @@ function AdminConsole() {
           {tab === "strategy" && (
             <div className="space-y-4">
               <div>
-                <div className="text-[11px] font-bold tracking-[.14em] text-muted">경영 / 전략 · 목표</div>
-                <h2 className="mt-0.5 text-[17px] font-bold text-navy">전략 · OKR — {OKR_QUARTER}</h2>
+                <h2 className="text-[17px] font-bold text-navy">전략·OKR: {OKR_QUARTER}</h2>
                 <p className="mt-1 text-[13px] leading-[1.7] text-muted">
-                  목표는 4개까지만 둡니다 — 다 하려다 아무것도 못 하는 것이 스케일업의 첫 실패입니다.
+                  목표는 4개까지만 둡니다. 다 하려다 아무것도 못 하는 것이 스케일업의 첫 실패입니다.
                 </p>
               </div>
               <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(380px, 100%), 1fr))" }}>
@@ -1018,13 +1013,13 @@ function AdminConsole() {
                   title="투자자가 보는 지표"
                   right={
                     <span className="text-[12px] text-muted">
-                      기준선 대비 판정 + 증빙 등급 · 눌러서 해당 섹션으로
+                      기준선 대비 판정 + 증빙 등급, 눌러서 해당 섹션으로
                     </span>
                   }
                 />
                 <p className="mt-2 max-w-[92ch] text-[12px] leading-[1.75] text-muted">
                   라운드는 지표가 좋아서가 아니라 <b className="text-navy">증명되는 지표가 있어서</b> 만들어집니다.
-                  그래서 값과 함께 기준선 충족 여부, 그리고 지금 당장 로그로 제출할 수 있는지(증빙 등급)를 같이 둡니다 —
+                  그래서 값과 함께 기준선 충족 여부, 그리고 지금 당장 로그로 제출할 수 있는지(증빙 등급)를 같이 둡니다.
                   부풀린 숫자 하나가 나머지 숫자 전부의 신뢰를 깎습니다.
                 </p>
                 <div className="mt-2.5 flex flex-wrap gap-1.5">
@@ -1034,14 +1029,14 @@ function AdminConsole() {
                       className="rounded-full px-2.5 py-1 text-[11px] font-bold"
                       style={{ background: t.bg, color: t.fg }}
                     >
-                      {t.label} — {t.desc}
+                      {t.label}: {t.desc}
                     </span>
                   ))}
                 </div>
                 <div className="mt-3 space-y-3.5">
                   {IR_METRICS.map(([group, items]) => (
                     <div key={group}>
-                      <div className="text-[11px] font-bold tracking-[.12em] text-muted">{group}</div>
+                      <div className="text-[11px] font-bold text-muted">{group}</div>
                       <div className="mt-1.5 grid gap-2" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))" }}>
                         {items.map((m) => {
                           const st = IR_STATE[m.state];
@@ -1063,7 +1058,7 @@ function AdminConsole() {
                                   className="rounded-full px-2 py-0.5 text-[10px] font-bold"
                                   style={{ background: st.bg, color: st.fg }}
                                 >
-                                  {st.label} · 기준 {m.base}
+                                  {st.label}, 기준 {m.base}
                                 </span>
                                 <span
                                   className="rounded-full px-2 py-0.5 text-[10px] font-bold"
@@ -1081,7 +1076,7 @@ function AdminConsole() {
                   ))}
                 </div>
                 <div className="mt-3.5 rounded-xl border border-navy/[.08] bg-white/50 p-3">
-                  <div className="text-[12px] font-bold text-navy">지표 정의 — LTV는 두 값이 있고, IR에서는 하나만 씁니다</div>
+                  <div className="text-[12px] font-bold text-navy">지표 정의: LTV는 두 값이 있고, IR에서는 하나만 씁니다</div>
                   <div className="mt-2 grid gap-2" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))" }}>
                     {IR_LTV_DEF.map((d) => (
                       <div key={d.k} className="rounded-xl border border-navy/[.06] bg-white/60 px-3.5 py-2.5">
@@ -1095,7 +1090,7 @@ function AdminConsole() {
                     ))}
                   </div>
                   <p className="mt-2.5 text-[11px] leading-[1.7] text-muted">
-                    슬라이드마다 다른 LTV가 나오는 것이 실사에서 가장 흔한 사고입니다 — 정의를 하나로 고정하고,
+                    슬라이드마다 다른 LTV가 나오는 것이 실사에서 가장 흔한 사고입니다. 정의를 하나로 고정하고,
                     자료 어디서든 같은 산식만 씁니다.
                   </p>
                 </div>
@@ -1129,7 +1124,7 @@ function AdminConsole() {
                           onClick={() => setTab(pf.menu)}
                           className="btn-press mt-2 text-[11px] font-bold text-navy underline decoration-navy/20 underline-offset-2"
                         >
-                          해당 섹션에서 보기 →
+                          해당 섹션에서 보기
                         </button>
                       </div>
                     ))}
@@ -1166,21 +1161,21 @@ function AdminConsole() {
                     ))}
                   </div>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                    다섯 중 셋은 지표가 아니라 기록의 문제입니다 — 지금부터 남기지 않으면 나중에 만들 수 없습니다.
+                    다섯 중 셋은 지표가 아니라 기록의 문제입니다. 지금부터 남기지 않으면 나중에 만들 수 없습니다.
                   </p>
                 </Panel>
               </div>
 
               <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(380px, 100%), 1fr))" }}>
                 <Panel className="min-w-0">
-                  <PanelHead title="시장 규모 — TAM · SAM · SOM" right={<span className="text-[12px] text-muted">3년 목표 기준</span>} />
+                  <PanelHead title="시장 규모: TAM·SAM·SOM" right={<span className="text-[12px] text-muted">3년 목표 기준</span>} />
                   <div className="mt-3 space-y-3">
                     {MARKET_SIZE.map((m) => (
                       <BarRow key={m.k} label={m.k} value={m.v} w={m.w} color="#B08D57" note={m.note} />
                     ))}
                   </div>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                    SOM은 지점 확장 속도에 종속됩니다 — 인력 수급(채용 퍼널)이 곧 시장 점유 속도입니다.
+                    SOM은 지점 확장 속도에 종속됩니다. 인력 수급(채용 퍼널)이 곧 시장 점유 속도입니다.
                   </p>
                 </Panel>
 
@@ -1202,7 +1197,7 @@ function AdminConsole() {
               </div>
 
               <Panel className="min-w-0">
-                <PanelHead title="경쟁 포지셔닝" right={<span className="text-[12px] text-muted">우리가 이기는 지점 · 지는 지점을 같이 본다</span>} />
+                <PanelHead title="경쟁 포지셔닝" right={<span className="text-[12px] text-muted">우리가 이기는 지점·지는 지점을 같이 본다</span>} />
                 <div className="mt-3 overflow-x-auto">
                   <table className="w-full min-w-[820px] text-left text-[12px]">
                     <thead>
@@ -1210,7 +1205,7 @@ function AdminConsole() {
                         <th className="py-2 pr-4">경쟁 유형</th>
                         <th className="py-2 pr-4">과금</th>
                         <th className="py-2 pr-4">동행 구조</th>
-                        <th className="py-2 pr-4">그들의 강점 · 약점</th>
+                        <th className="py-2 pr-4">그들의 강점, 약점</th>
                         <th className="py-2">우리의 차별점</th>
                       </tr>
                     </thead>
@@ -1235,10 +1230,9 @@ function AdminConsole() {
           {tab === "growth" && (
             <div className="space-y-4">
               <div>
-                <div className="text-[11px] font-bold tracking-[.14em] text-muted">경영 / 성장 · 획득</div>
-                <h2 className="mt-0.5 text-[17px] font-bold text-navy">그로스 · 바이럴 루프</h2>
+                <h2 className="text-[17px] font-bold text-navy">그로스·바이럴 루프</h2>
                 <p className="mt-1 text-[13px] leading-[1.7] text-muted">
-                  케어 품질이 곧 획득 채널입니다 — 좋은 동행이 추천을 만들고, 추천이 CAC를 0으로 만듭니다.
+                  케어 품질이 곧 획득 채널입니다. 좋은 동행이 추천을 만들고, 추천이 CAC를 0으로 만듭니다.
                 </p>
               </div>
               <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(160px, 100%), 1fr))" }}>
@@ -1253,7 +1247,7 @@ function AdminConsole() {
 
               {/* 바이럴 루프 */}
               <Panel className="min-w-0">
-                <PanelHead title="바이럴 루프 — 케어 경험이 다음 가구를 데려온다" right={<span className="text-[12px] text-muted">단계별 전환율 · 최근 90일</span>} />
+                <PanelHead title="바이럴 루프: 케어 경험이 다음 가구를 데려온다" right={<span className="text-[12px] text-muted">단계별 전환율, 최근 90일</span>} />
                 <div className="mt-3 grid gap-2" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(190px, 100%), 1fr))" }}>
                   {VIRAL_LOOP.map((v, i) => (
                     <div
@@ -1284,7 +1278,7 @@ function AdminConsole() {
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="rounded-full bg-danger px-2 py-0.5 text-[10px] font-bold text-white">루프 병목</span>
                     <span className="text-[13px] font-bold text-navy">{LOOP_BOTTLENECK.stage}</span>
-                    <span className="text-[12px] text-muted">— {LOOP_BOTTLENECK.why}</span>
+                    <span className="text-[12px] text-muted">{LOOP_BOTTLENECK.why}</span>
                   </div>
                   <ol className="mt-2 space-y-1">
                     {LOOP_BOTTLENECK.acts.map((a, i) => (
@@ -1299,7 +1293,7 @@ function AdminConsole() {
 
               <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(380px, 100%), 1fr))" }}>
                 <Panel className="min-w-0">
-                  <PanelHead title="채널별 CAC · LTV · 회수" right={<span className="text-[12px] text-muted">비중 · 최근 90일 가입</span>} />
+                  <PanelHead title="채널별 CAC, LTV, 회수" right={<span className="text-[12px] text-muted">비중, 최근 90일 가입</span>} />
                   <div className="mt-3 overflow-x-auto">
                     <table className="w-full min-w-[440px] text-left text-[12px]">
                       <thead>
@@ -1332,12 +1326,12 @@ function AdminConsole() {
                     </table>
                   </div>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                    검색 광고는 회수 9.4개월로 목표(6개월)를 넘습니다 — 다만 중단 테스트에서 총 유입이 7% 줄어 롤백했습니다.
+                    검색 광고는 회수 9.4개월로 목표(6개월)를 넘습니다. 다만 중단 테스트에서 총 유입이 7% 줄어 롤백했습니다.
                   </p>
                 </Panel>
 
                 <Panel className="min-w-0">
-                  <PanelHead title="유닛 이코노믹스 — 가구 1곳 월 기준" right={<span className="text-[12px] font-bold text-green">+7만 기여</span>} />
+                  <PanelHead title="유닛 이코노믹스: 가구 1곳 월 기준" right={<span className="text-[12px] font-bold text-green">+7만 기여</span>} />
                   <div className="mt-3 space-y-2">
                     {UNIT_ECON.map((u, i) => (
                       <div
@@ -1350,14 +1344,14 @@ function AdminConsole() {
                     ))}
                   </div>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                    가구당 기여이익이 얇은 구조입니다 — 확장은 가구 수가 아니라 <b className="text-navy">가구당 옵션 부착률</b>과
+                    가구당 기여이익이 얇은 구조입니다. 확장은 가구 수가 아니라 <b className="text-navy">가구당 옵션 부착률</b>과
                     지점 고정비 분산으로 만듭니다. 원가 절감을 정산 단가에서 찾지 않습니다.
                   </p>
                 </Panel>
               </div>
 
               <Panel className="min-w-0">
-                <PanelHead title="성장 실험 — 가설 · 상태 · 결과" right={<span className="text-[12px] text-muted">효과 없으면 롤백 (Closed Loop와 동일 원칙)</span>} />
+                <PanelHead title="성장 실험: 가설·상태·결과" right={<span className="text-[12px] text-muted">효과 없으면 롤백 (Closed Loop와 동일 원칙)</span>} />
                 <div className="mt-3 space-y-2">
                   {EXPERIMENTS.map((e) => (
                     <div key={e.k} className="rounded-xl border border-navy/[.06] bg-white/60 px-3.5 py-2.5">
@@ -1366,7 +1360,7 @@ function AdminConsole() {
                         <span className="rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ color: TONE[e.tone].fg, background: TONE[e.tone].bg }}>{e.state}</span>
                         <span className="ml-auto shrink-0 text-[11px] font-bold" style={{ color: TONE[e.tone].fg }}>{e.impact}</span>
                       </div>
-                      <div className="mt-1 text-[12px] leading-[1.55] text-muted">가설 — {e.hyp}</div>
+                      <div className="mt-1 text-[12px] leading-[1.55] text-muted">가설: {e.hyp}</div>
                     </div>
                   ))}
                 </div>
@@ -1390,24 +1384,24 @@ function AdminConsole() {
                   ))}
                 </div>
                 <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                  이 화면에 판매액 · 업셀 컬럼은 없습니다 — 컨시어지 평가는 케어 품질만 봅니다 (원칙 1).
+                  이 화면에 판매액·업셀 컬럼은 없습니다. 컨시어지 평가는 케어 품질만 봅니다.
                 </p>
               </Panel>
 
               <Panel className="min-w-0">
-                <PanelHead title="인력 파이프라인 (최근 90일)" right={<PendingTag>목 수치 · 채용 시스템 연동 대기</PendingTag>} />
+                <PanelHead title="인력 파이프라인 (최근 90일)" right={<PendingTag>목 수치, 채용 시스템 연동 대기</PendingTag>} />
                 <div className="mt-3 space-y-3">
                   {STAFF_PIPELINE.map((p) => (
                     <BarRow key={p.stage} label={p.stage} value={`${p.n}명`} w={p.w} color={NAVY} />
                   ))}
                 </div>
                 <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                  수습 → 일반 전환 기준: 부 동행 12건 + 가족 만족 4.5 이상 · 투석 등 고난도 배차는 전환 후 개방
+                  수습 → 일반 전환 기준: 부 동행 12건 + 가족 만족 4.5 이상, 투석 등 고난도 배차는 전환 후 개방
                 </p>
               </Panel>
 
               <Panel className="min-w-0">
-                <PanelHead title="HR 워치 — 이직 · 번아웃 신호" right={<span className="text-[12px] text-muted">사람 관리 · 사건 아님</span>} />
+                <PanelHead title="HR 워치: 이직·번아웃 신호" right={<span className="text-[12px] text-muted">사람 관리, 사건 아님</span>} />
                 <div className="mt-3 space-y-2.5">
                   {STAFF_HR_WATCH.map((r) => (
                     <div key={r.name} className="rounded-xl border border-navy/[.06] bg-white/60 px-3.5 py-2.5">
@@ -1421,24 +1415,24 @@ function AdminConsole() {
                         <span className="text-[13px] font-bold text-navy">{r.name}</span>
                       </div>
                       <div className="mt-1 text-[12px] leading-[1.55] text-muted">{r.why}</div>
-                      <div className="mt-1 text-[12px] font-bold leading-[1.55] text-ink">조치 — {r.action}</div>
+                      <div className="mt-1 text-[12px] font-bold leading-[1.55] text-ink">조치: {r.action}</div>
                     </div>
                   ))}
                 </div>
                 <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                  90일 유지율 87%의 핵심 변수는 피로도 상한 준수 — 상한은 관제가 강제, 경영은 추세를 관리합니다.
+                  90일 유지율 87%의 핵심 변수는 피로도 상한 준수. 상한은 관제가 강제, 경영은 추세를 관리합니다.
                 </p>
               </Panel>
 
               <Panel className="min-w-0">
-                <PanelHead title="케어 품질 인센티브 구성" right={<span className="text-[12px] text-muted">업셀 인센티브 대체 (원칙 1)</span>} />
+                <PanelHead title="케어 품질 인센티브 구성" right={<span className="text-[12px] text-muted">업셀 인센티브 대체</span>} />
                 <div className="mt-3 space-y-3">
                   {INCENTIVE_MIX.map((m) => (
                     <BarRow key={m.k} label={m.k} value={`${m.pct}%`} w={m.pct} color="#B08D57" note={m.note} />
                   ))}
                 </div>
                 <div className="mt-4 border-t border-navy/[.08] pt-3">
-                  <div className="text-[12px] font-bold text-navy">자격 · 교육 현황</div>
+                  <div className="text-[12px] font-bold text-navy">자격·교육 현황</div>
                   <div className="mt-2.5 space-y-3">
                     {STAFF_CERTS.map((c) => (
                       <BarRow
@@ -1471,17 +1465,17 @@ function AdminConsole() {
                         </span>
                       </div>
                       <div className="mt-1 text-[12px] leading-[1.6] text-ink">{c.topic}</div>
-                      <div className="mt-0.5 text-[11px] text-muted">다음 — {c.next}</div>
+                      <div className="mt-0.5 text-[11px] text-muted">다음: {c.next}</div>
                     </div>
                   ))}
                 </div>
                 <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                  코칭은 평가가 아니라 성장 기록입니다 — 90일 유지율 87%의 다른 절반은 여기서 나옵니다.
+                  코칭은 평가가 아니라 성장 기록입니다. 90일 유지율 87%의 다른 절반은 여기서 나옵니다.
                 </p>
               </Panel>
 
               <Panel className="min-w-0">
-                <PanelHead title="현장의 소리" right={<span className="text-[12px] text-muted">평가 미반영 · 익명 보장 · 48h 답변</span>} />
+                <PanelHead title="현장의 소리" right={<span className="text-[12px] text-muted">평가 미반영, 익명 보장, 48h 답변</span>} />
                 <div className="mt-3 grid grid-cols-2 gap-2">
                   {VOICE_METRICS.map((v) => (
                     <StatTile key={v.k} k={v.k} v={v.v} note={v.note} />
@@ -1494,7 +1488,7 @@ function AdminConsole() {
                         <span className="rounded-full bg-navy/[.06] px-2 py-0.5 text-[10px] font-bold text-navy">
                           {f.type}
                         </span>
-                        <span className="font-num text-[11px] text-muted">{f.at} · {f.who}</span>
+                        <span className="font-num text-[11px] text-muted">{f.at}, {f.who}</span>
                         <span
                           className="ml-auto rounded-full px-2 py-0.5 text-[10px] font-bold"
                           style={{ color: VOICE_STATUS[f.status].fg, background: VOICE_STATUS[f.status].bg }}
@@ -1507,20 +1501,20 @@ function AdminConsole() {
                   ))}
                 </div>
                 <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                  컨시어지는 사업 파트너입니다 — 목소리가 기능이 된 사례 5건 (케어박스 경량화 · 필담 카드
+                  컨시어지는 사업 파트너입니다. 목소리가 기능이 된 사례 5건 (케어박스 경량화, 필담 카드
                   등). "지쳐요" 체크인 증가 시 HR 워치와 교차 확인합니다.
                 </p>
               </Panel>
 
               <Panel className="min-w-0">
-                <PanelHead title="파트너 복지 이용 현황" right={<span className="text-[12px] text-muted">상담 내용 비공개 · 이용률만 익명 집계</span>} />
+                <PanelHead title="파트너 복지 이용 현황" right={<span className="text-[12px] text-muted">상담 내용 비공개, 이용률만 익명 집계</span>} />
                 <div className="mt-3 grid grid-cols-2 gap-2">
                   {WELFARE_METRICS.map((w) => (
                     <StatTile key={w.k} k={w.k} v={w.v} note={w.note} />
                   ))}
                 </div>
                 <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                  복지는 비용이 아니라 유지율 투자입니다 — 90일 유지 87% · 이직으로 인한 재채용 비용이
+                  복지는 비용이 아니라 유지율 투자입니다. 90일 유지 87%, 이직으로 인한 재채용 비용이
                   복지 예산을 상회합니다. 심리상담 예약은 감사 로그에도 남지 않습니다 (비밀 보장 설계).
                 </p>
               </Panel>
@@ -1531,8 +1525,7 @@ function AdminConsole() {
           {tab === "staffmgmt" && (
             <div className="space-y-4">
               <div>
-                <div className="text-[11px] font-bold tracking-[.14em] text-muted">운영 / 인력 · 자격 · 프로필</div>
-                <h2 className="mt-0.5 text-[17px] font-bold text-navy">컨시어지 인원 관리</h2>
+                <h2 className="text-[17px] font-bold text-navy">컨시어지 인원 관리</h2>
               </div>
               <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(150px, 100%), 1fr))" }}>
                 {SM_KPIS.map((k) => (
@@ -1560,7 +1553,7 @@ function AdminConsole() {
               <Panel className="min-w-0">
                 <PanelHead
                   title="채용 → 현장 투입 정체"
-                  right={<span className="text-[12px] text-muted">단계를 클릭하면 멈춰 있는 사람이 열립니다 · 지연은 곧 수급 갭</span>}
+                  right={<span className="text-[12px] text-muted">단계를 클릭하면 멈춰 있는 사람이 열립니다. 지연은 곧 수급 갭</span>}
                 />
                 <div className="mt-3 grid gap-2" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(180px, 100%), 1fr))" }}>
                   {HIRE_STUCK_STAGES.map((h, i) => {
@@ -1605,7 +1598,7 @@ function AdminConsole() {
                       <div className="flex flex-wrap items-baseline gap-2">
                         <span className="text-[14px] font-bold text-navy">{cur.stage}</span>
                         <span className="font-num text-[12px] font-bold text-danger">정체 {cur.stuckN}명</span>
-                        <span className="text-[12px] text-muted">— {cur.note}</span>
+                        <span className="text-[12px] text-muted">{cur.note}</span>
                       </div>
                       <div className="mt-2.5 space-y-2">
                         {rows.map((r) => (
@@ -1617,7 +1610,7 @@ function AdminConsole() {
                             </div>
                             <div className="mt-1 text-[12px] leading-[1.55] text-muted">{r.signal}</div>
                             <div className="mt-1.5 flex flex-wrap items-center gap-2">
-                              <span className="min-w-0 flex-1 text-[12px] font-bold leading-[1.55] text-ink">조치 — {r.act}</span>
+                              <span className="min-w-0 flex-1 text-[12px] font-bold leading-[1.55] text-ink">조치: {r.act}</span>
                               <button
                                 onClick={() => setHireDone((v) => ({ ...v, [r.code]: true }))}
                                 disabled={!!hireDone[r.code]}
@@ -1634,7 +1627,7 @@ function AdminConsole() {
                   );
                 })()}
                 <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                  신원 조회는 외부 회신 대기라 가장 오래 멈춥니다 — 예외는 두지 않되 대체 인력을 준비합니다.
+                  신원 조회는 외부 회신 대기라 가장 오래 멈춥니다. 예외는 두지 않되 대체 인력을 준비합니다.
                   수습 전환 지연은 소득 정체로 이어져 이탈 위험 예측과 직결됩니다.
                 </p>
               </Panel>
@@ -1647,7 +1640,7 @@ function AdminConsole() {
                     <table className="w-full min-w-[520px] text-left text-[12px]">
                       <thead>
                         <tr className="whitespace-nowrap border-b-2 border-navy/20 text-[11px] font-bold text-muted">
-                          <th className="py-2 pr-4">이름 · 자격</th>
+                          <th className="py-2 pr-4">이름·자격</th>
                           <th className="py-2 pr-4">권역</th>
                           <th className="py-2 pr-4">가동</th>
                           <th className="py-2 pr-4">평점</th>
@@ -1668,7 +1661,7 @@ function AdminConsole() {
                     </table>
                   </div>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                    데모 명부는 대표 6명 표시 — 상세 프로필 카드는 박지현 기준 예시입니다.
+                    데모 명부는 대표 6명 표시: 상세 프로필 카드는 박지현 기준 예시입니다.
                   </p>
                 </Panel>
 
@@ -1695,7 +1688,7 @@ function AdminConsole() {
                       ))}
                     </div>
                     <div className="mt-3 border-t border-navy/[.08] pt-2.5">
-                      <div className="text-[12px] font-bold text-navy">자격 · 검증</div>
+                      <div className="text-[12px] font-bold text-navy">자격·검증</div>
                       <div className="mt-2 space-y-1.5">
                         {SM_PROFILE.certs.map(([k, until, st]) => (
                           <div key={k} className="flex items-center gap-2 text-[12px]">
@@ -1707,7 +1700,7 @@ function AdminConsole() {
                       </div>
                     </div>
                     <div className="mt-3 border-t border-navy/[.08] pt-2.5">
-                      <div className="text-[12px] font-bold text-navy">전문 역량 · 매칭 태그</div>
+                      <div className="text-[12px] font-bold text-navy">전문 역량, 매칭 태그</div>
                       <div className="mt-2 flex flex-wrap gap-1.5">
                         {SM_PROFILE.tags.map((tg) => (
                           <span key={tg} className="rounded-full bg-navy/[.06] px-2.5 py-1 text-[11px] font-bold text-navy">{tg}</span>
@@ -1727,7 +1720,7 @@ function AdminConsole() {
                       <p className="mt-2 text-[11px] leading-[1.6] text-muted">가용 시간·권역·역량 태그가 AI 배차 적합도 계산에 그대로 입력됩니다.</p>
                     </div>
                     <div className="mt-3 border-t border-navy/[.08] pt-2.5">
-                      <div className="text-[12px] font-bold text-navy">교육 이수 · 다음 과정</div>
+                      <div className="text-[12px] font-bold text-navy">교육 이수, 다음 과정</div>
                       <div className="mt-2 space-y-1.5">
                         {SM_PROFILE.edu.map(([k, d, st]) => (
                           <div key={k} className="flex items-center gap-2 text-[12px]">
@@ -1743,9 +1736,9 @@ function AdminConsole() {
 
                 {/* 배차 인원 규칙 — 개편안 V2 (위험도 기반) */}
                 <Panel className="min-w-0">
-                  <PanelHead title="배차 인원 규칙 — 위험도 기반" right={<span className="text-[12px] font-bold text-danger">2인 지정 방문은 단독 배차 불가</span>} />
+                  <PanelHead title="배차 인원 규칙: 위험도 기반" right={<span className="text-[12px] font-bold text-danger">2인 지정 방문은 단독 배차 불가</span>} />
                   <p className="mt-2 text-[12px] leading-[1.7] text-muted">
-                    모든 방문을 2인으로 묶으면 원가가 두 배가 되어 지역을 넓힐 수 없습니다. 대신 위험이 큰 자리를 규칙으로 못 박고 그 자리는 예외를 두지 않습니다 — 첫 방문 · 할아버지 1인가구 · 종합평가 · 든든 병원동행 (2026-08-13 개편안 V2).
+                    모든 방문을 2인으로 묶으면 원가가 두 배가 되어 지역을 넓힐 수 없습니다. 대신 위험이 큰 자리를 규칙으로 못 박고 그 자리는 예외를 두지 않습니다. 첫 방문, 할아버지 1인가구, 종합평가, 든든 병원동행 (2026-08-13 개편안 V2).
                   </p>
                   <div className="mt-3 grid gap-2 sm:grid-cols-2">
                     {PAIR_WHY.map(([cat, k, v]) => (
@@ -1776,7 +1769,7 @@ function AdminConsole() {
 
                 {/* 채용 파이프라인 */}
                 <Panel className="min-w-0">
-                  <PanelHead title="채용 파이프라인 — 지원부터 현장 투입까지 평균 24일" right={<span className="text-[12px] text-muted">이번 달 · 최종 합격률 8.4%</span>} />
+                  <PanelHead title="채용 파이프라인: 지원부터 현장 투입까지 평균 24일" right={<span className="text-[12px] text-muted">이번 달, 최종 합격률 8.4%</span>} />
                   <div className="mt-3 space-y-3">
                     {HIRE_FUNNEL.map((f) => (
                       <BarRow key={f.stage} label={f.stage} value={`${f.n}명`} w={Math.round((f.n / HIRE_FUNNEL[0].n) * 100)} color={NAVY} note={f.note} />
@@ -1789,7 +1782,7 @@ function AdminConsole() {
 
                 {/* 신원 검증 게이트 */}
                 <Panel className="min-w-0">
-                  <PanelHead title="신원 검증 게이트 · 5종" right={<span className="text-[12px] font-bold text-danger">1건이라도 미통과면 배차 불가</span>} />
+                  <PanelHead title="신원 검증 게이트, 5종" right={<span className="text-[12px] font-bold text-danger">1건이라도 미통과면 배차 불가</span>} />
                   <div className="mt-3 space-y-2">
                     {BG_GATES.map((g) => (
                       <div key={g.k} className="rounded-xl border border-navy/[.06] bg-white/60 px-3.5 py-2.5">
@@ -1809,9 +1802,9 @@ function AdminConsole() {
 
                 {/* 서약 · 교육 */}
                 <Panel className="min-w-0">
-                  <PanelHead title="의료법 행위 경계 서약 · 교육" right={<span className="text-[12px] text-muted">배차 전제 조건</span>} />
+                  <PanelHead title="의료법 행위 경계 서약, 교육" right={<span className="text-[12px] text-muted">배차 전제 조건</span>} />
                   <p className="mt-2 text-[12px] leading-[1.7] text-muted">
-                    의료법 제27조 위반은 본사 방침이 아니라 현장의 선의에서 발생합니다 — “어르신이 부탁해서 약을 챙겨드렸다”가 무면허 의료행위가 되는 지점을 반복 교육합니다.
+                    의료법 제27조 위반은 본사 방침이 아니라 현장의 선의에서 발생합니다. “어르신이 부탁해서 약을 챙겨드렸다”가 무면허 의료행위가 되는 지점을 반복 교육합니다.
                   </p>
                   <div className="mt-3 space-y-3">
                     {EDU_ITEMS.map((e) => (
@@ -1825,7 +1818,7 @@ function AdminConsole() {
 
                 {/* 수급 갭 히트맵 */}
                 <Panel className="min-w-0">
-                  <PanelHead title="권역 × 요일 수급 갭" right={<span className="text-[12px] text-muted">붉을수록 인력 부족 · 배차 실패 위험</span>} />
+                  <PanelHead title="권역 × 요일 수급 갭" right={<span className="text-[12px] text-muted">붉을수록 인력 부족, 배차 실패 위험</span>} />
                   <div className="mt-3 overflow-x-auto">
                     <table className="w-full min-w-[420px] text-center text-[12px]">
                       <thead>
@@ -1849,7 +1842,7 @@ function AdminConsole() {
                     </table>
                   </div>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                    숫자는 수요 대비 가용 인력 배수입니다. 1.0 미만은 배차 실패가 발생하는 구간 — 강남·송파 화·목 오전이 상시 부족 구간입니다.
+                    숫자는 수요 대비 가용 인력 배수입니다. 1.0 미만은 배차 실패가 발생하는 구간. 강남·송파 화·목 오전이 상시 부족 구간입니다.
                   </p>
                 </Panel>
 
@@ -1873,7 +1866,7 @@ function AdminConsole() {
 
                 {/* 위반 · 징계 */}
                 <Panel className="min-w-0">
-                  <PanelHead title="위반 · 징계 이력" right={<span className="text-[12px] text-muted">경계선 위반은 평점과 별도로 관리</span>} />
+                  <PanelHead title="위반·징계 이력" right={<span className="text-[12px] text-muted">경계선 위반은 평점과 별도로 관리</span>} />
                   <div className="mt-3 space-y-2.5">
                     {DISCIPLINE.map((d) => (
                       <div key={d.k} className="rounded-xl border border-navy/[.06] bg-white/60 px-3.5 py-2.5">
@@ -1887,14 +1880,14 @@ function AdminConsole() {
                     ))}
                   </div>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] font-bold leading-[1.7] text-danger">
-                    무면허 의료행위·금품 수수·기록 위조는 1회로 계약 해지합니다 — 경고 단계를 두지 않습니다.
+                    무면허 의료행위·금품 수수·기록 위조는 1회로 계약 해지합니다. 경고 단계를 두지 않습니다.
                   </p>
                 </Panel>
               </div>
 
               {/* ── 등급 체계 ── */}
               <Panel className="min-w-0">
-                <PanelHead title="등급 체계 — 단가 · 권한 · 승급 조건" right={<span className="text-[12px] text-muted">2인 배차 기준 주/부 두 요율 · 평가 기준은 판매액이 아니라 케어 품질</span>} />
+                <PanelHead title="등급 체계: 단가·권한·승급 조건" right={<span className="text-[12px] text-muted">2인 배차 기준 주/부 두 요율, 평가 기준은 판매액이 아니라 케어 품질</span>} />
                 <div className="mt-3 overflow-x-auto">
                   <table className="w-full min-w-[720px] text-left text-[12px]">
                     <thead>
@@ -1903,7 +1896,7 @@ function AdminConsole() {
                         <th className="py-2 pr-4">인원</th>
                         <th className="py-2 pr-4">주 동행 건당</th>
                         <th className="py-2 pr-4">부 동행 건당</th>
-                        <th className="py-2">승급 조건 · 권한</th>
+                        <th className="py-2">승급 조건, 권한</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -1923,7 +1916,7 @@ function AdminConsole() {
 
               {/* ── 처우 설계 · 리텐션 ── */}
               <Panel className="min-w-0">
-                <PanelHead title="처우 설계 · 리텐션 — 좋은 동행자를 뺏기지 않는 구조" right={<span className="text-[12px] text-muted">방어선은 시급이 아니라 끊기지 않는 소득과 회사가 내 편이라는 경험</span>} />
+                <PanelHead title="처우 설계, 리텐션: 좋은 동행자를 뺏기지 않는 구조" right={<span className="text-[12px] text-muted">방어선은 시급이 아니라 끊기지 않는 소득과 회사가 내 편이라는 경험</span>} />
                 <div className="mt-3 grid gap-2" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(200px, 100%), 1fr))" }}>
                   {RETENTION_KPIS.map((k) => (
                     <StatTile key={k.k} k={k.k} v={k.v} note={k.note} />
@@ -1931,14 +1924,14 @@ function AdminConsole() {
                 </div>
                 {/* 월 실수령 비교 */}
                 <div className="mt-4 border-t border-navy/[.08] pt-3">
-                  <div className="text-[12px] font-bold text-navy">핵심 장치 — 단골 가구 지분제 <span className="ml-1 font-medium text-muted">건별 노동 → 반복 소득 · 월 실수령 비교(동일 근무 강도)</span></div>
+                  <div className="text-[12px] font-bold text-navy">핵심 장치: 단골 가구 지분제 <span className="ml-1 font-medium text-muted">건별 노동 → 반복 소득, 월 실수령 비교(동일 근무 강도)</span></div>
                   <div className="mt-2.5 space-y-3">
                     {PAY_COMPARE.map((c) => (
                       <BarRow key={c.k} label={c.k} value={c.v} w={c.w} color={c.k.includes("K-CARE") ? "#B08D57" : "#9AA3AF"} note={c.note} />
                     ))}
                   </div>
                   <p className="mt-2.5 text-[11px] leading-[1.7] text-muted">
-                    지분은 동행 원가(85%)가 아니라 구독 매출에서 나갑니다 — 구독 가구가 늘수록 회사와 동행자가 같이 버는 구조입니다.
+                    지분은 동행 원가(85%)가 아니라 구독 매출에서 나갑니다. 구독 가구가 늘수록 회사와 동행자가 같이 버는 구조입니다.
                   </p>
                 </div>
                 {/* 8개 제도 */}
@@ -1961,7 +1954,7 @@ function AdminConsole() {
                 </div>
                 {/* 실수령 시뮬레이션 */}
                 <div className="mt-4 border-t border-navy/[.08] pt-3">
-                  <div className="text-[12px] font-bold text-navy">등급별 월 실수령 시뮬레이션 <span className="ml-1 font-medium text-muted">2인 배차 기준 · 모집 공고에 그대로 쓰는 숫자</span></div>
+                  <div className="text-[12px] font-bold text-navy">등급별 월 실수령 시뮬레이션 <span className="ml-1 font-medium text-muted">2인 배차 기준, 모집 공고에 그대로 쓰는 숫자</span></div>
                   <div className="mt-2.5 grid gap-2" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(220px, 100%), 1fr))" }}>
                     {PAY_SIM.map((g) => (
                       <div key={g.g} className="rounded-xl border border-navy/[.06] bg-white/60 px-3.5 py-3">
@@ -1975,7 +1968,7 @@ function AdminConsole() {
                     ))}
                   </div>
                   <p className="mt-2.5 text-[11px] leading-[1.7] text-muted">
-                    3.3% 원천징수 전 금액 · 주 동행 142,800 / 부 동행 48,000 기준. 2인 지정 방문에서 배차 슬롯이 두 배로 열려 하위 등급도 일할 기회가 늘고, 지분과 수당은 배차량과 무관해 비수기 변동 폭이 건별 매칭의 절반 수준입니다.
+                    3.3% 원천징수 전 금액, 주 동행 142,800 / 부 동행 48,000 기준. 2인 지정 방문에서 배차 슬롯이 두 배로 열려 하위 등급도 일할 기회가 늘고, 지분과 수당은 배차량과 무관해 비수기 변동 폭이 건별 매칭의 절반 수준입니다.
                   </p>
                 </div>
               </Panel>
@@ -1983,7 +1976,7 @@ function AdminConsole() {
               <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(360px, 100%), 1fr))" }}>
                 {/* 성장 경로 */}
                 <Panel className="min-w-0">
-                  <PanelHead title="성장 경로 — 현장을 떠나지 않고 올라간다" />
+                  <PanelHead title="성장 경로: 현장을 떠나지 않고 올라간다" />
                   <ol className="mt-3 space-y-2.5">
                     {GROWTH_PATH.map(([k, cond, gain], i) => (
                       <li key={k} className="flex items-start gap-3">
@@ -2009,7 +2002,7 @@ function AdminConsole() {
                     ))}
                   </div>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                    이 규칙은 고객 약관에도 동일하게 명시합니다 — 동행자에게만 약속하고 고객에게 숨기면 현장에서 지켜지지 않습니다.
+                    이 규칙은 고객 약관에도 동일하게 명시합니다. 동행자에게만 약속하고 고객에게 숨기면 현장에서 지켜지지 않습니다.
                   </p>
                 </Panel>
               </div>
@@ -2027,7 +2020,7 @@ function AdminConsole() {
                   ))}
                 </div>
                 <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                  가장 큰 이탈 구간은 등록 → 결제 (−18%) — 가입비 정책(12 – 15만 · 미확정) 확정이 선결 과제입니다.
+                  가장 큰 이탈 구간은 등록 → 결제 (−18%), 가입비 정책(12 – 15만, 미확정) 확정이 선결 과제입니다.
                 </p>
               </Panel>
 
@@ -2039,7 +2032,7 @@ function AdminConsole() {
                   ))}
                 </div>
                 <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                  부보호자 열람률이 낮은 가구부터 이탈 신호가 옵니다 — 시차 가구는 발송 시간 개인화로 보정 중.
+                  부보호자 열람률이 낮은 가구부터 이탈 신호가 옵니다. 시차 가구는 발송 시간 개인화로 보정 중.
                 </p>
               </Panel>
 
@@ -2058,7 +2051,7 @@ function AdminConsole() {
                         <span className="text-[13px] font-bold text-navy">{c.seg}</span>
                         <span className="ml-auto font-num text-[13px] font-bold text-ink">{c.n}</span>
                       </div>
-                      <div className="mt-1 text-[12px] font-bold leading-[1.55] text-ink">조치 — {c.action}</div>
+                      <div className="mt-1 text-[12px] font-bold leading-[1.55] text-ink">조치: {c.action}</div>
                     </div>
                   ))}
                 </div>
@@ -2068,7 +2061,7 @@ function AdminConsole() {
               <Panel className="min-w-0">
                 <PanelHead
                   title={<>NPS 수집 루프<HelpTip term="NPS" /></>}
-                  right={<span className="text-[12px] text-muted">동행 후 24h 설문 · 응답률 {NPS_LOOP.respond}</span>}
+                  right={<span className="text-[12px] text-muted">동행 후 24h 설문, 응답률 {NPS_LOOP.respond}</span>}
                 />
                 <div className="mt-3 flex gap-2">
                   {NPS_LOOP.mix.map((m) => (
@@ -2090,19 +2083,19 @@ function AdminConsole() {
                     <div className="font-bold text-navy">앱에서 방금 들어온 것</div>
                     {liveNps && (
                       <div>
-                        비추천 {liveNps.score}점 · {liveNps.reason || "사유 미선택"} → 관제 &lsquo;지금 처리할 일&rsquo;에 회복 콜로 올라가 있습니다
+                        비추천 {liveNps.score}점, {liveNps.reason || "사유 미선택"} → 관제 &lsquo;지금 처리할 일&rsquo;에 회복 콜로 올라가 있습니다
                       </div>
                     )}
                     {liveReviews.length > 0 && (
                       <div>
-                        동행 후기 {liveReviews.length}건 · 최근 {liveReviews[0].score != null ? `${liveReviews[0].score}점` : ""}
-                        {liveReviews[0].text ? ` — ${String(liveReviews[0].text).slice(0, 40)}` : ""}
+                        동행 후기 {liveReviews.length}건, 최근 {liveReviews[0].score != null ? `${liveReviews[0].score}점` : ""}
+                        {liveReviews[0].text ? `, ${String(liveReviews[0].text).slice(0, 40)}` : ""}
                       </div>
                     )}
                   </div>
                 )}
                 <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                  비추천(0 – 6)은 접수 즉시 회복 플로우 — 점수보다 회복 속도가 NPS를 만듭니다.
+                  비추천(0 – 6)은 접수 즉시 회복 플로우. 점수보다 회복 속도가 NPS를 만듭니다.
                 </p>
               </Panel>
             </div>
@@ -2115,7 +2108,7 @@ function AdminConsole() {
             <Panel className="min-w-0">
               <PanelHead
                 title="퍼널 정체 보드"
-                right={<span className="text-[12px] text-muted">최근 90일 코호트 · 단계를 클릭하면 정체 가구가 열립니다</span>}
+                right={<span className="text-[12px] text-muted">최근 90일 코호트, 단계를 클릭하면 정체 가구가 열립니다</span>}
               />
               <div className="mt-3 grid gap-2" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(190px, 100%), 1fr))" }}>
                 {CRM_FUNNEL.map((f, i) => {
@@ -2170,7 +2163,7 @@ function AdminConsole() {
                     <div className="flex flex-wrap items-baseline gap-2">
                       <span className="text-[14px] font-bold text-navy">{cur.stage}</span>
                       <span className="font-num text-[12px] font-bold text-danger">정체 {cur.stuckN}건</span>
-                      <span className="text-[12px] text-muted">— {cur.note}</span>
+                      <span className="text-[12px] text-muted">{cur.note}</span>
                     </div>
                     <div className="mt-2.5 space-y-2">
                       {rows.map((r) => (
@@ -2181,7 +2174,7 @@ function AdminConsole() {
                             <span className="text-[12px] text-muted">{r.signal}</span>
                           </div>
                           <div className="mt-1.5 flex flex-wrap items-center gap-2">
-                            <span className="min-w-0 flex-1 text-[12px] font-bold leading-[1.55] text-ink">권장 대응 — {r.act}</span>
+                            <span className="min-w-0 flex-1 text-[12px] font-bold leading-[1.55] text-ink">권장 대응: {r.act}</span>
                             <button
                               onClick={() => setStuckDone((v) => ({ ...v, [r.code]: true }))}
                               disabled={!!stuckDone[r.code]}
@@ -2200,26 +2193,26 @@ function AdminConsole() {
                 );
               })()}
               <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                가구는 가명 코드로만 표시됩니다 — 경영은 개별 레코드에 접근하지 않고 배정까지만 합니다 (실행·기록은 CS · 관제 · 지점장 도구).
+                가구는 가명 코드로만 표시됩니다. 경영은 개별 레코드에 접근하지 않고 배정까지만 합니다 (실행·기록은 CS, 관제, 지점장 도구).
                 결제 단계(−18%)가 최대 병목이며, 가입비 정책 확정이 선결 과제입니다.
               </p>
             </Panel>
 
             <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(360px, 100%), 1fr))" }}>
               <Panel className="min-w-0">
-                <PanelHead title={<>라이프사이클 스테이지<HelpTip term="라이프사이클" /></>} right={<span className="text-[12px] text-muted">전체 128가구 · 세그먼트 집계</span>} />
+                <PanelHead title={<>라이프사이클 스테이지<HelpTip term="라이프사이클" /></>} right={<span className="text-[12px] text-muted">전체 128가구, 세그먼트 집계</span>} />
                 <div className="mt-3 space-y-3">
                   {LIFECYCLE_STAGES.map((s) => (
                     <BarRow key={s.k} label={s.k} value={`${s.n}가구`} w={s.w} color={s.color} note={s.note} />
                   ))}
                 </div>
                 <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                  가입은 시작일 뿐입니다 — 온보딩 첫 30일이 이탈의 61%. 스테이지별 플레이북으로 관리합니다.
+                  가입은 시작일 뿐입니다. 온보딩 첫 30일이 이탈의 61%. 스테이지별 플레이북으로 관리합니다.
                 </p>
               </Panel>
 
               <Panel className="min-w-0">
-                <PanelHead title={<>이탈 신호 스코어 분포<HelpTip term="이탈 신호" /></>} right={<span className="text-[12px] text-muted">요인 · 가중치 공개</span>} />
+                <PanelHead title={<>이탈 신호 스코어 분포<HelpTip term="이탈 신호" /></>} right={<span className="text-[12px] text-muted">요인·가중치 공개</span>} />
                 <div className="mt-3 flex gap-2">
                   {CHURN_BANDS.map((b) => (
                     <div key={b.k} className="flex-1 rounded-xl border border-navy/[.06] bg-white/60 px-3 py-3 text-center">
@@ -2231,10 +2224,10 @@ function AdminConsole() {
                   ))}
                 </div>
                 <p className="mt-3 rounded-xl bg-navy/[.04] px-3 py-2 text-[11px] leading-[1.7] text-muted">
-                  스코어 구성 — {CHURN_FACTORS}
+                  스코어 구성: {CHURN_FACTORS}
                 </p>
                 <p className="mt-2.5 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                  블랙박스 스코어 금지 — 요인과 가중치를 공개합니다. 개별 가구 개입은 CS · 관제 소관입니다.
+                  블랙박스 스코어 금지: 요인과 가중치를 공개합니다. 개별 가구 개입은 CS·관제 소관입니다.
                 </p>
               </Panel>
 
@@ -2254,7 +2247,7 @@ function AdminConsole() {
                       </div>
                       <div className="mt-1 text-[12px] leading-[1.55] text-ink">{n.act}</div>
                       <div className="mt-1.5 flex items-center gap-2">
-                        <span className="text-[11px] text-muted">기대 효과 — {n.expect}</span>
+                        <span className="text-[11px] text-muted">기대 효과: {n.expect}</span>
                         <button
                           onClick={() => setNbaDone((v) => ({ ...v, [n.id]: true }))}
                           disabled={!!nbaDone[n.id]}
@@ -2267,7 +2260,7 @@ function AdminConsole() {
                   ))}
                 </div>
                 <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                  경영은 배정까지 — 실행과 기록은 CS · 관제 도구에서 진행됩니다 (개별 개입 금지 원칙 유지).
+                  경영은 배정까지: 실행과 기록은 CS·관제 도구에서 진행됩니다 (개별 개입 금지 원칙 유지).
                 </p>
               </Panel>
 
@@ -2292,13 +2285,13 @@ function AdminConsole() {
                         </span>
                       </div>
                       <div className="mt-1 text-[12px] text-muted">
-                        대상 {r.target} · 결과 <span className="font-num font-bold text-ink">{r.result}</span>
+                        대상 {r.target}, 결과 <span className="font-num font-bold text-ink">{r.result}</span>
                       </div>
                     </div>
                   ))}
                 </div>
                 <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                  효과 없는 조치는 롤백합니다 — 플레이북은 데이터로만 늘립니다.
+                  효과 없는 조치는 롤백합니다. 플레이북은 데이터로만 늘립니다.
                 </p>
               </Panel>
             </div>
@@ -2309,38 +2302,38 @@ function AdminConsole() {
           {tab === "cs" && (
             <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(360px, 100%), 1fr))" }}>
               <Panel className="min-w-0">
-                <PanelHead title="CS 운영 지표" right={<span className="text-[12px] text-muted">개별 응대는 CS 도구 · 여기는 집계</span>} />
+                <PanelHead title="CS 운영 지표" right={<span className="text-[12px] text-muted">개별 응대는 CS 도구, 여기는 집계</span>} />
                 <div className="mt-3 grid grid-cols-2 gap-2">
                   {CS_METRICS.map((c) => (
                     <StatTile key={c.k} k={c.k} v={c.v} note={c.note} />
                   ))}
                 </div>
                 <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                  최고의 CS는 회복 속도입니다 — NPS 비추천 접수는 자동으로 회복 콜 큐에 올라갑니다.
+                  최고의 CS는 회복 속도입니다. NPS 비추천 접수는 자동으로 회복 콜 큐에 올라갑니다.
                 </p>
               </Panel>
 
               <Panel className="min-w-0">
-                <PanelHead title="자주 묻는 주제 Top 5" right={<span className="text-[12px] text-muted">이번 주 · 제품 개선 신호</span>} />
+                <PanelHead title="자주 묻는 주제 Top 5" right={<span className="text-[12px] text-muted">이번 주, 제품 개선 신호</span>} />
                 <div className="mt-3 space-y-3">
                   {CS_TOPICS.map((t) => (
                     <BarRow key={t.k} label={t.k} value={`${t.n}건`} w={t.w} color={NAVY} />
                   ))}
                 </div>
                 <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                  1위가 "바우처 신청 대행" — 동네 소식 피드의 신청 대행 버튼이 여기서 나왔습니다.
+                  1위가 "바우처 신청 대행": 동네 소식 피드의 신청 대행 버튼이 여기서 나왔습니다.
                   문의는 기능이 되어야 줄어듭니다.
                 </p>
               </Panel>
 
 
               <Panel className="min-w-0">
-                <PanelHead title="마케팅 운영 원칙" right={<span className="text-[12px] text-muted">심의 · 규정 · 유입 채널은 그로스 섹션</span>} />
+                <PanelHead title="마케팅 운영 원칙" right={<span className="text-[12px] text-muted">심의·규정·유입 채널은 그로스 섹션</span>} />
                 <p className="mt-3 rounded-xl border border-navy/[.08] bg-white/60 px-4 py-3 text-[13px] leading-[1.75] text-ink">
                   {MKT_RULES}
                 </p>
                 <p className="mt-3 text-[11px] leading-[1.7] text-muted">
-                  케어 서비스의 광고는 신뢰 자산입니다 — 과장 한 줄이 해자(동의 · 접근 공개)를 무너뜨립니다.
+                  케어 서비스의 광고는 신뢰 자산입니다. 과장 한 줄이 해자(동의·접근 공개)를 무너뜨립니다.
                   캠페인 효과는 조치 효과(Closed Loop)와 같은 방식으로 검증 후 표준화합니다.
                 </p>
               </Panel>
@@ -2384,7 +2377,7 @@ function AdminConsole() {
                   <Panel>
                     <PanelHead
                       title="명부 통합 검색"
-                      right={<span className="text-[12px] text-muted">4개 명부 동시 · 결과를 눌러 해당 명부로</span>}
+                      right={<span className="text-[12px] text-muted">4개 명부 동시, 결과를 눌러 해당 명부로</span>}
                     />
                     <div className="mt-3 flex items-center gap-2 rounded-[10px] border border-navy/15 bg-white/70 px-3 py-2">
                       <span className="text-muted">
@@ -2393,7 +2386,7 @@ function AdminConsole() {
                       <input
                         value={rosterQ}
                         onChange={(e) => setRosterQ(e.target.value)}
-                        placeholder="이름 · 동 · 지점 · 담당 · 병원 — 전 명부에서 찾기"
+                        placeholder="이름, 동, 지점, 담당, 병원, 전 명부에서 찾기"
                         className="min-w-0 flex-1 bg-transparent text-[13px] text-ink outline-none placeholder:text-muted/60"
                       />
                       {rosterQ && (
@@ -2425,12 +2418,12 @@ function AdminConsole() {
                           <p className="py-2 text-center text-[12px] text-muted">일치하는 항목이 없습니다.</p>
                         )}
                         {hits.length > 8 && (
-                          <p className="pt-0.5 text-[11px] text-muted">상위 8건만 표시 — 유형별 명부에서 좁혀 보세요.</p>
+                          <p className="pt-0.5 text-[11px] text-muted">상위 8건만 표시: 유형별 명부에서 좁혀 보세요.</p>
                         )}
                       </div>
                     )}
                     <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                      게이팅 원칙 — 명부에는 상세 주소 · 건강 상세가 없습니다 (동 단위 · 상태 라벨까지만).
+                      게이팅 원칙: 명부에는 상세 주소·건강 상세가 없습니다 (동 단위·상태 라벨까지만).
                       내보낸 파일의 관리 책임은 다운로드한 계정에 있으며, 다운로드 이력은 접근 기록으로 남습니다.
                     </p>
                   </Panel>
@@ -2439,8 +2432,8 @@ function AdminConsole() {
                     {[
                       // 관제 콘솔과 같은 출처 (2026-10-02 QA)
                       ["활성 어르신", String(TOTAL_ELDERS), `명부 표시 ${ROSTERS.elders.rows.length}건`],
-                      ["보호자", String(GUARDIAN_STATS.total), `명부 표시 ${ROSTERS.guardians.rows.length}건 · 주 ${GUARDIAN_STATS.primary} · 부 ${GUARDIAN_STATS.total - GUARDIAN_STATS.primary}`],
-                      ["컨시어지", String(STAFF_STATS.total), `명부 표시 ${ROSTERS.concierges.rows.length}건 · 수습 5`],
+                      ["보호자", String(GUARDIAN_STATS.total), `명부 표시 ${ROSTERS.guardians.rows.length}건, 주 ${GUARDIAN_STATS.primary}, 부 ${GUARDIAN_STATS.total - GUARDIAN_STATS.primary}`],
+                      ["컨시어지", String(STAFF_STATS.total), `명부 표시 ${ROSTERS.concierges.rows.length}건, 수습 5`],
                       ["제휴 병원", String(ROSTERS.hospitals.rows.length), "패스트트랙 3"],
                     ].map(([k, v, note]) => (
                       <Panel key={k} className="!p-4">
@@ -2456,7 +2449,7 @@ function AdminConsole() {
                     <Panel className="min-w-0">
                       <PanelHead
                         title="명부 품질 점검"
-                        right={<span className="text-[12px] text-muted">규칙 위반 · 누락 — 눌러서 해당 조건으로</span>}
+                        right={<span className="text-[12px] text-muted">규칙 위반, 누락: 눌러서 해당 조건으로</span>}
                       />
                       <div className="mt-3 space-y-1.5">
                         {ROSTER_CHECKS.map((c) => {
@@ -2491,7 +2484,7 @@ function AdminConsole() {
                     </Panel>
 
                     <Panel className="min-w-0">
-                      <PanelHead title="신규 등록 흐름" right={<span className="text-[12px] text-muted">등록일 기준 · 전 명부 통합</span>} />
+                      <PanelHead title="신규 등록 흐름" right={<span className="text-[12px] text-muted">등록일 기준, 전 명부 통합</span>} />
                       <div className="mt-3 grid grid-cols-3 gap-2">
                         {[
                           ["오늘", recentRegs(1).length],
@@ -2524,8 +2517,8 @@ function AdminConsole() {
                     {/* 접근 · 내보내기 기록 — 원칙을 문구가 아니라 기록으로 */}
                     <Panel className="min-w-0">
                       <PanelHead
-                        title="접근 · 내보내기 기록"
-                        right={<span className="text-[12px] text-muted">최근 5건 · 전체는 보안 · 데이터 섹션</span>}
+                        title="접근·내보내기 기록"
+                        right={<span className="text-[12px] text-muted">최근 5건, 전체는 보안, 데이터 섹션</span>}
                       />
                       <div className="mt-3 space-y-1.5">
                         {ROSTER_ACCESS.map((a) => {
@@ -2551,7 +2544,7 @@ function AdminConsole() {
                         })}
                       </div>
                       <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                        지점장은 자기 지점 행만 조회됩니다 (행 수준 접근 제어) — 타 지점 접근은 차단과 함께 기록됩니다.
+                        지점장은 자기 지점 행만 조회됩니다 (행 수준 접근 제어). 타 지점 접근은 차단과 함께 기록됩니다.
                       </p>
                     </Panel>
                   </div>
@@ -2575,26 +2568,26 @@ function AdminConsole() {
           {tab === "care" && (
             <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(360px, 100%), 1fr))" }}>
               <Panel className="min-w-0">
-                <PanelHead title="케어 성과 지표 (월)" right={<span className="text-[12px] text-muted">서비스의 결과 — 사람 지표의 합</span>} />
+                <PanelHead title="케어 성과 지표 (월)" right={<span className="text-[12px] text-muted">서비스의 결과: 사람 지표의 합</span>} />
                 <div className="mt-3 grid grid-cols-2 gap-2">
                   {CARE_OUTCOMES.map((c) => (
                     <StatTile key={c.k} k={c.k} v={c.v} color={c.color} note={c.target} />
                   ))}
                 </div>
                 <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                  동행 정시율 91%는 목표 미달 — 지연 원인 전수는 교통. 배차 여유 시간 정책을 계획 · 인력에서 조정 중.
+                  동행 정시율 91%는 목표 미달: 지연 원인 전수는 교통. 배차 여유 시간 정책을 계획·인력에서 조정 중.
                 </p>
               </Panel>
 
               <Panel className="min-w-0">
-                <PanelHead title="월간 안전 집계" right={<span className="text-[12px] text-muted">개별 사건 비노출 · 집계만</span>} />
+                <PanelHead title="월간 안전 집계" right={<span className="text-[12px] text-muted">개별 사건 비노출, 집계만</span>} />
                 <div className="mt-3 grid grid-cols-2 gap-2">
                   {SAFETY_MONTHLY.map((s) => (
                     <StatTile key={s.k} k={s.k} v={s.v} note={s.note} />
                   ))}
                 </div>
                 <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                  야간 공백 접수 3건 — 야간 출동 옵션 부착률(22%)을 높이는 것이 보증 범위(REQ-04)의 실질 보완책입니다.
+                  야간 공백 접수 3건: 야간 출동 옵션 부착률(22%)을 높이는 것이 보증 범위의 실질 보완책입니다.
                 </p>
               </Panel>
 
@@ -2616,12 +2609,12 @@ function AdminConsole() {
                   ))}
                 </div>
                 <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                  위험 분류는 환경 × 건강 이력 교차 — 단일 지표 판정 금지. 개별 명단은 관제 리스크 워치의 소관.
+                  위험 분류는 환경 × 건강 이력 교차, 단일 지표 판정 금지. 개별 명단은 관제 리스크 워치의 소관.
                 </p>
               </Panel>
 
               <Panel className="min-w-0">
-                <PanelHead title={<>SLA 집계<HelpTip term="SLA" /></>} right={<span className="text-[12px] text-muted">개별 사건 비노출 · 집계만</span>} />
+                <PanelHead title={<>SLA 집계<HelpTip term="SLA" /></>} right={<span className="text-[12px] text-muted">개별 사건 비노출, 집계만</span>} />
                 <div className="mt-3 space-y-3">
                   {ADMIN_SLA.map((s) => (
                     <div
@@ -2647,10 +2640,9 @@ function AdminConsole() {
           {tab === "pricing" && (
             <div className="space-y-4">
               <div>
-                <div className="text-[11px] font-bold tracking-[.14em] text-muted">경영 / 가격 · 상품</div>
-                <h2 className="mt-0.5 text-[17px] font-bold text-navy">가격 · 상품 설계</h2>
+                <h2 className="text-[17px] font-bold text-navy">가격·상품 설계</h2>
                 <p className="mt-1 text-[13px] leading-[1.7] text-muted">
-                  가격은 마케팅이 아니라 약속입니다 — 케어 원가를 감당하지 못하는 가격은 결국 사람을 갈아 넣게 됩니다.
+                  가격은 마케팅이 아니라 약속입니다. 케어 원가를 감당하지 못하는 가격은 결국 사람을 갈아 넣게 됩니다.
                 </p>
               </div>
               <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(180px, 100%), 1fr))" }}>
@@ -2667,7 +2659,7 @@ function AdminConsole() {
               <Panel className="flex min-w-0 flex-wrap items-center justify-between gap-3">
                 <div className="min-w-0">
                   <div className="text-[15px] font-bold text-navy">스토어 상품</div>
-                  <p className="mt-0.5 text-[12px] leading-[1.65] text-muted">상품명 · 설명 · 가격 · 판매 상태 · 사진을 쇼핑몰 관리에서 직접 고칩니다. 저장하면 고객 화면에 바로 반영됩니다.</p>
+                  <p className="mt-0.5 text-[12px] leading-[1.65] text-muted">상품명, 설명, 가격, 판매 상태, 사진을 쇼핑몰 관리에서 직접 고칩니다. 저장하면 고객 화면에 바로 반영됩니다.</p>
                 </div>
                 <Link href="/store-admin" className="btn-press rounded-[10px] bg-navy px-4 py-2.5 text-[13px] font-bold text-white">
                   쇼핑몰 관리 열기
@@ -2694,7 +2686,7 @@ function AdminConsole() {
               <Panel className="min-w-0">
                 <PanelHead
                   title={PRICING_UNIT.head}
-                  right={<span className="text-[12px] text-muted">가구 1곳 · 월 기준</span>}
+                  right={<span className="text-[12px] text-muted">가구 1곳, 월 기준</span>}
                 />
                 <div className="mt-3 space-y-1.5">
                   {PRICING_UNIT.rows.map((r) => (
@@ -2713,7 +2705,7 @@ function AdminConsole() {
                   생기므로 카탈로그와 단가 확정 여부만 싣고 실적은 연동 대기로 둔다. */}
               <Panel className="min-w-0">
                 <PanelHead
-                  title="해주세요 PLUS — 외주 연계 수익"
+                  title="해주세요 PLUS: 외주 연계 수익"
                   right={
                     <span className="font-num text-[12px] text-muted">
                       단가 확정 {SERVICE_PLUS.filter((x) => x.confirmed).length} / {SERVICE_PLUS.length}
@@ -2746,7 +2738,7 @@ function AdminConsole() {
                   ))}
                 </div>
                 <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                  건수 · 매출 · 업체별 정산은 실운영 데이터 연동 후 채웁니다 — 지금 추정치를
+                  건수·매출·업체별 정산은 실운영 데이터 연동 후 채웁니다. 지금 추정치를
                   넣으면 없는 실적이 지표가 됩니다. 렌탈은 제휴사 확정 전이라 단가가 비어 있습니다.
                 </p>
               </Panel>
@@ -2763,9 +2755,9 @@ function AdminConsole() {
                 <div className="mt-3 space-y-2">
                   {[
                     ["신규 가입률", "상담 → 가입 전환", "care_location_type 별"],
-                    ["리포트 열람률", "발송 대비 열람", "보호자 앱 · 알림톡"],
-                    ["보호자 만족도", "NPS · 후기", "동행 점수 · 코멘트"],
-                    ["옵션 전환율", "해주세요 · 스토어 부착", "가구당 추가 결제"],
+                    ["리포트 열람률", "발송 대비 열람", "보호자 앱, 알림톡"],
+                    ["보호자 만족도", "NPS·후기", "동행 점수, 코멘트"],
+                    ["옵션 전환율", "해주세요·스토어 부착", "가구당 추가 결제"],
                   ].map(([k, v, src]) => (
                     <div key={k} className="flex flex-wrap items-center gap-2 rounded-xl border border-navy/[.08] bg-white/60 px-3.5 py-2.5">
                       <span className="min-w-[104px] text-[13px] font-bold text-navy">{k}</span>
@@ -2778,27 +2770,27 @@ function AdminConsole() {
                   ))}
                 </div>
                 <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                  DB 는 care_location_type (HOME / HOSPITAL) 으로 구분합니다 — 온보딩에서 받고
+                  DB 는 care_location_type (HOME / HOSPITAL) 으로 구분합니다. 온보딩에서 받고
                   컨시어지 리포트 토글의 기본값이 됩니다.
                 </p>
               </Panel>
 
               <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(380px, 100%), 1fr))" }}>
                 <Panel className="min-w-0">
-                  <PanelHead title="옵션 카탈로그 · 부착률" right={<span className="text-[12px] text-muted">확장은 가구 수보다 부착률</span>} />
+                  <PanelHead title="옵션 카탈로그, 부착률" right={<span className="text-[12px] text-muted">확장은 가구 수보다 부착률</span>} />
                   <div className="mt-3 space-y-3">
                     {OPTIONS_CATALOG.map((o) => (
-                      <BarRow key={o.k} label={`${o.k} · ${o.price}`} value={`${o.attach}%`} w={o.attach * 2} color={o.attach >= 30 ? "#1E7A5A" : "#B08D57"} note={o.note} />
+                      <BarRow key={o.k} label={`${o.k}, ${o.price}`} value={`${o.attach}%`} w={o.attach * 2} color={o.attach >= 30 ? "#1E7A5A" : "#B08D57"} note={o.note} />
                     ))}
                   </div>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                    기본 구독이 구조적 역마진이라 옵션 부착률은 “확장의 지렛대”가 아니라 <b className="text-navy">손익분기의 조건</b>입니다 —
-                    다만 부착률을 컨시어지 평가에 넣지는 않습니다 (원칙 1).
+                    기본 구독이 구조적 역마진이라 옵션 부착률은 “확장의 지렛대”가 아니라 <b className="text-navy">손익분기의 조건</b>입니다.
+                    다만 부착률을 컨시어지 평가에 넣지는 않습니다.
                   </p>
                 </Panel>
 
                 <Panel className="min-w-0">
-                  <PanelHead title="가격 결정 · 확정 이력" right={<span className="text-[12px] text-muted">남은 것은 유통 경로 하나</span>} />
+                  <PanelHead title="가격 결정, 확정 이력" right={<span className="text-[12px] text-muted">남은 것은 유통 경로 하나</span>} />
                   <div className="mt-3 space-y-2">
                     {PRICING_DECISIONS.map((d) => (
                       <div key={d.k} className="rounded-xl border border-navy/[.06] bg-white/60 px-3.5 py-2.5">
@@ -2806,7 +2798,7 @@ function AdminConsole() {
                           <span className="text-[13px] font-bold text-navy">{d.k}</span>
                           <span className="ml-auto rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ color: TONE[d.tone].fg, background: TONE[d.tone].bg }}>{d.state}</span>
                         </div>
-                        <div className="mt-1 text-[12px] leading-[1.55] text-muted">배경 — {d.why}</div>
+                        <div className="mt-1 text-[12px] leading-[1.55] text-muted">배경: {d.why}</div>
                         <div className="mt-0.5 text-[12px] font-bold leading-[1.55] text-ink">{d.opt}</div>
                       </div>
                     ))}
@@ -2847,11 +2839,11 @@ function AdminConsole() {
 
               {/* ── 코호트 리텐션 ── */}
               <Panel>
-                <PanelHead title={<>코호트 리텐션<HelpTip term="코호트" /><HelpTip term="LTV" /></>} right={<span className="text-[12px] text-muted">LTV는 기여이익 기준 — 산식은 전략 · OKR의 지표 정의</span>} />
+                <PanelHead title={<>코호트 리텐션<HelpTip term="코호트" /><HelpTip term="LTV" /></>} right={<span className="text-[12px] text-muted">LTV는 기여이익 기준: 산식은 전략·OKR의 지표 정의</span>} />
                 <div className="mt-3 overflow-x-auto">
                   <table className="w-full min-w-[520px] text-left">
                     <thead>
-                      <tr className="whitespace-nowrap text-[11px] font-bold tracking-[.1em] text-muted">
+                      <tr className="whitespace-nowrap text-[11px] font-bold text-muted">
                         <th className="pb-2 pr-4 font-bold">가입 월</th>
                         <th className="pb-2 pr-4 font-bold">M1</th>
                         <th className="pb-2 pr-4 font-bold">M3</th>
@@ -2880,10 +2872,9 @@ function AdminConsole() {
           {tab === "partners" && (
             <div className="space-y-4">
               <div>
-                <div className="text-[11px] font-bold tracking-[.14em] text-muted">경영 / 제휴 · 공공</div>
-                <h2 className="mt-0.5 text-[17px] font-bold text-navy">파트너 · 제휴</h2>
+                <h2 className="text-[17px] font-bold text-navy">파트너·제휴</h2>
                 <p className="mt-1 text-[13px] leading-[1.7] text-muted">
-                  제휴는 매출 다각화이자 리스크 유입 경로입니다 — 제휴사 부실은 우리 고객의 피해가 됩니다.
+                  제휴는 매출 다각화이자 리스크 유입 경로입니다. 제휴사 부실은 우리 고객의 피해가 됩니다.
                 </p>
               </div>
               <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(180px, 100%), 1fr))" }}>
@@ -2897,7 +2888,7 @@ function AdminConsole() {
               </div>
 
               <Panel className="min-w-0">
-                <PanelHead title="제휴 포트폴리오" right={<span className="text-[12px] text-muted">유형 · 기여 매출 · 상태</span>} />
+                <PanelHead title="제휴 포트폴리오" right={<span className="text-[12px] text-muted">유형, 기여 매출, 상태</span>} />
                 <div className="mt-3 space-y-2">
                   {PARTNER_PORTFOLIO.map((pp) => (
                     <div key={pp.k} className="rounded-xl border border-navy/[.06] bg-white/60 px-3.5 py-2.5">
@@ -2915,7 +2906,7 @@ function AdminConsole() {
 
               <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(380px, 100%), 1fr))" }}>
                 <Panel className="min-w-0">
-                  <PanelHead title="B2G · 공공사업 파이프라인" right={<span className="text-[12px] text-muted">지자체 장기 계약 = 대기업 방어선</span>} />
+                  <PanelHead title="B2G, 공공사업 파이프라인" right={<span className="text-[12px] text-muted">지자체 장기 계약 = 대기업 방어선</span>} />
                   <div className="mt-3 space-y-2">
                     {B2G_PIPELINE.map((b) => (
                       <div key={b.k} className="flex flex-wrap items-center gap-2.5 rounded-xl border border-navy/[.06] bg-white/60 px-3.5 py-2.5">
@@ -2939,7 +2930,7 @@ function AdminConsole() {
                     ))}
                   </ol>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                    병원 연계(670만)는 계약 구조 전환 전까지 수취를 중단합니다 — 매출보다 형사 리스크가 큽니다 (C4).
+                    병원 연계(670만)는 계약 구조 전환 전까지 수취를 중단합니다. 매출보다 형사 리스크가 큽니다 (C4).
                   </p>
                 </Panel>
               </div>
@@ -2952,11 +2943,11 @@ function AdminConsole() {
               {/* ── 매출 정의 · 수익 배분 (2026-08-01 회의 확정) ── */}
               <Panel>
                 <PanelHead
-                  title="매출의 정의 · 수익 배분"
+                  title="매출의 정의, 수익 배분"
                   right={<span className="text-[12px] font-bold text-green">2026-08-01 방향성 회의 확정</span>}
                 />
                 <p className="mt-2 max-w-[92ch] text-[12px] leading-[1.75] text-muted">
-                  무엇을 매출로 볼지부터 못 박았습니다 — 나중에 서로 다른 숫자를 들고 오면 그때부터 오해가 시작되기 때문입니다.
+                  무엇을 매출로 볼지부터 못 박았습니다. 나중에 서로 다른 숫자를 들고 오면 그때부터 오해가 시작되기 때문입니다.
                   {" "}{REV_DEF.base}
                 </p>
                 <div className="mt-3 grid gap-2" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))" }}>
@@ -2996,11 +2987,11 @@ function AdminConsole() {
                       ))}
                     </div>
                     <p className="mt-2 text-[11px] leading-[1.7] text-muted">
-                      유보금 10%를 먼저 떼는 이유 — 회사에 남는 것이 있어야 다음 것을 만들 수 있기 때문입니다.
+                      유보금 10%를 먼저 떼는 이유: 회사에 남는 것이 있어야 다음 것을 만들 수 있기 때문입니다.
                     </p>
                   </div>
                   <div>
-                    <div className="text-[12px] font-bold text-navy">운영 · 거버넌스</div>
+                    <div className="text-[12px] font-bold text-navy">운영·거버넌스</div>
                     <div className="mt-1.5 space-y-1.5">
                       {GOVERNANCE.map((g) => (
                         <div key={g.k} className="rounded-xl border border-navy/[.06] bg-white/60 px-3.5 py-2">
@@ -3024,7 +3015,7 @@ function AdminConsole() {
               </div>
 
               <Panel className="min-w-0">
-                <PanelHead title="손익계산 — 계획 대비 실적 (월)" right={<span className="text-[12px] text-muted">차이가 큰 항목이 다음 달 안건</span>} />
+                <PanelHead title="손익계산: 계획 대비 실적 (월)" right={<span className="text-[12px] text-muted">차이가 큰 항목이 다음 달 안건</span>} />
                 <div className="mt-3 overflow-x-auto">
                   <table className="w-full min-w-[720px] text-left text-[12px]">
                     <thead>
@@ -3069,7 +3060,7 @@ function AdminConsole() {
                 </Panel>
 
                 <Panel className="min-w-0">
-                  <PanelHead title="시나리오 — 12개월 후" right={<span className="text-[12px] text-muted">확장 속도는 채용이 정한다</span>} />
+                  <PanelHead title="시나리오: 12개월 후" right={<span className="text-[12px] text-muted">확장 속도는 채용이 정한다</span>} />
                   <div className="mt-3 space-y-2">
                     {SCENARIOS.map((sc) => (
                       <div key={sc.k} className="rounded-xl border border-navy/[.06] bg-white/60 px-3.5 py-2.5">
@@ -3087,7 +3078,7 @@ function AdminConsole() {
                     ))}
                   </div>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                    비관 시나리오의 원인은 시장이 아니라 채용입니다 — 인력 수급이 성장 상한이라는 구조가 여기서도 확인됩니다.
+                    비관 시나리오의 원인은 시장이 아니라 채용입니다. 인력 수급이 성장 상한이라는 구조가 여기서도 확인됩니다.
                   </p>
                 </Panel>
               </div>
@@ -3098,10 +3089,9 @@ function AdminConsole() {
           {tab === "product" && (
             <div className="space-y-4">
               <div>
-                <div className="text-[11px] font-bold tracking-[.14em] text-muted">경영 / 제품 · 기술</div>
-                <h2 className="mt-0.5 text-[17px] font-bold text-navy">제품 · 로드맵</h2>
+                <h2 className="text-[17px] font-bold text-navy">제품·로드맵</h2>
                 <p className="mt-1 text-[13px] leading-[1.7] text-muted">
-                  운영 원칙이 곧 제품 스펙입니다 — 방침이 바뀌면 릴리스가 따라갑니다(반대 방향은 없습니다).
+                  운영 원칙이 곧 제품 스펙입니다. 방침이 바뀌면 릴리스가 따라갑니다(반대 방향은 없습니다).
                 </p>
               </div>
               <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(180px, 100%), 1fr))" }}>
@@ -3117,11 +3107,11 @@ function AdminConsole() {
               {/* ── 동행 기록 기기 — 바디캠 · 글래스 비교와 비용 ── */}
               <Panel>
                 <PanelHead
-                  title="동행 기록 기기 — 도입 검토"
+                  title="동행 기록 기기: 도입 검토"
                   right={<span className="text-[12px] text-muted">비용의 90%는 클라우드가 아니라 하드웨어다</span>}
                 />
                 <p className="mt-2 max-w-[92ch] text-[13px] leading-[1.75] text-muted">
-                  계산해 보면 <b className="text-navy">바디캠이 초기 33% · 월 27% 싸면서 성능도 앞섭니다</b> —
+                  계산해 보면 <b className="text-navy">바디캠이 초기 33%, 월 27% 싸면서 성능도 앞섭니다</b>:
                   배터리 8~12시간, 사전 녹화 버퍼 30초, IP67. 글래스가 이기는 건 시선 일치와 원격 지원 둘뿐이라,
                   <b className="text-navy"> 바디캠으로 깔고 원격 지원이 필요한 곳에만 글래스를 얹는 것</b>이 무리 없는 안입니다.
                 </p>
@@ -3170,11 +3160,11 @@ function AdminConsole() {
                   ))}
                 </div>
                 <p className="mt-2 text-[11px] leading-[1.7] text-muted">
-                  C안(컨슈머 글래스)은 가장 트렌디하지만 <b className="text-navy">영상이 제조사 클라우드를 경유</b>합니다 —
+                  C안(컨슈머 글래스)은 가장 트렌디하지만 <b className="text-navy">영상이 제조사 클라우드를 경유</b>합니다.
                   민감정보 처리위탁 요건을 못 맞춰 케어 기록으로는 쓸 수 없습니다. 취향이 아니라 규정 문제입니다.
                 </p>
 
-                <div className="mt-4 text-[12px] font-bold text-navy">바디캠 vs 글래스 — 항목별로 누가 이기나</div>
+                <div className="mt-4 text-[12px] font-bold text-navy">바디캠 vs 글래스: 항목별로 누가 이기나</div>
                 <div className="mt-1.5 grid gap-1.5" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))" }}>
                   {REC_COMPARE.map((c) => (
                     <div key={c.k} className="flex items-center gap-2 rounded-xl border border-navy/[.06] bg-white/60 px-3 py-2">
@@ -3195,10 +3185,10 @@ function AdminConsole() {
                   ))}
                 </div>
                 <p className="mt-1.5 text-[11px] text-muted">
-                  왼쪽 = 바디캠 · 오른쪽 = 글래스 · 색이 칠해진 쪽이 우세. <b className="text-navy">8개 중 5개를 바디캠이 가져갑니다.</b>
+                  왼쪽 = 바디캠, 오른쪽 = 글래스, 색이 칠해진 쪽이 우세. <b className="text-navy">8개 중 5개를 바디캠이 가져갑니다.</b>
                 </p>
 
-                <div className="mt-4 text-[12px] font-bold text-navy">규모별 총비용 — 두 안 나란히 (구간 녹화 8분 · 30일 보관 공통)</div>
+                <div className="mt-4 text-[12px] font-bold text-navy">규모별 총비용: 두 안 나란히 (구간 녹화 8분, 30일 보관 공통)</div>
                 <div className="mt-1.5 grid gap-2" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))" }}>
                   {REC_SCALE.map((sc) => (
                     <div key={sc.n} className="rounded-xl border border-navy/[.08] bg-white/60 px-3.5 py-3">
@@ -3240,12 +3230,12 @@ function AdminConsole() {
                   ))}
                 </div>
                 <p className="mt-2 text-[11px] leading-[1.7] text-muted">
-                  대수가 다른 이유 — 글래스는 배터리 2시간이라 <b className="text-navy">동행 회 단위</b>로 돌려 쓰고,
+                  대수가 다른 이유: 글래스는 배터리 2시간이라 <b className="text-navy">동행 회 단위</b>로 돌려 쓰고,
                   바디캠은 8시간 이상이라 <b className="text-navy">하루 단위</b>로 불출합니다. 바디캠이 대수는 더 필요하지만
-                  단가가 절반 이하라 총액은 낮고, 불출 · 반납이 하루 한 번이라 운영도 단순합니다.
+                  단가가 절반 이하라 총액은 낮고, 불출·반납이 하루 한 번이라 운영도 단순합니다.
                 </p>
 
-                <div className="mt-4 text-[12px] font-bold text-navy">단계 전략 — 무리 없이</div>
+                <div className="mt-4 text-[12px] font-bold text-navy">단계 전략: 무리 없이</div>
                 <div className="mt-1.5 grid gap-2" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))" }}>
                   {REC_HYBRID.map((h) => (
                     <div
@@ -3263,7 +3253,7 @@ function AdminConsole() {
                   ))}
                 </div>
 
-                <div className="mt-4 text-[12px] font-bold text-navy">녹화 방식이 비용을 결정한다 — 화질 × 길이 × 보관기간은 곱해진다</div>
+                <div className="mt-4 text-[12px] font-bold text-navy">녹화 방식이 비용을 결정한다. 화질 × 길이 × 보관기간은 곱해진다</div>
                 <div className="mt-1.5 overflow-x-auto">
                   <table className="w-full min-w-[620px] text-left text-[12px]">
                     <thead>
@@ -3294,7 +3284,7 @@ function AdminConsole() {
                 </div>
 
                 <p className="mt-2 text-[11px] leading-[1.7] text-muted">
-                  초기 투자가 부담이면 <b className="text-navy">리스(대당 월 1.5만 수준)</b>가 현금 0으로 같은 월비용을 만듭니다 —
+                  초기 투자가 부담이면 <b className="text-navy">리스(대당 월 1.5만 수준)</b>가 현금 0으로 같은 월비용을 만듭니다.
                   파일럿 단계에서는 리스가 맞습니다. 그리고 서버에서 재인코딩하면 10,000가구 기준 월 340만이 더 붙으니,
                   <b className="text-navy"> 기기에서 H.265로 바로 올리는 것</b>이 설계 전제입니다.
                 </p>
@@ -3302,7 +3292,7 @@ function AdminConsole() {
 
               <div className="grid items-start gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(360px, 100%), 1fr))" }}>
                 <Panel className="min-w-0">
-                  <PanelHead title="보관 · 파기" right={<span className="text-[12px] text-muted">우리는 의료기관이 아니다 — 10년 보존 대상 아님</span>} />
+                  <PanelHead title="보관·파기" right={<span className="text-[12px] text-muted">우리는 의료기관이 아니다. 10년 보존 대상 아님</span>} />
                   <div className="mt-3 space-y-2">
                     {GLASS_RETENTION.map((r) => (
                       <div key={r.k} className="rounded-xl border border-navy/[.06] bg-white/60 px-3.5 py-2.5">
@@ -3318,12 +3308,12 @@ function AdminConsole() {
                     ))}
                   </div>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                    30일을 1년으로 늘리면 스토리지가 12배입니다 — 보관기한은 정책이 아니라 원가입니다.
+                    30일을 1년으로 늘리면 스토리지가 12배입니다. 보관기한은 정책이 아니라 원가입니다.
                   </p>
                 </Panel>
 
                 <Panel className="min-w-0">
-                  <PanelHead title="옮겨서 보관해도 되는가" right={<span className="text-[12px] text-muted">위탁 · 국외이전 · 사내 보관</span>} />
+                  <PanelHead title="옮겨서 보관해도 되는가" right={<span className="text-[12px] text-muted">위탁·국외이전·사내 보관</span>} />
                   <div className="mt-3 space-y-2">
                     {GLASS_TRANSFER.map((t) => (
                       <div key={t.q} className="rounded-xl border border-navy/[.06] bg-white/60 px-3.5 py-2.5">
@@ -3368,14 +3358,14 @@ function AdminConsole() {
                     ))}
                   </div>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                    기본은 바디캠입니다. 위 세 가지를 실제로 쓸 계획이 없다면 글래스는 얹지 마세요 —
+                    기본은 바디캠입니다. 위 세 가지를 실제로 쓸 계획이 없다면 글래스는 얹지 마세요.
                     2단계는 수습 교육에 원격 지원 수요가 확인된 뒤에 판단합니다.
                   </p>
                 </Panel>
               </div>
 
               <Panel className="min-w-0">
-                <PanelHead title="도입 단계 · 회귀 기준" right={<span className="text-[12px] text-muted">바디캠 기준 · 중단 기준을 먼저 정하고 시작한다</span>} />
+                <PanelHead title="도입 단계, 회귀 기준" right={<span className="text-[12px] text-muted">바디캠 기준·중단 기준을 먼저 정하고 시작한다</span>} />
                 <div className="mt-3 grid gap-2" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))" }}>
                   {REC_PHASES.map((x) => (
                     <div key={x.d} className="rounded-xl border border-navy/[.06] bg-white/60 px-3.5 py-2.5">
@@ -3389,7 +3379,7 @@ function AdminConsole() {
                   ))}
                 </div>
                 <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                  2단계(병원 MOU 촬영 조항)가 실제 게이트입니다 — 기기를 먼저 사도 조항이 없으면 진료실에서 못 씁니다.
+                  2단계(병원 MOU 촬영 조항)가 실제 게이트입니다. 기기를 먼저 사도 조항이 없으면 진료실에서 못 씁니다.
                   제휴 6곳 재협상 안건에 지금 올리세요.
                 </p>
               </Panel>
@@ -3398,10 +3388,10 @@ function AdminConsole() {
               <Panel>
                 <PanelHead
                   title="AI 진화 단계"
-                  right={<span className="text-[12px] text-muted">지금 {AI_STAGE_NOW} · 다음 단계는 데이터가 열어 준다</span>}
+                  right={<span className="text-[12px] text-muted">지금 {AI_STAGE_NOW}, 다음 단계는 데이터가 열어 준다</span>}
                 />
                 <p className="mt-2 max-w-[92ch] text-[13px] leading-[1.75] text-muted">
-                  성능은 <b className="text-navy">모델 × 기록</b>입니다 — 둘 중 하나를 고르는 문제가 아닙니다.
+                  성능은 <b className="text-navy">모델 × 기록</b>입니다. 둘 중 하나를 고르는 문제가 아닙니다.
                   좋은 모델이 나오면 당연히 바꿔서 더 좋아지고, 그 위에 우리 기록이 곱해집니다.
                   다만 모델 상승분은 경쟁사도 같은 날 같이 받고, <b className="text-navy">기록 상승분은 우리만 받습니다</b>.
                   아래 단계는 그 기록 축의 진도이며, 단계마다 무엇이 얼마나 쌓여야 열리는지를 숨기지 않고 적습니다.
@@ -3438,9 +3428,9 @@ function AdminConsole() {
                         </div>
                         <p className="mt-2 text-[11px] leading-[1.6] text-ink">{st.what}</p>
                         <p className="mt-1.5 border-t border-navy/[.06] pt-1.5 text-[11px] leading-[1.6] text-muted">
-                          해금 조건 — {st.gate}
+                          해금 조건: {st.gate}
                         </p>
-                        <div className="mt-1 font-num text-[11px] font-bold text-muted">{st.state} · {st.when}</div>
+                        <div className="mt-1 font-num text-[11px] font-bold text-muted">{st.state}, {st.when}</div>
                       </div>
                     );
                   })}
@@ -3450,7 +3440,7 @@ function AdminConsole() {
               {/* ── 두 축 — 모델과 기록은 곱셈이다 ── */}
               <Panel>
                 <PanelHead
-                  title="성능의 두 축 — 모델 × 기록"
+                  title="성능의 두 축: 모델 × 기록"
                   right={<span className="text-[12px] text-muted">둘 다 필요하고, 둘의 성격이 다르다</span>}
                 />
                 <div className="mt-3 grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))" }}>
@@ -3471,10 +3461,7 @@ function AdminConsole() {
                       </div>
                       <ul className="mt-2 space-y-1">
                         {ax.gets.map((g) => (
-                          <li key={g} className="flex gap-1.5 text-[12px] leading-[1.6] text-ink">
-                            <span className="shrink-0" style={{ color: TONE[ax.tone].fg }}>·</span>
-                            <span>{g}</span>
-                          </li>
+                          <li key={g} className="ml-4 list-disc text-[12px] leading-[1.6] text-ink">{g}</li>
                         ))}
                       </ul>
                       <p className="mt-2 border-t border-navy/[.08] pt-2 text-[11px] leading-[1.7] text-muted">{ax.note}</p>
@@ -3493,15 +3480,15 @@ function AdminConsole() {
                     {AI_MULTIPLY.map((m) => (
                       <div key={m.k} className="rounded-xl border border-navy/[.06] bg-white/60 px-3.5 py-2.5">
                         <div className="text-[12px] font-bold text-navy">{m.k}</div>
-                        <div className="mt-1 text-[11px] leading-[1.6] text-muted">이전 — {m.was}</div>
-                        <div className="mt-0.5 text-[11px] font-bold leading-[1.6] text-green">지금 — {m.now}</div>
+                        <div className="mt-1 text-[11px] leading-[1.6] text-muted">이전: {m.was}</div>
+                        <div className="mt-0.5 text-[11px] font-bold leading-[1.6] text-green">지금: {m.now}</div>
                         <div className="mt-1.5 border-t border-navy/[.06] pt-1.5 text-[11px] leading-[1.6] text-ink">{m.why}</div>
                       </div>
                     ))}
                   </div>
                   <p className="mt-2.5 text-[11px] leading-[1.7] text-muted">
-                    그래서 <b className="text-navy">지금 처리하지 못하는 기록도 원문으로 남깁니다</b> — 요약만 남기면
-                    모델이 좋아졌을 때 되살릴 것이 없습니다 (보존 기간 · 동의 범위 내).
+                    그래서 <b className="text-navy">지금 처리하지 못하는 기록도 원문으로 남깁니다</b>: 요약만 남기면
+                    모델이 좋아졌을 때 되살릴 것이 없습니다 (보존 기간·동의 범위 내).
                   </p>
                 </div>
               </Panel>
@@ -3509,7 +3496,7 @@ function AdminConsole() {
               <Panel className="min-w-0">
                 <PanelHead
                   title="모델 교체 정책"
-                  right={<span className="text-[12px] text-muted">좋은 모델이 나오면 바꾼다 · 검증 없이는 바꾸지 않는다</span>}
+                  right={<span className="text-[12px] text-muted">좋은 모델이 나오면 바꾼다, 검증 없이는 바꾸지 않는다</span>}
                 />
                 <div className="mt-3 grid gap-2" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))" }}>
                   {AI_MODEL_POLICY.map((r, i) => (
@@ -3547,7 +3534,7 @@ function AdminConsole() {
                     ))}
                   </div>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                    붉은 두 줄(해지 사유 · 사고 라벨)이 지금 E3를 막고 있습니다 — 데이터가 없어서가 아니라
+                    붉은 두 줄(해지 사유, 사고 라벨)이 지금 E3를 막고 있습니다. 데이터가 없어서가 아니라
                     <b className="text-navy"> 라벨을 안 남겨서</b>입니다. 입력 시점을 고치는 것이 모델을 바꾸는 것보다 빠릅니다.
                   </p>
                 </Panel>
@@ -3576,7 +3563,7 @@ function AdminConsole() {
                     ))}
                   </div>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                    이 구간은 <b className="text-navy">모델을 고정한 채</b> 측정했습니다 — 그래서 이 상승은 온전히 기록의 몫입니다.
+                    이 구간은 <b className="text-navy">모델을 고정한 채</b> 측정했습니다. 그래서 이 상승은 온전히 기록의 몫입니다.
                     모델 세대가 오르면 이 위에 더 얹힙니다 (다만 그 몫은 경쟁사도 같이 받습니다).
                   </p>
                 </Panel>
@@ -3584,8 +3571,8 @@ function AdminConsole() {
 
               <Panel className="min-w-0">
                 <PanelHead
-                  title="잠긴 기능 · 해금 조건"
-                  right={<span className="text-[12px] text-muted">무엇이 쌓이면 켜지는지 · 눌러서 해당 섹션으로</span>}
+                  title="잠긴 기능, 해금 조건"
+                  right={<span className="text-[12px] text-muted">무엇이 쌓이면 켜지는지, 눌러서 해당 섹션으로</span>}
                 />
                 <div className="mt-3 grid gap-2" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))" }}>
                   {AI_LOCKED.map((f) => {
@@ -3665,12 +3652,12 @@ function AdminConsole() {
                     ))}
                   </div>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                    결제·정산 자동화(38%)가 가장 낮습니다 — 24시간 정산 약속을 사람 손으로 지키고 있다는 뜻이라 v1.2 최우선입니다.
+                    결제·정산 자동화(38%)가 가장 낮습니다. 24시간 정산 약속을 사람 손으로 지키고 있다는 뜻이라 v1.2 최우선입니다.
                   </p>
                 </Panel>
 
                 <Panel className="min-w-0">
-                  <PanelHead title="기술 부채 · 해소 계획" right={<span className="text-[12px] font-bold text-danger">실서버 전환 전 해소</span>} />
+                  <PanelHead title="기술 부채, 해소 계획" right={<span className="text-[12px] font-bold text-danger">실서버 전환 전 해소</span>} />
                   <div className="mt-3 space-y-2">
                     {TECH_DEBT.map((t2) => (
                       <div key={t2.k} className="rounded-xl border border-navy/[.06] bg-white/60 px-3.5 py-2.5">
@@ -3680,8 +3667,8 @@ function AdminConsole() {
                             {t2.tone === "bad" ? "높음" : t2.tone === "warn" ? "중간" : "낮음"}
                           </span>
                         </div>
-                        <div className="mt-1 text-[12px] leading-[1.55] text-muted">리스크 — {t2.risk}</div>
-                        <div className="mt-0.5 text-[12px] font-bold leading-[1.55] text-ink">계획 — {t2.plan}</div>
+                        <div className="mt-1 text-[12px] leading-[1.55] text-muted">리스크: {t2.risk}</div>
+                        <div className="mt-0.5 text-[12px] font-bold leading-[1.55] text-ink">계획: {t2.plan}</div>
                       </div>
                     ))}
                   </div>
@@ -3694,10 +3681,9 @@ function AdminConsole() {
           {tab === "cash" && (
             <div className="space-y-4">
               <div>
-                <div className="text-[11px] font-bold tracking-[.14em] text-muted">경영 / 자금 · 지출 · 정산</div>
-                <h2 className="mt-0.5 text-[17px] font-bold text-navy">자금 흐름 관리</h2>
+                <h2 className="text-[17px] font-bold text-navy">자금 흐름 관리</h2>
                 <p className="mt-1 text-[13px] leading-[1.7] text-muted">
-                  사람 평가에는 판매액을 쓰지 않지만, 회사의 돈은 끝까지 추적합니다 — 고객 결제부터 현장 지급까지.
+                  사람 평가에는 판매액을 쓰지 않지만, 회사의 돈은 끝까지 추적합니다. 고객 결제부터 현장 지급까지.
                 </p>
               </div>
               <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(170px, 100%), 1fr))" }}>
@@ -3735,7 +3721,7 @@ function AdminConsole() {
               <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(380px, 100%), 1fr))" }}>
                 {/* 유입 */}
                 <Panel className="min-w-0">
-                  <PanelHead title="유입 — 수익원별 (월)" right={<span className="text-[12px] font-bold text-green">1.42억</span>} />
+                  <PanelHead title="유입: 수익원별 (월)" right={<span className="text-[12px] font-bold text-green">1.42억</span>} />
                   <div className="mt-3 space-y-3">
                     {CASH_IN.map((c) => (
                       <BarRow
@@ -3749,13 +3735,13 @@ function AdminConsole() {
                     ))}
                   </div>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                    병원 연계(05)는 계약 구조 전환 전까지 수취를 중단합니다 — 리스크 C4 최우선 시정 항목.
+                    병원 연계는 계약 구조 전환 전까지 수취를 중단합니다. 가장 먼저 고칠 항목입니다.
                   </p>
                 </Panel>
 
                 {/* 유출 */}
                 <Panel className="min-w-0">
-                  <PanelHead title="유출 — 비용 구성 (월)" right={<span className="text-[12px] font-bold text-danger">1.19억</span>} />
+                  <PanelHead title="유출: 비용 구성 (월)" right={<span className="text-[12px] font-bold text-danger">1.19억</span>} />
                   <div className="mt-3 space-y-3">
                     {CASH_OUT.map((c) => (
                       <BarRow
@@ -3769,7 +3755,7 @@ function AdminConsole() {
                     ))}
                   </div>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                    유출의 68%가 사람에게 갑니다(정산 + 지분) — 이 비중을 낮추는 방향의 원가 절감은 하지 않습니다.
+                    유출의 68%가 사람에게 갑니다(정산 + 지분). 이 비중을 낮추는 방향의 원가 절감은 하지 않습니다.
                   </p>
                 </Panel>
               </div>
@@ -3777,7 +3763,7 @@ function AdminConsole() {
               {/* 법인카드 · 지출 관리 */}
               <Panel className="min-w-0">
                 <PanelHead
-                  title="법인카드 · 지출 관리"
+                  title="법인카드·지출 관리"
                   right={<span className="text-[12px] font-bold text-danger">확인 필요 {CARD_ALERTS.filter((a) => a.level === "확인 필요").length}건</span>}
                 />
                 <div className="mt-3 space-y-2">
@@ -3842,7 +3828,7 @@ function AdminConsole() {
                   </table>
                 </div>
                 <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                  복지 · EAP 카드는 총액만 회계 처리하고 개인 이용 내역은 식별하지 않습니다 — 상담 비밀 보장 원칙의 회계 버전입니다.
+                  복지·EAP 카드는 총액만 회계 처리하고 개인 이용 내역은 식별하지 않습니다. 상담 비밀 보장 원칙의 회계 버전입니다.
                 </p>
               </Panel>
 
@@ -3863,13 +3849,13 @@ function AdminConsole() {
                     ))}
                   </ol>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                    정산 지연 0건 — 24시간 정산은 채용 퍼널 문의 1위 항목이자 리텐션 장치입니다.
+                    정산 지연 0건: 24시간 정산은 채용 퍼널 문의 1위 항목이자 리텐션 장치입니다.
                   </p>
                 </Panel>
 
                 {/* 미수 · 회수 */}
                 <Panel className="min-w-0">
-                  <PanelHead title="미수 · 회수 관리" right={<span className="text-[12px] font-bold text-amber">870만</span>} />
+                  <PanelHead title="미수·회수 관리" right={<span className="text-[12px] font-bold text-amber">870만</span>} />
                   <div className="mt-3 space-y-2">
                     {AR_ITEMS.map((a) => (
                       <div key={a.k} className="rounded-xl border border-navy/[.06] bg-white/60 px-3.5 py-2.5">
@@ -3883,7 +3869,7 @@ function AdminConsole() {
                     ))}
                   </div>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                    결제 실패 6가구는 CRM 퍼널의 결제 정체 구간과 같은 건입니다 — 돈 문제는 이탈 신호로도 같이 봅니다.
+                    결제 실패 6가구는 CRM 퍼널의 결제 정체 구간과 같은 건입니다. 돈 문제는 이탈 신호로도 같이 봅니다.
                   </p>
                 </Panel>
               </div>
@@ -3894,10 +3880,9 @@ function AdminConsole() {
           {tab === "ir" && (
             <div className="space-y-4">
               <div>
-                <div className="text-[11px] font-bold tracking-[.14em] text-muted">경영 / 투자 · IR</div>
-                <h2 className="mt-0.5 text-[17px] font-bold text-navy">투자 · IR</h2>
+                <h2 className="text-[17px] font-bold text-navy">투자·IR</h2>
                 <p className="mt-1 text-[13px] leading-[1.7] text-muted">
-                  투자자에게 보여줄 숫자를 따로 만들지 않습니다 — 운영에서 쓰는 지표를 그대로 씁니다.
+                  투자자에게 보여줄 숫자를 따로 만들지 않습니다. 운영에서 쓰는 지표를 그대로 씁니다.
                 </p>
               </div>
               <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(170px, 100%), 1fr))" }}>
@@ -3912,19 +3897,19 @@ function AdminConsole() {
 
               <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(380px, 100%), 1fr))" }}>
                 <Panel className="min-w-0">
-                  <PanelHead title="캡테이블" right={<span className="text-[12px] text-muted">베스팅 2년 · 1년 클리프 적용</span>} />
+                  <PanelHead title="캡테이블" right={<span className="text-[12px] text-muted">베스팅 2년, 1년 클리프 적용</span>} />
                   <div className="mt-3 space-y-3">
                     {CAP_TABLE.map((c) => (
                       <BarRow key={c.k} label={c.k} value={`${c.pct}%`} w={c.pct} color={c.tone === "warn" ? "#8A5D12" : "#B08D57"} note={c.note} />
                     ))}
                   </div>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                    임직원 풀 12%는 시니어 컨시어지까지 포함하는 설계입니다 — 현장이 지분을 갖는 구조가 이 사업의 리텐션 장치입니다.
+                    임직원 풀 12%는 시니어 컨시어지까지 포함하는 설계입니다. 현장이 지분을 갖는 구조가 이 사업의 리텐션 장치입니다.
                   </p>
                 </Panel>
 
                 <Panel className="min-w-0">
-                  <PanelHead title="라운드 히스토리 · 계획" right={<span className="text-[12px] text-muted">Pre-A 준비 중</span>} />
+                  <PanelHead title="라운드 히스토리, 계획" right={<span className="text-[12px] text-muted">Pre-A 준비 중</span>} />
                   <div className="mt-3 space-y-2">
                     {ROUNDS.map((r) => (
                       <div key={r.k} className="rounded-xl border border-navy/[.06] bg-white/60 px-3.5 py-2.5">
@@ -3934,17 +3919,17 @@ function AdminConsole() {
                           <span className="ml-auto font-num text-[14px] font-bold text-navy">{r.amount}</span>
                           <span className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ color: TONE[r.tone].fg, background: TONE[r.tone].bg }}>{r.state}</span>
                         </div>
-                        <div className="mt-1 text-[12px] leading-[1.55] text-muted">용도 — {r.use}</div>
+                        <div className="mt-1 text-[12px] leading-[1.55] text-muted">용도: {r.use}</div>
                       </div>
                     ))}
                   </div>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                    Pre-A 전에 CRITICAL 리스크 4건이 정리되어야 합니다 — 실사에서 가장 먼저 열리는 항목입니다.
+                    Pre-A 전에 CRITICAL 리스크 4건이 정리되어야 합니다. 실사에서 가장 먼저 열리는 항목입니다.
                   </p>
                 </Panel>
 
                 <Panel className="min-w-0">
-                  <PanelHead title="데이터룸 준비 상태" right={<span className="text-[12px] font-bold text-danger">미비 1 · 진행 2</span>} />
+                  <PanelHead title="데이터룸 준비 상태" right={<span className="text-[12px] font-bold text-danger">미비 1, 진행 2</span>} />
                   <div className="mt-3 space-y-1.5">
                     {DATAROOM.map((d) => (
                       <div key={d.k} className="flex items-center gap-2.5 rounded-xl border border-navy/[.06] bg-white/60 px-3.5 py-2">
@@ -3966,7 +3951,7 @@ function AdminConsole() {
                     ))}
                   </ol>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                    나쁜 소식을 먼저, 같은 크기로 씁니다 — 침해 대응 원칙(숨기지 않는다)을 투자자 커뮤니케이션에도 적용합니다.
+                    나쁜 소식을 먼저, 같은 크기로 씁니다. 침해 대응 원칙(숨기지 않는다)을 투자자 커뮤니케이션에도 적용합니다.
                   </p>
                 </Panel>
               </div>
@@ -3993,7 +3978,7 @@ function AdminConsole() {
 
               {/* 의료법 조항별 준수 */}
               <Panel className="min-w-0">
-                <PanelHead title="의료법 준수 재점검 — 조항별" right={<span className="text-[12px] font-bold text-danger">위반 소지 1건 · 조건부 3건</span>} />
+                <PanelHead title="의료법 준수 재점검: 조항별" right={<span className="text-[12px] font-bold text-danger">위반 소지 1건, 조건부 3건</span>} />
                 <p className="mt-2 text-[12px] leading-[1.7] text-muted">비의료인이 운영하는 플랫폼은 이 8개 조항 위에서만 존재할 수 있습니다.</p>
                 <div className="mt-3 overflow-x-auto">
                   <table className="w-full min-w-[860px] text-left text-[12px]">
@@ -4043,7 +4028,7 @@ function AdminConsole() {
 
               {/* 현장 행위 경계선 */}
               <Panel className="min-w-0">
-                <PanelHead title="현장 행위 경계선 — 컨시어지" right={<span className="text-[12px] text-muted">위반은 본사가 아니라 현장에서 발생합니다</span>} />
+                <PanelHead title="현장 행위 경계선: 컨시어지" right={<span className="text-[12px] text-muted">위반은 본사가 아니라 현장에서 발생합니다</span>} />
                 <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
                   <div className="rounded-xl border border-green/25 bg-green/[.05] p-3.5">
                     <div className="text-[12px] font-bold text-green">할 수 있다</div>
@@ -4073,11 +4058,11 @@ function AdminConsole() {
 
               {/* 리스크 매트릭스 + 레지스터 */}
               <Panel className="min-w-0">
-                <PanelHead title="리스크 레지스터 · 23건" right={<span className="text-[12px] text-muted">발생 가능성 × 영향 · 등급 · 완화 조치 · 담당</span>} />
+                <PanelHead title="리스크 레지스터, 23건" right={<span className="text-[12px] text-muted">발생 가능성 × 영향, 등급, 완화 조치, 담당</span>} />
                 {/* 매트릭스 — 3×3 그리드 배치 */}
                 <div className="mt-3 grid grid-cols-[24px_1fr] gap-1">
                   <div className="flex items-center justify-center">
-                    <span className="rotate-180 text-[10px] font-bold tracking-[.1em] text-muted" style={{ writingMode: "vertical-rl" }}>↑ 영향 큼</span>
+                    <span className="rotate-180 text-[10px] font-bold text-muted" style={{ writingMode: "vertical-rl" }}>↑ 영향 큼</span>
                   </div>
                   <div className="grid grid-cols-3 gap-1">
                     {[3, 2, 1].map((impactBand) =>
@@ -4105,7 +4090,7 @@ function AdminConsole() {
                       })
                     )}
                     <div className="col-span-3 flex justify-between px-1 text-[10px] font-bold text-muted">
-                      <span>낮음</span><span>중간</span><span>높음 · 발생 가능성 →</span>
+                      <span>낮음</span><span>중간</span><span>높음, 발생 가능성</span>
                     </div>
                   </div>
                 </div>
@@ -4145,14 +4130,14 @@ function AdminConsole() {
                   </table>
                 </div>
                 <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] font-bold leading-[1.7] text-danger">
-                  CRITICAL 항목이 '완화됨'이 되기 전에는 해당 사업 영역의 착수 승인을 내리지 않습니다 — 인바운드 유치업 등록이 대표 사례입니다.
+                  CRITICAL 항목이 '완화됨'이 되기 전에는 해당 사업 영역의 착수 승인을 내리지 않습니다. 인바운드 유치업 등록이 대표 사례입니다.
                 </p>
               </Panel>
 
               <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(360px, 100%), 1fr))" }}>
                 {/* 보험 · 배상 */}
                 <Panel className="min-w-0">
-                  <PanelHead title="보험 · 배상 체계" />
+                  <PanelHead title="보험·배상 체계" />
                   <div className="mt-3 space-y-2.5">
                     {INSURANCE_ROWS.map((r) => (
                       <div key={r.k} className="flex items-baseline gap-3 border-t border-navy/[.06] pt-2.5 first:border-t-0 first:pt-0">
@@ -4165,13 +4150,13 @@ function AdminConsole() {
                     ))}
                   </div>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                    동행 중 낙상 1건의 평균 배상은 320만원 — 연 12건 가정 시 보험료 대비 손해율 61%로 관리 가능 범위입니다.
+                    동행 중 낙상 1건의 평균 배상은 320만원. 연 12건 가정 시 보험료 대비 손해율 61%로 관리 가능 범위입니다.
                   </p>
                 </Panel>
 
                 {/* 규제 준수 캘린더 */}
                 <Panel className="min-w-0">
-                  <PanelHead title="규제 준수 캘린더" right={<span className="text-[12px] text-muted">CPO 분기 감사 · 위반 시 킬 스위치</span>} />
+                  <PanelHead title="규제 준수 캘린더" right={<span className="text-[12px] text-muted">CPO 분기 감사, 위반 시 킬 스위치</span>} />
                   <div className="mt-3 space-y-2">
                     {REG_CALENDAR.map((c) => (
                       <div key={c.m + c.k} className="flex items-start gap-2.5 rounded-xl border border-navy/[.06] bg-white/60 px-3.5 py-2">
@@ -4196,10 +4181,9 @@ function AdminConsole() {
           {tab === "security" && (
             <div className="space-y-4">
               <div>
-                <div className="text-[11px] font-bold tracking-[.14em] text-muted">거버넌스 / 개인정보 · 보안</div>
-                <h2 className="mt-0.5 text-[17px] font-bold text-navy">보안 · 데이터 거버넌스</h2>
+                <h2 className="text-[17px] font-bold text-navy">보안·데이터 거버넌스</h2>
                 <p className="mt-1 text-[13px] leading-[1.7] text-muted">
-                  질병 · 민감 프로필을 다루는 서비스의 원칙 — 덜 모으고 · 짧게 두고 · 좁게 열고 · 전부 기록한다.
+                  질병·민감 프로필을 다루는 서비스의 원칙. 덜 모으고, 짧게 두고, 좁게 열고, 전부 기록한다.
                 </p>
               </div>
               <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(180px, 100%), 1fr))" }}>
@@ -4214,16 +4198,16 @@ function AdminConsole() {
 
               {/* 데이터 분류 4등급 */}
               <Panel className="min-w-0">
-                <PanelHead title="데이터 분류 체계 — 4등급" right={<span className="text-[12px] text-muted">등급이 암호화 · 접근 · 보존을 결정한다</span>} />
+                <PanelHead title="데이터 분류 체계: 4등급" right={<span className="text-[12px] text-muted">등급이 암호화·접근·보존을 결정한다</span>} />
                 <div className="mt-3 overflow-x-auto">
                   <table className="w-full min-w-[860px] text-left text-[12px]">
                     <thead>
                       <tr className="whitespace-nowrap border-b-2 border-navy/20 text-[11px] font-bold text-muted">
                         <th className="py-2 pr-4">등급</th>
                         <th className="py-2 pr-4">대표 항목</th>
-                        <th className="py-2 pr-4">저장 · 암호화</th>
+                        <th className="py-2 pr-4">저장·암호화</th>
                         <th className="py-2 pr-4">접근</th>
-                        <th className="py-2">보존 · 파기</th>
+                        <th className="py-2">보존·파기</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -4246,7 +4230,7 @@ function AdminConsole() {
               <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(360px, 100%), 1fr))" }}>
                 {/* 접근 매트릭스 */}
                 <Panel className="min-w-0">
-                  <PanelHead title="역할 × 데이터 접근 매트릭스" right={<span className="text-[12px] text-muted">S1 건강 · S2 식별 · S3 운영 — ● 열람 · ◐ 제한 · ✕ 차단</span>} />
+                  <PanelHead title="역할 × 데이터 접근 매트릭스" right={<span className="text-[12px] text-muted">S1 건강, S2 식별, S3 운영, ● 열람, ◐ 제한, ✕ 차단</span>} />
                   <div className="mt-3 overflow-x-auto">
                     <table className="w-full min-w-[340px] text-left text-[12px]">
                       <thead>
@@ -4269,7 +4253,7 @@ function AdminConsole() {
                   </div>
                   <div className="mt-2 space-y-0.5">
                     {SEC_MATRIX.rows.map((r) => (
-                      <div key={r.role} className="text-[11px] leading-[1.6] text-muted">· {r.role} — {r.note}</div>
+                      <div key={r.role} className="text-[11px] leading-[1.6] text-muted">{r.role}: {r.note}</div>
                     ))}
                   </div>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] font-bold leading-[1.7] text-danger">{SEC_MATRIX.foot}</p>
@@ -4293,7 +4277,7 @@ function AdminConsole() {
 
                 {/* AI 데이터 경계 */}
                 <Panel className="min-w-0">
-                  <PanelHead title={<><span className="mr-2 rounded-md bg-gold px-1.5 py-0.5 text-[11px] font-bold tracking-[.1em] text-navy">AI</span>AI 데이터 경계</>} right={<span className="text-[12px] text-muted">모델이 바뀌어도 데이터는 우리 것</span>} />
+                  <PanelHead title={<><span className="mr-2 rounded-md bg-gold px-1.5 py-0.5 text-[11px] font-bold text-navy">AI</span>AI 데이터 경계</>} right={<span className="text-[12px] text-muted">모델이 바뀌어도 데이터는 우리 것</span>} />
                   <ol className="mt-3 space-y-2">
                     {SEC_AI_RULES.map((r, i) => (
                       <li key={r} className="flex items-start gap-2 text-[12px] leading-[1.65] text-ink">
@@ -4306,7 +4290,7 @@ function AdminConsole() {
 
                 {/* 수집→파기 수명주기 */}
                 <Panel className="min-w-0">
-                  <PanelHead title="데이터 수명주기 — 수집부터 파기까지" />
+                  <PanelHead title="데이터 수명주기: 수집부터 파기까지" />
                   <ol className="mt-3 space-y-2.5">
                     {SEC_LIFECYCLE.map(([k, v], i) => (
                       <li key={k} className="flex items-start gap-3">
@@ -4339,7 +4323,7 @@ function AdminConsole() {
 
                 {/* 구현 현황 */}
                 <Panel className="min-w-0">
-                  <PanelHead title="구현 현황 — 데모 vs 실서비스" right={<span className="text-[12px] text-muted">정직한 표기 — 데모는 목 데이터</span>} />
+                  <PanelHead title="구현 현황: 데모 vs 실서비스" right={<span className="text-[12px] text-muted">정직한 표기: 데모는 목 데이터</span>} />
                   <div className="mt-3 space-y-2">
                     {SEC_STATUS.map((st) => (
                       <div key={st.k} className="flex items-center gap-2.5 rounded-xl border border-navy/[.06] bg-white/60 px-3.5 py-2.5">
@@ -4357,8 +4341,8 @@ function AdminConsole() {
                     ))}
                   </div>
                   <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                    실서비스 전환 게이트 — 서버 DB 이전 · 필드 암호화 · PIA 완료 전에는 실명 데이터를 넣지 않습니다.
-                    데모의 인물 · 건강 정보는 전부 가상입니다.
+                    실서비스 전환 게이트: 서버 DB 이전, 필드 암호화, PIA 완료 전에는 실명 데이터를 넣지 않습니다.
+                    데모의 인물·건강 정보는 전부 가상입니다.
                   </p>
                 </Panel>
               </div>
@@ -4384,7 +4368,7 @@ function AdminConsole() {
 
               {/* 1. 후견 · 법정대리 */}
               <Panel className="min-w-0">
-                <PanelHead title="후견 · 법정대리" right={<span className="text-[11px] font-bold text-amber">{GUARDIANSHIP.check}</span>} />
+                <PanelHead title="후견·법정대리" right={<span className="text-[11px] font-bold text-amber">{GUARDIANSHIP.check}</span>} />
                 <p className="mt-2 max-w-[760px] text-[12px] leading-[1.8] text-muted">{GUARDIANSHIP.why}</p>
                 <div className="mt-3 overflow-x-auto">
                   <table className="w-full min-w-[620px] text-left text-[12px]">
@@ -4447,7 +4431,7 @@ function AdminConsole() {
 
               {/* 2. 임종 · 멤버십 종결 */}
               <Panel className="min-w-0">
-                <PanelHead title="임종 · 멤버십 종결" right={<span className="text-[11px] font-bold text-amber">{BEREAVEMENT.check}</span>} />
+                <PanelHead title="임종·멤버십 종결" right={<span className="text-[11px] font-bold text-amber">{BEREAVEMENT.check}</span>} />
                 <p className="mt-2 max-w-[760px] text-[12px] leading-[1.8] text-muted">{BEREAVEMENT.why}</p>
 
                 <div className="mt-3 space-y-2">
@@ -4500,12 +4484,12 @@ function AdminConsole() {
 
               {/* 3. 실종 · 배회 */}
               <Panel className="min-w-0">
-                <PanelHead title="실종 · 배회 대응" right={<span className="text-[11px] font-bold text-green">{MISSING.check}</span>} />
+                <PanelHead title="실종·배회 대응" right={<span className="text-[11px] font-bold text-green">{MISSING.check}</span>} />
                 <p className="mt-2 max-w-[760px] text-[12px] leading-[1.8] text-muted">{MISSING.why}</p>
 
                 <div className="mt-3 grid gap-3 md:grid-cols-2">
                   <div className="overflow-x-auto">
-                    <div className="text-[12px] font-bold text-navy">감지 신호 — 단독 판단 금지</div>
+                    <div className="text-[12px] font-bold text-navy">감지 신호: 단독 판단 금지</div>
                     <table className="mt-2 w-full min-w-[300px] text-left text-[12px]">
                       <caption className="sr-only">배회 감지 신호와 신뢰도</caption>
                       <thead>
@@ -4607,7 +4591,7 @@ function AdminConsole() {
                 <div className="mt-2.5 flex flex-wrap gap-2">
                   {ABUSE.contact.map((c) => (
                     <span key={c.k} className="rounded-full border border-navy/15 bg-white/70 px-3 py-1 text-[11px] text-muted">
-                      <b className="text-navy">{c.k}</b> <span className="font-num font-bold text-danger">{c.v}</span> · {c.note}
+                      <b className="text-navy">{c.k}</b> <span className="font-num font-bold text-danger">{c.v}</span>, {c.note}
                     </span>
                   ))}
                 </div>
@@ -4615,7 +4599,7 @@ function AdminConsole() {
 
               {/* 5. 청약철회 · 해지 */}
               <Panel className="min-w-0">
-                <PanelHead title="청약철회 · 해지 · 환불" right={<span className="text-[11px] font-bold text-amber">{WITHDRAWAL.check}</span>} />
+                <PanelHead title="청약철회·해지·환불" right={<span className="text-[11px] font-bold text-amber">{WITHDRAWAL.check}</span>} />
                 <p className="mt-2 max-w-[760px] text-[12px] leading-[1.8] text-muted">{WITHDRAWAL.why}</p>
                 <p className="mt-2 rounded-xl border border-amber/20 bg-gold/[.06] px-3.5 py-2.5 text-[11px] leading-[1.8] text-amber">{WITHDRAWAL.legalNote}</p>
 
@@ -4670,7 +4654,7 @@ function AdminConsole() {
 
               {/* 6. 고충 · 이의제기 */}
               <Panel className="min-w-0">
-                <PanelHead title="고충 · 이의제기" right={<span className="text-[11px] font-bold text-green">{GRIEVANCE.check}</span>} />
+                <PanelHead title="고충·이의제기" right={<span className="text-[11px] font-bold text-green">{GRIEVANCE.check}</span>} />
                 <p className="mt-2 max-w-[760px] text-[12px] leading-[1.8] text-muted">{GRIEVANCE.why}</p>
 
                 <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
@@ -4768,11 +4752,11 @@ function AdminConsole() {
         <AiChat
           role="admin"
           title="AI 경영 어시스턴트"
-          subtitle="사람 지표 분석 · 집계 전용"
+          subtitle="사람 지표 분석, 집계 전용"
           qa={ADMIN_AI_QA}
-          context="가입 128가구(+12) · 활성 어르신 200 · 보호자 218(주 200 / 부 18) · 컨시어지 42 · 90일 유지 87% · NPS 62 · 이탈 위험 11가구 · 부보호자 열람 64%"
-          intro="사람 · 경영 지표를 분석해 드립니다. 이번 달 요약, 이탈 위험 조치, 유지율 개선 포인트를 물어보세요."
-          note="집계 데이터만 다룹니다 — 개별 사건 · 개인정보는 관제 · CS 소관입니다."
+          context="가입 128가구(+12), 활성 어르신 200, 보호자 218(주 200 / 부 18), 컨시어지 42, 90일 유지 87%, NPS 62, 이탈 위험 11가구, 부보호자 열람 64%"
+          intro="사람·경영 지표를 분석해 드립니다. 이번 달 요약, 이탈 위험 조치, 유지율 개선 포인트를 물어보세요."
+          note="집계 데이터만 다룹니다. 개별 사건, 개인정보는 관제, CS 소관입니다."
           stage={AI_STAGE_NOW}
           evidence={AI_EVIDENCE.admin}
         />

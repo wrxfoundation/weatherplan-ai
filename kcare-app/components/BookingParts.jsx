@@ -16,7 +16,7 @@ const pad = (n) => String(n).padStart(2, "0");
 const ymdOf = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
 
 // ── 보호자 · 날짜 + 시작 시간 ──
-export function BookingPicker({ ymd, hm, onChange, tone = "green", title = "날짜 · 시작 시간", optional = false }) {
+export function BookingPicker({ ymd, hm, onChange, tone = "green", title = "날짜·시작 시간", optional = false }) {
   const range = bookRange();
   const t = TONE[tone] || TONE.green;
   const [fy, fm] = range.from.split("-").map(Number);
@@ -108,7 +108,7 @@ export function BookingPicker({ ymd, hm, onChange, tone = "green", title = "날�
         </label>
       </div>
       <p aria-live="polite" className="rounded-[14px] px-3.5 py-2.5 text-[15px] font-extrabold" style={ymd && hm ? { background: t.bg, color: t.fg } : { background: TONE.gold.bg, color: TONE.gold.fg }}>
-        {ymd && hm ? `${dateLabel(ymd)} ${clock12(hm)}` : ymd ? `${dateLabel(ymd)} · 시작 시간을 골라 주세요` : optional ? "고르지 않으면 담당 컨시어지가 연락드려 정해요" : "날짜와 시작 시간을 골라 주세요"}
+        {ymd && hm ? `${dateLabel(ymd)} ${clock12(hm)}` : ymd ? `${dateLabel(ymd)}, 시작 시간을 골라 주세요` : optional ? "고르지 않으면 담당 컨시어지가 연락드려 정해요" : "날짜와 시작 시간을 골라 주세요"}
       </p>
     </div>
   );
@@ -166,7 +166,7 @@ export function DurationStepper({ d, value, onChange, start = null, big = false,
             </button>
           </div>
           <div className="text-center font-bold" style={{ color: "#6B6658", fontSize: fs.note }}>
-            30분마다 +{fmtWon(d.each)} · {durText(d.min)} ~ {durText(d.max)}
+            30분마다 +{fmtWon(d.each)}, {durText(d.min)} ~ {durText(d.max)}
           </div>
         </>
       )}
@@ -226,7 +226,7 @@ export const CONFIRM_STEPS = ["결제", "컨시어지 확인", "관제 승인", 
 export function ConfirmSteps({ at = 1, free = false, big = false }) {
   const steps = free ? ["요청", ...CONFIRM_STEPS.slice(1)] : CONFIRM_STEPS;
   return (
-    <ol className="m-0 grid list-none grid-cols-4 gap-1 p-0" aria-label={`확정 단계 — 지금 ${steps[Math.min(at, 3)]}`}>
+    <ol className="m-0 grid list-none grid-cols-4 gap-1 p-0" aria-label={`확정 단계: 지금 ${steps[Math.min(at, 3)]}`}>
       {steps.map((l, i) => (
         <li key={l} className="flex flex-col items-center gap-1.5" aria-current={i === at ? "step" : undefined}>
           <span className="block h-2 w-full rounded-[4px]" style={{ background: i < at ? TONE.green.solid : i === at ? TONE.gold.solid : "#E3DED3" }} />

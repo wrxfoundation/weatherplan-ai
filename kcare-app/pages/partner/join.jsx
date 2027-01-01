@@ -2,5 +2,5 @@
 import JoinScreen from "../../components/JoinScreen";
 
 export default function PartnerJoinPage() {
-  return <JoinScreen area="partner" title="현장 · 영업 회원가입" lead="컨시어지와 파트너가 가입하는 화면입니다." />;
+  return <JoinScreen area="partner" title="현장·영업 회원가입" lead="컨시어지와 파트너가 가입하는 화면입니다." />;
 }

@@ -30,26 +30,26 @@ export const GOODS_LOOK = {
 const DISCLOSURE = {
   vitamin: [
     ["식품의 유형", "type"],
-    ["제조사 · 수입자", "maker"],
+    ["제조사·수입자", "maker"],
     ["원산지", "origin"],
-    ["용량 · 수량", "volume"],
+    ["용량·수량", "volume"],
     ["소비기한", "expiry"],
     ["보관 방법", "storage"],
     ["소비자상담", "contact"],
   ],
   daily: [
-    ["제조사 · 수입자", "maker"],
+    ["제조사·수입자", "maker"],
     ["원산지", "origin"],
-    ["용량 · 규격", "volume"],
+    ["용량·규격", "volume"],
     ["사용기한", "expiry"],
     ["주의사항", "caution"],
     ["소비자상담", "contact"],
   ],
   safety: [
-    ["제조사 · 수입자", "maker"],
+    ["제조사·수입자", "maker"],
     ["원산지", "origin"],
-    ["규격 · 재질", "volume"],
-    ["설치 · 사용 방법", "usage"],
+    ["규격·재질", "volume"],
+    ["설치·사용 방법", "usage"],
     ["주의사항", "caution"],
     ["소비자상담", "contact"],
   ],
@@ -77,7 +77,7 @@ export default function ProductSheet({ item, image, category, selected = false, 
           <Clay name={look.clay} size={96} />
         ) : (
           <span className={`rounded-full bg-white/80 px-4 py-2 font-bold ${small}`} style={{ color: "#5E6270" }}>
-            사진 준비 중 — 공급처 이미지 수령 후 표시
+            사진 준비 중: 공급처 이미지 수령 후 표시
           </span>
         )}
       </div>
@@ -94,7 +94,7 @@ export default function ProductSheet({ item, image, category, selected = false, 
           </>
         ) : (
           <span className={`font-bold ${elder ? "text-[18px]" : "text-[15px]"}`} style={{ color: TONE.gold.fg }}>
-            {item.stopped ? `${item.pending} — 지금은 팔지 않습니다` : `${item.pending || "가격 확정 전"} — 아직 담을 수 없습니다`}
+            {item.stopped ? `${item.pending}: 지금은 팔지 않습니다` : `${item.pending || "가격 확정 전"}: 아직 담을 수 없습니다`}
           </span>
         )}
       </div>
@@ -144,7 +144,7 @@ export default function ProductSheet({ item, image, category, selected = false, 
           className={`ds-press ds-btn3d flex w-full items-center justify-center gap-2 ${elder ? "min-h-[66px] rounded-[22px] text-[20px]" : "min-h-[56px] rounded-[18px] text-[16px]"}`}
           style={selected ? solid("green", 5) : solid("navy", 5)}
         >
-          {selected ? "담았어요 ✓ · 빼기" : "장바구니에 담기"}
+          {selected ? "담았어요 ✓, 빼기" : "장바구니에 담기"}
         </button>
       ) : (
         <p className={`text-center font-bold ${elder ? "text-[17px]" : "text-[13px]"}`} style={{ color: "#5E6270" }}>

@@ -58,7 +58,7 @@ const toEntry = (household) => (r) => ({
   login: r.account_id || "—",
   name: accountName(r.account_id),
   role: ROLE_LABEL[r.role] || r.role || "—",
-  elder: `${LIVE_ELDER} · ${householdName(household)}`,
+  elder: `${LIVE_ELDER}, ${householdName(household)}`,
   kind: KIND_OF_TYPE[r.type] || "other",
   text: r.summary || r.type,
   before: null,
@@ -67,9 +67,9 @@ const toEntry = (household) => (r) => ({
 });
 const REAL_STATS = [
   ["today", "오늘 기록", "navy", null],
-  ["request", "해주세요 요청 · 처리", "info", (e) => e.kind === "request"],
-  ["schedule", "일정 등록 · 승인", "warn", (e) => e.kind === "schedule"],
-  ["sos", "SOS · 출동", "danger", (e) => e.kind === "sos" || e.kind === "dispatch"],
+  ["request", "해주세요 요청, 처리", "info", (e) => e.kind === "request"],
+  ["schedule", "일정 등록, 승인", "warn", (e) => e.kind === "schedule"],
+  ["sos", "SOS·출동", "danger", (e) => e.kind === "sos" || e.kind === "dispatch"],
   ["auth", "로그인", "gold", (e) => e.kind === "auth"],
 ];
 
@@ -142,7 +142,7 @@ export default function AuditLog() {
       dispatch?.({ type: "pushEvent", payload: { kind: "감사", text: `감사로그 CSV 내보내기 (${rows.length}건)`, color: "#8FA9CC" } });
       return;
     }
-    setLog((p) => [{ id: `au${Date.now()}`, at: Date.now(), login: "ops.kim", name: "김태영", role: "관제사", elder: "—", kind: "download", text: `감사로그 CSV 내보내기 (${rows.length}건 · 필터 적용)`, before: null, after: null }, ...p]);
+    setLog((p) => [{ id: `au${Date.now()}`, at: Date.now(), login: "ops.kim", name: "김태영", role: "관제사", elder: "—", kind: "download", text: `감사로그 CSV 내보내기 (${rows.length}건, 필터 적용)`, before: null, after: null }, ...p]);
   };
 
   return (
@@ -150,7 +150,7 @@ export default function AuditLog() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="text-[22px] font-bold text-navy">감사로그</h2>
-          <p className="mt-0.5 text-[13px] text-muted">누가 · 언제 · 어느 고객의 · 무엇을 · 어떻게 바꿨는지 — 조회부터 SOS 종료까지 모두 남습니다</p>
+          <p className="mt-0.5 text-[13px] text-muted">누가, 언제, 어느 고객의, 무엇을, 어떻게 바꿨는지. 조회부터 SOS 종료까지 모두 남습니다</p>
         </div>
         <Btn ghost onClick={exportCsv}><Icon name="download" size={14} /> CSV 내보내기 (기록됨)</Btn>
       </div>
@@ -168,15 +168,15 @@ export default function AuditLog() {
             {!liveOn || real.status === "login"
               ? "테스트 계정으로 로그인하면 테스트 가구의 실제 기록이 여기에 뜹니다."
               : real.status === "error"
-                ? `기록을 불러오지 못했습니다 (${real.error}) — 10초 뒤 다시 시도합니다.`
+                ? `기록을 불러오지 못했습니다 (${real.error}). 10초 뒤 다시 시도합니다.`
                 : real.at
-                  ? `Supabase activity 표 · 최근 ${real.rows.length}건 · ${new Date(real.at).toLocaleTimeString("ko-KR", { hour12: false })} 불러옴 · 10초마다 갱신`
+                  ? `Supabase activity 표, 최근 ${real.rows.length}건, ${new Date(real.at).toLocaleTimeString("ko-KR", { hour12: false })} 불러옴, 10초마다 갱신`
                   : "불러오는 중…"}
             {liveOn && <button type="button" onClick={load} className="btn-press btn-inline ml-2 font-bold text-gold underline underline-offset-2">지금 새로고침</button>}
           </span>
         )}
       </div>
-      <p className="flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-[12px] font-bold leading-[1.7]" style={{ background: "rgba(10,31,60,.06)", color: "#0A1F3C" }}><Icon name="shield" size={14} /> 감사기록은 일반 사용자가 삭제 · 수정할 수 없습니다 (추가만 가능). 보존 기간과 열람 권한은 최고관리자가 정합니다.</p>
+      <p className="flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-[12px] font-bold leading-[1.7]" style={{ background: "rgba(10,31,60,.06)", color: "#0A1F3C" }}><Icon name="shield" size={14} /> 감사기록은 일반 사용자가 삭제·수정할 수 없습니다 (추가만 가능). 보존 기간과 열람 권한은 최고관리자가 정합니다.</p>
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
         {viewMode === "real" ? (
@@ -186,20 +186,20 @@ export default function AuditLog() {
         ) : (
           <>
             <Stat label="오늘 기록" value={stats.today} unit="건" active={statF === "today"} onClick={() => setStatF(statF === "today" ? "" : "today")} />
-            <Stat label="조회 (고객 · 건강 · 위치)" value={stats.view} unit="건" tone="info" active={statF === "view"} onClick={() => setStatF(statF === "view" ? "" : "view")} />
-            <Stat label="변경 (정보 · 임계값)" value={stats.change} unit="건" tone="warn" active={statF === "change"} onClick={() => setStatF(statF === "change" ? "" : "change")} />
+            <Stat label="조회 (고객·건강·위치)" value={stats.view} unit="건" tone="info" active={statF === "view"} onClick={() => setStatF(statF === "view" ? "" : "view")} />
+            <Stat label="변경 (정보·임계값)" value={stats.change} unit="건" tone="warn" active={statF === "change"} onClick={() => setStatF(statF === "change" ? "" : "change")} />
             <Stat label="파일 다운로드" value={stats.download} unit="건" tone="gold" active={statF === "download"} onClick={() => setStatF(statF === "download" ? "" : "download")} />
-            <Stat label="SOS 처리 · 종료" value={stats.sos} unit="건" tone="danger" active={statF === "sos"} onClick={() => setStatF(statF === "sos" ? "" : "sos")} />
+            <Stat label="SOS 처리, 종료" value={stats.sos} unit="건" tone="danger" active={statF === "sos"} onClick={() => setStatF(statF === "sos" ? "" : "sos")} />
           </>
         )}
       </div>
 
       <Panel className="!py-3">
         <div className="flex flex-wrap items-end gap-3">
-          <div className="min-w-[200px] flex-1"><Field id="au-q" label="검색" value={q} onChange={setQ} placeholder="계정 · 작업자 · 고객 · 작업내용 · 값" /></div>
+          <div className="min-w-[200px] flex-1"><Field id="au-q" label="검색" value={q} onChange={setQ} placeholder="계정, 작업자, 고객, 작업내용, 값" /></div>
           <div className="w-[160px]"><Field id="au-account" label="접속계정" value={account} onChange={setAccount} options={accounts} /></div>
           <div className="w-[170px]"><Field id="au-role" label="권한" value={role} onChange={setRole} options={roleOptions} /></div>
-          <div className="pb-2 text-[12px] text-muted">총 <b className="font-num text-navy">{rows.length}</b>건 · {viewMode === "real" ? "실제 기록" : `기준 ${TODAY}`}</div>
+          <div className="pb-2 text-[12px] text-muted">총 <b className="font-num text-navy">{rows.length}</b>건, {viewMode === "real" ? "실제 기록" : `기준 ${TODAY}`}</div>
         </div>
         <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="기록 대상 필터">
           {Object.entries(kindOptions).map(([k, label]) => {
@@ -212,7 +212,7 @@ export default function AuditLog() {
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_380px]">
         <Panel>
-          <PanelHead title="기록" sub="최근 순 · 변경 전·후가 있는 행은 누르면 오른쪽에 차이가 펼쳐집니다" />
+          <PanelHead title="기록" sub="최근 순, 변경 전·후가 있는 행은 누르면 오른쪽에 차이가 펼쳐집니다" />
           <div className="mt-3">
             <Table dense rows={rows} selected={cur?.id} onRow={(e) => setSelId(e.id)} cols={[
               { k: "at", label: "작업일시", render: (e) => <span className="whitespace-nowrap font-num text-[12px]">{fmtDT(e.at)}</span> },
@@ -239,20 +239,20 @@ export default function AuditLog() {
               <KV k="작업내용" v={cur.text} />
               {cur.before != null || cur.after != null ? (
                 <div className="mt-3">
-                  <div className="mb-1 text-[12px] font-bold text-muted">변경 전 · 후 (diff)</div>
+                  <div className="mb-1 text-[12px] font-bold text-muted">변경 전, 후 (diff)</div>
                   <div className="overflow-hidden rounded-xl border border-navy/[.08] font-num text-[13px]">
                     <div className="flex items-center gap-2 px-3 py-2" style={{ background: "rgba(138,93,18,.1)", color: "#8A5D12" }}><span className="w-3 shrink-0 font-bold">−</span><span className="line-through">{cur.before ?? "—"}</span></div>
                     <div className="flex items-center gap-2 px-3 py-2" style={{ background: "rgba(30,122,90,.12)", color: "#1E7A5A" }}><span className="w-3 shrink-0 font-bold">+</span><span className="font-bold">{cur.after ?? "—"}</span></div>
                   </div>
                 </div>
-              ) : <div className="mt-3"><Empty>값 변경이 없는 기록입니다 (조회 · 연락 · 발송 등).</Empty></div>}
-              <div className="mt-3 text-[11px] text-muted">기록 ID {cur.id} · {cur.real ? "Supabase activity 표의 실제 기록" : "예시 기록"} · 이 기록은 수정 · 삭제할 수 없습니다.</div>
+              ) : <div className="mt-3"><Empty>값 변경이 없는 기록입니다 (조회·연락·발송 등).</Empty></div>}
+              <div className="mt-3 text-[11px] text-muted">기록 ID {cur.id}, {cur.real ? "Supabase activity 표의 실제 기록" : "예시 기록"}, 이 기록은 수정, 삭제할 수 없습니다.</div>
             </div>
           )}
         </Panel>
       </div>
 
-      <Note>감사로그는 규제 대응 · 분쟁 조사 · 품질 관리가 같은 데이터를 봅니다. 상세주소 · 위치 · 건강정보 조회는 열람만 해도 기록됩니다.</Note>
+      <Note>감사로그는 규제 대응, 분쟁 조사, 품질 관리가 같은 데이터를 봅니다. 상세주소·위치·건강정보 조회는 열람만 해도 기록됩니다.</Note>
     </div>
   );
 }

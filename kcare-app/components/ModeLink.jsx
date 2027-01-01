@@ -21,7 +21,7 @@ export default function ModeLink({ className = "", compact = false }) {
   const ok = sync.mode === "server" && sync.status !== "error";
   return (
     // 자기 영역 입구의 계정 화면으로 — 컨시어지 · 영업은 현장 · 영업 로그인, 관제는 관제 로그인 (2026-10-06 UX 점검)
-    <Link href={AREAS[areaOfRole(u.role)]?.login || "/login"} className={`${className} text-navy`} aria-label={`${u.name} · ${ok ? "서버에 저장 중" : "저장 확인 필요"} — 계정 보기`}>
+    <Link href={AREAS[areaOfRole(u.role)]?.login || "/login"} className={`${className} text-navy`} aria-label={`${u.name}, ${ok ? "서버에 저장 중" : "저장 확인 필요"}: 계정 보기`}>
       <span aria-hidden className={`mr-1.5 inline-block h-[8px] w-[8px] shrink-0 rounded-full ${ok ? "bg-green" : "bg-amber"}`} />
       {compact ? "계정" : u.name}
     </Link>

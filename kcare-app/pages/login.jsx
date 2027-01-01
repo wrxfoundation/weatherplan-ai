@@ -77,14 +77,14 @@ export default function LoginPage() {
           <button
             type="button"
             onClick={() => router.push(destination(auth.user.role))}
-            className="btn-press btn-dark mt-4 w-full rounded-xl bg-navy py-3.5 text-[15px] font-bold text-white"
+            className="btn-press mt-4 w-full rounded-xl bg-navy py-3.5 text-[15px] font-bold text-white"
           >
             {callbackUrl === "/" && ROLE_LABEL[auth.user.role] ? `${ROLE_LABEL[auth.user.role]} 화면으로 계속하기` : "계속하기"}
           </button>
           {/* 가입한 회원 — 비밀번호 바꾸기 · 탈퇴 (pages/account.jsx · 2026-11-18) */}
           {auth.user.provider === "member" && (
             <Link href="/account" className="btn-press mt-2 block w-full rounded-xl border border-navy/15 py-3 text-center text-[14px] font-bold text-navy">
-              내 정보 관리 — 비밀번호 바꾸기 · 탈퇴
+              내 정보 관리: 비밀번호 바꾸기, 탈퇴
             </Link>
           )}
           <button

@@ -12,23 +12,21 @@ import Logo from "./Logo";
 import { AREAS } from "../lib/centers";
 
 const TONE = {
-  user: { chip: "bg-gold text-navy", line: "text-gold-soft" },
-  partner: { chip: "bg-green text-white", line: "text-[#8FE3C0]" },
-  ops: { chip: "bg-white text-navy", line: "text-white/70" },
+  user: { chip: "bg-gold text-navy" },
+  partner: { chip: "bg-green text-white" },
+  ops: { chip: "bg-white text-navy" },
 };
 
 export const HOME_LINK = ["/", "K-CARE 서비스 소개"];
 
 export default function AreaShell({ area, mode, title, lead, children, below, bare = false, head = null }) {
-  const a = bare ? null : AREAS[area];
-  const t = bare ? null : TONE[area];
   // 가입 링크(?code=)로 들어와서 다른 영역 탭으로 옮겨도 코드를 들고 간다 (2026-10-06 UX 점검)
   const q = useRouter().query.code;
   const code = mode === "join" && typeof q === "string" ? q : "";
   return (
     <>
       <Head>
-        <title>{`${title} — K-CARE`}</title>
+        <title>{`${title} | K-CARE`}</title>
         {head}
       </Head>
       <div className="lp flex min-h-screen items-start justify-center bg-nav px-4">
@@ -54,8 +52,7 @@ export default function AreaShell({ area, mode, title, lead, children, below, ba
               })}
             </nav>
           )}
-          {!bare && <p className={`mt-6 text-[12px] font-bold tracking-[.08em] ${t.line}`}>{a.label} · {a.desc}</p>}
-          <h1 className={`${bare ? "mt-7" : "mt-1"} text-[24px] font-black leading-[1.35] text-white sm:text-[26px]`}>{title}</h1>
+          <h1 className={`mt-7 text-[24px] font-black leading-[1.35] text-white sm:text-[26px]`}>{title}</h1>
           {lead && <p className="lp-lead mt-2 text-[15px] leading-[1.7] text-white/65">{lead}</p>}
           <div className="mt-6 rounded-2xl bg-white p-5">{children}</div>
           <div className="mt-5">{below === undefined ? <ShellLinks links={[HOME_LINK]} center /> : below}</div>

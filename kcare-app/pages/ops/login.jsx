@@ -3,5 +3,5 @@
 import AreaLogin from "../../components/AreaLogin";
 
 export default function OpsLoginPage() {
-  return <AreaLogin area="ops" lead="관제 관리자 · 쇼핑몰 담당 아이디로 들어옵니다." />;
+  return <AreaLogin area="ops" lead="관제 관리자·쇼핑몰 담당 아이디로 들어옵니다." />;
 }

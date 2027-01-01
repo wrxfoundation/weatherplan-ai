@@ -56,10 +56,10 @@ export const SALES_CUSTOMERS = [
   { id: "sc1", name: "김민수", rel: "아들", district: "강남구", household: "single", status: "installed", leadAt: relYmd(-20), joinedAt: relYmd(-17), installedAt: relYmd(-13), phone: "010-****-2231" },
   { id: "sc2", name: "이수정", rel: "딸", district: "서초구", household: "couple", status: "installed", leadAt: relYmd(-18), joinedAt: relYmd(-14), installedAt: relYmd(-10), phone: "010-****-8810" },
   { id: "sc3", name: "박준호", rel: "아들", district: "강남구", household: "single", status: "joined", leadAt: relYmd(-12), joinedAt: relYmd(-5), installedAt: null, phone: "010-****-0457", note: `첫 방문 ${relMd(3)} 예정` },
-  { id: "sc4", name: "정미란", rel: "며느리", district: "송파구", household: "single", status: "consulted", leadAt: relYmd(-7), joinedAt: null, installedAt: null, phone: "010-****-7719", note: `가족 회의 후 결정 · ${relMd(4)} 재연락` },
+  { id: "sc4", name: "정미란", rel: "며느리", district: "송파구", household: "single", status: "consulted", leadAt: relYmd(-7), joinedAt: null, installedAt: null, phone: "010-****-7719", note: `가족 회의 후 결정, ${relMd(4)} 재연락` },
   { id: "sc5", name: "최영숙", rel: "본인", district: "강남구", household: "couple", status: "lead", leadAt: relYmd(-1), joinedAt: null, installedAt: null, phone: "010-****-3308", note: `상담 콜 ${relMd(2)} 오전` },
   { id: "sc6", name: "오세훈", rel: "아들", district: "서초구", household: "single", status: "lead", leadAt: relYmd(0), joinedAt: null, installedAt: null, phone: "010-****-1962" },
-  { id: "sc7", name: "윤지영", rel: "딸", district: "강동구", household: "single", status: "dropped", leadAt: relYmd(-16), joinedAt: null, installedAt: null, phone: "010-****-5540", note: "서비스 지역 2급지 · 요금 확정 후 재안내" },
+  { id: "sc7", name: "윤지영", rel: "딸", district: "강동구", household: "single", status: "dropped", leadAt: relYmd(-16), joinedAt: null, installedAt: null, phone: "010-****-5540", note: "서비스 지역 2급지, 요금 확정 후 재안내" },
 ];
 
 // ── 표기 도우미 ──

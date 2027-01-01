@@ -122,7 +122,7 @@ export default function AiChat({ role, title, subtitle, qa, context, note, intro
         >
           {/* 헤더 */}
           <div className="flex items-center gap-2.5 px-4 py-3" style={{ background: NAVY }}>
-            <span className="rounded-md bg-gold px-1.5 py-0.5 text-[11px] font-bold tracking-[.1em] text-navy">
+            <span className="rounded-md bg-gold px-1.5 py-0.5 text-[11px] font-bold text-navy">
               AI
             </span>
             <div className="min-w-0 flex-1">
@@ -170,13 +170,13 @@ export default function AiChat({ role, title, subtitle, qa, context, note, intro
                     {m.streaming && <span className="ai-caret" aria-hidden="true" />}
                   </div>
                   {m.src && (
-                    <div className="mt-1 border-t border-navy/[.06] pt-1 text-[11px] text-muted">근거 — {m.src}</div>
+                    <div className="mt-1 border-t border-navy/[.06] pt-1 text-[11px] text-muted">근거: {m.src}</div>
                   )}
                   {/* 답변 신고 — 구글 플레이 AI 생성 콘텐츠 정책. 화면이 onReport 를 주면 관제 연락으로, 아니면 회사 전자우편으로 */}
                   {!m.streaming && (
                     <div className="mt-1 text-right text-[11px]">
                       {reported[i] ? (
-                        <span className="font-bold text-muted">신고함 · 확인 뒤 고칩니다</span>
+                        <span className="font-bold text-muted">신고함, 확인 뒤 고칩니다</span>
                       ) : onReport ? (
                         <button
                           type="button"
@@ -212,7 +212,7 @@ export default function AiChat({ role, title, subtitle, qa, context, note, intro
           {/* 학습 범위 — "이 답이 무엇에 근거하는가"를 늘 보이게 (쌓일수록 이 줄이 커진다) */}
           {evidence && (
             <div className="border-t border-navy/[.08] px-3.5 pt-2 text-[10px] leading-[1.55] text-muted">
-              <span className="font-bold text-navy/70">학습 범위</span> — {evidence}
+              <span className="font-bold text-navy/70">학습 범위</span>: {evidence}
             </div>
           )}
 
@@ -257,24 +257,11 @@ export default function AiChat({ role, title, subtitle, qa, context, note, intro
         </div>
       )}
 
-      {/* 플로팅 버튼 — 우측 하단.
-          골드 글라스모피즘: 반투명 골드 그라데이션 + 밝은 테두리 + 안쪽 하이라이트.
-          backdrop-filter(블러)는 쓰지 않는다 — 고정 버튼에 블러를 걸면 스크롤할 때마다
-          뒤 배경을 다시 합성해야 해서 저사양 기기에서 눈에 띄게 버벅인다.
-          유리 느낌은 블러가 아니라 위쪽 하이라이트와 아래쪽 그림자의 대비에서 나온다. */}
+      {/* 떠 있는 버튼 — 우측 하단. 단색 + 그림자 하나 (떠 있다는 표시) */}
       <button
         onClick={() => setOpen((v) => !v)}
         aria-label="AI 어시스턴트"
-        className="btn-press fixed bottom-5 right-5 z-[1200] flex h-[52px] w-[52px] items-center justify-center rounded-full text-[15px] font-bold tracking-[.04em]"
-        style={{
-          color: NAVY, // 골드 위에서는 네이비가 대비가 가장 크다
-          background:
-            "linear-gradient(150deg, rgba(214,181,126,.94) 0%, rgba(188,152,95,.90) 48%, rgba(160,126,72,.94) 100%)",
-          border: "1px solid rgba(255,255,255,.42)",
-          boxShadow:
-            "0 14px 30px -12px rgba(122,92,40,.62), 0 2px 6px -2px rgba(10,31,60,.25)," +
-            " inset 0 1.5px 0 rgba(255,255,255,.62), inset 0 -1.5px 2px rgba(122,92,40,.22)",
-        }}
+        className="btn-press fixed bottom-5 right-5 z-[1200] flex h-[52px] w-[52px] items-center justify-center rounded-full bg-navy text-[15px] font-bold text-white shadow-[0_4px_12px_rgba(10,31,60,.28)]"
       >
         {open ? "✕" : "AI"}
       </button>

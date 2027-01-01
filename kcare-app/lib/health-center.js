@@ -96,8 +96,8 @@ async function note(user, e, type, summary, payload) {
   await ensureHousehold(e.household);
   await run(db().from("activity").insert({ household_id: e.household, account_id: String(user.id), role: user.role, type, summary, payload: { elderId: e.elderId, ...payload } }).select("id"));
 }
-export const noteAsk = (user, e) => note(user, e, "healthAsk", `밴드 연결 요청 — ${e.name} 님 앱 홈에 안내`);
-export const noteCheck = (user, e, result) => note(user, e, "healthCheck", `밴드 값 확인 — ${e.name} 님 · ${checkText(result)}`, { result });
+export const noteAsk = (user, e) => note(user, e, "healthAsk", `밴드 연결 요청: ${e.name} 님 앱 홈에 안내`);
+export const noteCheck = (user, e, result) => note(user, e, "healthCheck", `밴드 값 확인: ${e.name} 님, ${checkText(result)}`, { result });
 
 export const hasLink = async (e) => (await run(db().from("health_links").select("id").eq("elder_id", e.elderId).eq("household_id", e.household))).length > 0;
 

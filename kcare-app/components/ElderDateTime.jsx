@@ -177,7 +177,7 @@ export default function ElderDateTime({ ymd, hm, onChange, maxDays = 60, title =
         className="mt-1 rounded-[18px] px-4 py-3.5 text-[18px] font-extrabold leading-[1.45]"
         style={ymd && hm ? { background: TONE.blue.bg, color: TONE.blue.fg } : { background: TONE.gold.bg, color: TONE.gold.fg }}
       >
-        {ymd && hm ? spokenDateTime(ymd, hm) : ymd ? `${spokenDateTime(ymd)} · 몇 시인지 골라 주세요` : "날짜와 시간을 골라 주세요"}
+        {ymd && hm ? spokenDateTime(ymd, hm) : ymd ? `${spokenDateTime(ymd)}, 몇 시인지 골라 주세요` : "날짜와 시간을 골라 주세요"}
       </p>
     </div>
   );

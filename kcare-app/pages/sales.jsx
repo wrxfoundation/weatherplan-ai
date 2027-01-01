@@ -36,7 +36,7 @@ const FILTERS = [
   ["all", "전체"],
   ["progress", "진행 중"],
   ["paid", "가입 완료"],
-  ["lost", "가입 안 함 · 해지"],
+  ["lost", "가입 안 함, 해지"],
 ];
 
 const md = (d) => (d ? `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}` : null);
@@ -89,7 +89,7 @@ function SalesPage() {
   const share = async () => {
     if (navigator.share) {
       try {
-        await navigator.share({ title: "K-CARE 가입 상담", text: "부모님 케어 멤버십 K-CARE — 가입 상담은 아래 링크에서 신청하실 수 있습니다.", url: link });
+        await navigator.share({ title: "K-CARE 가입 상담", text: "부모님 케어 멤버십 K-CARE: 가입 상담은 아래 링크에서 신청하실 수 있습니다.", url: link });
         return;
       } catch {
         /* 공유 창을 닫은 것 — 아무것도 하지 않는다 */
@@ -101,20 +101,19 @@ function SalesPage() {
   return (
     <>
       <Head>
-        <title>영업자 — K-CARE</title>
+        <title>영업자 | K-CARE</title>
       </Head>
       <div className="min-h-screen bg-nav">
         <div className="mx-auto flex min-h-screen w-full max-w-[430px] flex-col bg-paper">
-          <header className="sticky top-0 z-20 border-b border-navy/10 bg-paper/95 px-5 pb-3 pt-4 backdrop-blur">
+          <header className="sticky top-0 z-20 border-b border-navy/10 bg-paper px-5 pb-3 pt-4">
             <div className="flex items-center justify-between gap-2">
               <div className="min-w-0">
-                <div className="font-num text-[11px] font-bold tracking-[.18em] text-gold">SALES · 회원 유치</div>
-                <div className="mt-0.5 flex items-center gap-2">
+                <div className="flex items-center gap-2">
                   <h1 className="whitespace-nowrap text-[21px] font-black text-navy">{myName} 영업자</h1>
                   <span className="chip-gold shrink-0 rounded-full px-2 py-[3px] text-[10px] font-bold">{SALES_REP.model}</span>
                 </div>
                 <div className="mt-0.5 font-num text-[12px] text-muted">
-                  {myCode} · {center ? people().tag : SALES_REP.branch}
+                  {myCode}, {center ? people().tag : SALES_REP.branch}
                 </div>
               </div>
               <ModeLink className="tap shrink-0 whitespace-nowrap text-[12px] font-bold" />
@@ -127,7 +126,7 @@ function SalesPage() {
               {/* 이번 달 숫자와 누적 숫자를 한 줄에 섞지 않는다 — 칸마다 기준을 적는다 (2026-10-02 QA 9번) */}
               <div className="flex items-baseline gap-2">
                 <span className="text-[15px] font-black text-navy">내 실적</span>
-                <span className="ml-auto font-num text-[12px] text-muted">누적 모집 {sum.total}건 · 가입 전환 {sum.conversion}%</span>
+                <span className="ml-auto font-num text-[12px] text-muted">누적 모집 {sum.total}건, 가입 전환 {sum.conversion}%</span>
               </div>
               <div className="mt-3 grid grid-cols-4 gap-2 text-center">
                 {[
@@ -164,7 +163,7 @@ function SalesPage() {
                 <>
                   <div className="mt-3 font-num text-[28px] font-black text-navy">{fmtWon(commission.total)}</div>
                   <div className="mt-1 text-[12px] text-muted">
-                    대상 {commission.eligible}건 · 가입·설치비 몫 {fmtWon(commission.fromEntry)} · 월 구독 몫 {fmtWon(commission.fromMonthly)}
+                    대상 {commission.eligible}건, 가입·설치비 몫 {fmtWon(commission.fromEntry)}, 월 구독 몫 {fmtWon(commission.fromMonthly)}
                   </div>
                 </>
               ) : (
@@ -195,7 +194,7 @@ function SalesPage() {
                 </div>
               </div>
               <p className="mt-3 text-[11.5px] leading-[1.7] text-muted">
-                직판 방식입니다 — 내가 직접 모집한 고객만 집계되고, 하위 조직 수당은 없습니다.
+                직판 방식입니다. 내가 직접 모집한 고객만 집계되고, 하위 조직 수당은 없습니다.
               </p>
             </Card>
 
@@ -224,7 +223,7 @@ function SalesPage() {
               <div className="mt-2.5 space-y-2">
                 {list.length === 0 && (
                   <p className="py-4 text-center text-[13px] leading-[1.7] text-muted">
-                    {rows.length === 0 ? "아직 모집한 고객이 없습니다 — 아래 내 링크를 보내 보세요." : "해당하는 고객이 없습니다."}
+                    {rows.length === 0 ? "아직 모집한 고객이 없습니다. 아래 내 링크를 보내 보세요." : "해당하는 고객이 없습니다."}
                   </p>
                 )}
                 {list.map((r) => {
@@ -248,7 +247,7 @@ function SalesPage() {
                             {r.live && <Badge fg="#7A5C28" bg="rgba(176,141,87,.2)">새 신청</Badge>}
                           </span>
                           <span className="mt-0.5 block text-[12px] text-muted">
-                            {r.district} · {householdLabel(r.household)} · 신청 {md(r.leadAt)}
+                            {r.district}, {householdLabel(r.household)}, 신청 {md(r.leadAt)}
                           </span>
                         </span>
                         <span className="shrink-0 text-right">
@@ -272,9 +271,9 @@ function SalesPage() {
                             ))}
                           </ol>
                           <div className="mt-1.5 text-muted">
-                            연락처 {r.phone} · 월 구독 {fmtWon(monthlyOf(r.household))}
+                            연락처 {r.phone}, 월 구독 {fmtWon(monthlyOf(r.household))}
                           </div>
-                          {r.note && <div className="mt-1 text-muted">메모 · {r.note}</div>}
+                          {r.note && <div className="mt-1 text-muted">메모, {r.note}</div>}
                         </div>
                       )}
                     </div>
@@ -282,7 +281,7 @@ function SalesPage() {
                 })}
               </div>
               <p className="mt-3 border-t border-navy/[.08] pt-2.5 text-[11px] leading-[1.7] text-muted">
-                고객의 건강 · 위치 · 케어 기록은 영업자 화면에 나오지 않습니다. 이름과 연락처도 일부만
+                고객의 건강·위치·케어 기록은 영업자 화면에 나오지 않습니다. 이름과 연락처도 일부만
                 보입니다.
               </p>
             </Card>
@@ -306,7 +305,7 @@ function SalesPage() {
                 <button onClick={copy} className="btn-press flex-1 rounded-xl border border-navy/20 py-3 text-[14px] font-bold text-navy">
                   {copied ? "✓ 복사됨" : "링크 복사"}
                 </button>
-                <button onClick={share} className="btn-press btn-dark flex-[1.4] rounded-xl bg-navy py-3 text-[14px] font-bold text-white">
+                <button onClick={share} className="btn-press flex-[1.4] rounded-xl bg-navy py-3 text-[14px] font-bold text-white">
                   고객에게 공유
                 </button>
               </div>
@@ -319,12 +318,12 @@ function SalesPage() {
             <Card className="p-4">
               <SectionLabel>영업 안내</SectionLabel>
               <ul className="mt-2 space-y-1.5 text-[12.5px] leading-[1.7] text-ink">
-                <li>· 영업자는 회원 유치를 맡습니다. 방문 · 동행 같은 케어 업무는 컨시어지가 합니다.</li>
-                <li>· 요금과 해지 · 환불 규정은 서비스 소개에 있는 그대로 안내합니다. 확정 전인 요금은 확정 전이라고 말씀해 주세요.</li>
-                <li>· 의료 행위 · 진단을 하는 서비스가 아닙니다. 건강이 좋아진다고 약속하지 않습니다.</li>
+                <li className="ml-4 list-disc">영업자는 회원 유치를 맡습니다. 방문·동행 같은 케어 업무는 컨시어지가 합니다.</li>
+                <li className="ml-4 list-disc">요금과 해지·환불 규정은 서비스 소개에 있는 그대로 안내합니다. 확정 전인 요금은 확정 전이라고 말씀해 주세요.</li>
+                <li className="ml-4 list-disc">의료 행위·진단을 하는 서비스가 아닙니다. 건강이 좋아진다고 약속하지 않습니다.</li>
               </ul>
               <Link href="/?intro=1" className="tap mt-2.5 flex w-full items-center justify-center rounded-xl border border-navy/15 text-[13px] font-bold text-navy">
-                서비스 소개 열기 (요금 · 해지 · 환불)
+                서비스 소개 열기 (요금·해지·환불)
               </Link>
             </Card>
           </main>

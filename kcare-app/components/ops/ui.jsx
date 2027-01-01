@@ -12,7 +12,7 @@ import { createPortal } from "react-dom";
 import { useAuth } from "../../lib/auth";
 
 export const TONE = {
-  ok: { fg: "#1E7A5A", bg: "rgba(30,122,90,.12)", bar: "#1E7A5A" },
+  ok: { fg: "#1A6E51", bg: "rgba(30,122,90,.12)", bar: "#1E7A5A" },
   warn: { fg: "#8A5D12", bg: "rgba(138,93,18,.12)", bar: "#C9862B" },
   danger: { fg: "#C0392B", bg: "rgba(192,57,43,.1)", bar: "#C0392B" },
   info: { fg: "#3B5C8A", bg: "rgba(59,92,138,.12)", bar: "#3B5C8A" },
@@ -141,12 +141,6 @@ export function Stamp({ at, prefix = "수신" }) {
   );
 }
 
-// 위험도 세로 막대 — 목록 행 왼쪽
-export function SevBar({ sev }) {
-  const s = SEV[sev] || SEV.ok;
-  return <span className="w-[4px] shrink-0 self-stretch rounded-full" style={{ background: TONE[s.tone].bar }} aria-hidden />;
-}
-
 export function Avatar({ name, size = 40, tone = "navy" }) {
   const t = TONE[tone];
   return (
@@ -203,7 +197,7 @@ export function Table({ cols, rows, onRow, rowKey = (r, i) => r.id ?? i, selecte
     <div className="overflow-x-auto">
       <table className="w-full min-w-[560px] text-[13px]">
         <thead>
-          <tr className="text-left text-[11px] font-bold tracking-[.04em] text-muted">
+          <tr className="text-left text-[11px] font-bold text-muted">
             {cols.map((c) => (
               <th key={c.k} className={`border-b border-navy/[.1] px-2 pb-2 font-bold ${c.align === "right" ? "text-right" : ""}`} style={c.w ? { width: c.w } : undefined}>
                 {c.label}
@@ -236,7 +230,7 @@ export function Table({ cols, rows, onRow, rowKey = (r, i) => r.id ?? i, selecte
                     : undefined
                 }
                 aria-selected={onRow && selected != null ? on : undefined}
-                className={`border-b border-navy/[.06] ${onRow ? "cursor-pointer outline-none hover:bg-navy/[.03] focus-visible:bg-navy/[.05] focus-visible:shadow-[inset_3px_0_0_#B08D57]" : ""}`}
+                className={`border-b border-navy/[.06] ${onRow ? "cursor-pointer outline-none hover:bg-navy/[.03] focus-visible:bg-navy/[.08]" : ""}`}
                 style={on ? { background: "rgba(176,141,87,.12)" } : undefined}
               >
                 {cols.map((c) => (

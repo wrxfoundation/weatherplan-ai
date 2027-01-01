@@ -29,7 +29,7 @@ const NEXT = {
   off: "어르신 휴대폰의 K-CARE 앱 › 마이 › 밴드 연결에서 다시 연결하고, 헬스 커넥트 권한을 모두 허용해 주세요.",
   waiting: "연결은 됐습니다. 첫 기록은 연결할 때 바로 보냅니다. 몇 분이 지나도 안 오면 휴대폰 인터넷과 K-CARE 앱 배터리 설정(제한 없음)을 봐 주세요.",
   empty: "앱은 보내고 있지만 헬스 커넥트에 기록이 없습니다. 3번(Mi Fitness › 헬스 커넥트 연결)을 다시 봐 주세요.",
-  stale: `${STALE_HOURS}시간 넘게 새 기록이 없습니다. 밴드 착용 · 충전, Mi Fitness 에서 밴드가 연결돼 있는지, 두 앱의 배터리 설정을 봐 주세요.`,
+  stale: `${STALE_HOURS}시간 넘게 새 기록이 없습니다. 밴드 착용, 충전, Mi Fitness 에서 밴드가 연결돼 있는지, 두 앱의 배터리 설정을 봐 주세요.`,
   unchecked: "기록이 들어옵니다. 아래에서 밴드 앱 화면과 값을 견주고 결과를 남겨 주세요.",
   diff: "다른 값이 있습니다. 아래 '값이 다를 때'를 보고 고친 뒤 다시 확인해 주세요.",
   ok: "끝났습니다. 휴대폰이나 밴드를 바꾸면 다시 확인해 주세요.",
@@ -43,10 +43,10 @@ function stepsOf(key) {
   return [
     { k: "phone", title: "휴대폰 준비", state: s(linked, true), sub: "안드로이드 9 이상 휴대폰. 안드로이드 13까지는 Play 스토어에서 '헬스 커넥트' 앱을 깔고, 14부터는 설정 안에 있습니다. 아이폰은 되지 않습니다." },
     { k: "band", title: "Mi Fitness 에 밴드 등록", state: s(linked && key !== "stale", true), sub: "심박수 연속 모니터링과 산소포화도 모니터링을 켭니다. 산소포화도는 켜지 않으면 손으로 잴 때만 기록됩니다. 앱 배터리는 '제한 없음'으로 둡니다." },
-    { k: "hc", title: "Mi Fitness › 헬스 커넥트 연결", state: s(data, true), sub: "Mi Fitness › 프로필 › 타사 데이터 › 헬스 커넥트 › 연결. 걸음 · 수면 · 심박 · 산소포화도를 모두 허용합니다." },
+    { k: "hc", title: "Mi Fitness › 헬스 커넥트 연결", state: s(data, true), sub: "Mi Fitness › 프로필 › 타사 데이터 › 헬스 커넥트 › 연결. 걸음·수면·심박·산소포화도를 모두 허용합니다." },
     { k: "kcare", title: "K-CARE 앱 › 마이 › 밴드 연결", state: s(linked && key !== "off", true), sub: "앱 1.1.0 이상, 어르신 아이디로 로그인. 어르신이 안내를 읽고 동의한 뒤 권한을 모두 허용합니다. 앱 배터리는 '제한 없음'으로 둡니다." },
     { k: "first", title: "첫 기록 들어옴", state: s(data, linked), sub: "15분쯤마다 받습니다. 이 화면은 1분마다 새로 읽습니다." },
-    { k: "check", title: "값 확인", state: s(key === "ok", data), sub: "밴드 앱 · 보호자 앱 · 관제의 숫자가 같은지 견줍니다." },
+    { k: "check", title: "값 확인", state: s(key === "ok", data), sub: "밴드 앱, 보호자 앱, 관제의 숫자가 같은지 견줍니다." },
   ];
 }
 
@@ -69,10 +69,10 @@ function Values({ me }) {
   };
   return (
     <div className="mt-2">
-      <KV k="걸음 수" v={`어제 ${steps(yday)} · 오늘 ${steps(today)}`} />
-      <KV k="수면" v={night ? `${night.day.slice(5).replace("-", "/")} 아침 · ${hm(night.sleep_min)} (${clock(night.sleep_start)}–${clock(night.sleep_end)})` : "없음"} />
-      <KV k="심박수" v={hr.length ? hr.map((h) => `${at(h)} ${h.hr_min}–${h.hr_max}`).join(" · ") : "최근 이틀 없음"} />
-      <KV k="산소포화도" v={o2.length ? o2.map((h) => `${at(h)} 평균 ${h.o2_avg}% (최저 ${h.o2_min}%)`).join(" · ") : "최근 이틀 없음"} />
+      <KV k="걸음 수" v={`어제 ${steps(yday)}, 오늘 ${steps(today)}`} />
+      <KV k="수면" v={night ? `${night.day.slice(5).replace("-", "/")} 아침, ${hm(night.sleep_min)} (${clock(night.sleep_start)}–${clock(night.sleep_end)})` : "없음"} />
+      <KV k="심박수" v={hr.length ? hr.map((h) => `${at(h)} ${h.hr_min}–${h.hr_max}`).join(", ") : "최근 이틀 없음"} />
+      <KV k="산소포화도" v={o2.length ? o2.map((h) => `${at(h)} 평균 ${h.o2_avg}% (최저 ${h.o2_min}%)`).join(", ") : "최근 이틀 없음"} />
       <KV k="마지막 측정" v={atText(me.link.lastDataAt)} />
     </div>
   );
@@ -80,10 +80,10 @@ function Values({ me }) {
 
 const HINT = {
   steps: "어제 숫자로 견줍니다. 첫날이라 어제가 없으면, Mi Fitness 를 동기화하고 15~30분 뒤 오늘 숫자로 봅니다.",
-  sleep: "K-CARE 는 깬 시간을 뺀 잠든 시간입니다. 잠든 · 일어난 시각도 함께 봅니다.",
+  sleep: "K-CARE 는 깬 시간을 뺀 잠든 시간입니다. 잠든·일어난 시각도 함께 봅니다.",
   hr: "밴드 앱의 그 시간 값이 K-CARE 범위 안에 있으면 같음입니다.",
   o2: "그 시간대에 밴드가 잰 적이 없으면 기록 없음입니다.",
-  app: "보호자 앱 › 활동 · 수면 · 워치 화면에 위와 같은 숫자가 보이는지 봅니다.",
+  app: "보호자 앱 › 활동·수면·워치 화면에 위와 같은 숫자가 보이는지 봅니다.",
 };
 
 function Check({ row, onSaved }) {
@@ -115,7 +115,7 @@ function Check({ row, onSaved }) {
       <h4 className="text-[14px] font-bold text-navy">K-CARE 가 받은 값</h4>
       {v.loading ? <Empty>읽는 중…</Empty> : v.failed ? <Note tone="warn">값을 불러오지 못했습니다. 새로고침해 주세요.</Note> : v.me ? <Values me={v.me} /> : <Empty>받은 값이 없습니다.</Empty>}
       <h4 className="mt-5 text-[14px] font-bold text-navy">밴드 앱 화면과 견주기</h4>
-      {row.check && <p className="mt-1 text-[12px] leading-[1.7] text-muted">마지막 확인 {atText(row.check.at)} · {row.check.by} — {checkText(row.check.result)}</p>}
+      {row.check && <p className="mt-1 text-[12px] leading-[1.7] text-muted">마지막 확인 {atText(row.check.at)}, {row.check.by}: {checkText(row.check.result)}</p>}
       <div className="mt-1 divide-y divide-navy/[.06]">
         {CHECK_ITEMS.map(([k, label]) => (
           <fieldset key={k} className="py-2.5">
@@ -132,15 +132,15 @@ function Check({ row, onSaved }) {
         ))}
       </div>
       {err && <p role="alert" className="mt-2 text-[12px] font-bold text-amber">{err}</p>}
-      {allPicked && !clean && <p className="mt-2 text-[12px] text-muted">걸음 · 수면 · 심박 · 산소포화도 가운데 하나는 견줘야 남길 수 있습니다.</p>}
+      {allPicked && !clean && <p className="mt-2 text-[12px] text-muted">걸음·수면·심박·산소포화도 가운데 하나는 견줘야 남길 수 있습니다.</p>}
       <Btn className="mt-3 w-full" disabled={!clean || busy} onClick={save}>{busy ? "남기는 중…" : "확인 결과 남기기"}</Btn>
-      <p className="mt-1.5 text-[11px] leading-[1.6] text-muted">같음 · 다름만 감사로그에 남습니다. 건강 숫자는 적지 않습니다.</p>
+      <p className="mt-1.5 text-[11px] leading-[1.6] text-muted">같음·다름만 감사로그에 남습니다. 건강 숫자는 적지 않습니다.</p>
       <h4 className="mt-5 text-[14px] font-bold text-navy">값이 다를 때</h4>
       <ul className="mt-1 list-disc space-y-1 pl-4 text-[12px] leading-[1.7] text-ink">
-        <li>K-CARE 가 늦음 — Mi Fitness 를 열어 밴드와 동기화하고 15~30분 뒤 다시 봅니다.</li>
-        <li>걸음이 더 많음 — 휴대폰이 센 걸음이 섞였을 수 있습니다. 헬스 커넥트의 데이터 소스 우선순위에서 Mi Fitness 를 맨 위로 둡니다.</li>
-        <li>한 가지만 없음 — Mi Fitness 와 K-CARE 양쪽의 헬스 커넥트 권한에서 그 항목이 켜져 있는지 봅니다.</li>
-        <li>보호자 앱만 다름 — 보호자 앱을 새로 고칩니다. 그래도 다르면 개발 쪽에 알려 주세요.</li>
+        <li>K-CARE 가 늦음: Mi Fitness 를 열어 밴드와 동기화하고 15~30분 뒤 다시 봅니다.</li>
+        <li>걸음이 더 많음: 휴대폰이 센 걸음이 섞였을 수 있습니다. 헬스 커넥트의 데이터 소스 우선순위에서 Mi Fitness 를 맨 위로 둡니다.</li>
+        <li>한 가지만 없음: Mi Fitness 와 K-CARE 양쪽의 헬스 커넥트 권한에서 그 항목이 켜져 있는지 봅니다.</li>
+        <li>보호자 앱만 다름: 보호자 앱을 새로 고칩니다. 그래도 다르면 개발 쪽에 알려 주세요.</li>
       </ul>
     </section>
   );
@@ -169,7 +169,7 @@ function Detail({ row, stage, reload }) {
     <>
       <div className="flex flex-wrap items-center gap-2">
         <Pill tone={stage.tone}>{stage.label}</Pill>
-        {!l && row.askedAt && <span className="text-[12px] text-muted">요청 {atText(row.askedAt)} · {ASK_DAYS}일 동안 보입니다</span>}
+        {!l && row.askedAt && <span className="text-[12px] text-muted">요청 {atText(row.askedAt)}, {ASK_DAYS}일 동안 보입니다</span>}
       </div>
       <p className="mt-2 text-[13px] font-medium leading-[1.7] text-ink">{NEXT[stage.key]}</p>
       <div className="mt-3 flex flex-wrap gap-2">
@@ -180,14 +180,14 @@ function Detail({ row, stage, reload }) {
       {msg?.show && <pre className="mt-2 whitespace-pre-wrap rounded-xl bg-navy/[.04] p-3 text-[12px] leading-[1.7] text-ink">{guideText}</pre>}
       {l && (
         <div className="mt-3">
-          <KV k="휴대폰 · 앱" v={`${l.device || "—"} · K-CARE ${l.appVersion || "—"}`} />
-          <KV k="기록한 앱" v={[...new Set(l.sources.map(sourceName))].join(" · ") || "아직 없음"} />
+          <KV k="휴대폰·앱" v={`${l.device || "—"}, K-CARE ${l.appVersion || "—"}`} />
+          <KV k="기록한 앱" v={[...new Set(l.sources.map(sourceName))].join(", ") || "아직 없음"} />
           <KV k="마지막 측정" v={atText(l.lastDataAt)} />
           <KV k="마지막으로 받은 때" v={atText(l.lastSeenAt)} />
         </div>
       )}
       <h4 className="mt-5 text-[14px] font-bold text-navy">연결 순서 (샤오미 밴드)</h4>
-      <p className="mb-3 mt-0.5 text-[12px] text-muted">갤럭시 핏은 2 · 3번을 Mi Fitness 대신 삼성헬스에서 합니다.</p>
+      <p className="mb-3 mt-0.5 text-[12px] text-muted">갤럭시 핏은 2, 3번을 Mi Fitness 대신 삼성헬스에서 합니다.</p>
       <Steps steps={stepsOf(stage.key)} />
       {l?.lastDataAt && <Check key={row.elderId} row={row} onSaved={async () => (await reload(), setMsg({ t: "확인 결과를 남겼습니다" }))} />}
     </>
@@ -232,16 +232,16 @@ export default function Bands() {
             })}
           </div>
           <div className="mt-3">
-            <Note tone="info">건강정보 동의와 헬스 커넥트 권한은 어르신이 자기 휴대폰에서 해야 합니다. 관제는 연결 요청을 보내고, 들어온 값을 확인합니다. 실시간 기록이 아니므로 응급은 센서 · SOS 로 봅니다.</Note>
+            <Note tone="info">건강정보 동의와 헬스 커넥트 권한은 어르신이 자기 휴대폰에서 해야 합니다. 관제는 연결 요청을 보내고, 들어온 값을 확인합니다. 실시간 기록이 아니므로 응급은 센서, SOS 로 봅니다.</Note>
           </div>
           <div className="mt-3">
             <Table
               cols={[
                 { k: "name", label: "어르신", render: (r) => <><div className="font-bold text-navy">{r.name}</div><div className="text-[11px] text-muted">{r.family}</div></> },
                 { k: "stage", label: "단계", render: (r) => <Pill tone={r.stage.tone}>{r.stage.label}</Pill> },
-                { k: "device", label: "휴대폰 · 기록한 앱", render: (r) => (r.link ? <span className="text-[12px]">{[r.link.device || "—", ...new Set(r.link.sources.map(sourceName))].join(" · ")}</span> : "—") },
+                { k: "device", label: "휴대폰, 기록한 앱", render: (r) => (r.link ? <span className="text-[12px]">{[r.link.device || "—", ...new Set(r.link.sources.map(sourceName))].join(", ")}</span> : "—") },
                 { k: "data", label: "마지막 측정", render: (r) => <span className="font-num text-[12px]">{r.link ? atText(r.link.lastDataAt) : "—"}</span> },
-                { k: "check", label: "값 확인", render: (r) => <span className="text-[12px]">{r.check ? `${atText(r.check.at)} · ${r.check.by}` : "—"}</span> },
+                { k: "check", label: "값 확인", render: (r) => <span className="text-[12px]">{r.check ? `${atText(r.check.at)}, ${r.check.by}` : "—"}</span> },
               ]}
               rows={shown}
               rowKey={(r) => r.elderId}

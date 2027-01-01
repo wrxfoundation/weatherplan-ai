@@ -41,7 +41,7 @@ export default function VisitFlow({ role = "ops" }) {
         type: "pushEvent",
         payload: {
           kind: "일정",
-          text: `${step.title} — ${v.elderName || LIVE_ELDER}님 (${step.notify.join(" · ")} 알림)`,
+          text: `${step.title}: ${v.elderName || LIVE_ELDER}님 (${step.notify.join(", ")} 알림)`,
           color: "#8FA9CC",
         },
       });
@@ -52,16 +52,16 @@ export default function VisitFlow({ role = "ops" }) {
     <div className="min-w-0 rounded-2xl border border-navy/[.08] bg-white/60 p-4">
       <div className="flex flex-wrap items-center gap-2">
         {/* '다음 정기 안심방문'이라고 못 박는다 — 같은 화면의 오늘 병원 동행(짝 출발 확정)과 다른 건이다 (2026-10-02 QA) */}
-        <span className="text-[15px] font-bold text-navy">다음 정기 안심방문 · 업무흐름</span>
+        <span className="text-[15px] font-bold text-navy">다음 정기 안심방문, 업무흐름</span>
         <span
           className="rounded-full px-2 py-0.5 text-[11px] font-bold"
           style={{ color: st.fg, background: st.bg }}
         >
-          {cur > 0 ? `${cur}/8 · ` : ""}
+          {cur > 0 ? `${cur}/8, ` : ""}
           {st.label}
         </span>
         <span className="ml-auto font-num text-[12px] text-muted">
-          {v.elderName || LIVE_ELDER}님 · {v.at}
+          {v.elderName || LIVE_ELDER}님, {v.at}
         </span>
       </div>
 
@@ -101,9 +101,9 @@ export default function VisitFlow({ role = "ops" }) {
       {/* ② 관제 검토 — 팀 배정 + 배차 */}
       {isOps && v.status === "review" && (
         <div className="mt-3 rounded-xl border border-gold/30 bg-gold/[.06] p-3.5">
-          <div className="text-[13px] font-bold text-navy">팀 배정 · 배차 검토</div>
+          <div className="text-[13px] font-bold text-navy">팀 배정·배차 검토</div>
           <p className="mt-1 text-[12px] leading-[1.65] text-muted">
-            이 방문은 <b className="text-navy">{crewLabel(crew)}</b>입니다 — {crewReason(v.kind)}
+            이 방문은 <b className="text-navy">{crewLabel(crew)}</b>입니다. {crewReason(v.kind)}
           </p>
           <div className="mt-2.5 flex flex-wrap gap-1.5">
             {crewChoices().slice(0, crew).map((n) => (
@@ -137,14 +137,14 @@ export default function VisitFlow({ role = "ops" }) {
           <div className="mt-3 flex gap-2">
             <button
               disabled={(v.crew || []).length < crew || !v.vehicle}
-              onClick={() => go("approved", `${crewLabel(crew)} · 차량 ${v.vehicle}`)}
+              onClick={() => go("approved", `${crewLabel(crew)}, 차량 ${v.vehicle}`)}
               className="btn-press flex-[2] rounded-xl bg-navy py-2.5 text-[13.5px] font-bold text-white disabled:opacity-40"
             >
               {inCenter() && crewChoices().length < crew
-                ? `${crewLabel(crew)} 방문 — 이 센터에 승인된 컨시어지가 ${crew}명 이상이어야 배정할 수 있습니다 (지금 ${crewChoices().length}명)`
+                ? `${crewLabel(crew)} 방문: 이 센터에 승인된 컨시어지가 ${crew}명 이상이어야 배정할 수 있습니다 (지금 ${crewChoices().length}명)`
                 : (v.crew || []).length < crew || !v.vehicle
-                ? "인원 · 차량을 채워야 승인할 수 있습니다"
-                : "일정계획 승인 — 4개 화면에 반영"}
+                ? "인원·차량을 채워야 승인할 수 있습니다"
+                : "일정계획 승인: 4개 화면에 반영"}
             </button>
             <button
               onClick={() => setRejectWhy(rejectWhy === null ? "" : null)}
@@ -157,11 +157,11 @@ export default function VisitFlow({ role = "ops" }) {
           {rejectWhy !== null && (
             <div className="mt-2 rounded-lg border border-amber/30 bg-white/70 p-2.5">
               <label className="block text-[11.5px] font-bold text-muted">
-                반려 사유 — 방문 이력에 남고, 일정을 다시 잡는 데 쓰입니다
+                반려 사유: 방문 이력에 남고, 일정을 다시 잡는 데 쓰입니다
                 <input
                   value={rejectWhy}
                   onChange={(e) => setRejectWhy(e.target.value)}
-                  placeholder="예: 그날 차량이 없습니다 · 오후로 다시 잡아 주세요"
+                  placeholder="예: 그날 차량이 없습니다. 오후로 다시 잡아 주세요"
                   className="mt-1 w-full rounded-lg border border-navy/15 bg-white px-2.5 py-2 text-[13px] font-medium text-ink outline-none focus:border-gold"
                 />
               </label>
@@ -172,12 +172,12 @@ export default function VisitFlow({ role = "ops" }) {
                 <button
                   disabled={!rejectWhy.trim()}
                   onClick={() => {
-                    go("rejected", `일정 반려 — ${rejectWhy.trim()}`);
+                    go("rejected", `일정 반려: ${rejectWhy.trim()}`);
                     setRejectWhy(null);
                   }}
                   className="btn-press flex-[2] rounded-lg bg-amber py-2 text-[12.5px] font-bold text-white disabled:opacity-40"
                 >
-                  반려 — 다시 잡게 하기
+                  반려: 다시 잡게 하기
                 </button>
               </div>
             </div>
@@ -189,7 +189,7 @@ export default function VisitFlow({ role = "ops" }) {
       {!isOps && v.status === "approved" && (
         <div className="mt-3 rounded-xl border border-navy/12 p-3.5">
           {/* 푸시 · 알림톡은 아직 연결 전이다 — '예약되었습니다'라고 하면 아무도 받지 않는 알림을 믿게 된다 (2026-10-26 점검) */}
-          <div className="text-[13px] font-bold text-navy">D-7 · D-3 · D-1 에 확인할 일 — 자동 알림은 연결 전이라 날짜에 맞춰 직접 확인합니다</div>
+          <div className="text-[13px] font-bold text-navy">D-7, D-3, D-1 에 확인할 일. 자동 알림은 연결 전이라 날짜에 맞춰 직접 확인합니다</div>
           <ul className="mt-2 space-y-1.5">
             {REMINDERS.map((r) => (
               <li key={r.d} className="flex items-start gap-2 text-[12px] leading-[1.6]">
@@ -197,16 +197,16 @@ export default function VisitFlow({ role = "ops" }) {
                 <span className="min-w-0 flex-1 text-muted">
                   <b className="text-ink">{r.msg}</b>
                   <br />
-                  {r.action} · 대상 {r.to.join(" · ")}
+                  {r.action}, 대상 {r.to.join(", ")}
                 </span>
               </li>
             ))}
           </ul>
           <button
-            onClick={() => go("confirmed", "일정 변경 없음 — 컨펌")}
+            onClick={() => go("confirmed", "일정 변경 없음: 컨펌")}
             className="btn-press mt-3 w-full rounded-xl bg-navy py-2.5 text-[13.5px] font-bold text-white"
           >
-            일정 변경 없음 — 방문 컨펌
+            일정 변경 없음: 방문 컨펌
           </button>
         </div>
       )}
@@ -214,9 +214,9 @@ export default function VisitFlow({ role = "ops" }) {
       {/* ⑤ 사전 통화 체크 — 컨시어지가 체크하면 관제 화면에 그대로 뜬다 */}
       {v.status === "confirmed" && (
         <div className="mt-3 rounded-xl border border-navy/12 p-3.5">
-          <div className="text-[13px] font-bold text-navy">D-3 · D-1 사전 통화</div>
+          <div className="text-[13px] font-bold text-navy">D-3, D-1 사전 통화</div>
           <p className="mt-1 text-[12px] text-muted">
-            {isOps ? "컨시어지의 통화 여부가 여기에 표시됩니다." : "통화 후 체크해 주세요 — 관제에 바로 표시됩니다."}
+            {isOps ? "컨시어지의 통화 여부가 여기에 표시됩니다." : "통화 후 체크해 주세요. 관제에 바로 표시됩니다."}
           </p>
           <div className="mt-2.5 flex gap-2">
             {[
@@ -243,10 +243,10 @@ export default function VisitFlow({ role = "ops" }) {
           </div>
           {!isOps && v.calls?.elder && v.calls?.guardian && (
             <button
-              onClick={() => go("called", "어르신 · 보호자 통화 완료")}
+              onClick={() => go("called", "어르신·보호자 통화 완료")}
               className="btn-press mt-2.5 w-full rounded-xl bg-navy py-2.5 text-[13.5px] font-bold text-white"
             >
-              통화 완료 — 관제 보고
+              통화 완료: 관제 보고
             </button>
           )}
         </div>
@@ -266,14 +266,14 @@ export default function VisitFlow({ role = "ops" }) {
                 dispatch({ type: "patchVisit", patch: { gpsAt: Date.now() } });
                 // 보호자 홈 '지금 곁에 있어요'가 읽는 체크인도 같이 — 여기서 GPS 도착을 눌러도 보호자에게는 아무것도 뜨지 않았다 (2026-10-26 점검)
                 if (!state.visit?.checkedIn) dispatch({ type: "audit", patch: { checkedIn: true }, event: { kind: "gps", label: "GPS 도착 확인 (업무흐름)" } });
-                go("arrived", "GPS 도착 확인 — 관제 · 보호자 알림");
+                go("arrived", "GPS 도착 확인: 관제·보호자 알림");
               }}
               className="btn-press flex w-full items-center gap-2 rounded-xl bg-navy py-3 text-[14px] font-bold text-white disabled:opacity-40"
             >
               <span className="ml-3">
                 <Icon name="pin" size={17} />
               </span>
-              현장 도착 — GPS 체크인
+              현장 도착, GPS 체크인
             </button>
           )}
           {v.status === "arrived" && (
@@ -286,7 +286,7 @@ export default function VisitFlow({ role = "ops" }) {
             >
               {/* 녹화 중 표시는 금색 — 빨강은 위험 신호(SOS · 낙상) 전용 (2026-10-19 점검) */}
               <span className="ml-3 h-[9px] w-[9px] animate-livePing rounded-full bg-gold" />
-              녹화 시작 — 초인종은 그 다음입니다
+              녹화 시작. 초인종은 그 다음입니다
             </button>
           )}
         </div>
@@ -295,7 +295,7 @@ export default function VisitFlow({ role = "ops" }) {
       {/* ⑧ 업무 수행 · 보완사항 두 갈래 */}
       {v.status === "recording" && (
         <div className="mt-3 rounded-xl border border-navy/12 p-3.5">
-          <div className="text-[13px] font-bold text-navy">21항목 체크 중 · 보완사항이 나오면</div>
+          <div className="text-[13px] font-bold text-navy">21항목 체크 중, 보완사항이 나오면</div>
           <div className="mt-2 space-y-2">
             {FOLLOWUP_ROUTES.map((r) => (
               <div key={r.key} className="rounded-lg bg-navy/[.04] px-3 py-2">
@@ -309,10 +309,10 @@ export default function VisitFlow({ role = "ops" }) {
             <>
               <button
                 disabled={!reportIn}
-                onClick={() => reportIn && go("done", `21항목 중 ${doneN}개 확인 · 리포트 제출됨`)}
+                onClick={() => reportIn && go("done", `21항목 중 ${doneN}개 확인, 리포트 제출됨`)}
                 className="btn-press mt-3 w-full rounded-xl bg-navy py-2.5 text-[13.5px] font-bold text-white disabled:opacity-40"
               >
-                방문 완료 — 업무흐름 닫기
+                방문 완료: 업무흐름 닫기
               </button>
               {!reportIn && (
                 <p className="mt-1.5 text-[11.5px] leading-[1.6] text-muted">점검표에서 리포트를 제출하면 닫을 수 있습니다 (지금 {doneN}개 확인).</p>
@@ -345,8 +345,8 @@ export default function VisitFlow({ role = "ops" }) {
                 </span>
                 <span className="min-w-0 flex-1 text-ink">
                   <b>{VISIT_STATUS[t.status]?.label || t.status}</b>
-                  {t.actor && <span className="text-muted"> · {t.actor}</span>}
-                  {t.note && <span className="text-muted"> — {t.note}</span>}
+                  {t.actor && <span className="text-muted">, {t.actor}</span>}
+                  {t.note && <span className="text-muted">, {t.note}</span>}
                 </span>
               </li>
             ))}

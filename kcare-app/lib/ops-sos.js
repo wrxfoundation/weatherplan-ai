@@ -70,16 +70,16 @@ function seedIncidents(now) {
       age: 78,
       sev: "danger",
       cause: "심박수 위험기준 초과",
-      value: "132 bpm · 7분 지속",
-      threshold: "개별 위험 기준 120 bpm 이상 · 2분 지속 (표준 130)",
+      value: "132 bpm, 7분 지속",
+      threshold: "개별 위험 기준 120 bpm 이상, 2분 지속 (표준 130)",
       startedAt: kimStart,
       state: "ack",
       controller: "김태영",
       step: "confirm",
-      steps: { confirm: { at: kimStart + 40000, by: "김태영", memo: "워치 정상 수신 · 수치 확인 중 (안정시 71 bpm 대비 급상승)" } },
+      steps: { confirm: { at: kimStart + 40000, by: "김태영", memo: "워치 정상 수신, 수치 확인 중 (안정시 71 bpm 대비 급상승)" } },
       signals: [
-        { at: kimStart, text: "심박 132 bpm — 개별 위험 기준 120 bpm 초과 · 2분 지속" },
-        { at: kimStart + 3 * MIN, text: "심박 128 bpm — 위험 기준 지속 중 (반복 알림 병합)" },
+        { at: kimStart, text: "심박 132 bpm: 개별 위험 기준 120 bpm 초과, 2분 지속" },
+        { at: kimStart + 3 * MIN, text: "심박 128 bpm: 위험 기준 지속 중 (반복 알림 병합)" },
       ],
       alerts: 3,
       closed: null,
@@ -97,12 +97,12 @@ function seedIncidents(now) {
       controller: "김태영",
       step: "call2",
       steps: {
-        confirm: { at: parkStart + 8000, by: "김태영", result: "done", memo: "낙상 감지 후 2분 18초 무동작 확인 · 위치 자택 3층" },
-        call1: { at: parkStart + 13000, by: "김태영", result: "noanswer", tries: [{ at: parkStart + 13000, result: "noanswer", note: "12초 발신 · 응답 없음" }], next: "2차 전화" },
+        confirm: { at: parkStart + 8000, by: "김태영", result: "done", memo: "낙상 감지 후 2분 18초 무동작 확인, 위치 자택 3층" },
+        call1: { at: parkStart + 13000, by: "김태영", result: "noanswer", tries: [{ at: parkStart + 13000, result: "noanswer", note: "12초 발신, 응답 없음" }], next: "2차 전화" },
       },
       signals: [
-        { at: parkStart, text: "낙상 감지 (워치 충격 센서) — 이후 무동작" },
-        { at: parkStart + 60000, text: "거실 mmWave 움직임 없음 지속 — 같은 사건에 병합" },
+        { at: parkStart, text: "낙상 감지 (워치 충격 센서): 이후 무동작" },
+        { at: parkStart + 60000, text: "거실 mmWave 움직임 없음 지속, 같은 사건에 병합" },
       ],
       alerts: 2,
       closed: null,
@@ -183,9 +183,9 @@ function start(customer, cause) {
     const sosButton = /SOS 버튼/.test(cause || "");
     patch(existing.id, (inc) => ({
       ...inc,
-      ...(sosButton && !/SOS 버튼/.test(inc.cause || "") ? { cause: `어르신 SOS 버튼 발신 · 이전 신호: ${inc.cause}`, state: "new" } : {}),
+      ...(sosButton && !/SOS 버튼/.test(inc.cause || "") ? { cause: `어르신 SOS 버튼 발신, 이전 신호: ${inc.cause}`, state: "new" } : {}),
       alerts: (inc.alerts || 0) + 1,
-      signals: [...(inc.signals || []), { at: now, text: `${cause || c.cause || "추가 이상징후"}${c.value ? ` · ${c.value}` : ""} — 기존 사건에 추가` }],
+      signals: [...(inc.signals || []), { at: now, text: `${cause || c.cause || "추가 이상징후"}${c.value ? `, ${c.value}` : ""}: 기존 사건에 추가` }],
       sev: (SEV[c.sev]?.rank ?? 9) < (SEV[inc.sev]?.rank ?? 9) ? c.sev : inc.sev,
     }));
     return existing.id;
@@ -206,7 +206,7 @@ function start(customer, cause) {
       controller: c.controller || null,
       step: "confirm",
       steps: {},
-      signals: [{ at: now, text: `${cause || c.cause || "SOS 대응 시작"}${c.value ? ` · ${c.value}` : ""}` }],
+      signals: [{ at: now, text: `${cause || c.cause || "SOS 대응 시작"}${c.value ? `, ${c.value}` : ""}` }],
       alerts: 1,
       closed: null,
     },
@@ -246,7 +246,7 @@ function setStep(id, stepKey, record = {}, opts = {}) {
     // 어르신 본인과 통화가 연결되면 남은 어르신 전화(2차 · 3차)는 할 필요가 없다 — '건너뜀'으로 남기고 보호자 연락으로
     if (rest.result === "connected" && opts.advance !== false && stepKey === inc.step && ["call1", "call2"].includes(stepKey)) {
       ["call2", "call3"].forEach((k) => {
-        if (STEP_INDEX[k] > STEP_INDEX[stepKey] && !steps[k]?.result) steps[k] = { ...(steps[k] || {}), at: now, by: merged.by, result: "skip", byConnect: true, memo: `${STEP_ORDER[STEP_INDEX[stepKey]].title} 연결 — 추가 전화 불필요` };
+        if (STEP_INDEX[k] > STEP_INDEX[stepKey] && !steps[k]?.result) steps[k] = { ...(steps[k] || {}), at: now, by: merged.by, result: "skip", byConnect: true, memo: `${STEP_ORDER[STEP_INDEX[stepKey]].title} 연결: 추가 전화 불필요` };
       });
     }
     let step = inc.step;
@@ -274,7 +274,7 @@ function jumpTo(id, target, by) {
     for (let j = from; j < ti; j++) {
       const k = STEP_ORDER[j].k;
       const prev = steps[k] || {};
-      if (!prev.result) steps[k] = { ...prev, at: now, by: who, result: "skip", jumpSkip: { target, prevAt: prev.at ?? null, prevBy: prev.by ?? null, prevMemo: prev.memo ?? "" }, memo: prev.memo ? `${prev.memo} · ${JUMP_LABEL[target] || "바로 진행"}` : JUMP_LABEL[target] || "바로 진행" };
+      if (!prev.result) steps[k] = { ...prev, at: now, by: who, result: "skip", jumpSkip: { target, prevAt: prev.at ?? null, prevBy: prev.by ?? null, prevMemo: prev.memo ?? "" }, memo: prev.memo ? `${prev.memo}, ${JUMP_LABEL[target] || "바로 진행"}` : JUMP_LABEL[target] || "바로 진행" };
     }
     const step = steps[target]?.result ? firstOpenFrom(steps, ti + 1) : target;
     return { ...inc, steps, step, state: "active", controller: inc.controller || who };
@@ -313,7 +313,7 @@ function close(id, { result, reason, outcome, by = "김태영" }) {
     state: "closed",
     step: "report",
     closed: { at: now, by, result, reason, outcome },
-    steps: { ...inc.steps, close: { at: now, by, result: "done", memo: `${result} · ${reason}` } },
+    steps: { ...inc.steps, close: { at: now, by, result: "done", memo: `${result}, ${reason}` } },
   }));
 }
 
@@ -372,7 +372,7 @@ export function SosBanner({ onOpen }) {
       <span className="flex min-w-0 flex-1 flex-wrap items-center gap-2 text-[13px] text-ink">
         <SevPill sev={top.sev} />
         <span className="font-bold text-navy">{top.customer}</span>
-        <span className="truncate">{top.cause} · {top.value}</span>
+        <span className="truncate">{top.cause}, {top.value}</span>
         <span className="font-num text-[12px] font-bold text-danger">경과 {now ? fmtElapsed(now - top.startedAt) : "--:--"}</span>
         {open.length > 1 && <span className="text-[12px] text-muted">외 {open.length - 1}건</span>}
         {unread > 0 && <Pill tone="danger">미확인 {unread}</Pill>}

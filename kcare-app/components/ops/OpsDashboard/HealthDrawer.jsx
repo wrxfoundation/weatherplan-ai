@@ -53,7 +53,7 @@ function TrendChart({ data, lines, unit, xStart, xEnd }) {
   const dMin = Math.min(...data);
   const dMax = Math.max(...data);
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={`변화 그래프 · 최저 ${dMin}${unit} 최고 ${dMax}${unit} 현재 ${last}${unit}`}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={`변화 그래프, 최저 ${dMin}${unit} 최고 ${dMax}${unit} 현재 ${last}${unit}`}>
       <line x1={L} x2={W - R} y1={y(dMin)} y2={y(dMin)} stroke="rgba(10,31,60,.08)" />
       <line x1={L} x2={W - R} y1={y(dMax)} y2={y(dMax)} stroke="rgba(10,31,60,.08)" />
       {lines.map((l) => (
@@ -93,8 +93,8 @@ export default function HealthDrawer({ name, row, open, onClose, onStartSos }) {
       open={open}
       onClose={onClose}
       width={620}
-      title={`${c.name} · 실시간 건강정보`}
-      sub={`${c.age ? `${c.age}세 · ` : ""}${c.district} · 담당 컨시어지 ${c.concierge.main} · ${c.ltc}`}
+      title={`${c.name}, 실시간 건강정보`}
+      sub={`${c.age ? `${c.age}세, ` : ""}${c.district}, 담당 컨시어지 ${c.concierge.main}, ${c.ltc}`}
       footer={
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-[12px] text-muted">
@@ -117,7 +117,7 @@ export default function HealthDrawer({ name, row, open, onClose, onStartSos }) {
             {c.personal && <Pill tone="gold">개별 기준 적용</Pill>}
           </div>
           <div className="mt-0.5 text-[12px] text-muted">
-            {row ? `${row.signal} · ${row.value} (기준 ${row.threshold})` : "현재 이상징후 없음"}
+            {row ? `${row.signal}, ${row.value} (기준 ${row.threshold})` : "현재 이상징후 없음"}
           </div>
         </div>
       </div>
@@ -162,11 +162,11 @@ export default function HealthDrawer({ name, row, open, onClose, onStartSos }) {
         </div>
         <Tabs className="mt-2" value={range} onChange={setRange} tabs={RANGES.map(([k, label]) => [k, label])} />
         {h.noDevice ? (
-          <div className="mt-3"><Note>실시간으로 받는 워치 · 센서가 없어 변화 그래프가 없습니다. 밴드를 연결한 분의 기록은 어르신 관리 › 워치·센서에 있습니다 — 늦게 오는 기록이라 응급 판단에 쓰지 마세요.</Note></div>
+          <div className="mt-3"><Note>실시간으로 받는 워치·센서가 없어 변화 그래프가 없습니다. 밴드를 연결한 분의 기록은 어르신 관리 › 워치·센서에 있습니다. 늦게 오는 기록이라 응급 판단에 쓰지 마세요.</Note></div>
         ) : (
         <div className="card-glass mt-3 rounded-xl p-3">
           <div className="flex items-baseline justify-between text-[12px] text-muted">
-            <span>{mLabel} · {RANGES.find((r) => r[0] === range)?.[3]} 간격</span>
+            <span>{mLabel}, {RANGES.find((r) => r[0] === range)?.[3]} 간격</span>
             <span className="font-num">현재 {series[metric][series[metric].length - 1]}{unit}</span>
           </div>
           <TrendChart data={series[metric]} lines={thresholdsFor(metric, c.personal)} unit={unit} xStart={X_LABELS[range][0]} xEnd={X_LABELS[range][1]} />
@@ -178,12 +178,12 @@ export default function HealthDrawer({ name, row, open, onClose, onStartSos }) {
         <h4 className="text-[14px] font-bold text-navy">고객 기본정보</h4>
         <div className="mt-1">
           <KV k="자택 주소" v={c.address} />
-          <KV k="주요 질환" v={c.conditions.join(" · ")} />
-          <KV k="복용약" v={c.meds.join(" · ")} />
-          <KV k="알레르기" v={c.allergies.join(" · ")} />
-          <KV k="보호자" v={c.guardians.length ? c.guardians.map((g) => `${g.name}(${g.rel}·${g.role})`).join(" · ") : "등록 확인 필요"} />
-          <KV k="담당 컨시어지" v={`주 ${c.concierge.main} · 부 ${c.concierge.sub}`} />
-          <KV k="사전동의" v={`${c.consent.entry} · ${c.consent.measure}`} />
+          <KV k="주요 질환" v={c.conditions.join(", ")} />
+          <KV k="복용약" v={c.meds.join(", ")} />
+          <KV k="알레르기" v={c.allergies.join(", ")} />
+          <KV k="보호자" v={c.guardians.length ? c.guardians.map((g) => `${g.name}(${g.rel}·${g.role})`).join(", ") : "등록 확인 필요"} />
+          <KV k="담당 컨시어지" v={`주 ${c.concierge.main}, 부 ${c.concierge.sub}`} />
+          <KV k="사전동의" v={`${c.consent.entry}, ${c.consent.measure}`} />
         </div>
       </section>
 

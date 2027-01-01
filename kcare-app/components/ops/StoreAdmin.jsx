@@ -128,7 +128,7 @@ export default function StoreAdmin() {
     setAsking(null);
     if (r.ok) {
       close();
-      setMsg({ tone: "ok", text: `${product.name || base.name} — 저장했습니다. 고객 화면에 바로 반영됩니다.` });
+      setMsg({ tone: "ok", text: `${product.name || base.name}: 저장했습니다. 고객 화면에 바로 반영됩니다.` });
       return;
     }
     if (r.fields) setErrors(r.fields);
@@ -163,7 +163,7 @@ export default function StoreAdmin() {
           {status === "guest"
             ? auth.user
               ? `${STORE_ERRORS[why] || "로그인이 끝났습니다. 다시 로그인해 주세요."} 지금은 고객 화면에 나가는 상품만 보입니다.`
-              : "로그인하지 않은 시연 화면입니다 — 보기만 할 수 있습니다. 고치려면 센터 관리자나 쇼핑몰 담당 계정으로 로그인해 주세요."
+              : "로그인하지 않은 시연 화면입니다. 보기만 할 수 있습니다. 고치려면 센터 관리자나 쇼핑몰 담당 계정으로 로그인해 주세요."
             : !ready
               ? "아직 고칠 수 없습니다. Supabase SQL Editor 에서 products.sql 을 한 번 실행하면 여기서 바로 고칠 수 있습니다. 그때까지 고객 화면은 아래 기본 상품으로 나갑니다."
               : "보기만 할 수 있습니다. 고치기는 센터 관리자와 쇼핑몰 담당 계정이 합니다."}
@@ -178,7 +178,7 @@ export default function StoreAdmin() {
       <Panel className="p-4 sm:p-5">
         <PanelHead
           title="상품"
-          sub={`${STORE_CATEGORY.name} · 판매 중 ${count("sale")} · 판매 중지 ${count("stopped")}${count("hidden") ? ` · 숨김 ${count("hidden")}` : ""}`}
+          sub={`${STORE_CATEGORY.name}, 판매 중 ${count("sale")}, 판매 중지 ${count("stopped")}${count("hidden") ? `, 숨김 ${count("hidden")}` : ""}`}
           right={canEdit && <Btn onClick={() => open(NEW)}>새 상품 등록</Btn>}
         />
         <ul className="mt-3 space-y-2">
@@ -224,7 +224,7 @@ export default function StoreAdmin() {
         </ul>
         {products.length === 0 && <Empty>등록한 상품이 없습니다.</Empty>}
         <p className="mt-3 text-[12px] leading-[1.7] text-muted">
-          저장하면 보호자 · 어르신 스토어, 컨시어지 제안, 안전진단, 결제 금액에 바로 반영됩니다. 배송비는 모두 무료로 나갑니다. 이미 끝난 주문과 이미 보낸 결제 부탁 · 제안은 그때 금액 그대로입니다.
+          저장하면 보호자·어르신 스토어, 컨시어지 제안, 안전진단, 결제 금액에 바로 반영됩니다. 배송비는 모두 무료로 나갑니다. 이미 끝난 주문과 이미 보낸 결제 부탁·제안은 그때 금액 그대로입니다.
         </p>
       </Panel>
 
@@ -232,7 +232,7 @@ export default function StoreAdmin() {
 
       {ready && (
         <Panel className="p-4 sm:p-5">
-          <PanelHead title="변경 이력" sub="최근 60건 — 누가 언제 무엇을 바꿨는지" />
+          <PanelHead title="변경 이력" sub="최근 60건: 누가 언제 무엇을 바꿨는지" />
           <LogList rows={log} nameOf={nameOf} />
         </Panel>
       )}
@@ -241,7 +241,7 @@ export default function StoreAdmin() {
         open={!!draft && !preview}
         onClose={() => (asking ? null : dirty ? setAsking("leave") : close())}
         title={openId === NEW ? "새 상품 등록" : canEdit ? "상품 고치기" : "상품 보기"}
-        sub={openId === NEW ? STORE_CATEGORY.name : base?.updated_at ? `마지막 수정 ${stampOf(Date.parse(base.updated_at))}${base.updated_by ? ` · ${base.updated_by}` : ""}` : STORE_CATEGORY.name}
+        sub={openId === NEW ? STORE_CATEGORY.name : base?.updated_at ? `마지막 수정 ${stampOf(Date.parse(base.updated_at))}${base.updated_by ? `, ${base.updated_by}` : ""}` : STORE_CATEGORY.name}
         width={560}
         footer={
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -296,7 +296,7 @@ export default function StoreAdmin() {
                   className="card-glass mt-1 w-full rounded-[10px] px-3 py-2 text-[13px] font-medium leading-[1.7] text-navy outline-none focus:ring-1 focus:ring-gold disabled:opacity-60"
                 />
                 <span className="mt-1 block text-[11px] leading-[1.6] text-muted">
-                  {(draft.effect || "").length} / {EFFECT_MAX}자 · 줄을 바꾸면 고객 화면에도 줄이 바뀝니다. 병을 낫게 하거나 막아 준다는 말은 쓰지 않습니다.
+                  {(draft.effect || "").length} / {EFFECT_MAX}자, 줄을 바꾸면 고객 화면에도 줄이 바뀝니다. 병을 낫게 하거나 막아 준다는 말은 쓰지 않습니다.
                 </span>
               </label>
               <Err text={errors.effect} />
@@ -416,10 +416,10 @@ function LogList({ rows, nameOf }) {
       {rows.map((l) => (
         <li key={l.id} className="py-2 text-[12.5px] leading-[1.6]">
           <span className="font-num text-[11px] text-muted">
-            {stampOf(Date.parse(l.at))} · {l.by_name || "—"}
+            {stampOf(Date.parse(l.at))}, {l.by_name || "—"}
           </span>
           <div className="break-words text-ink">
-            {nameOf && <b className="text-navy">{nameOf(l.product_id)} · </b>}
+            {nameOf && <b className="text-navy">{nameOf(l.product_id)}, </b>}
             {l.field === "created" ? (
               "새 상품으로 등록"
             ) : (

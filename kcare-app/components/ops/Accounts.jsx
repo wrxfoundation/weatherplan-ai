@@ -73,13 +73,13 @@ export default function Accounts() {
     if (!asSuper || roleKey === "super") return; // 최고관리자 행은 잠근다 — 스스로 권한을 잃지 않게
     const has = matrix[roleKey].includes(permKey);
     setMatrix((m) => ({ ...m, [roleKey]: has ? m[roleKey].filter((k) => k !== permKey) : [...m[roleKey], permKey] }));
-    log("권한 매트릭스", `${roleLabel(roleKey)} · ${PERMS.find((p) => p.key === permKey).label}`, has ? "허용" : "제한", has ? "제한" : "허용");
+    log("권한 매트릭스", `${roleLabel(roleKey)}, ${PERMS.find((p) => p.key === permKey).label}`, has ? "허용" : "제한", has ? "제한" : "허용");
   };
   const saveAdd = () => {
     if (!add.name.trim() || !add.login.trim()) return;
     const id = `ac${Date.now()}`;
     setAccounts((p) => [...p, { id, login: add.login.trim(), name: add.name.trim(), role: add.role, branch: add.branch, active: true, lastLogin: null }]);
-    log("계정 추가", `${add.name.trim()} (${add.login.trim()})`, "—", `${roleLabel(add.role)} · ${add.branch}`);
+    log("계정 추가", `${add.name.trim()} (${add.login.trim()})`, "—", `${roleLabel(add.role)}, ${add.branch}`);
     setSelId(id);
     setAdd(null);
   };
@@ -89,8 +89,8 @@ export default function Accounts() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           {/* 관제 센터 공간 — 위 '회원 · 권한 (실제)'와 헷갈리지 않게 예시임을 제목에 적는다 (2026-10-06 UX 점검) */}
-          <h2 className="text-[22px] font-bold text-navy">계정 · 권한관리{centerNow() ? " (운영 설계 예시)" : ""}</h2>
-          <p className="mt-0.5 text-[13px] text-muted">권한 6종과 제한 작업 10종을 매트릭스로 관리하고, 계정의 활성 상태 · 마지막 로그인을 봅니다</p>
+          <h2 className="text-[22px] font-bold text-navy">계정, 권한관리{centerNow() ? " (운영 설계 예시)" : ""}</h2>
+          <p className="mt-0.5 text-[13px] text-muted">권한 6종과 제한 작업 10종을 매트릭스로 관리하고, 계정의 활성 상태, 마지막 로그인을 봅니다</p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <label htmlFor="ac-as-super" className="flex items-center gap-2 text-[12px] text-muted"><Toggle id="ac-as-super" on={asSuper} onChange={setAsSuper} label="최고관리자로 보기 (데모)" />최고관리자로 보기 <span className="text-[11px]">(매트릭스 편집 시연)</span></label>
@@ -108,7 +108,7 @@ export default function Accounts() {
 
       <Panel className="!py-3">
         <div className="flex flex-wrap items-end gap-3">
-          <div className="min-w-[200px] flex-1"><Field id="ac-q" label="검색" value={q} onChange={setQ} placeholder="이름 · 계정 · 지점" /></div>
+          <div className="min-w-[200px] flex-1"><Field id="ac-q" label="검색" value={q} onChange={setQ} placeholder="이름·계정·지점" /></div>
           <div className="w-[170px]"><Field id="ac-role" label="권한" value={role} onChange={setRole} options={["전체", ...ROLES.map((r) => r.label)]} /></div>
           <div className="w-[150px]"><Field id="ac-branch" label="지점" value={branch} onChange={setBranch} options={["전체", ...BRANCHES]} /></div>
           <div className="w-[120px]"><Field id="ac-active" label="상태" value={active} onChange={setActive} options={["전체", "활성", "비활성"]} /></div>
@@ -118,10 +118,10 @@ export default function Accounts() {
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_400px]">
         <Panel>
-          <PanelHead title="계정 목록" sub="비활성 · 장기 미로그인 먼저" />
+          <PanelHead title="계정 목록" sub="비활성, 장기 미로그인 먼저" />
           <div className="mt-3">
             <Table dense rows={rows} selected={cur?.id} onRow={(a) => setSelId(a.id)} cols={[
-              { k: "name", label: "이름 · 계정", render: (a) => <div className="flex items-center gap-2"><Avatar name={a.name} size={28} tone={ROLE_TONE[a.role]} /><div><div className="font-bold text-navy">{a.name}</div><div className="font-num text-[11px] text-muted">{a.login}</div></div></div> },
+              { k: "name", label: "이름·계정", render: (a) => <div className="flex items-center gap-2"><Avatar name={a.name} size={28} tone={ROLE_TONE[a.role]} /><div><div className="font-bold text-navy">{a.name}</div><div className="font-num text-[11px] text-muted">{a.login}</div></div></div> },
               { k: "role", label: "권한", render: (a) => <Pill tone={ROLE_TONE[a.role]}>{roleLabel(a.role)}</Pill> },
               { k: "branch", label: "지점" },
               { k: "active", label: "상태", render: (a) => <Pill tone={a.active ? "ok" : "muted"} dot>{a.active ? "활성" : "비활성"}</Pill> },
@@ -136,7 +136,7 @@ export default function Accounts() {
               <Avatar name={cur.name} size={44} tone={ROLE_TONE[cur.role]} />
               <div className="min-w-0 flex-1">
                 <div className="text-[16px] font-bold text-navy">{cur.name}</div>
-                <div className="font-num text-[12px] text-muted">{cur.login} · {cur.branch}</div>
+                <div className="font-num text-[12px] text-muted">{cur.login}, {cur.branch}</div>
                 <div className="mt-1 flex flex-wrap gap-1.5"><Pill tone={ROLE_TONE[cur.role]}>{roleLabel(cur.role)}</Pill><Pill tone={cur.active ? "ok" : "muted"} dot>{cur.active ? "활성" : "비활성"}</Pill></div>
               </div>
             </div>
@@ -158,7 +158,7 @@ export default function Accounts() {
       </div>
 
       <Panel>
-        <PanelHead title="권한 매트릭스" sub={asSuper ? "칸을 누르면 허용/제한이 바뀝니다 · 최고관리자 열은 잠김" : "최고관리자만 편집할 수 있습니다 — 현재 조회 전용"} right={<Pill tone={asSuper ? "gold" : "muted"}>{asSuper ? "편집 가능" : "조회 전용"}</Pill>} />
+        <PanelHead title="권한 매트릭스" sub={asSuper ? "칸을 누르면 허용/제한이 바뀝니다. 최고관리자 열은 잠김" : "최고관리자만 편집할 수 있습니다. 현재 조회 전용"} right={<Pill tone={asSuper ? "gold" : "muted"}>{asSuper ? "편집 가능" : "조회 전용"}</Pill>} />
         <div className="mt-3">
           <Table dense rows={PERMS} rowKey={(p) => p.key} cols={[
             { k: "label", label: "제한 작업", render: (p) => <span className="font-semibold text-ink">{p.label}</span> },
@@ -170,7 +170,7 @@ export default function Accounts() {
                 const on = matrix[r.key].includes(p.key);
                 const locked = !asSuper || r.key === "super";
                 return (
-                  <button type="button" role="checkbox" aria-checked={on} aria-label={`${r.label} · ${p.label} ${on ? "허용" : "제한"}`} disabled={locked} onClick={() => togglePerm(r.key, p.key)}
+                  <button type="button" role="checkbox" aria-checked={on} aria-label={`${r.label}, ${p.label} ${on ? "허용" : "제한"}`} disabled={locked} onClick={() => togglePerm(r.key, p.key)}
                     className={`btn-press btn-inline inline-flex h-[26px] w-[26px] items-center justify-center rounded-[7px] ${locked ? "cursor-default" : ""}`}
                     style={{ background: on ? "rgba(30,122,90,.14)" : "rgba(10,31,60,.05)", color: on ? "#1E7A5A" : "rgba(10,31,60,.25)" }}>
                     {on ? <Icon name="check" size={14} strokeWidth={2.5} /> : <span aria-hidden>—</span>}
@@ -183,18 +183,18 @@ export default function Accounts() {
       </Panel>
 
       <Panel>
-        <PanelHead title="변경 이력" sub="권한 · 계정 상태 · 매트릭스 변경은 덮어쓰지 않고 쌓입니다 (감사로그와 같은 원칙)" right={<span className="font-num">{changes.length}건</span>} />
+        <PanelHead title="변경 이력" sub="권한, 계정 상태, 매트릭스 변경은 덮어쓰지 않고 쌓입니다 (감사로그와 같은 원칙)" right={<span className="font-num">{changes.length}건</span>} />
         <div className="mt-2">
           {changes.length === 0 ? <Empty>이 세션에서 변경한 내역이 없습니다.</Empty> : (
-            <ul className="space-y-1">{changes.map((c, i) => <li key={i} className="text-[12px]"><span className="font-num text-muted">{fmtDT(c.at)}</span> · {c.by} · <b className="text-ink">{c.field}</b> {c.target} · <span className="text-muted line-through">{c.before}</span> → <span className="text-green">{c.after}</span></li>)}</ul>
+            <ul className="space-y-1">{changes.map((c, i) => <li key={i} className="text-[12px]"><span className="font-num text-muted">{fmtDT(c.at)}</span>, {c.by}, <b className="text-ink">{c.field}</b> {c.target}, <span className="text-muted line-through">{c.before}</span> → <span className="text-green">{c.after}</span></li>)}</ul>
           )}
         </div>
       </Panel>
 
-      <Note>권한은 최소 권한 원칙으로 부여합니다. 상세주소 · 위치 · 건강정보 조회는 감사로그에 기록됩니다.</Note>
+      <Note>권한은 최소 권한 원칙으로 부여합니다. 상세주소·위치·건강정보 조회는 감사로그에 기록됩니다.</Note>
 
       {add && (
-        <Drawer open onClose={() => setAdd(null)} title="계정 추가" sub="추가 즉시 활성 · 첫 로그인 전까지 '로그인 기록 없음'" width={480}
+        <Drawer open onClose={() => setAdd(null)} title="계정 추가" sub="추가 즉시 활성, 첫 로그인 전까지 '로그인 기록 없음'" width={480}
           footer={<div className="flex justify-end gap-2"><Btn ghost tone="muted" onClick={() => setAdd(null)}>취소</Btn><Btn onClick={saveAdd} disabled={!add.name.trim() || !add.login.trim()}>추가</Btn></div>}>
           <div className="space-y-3">
             <Field id="ac-add-name" label="이름" required value={add.name} onChange={(v) => setAdd((a) => ({ ...a, name: v }))} />
@@ -205,7 +205,7 @@ export default function Accounts() {
         </Drawer>
       )}
 
-      <Confirm open={!!confirm} title={`계정을 ${accounts.find((a) => a.id === confirm)?.active ? "비활성" : "활성"}으로 전환합니다`} body={`${accounts.find((a) => a.id === confirm)?.name || ""} — 비활성 계정은 로그인할 수 없고, 전환 기록은 변경 이력에 남습니다.`} confirmLabel="전환" onCancel={() => setConfirm(null)} onConfirm={toggleActive} />
+      <Confirm open={!!confirm} title={`계정을 ${accounts.find((a) => a.id === confirm)?.active ? "비활성" : "활성"}으로 전환합니다`} body={`${accounts.find((a) => a.id === confirm)?.name || ""}: 비활성 계정은 로그인할 수 없고, 전환 기록은 변경 이력에 남습니다.`} confirmLabel="전환" onCancel={() => setConfirm(null)} onConfirm={toggleActive} />
     </div>
   );
 }
