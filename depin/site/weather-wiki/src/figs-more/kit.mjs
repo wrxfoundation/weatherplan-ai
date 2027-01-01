@@ -2,7 +2,12 @@
 import{KIT,FIGS}from'../figs.mjs';
 const{D,T,P,R,C,N,A,cloud}=KIT;
 export const PUT=[];
-export function M(slug,at,h,alt,cap,body){if(FIGS['x-'+slug])throw Error('그림 이름이 겹침: x-'+slug);KIT.add('x-'+slug,h,alt,body);PUT.push({slug,at,cap,body})}
+// 어두운 화면에서도 뒤집히지 않는 색: nt 밤하늘 · nq 짙은 땅 · nw 늘 흰 것 · nk 흰 것 위의 글자 · ng 밤하늘 위의 선(전자책 화면에서도 보이게 밝은 색)
+// kn 짙은 동그라미 위의 글자 · ki 늘 본문색 글자 · kw · kc 색판 위에서도 읽히게 짙게 한 주황 · 파랑 글자
+// wt 주황 글자(글 안의 표 이름 .tx .wt 와 겹쳐 글자가 커지므로 이름을 떼고 색만 칠한다)
+// style.css 를 건드리지 않으려고 여기서 바로 칠한다
+const FIX={nt:'fill:#14273b',nq:'fill:#42566a',nw:'fill:#eaf1f6',nk:'fill:#1c2a38',wt:'fill:var(--warm)',kn:'fill:var(--card)',ki:'fill:var(--ink)',kw:'fill:color-mix(in srgb,var(--warm) 52%,var(--ink))',kc:'fill:color-mix(in srgb,var(--cold) 52%,var(--ink))',ng:'--warm:#f0906a;--cold:#8dbfec;--ink-3:#8fa0ae'},fx=s=>s.replace(/class="([^"]*)\b(nt|nq|nw|nk|ng|kn|ki|kw|kc|wt)\b([^"]*)"((?: [a-z-]+="[^"]*")*?)(?: style="([^"]*)")?(?=[ >\/])/g,(_,a,k,b,m,y)=>`class="${(a+b).replace(/ +/g,' ').trim()}"${m} style="${FIX[k]}${y?';'+y:''}"`);
+export function M(slug,at,h,alt,cap,body){body=fx(body);if(FIGS['x-'+slug])throw Error('그림 이름이 겹침: x-'+slug);KIT.add('x-'+slug,h,alt,body);PUT.push({slug,at,cap,body})}
 
 // ── 더 쓰는 도우미
 // 글자 너비 어림: 한글 12.6, 빈칸 3.6, 나머지 7.6
@@ -11,7 +16,7 @@ export const W=s=>[...String(s)].reduce((w,c)=>w+(/[가-힣㎛℃「」]/.test(c
 export const L=(x,y,s,c='b',d=0,a='m')=>{const w=W(s)+12,X=a==='m'?x-w/2:a==='e'?x-w:x;return`<rect x="${X.toFixed(1)}" y="${y-13.500}" width="${w.toFixed(1)}" height="19" rx="6" class="pp"${D(d).replace('style="','style="fill:var(--card);opacity:.86;')||' style="fill:var(--card);opacity:.86"'}/>`+T((X+w/2).toFixed(1),y,s,'m '+c,d)};
 // 두 칸 견주기: 위에 이름, 칸마다 옅은 바탕
 export const two=(h,a,b,c='b1',e='b1')=>R(0,0,195,h,c,0,10)+R(205,0,195,h,e,0,10)+T(97,20,a,'m b')+T(302,20,b,'m b');
-export const nb=(x,y,n,d=0)=>C(x,y,9,'fc',d)+T(x,y+4.500,n,'m wh',d);
+export const nb=(x,y,n,d=0)=>C(x,y,9,'fc',d)+T(x,y+4.500,n,'m kn',d);
 // 사람(발끝 y, 키 h) · 집(바닥 y) · 나무 · 침엽수
 export const man=(x,y,h=30,c='fq',d=0)=>{const k=h/30;return C(x,+(y-h+4*k).toFixed(1),+(4*k).toFixed(1),c,d)+P(`M${(x-5*k).toFixed(1)} ${(y-12*k).toFixed(1)}V${(y-17*k).toFixed(1)}a5 5 0 0 1 ${(10*k).toFixed(1)} 0V${(y-12*k).toFixed(1)}h${(-1.5*k).toFixed(1)}V${y}h${(-3*k).toFixed(1)}v${(-9*k).toFixed(1)}h${(-1*k).toFixed(1)}v${(9*k).toFixed(1)}h${(-3*k).toFixed(1)}V${(y-12*k).toFixed(1)}z`,c,d)};
 export const house=(x,y,w=34,c='cd',d=0)=>P(`M${x} ${y}V${y-w*.55}L${x+w/2} ${y-w*.95}L${x+w} ${y-w*.55}V${y}z`,c,d)+R(x+w*.4,y-w*.34,w*.2,w*.34,'hz',d);
