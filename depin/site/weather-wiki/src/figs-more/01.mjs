@@ -1,5 +1,5 @@
 import{K}from'./kit.mjs';
-const{M,T,P,R,C,G,N,A,cloud,rain,sun,dim,L,two,nb,man,house,tree,pine,bolt,drop,eye,wave,sea,plane,bird,thermo,dots,rnd}=K;
+const{M,T,P,R,C,G,N,A,cloud,rain,sun,dim,L,two,nb,man,house,tree,pine,bolt,drop,eye,wave,sea,plane,bird,thermo,dots,rnd,scat}=K;
 
 M('acid-rain','왜 맑은 호수가 죽나',236,'공장 굴뚝의 기체가 구름에서 산이 되어 비로 내리고, 흙의 알루미늄을 녹여 호수로 흘려보내는 그림',
  '신 비는 흙 속의 알루미늄을 녹여 호수로 데려간다. 물고기와 조개에게는 독이다[^1].',

@@ -1,5 +1,5 @@
 import{K}from'./kit.mjs';
-const{M,T,P,R,C,G,N,A,cloud,rain,sun,dim,L,two,nb,man,house,tree,pine,bolt,drop,eye,wave,sea,plane,bird,thermo,dots,rnd}=K;
+const{M,T,P,R,C,G,N,A,cloud,rain,sun,dim,L,two,nb,man,house,tree,pine,bolt,drop,eye,wave,sea,plane,bird,thermo,dots,rnd,scat}=K;
 const car=(x,y,k=1,c='ts',d=0)=>`<g transform="translate(${x} ${y}) scale(${k})">`+P('M2 -12C2 -24 12 -28 28 -30C40 -46 50 -50 74 -50C96 -50 106 -44 120 -30C136 -28 144 -24 144 -12z',c,d)+P('M38 -30C46 -42 54 -44 70 -44V-30zM76 -44C92 -44 100 -40 110 -30H76z','cd',d)+C(34,-11,11,'fk',d)+C(112,-11,11,'fk',d)+C(34,-11,4,'cd',d)+C(112,-11,4,'cd',d)+'</g>';
 
 M('car-rubber-tires','지붕이 하는 일',224,'번개가 차 지붕에 떨어져 금속 겉면을 따라 흐르고 타이어를 지나 땅으로 빠지며 안쪽은 비어 있는 그림',

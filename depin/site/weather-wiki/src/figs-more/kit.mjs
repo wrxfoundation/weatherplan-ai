@@ -30,4 +30,6 @@ export const thermo=(x,y,h,f,c='fw',d=0)=>`<rect x="${x-5}" y="${y}" width="10" 
 export const dots=(pts,c='fq',r=2,d=0)=>P(pts.map(([x,y])=>`M${(x-r).toFixed(1)} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`).join(''),c,d);
 // 정해진 씨앗의 고른 난수. 지을 때마다 같은 그림이 나온다
 export const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
-export const K={...KIT,M,W,L,two,nb,man,house,tree,pine,bolt,drop,eye,wave,sea,plane,bird,thermo,dots,rnd};
+// 네모 안에 고르게 흩은 점(씨앗이 같으면 늘 같다)
+export const scat=(n,x,y,w,h,s=7)=>{const r=rnd(s*7919),c=Math.max(1,Math.round(Math.sqrt(n*w/h))),q=Math.ceil(n/c);return Array.from({length:n},(_,i)=>[+(x+w*(i%c+.15+r()*.7)/c).toFixed(1),+(y+h*((i/c|0)+.15+r()*.7)/q).toFixed(1)])};
+export const K={...KIT,scat,M,W,L,two,nb,man,house,tree,pine,bolt,drop,eye,wave,sea,plane,bird,thermo,dots,rnd};
