@@ -7,7 +7,7 @@ export default {
   names: ['Krakatoa', 'Krakatau'],
   alt: 'A column of black smoke rising high into the sky from a volcanic island across the sea, with the horizon stained red',
   key: ['4,800', 'km'], keyLabel: 'Distance to the farthest island where the explosion was heard (3,000 miles)',
-  facts: [['When', 'August 26 and 27, 1883. The largest explosion came at 10:02 a.m. on the 27th'], ['Where', 'The Sunda Strait, between Java and Sumatra'], ['Deaths', 'About 36,000, most of them from the tsunami'], ['Tsunami', 'About 41 m (135 feet) at its highest'], ['Sound', 'Heard over one thirteenth of the Earth’s surface'], ['Pressure wave', 'Recorded at some 50 observatories around the world, up to seven times'], ['Climate', 'The world cooled by as much as about 0.5°C (0.9°F) the next year']],
+  facts: [['When', 'August 26 and 27, 1883. The largest explosion came at 10:02 a.m. on the 27th'], ['Where', 'The Sunda Strait, between Java and Sumatra'], ['Deaths', 'About 36,000, most of them from the tsunami'], ['Tsunamis', 'About 41 m (135 feet) at its highest'], ['Sound', 'Heard over one thirteenth of the Earth’s surface'], ['Pressure wave', 'Recorded at some 50 observatories around the world, up to seven times'], ['Climate', 'The world cooled by as much as about 0.5°C (0.9°F) the next year']],
   days: ['The great explosion of Krakatoa', 'Fire engines are called out for a red sky'],
   body: `
 == Overview

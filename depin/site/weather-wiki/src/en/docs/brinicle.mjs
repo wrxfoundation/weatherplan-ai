@@ -6,7 +6,7 @@ export default {
   place: 'Little Razorback Island, McMurdo Sound, Antarctica',
   names: ['brinicle', 'Brinicle', 'brinicles', 'icicle of death'],
   alt: 'A long white column of ice reaching from a blue-green ice ceiling to the sea floor, where ice branches outward among scattered starfish and sea urchins',
-  key: ['-23', '°C'], keyLabel: 'The coldest the brine can get and still flow without freezing (−9°F)',
+  key: ['-23', '°C'], keyLabel: 'The coldest the brine can get and still flow without freezing (-9°F)',
   facts: [['What', 'A tube of ice that grows downward from the underside of sea ice'], ['Where', 'Frozen seas of the Antarctic and the Arctic'], ['Length', 'A few centimeters to a few meters'], ['Time taken', 'Five or six hours to reach the bottom (as filmed in Antarctica)'], ['Seawater', 'About −1.8°C (28.8°F)'], ['Brine', 'Stays liquid down to −23°C (−9°F)'], ['The name', 'Brine + icicle']],
   days: [],
   body: `

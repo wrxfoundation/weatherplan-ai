@@ -6,7 +6,7 @@ export default {
   place: 'Hyangjeokbong peak, Deogyusan, South Korea',
   names: ['rime', 'Rime', 'rime ice', 'snow monsters'],
   alt: 'Dawn on a winter ridge above a sea of clouds, with feathery ice grown to one side of bare branches and old trees covered in white',
-  key: ['-40', '°C'], keyLabel: 'How cold water drops in a cloud can get without freezing (−40°F)',
+  key: ['-40', '°C'], keyLabel: 'How cold water drops in a cloud can get without freezing (-40°F)',
   facts: [['Definition', 'Water drops below freezing that hit a tree or rock and freeze there'], ['In Korean', 'Sanggodae, or "tree frost"'], ['Color', 'White and opaque'], ['Grows toward', 'The side the wind blows from'], ['Best time to see it', 'Early on a clear, cold morning'], ['Famous places', 'Deogyusan in Korea, Mount Zao in Japan, Mount Washington in the USA']],
   days: [],
   body: `

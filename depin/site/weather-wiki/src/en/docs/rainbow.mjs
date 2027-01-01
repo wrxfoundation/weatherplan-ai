@@ -68,7 +68,7 @@ There is an amusing side to the fact that the center of a rainbow is the shadow 
 `,
   tail: 'You have to turn your back on the sun to see a rainbow. But one morning a ring stood in the sky around the sun itself, and there seemed to be three suns. What did the army that saw them do?',
   src: [
-    'Met Office, UK: What causes a rainbow?',
+    'Met Office, UK: Rainbows: optical wonders',
     'World Meteorological Organization, International Cloud Atlas: Primary rainbow',
     'Wieting, Reed College: The Cartesian Rainbow (2006)',
     'Michael Berry, Physics World: Deconstructing rainbows (2002)',

@@ -67,7 +67,7 @@ In the United States, when more than 6.4 mm (a quarter inch) of ice builds up on
   tail: 'There was a farmer who believed that every ice crystal had a face of its own. He photographed more than 5,000 snowflakes.',
   src: [
     'NOAA National Severe Storms Laboratory: Winter Weather Types',
-    'US National Weather Service: Ice and Frost',
+    'US National Weather Service: Ice Storms',
     'Seoul Shinmun (2019): Stretches of road prone to icing to be surveyed again in full (in Korean)',
     'Newsis (2019): The car that had stopped just before the crash (in Korean)',
     'Maeil Shinmun (2026): Black ice crashes at the Namsangju interchange (in Korean)',

@@ -68,7 +68,7 @@ There is one more reason for the nose-out pose. A paper published in a journal i
     'CBS News (2019): Alligators freeze in North Carolina swamp with noses above ice',
     'Popular Science (2019): This swamp is full of frozen gator snouts',
     'Inverse (2019): Alligators Frozen in North Carolina Swamp Are Somehow Still Alive',
-    'Global News (2018): Alligators make do in frozen enclosure',
+    'Global News (2018): Alligators make do in frozen zoo enclosure in ‘amazing’ display of survival: expert',
   ],
   stamp: 'be2b5b617c17af0d',
 };

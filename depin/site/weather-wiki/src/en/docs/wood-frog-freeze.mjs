@@ -68,7 +68,7 @@ Ice does not fill the whole body. About 60 percent of the water in it freezes, a
   src: [
     'US National Park Service: the wood frog in winter',
     'University of Alaska Fairbanks (2014): on frogs that stock up on glucose to survive the cold',
-    'National Audubon Society: These Frogs Freeze to Survive the Alaskan Winter',
+    'National Audubon Society: Frogs Freeze to Survive the Alaskan Winter',
   ],
   quotes: 'original',
   stamp: 'a1215e6b59b5bcd8',

@@ -76,7 +76,7 @@ In Chile's [[atacama|Atacama Desert]], too, fields of flowers spread out in the 
     'US National Park Service, Death Valley: Wildflowers',
     'US National Park Service, Death Valley (2016): news release on the 2016 bloom',
     'NOVA, PBS (2016): Death Valley Is Now Exploding With Color Thanks to a Freak October Storm',
-    'Smithsonian Magazine (2026): Vibrant wildflowers are blanketing Death Valley National Park in the most breathtaking bloom in a decade',
+    'Smithsonian Magazine (2026): Vibrant Wildflowers Are Blanketing Death Valley National Park, Resulting in the Most Breathtaking Bloom in a Decade',
   ],
   quotes: 'original',
   stamp: '4e237331787fc988',

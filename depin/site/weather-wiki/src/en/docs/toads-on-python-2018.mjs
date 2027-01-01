@@ -63,10 +63,10 @@ Native animals that swallow toads sometimes die of the poison. In Paul's neighbo
 `,
   tail: 'There is also a pond made famous not by toads but by sharks. It was rain again that put six sharks in a golf course lake in Australia.',
   src: [
-    'Smithsonian Magazine (2019): See 10 Lusty Cane Toads Latch on to a Powerless Python',
+    'Smithsonian Magazine (2019): See Ten Lusty Cane Toads Latch Onto a Powerless Python',
     'South China Morning Post (2019): 10 toads hitch ride on a python',
-    'The New Daily (December 31, 2018): Cane toads hitch a ride on python',
-    'The Canberra Times (January 1, 2019): Monty the python carrying a bunch of toads',
+    'The New Daily (December 31, 2018): Cane toads hitch a ride on a python',
+    'The Canberra Times (January 1, 2019): Kununurra photo goes viral as world marvels at Monty the python carrying a bunch of toey toads',
   ],
   quotes: 'original',
   stamp: '5086006e26585982',

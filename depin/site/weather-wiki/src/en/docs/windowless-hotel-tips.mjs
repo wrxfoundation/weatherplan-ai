@@ -44,7 +44,7 @@ Gathering the data was no small job. They copied out each handwritten tip one at
 
 == By the numbers
 #bars What the server said and what the guests tipped[^1] | %
-# Sunny | 29 | highlight
+# Sunny | 29
 # Partly cloudy | 26 |
 # Cloudy | 24 |
 # Rainy | 19 |

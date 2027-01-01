@@ -65,7 +65,7 @@ A study by the US National Oceanic and Atmospheric Administration said that seas
   src: [
     'National Geographic (2016): Supermoon Tide Leaves Octopus Stranded in Parking Garage',
     'Live Science (via The Christian Science Monitor, 2016): How did an octopus end up in a parking garage?',
-    'Mental Floss (2016): Supermoon Tides May Have Stranded Octopus in Parking Garage',
+    'Mental Floss (2016): Supermoon Tides May Have Stranded an Octopus in a Parking Garage',
     'Patch Miami (2016): Miami Beach Parking Garage Gets Octopus Surprise',
   ],
   stamp: '29dd3c06c572d882',

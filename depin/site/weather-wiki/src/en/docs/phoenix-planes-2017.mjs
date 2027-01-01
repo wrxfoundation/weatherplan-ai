@@ -64,7 +64,7 @@ In Phoenix such days were rare enough, it was said, that they simply went on usi
   src: [
     'New Hampshire Public Radio and NPR (June 20, 2017): It’s Too Hot For Some Planes To Fly In Phoenix',
     'Inquirer and AP (June 21, 2017): Why some airplanes don’t fly in high heat',
-    'Yahoo News Canada: Too hot for a plane to fly in Phoenix',
+    'Yahoo News Canada: Can it be too hot for a plane to fly? How Phoenix is handling record heat',
   ],
   stamp: '865f652f3f7ae961',
 };

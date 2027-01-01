@@ -38,7 +38,7 @@ The sounds of the city were spread broadly. Cars, footsteps and rain mixed toget
 > "It's very quiet until, suddenly, the noise that you do hear, you can't hear anything but that." Alex Velez[^1]
 
 === The room without echoes
-When Adrian KC Lee, who studies hearing, heard this explanation, he thought of an anechoic chamber. It is a room from which all echoes have been removed. Inside one you cannot ignore the rustle of your clothes or even your own heartbeat. That is because the brain, adjusting to a quiet place, has turned the volume of the ears all the way up. If a loud sound comes then, it is hard to bear[^1].
+The explanation reminded Adrian KC Lee, who studies hearing, of an anechoic chamber. It is a room from which all echoes have been removed. Inside one you cannot ignore the rustle of your clothes or even your own heartbeat. That is because the brain, adjusting to a quiet place, has turned the volume of the ears all the way up. If a loud sound comes then, it is hard to bear[^1].
 
 A rooster crowing, water dripping from the roof, and a wind that did not stop all night. A house on the prairie may have been a room like that.
 

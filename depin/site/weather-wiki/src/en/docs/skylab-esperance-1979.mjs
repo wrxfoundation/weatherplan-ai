@@ -62,7 +62,7 @@ The sun grows active and quiet again in a cycle of about 11 years. The changes t
     'NASA SP-4208: Living and Working in Space: A History of Skylab, Chapter 19',
     'BBC Sky at Night Magazine: The story of Skylab’s demise',
     'Smithsonian National Air and Space Museum: Skylab is Falling!',
-    'NBC News: Got to go see Skylab’s remains in Australia',
+    'NBC News: Got $4? Go see Skylab’s remains in Australia',
   ],
   stamp: '6f8fb295642db72e',
 };

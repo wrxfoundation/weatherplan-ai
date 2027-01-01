@@ -76,7 +76,7 @@ Venus is almost the same size as Earth. In the 1970s astronomers were coming to 
 `,
   tail: 'On Titan, another world where you really would need an umbrella, what is it that falls?',
   src: [
-    'Royal Belgian Institute for Space Aeronomy: The acid rain on Venus evaporates',
+    'Royal Belgian Institute for Space Aeronomy: Acid rain on Venus evaporates',
     'Astronomy: Why are Venus’ clouds so weird?',
     'NASA: Venus Facts',
     'European Space Agency: Acid clouds and lightning',

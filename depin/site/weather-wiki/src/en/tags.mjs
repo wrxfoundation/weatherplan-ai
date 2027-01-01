@@ -141,7 +141,7 @@ export const TAG={
  "새":"Birds",
  "경보":"Warnings",
  "해류":"Ocean currents",
- "기구":"Ballooning",
+ "기구":["Ballooning","Instruments"],
  "스웨덴":"Sweden",
  "1880년대":"1880s",
  "위성":"Satellites",
