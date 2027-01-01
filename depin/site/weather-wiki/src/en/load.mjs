@@ -9,8 +9,11 @@ export const stamp=d=>crypto.createHash('sha256').update(JSON.stringify([d.title
 export const curl=s=>s.replace(/(^|[\s(\[|*])"/gm,'$1“').replace(/"/g,'”').replace(/(^|[\s(\[|*“])'/gm,'$1‘').replace(/'/g,'’');
 const deep=x=>typeof x==='string'?curl(x):Array.isArray(x)?x.map(deep):x;
 export const slugs=()=>fs.readdirSync(path.join(E,'docs')).filter(f=>f.endsWith('.mjs')).map(f=>f.slice(0,-4)).sort();
-export async function loadEn(){const out=new Map();
- for(const s of slugs()){const f=path.join(S,'docs',s+'.mjs');if(!fs.existsSync(f))throw new Error('한국어 글이 없는 번역: '+s);
+// 한국어 글이 아직 합쳐지지 않은 번역. 건너뛰고 몇 편인지만 알린다
+export const wait=[];
+export async function loadEn(){const out=new Map();wait.length=0;
+ for(const s of slugs()){const f=path.join(S,'docs',s+'.mjs');if(!fs.existsSync(f)){wait.push(s);continue}
   const ko=await one(f),en=await one(path.join(E,'docs',s+'.mjs')),t=Object.fromEntries(Object.entries(en).map(([k,v])=>[k,deep(v)]));
   out.set(s,{ko:{...ko,slug:s},raw:en,slug:s,...ko,...t,days:(ko.days||[]).map(([md,y],i)=>[md,y,t.days?.[i]||'']),tail:[t.tail,ko.tail[1]],src:ko.src.map(([,u],i)=>[t.src[i],u])})}
+ if(wait.length)console.warn(`한국어 글을 기다리는 번역 ${wait.length}편(그 글의 PR 이 합쳐지면 저절로 들어간다): ${wait.slice(0,5).join(' ')}${wait.length>5?' …':''}`);
  return out}

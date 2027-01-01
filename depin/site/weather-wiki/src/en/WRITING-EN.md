@@ -27,6 +27,7 @@ node check-en.mjs --stamp         # 다 옮긴 뒤, 지금의 한국어 글을 �
 - `#bars 제목 | 단위` 의 단위도 영어로(`명` people, `편` articles, `도` °C). `#cmp` `#lab` `#fig` 의 첫 이름은 그대로 두고 이름표와 설명만 옮긴다.
 - 연결은 늘 이름표를 붙인다: `[[slug|label]]`. 아직 영어로 없는 글이면 저절로 글자만 남고, 그 글이 영어로 생기면 이어진다.
 - `#fig` 그림의 글자는 `src/en/figs.mjs` 에 더한다. 빠뜨리면 빌드가 멈춘다.
+- 현상 글의 원리 그림(`src/figs-more`, 이름이 `x-` 로 시작)은 `src/en/figs-more.mjs` 에 더한다. 영어가 길어 겹치면 글자 뒤에 `~s11`(크기) · `~x8`(옆으로) · `~y-4`(아래위로)를 붙인다. 이름표 바탕과 그림 밖으로 나가는 글자는 `figs-fit.mjs` 가 맞춘다.
 - 소제목: 개요 Overview · 이야기 The story · 여담 Side notes · 연표 Timeline · 논란 Open questions · 숫자로 보기 By the numbers.
 
 ## 말투
