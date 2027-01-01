@@ -1,5 +1,5 @@
 // 화면: 하늘 · 땅 · 물 · 빛. 셈은 water.js 와 재해 파일(hz/)이 하고 여기서는 그리기만 한다
-import{T,C,pick,loadTex,loadArray,noiseTex,SKY,SKYU,STATE,MEANS,LAYERS,CRAG,fogOut}from'./mat.js';
+import{T,C,pick,loadTex,loadArray,noiseTex,SKY,SKYU,STATE,MEANS,LAYERS,CRAG,fogOut,alive,LIVE,LIVEU}from'./mat.js';
 import{Post}from'./post.js';
 import{NX,NZ,DX,W,D,cx,cz,height,landH,rockAt,LAND,coast,QUAY,RX,RZ,LANDX,fbm,clamp,lerp,smooth,rng}from'./world.js';
 export{T,C,pick};
@@ -14,11 +14,14 @@ export{T,C,pick};
   #endif
   if(nk<1.)sh=mix(getShadow(directionalShadowMap[0],directionalLightShadow.shadowMapSize,1.,directionalLightShadow.shadowBias,directionalLightShadow.shadowRadius,vDirectionalShadowCoord[0]),sh,nk);directLight.color*=sh;}
  #endif
+ #ifdef SUNSHADE
+ directLight.color*=SUNSHADE;
+ #endif
  RE_Direct(directLight,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);
 `+a.slice(j+24)}
 // 하늘 그림마다: 밝기, 안개색, 안개 짙기(1/m), 해의 세기와 색, 노출, 산허리 구름의 짙기와 밝기
 const SKIES={
- clear:{e:1.5,h:[.52,.76,1.12],d:1/12500,s:7.4,c:[1,.89,.72],x:.94,m:0},fair:{e:1.25,h:[.56,.7,.86],d:1/7800,s:4.6,c:[1,.92,.8],x:1,m:0},hot:{e:1.45,h:[1,.95,.82],d:1/4200,s:7.8,c:[1,.86,.64],x:.84,m:0},
+ clear:{k:.3,e:1.5,h:[.52,.76,1.12],d:1/12500,s:7.4,c:[1,.89,.72],x:.94,m:0},fair:{k:.55,e:1.25,h:[.56,.7,.86],d:1/7800,s:4.6,c:[1,.92,.8],x:1,m:0},hot:{e:1.45,h:[1,.95,.82],d:1/4200,s:7.8,c:[1,.86,.64],x:.84,m:0},
  over:{e:.95,h:[.42,.46,.5],d:1/3000,s:.7,c:[.9,.95,1],x:1.15,m:.45},storm:{e:.95,h:[.34,.375,.405],d:1/2600,s:.3,c:[.85,.93,1],x:1.7,m:.7},fog:{e:1.1,h:[.6,.62,.64],d:1/420,s:.45,c:[1,.98,.94],x:1.02,m:0},
  snow:{e:.95,h:[.55,.58,.62],d:1/1150,s:.55,c:[.94,.97,1],x:1,m:.22},cell:{e:1,h:[.3,.35,.355],d:1/2300,s:.7,c:[.9,.96,.9],x:1.2,m:.55,w:.6},smoke:{e:.75,h:[.5,.3,.15],d:1/1050,s:1.1,c:[1,.55,.28],x:1.05,m:.28},dust:{e:.95,h:[.72,.52,.25],d:1/560,s:.9,c:[1,.8,.5],x:.95,m:0},night:{e:.05,h:[.022,.034,.062],d:1/5200,s:.42,c:[.62,.76,1],x:2.6,m:0}};
 // 자연 땅의 갈래: 모래 · 숲
@@ -61,7 +64,7 @@ export function paintGround(S,lots){const cw=Math.round(W*S),ch=Math.round(D*S),
  // 때운 자국과 기름때
  for(let i=0;i<520;i++){const h=R()<.5,x=h?lerp(L0,L1,R()):RX[R()*RX.length|0]+(R()-.5)*8,z=h?RZ[R()*RZ.length|0]+(R()-.5)*8:lerp(zN,RZ[0],R());if(x>rivL&&x<rivR)continue;t.globalAlpha=.1+R()*.3;t.fillStyle=R()<.7?'#4a4a4a':'#9c9c9a';if(R()<.4)t.fillRect(x,z,h?3+R()*9:1.2,h?1.2:3+R()*9);else{t.beginPath();t.ellipse(x,z,h?2+R()*7:.5,h?.5:2+R()*7,0,0,7);t.fill()}}t.globalAlpha=1;
  for(const z of RZ)for(const[a,b]of sides){ln(a,z-.16,b,z-.16,.13,YE);ln(a,z+.16,b,z+.16,.13,YE);for(const o of[-5,5])ln(a,z+o,b,z+o,.13,WH);for(const o of[-2.6,2.6])ln(a,z+o,b,z+o,.13,WH,[3,4])}for(const x of RX){ln(x,zN,x,RZ[0],.16,YE);for(const o of[-5,5])ln(x+o,zN,x+o,RZ[0],.13,WH)}
- for(const x of RX)for(const z of RZ){t.fillStyle='#808080';t.fillRect(x-5.4,z-5.4,10.8,10.8);t.fillStyle='#f2f2ec';for(let k=-4.7;k<4.8;k+=1.1){t.fillRect(x+k,z-9,.55,3);t.fillRect(x+k,z+6,.55,3);t.fillRect(x-9,z+k,3,.55);t.fillRect(x+6,z+k,3,.55)}}
+ for(const x of RX)for(const z of RZ){t.fillStyle='#808080';t.fillRect(x-5.4,z-5.4,10.8,10.8);t.fillStyle='#f2f2ec';/* 길이 이어지는 쪽에만 횡단보도를 긋는다 */const way=q=>sides.some(([a,b])=>a<=q-1.5&&q+1.5<=b),n=z>zN,s=z<RZ[0],w=way(x-7.5),e=way(x+7.5);for(let k=-4.7;k<4.8;k+=1.1){n&&t.fillRect(x+k,z-9,.55,3);s&&t.fillRect(x+k,z+6,.55,3);w&&t.fillRect(x-9,z+k,3,.55);e&&t.fillRect(x+6,z+k,3,.55)}}
  // 화소에 흠집을 내어 페인트가 닳아 보이게
  const tx=(c,s)=>{const X=new T.CanvasTexture(c);X.colorSpace=s?T.SRGBColorSpace:T.NoColorSpace;X.anisotropy=8;X.flipY=false;X.minFilter=T.LinearMipmapLinearFilter;return X};return[tx(tc,1),tx(mc,0)]}
 
@@ -75,11 +78,11 @@ const fl=()=>{const t=new T.DataTexture(new Float32Array(NX*NZ*4),NX,NZ,T.RGBAFo
 const v3=a=>new T.Vector3(...a),grey=(v=174)=>{const t=new T.DataTexture(new Uint8Array([v,v,v,255]),1,1);t.needsUpdate=true;return t};
 
 export class View{
- constructor(canvas,opt){this.opt=opt;const r=this.r=new T.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'});r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;r.shadowMap.autoUpdate=false;r.outputColorSpace=T.LinearSRGBColorSpace;r.toneMapping=T.NoToneMapping;
+ constructor(canvas,opt){this.opt=opt;this.off=Object.fromEntries((opt.off||'').split(',').map(k=>[k,1]));const r=this.r=new T.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'});r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;r.shadowMap.autoUpdate=false;r.outputColorSpace=T.LinearSRGBColorSpace;r.toneMapping=T.NoToneMapping;
   this.scene=new T.Scene();this.cam=new T.PerspectiveCamera(36,1,2,14000);
   this.ctl=new T.OrbitControls(this.cam,canvas);Object.assign(this.ctl,{enableDamping:true,dampingFactor:.08,maxPolarAngle:1.52,minPolarAngle:.2,minDistance:26,maxDistance:1700,screenSpacePanning:false,zoomSpeed:.8});
   const u=v=>({value:v});this.U={time:u(0),ft:u(0),wind:u(new T.Vector2()),ws:u(0),night:u(0),lamp:u(0),noise:u(noiseTex()),signs:u(grey()),shopIn:u(grey()),glow:u(grey(0)),depthView:u(0),wave:u(.25),sea:u(0),wet:u(0),snow:u(0),dry:u(0),ice:u(0),leaf:u(v3([1,1,1])),amb:u(v3([.6,.65,.7])),
-   skyA:u(null),skyB:u(null),skyMix:u(0),skyAz:u(0),skyTA:u(v3([1,1,1])),skyTB:u(v3([1,1,1])),hazeC:u(v3([.6,.7,.9])),hazeP:u(new T.Vector2(1/6000,.0016)),sunV:u(v3([-520,760,430]).normalize()),sunC:u(v3([4,4,4])),flash:u(0),mist:u(0)};
+   skyA:u(null),skyB:u(null),skyMix:u(0),skyAz:u(0),skyTA:u(v3([1,1,1])),skyTB:u(v3([1,1,1])),hazeC:u(v3([.6,.7,.9])),drift:u(new T.Vector2()),cloudK:u(0),rainK:u(0),ssrK:u(0),glint:u(0),prev:u(grey(0)),prevM:u(new T.Matrix4()),hazeP:u(new T.Vector2(1/6000,.0016)),sunV:u(v3([-520,760,430]).normalize()),sunC:u(v3([4,4,4])),flash:u(0),mist:u(0)};
   this.sun=new T.DirectionalLight(0xffffff,3);this.sun.position.set(-520,760,430);this.sun.castShadow=true;const s=this.sun.shadow;s.mapSize.set(opt.shadow,opt.shadow);Object.assign(s.camera,{left:-640,right:640,top:540,bottom:-540,near:100,far:2600});s.bias=-.0005;s.normalBias=.9;s.radius=1.5;s.autoUpdate=false;this.scene.add(this.sun,this.sun.target);
   const n=this.sun2=new T.DirectionalLight(0,0);n.castShadow=true;n.shadow.mapSize.set(opt.near,opt.near);Object.assign(n.shadow.camera,{near:100,far:2600});n.shadow.bias=-.0004;n.shadow.autoUpdate=false;this.scene.add(n,n.target);this.fit=[0,0,0];
   // 하늘 그림의 해(왼쪽에서 0.595)가 빛의 방향과 맞도록 돌린다
@@ -94,10 +97,10 @@ export class View{
  // 하늘을 바꾼다. sec 초에 걸쳐 서서히. 밤에는 맑은 하늘이 별 하늘로 바뀐다
  sky(name,sec=4){if(sec&&(this.want??this.nxt)===name)return;this.want=name;const go=()=>{if(this.want!==name)return;if(sec){if(this.k>=1)this.cur=this.nxt;this.nxt=name;this.k=0;this.ks=1/sec}else{this.cur=this.nxt=name;this.k=1}this.light(1)};
   const need=[name,...(this.night?['night']:[])].filter(n=>!this.tex[n]?.image);need.length?Promise.all(need.map(n=>this.getSky(n))).then(go):go()}
- res(n){const q=SKIES[n];if(!this.night)return{t:n,e:q.e,h:q.h,d:q.d,s:q.s,c:q.c,x:q.x,m:q.m,w:q.w};if(['clear','fair','hot'].includes(n))return{...SKIES.night,t:'night'};const l=.05;return{t:n,e:q.e*l,h:q.h.map((v,i)=>v*l*[.8,.95,1.25][i]),d:q.d,s:.12,c:[.62,.76,1],x:2.7,m:q.m,w:q.w}}
+ res(n){const q=SKIES[n];if(!this.night)return{t:n,e:q.e,h:q.h,d:q.d,s:q.s,c:q.c,x:q.x,m:q.m,w:q.w,k:q.k};if(['clear','fair','hot'].includes(n))return{...SKIES.night,t:'night'};const l=.05;return{t:n,e:q.e*l,h:q.h.map((v,i)=>v*l*[.8,.95,1.25][i]),d:q.d,s:.12,c:[.62,.76,1],x:2.7,m:q.m,w:q.w}}
  light(force){const a=this.res(this.cur),b=this.res(this.nxt),k=smooth(0,1,this.k),U=this.U,P=this.P,m=(p,q)=>lerp(p,q,k);if(!this.tex[a.t]?.image||!this.tex[b.t]?.image)return;U.skyA.value=this.tex[a.t];U.skyB.value=this.tex[b.t];U.skyMix.value=k;
   U.skyTA.value.setScalar(a.e*P.dim);U.skyTB.value.setScalar(b.e*P.dim);U.hazeC.value.set(m(a.h[0],b.h[0]),m(a.h[1],b.h[1]),m(a.h[2],b.h[2])).multiplyScalar(P.dim);U.hazeP.value.set(m(a.d,b.d)*P.haze,.0016);const si=m(a.s,b.s)*P.sun*P.dim;
-  this.sun.color.setRGB(m(a.c[0],b.c[0]),m(a.c[1],b.c[1]),m(a.c[2],b.c[2]));this.sun.intensity=si;U.sunC.value.set(this.sun.color.r,this.sun.color.g,this.sun.color.b).multiplyScalar(si);U.night.value=this.night;U.lamp.value=Math.max(this.night,smooth(1.12,1.5,m(a.x,b.x))*.24);U.mist.value=m(a.m,b.m);this.mistL=m(a.w||.92,b.w||.92);this.exp=m(a.x,b.x);if(this.comp)this.comp.uniforms.ex.value=this.exp;
+  this.sun.color.setRGB(m(a.c[0],b.c[0]),m(a.c[1],b.c[1]),m(a.c[2],b.c[2]));this.sun.intensity=si;U.sunC.value.set(this.sun.color.r,this.sun.color.g,this.sun.color.b).multiplyScalar(si);U.night.value=this.night;U.lamp.value=Math.max(this.night,smooth(1.12,1.5,m(a.x,b.x))*.24);U.mist.value=m(a.m,b.m);this.mistL=m(a.w||.92,b.w||.92);U.cloudK.value=this.off.shade?0:m(a.k||0,b.k||0);this.exp=m(a.x,b.x);if(this.comp)this.comp.uniforms.ex.value=this.exp;
   const h=U.hazeC.value,e=m(a.e,b.e)*P.dim;U.amb.value.set(lerp(h.x,.52*e,.5),lerp(h.y,.58*e,.5),lerp(h.z,.68*e,.5));const key=k+P.dim*3+(this.night?9:0)+this.nxt.length*20+P.sun;if(force||Math.abs(key-(this.ek??-1))>.45||(this.ek!==key&&this.et>1.5)){this.ek=key;this.et=0;const o=this.env;this.env=this.pm.fromScene(this.envS,0,1,100);this.scene.environment=this.env.texture;o?.dispose()}}
  // 하늘빛 지도는 굽는 값이 비싸서 크게 바뀌었을 때나 1.5초에 한 번만 새로 굽는다
  skyStep(dt){this.et=(this.et||0)+dt;if(this.k<1){this.k=Math.min(1,this.k+dt*this.ks);if(this.k>=1)this.cur=this.nxt;this.light()}else if(this.dirty){this.dirty=0;this.light()}}
@@ -113,7 +116,7 @@ export class View{
   m.onBeforeCompile=s=>{Object.assign(s.uniforms,pick(this.U,[...SKYU,...STATE,'leaf']),{tint:{value:tint},mask:{value:mask},stain:{value:this.stain},disp:{value:this.disp},tD:{value:TX.d},tN:{value:TX.n},tR:{value:TX.r},tL:{value:landTex()}});
    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nprecision highp sampler2D;uniform sampler2D disp;uniform float snow;attribute vec3 gk;varying vec3 vG,vWp,vNw;').replace('#include <begin_vertex>',`vec3 transformed=position;ivec2 ci=ivec2(floor(position.xz/${DX}.+vec2(${NX/2}.,${NZ/2}.)));if(ci.x>=0&&ci.y>=0&&ci.x<${NX}&&ci.y<${NZ})transformed.y+=texelFetch(disp,ci,0).r;transformed.y+=min(snow,.8)*.45;vG=gk;vWp=transformed;vNw=normal;`);
    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
-    precision highp sampler2DArray;varying vec3 vG,vWp,vNw;uniform sampler2D tint,mask,stain,noise;uniform sampler2DArray tD,tN,tR,tL;uniform vec3 leaf;uniform float wet,snow,dry,time,night,ice;${SKY}${MEANS}float gR,mW,mA;vec3 gN,gW;${CRAG}
+    precision highp sampler2DArray;varying vec3 vG,vWp,vNw;uniform sampler2D tint,mask,stain,noise;uniform sampler2DArray tD,tN,tR,tL;uniform vec3 leaf;uniform float wet,snow,dry,time,night,ice;${SKY}${MEANS}float gR,mW,mA,gPd,gWt;vec2 gRg;vec3 gN,gW;${CRAG}
     const vec3 TG[10]=vec3[10](vec3(.082,.115,.036),vec3(.27,.205,.105),vec3(.062,.068,.028),vec3(.46,.38,.27),vec3(.2,.18,.155),vec3(.078,.077,.078),vec3(.27,.258,.24),vec3(.13,.095,.06),vec3(.8,.84,.9),vec3(.4,.3,.2));
     const float SC[10]=float[10](.23,.2,.17,.12,.06,.16,.31,.14,.1,.12);`)
    .replace('#include <color_fragment>',`{vec2 w=vWp.xz;vec2 uv=w/vec2(${W}.,${D}.)+.5;vec2 e=min(uv,1.-uv);float inn=smoothstep(0.,.012,min(e.x,e.y));vec2 cu=clamp(uv,0.,1.);vec3 mk=texture2D(mask,cu).rgb*inn;vec3 ti=mix(vec3(.2159),texture2D(tint,cu).rgb,inn);vec4 st=texture2D(stain,cu)*inn;
@@ -131,13 +134,14 @@ export class View{
     float lum=max(ti.r,max(ti.g,ti.b));float pa=smoothstep(.62,.8,lum)*art*step(.32,n2.a+n2.g*.4)*(1.-sn)*(1.-cov);vec3 tn=ti/.2159;col*=mix(vec3(1.),tn,(1.-sn)*(1.-cov)*step(lum,.62));col=mix(col,ti*.68,pa*.88);
     col*=.82+.36*n1.r;col*=mix(vec3(1.),vec3(1.85,1.35,.98),so*(1.-sn)*.85);col*=mix(1.,.8+.4*n3.g,nat);col*=mix(1.,.78+.3*smoothstep(.3,.62,texture2D(noise,w/3100.+.21).r),mW*smoothstep(500.,1100.,vd));
     float bu=smoothstep(.1,.5,st.g+(n2.g-.5)*.3*step(.01,st.g));col=mix(col,vec3(.02,.018,.016)*(.7+n2.r),bu*.94);
-    float pud=wet*art*smoothstep(.5,.72,n1.g*.6+n2.r*.45)*(1.-sn);col*=1.-wet*.42*(1.-sn);ro=mix(ro,.5,wet*.6);ro=mix(ro,.04,pud);nn*=1.-pud*.95;float under=smoothstep(.05,-.5,vWp.y);col*=1.-under*.35;
+    float pud=wet*art*smoothstep(.5,.72,n1.g*.6+n2.r*.45)*(1.-sn);col*=1.-wet*.42*(1.-sn);ro=mix(ro,.5,wet*.6);ro=mix(ro,.04,pud);nn*=1.-pud*.95;gWt=max(wet*art*(1.-sn),md*.5*(1.-sn));ro=mix(ro,.42,md*.5*(1.-wet));gPd=max(pud,md*smoothstep(.5,.66,n1.g*.5+n2.r*.5)*.8*(1.-sn));gRg=gPd>.02?rings(w,vd):vec2(0.);gW.xz+=gRg*.35*gPd;float under=smoothstep(.05,-.5,vWp.y);col*=1.-under*.35;
     col*=1.-.5*st.a;gR=clamp(ro,.04,1.);gN=nn;diffuseColor.rgb=col;}`)
-   .replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=diffuseColor.rgb*glowAt(vWp.xz);').replace('#include <aomap_fragment>','reflectedLight.indirectDiffuse*=mA;reflectedLight.directDiffuse*=.72+.28*mA;reflectedLight.indirectSpecular*=1.-.85*smoothstep(.25,.7,gR);reflectedLight.directSpecular*=1.-.6*smoothstep(.3,.8,gR);').replace('#include <roughnessmap_fragment>','float roughnessFactor=gR;').replace('#include <normal_fragment_maps>','if(mW>.5)normal=normalize((viewMatrix*vec4(mN,0.)).xyz);normal=normalize(normal+(viewMatrix*vec4(vec3(gN.x*1.5,0.,-gN.y*1.5)+gW,0.)).xyz);')
-   .replace('#include <opaque_fragment>','#include <opaque_fragment>\n'+fogOut).replace('#include <fog_fragment>','').replace('#include <tonemapping_fragment>','').replace('#include <colorspace_fragment>','')};
+   .replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=diffuseColor.rgb*glowAt(vWp.xz);').replace('#include <aomap_fragment>',`reflectedLight.indirectDiffuse*=mA;reflectedLight.directDiffuse*=.72+.28*mA;reflectedLight.indirectSpecular*=1.-.85*smoothstep(.25,.7,gR);reflectedLight.directSpecular*=1.-.6*smoothstep(.3,.8,gR);
+    {float q=max(gPd,gWt*.7),d=length(cameraPosition-vWp);if(q>.03&&ssrK>.01&&d<620.){vec3 V=(cameraPosition-vWp)/d,N=normalize(vec3(gRg.x*.3+gN.x*.16*(1.-gPd),1.,gRg.y*.3-gN.y*.16*(1.-gPd)));float F=.03+.97*pow(1.-clamp(dot(N,V),0.,1.),5.);if(F*q>.012){vec3 R=reflect(-V,N);R.y=abs(R.y)+.002;vec4 h=mirror(vWp+vec3(0.,.06,0.),R,mix(3.4,.6,gPd));reflectedLight.indirectSpecular=mix(reflectedLight.indirectSpecular,h.rgb*F*mix(.55,.95,gPd),h.a*q*(1.-smoothstep(380.,620.,d)));}}}`).replace('#include <roughnessmap_fragment>','float roughnessFactor=gR;').replace('#include <normal_fragment_maps>','if(mW>.5)normal=normalize((viewMatrix*vec4(mN,0.)).xyz);normal=normalize(normal+(viewMatrix*vec4(vec3(gN.x*1.5,0.,-gN.y*1.5)+gW,0.)).xyz);')
+   .replace('#include <opaque_fragment>','#include <opaque_fragment>\n'+fogOut).replace('#include <fog_fragment>','').replace('#include <tonemapping_fragment>','').replace('#include <colorspace_fragment>','');alive(s,this.U)};
   const t=this.terrain=new T.Mesh(g,m);t.receiveShadow=true;t.frustumCulled=false;t.renderOrder=2;this.scene.add(t)}
  makeWater(){const zs=ZT.filter(z=>z>-420),g=gridGeo(XS,zs);this.sA=fl();this.sB=fl();this.far=new T.DataTexture(new Float32Array(512*4),512,1,T.RGBAFormat,T.FloatType);this.far.minFilter=this.far.magFilter=T.NearestFilter;this.far.needsUpdate=true;
-  const m=this.water=new T.ShaderMaterial({transparent:true,uniforms:{sA:{value:this.sA},sB:{value:this.sB},far:{value:this.far},wv:{value:waveTex()},...pick(this.U,[...SKYU,'amb','time','wind','ws','night','noise','depthView','wave','sea','ice','snow'])},
+  const m=this.water=new T.ShaderMaterial({transparent:true,uniforms:{sA:{value:this.sA},sB:{value:this.sB},far:{value:this.far},wv:{value:waveTex()},...pick(this.U,[...SKYU,'amb','time','wind','ws','night','noise','depthView','wave','sea','ice','snow',...LIVEU,'glint'])},
   vertexShader:`precision highp float;precision highp sampler2D;uniform sampler2D sA,sB,far;uniform float time,ws,wave,sea,ice;uniform vec2 wind;varying vec3 vP;varying vec4 vS,vV;varying vec3 vN;varying float vCr;
   const vec2 G=vec2(${NX}.,${NZ}.);float farH(float z){float u=clamp((z-${(D/2).toFixed(1)})/6.,0.,510.);int i=int(u);return mix(texelFetch(far,ivec2(i,0),0).r,texelFetch(far,ivec2(i+1,0),0).r,fract(u));}
   void main(){vec3 p=position;vec2 q=(p.xz/${DX}.)+G*.5-.5;ivec2 c=ivec2(floor(q+.5));bool in_=c.x>=0&&c.y>=0&&c.x<${NX}&&c.y<${NZ};ivec2 k=clamp(c,ivec2(0),ivec2(${NX-1},${NZ-1}));vec4 s=texelFetch(sA,k,0),v=texelFetch(sB,k,0);vec2 gr;
@@ -146,15 +150,17 @@ export class View{
    p.y=s.r;float open=max(smoothstep(1.5,11.,s.g)*(1.-v.z),v.z*smoothstep(.6,2.5,s.g)*.55*smoothstep(.3,2.5,length(v.xy)))*(1.-ice);vec2 w=ws>.5?normalize(wind):vec2(0.,-1.);
    float H=0.;vec2 dH=vec2(0.);float cr=0.;for(int i=0;i<4;i++){float f=float(i);float a=(f-1.4)*.42;vec2 d=vec2(w.x*cos(a)-w.y*sin(a),w.x*sin(a)+w.y*cos(a));float L=mix(26.,92.,clamp(wave/3.,0.,1.))/(1.+f*.62);float kk=6.2832/L;float ph=dot(d,p.xz)*kk-time*sqrt(9.8*kk)*1.15+f*1.9;float A=wave*(.46-.09*f)*(.75+.5*sin(dot(d.yx,p.xz)*.013+f*2.+time*.1));float sn=sin(ph),h=exp(1.1*(sn-1.));H+=A*(h*2.-.8);dH+=d*kk*A*2.2*h*cos(ph);cr+=h*A;}
    float fade=1.-smoothstep(700.,2600.,length(p.xz-cameraPosition.xz));H*=open*fade;dH*=open*fade;p.y+=H;vCr=cr*open*fade;vN=vec3(-gr.x-dH.x,1.,-gr.y-dH.y);vS=s;vV=v;vP=p;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
-  fragmentShader:`precision highp float;uniform sampler2D noise,wv;uniform float time,ws,night,depthView,wave,ice,snow;uniform vec2 wind;uniform vec3 amb;varying vec3 vP;varying vec4 vS,vV;varying vec3 vN;varying float vCr;${SKY}
+  fragmentShader:`precision highp float;uniform sampler2D noise,wv;uniform float time,ws,night,depthView,wave,ice,snow;uniform vec2 wind;uniform vec3 amb;varying vec3 vP;varying vec4 vS,vV;varying vec3 vN;varying float vCr;uniform float glint;${SKY}${LIVE}
   void main(){float dep=vS.g;if(vS.r<-60.||dep<.015)discard;float dist=length(vP-cameraPosition);vec2 x=vP.xz,fl=vV.xy;float t=time*.35,a=fract(t),b=fract(t+.5),mx=abs(a*2.-1.);vec2 dr=fl*.9+wind*.03+vec2(.12,.2);
    vec4 s1=mix(texture2D(wv,x/31.-dr*a*.09),texture2D(wv,x/31.+.37-dr*b*.09),mx),s2=texture2D(wv,x.yx/11.+vec2(time*.035,time*.02)),s3=texture2D(wv,x/113.+wind*time*.0006);vec4 n=texture2D(noise,x/37.),big=texture2D(noise,x/260.);
-   float rough=.05+.012*min(ws,40.)+.10*vS.a*min(length(fl),3.)+.1*min(vS.a,1.);float nf=1.-smoothstep(500.,2600.,dist)*.8;vec2 sl=((s1.rg-.5)*1.1+(s2.rg-.5)*.55*(1.-smoothstep(60.,420.,dist))+(s3.rg-.5)*.6)*rough*4.6*nf;vec3 N=normalize(vN+vec3(sl.x,0.,sl.y));vec3 V=normalize(cameraPosition-vP);{float d=dot(N,V);N=normalize(N+V*.5*(sqrt(d*d+.035)-d));}
+   float rough=.05+.012*min(ws,40.)+.10*vS.a*min(length(fl),3.)+.1*min(vS.a,1.);float nf=1.-smoothstep(500.,2600.,dist)*.8;vec2 sl=((s1.rg-.5)*1.1+(s2.rg-.5)*.55*(1.-smoothstep(60.,420.,dist))+(s3.rg-.5)*.6)*rough*4.6*nf;vec2 rg=rings(x,dist)*.16;vec3 N=normalize(vN+vec3(sl.x+rg.x,0.,sl.y+rg.y));vec3 V=normalize(cameraPosition-vP);{float d=dot(N,V);N=normalize(N+V*.5*(sqrt(d*d+.035)-d));}
    float F=.02+.98*pow(clamp(1.-dot(N,V),0.,1.),5.);F*=1./(1.+rough*1.6);
-   float ab=1.-exp(-dep*.3);vec3 body=mix(vec3(.05,.185,.17),vec3(.006,.048,.078),ab);float md=clamp(vS.a*1.25*(.72+.56*big.g)+(n.g-.5)*.35*smoothstep(.02,.4,vS.a),0.,.95)*mix(1.,.55,smoothstep(4.,12.,dep));body=mix(body,mix(vec3(.078,.056,.034),vec3(.135,.1,.063),clamp(n.g*.6+big.r*.5,0.,1.)),md);vec3 L=amb*1.15+sunC*.3*max(sunV.y,.1);body*=L*mix(1.,clamp(dot(N,sunV)/max(sunV.y,.2),.35,1.7),md);
+   float ab=1.-exp(-dep*.3);vec3 body=mix(vec3(.05,.185,.17),vec3(.006,.048,.078),ab);float md=clamp(vS.a*1.25*(.72+.56*big.g)+(n.g-.5)*.35*smoothstep(.02,.4,vS.a),0.,.95)*mix(1.,.55,smoothstep(4.,12.,dep));body=mix(body,mix(vec3(.078,.056,.034),vec3(.135,.1,.063),clamp(n.g*.6+big.r*.5,0.,1.)),md);float cs=cloudSh(vP);vec3 L=amb*1.15+sunC*cs*.3*max(sunV.y,.1);body*=L*mix(1.,clamp(dot(N,sunV)/max(sunV.y,.2),.35,1.7),md);
    body+=body*pow(max(dot(-V,sunV)*.5+.5,0.),2.)*max(vCr,0.)*.25;
-   vec3 R=reflect(-V,N);R.y=abs(R.y);vec3 c=mix(body,skyCol(normalize(R)),F*(1.-md*.12));
-   vec3 Hv=normalize(V+sunV);float sp=pow(max(dot(N,Hv),0.),mix(900.,180.,clamp(rough*3.,0.,1.)));c+=sunC*sp*mix(2.6,.6,clamp(rough*3.,0.,1.))*(1.-md*.3);
+   vec3 R=reflect(-V,N);R.y=abs(R.y);vec3 sk=skyCol(normalize(R));if(F>.03&&ssrK>.01&&dist<1500.){vec3 R2=reflect(-V,normalize(mix(vec3(0.,1.,0.),N,.55)));R2.y=abs(R2.y)+.002;vec4 h=mirror(vP+vec3(0.,.1,0.),R2,clamp(rough*9.,.5,3.2));sk=mix(sk,h.rgb,h.a*(1.-smoothstep(900.,1500.,dist)));}vec3 c=mix(body,sk,F*(1.-md*.12));
+   vec3 Hv=normalize(V+sunV);float sp=pow(max(dot(N,Hv),0.),mix(900.,180.,clamp(rough*3.,0.,1.)));c+=sunC*cs*sp*mix(2.6,.6,clamp(rough*3.,0.,1.))*(1.-md*.3);
+   // 물비늘: 잔물결 하나하나가 거울처럼 해를 비추는 순간. 칸의 크기를 거리에 맞춰, 멀리서도 점 하나가 점 하나로 보이게 한다
+   if(glint>.01){float lv=exp2(floor(log2(max(dist*.0027,.2))+.5));vec2 gp=x/lv+dr*.2,gc=floor(gp);vec3 gh=fract(sin(vec3(dot(gc,vec2(127.1,311.7)),dot(gc,vec2(269.5,183.3)),dot(gc,vec2(419.2,371.9))))*43758.5453);float tw=max(0.,sin(time*(1.6+3.*gh.z)+gh.x*40.)),gs=pow(max(dot(normalize(vN+vec3(sl.x,0.,sl.y)*.6),Hv),0.),70.);c+=sunC*cs*glint*gs*step(.86,gh.y)*tw*tw*tw*smoothstep(.42,.1,length(fract(gp)-.3-.4*gh.xz))*7.*(1.-min(md,1.))*smoothstep(950.,300.,dist);}
    // 거품은 그물처럼 갈라지며 흐른다
    vec2 fd=length(fl)>.3?normalize(fl):vec2(0.,1.);vec2 fx=vec2(dot(x,fd)*.55,dot(x,vec2(-fd.y,fd.x)));vec4 la=mix(texture2D(wv,fx/22.-vec2(length(fl)*a*.05,0.)),texture2D(wv,fx/22.+.31-vec2(length(fl)*b*.05,0.)),mx),lb=texture2D(wv,x/8.3+wind*time*.002);float lace=la.b*.7+lb.b*.3;
    float fo=vS.b*(1.-.55*smoothstep(4.,12.,vP.y)),edge=(1.-smoothstep(0.,.5,dep))*.6*(1.-vV.z*.6),cap=smoothstep(.5,1.1,vCr/(wave+.4))*smoothstep(.5,2.,wave);vec2 wd=normalize(wind+.001);float st=texture2D(wv,vec2(dot(x,wd)*.25,dot(x,vec2(-wd.y,wd.x)))/26.-vec2(time*.02,0.)).b*smoothstep(16.,38.,ws)*.5*smoothstep(3.,12.,dep);
@@ -171,7 +177,12 @@ export class View{
  pushStain(w,on=1){this.mark(0,k=>on&&w.land[k]&&w.max[k]>.12?Math.min(255,40+w.max[k]*60):0)}
  lift(f){const d=this.disp.image.data;for(let k=0;k<NX*NZ;k++)d[k*4]=f?f(k):0;this.disp.needsUpdate=true}
  size(w,h){const p=Math.min(devicePixelRatio||1,this.opt.dpr);this.r.setPixelRatio(p);this.r.setSize(w,h,false);this.comp.size(w,h);this.cam.aspect=w/h;this.cam.fov=w/h<.8?48:36;this.cam.updateProjectionMatrix()}
- render(dt){this.aim();this.comp.render(dt)}
+ // 구름이 바람을 따라 흘러간 거리. 바람이 바뀌어도 튀지 않게 조금씩 더한다
+ blow(dt){const U=this.U,w=U.wind.value,k=dt*(.0016+.00006*U.ws.value)/(w.length()||1);U.drift.value.x-=w.x*k;U.drift.value.y-=w.y*k}
+ render(dt=1/60){this.aim();const U=this.U,f=this.fx?.rain,O=this.off,d=this.cam.position.distanceTo(this.ctl.target),hot=this.sun.intensity;U.rainK.value=f&&!O.ring&&f.kind.value===0?clamp(f.amt.value*1.6):0;U.glint.value=O.glint||this.opt.low?0:smooth(1.5,5,hot);
+  // 해가 나고 바람이 불 때 가까이서 보면, 흔들리는 나무를 따라 촘촘한 그림자도 다시 굽는다
+  if(this.opt.sway&&!O.sway&&d<190&&hot>1.2&&U.ws.value>1.5&&(this.sw=(this.sw||0)+dt)>.075){this.sw=0;this.sun2.shadow.needsUpdate=true;this.r.shadowMap.needsUpdate=true}
+  this.comp.render(dt)}
  // 도시가 바뀌면 둘 다 다시 굽는다. 움직이는 동안에는 먼 그림자를 세 번에 한 번만 굽는다
  shadows(moving){this.fn=(this.fn||0)+1;if(!moving||this.fn%3===0)this.sun.shadow.needsUpdate=true;this.sun2.shadow.needsUpdate=true;this.r.shadowMap.needsUpdate=true}
  // 촘촘한 그림자를 지금 보는 자리에 맞춘다. 자리와 크기를 칸으로 끊어서, 칸이 바뀔 때만 다시 굽는다

@@ -1,6 +1,6 @@
 // 차와 배: 사람들이 만들어 나눠 쓰게 내놓은 모델을 줄여 담았다(tools/make-sim-fleet.py). 도시가 뜬 뒤에 따로 받아 와서, 처음에 놓인 단순한 모델과 바꾼다
 // 쓰는 법은 city.js 의 Batch 와 같다. 물건마다 어느 모델인지 정하고, 가까운 것은 촘촘한 것으로 먼 것은 성근 것으로 그린다
-import{T,C,SKY,SKYU,STATE,pick,fogOut,loadTex}from'./mat.js';
+import{T,C,SKY,SKYU,STATE,pick,fogOut,loadTex,alive}from'./mat.js';
 const M4=new T.Matrix4(),Q=new T.Quaternion(),EU=new T.Euler(),P3=new T.Vector3(),S3=new T.Vector3(),WHITE=C('#ffffff');
 // 갈래마다 [모델, 나올 몫]. 배는 놓을 때 정한 모델(o.v)을 쓴다
 const MIX={car:[['sedan',.34],['wagon',.24],['hatch',.22],['kei',.13],['jeep',.07]],bus:[['bus',.62],['lorry',.24],['refuse',.14]],boat:[['trawl',.12],['cutter',.12],['seiner',.12],['dragger',.11],['tug',.11],['coaster',.11],['motor',.11],['skiff',.1],['yacht',.1]],cruise:[['cruise',1]]};
@@ -26,7 +26,7 @@ function material(U,d){const m=new T.MeshStandardMaterial({color:0xffffff,roughn
  bc=mix(bc,bc*vec3(1.08,.98,.8)+vec3(.05,.036,.016),dry*.3*(.4+.6*up));gE+=bc*glowAt(vWp.xz+vWn.xz*.8)*(.35+.65*max(vWn.y,0.));diffuseColor.rgb=bc*mix(.55,1.,gA);}`)
  .replace('#include <roughnessmap_fragment>','float roughnessFactor=gR;').replace('#include <metalnessmap_fragment>','float metalnessFactor=gM;').replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=clamp(gE,0.,8.);')
  .replace('#include <aomap_fragment>','reflectedLight.indirectDiffuse*=gA;reflectedLight.indirectSpecular*=mix(gA*gA,1.,.15);')
- .replace('#include <opaque_fragment>','#include <opaque_fragment>\n'+fogOut).replace('#include <fog_fragment>','').replace('#include <tonemapping_fragment>','').replace('#include <colorspace_fragment>','')};m.customProgramCacheKey=()=>'fleet';return m}
+ .replace('#include <opaque_fragment>','#include <opaque_fragment>\n'+fogOut).replace('#include <fog_fragment>','').replace('#include <tonemapping_fragment>','').replace('#include <colorspace_fragment>','');alive(s,U)};m.customProgramCacheKey=()=>'fleet';return m}
 const own=(src,cap)=>{const g=new T.BufferGeometry();for(const k in src.attributes)g.setAttribute(k,src.attributes[k]);g.setIndex(src.index);for(const k of['iW','iS']){const a=new T.InstancedBufferAttribute(new Float32Array(cap*4),4);a.setUsage(T.DynamicDrawUsage);g.setAttribute(k,a)}return g};
 class Fleet{
  constructor(city,set,kind,cap,mat){this.city=city;this.kind=kind;this.road=kind==='car'||kind==='bus';this.fleet=1;this.cap=cap;this.n=0;this.items=[];this.mix=MIX[kind];this.S={};this.at=[1e9,0,0];const small=city.view.opt.small?.62:1;this.nr=NEAR[kind]*small;

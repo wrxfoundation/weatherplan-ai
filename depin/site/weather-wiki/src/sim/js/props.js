@@ -1,6 +1,6 @@
 // 길가의 물건: 실외기 · 배전함 · 의자 · 상자 · 드럼통 · 부표 · 바위. 실물을 스캔한 CC0 자료를 줄여 담았다(tools/make-sim-props.py)
 // 가까이 있는 것만 그린다. 바람이 세지면 날아가고, 물이 차면 뜨거나 넘어진다. 도시가 다 뜬 뒤에 따로 받아 와서 여는 시간을 늘리지 않는다
-import{T,SKY,SKYU,STATE,pick,fogOut,loadTex}from'./mat.js';
+import{T,SKY,SKYU,STATE,pick,fogOut,loadTex,alive}from'./mat.js';
 import{NX,W,D,cx,cz,ix,iz,coast,height,riverX,QUAY,RX,RZ,LANDX,clamp,lerp,rng}from'./world.js';
 // 이름: [날아가기 시작하는 바람 m/s, 뜨는 물 깊이 m(0 이면 뜨지 않고 넘어진다), 물에 잠기는 깊이 m]. 값은 이 체험에서 어림해 정했다. 0 은 움직이지 않는 것
 const K={ac:[44,0],acr:[44,0],boxb:[52,0],boxg:[56,0],barr:[0,0],barr2:[0,0],hyd:[0,0],can:[19,.35,.4],bag:[15,.15,.2],carton:[12,.08,.1],crate:[16,.12,.1],ccar:[70,.5,.55],tyre:[34,.4,.45],chair:[15,.2,.25],table:[21,.3,.5],picnic:[38,.35,.4],planter:[33,.4,.3],drum:[26,.35,.5],buoy:[0,0],rock1:[0,0],rock2:[0,0],rock3:[0,0]};
@@ -14,7 +14,7 @@ export async function loadProps(base){
 function material(U,d,n){const m=new T.MeshStandardMaterial({color:0xffffff,roughness:1,side:T.DoubleSide});m.onBeforeCompile=s=>{Object.assign(s.uniforms,pick(U,[...SKYU,...STATE]),{pD:{value:d},pN:{value:n}});
  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec2 aUv;attribute vec4 iS;varying vec2 vU;varying vec4 vS;varying vec3 vWp,vWn;varying float vY;').replace('#include <begin_vertex>','vec3 transformed=position;vU=aUv;vS=iS;vWp=(instanceMatrix*vec4(position,1.)).xyz;vWn=normalize(mat3(instanceMatrix)*normal);vY=vWp.y;');
  s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
- uniform sampler2D pD,pN,noise;uniform float wet,snow,dry;varying vec2 vU;varying vec4 vS;varying vec3 vWp,vWn;varying float vY;${SKY}float gR;vec2 gN;`)
+ uniform sampler2D pD,pN,noise;uniform float wet,snow,dry,time;varying vec2 vU;varying vec4 vS;varying vec3 vWp,vWn;varying float vY;${SKY}float gR;vec2 gN;`)
  .replace('#include <color_fragment>',`{vec3 n=texture2D(pN,vU).rgb;gN=n.rg*2.-1.;gR=max(n.b,.2);vec3 bc=pow(texture2D(pD,vU).rgb,vec3(2.2))*mix(.78,1.12,vS.x);vec4 nz=texture2D(noise,vWp.xz/3.+vWp.y*.3+vS.x);float up=smoothstep(.45,.8,normalize(vWn).y);
  float mk=smoothstep(vS.y+.12,vS.y-.1,vY+nz.g*.25)*step(.05,vS.z);bc=mix(bc,vec3(.135,.105,.07)*(.8+.4*nz.g),mk*.8);gR=mix(gR,.8,mk);
  bc*=mix(.62,1.,smoothstep(0.,.35,vY-vS.w));float w=wet*(.4+.6*up);bc*=1.-w*.34;gR=mix(gR,.18+.4*nz.g,w*.7);
@@ -22,7 +22,7 @@ function material(U,d,n){const m=new T.MeshStandardMaterial({color:0xffffff,roug
  .replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=diffuseColor.rgb*glowAt(vWp.xz+vWn.xz*.5);')
  .replace('#include <roughnessmap_fragment>','float roughnessFactor=gR;')
  .replace('#include <normal_fragment_maps>',`{vec3 e0=dFdx(-vViewPosition),e1=dFdy(-vViewPosition);vec2 a=dFdx(vU),b=dFdy(vU);vec3 p1=cross(e1,normal),p0=cross(normal,e0);vec3 t=p1*a.x+p0*b.x,u=p1*a.y+p0*b.y;float l=max(dot(t,t),dot(u,u));if(l>0.){float k=inversesqrt(l);normal=normalize(t*k*gN.x-u*k*gN.y+normal*sqrt(max(.05,1.-dot(gN,gN))));}}`)
- .replace('#include <opaque_fragment>','#include <opaque_fragment>\n'+fogOut).replace('#include <fog_fragment>','').replace('#include <tonemapping_fragment>','').replace('#include <colorspace_fragment>','')};m.customProgramCacheKey=()=>'prop';return m}
+ .replace('#include <opaque_fragment>','#include <opaque_fragment>\n'+fogOut).replace('#include <fog_fragment>','').replace('#include <tonemapping_fragment>','').replace('#include <colorspace_fragment>','');alive(s,U)};m.customProgramCacheKey=()=>'prop';return m}
 export class Props{
  constructor(city,set){this.city=city;this.view=city.view;this.sets={};this.items=[];this.live=[];this.at=[1e9,0,0];const mat=material(city.view.U,set.d,set.n);
   for(const k in set.g){const g=set.g[k],cap=k==='barr'?90:64,m=new T.InstancedMesh(g,mat,cap),s=new T.InstancedBufferAttribute(new Float32Array(cap*4),4);s.setUsage(T.DynamicDrawUsage);g.setAttribute('iS',s);m.instanceMatrix.setUsage(T.DynamicDrawUsage);m.frustumCulled=false;m.castShadow=m.receiveShadow=true;m.count=0;m.visible=false;city.group.add(m);const b=g.userData.box;this.sets[k]={m,s,cap,box:b,r:Math.max(b[1][0],b[1][1],b[1][2])}}}
