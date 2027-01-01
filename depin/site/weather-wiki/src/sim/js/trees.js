@@ -1,5 +1,5 @@
 // 나무: 실사 나무를 스물네 방향에서 찍어 둔 그림을 보는 쪽에 맞춰 세운다. 한 그루가 사각형 하나라 수천 그루를 그릴 수 있다
-import{T,SKY,SKYU,STATE,pick,fogOut}from'./mat.js';
+import{T,SKY,SKYU,STATE,pick,fogOut,alive}from'./mat.js';
 // [키/그림 크기, 반지름/그림 크기, 실제 키 m]
 const KINDS=[[.9832,.2097,11],[.9826,.1673,14],[.4873,.4388,9],[.7205,.448,10],[.7243,.4444,7]],NK=KINDS.length;
 export const TREE={pine:0,fir:1,oak:2,zelk:3,young:4};
@@ -31,7 +31,7 @@ export class Forest{
    .replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(.95,.35,ice*wet);')
    // 잎을 비쳐 나오는 빛과, 타는 나무의 붉은 불씨
    .replace('#include <emissivemap_fragment>',`{float bk=pow(max(dot(-vV3,sunV),0.),3.)*.5+max(dot(vT3*tN3.x+vB3*tN3.y+vV3*tN3.z,-sunV),0.)*.16;totalEmissiveRadiance+=diffuseColor.rgb*sunC*bk*tLf*vec3(1.1,1.25,.5);float bu=vI.y;totalEmissiveRadiance+=vec3(3.2,.8,.1)*smoothstep(.04,.18,bu)*smoothstep(.62,.35,bu)*step(.55,texture2D(noise,vU*vec2(24.,46.)+vec2(0.,-time*.35)).g);}`)
-   .replace('#include <opaque_fragment>','#include <opaque_fragment>\n'+fogOut).replace('#include <fog_fragment>','').replace('#include <tonemapping_fragment>','').replace('#include <colorspace_fragment>','')};
+   .replace('#include <opaque_fragment>','#include <opaque_fragment>\n'+fogOut).replace('#include <fog_fragment>','').replace('#include <tonemapping_fragment>','').replace('#include <colorspace_fragment>','');alive(s,U)};
   const dm=new T.MeshDepthMaterial({side:T.DoubleSide});dm.onBeforeCompile=s=>{Object.assign(s.uniforms,ex,pick(U,['ws','wind','time']));s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\n'+VERT).replace('#include <begin_vertex>','vec3 transformed=tree();vWp=transformed;');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D aD;varying vec2 vU;varying vec4 vI;').replace('#include <alphatest_fragment>','if(texture2D(aD,vU).a<.5-.2*vI.y)discard;')};
   this.m=new T.Mesh(g,m);this.m.customDepthMaterial=dm;this.m.frustumCulled=false;this.m.castShadow=true;this.m.receiveShadow=true;view.scene.add(this.m)}
  // o: x y z, k 종류, h 키 m, ry 0~1, seed, tint 0~1, lean, fd, burn

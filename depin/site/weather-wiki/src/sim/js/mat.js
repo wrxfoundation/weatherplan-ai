@@ -33,6 +33,18 @@ export const CRAG=`vec3 mN,RX,RY;const vec3 RM[4]=vec3[4](vec3(.2349,.1831,.1302
     void rockLook(float slope,float vd,vec4 n1,vec4 n2,out vec3 k,out vec3 g){vec3 bl=pow(abs(mN),vec3(5.));bl/=bl.x+bl.y+bl.z;float st0=smoothstep(.16,.36,slope+(n2.r-.5)*.2),fr=smoothstep(60.,380.,vd);vec3 c1=vec3(0.),m1=vec3(0.),c2=vec3(0.),m2=vec3(0.);if(fr<.98){if(st0>.02)crag(0,.085,bl,st0,c1,m1);if(st0<.98)crag(1,.11,bl,1.-st0,c1,m1);}else c1=vec3(1.);crag(st0>.5?0:1,.0215,bl,1.,c2,m2);k=mix(c1,vec3(1.),fr*.8)*mix(c2,vec3(1.),.25-.2*fr)*vec3(.262,.246,.22)*(.74+.52*n1.r)*mix(vec3(1.),vec3(.62,.64,.6),smoothstep(.55,.85,n2.b*.6+n1.g*.6));g=m1*(1.-fr)*2.2+m2*(1.2+fr);}`;
 export const SKYU=['skyA','skyB','skyMix','skyAz','skyTA','skyTB','hazeC','hazeP','sunV','sunC','flash','glow'];
 export const STATE=['time','noise','wet','snow','dry','night','ice'];
+// 살아 있는 빛: 땅을 지나가는 구름 그림자(cloudSh), 물과 젖은 길에 비치는 둘레(mirror), 비가 떨어진 자리의 물결(rings)
+// 비치는 모습은 바로 앞 장면의 그림(prev: 색과 거리)에서 찾는다. 눈길이 튕겨 나간 쪽으로 열여덟 번 나아가며 무엇에 닿는지 본다
+export const LIVEU=['drift','cloudK','rainK','ssrK','prev','prevM'];
+export const LIVE=`uniform vec2 drift;uniform float cloudK,rainK,ssrK;uniform highp sampler2D prev;uniform mat4 prevM;
+float cloudSh(vec3 p){if(cloudK<.01)return 1.;vec2 q=(p.xz-sunV.xz/sunV.y*p.y)/1700.+drift;float n=textureLod(noise,q,0.).r*.72+textureLod(noise,q*2.7+.31,0.).g*.28;return 1.-cloudK*smoothstep(.46,.6,n);}
+vec4 mirror(vec3 P,vec3 R,float lod){vec2 sz=vec2(textureSize(prev,0));float d0=length(P-cameraPosition),s=.35+d0*.018,t=s*(.35+.65*fract(52.9829*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))))),t0=0.;
+ for(int i=0;i<18;i++){vec4 c=prevM*vec4(P+R*t,1.);if(c.w<2.)break;vec2 u=c.xy/c.w*.5+.5;if(u.x<0.||u.y<0.||u.x>1.||u.y>1.)break;float e=c.w-texelFetch(prev,ivec2(u*sz),0).a;
+  if(e>0.&&e<s*1.5+c.w*.012){float a=t0,b=t;for(int j=0;j<5;j++){float m=(a+b)*.5;c=prevM*vec4(P+R*m,1.);u=c.xy/c.w*.5+.5;if(c.w>texelFetch(prev,ivec2(u*sz),0).a)b=m;else a=m;}c=prevM*vec4(P+R*b,1.);u=c.xy/c.w*.5+.5;vec2 g=min(u,1.-u);return vec4(min(textureLod(prev,u,lod).rgb,vec3(9.)),smoothstep(0.,.07,min(g.x,g.y))*(1.-smoothstep(12.,18.,float(i)))*ssrK);}
+  t0=t;s*=1.24;t+=s;}return vec4(0.);}
+vec2 ring1(vec2 p,float k){vec2 c=floor(p);float h=fract(sin(dot(c,vec2(127.1,311.7))+k)*43758.5453),q=time*(1.1+.5*h)+h*7.,l=fract(q);vec2 r=fract(sin(vec2(dot(c,vec2(269.5,183.3)),dot(c,vec2(113.5,271.9)))+floor(q)*3.7+k)*43758.5453);if(r.x*.6+r.y*.4>.25+rainK*.9)return vec2(0.);vec2 d=fract(p)-.5-(r-.5)*.4;float n=length(d)+1e-4;return d/n*sin(clamp((n-l*.32)*70.,-3.1416,3.1416))*(1.-l)*(1.-l)*smoothstep(.5,.4,n);}
+vec2 rings(vec2 p,float dist){float f=rainK*(1.-smoothstep(25.,75.,dist));return f<.01?vec2(0.):(ring1(p/.62,0.)+ring1(p/.38+7.3,2.1)*.8)*f;}`;
+export const alive=(s,U)=>{Object.assign(s.uniforms,pick(U,LIVEU));s.fragmentShader=s.fragmentShader.replace('void main() {',LIVE+'\n#define SUNSHADE cloudSh(vWp)\nvoid main() {')};
 // three 의 안개 대신 우리 안개를 쓰게 한다
 const fogOut='gl_FragColor.rgb=mix(gl_FragColor.rgb,hazeC,hazeF(length(cameraPosition-vWp),vWp.y));';
 
@@ -150,7 +162,7 @@ export function solid(U,tex,fx){const m=new T.MeshStandardMaterial({color:0xffff
  #ifdef FX
  float gone2(){return step(0.,vBrk);}
  #endif
- void main() {`)};m.customProgramCacheKey=()=>'solid'+(fx?1:0);return m}
+ void main() {`);alive(s,U)};m.customProgramCacheKey=()=>'solid'+(fx?1:0);return m}
 // 그림자에도 부서진 모습이 나오게
 export function solidDepth(U,H){const m=new T.MeshDepthMaterial({side:T.DoubleSide});m.onBeforeCompile=s=>{Object.assign(s.uniforms,pick(U,['ft']),{half3:H});s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 iS;\n'+SHATTER).replace('#include <begin_vertex>','shatter();vec3 transformed=gone>.5?brR*(position-aPiv.xyz)+brC:position;')};return m}
 export{fogOut};
