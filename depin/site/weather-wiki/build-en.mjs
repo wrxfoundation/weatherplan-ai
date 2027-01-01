@@ -17,7 +17,9 @@ const A=HTML?'../':'/',L=s=>HTML?(s||'index')+'.html':s?'/en/'+s:'/en',K=s=>HTML
 const json=o=>JSON.stringify(o).replace(/</g,'\\u003c'),n=x=>x.toLocaleString('en-US');
 
 // ── 글
-const docs=await loadEn(),ALL=[...docs.values()].sort((a,b)=>a.title.replace(/^The /,'').localeCompare(b.title.replace(/^The /,''),'en')),has=s=>docs.has(s);
+// 가나다 대신 ABC: 따옴표와 앞머리 The 는 빼고 줄을 세운다
+const bare=d=>d.title.replace(/^[^A-Za-z0-9\u00c0-\u024f]+/,'').replace(/^The [^A-Za-z0-9\u00c0-\u024f]*/,'');
+const docs=await loadEn(),ALL=[...docs.values()].sort((a,b)=>bare(a).localeCompare(bare(b),'en')),has=s=>docs.has(s);
 for(const d of ALL){const e=lintEn(d);if(e.length)fail(d.slug+': '+e.join(' / '));if(d.raw.stamp&&d.raw.stamp!==stamp(d.ko))console.warn('살필 것: 옮긴 뒤에 한국어 글이 바뀜',d.slug);if(ODDDOCS?.includes(d.slug)&&!d.genre.includes('odd'))d.genre=[...d.genre,'odd']}
 // 현상 글 원리 그림
 const NX=await addFigs(docs,fail);Object.assign(FIG,XFIG);
@@ -119,7 +121,7 @@ page('',{home:1,here:'home',og:'world-og.jpg',desc:DESC,
 // ── 모든 글
 const gens=Object.entries(GENRES).map(([k,v])=>[k,v,ALL.filter(d=>d.genre.includes(k)).length]).filter(x=>x[2]),regs=Object.entries(REGIONS).filter(([k])=>ALL.some(d=>d.region===k)),eras=Object.entries(ERAS).filter(([k])=>ALL.some(d=>eraOf(yearOf(d))===k));
 const TG=[...ALL.reduce((m,d)=>{for(const t of new Set(d.tags))m.set(t,(m.get(t)||0)+1);return m},new Map())].filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'en'));
-const abc={};for(const d of ALL){const k=d.title.replace(/^The /,'').match(/[A-Za-z0-9]/)[0].toUpperCase();(abc[k]??=[]).push(d)}
+const abc={};for(const d of ALL){const c=bare(d).normalize('NFD')[0].toUpperCase(),k=/\d/.test(c)?'0 to 9':c;(abc[k]??=[]).push(d)}
 const DD=`All ${COUNT} in the English edition, by topic, mood, region and period. Each one is told as a story and lists its sources.`;
 page('docs',{here:'docs',title:'All stories',og:fs.existsSync(path.join(OUT,'img/world-og.jpg'))?'world-og.jpg':ALL[0].img+'-og.jpg',desc:DD,ld:ldPage('CollectionPage','All stories',DD,'docs'),
  body:`<section class="blk dl"><div class="wrap"><h1>All stories <span id="cnt" aria-live="polite">${COUNT}</span></h1>
