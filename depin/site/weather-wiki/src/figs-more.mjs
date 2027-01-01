@@ -4,7 +4,7 @@
 //  그림 이름은 x-<slug>. 숫자는 그 글 본문에 있는 값만 쓴다(아니면 점검이 멈춘다)
 // 글이 아직 없는 판에서는 건너뛰고, 글은 있는데 소제목이 바뀌었으면 어디인지 알리고 멈춘다
 import{PUT}from'./figs-more/kit.mjs';
-import'./figs-more/01.mjs';import'./figs-more/02.mjs';import'./figs-more/03.mjs';import'./figs-more/04.mjs';import'./figs-more/05.mjs';import'./figs-more/06.mjs';import'./figs-more/07.mjs';import'./figs-more/08.mjs';import'./figs-more/09.mjs';import'./figs-more/10.mjs';
+import'./figs-more/01.mjs';import'./figs-more/02.mjs';import'./figs-more/03.mjs';import'./figs-more/04.mjs';import'./figs-more/05.mjs';import'./figs-more/06.mjs';import'./figs-more/07.mjs';import'./figs-more/08.mjs';import'./figs-more/09.mjs';import'./figs-more/10.mjs';import'./figs-more/11.mjs';import'./figs-more/12.mjs';import'./figs-more/13.mjs';import'./figs-more/14.mjs';
 
 // ── 끼우기
 export function putFigs(docs){
