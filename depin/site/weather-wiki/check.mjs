@@ -2,8 +2,9 @@
 // node check.mjs slug …     그 문서만 점검(다른 문서는 아직 없어도 됨)
 import fs from 'node:fs';import path from 'node:path';import {pathToFileURL,fileURLToPath} from 'node:url';
 import {render} from './src/markup.mjs';import {CATS,REGIONS,GENRES} from './src/meta.mjs';
+import {putFigs} from './src/figs-more.mjs'; // 원리 그림을 글의 정해 둔 자리에 끼운다
 const DIR=path.join(path.dirname(fileURLToPath(import.meta.url)),'src/docs');
-export async function load(){const m=new Map();for(const f of fs.readdirSync(DIR).filter(f=>f.endsWith('.mjs')).sort()){const slug=f.slice(0,-4);try{const d=(await import(pathToFileURL(path.join(DIR,f)))).default;m.set(slug,{slug,...d})}catch(e){console.error(`✕ ${slug}: 파일을 읽지 못함 — ${e.message}`);process.exitCode=1}}return m}
+export async function load(){const m=new Map();for(const f of fs.readdirSync(DIR).filter(f=>f.endsWith('.mjs')).sort()){const slug=f.slice(0,-4);try{const d=(await import(pathToFileURL(path.join(DIR,f)))).default;m.set(slug,{slug,...d})}catch(e){console.error(`✕ ${slug}: 파일을 읽지 못함 — ${e.message}`);process.exitCode=1}}putFigs(m);return m}
 export const PLAN=['yangsan-hottest-day','yangpyeong-coldest-day','rusa-gangneung-870mm','hourly-rain-record','typhoon-sarah-1959','typhoon-maemi-2003','typhoon-hinnamnor-2022','summer-1994','great-flood-1925','cheugugi','yun-dongju-snow-map','rain-and-jeon','dongji-patjuk','ten-clouds','snow-crystals','typhoon-names',
 'death-valley-1913','el-azizia-1922','vostok-1983','mawsynram','atacama','megaflash','great-smog-1952','black-sunday-1935','bhola-1970','katrina-2005','tri-state-tornado-1925','typhoon-tip-1979','year-without-summer','d-day-forecast','kamikaze','thames-frost-fair','napoleon-1812','krakatoa-1883','el-nino','jet-stream','aurora','foehn','catatumbo','butterfly-effect','fitzroy','beaufort-scale','fujita','wilson-bentley','barometer','groundhog-day',
 'fish-rain','ball-lightning','kerala-red-rain','brocken-spectre','st-elmos-fire','fata-morgana','sailing-stones','bermuda-triangle','oz-tornado','singin-in-the-rain','rashomon-rain','parasite-rain','sonagi','mujin-fog','wuthering-heights','tempest-1609','snow-country','martian-storm','day-after-tomorrow','first-snow'];
