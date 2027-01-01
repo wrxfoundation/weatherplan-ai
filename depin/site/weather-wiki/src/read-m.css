@@ -32,7 +32,7 @@
 .dp .tx :is(figure.fg,.play){margin-inline:calc(var(--gut)*-1);padding-inline:10px;border-width:1px 0;border-radius:0}.dp .tx .play{padding-inline:var(--gut)}.dp .fg figcaption{padding-inline:calc(var(--gut) - 10px)}
 .dp :is(.fg .fw0,.fnv) text{font-size:15px}
 .dp .fg .fw0 :is([viewBox="0 0 400 212"],[viewBox="0 0 400 330"]) text{font-size:14px} /* 글자가 촘촘한 두 그림 */
-.dp .wt{font-size:calc(15px*var(--k,1))}.dp .wt th,.dp .wt td{padding:8px 9px}.dp .wt td{min-width:3.6em}.dp .wt tbody th{min-width:2.6em}.dp .wt thead th{white-space:normal;word-break:keep-all;overflow-wrap:normal}
+.dp table.wt{font-size:calc(15px*var(--k,1))}.dp .wt th,.dp .wt td{padding:8px 9px}.dp .wt td{min-width:3.6em}.dp .wt tbody th{min-width:2.6em}.dp .wt thead th{white-space:normal;word-break:keep-all;overflow-wrap:normal}
 }
 @media print{.tcb,.fxm,.tcd{display:none!important}.fx.cut dl>div:nth-child(n+5){display:grid!important}}
 /* 설명 영상 위에 얹은 글자: 그림이 넓어진 만큼 키운다 */
