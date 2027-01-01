@@ -85,5 +85,5 @@ export default {
     ['서울신문: 산불 피해지 생태계 회복 연구(2015-12-04)', 'https://m.go.seoul.co.kr/news/2015/12/04/20151204011012'],
     ['법률신문: 2019년 고성 산불 판결 확정', 'https://www.lawtimes.co.kr/news/192255'],
   ],
-  checked: '2026-12-31',
+  checked: '2027-01-01',
 };

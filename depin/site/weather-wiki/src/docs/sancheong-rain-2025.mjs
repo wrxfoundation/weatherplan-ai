@@ -80,5 +80,5 @@ export default {
     ['뉴시스: 집중호우 인명 피해와 누적 강수량(2025-07-20)', 'https://www.newsis.com/view/NISX20250720_0003259038'],
     ['그린피스: 2025 산청 수해 실태조사 보고서(2026-07-16)', 'https://www.greenpeace.org/korea/report/37917/report-sancheong-flood-report/'],
   ],
-  checked: '2026-12-31',
+  checked: '2027-01-01',
 };
