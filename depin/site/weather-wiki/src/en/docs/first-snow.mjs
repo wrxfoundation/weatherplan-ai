@@ -2,7 +2,7 @@ export default {
   title: 'First snow in Korean dramas',
   hook: 'Why do people confess their love on the day of the first snow?',
   lead: 'When the first snow falls in a Korean drama, something is about to happen. Someone confesses, or someone runs to the place where they promised to meet. Six hundred years ago, the royal court did not let the first snow pass quietly either. But who decides that today is the day of the first snow?',
-  tags: ['First snow', 'K-drama', 'Customs', 'Observation', 'Seoul'],
+  tags: ['First snow', 'TV drama', 'Customs', 'Observation', 'Seoul'],
   place: 'Seoul weather observatory, Songwol-dong, Seoul, South Korea',
   names: ['first snow in Korean dramas', 'Seoul’s first snow'],
   alt: 'A stone-walled lane at dusk with its lamps lit, and yellow ginkgo leaves scattered over the first snow',
@@ -91,4 +91,5 @@ The cause was a warm sea. The Yellow Sea was at 14 to 16°C that November, about
     'Encyclopedia of Korean Culture: Dyeing nails with balsam flowers (in Korean)',
     'KorMedi: How fast fingernails and toenails grow (in Korean)',
   ],
+  stamp: 'f679de207882472c',
 };

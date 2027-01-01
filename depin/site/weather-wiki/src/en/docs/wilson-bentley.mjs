@@ -91,4 +91,5 @@ It depends on what you count as the same. Two crystals can look identical under 
     'University of Regensburg Library: Wilson Bentley (in German)',
     'Linda Hall Library: Wilson Alwyn Bentley',
   ],
+  stamp: '9efefd13d608f468',
 };

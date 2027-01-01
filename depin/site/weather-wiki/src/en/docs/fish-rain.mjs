@@ -98,4 +98,5 @@ A waterspout is a whirling column of air over water. Those that come down from t
     'Utah Division of Wildlife Resources: Aerial fish stocking',
   ],
   quotes: 'original',
+  stamp: '755a2d3bd7fe646f',
 };

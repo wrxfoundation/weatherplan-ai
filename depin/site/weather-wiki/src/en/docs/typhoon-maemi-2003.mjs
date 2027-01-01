@@ -2,7 +2,7 @@ export default {
   title: 'Typhoon Maemi (2003)',
   hook: 'The night the wind reached 60 meters per second',
   lead: 'September 12, 2003, at Gosan on the western tip of Jeju Island. The wind was covering 60 meters every second, about twice the speed of a car on the highway. The typhoon had an unlikely name: Maemi, Korean for "cicada". Where did that wind go next?',
-  tags: ['Typhoons', 'High wind', 'Storm surge', '2000s'],
+  tags: ['Typhoons', 'High winds', 'Storm surge', '2000s'],
   place: 'Gosan, Jeju Island, and the south coast of South Korea',
   names: ['Typhoon Maemi'],
   alt: 'High waves striking the foot of a sea cliff at night, below a radar station',
@@ -89,4 +89,5 @@ During Typhoon Bavi in 2020, an automatic station on the island of Gageodo regis
     'Korean Society for Precision Engineering conference (2006): Typhoons and container crane failures (in Korean)',
     'Korea Institute of Ocean Science and Technology: Collapse of cranes at Busan port in Typhoon Maemi (abstract)',
   ],
+  stamp: 'c34568477550472b',
 };

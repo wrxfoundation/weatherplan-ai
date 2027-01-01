@@ -2,7 +2,7 @@ export default {
   title: 'Cheugugi, the Korean rain gauge',
   hook: 'The man everyone credits did not invent it',
   lead: 'Ask in Korea who invented the cheugugi, the royal rain gauge of 1441, and most people will name Jang Yeong-sil, the famous court engineer. Yet the royal annals never say so. They name someone else. Who was it?',
-  tags: ['Instruments', 'Rainfall', 'Joseon Korea', 'Heritage'],
+  tags: ['Instruments', 'Rainfall', 'Joseon', 'Heritage'],
   place: 'Gyeongbokgung Palace, Seoul, South Korea',
   names: ['cheugugi', 'Cheugugi'],
   alt: 'A black cylindrical rain gauge on a stone base in a rainy palace courtyard, with layered tiled roofs and a rocky mountain behind',
@@ -77,4 +77,5 @@ How accurate was it? By one calculation, a vessel 14 cm wide catches rain with a
     'Seoul Metropolitan Government news: National Meteorological Museum (in Korean)',
     'Research paper (2012): Study of the Seoul cheugugi rainfall data (in Korean)',
   ],
+  stamp: '2c8a2762c86c67a6',
 };

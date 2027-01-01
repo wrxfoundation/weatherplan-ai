@@ -3,7 +3,7 @@
 // 영문판을 만들고, 한국어 쪽에 언어 단추와 검색용 언어 표시를 끼운다. build.mjs 가 만든 결과만 만지고 원본은 건드리지 않는다. 쓰는 법은 src/en/WRITING-EN.md
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
 import {render,esc} from './src/markup.mjs';import {ico,CATICO,GENREICO} from './src/icons.mjs';import * as HOME from './src/home.mjs';
-import {loadEn,stamp,stamps,curl} from './src/en/load.mjs';import {lintEn} from './check-en.mjs';import {FIG} from './src/en/figs.mjs';
+import {loadEn,stamp,curl} from './src/en/load.mjs';import {lintEn} from './check-en.mjs';import {FIG} from './src/en/figs.mjs';import {PLAY} from './src/en/play.mjs';
 import {NAME,CATS,CATNOTE,GENRES,REGIONS,MONTHS,STARTERS,COPY,TRY,HERO,TEXT,PATTERN,JS,KEYS,ALLOW} from './src/en/ui.mjs';
 const {HEROES,ODDDOCS}=HOME;
 const HERE=path.dirname(fileURLToPath(import.meta.url)),S=path.join(HERE,'src'),E=path.join(S,'en'),HTML=process.argv.includes('--html'),OUT=path.join(HERE,HTML?'preview':'www'),DIR=path.join(OUT,'en');
@@ -17,8 +17,8 @@ const A=HTML?'../':'/',L=s=>HTML?(s||'index')+'.html':s?'/en/'+s:'/en',K=s=>HTML
 const json=o=>JSON.stringify(o).replace(/</g,'\\u003c'),n=x=>x.toLocaleString('en-US');
 
 // ── 글
-const docs=await loadEn(),ALL=[...docs.values()].sort((a,b)=>a.title.replace(/^The /,'').localeCompare(b.title.replace(/^The /,''),'en')),has=s=>docs.has(s),st=stamps();
-for(const d of ALL){const e=lintEn(d);if(e.length)fail(d.slug+': '+e.join(' / '));if(st[d.slug]&&st[d.slug]!==stamp(d.ko))console.warn('살필 것: 옮긴 뒤에 한국어 글이 바뀜',d.slug);if(ODDDOCS?.includes(d.slug)&&!d.genre.includes('odd'))d.genre=[...d.genre,'odd']}
+const docs=await loadEn(),ALL=[...docs.values()].sort((a,b)=>a.title.replace(/^The /,'').localeCompare(b.title.replace(/^The /,''),'en')),has=s=>docs.has(s);
+for(const d of ALL){const e=lintEn(d);if(e.length)fail(d.slug+': '+e.join(' / '));if(d.raw.stamp&&d.raw.stamp!==stamp(d.ko))console.warn('살필 것: 옮긴 뒤에 한국어 글이 바뀜',d.slug);if(ODDDOCS?.includes(d.slug)&&!d.genre.includes('odd'))d.genre=[...d.genre,'odd']}
 // 화면 말 바꾸기: 글 마디와 이름표 속성에 남은 한글을 사전으로 바꾼다. 사전에 없으면 멈춘다
 const word=(s,dict,at)=>{const k=s.trim(),v=dict[k]??PATTERN.reduce((r,[re,to])=>r??(re.test(k)?k.replace(re,to):null),null)??dict[k+' '];return v==null?(HAN.test(s)?fail(`${at}: 영어로 옮길 말이 사전(src/en)에 없다 「${k}」`):s):s.replace(k,v)};
 const tr=(h,dict,at)=>h.replace(/(aria-label|title|placeholder|alt)="([^"]*[가-힣][^"]*)"/g,(m,a,v)=>`${a}="${word(v,dict,at)}"`).replace(/>([^<]*[가-힣][^<]*)</g,(m,v)=>`>${word(v,dict,at)}<`);
@@ -32,6 +32,7 @@ const R={};for(const d of ALL){
  // 그림은 사전으로 먼저 바꾸고, 소제목 아이콘은 한국어 글에서 고른 것을 그대로 쓴다
  const icons=[...render(d.ko,{docs:koDocs,href:x=>x,auto:[]}).html.matchAll(/<section class="sec"[^>]*><h2><a [^>]*>[^<]*<\/a> <span>(<svg[\s\S]*?<\/svg>)/g)].map(m=>m[1]);let i=0;
  let h=r.html.replace(/<figure class="fg">[\s\S]*?<\/figure>/g,f=>{const k=d.body.match(/^#fig (\S+)/gm)[i++].slice(5),dict={...TEXT,...(FIG[k]||fail(d.slug+': 그림 '+k+' 의 영어가 src/en/figs.mjs 에 없다'))};return f.replace(/<div class="fw0">[\s\S]*?<\/div><figcaption>/,x=>tr(x.replace(/<br>/g,'\u0001'),Object.fromEntries(Object.entries(dict).map(x=>x.map(y=>y.replace(/<br>/g,'\u0001')))),d.slug+' 그림').replace(/\u0001/g,'<br>'))});i=0;
+ h=h.replace(/<figure class="play[\s\S]*?<\/figure>/g,x=>tr(x,{...TEXT,...PLAY},d.slug+' 만지는 그림').replace(/aria-valuetext="반반"/,`aria-valuetext="${PLAY['반반']}"`));
  h=h.replace(/(<section class="sec"[^>]*><h2><a [^>]*>[^<]*<\/a> <span>)<svg[\s\S]*?<\/svg>/g,(m,a)=>a+icons[i++]);
  h=h.replace(/(aria-label)="([^"]*)"/g,(m,a,v)=>HAN.test(v)&&!/\(/.test(v)?`${a}="${word(v,TEXT,d.slug)}"`:m).replace(' <small class="fvn">영상은 상상도</small>',` <small class="fvn">${TEXT['영상은 상상도']}</small>`);
  h=h.replace(/(<span class="bv">[\d.,]+)(?=[A-Za-z])/g,'$1 ');
@@ -108,14 +109,14 @@ page('',{home:1,here:'home',og:'world-og.jpg',desc:DESC,
 <section class="top0 lv">${hero}<div class="wrap"><div class="gt">${copy}
 <a class="sbox" href="${L('docs')}" data-find>${I.q}<span>Search ${COUNT}</span></a>
 <p class="try">${TRY.filter(([s])=>has(s)).map(([s,t])=>`<a href="${L(s)}">${esc(t)}</a>`).join('')}<a href="${L(ALL[0].slug)}" data-random>${I.dice}Random</a></p></div></div>${PAUSE}</section>
-<section class="blk gal" id="stories"><div class="wrap"><div class="head"><h2>Start with these stories</h2><p>The first batch in English. More are on the way.</p></div>
+<section class="blk gal" id="stories"><div class="wrap"><div class="head"><h2>Start with these stories</h2>${ALL.length<koDocs.size?`<p>${ALL.length<100?'The first batch in English. ':''}More are on the way.</p>`:''}</div>
 <div class="grid one">${[...STARTERS.filter(has).map(s=>docs.get(s)),...ALL.filter(d=>!STARTERS.includes(d.slug))].slice(0,9).map(card).join('')}</div><p class="all0"><a class="btn line" href="${L('docs')}">${ico('grid')}See all ${COUNT}</a></p></div></section>
 <section class="blk" id="today"><div class="wrap today" data-s="${T0.slug}"><a class="pic" href="${L(T0.slug)}" tabindex="-1" aria-hidden="true">${pic(T0,'(max-width:820px) 100vw, 620px')}</a><div class="tt"><p class="when">${MONTHS[+T0.days[0][0].slice(0,2)-1]} ${+T0.days[0][0].slice(3)}</p><h2><a href="${L(T0.slug)}">${esc(T0.title)}</a></h2><p class="lead">${esc(T0.hook)}</p><p class="ev0"></p><div class="mon"><h3 class="hi">${ico('cal')}Around this time of year</h3><ul>${days.slice(0,6).map(d=>`<li><a href="${L(d.s)}"><b>${MONTHS[d.m-1].slice(0,3)} ${d.d}</b><span>${esc(d.t)}</span><small>${d.y||''}</small></a></li>`).join('')}</ul></div></div></div></section>
 <section class="blk idx"><div class="wrap"><div class="head"><h2 class="hi">${ico('grid')}Browse by topic</h2></div><table class="ct"><caption>Articles by topic</caption><thead><tr><th scope="col">Topic</th><th scope="col">What it covers</th><th scope="col">Articles</th></tr></thead><tbody>${cats.map(([k,v,l])=>`<tr><th scope="row"><a href="${docsUrl('c='+k)}">${ico(CATICO[k])}<span>${v}</span></a></th><td class="cn">${CATNOTE[k]}</td><td><ul>${l.slice(0,12).map(d=>`<li><a href="${L(d.slug)}">${esc(d.title)}</a></li>`).join('')}</ul></td></tr>`).join('')}</tbody></table></div></section>`});
 
 // ── 모든 글
 const gens=Object.entries(GENRES).map(([k,v])=>[k,v,ALL.filter(d=>d.genre.includes(k)).length]).filter(x=>x[2]),regs=Object.entries(REGIONS).filter(([k])=>ALL.some(d=>d.region===k)),eras=Object.entries(ERAS).filter(([k])=>ALL.some(d=>eraOf(yearOf(d))===k));
-const TG=[...ALL.reduce((m,d)=>{for(const t of d.tags)m.set(t,(m.get(t)||0)+1);return m},new Map())].filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'en'));
+const TG=[...ALL.reduce((m,d)=>{for(const t of new Set(d.tags))m.set(t,(m.get(t)||0)+1);return m},new Map())].filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'en'));
 const abc={};for(const d of ALL){const k=d.title.replace(/^The /,'').match(/[A-Za-z0-9]/)[0].toUpperCase();(abc[k]??=[]).push(d)}
 const DD=`All ${COUNT} in the English edition, by topic, mood, region and period. Each one is told as a story and lists its sources.`;
 page('docs',{here:'docs',title:'All stories',og:fs.existsSync(path.join(OUT,'img/world-og.jpg'))?'world-og.jpg':ALL[0].img+'-og.jpg',desc:DD,ld:ldPage('CollectionPage','All stories',DD,'docs'),
@@ -147,7 +148,7 @@ for(const d of ALL){const r=R[d.slug],nb=near(d),tail=has(d.tail[1]),nx=tail?doc
 <section class="notes" id="notes"><h2 class="hi">${ico('list')}Notes</h2><ol>${r.notes}</ol><p>Sources checked on ${day(d.checked)}. Translated from the <a href="${K(d.slug)}" hreflang="ko">Korean original</a>.</p></section>
 <section class="cite" id="cite"><h2 class="hi">${ico('quote')}Cite this article</h2><p class="ct">${esc(`${NAME}, “${d.title.replace(/“/g,'‘').replace(/”/g,'’')},” ${EU(d.slug)} (checked ${day(d.checked)})`)}</p><p><button class="btn line" type="button" data-cite>Copy citation</button></p></section>
 <section class="links" id="links"><h2 class="hi">${ico('link')}Related articles</h2>${r.links.size?`<h3>Linked from this article</h3><p>${[...r.links].map(s=>`<a class="wl" href="${L(s)}" data-d="${s}">${esc(docs.get(s).title)}</a>`).join(' ')}</p>`:''}${bk.length?`<h3>Articles that link here</h3><p>${bk.map(x=>`<a class="wl" href="${L(x.slug)}" data-d="${x.slug}">${esc(x.title)}</a>`).join(' ')}</p>`:''}${r.links.size||bk.length?'':`<h3>Close to this one</h3><p>${nb.slice(0,3).map(x=>`<a class="wl" href="${L(x.slug)}" data-d="${x.slug}">${esc(x.title)}</a>`).join(' ')}</p>`}</section>
-<p class="tags">${d.tags.map(t=>`<a href="${docsUrl('t='+encodeURIComponent(t))}">${esc(t)}</a>`).join('')}</p></div></div></article>
+<p class="tags">${[...new Set(d.tags)].map(t=>`<a href="${docsUrl('t='+encodeURIComponent(t))}">${esc(t)}</a>`).join('')}</p></div></div></article>
 <section class="next"><div class="wrap"><a href="${L(nx.slug)}"><span class="pic">${pic(nx,'(max-width:640px) 60vw, (max-width:820px) 100vw, 480px')}</span><span><span class="tq">${esc(tail?d.tail[0]:nx.hook)}</span><span class="tn">Next story: ${esc(nx.title)}</span></span></a></div></section>
 <section class="blk more"><div class="wrap"><div class="head"><h2>More like this</h2></div><div class="grid">${more.map(card).join('')}</div></div></section>
 ${BARS}`})}
@@ -158,7 +159,7 @@ page('about',{here:'about',title:'How we make this',og:'world-og.jpg',desc:AD,ld
  body:`<div class="wrap"><div class="doc tx"><h1>How we make this</h1>
 <p>Weather WIKI is an encyclopedia that tells the world’s weather as stories. Every article has a table of contents and notes, and gives the date on which its sources were checked.</p>
 <h2>Writing</h2><p>Drafts are written with the help of AI, and the numbers and dates are compared with the sources in the notes. The articles read like stories, but we do not invent numbers, scenes or dialogue that the sources do not contain. Where sources disagree, or scholars are still arguing, the text says so.</p>
-<h2>The English edition</h2><p>The articles are first written in Korean and then translated, also with the help of AI. We compare every translation with the original line by line, so that the numbers and notes match. When a quotation was first spoken or written in English, we look up the original words instead of translating them back. A source marked “in Korean” is a page in that language. So far ${COUNT} can be read in English, and the rest are in the <a href="${K('')}" hreflang="ko">Korean edition</a>.</p>
+<h2>The English edition</h2><p>The articles are first written in Korean and then translated, also with the help of AI. We compare every translation with the original line by line, so that the numbers and notes match. When a quotation was first spoken or written in English, we look up the original words instead of translating them back. A source marked “in Korean” is a page in that language. ${ALL.length<koDocs.size?`So far ${COUNT} can be read in English, and the rest are`:'The originals are'} in the <a href="${K('')}" hreflang="ko">Korean edition</a>.</p>
 <h2>How to read</h2><p>Press a small number in the text to open the source for that sentence. Blue words lead to other articles. The button next to a heading folds a long section away.</p>
 <h2>Pictures and video</h2><p>All of them are illustrations made with generative AI. They are not photographs of real disasters or particular places.</p>
 <h2>When records change</h2><p>Weather records are broken, and old ones are sometimes withdrawn. The values here are correct as of the date checked. We do not carry current forecasts or warnings. For those, please go to your national weather service.</p>
@@ -178,7 +179,7 @@ if(!js.includes('var MN='))fail('app.js 의 머리가 바뀌었다');
 // ── 쓰기
 fs.rmSync(DIR,{recursive:true,force:true});fs.mkdirSync(DIR,{recursive:true});
 // www 에서는 첫 화면이 en/index.html, 주소는 /en
-for(const[k,h]of Object.entries(pages)){const m=h.replace(/<(\w+)[^>]*lang="ko"[^>]*>[\s\S]*?<\/\1>/g,'').replace(/<script[\s\S]*?<\/script>/g,'').replace(/title="한국어로 보기"/,'').match(/.{0,50}[가-힣].{0,30}/);if(m)fail(`${k}: 한글이 남음 ${m[0]}`);fs.writeFileSync(path.join(DIR,k+'.html'),h)}
+for(const[k,h]of Object.entries(pages)){const m=h.replace(/<(\w+)[^>]*lang="ko"[^>]*>[\s\S]*?<\/\1>/g,'').replace(/<script[\s\S]*?<\/script>/g,'').replace(/title="한국어로 보기"/,'').replace(/href="[^"]*"/g,'').match(/.{0,50}[가-힣].{0,30}/);if(m)fail(`${k}: 한글이 남음 ${m[0]}`);fs.writeFileSync(path.join(DIR,k+'.html'),h)}
 fs.writeFileSync(path.join(DIR,'app.js'),js);
 fs.copyFileSync(path.join(E,'en.css'),path.join(DIR,'en.css'));
 fs.writeFileSync(path.join(DIR,'data.js'),'window.WW='+json({cats:CATS,regs:REGIONS,genres:GENRES,works:{},sub:[],items:ALL.map(d=>({s:d.slug,h:L(d.slug),t:d.title,k:d.hook,i:A+'img/'+d.img,a:d.alt,c:d.cat,r:d.region,e:d.genre,w:'',o:'',g:d.tags,n:d.names,p:d.place||'',y:eraOf(yearOf(d)),yy:yearOf(d)||0,m:mins(d)})),days:days.map(({m,d,y,t,s})=>[m,d,y||0,t,s])})+';\n');

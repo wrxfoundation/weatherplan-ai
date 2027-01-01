@@ -83,4 +83,5 @@ Even the name bindaetteok has several origin stories. One derives it from an old
     'Encyclopedia of Korean Culture: Bindaetteok (in Korean)',
     'Seoul Shinmun (July 7, 2016): Why rain makes us want makgeolli and pancakes (in Korean)',
   ],
+  stamp: '4513b2070ecc8ade',
 };

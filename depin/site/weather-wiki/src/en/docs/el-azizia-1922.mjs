@@ -2,7 +2,7 @@ export default {
   title: 'El Azizia, 58°C',
   hook: 'How the hottest temperature on record was erased after 90 years',
   lead: 'On September 13, 1922, someone at an Italian army base in Libya wrote down 58°C (136.4°F). For 90 years that number appeared in countless books as the highest temperature ever measured on Earth. Then, in 2012, it was gone overnight. How do you find out that a thermometer was wrong 90 years ago?',
-  tags: ['Highest temperature', 'Libya', 'Disputed records', '1920s'],
+  tags: ['Record highs', 'Libya', 'Disputed records', '1920s'],
   place: 'El Azizia, Libya',
   names: ['El Azizia', 'Al Aziziyah', 'Libya’s 58°C'],
   alt: 'An old thermometer on a wooden post in front of an earth-colored fort and palm trees, in blowing desert sand',
@@ -85,4 +85,5 @@ South Korea has also seen the site of a thermometer make or break a record. [[ya
     'Outside (2012): Overturning the Record for the World’s Hottest Temperature',
     'Royal Netherlands Meteorological Institute, KNMI (2012): Wereldwarmterecord na 90 jaar gesneuveld (in Dutch)',
   ],
+  stamp: '088a9676ae8d24c3',
 };

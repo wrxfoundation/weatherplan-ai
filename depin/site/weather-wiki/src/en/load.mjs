@@ -2,8 +2,8 @@
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import {fileURLToPath,pathToFileURL} from 'node:url';
 const E=path.dirname(fileURLToPath(import.meta.url)),S=path.dirname(E);
 const one=async f=>(await import(pathToFileURL(f).href)).default;
-export const STAMPS=path.join(E,'stamps.json'),stamps=()=>fs.existsSync(STAMPS)?JSON.parse(fs.readFileSync(STAMPS,'utf8')):{};
-// 한국어 글이 번역한 뒤에 바뀌었는지 보는 값
+export const file=s=>path.join(E,'docs',s+'.mjs');
+// 한국어 글이 번역한 뒤에 바뀌었는지 보는 값. 영어 파일의 stamp 줄에 적어 둔다(check-en.mjs --stamp)
 export const stamp=d=>crypto.createHash('sha256').update(JSON.stringify([d.title,d.hook,d.lead,d.place,d.alt,d.key,d.keyLabel,d.facts,d.days,d.body,d.tail,d.src])).digest('hex').slice(0,16);
 // 곧은 따옴표를 둥근 따옴표로
 export const curl=s=>s.replace(/(^|[\s(\[|*])"/gm,'$1“').replace(/"/g,'”').replace(/(^|[\s(\[|*“])'/gm,'$1‘').replace(/'/g,'’');

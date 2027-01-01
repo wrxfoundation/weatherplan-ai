@@ -96,4 +96,5 @@ A 2020 survey counted about 327,000 basement and semi-basement households nation
     'Seoul Metropolitan Government news (August 2022): Flood recovery and safety measures for semi-basements (in Korean)',
     'CJ Newsroom (2019): Stories from the "Parasite" crew (in Korean)',
   ],
+  stamp: '834d44c53d0580af',
 };

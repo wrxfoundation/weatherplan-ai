@@ -2,7 +2,7 @@ export default {
   title: 'The D-Day weather forecast',
   hook: 'Why 160,000 men waited one more day',
   lead: 'At 1 a.m. on June 3, 1944, in a small post office at the western edge of Ireland, a clerk read the barometer. It was her 21st birthday. The pressure had dropped sharply. She sent in the number, as she always did. A few hours later the phone rang, and it was a stranger. "Please check. Please repeat." Who was waiting for this number, and why?',
-  tags: ['Weather forecasting', 'World War II', 'United Kingdom', 'Ireland', '1940s'],
+  tags: ['Weather forecasts', 'World War II', 'United Kingdom', 'Ireland', '1940s'],
   place: 'Blacksod, Ireland, and Normandy, France',
   names: ['D-Day weather forecast', 'James Stagg', 'Maureen Sweeney', 'Blacksod weather station'],
   alt: 'A white lighthouse and a small weather shelter on a sea cliff above rough waves',
@@ -109,4 +109,5 @@ The [[jet-stream|jet stream]], the river of wind high above, was only just becom
     'The Weather Channel: How a D-Day weather forecast changed history',
     'European Centre for Medium-Range Weather Forecasts (ECMWF): Reanalysis of the June 1944 storm',
   ],
+  stamp: '798dd988bfc2334f',
 };

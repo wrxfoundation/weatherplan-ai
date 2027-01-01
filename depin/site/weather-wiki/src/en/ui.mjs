@@ -30,7 +30,7 @@ export const TEXT={
  '느리게':'Slower','빠르게':'Faster','멈춤':'Pause','끝내기':'Done','앞쪽':'Back','설정':'Settings','나가기':'Exit','다음 쪽':'Next','살구':'Apricot','하늘':'Sky','민트':'Mint','밑줄':'Underline','복사':'Copy','지우기':'Remove',
  '목차로':'Back to contents','영상은 상상도':'AI-generated video','본문 ':'In text: ','본문으로 돌아가기':'Back to the text','장면 고르기':'Choose a scene'};
 // 번호나 이름이 끼는 말
-export const PATTERN=[[/^각주 (\d+)$/,'Note $1'],[/^본문 (\d+)번째 자리로$/,'Place $1 in the text'],[/^(.+) 접기$/,'Collapse $1']];
+export const PATTERN=[[/^(.+)에서 (.+)까지 밀어서 비교$/,'Slide to compare: $1, $2'],[/^초속 (\S+(?: to \S+| or more)?)m\. ([\s\S]*)$/,'$1 m/s. $2'],[/^(\d[\d,]*)도$/,'$1°C'],[/^각주 (\d+)$/,'Note $1'],[/^본문 (\d+)번째 자리로$/,'Place $1 in the text'],[/^(.+) 접기$/,'Collapse $1']];
 
 // 스크립트(app.js · ease.js · figv.js)의 말. 앞에서부터 차례로 바꾼다. 자리를 못 찾으면 멈춘다(원본이 바뀐 것이다)
 export const JS={
@@ -69,7 +69,31 @@ export const JS={
  ["'문장을 누르면 칠하고, 다시 누르면 지웁니다'","'Tap a sentence to highlight it, tap again to clear it'"],["'문장을 복사했습니다'","'Sentence copied'"],["'복사하지 못했습니다. 글을 직접 골라 복사해 주세요'","'Could not copy. Please select the text and copy it'"],
  ["'글이 고쳐져 그 문장을 찾지 못했습니다'","'That sentence has changed and could not be found'"],["'지우기'","'Remove'"],["'책갈피'","'Bookmarks'"],["'표시한 문장'","'Highlights'"],["'여기에 책갈피를 꽂았습니다'","'Bookmark placed here'"],["'이어서 읽기 '","'Continue reading '"],
  ["'<div><h2>목차</h2><button class=\"ib\" type=\"button\" aria-label=\"닫기\">'","'<div><h2>Contents</h2><button class=\"ib\" type=\"button\" aria-label=\"Close\">'"],["'목차 열기. 지금 읽는 대목: '","'Open contents. Now reading: '"],["'목차'","'Contents'"]],
-'figv.js':[["'그림 멈추기'","'Pause picture'"],["'그림 움직이기'","'Play picture'"]]};
+'figv.js':[["'그림 멈추기'","'Pause picture'"],["'그림 움직이기'","'Play picture'"]],
+'play.js':[["c.t.textContent=km+'km 떨어진 번개의 천둥은 약 '+Math.round(s)+'초 뒤에 들립니다. 소리는 1초에 약 340m를 갑니다.'","c.t.textContent='Thunder from a flash '+km+' km away arrives after about '+Math.round(s)+' seconds. Sound travels about 340 m per second.'"],
+ ["c.o('km',km+'km')","c.o('km',km+' km')"],
+ ["mute?'소리 켜기':'소리 끄기'","mute?'Sound on':'Sound off'"],
+ ["'번개 치기'","'Flash'"],
+ ["'그만두기'","'Stop'"],
+ ["'다시 치기'","'Flash again'"],
+ ["'번쩍했습니다. 천둥이 올 때까지 세어 보세요.'","'There was the flash. Count until the thunder comes.'"],
+ ["toFixed(1)+'초'","toFixed(1)+' s'"],
+ ["'천둥이 닿았습니다. '+s.toFixed(1)+'초 걸렸으니 번개는 '+km+'km 밖에서 쳤습니다. 번쩍한 뒤 센 초를 3으로 나누면 대강의 km가 나옵니다.'","'The thunder has arrived. It took '+s.toFixed(1)+' seconds, so the flash was '+km+' km away. Divide the seconds you count by 3 for a rough distance in km.'"],
+ ["'똑같은 숫자를 넣으면 끝까지 한 줄입니다. 진짜 날씨는 이렇게 끝자리까지 잴 수 없습니다.'","'Enter exactly the same number and the lines stay together to the end. Real weather cannot be measured to the last digit like this.'"],
+ ["'붉은 선은 '+v+'에서 출발했습니다. 모형 속 시간 '+(k/N*25).toFixed(1)+'에서 갈라집니다. 자리를 늘리면 늦어질 뿐 언젠가는 갈라집니다.'","'The red line started from '+v+'. It parts from the blue one at model time '+(k/N*25).toFixed(1)+'. More decimal places only delay it. Sooner or later they part.'"],
+ ["'파란 선은 .506127, 붉은 선은 '+v+'. 아직은 한 줄로 보입니다.'","'The blue line is .506127 and the red line is '+v+'. They still look like one line.'"],
+ ["'영하 2도 부근에서 물기가 적으면 작고 얇은 판이 됩니다.'","'Near -2°C with little moisture, you get a small, thin plate.'"],
+ ["'영하 2도 부근에서 물기가 넉넉하면 판에서 가지가 뻗습니다.'","'Near -2°C with plenty of moisture, branches grow from the plate.'"],
+ ["'영하 6도 부근에서는 판이 아니라 가는 기둥이 자랍니다.'","'Near -6°C, thin columns grow instead of plates.'"],
+ ["'영하 6도 부근에서 물기가 넉넉하면 바늘처럼 길어집니다.'","'Near -6°C with plenty of moisture, the columns stretch into needles.'"],
+ ["'영하 15도 부근에서는 크고 얇은 판이 자랍니다.'","'Near -15°C, large thin plates grow.'"],
+ ["'영하 15도 부근에서 물기가 넉넉하면 가지가 많은 별이 됩니다.'","'Near -15°C with plenty of moisture, you get a star with many branches.'"],
+ ["' 누를 때마다 다른 송이가 나옵니다.'","' Every press grows a different one.'"],
+ ["return(v<0?'영하 '+-v:v)+'도'","return v+'°C'"],
+ ["'20도로 출발한 공기가 꼭대기에서 '+dg(top)+', 반대편 바닥에서는 '+dg(end)+'가 됩니다. '+dg(end-20)+'가 남습니다.'","'Air that starts at 20°C is '+dg(top)+' at the top and '+dg(end)+' at the foot of the other side. It ends up '+dg(end-20)+' warmer.'"],
+ ["' 초속 '+d[2].replace(' 이상','')+'m'+(/이상/.test(d[2])?' 이상':'')+'. '+d[3]","' '+d[2].replace(/ or (?:more|higher|above|over)$/,'')+' m/s'+(/ or /.test(d[2])?' or more':'')+'. '+d[3]"],
+ ["rain:'그림 위에서 좌우로 움직이면 바람이 붑니다.',snow:'그림 위에서 좌우로 움직이면 바람이 붑니다.',fog:'그림을 문지르면 안개가 걷힙니다.',storm:'그림을 누르면 번개가 한 번 더 번쩍합니다.',dusk:'그림 위에서 아래로 내려가면 해가 더 집니다.'","rain:'',snow:'',fog:'',storm:'',dusk:''"],
+ ["p?'그림 움직이기':'그림 멈추기'","p?'Play picture':'Pause picture'"]]};
 // 글 목록과 이어지는 기록은 언어마다 따로 둔다. 화면 설정(ww-read · ww-paper · ww-theme · ww-bg · ww-pen · ww-hero · ww-op)은 함께 쓴다
 export const KEYS=['ww-saved','ww-liked','ww-rand','ww-pos','ww-marks','ww-hl','ww-dl','ww-view','ww-ix','ww-myr'];
 // 남아도 되는 한글: 초성 찾기 줄
