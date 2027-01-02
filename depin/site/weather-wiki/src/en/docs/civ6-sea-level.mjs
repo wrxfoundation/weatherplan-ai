@@ -2,7 +2,7 @@ export default {
   title: 'The civilization whose coastal cities drown',
   hook: 'The game said it was following the science, and the forums turned into a battlefield',
   lead: 'There is a game that packs 6,000 years of history into one sitting. In 2019 a new rule came into it. Burn coal and the sea rises. The port city you raised with such care goes under, and land that has drowned once does not come back. How did people take this rule?',
-  tags: ['Video games', 'Climate change', 'Sea level', 'Carbon dioxide', 'Debate'],
+  tags: ['Video games', 'Climate change', 'Sea level', 'Carbon dioxide', 'Debates'],
   place: 'The world map in the game',
   names: ['Civilization VI', 'Gathering Storm'],
   alt: 'Land pieced together from hexagonal tiles on a wooden table. Below a snow-capped mountain and fields, a jade-green sea reaches right up to a small harbor village',

@@ -52,9 +52,8 @@ function days(m){U.$$('option',sd).forEach(function(o){o.hidden=o.disabled=+o.va
 function say(k){var l=list(k),e=l.length&&(k===cur&&pick||main(k));cap.textContent=han(k)+(e?' · '+(e[0]?yr(e[0])+' ':'')+e[2]+(l.length>1?' 외 '+(l.length-1)+'가지':''):' · 아직 비어 있음')}
 /* ── 나누기와 그림 ── */
 function link(){return location.href.split(/[?#]/)[0]+'?day='+cur+(pick===main(cur)?'':'&e='+pick[1])}
-function share(){var t=han(cur)+', 그날의 날씨\n'+(pick[0]?yr(pick[0])+' ':'')+pick[2],u=link();
-  if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:'오늘, 그날의 날씨',text:t,url:u}).catch(function(){});return}
-  var ok=function(){U.toast('문구와 주소를 복사했습니다')},no=function(){U.toast('복사하지 못했습니다')};if(navigator.clipboard)navigator.clipboard.writeText(t+'\n'+u).then(ok,no);else no()}
+function share(){var y=pick[0]?yr(pick[0])+' ':'',sad=(U.by[pick[1]].e||[]).some(function(g){return/^(tragedy|horror|crime|war)$/.test(g)});
+  WWS.open({h:'이날의 이야기 보내기',u:link(),say:[['이야기',han(cur)+', 그날의 날씨\n'+y+pick[2]],sad?null:['생일','생일이 '+han(cur)+'이라면, 같은 날짜 하늘에서는 이런 일이 있었습니다.\n'+y+pick[2]]].filter(Boolean)})}
 function wrap(c,t,w,n){var o=[],s='',a=t.split(' ');for(var i=0;i<a.length;i++){var q=s?s+' '+a[i]:a[i];if(s&&c.measureText(q).width>w){o.push(s);s=a[i]}else s=q}o.push(s);if(o.length>n){o=o.slice(0,n);while(c.measureText(o[n-1]+'…').width>w)o[n-1]=o[n-1].slice(0,-1);o[n-1]+='…'}return o}
 function card(b){var e=pick,k=cur,it=U.by[e[1]],im=new Image(),C=el('canvas'),c=C.getContext('2d'),F="'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Noto Sans KR',sans-serif",a=md(k);b.disabled=true;
   C.width=1080;C.height=1350;

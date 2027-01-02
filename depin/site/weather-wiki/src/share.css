@@ -1,0 +1,21 @@
+/* 공유 창. 색은 style.css 의 변수만 쓰고, 이름은 모두 ws- 로 시작한다 */
+.ws{width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:26px 28px 24px;border:0;border-radius:var(--r1);background:var(--paper);color:var(--ink);overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 60px var(--sh)}
+.ws::backdrop{background:rgba(10,22,32,.5)}.ws [hidden]{display:none}
+.ws h2{font-size:23px;padding-right:48px;outline:0}
+.ws-x{position:absolute;right:14px;top:16px;width:46px;height:46px;border:0;background:none;display:grid;place-items:center}.ws-x svg{width:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.ws-g{display:grid;grid-template-columns:256px minmax(0,1fr);gap:28px;margin-top:18px;align-items:start}.ws.np{width:min(480px,calc(100vw - 32px))}.ws.np .ws-g{grid-template-columns:minmax(0,1fr)}
+.ws-c{width:100%;height:auto;aspect-ratio:4/5;border-radius:var(--r0);outline:1px solid var(--line);outline-offset:-1px;background:var(--mist)}
+.ws-o{border:0;margin:0;padding:0;min-width:0}.ws-o legend{float:left;width:100%;padding:0;line-height:1.6;font-size:15px;color:var(--ink-2)}
+.ws-o label{clear:both;display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer;line-height:1.55;font-size:16px}
+.ws-o input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--sky)}.ws-o.one input{display:none}.ws-o.one label{cursor:auto}
+.ws-b{display:grid;gap:8px;margin-top:18px}.ws-b .btn{justify-content:center;width:100%}.ws-b .btn:disabled{opacity:.5;cursor:default}
+.ws-m{min-height:1.6em;margin-top:10px;font-size:15px;color:var(--teal)}
+.lk0{display:flex;flex-wrap:wrap;gap:8px}
+/* 친구가 보낸 도전을 알리는 한 줄 */
+.ws-f{margin:16px 0 18px;padding:12px 16px;border-radius:var(--r0);background:var(--sky-soft);color:var(--ink);line-height:1.6;text-wrap:pretty}
+@media screen and (max-width:760px){
+ .ws{width:100%;max-width:none;margin:auto 0 0;padding:20px 20px calc(18px + env(safe-area-inset-bottom));border-radius:var(--r1) var(--r1) 0 0;max-height:92dvh}.ws.np{width:100%}
+ .ws h2{font-size:21px}.ws-g{grid-template-columns:96px minmax(0,1fr);gap:6px 16px;margin-top:12px}.ws-r{display:contents}.ws-b,.ws-m{grid-column:1/-1}.ws-b{margin-top:10px}.ws.np .ws-g{display:block}
+}
+@media (prefers-reduced-motion:no-preference){.ws[open]{animation:ws-in .28s var(--ez)}@keyframes ws-in{from{opacity:0;transform:translateY(18px)}}}
+:root[data-paper="ink"] .ws{animation:none;box-shadow:none;border:1px solid var(--ink)}
