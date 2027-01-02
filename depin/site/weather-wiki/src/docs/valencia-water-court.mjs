@@ -68,7 +68,7 @@ export default {
     ['발렌시아대 오르타 연구교수단: El Tribunal de les Aigües', 'https://www.uv.es/horta-valencia-chair/en/heritage-catalogue/tribunal-de-les-aigues/tribunal-de-les-aigues.html'],
     ['물 법정 누리집: History', 'https://tribunaldelasaguas.org/en/history/'],
     ['스미스소니언 매거진(2015): Drink in History at the World’s Oldest Court', 'https://www.smithsonianmag.com/travel/drink-history-world-oldest-court-180956951/'],
-    ['빅토르 파이렌 기옌(발렌시아대): The Oral and Efficient Process before the Thousand-year-old Valencian Water Tribunal', 'https://www.uv.es/777BR07PCY5OgU=/coloquio/ponencias/3aguafai2.pdf'],
+    ['빅토르 파이렌 기옌(마드리드 자치대 명예교수, 발렌시아대 누리집에 실림): The Oral and Efficient Process before the Thousand-year-old Valencian Water Tribunal', 'https://www.uv.es/777BR07PCY5OgU=/coloquio/ponencias/3aguafai2.pdf'],
     ['발렌시아 관광청: The Water Court', 'https://www.visitvalencia.com/en/what-to-do-valencia/valencian-culture/monuments-in-valencia/water-court'],
     ['발렌시아 플라사(EFE, 2026-02): 물 법정의 물길 복구에 520만 유로', 'https://valenciaplaza.com/valenciaplaza/comunitat-valenciana1/el-gobierno-invierte-52-millones-en-la-recuperacion-de-acequias-del-tribunal-de-las-aguas'],
   ],

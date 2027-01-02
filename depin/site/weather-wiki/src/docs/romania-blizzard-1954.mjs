@@ -57,9 +57,9 @@ export default {
 * 하루에 내린 눈의 양은 자료마다 곳이 다르다. 2월 3일의 116mm를 한 방송은 그리비차의 값으로, 다른 매체는 도나우 삼각주 스픈투게오르게의 값으로 적었다[^1][^2].
 * 이 겨울에는 [[black-sea-freeze-ovid|흑해도 일부 얼었다]][^3]. 해발 0m의 도나우 삼각주에도 2월 4일 눈이 104cm 쌓였다[^1].
 * 루마니아 속담에는 1월 6일 공현절에 크리버츠가 불면 그해 곡식이 잘된다는 말이 있다[^4]. 무서운 바람에도 좋은 구석을 찾아 둔 셈이다.
-* 눈에 갇힌 도시 이야기로는 [[blizzard-1888|1888년 뉴욕의 눈보라]]도 있다. 뉴욕은 그 뒤 전선과 기차를 땅속에 묻었다.
+* 영어로 눈보라를 뜻하는 [[blizzard-word|블리자드]]는 본디 「세찬 한 방」이라는 말이었다.
 `,
-  tail: ['부쿠레슈티 사람들은 집에서 굴을 파고 나왔습니다. 그보다 66년 앞서 뉴욕에서는 하룻밤 사이에 기차와 전신이 모두 멎었어요. 그 눈보라는 도시를 어떻게 바꿔 놓았을까요?', 'blizzard-1888'],
+  tail: ['부쿠레슈티 사람들은 집에서 굴을 파고 나왔습니다. 그보다 66년 앞서 미국 대평원에서는 한겨울답지 않게 포근한 아침에 아이들이 외투도 없이 학교로 갔어요. 몇 시간 뒤 하늘에서는 무슨 일이 벌어졌을까요?', 'blizzard-1888'],
   src: [
     ['핫뉴스(루마니아): Cum a fost cumplita iarnă din 1954', 'https://hotnews.ro/?p=21798'],
     ['안테나 3(루마니아): 3 februarie, ziua în care zăpada căzută în București a atins peste 5 metri înălțime', 'https://www.antena3.ro/actualitate/3-februarie-ziua-in-care-zapada-cazuta-in-bucuresti-a-atins-peste-5-metri-inaltime-664751.html'],
