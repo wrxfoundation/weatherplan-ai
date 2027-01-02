@@ -46,3 +46,6 @@ body[data-m=land] :is(#ins,#wv,#ban,#pz){visibility:hidden}
 @media (min-width:760px) and (min-height:560px){section{align-items:center}#end,#land{justify-items:end;padding-right:5vw}.ttl{text-align:left;padding-left:4vw;margin-top:5vh}.dock{margin:auto 4vw 2vh auto;width:380px}.sc>b{font-size:46px}#wv{font-size:20px}#ban b{font-size:50px}.al b{font-size:56px}}
 @media (max-height:520px) and (orientation:landscape){.ttl{margin-top:-34px}.ttl h1{font-size:46px}.ttl p{margin-top:2px}#home{display:grid;grid-template-rows:auto auto 1fr}.dock{width:min(600px,100%);gap:8px;align-self:end}.foot{min-height:36px}.go{min-height:50px}#ban{top:20%}#ban b{font-size:27px}#land{justify-items:end}#land .card{width:min(330px,100%);padding:14px 18px}#ld{font-size:38px}#ld.w{font-size:25px}#end .card{width:min(700px,100%);padding:14px 18px;display:grid;grid-template-columns:1fr 1fr;column-gap:20px}#end .card>*{grid-column:1}#end #er{grid-column:2;grid-row:1/6;margin:0;padding:0;border:0;max-height:74vh;align-content:start}#end .row{margin-top:8px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;transition-duration:.01s!important}#pops b{animation-duration:1.1s!important}}
+
+/* 공유 창의 그림 기호에는 선을 두르지 않는다 */
+.ws-to svg:not(.l){stroke:none}
