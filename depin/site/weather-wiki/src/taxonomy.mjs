@@ -17,7 +17,7 @@ export const TOPICS={
  work:{n:'발명과 산업',i:'bulb',t:'날씨가 만든 물건과 돈의 흐름',s:{invent:'날씨가 낳은 발명',find:'과학의 발견',trade:'산업과 돈'}},
  future:{n:'미래와 상상',i:'clock',t:'아직 오지 않은 하늘',s:{next:'앞으로의 날씨',whatif:'만약에 날씨'}}};
 // 글이 아닌 쪽이 놓이는 갈래: 첫 화면 PLAYS 와 LIFE 의 첫 칸 이름을 적는다. 여기에 없는 쪽은 「해 보기」와 「찾아보기」 줄에만 나온다
-export const PAGEAT={lab:'sky',elevator:'sky',worlds:'sky',sim:'disaster',tybirth:'disaster',forecaster:'forecast',orbit:'forecast',instruments:'forecast',live:'forecast',thatday:'history',trial:'case',words:'life',indoor:'life',laws:'work',industry:'work',money:'work',companies:'work',game:'work',arcade:'works',where:'case'};
+export const PAGEAT={lab:'sky',planet:'sky',future2100:'future',butterfly:'sky',bodies:'nature',detective:'case',museum:'history',elevator:'sky',worlds:'sky',sim:'disaster',tybirth:'disaster',forecaster:'forecast',orbit:'forecast',instruments:'forecast',live:'forecast',thatday:'history',trial:'case',words:'life',proverbs:'life',indoor:'life',laws:'work',industry:'work',money:'work',companies:'work',game:'work',arcade:'works',where:'case'};
 const AT={
 'sky.rain':`atmospheric-river baikal-ice-zen brinicle dooagh-beach-2017 freezing-rain frost-quake hair-ice ice-spikes iceberg-a23a jangma lake-effect-snow raindrop-shape rime
   snow-crystals snow-roller`,
@@ -143,7 +143,8 @@ const AT={
   turpan-raisin uva-tea-wind`,
 'life.home':`bedouin-hair-tent bermuda-white-roof coober-pedy djenne-mud-mosque gassho-zukuri halley-on-skis hanok-eaves iceland-turf-house igloo janggyeong-panjeon matmata-pit-house
   mongol-ger neowa-jip okinawa-typhoon-house ondol permafrost-stilts punkah-tatty seokbinggo takada-gangi ulleung-udegi yazd-windcatcher`,
-'life.wear':`aran-sweater bedouin-black-robe cool-biz-2005 dhaka-muslin dorongi-galmo first-clothes-lice galot gut-parka hansan-mosi inuit-parka snow-goggles umbrella-hanway`,
+'life.wear':`aran-sweater bedouin-black-robe cool-biz-2005 dhaka-muslin dorongi-galmo first-clothes-lice galot gut-parka hansan-mosi inuit-parka snow-goggles umbrella-hanway
+  aloha-shirt balaclava-knit bernie-mittens-2021 clo-1941 facekini-qingdao fan-jacket fishtail-parka-1951 flatiron-wind-1902 higasa-danshi jfk-hat-1961 koromogae leheriya long-padding-2017 namaksin panama-hat rainy-daisies-1896 seersucker spine-pad suntan-1928 trench-coat wellington-boots white-after-labor-day`,
 'life.indoor':`biosphere-2 briquette-gas cleanroom-1960 condensation-mold garfield-cooler-1881 guangzhou-restaurant-2020 hanjeungso heat-shock-bath humidifier-disinfectant-2011
   hypocaust incubator-babies lascaux-cave-air legionnaires-1976 mammoth-cave-1842 manod-quarry-1941 mine-canary office-thermostat-2015 passive-house-1991 pettenkofer-air
   radon-house-1984 reid-parliament-air riley-guinea-pigs space-station-wind steam-radiator-1918 svalbard-seed-vault tube-heat vab-indoor-cloud wardian-case-1829
