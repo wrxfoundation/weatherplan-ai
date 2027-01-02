@@ -57,24 +57,6 @@ def _(b):
 @item('stack',2)
 def _(b):
     for x,y,r,H in((0,0,3.2,11),(4.4,1.2,1.9,6),(-3.9,.6,2.2,4.4)):b.ball((x,y,0),(r,r*.85,H),lambda p:h('7fa04f') if p.z>H*.86 else mixc(h('8d7a68'),h('c9ad8c'),min(1,p.z/10+.2)),22,16,lambda u:1+.2*nz(u*2.1+V3((x,1,2)),1,3)-.12*(1-abs(u.z)))
-# 구름: 공을 모아 한 살로 녹인 뒤 몽글하게 부풀린다
-def cloud(name,balls,vox,amp,fr,tris,flat=None):
-    bpy.ops.object.select_all(action='DESELECT');b=B()
-    for x,y,z,r,*k in balls:k=k[0] if k else .9;b.ball((x,y,z),(r,r,r*k),wh,20,14)
-    o=b.done(name,False);ALL.remove(o);bpy.context.view_layer.objects.active=o;o.select_set(True)
-    for a in list(o.data.color_attributes):o.data.color_attributes.remove(a)
-    m=o.modifiers.new('r','REMESH');m.mode='VOXEL';m.voxel_size=vox;bpy.ops.object.modifier_apply(modifier='r');me=o.data;me.update()
-    N=[v.normal.copy() for v in me.vertices]
-    for v,n in zip(me.vertices,N):
-        p=v.co*fr;q=1-abs(noise.noise(p))*2;q2=1-abs(noise.noise(p*2.3+V3((5,1,2))))*2;k=max(0,min(1,(v.co.z-(flat if flat is not None else -9))*3)) ;v.co+=n*amp*(q*.65+q2*.3)*k
-        if flat is not None and v.co.z<flat:v.co.z=flat+(v.co.z-flat)*.18
-    m=o.modifiers.new('s','SMOOTH');m.factor=.5;m.iterations=2;bpy.ops.object.modifier_apply(modifier='s')
-    m=o.modifiers.new('d','DECIMATE');m.ratio=min(1,tris/len(me.polygons)/2);bpy.ops.object.modifier_apply(modifier='d');me=o.data
-    for p in me.polygons:p.use_smooth=True
-    a=me.color_attributes.new('Col','FLOAT_COLOR','CORNER');zs=[v.co.z for v in me.vertices];z0,z1=min(zs),max(zs)
-    for l in me.loops:
-        v=me.vertices[l.vertex_index];q=(v.co.z-z0)/(z1-z0);a.data[l.index].color=(q,q,q,1)
-    me.color_attributes.active_color=a;KEEP.append(o);print(name,len(me.polygons))
 cloud('cu0',[(0,0,.1,.3),(.32,.04,.04,.22),(-.32,-.02,.05,.23),(.13,-.06,.27,.2),(-.14,.05,.28,.22),(.5,0,-.02,.13),(-.52,.02,-.02,.14),(0,.02,.42,.15),(.22,.14,.14,.2),(-.2,-.15,.12,.2)],.03,.05,7,2200,-.05)
 cloud('cu1',[(-.1,0,.12,.28),(.25,0,.1,.24),(-.36,.03,.02,.18),(.46,.04,0,.16),(-.05,-.05,.36,.2),(.16,.05,.3,.17),(.0,.02,.54,.13),(.02,.16,.1,.24)],.03,.05,7,2200,-.05)
 cloud('cu2',[(0,0,.03,.22),(.3,0,.05,.2),(-.3,.02,.03,.2),(.15,-.04,.16,.15),(-.16,.03,.18,.16),(.52,.03,-.01,.12),(-.52,0,0,.12),(0,.14,.05,.2)],.028,.04,8,1600,-.05)

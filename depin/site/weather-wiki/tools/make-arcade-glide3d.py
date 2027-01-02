@@ -13,9 +13,27 @@ class B: # 면을 모아 한 덩이로. 면마다 빛깔
     def add(s,V,F,col,N=None,smooth=True):
         b=len(s.v);s.v+=[tuple(v) for v in V];s.n+=[tuple(n) for n in N] if N else [None]*len(V)
         for i,f in enumerate(F):s.f.append(tuple(b+k for k in f));s.c.append(col[i] if isinstance(col,list) else col);s.sm.append(smooth)
-    def box(s,c,d,col,rot=(0,0,0),bev=0):
+    def box(s,c,d,col,rot=(0,0,0),bev=None):
+        # bev 를 안 적으면 모서리를 조금 깎아 빛이 걸리게 한다. 0 이면 여섯 면짜리 그대로
         M=Matrix.Translation(c)@Matrix.Rotation(rot[2],4,'Z')@Matrix.Rotation(rot[1],4,'Y')@Matrix.Rotation(rot[0],4,'X');x,y,z=(q/2 for q in d)
-        V=[M@Vector(p) for p in[(-x,-y,-z),(x,-y,-z),(x,y,-z),(-x,y,-z),(-x,-y,z),(x,-y,z),(x,y,z),(-x,y,z)]];s.add(V,[(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],col,smooth=False)
+        if bev is None:bev=min(.2*min(d),.03*max(1,max(d)**.5)) if min(d)>.035 else 0
+        if not bev:
+            V=[M@Vector(p) for p in[(-x,-y,-z),(x,-y,-z),(x,y,-z),(-x,y,-z),(-x,-y,z),(x,-y,z),(x,y,z),(-x,y,z)]];s.add(V,[(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],col,smooth=False);return
+        Q=M.to_3x3();V=[];N=[];F=[];ix={};D=(x,y,z)
+        for a in range(3):
+            for g in(-1,1):
+                f=[]
+                for u,w in((-1,-1),(1,-1),(1,1),(-1,1)):
+                    sg=[0,0,0];sg[a]=g;sg[(a+1)%3]=u;sg[(a+2)%3]=w;ix[(a,*sg)]=len(V);f.append(len(V));V.append(M@Vector([sg[k]*(D[k]-(0 if k==a else bev)) for k in range(3)]));n=[0,0,0];n[a]=g;N.append(Q@Vector(n))
+                F.append(tuple(f if g>0 else reversed(f)))
+        for a in range(3):
+            b_,c_=(a+1)%3,(a+2)%3
+            for u in(-1,1):
+                for w in(-1,1):
+                    def k(ax,e):sg=[0,0,0];sg[a]=e;sg[b_]=u;sg[c_]=w;return ix[(ax,*sg)]
+                    f=(k(b_,-1),k(b_,1),k(c_,1),k(c_,-1));F.append(f if u*w<0 else tuple(reversed(f)))
+        for sg in[(i,j,k) for i in(-1,1) for j in(-1,1) for k in(-1,1)]:f=tuple(ix[(a,*sg)] for a in range(3));F.append(f if sg[0]*sg[1]*sg[2]>0 else tuple(reversed(f)))
+        s.add(V,F,col,N)
     def tube(s,pts,r,col,n=8,r1=None,cap=True):
         V=[];F=[];m=len(pts);pts=[Vector(p) for p in pts];x=None
         for j,p in enumerate(pts):
@@ -35,13 +53,14 @@ class B: # 면을 모아 한 덩이로. 면마다 빛깔
                 a=i/n*TAU;u=Vector((math.sin(t)*math.cos(a),math.sin(t)*math.sin(a),math.cos(t)));q=f(u) if f else 1;V.append(Vector(c)+(M@Vector((u.x*d[0]*q,u.y*d[1]*q,u.z*d[2]*q))))
         for j in range(m):
             for i in range(n):F.append((j*n+i,(j+1)*n+i,(j+1)*n+(i+1)%n,j*n+(i+1)%n))
-        cs=[col(V[f[0]]) for f in F] if callable(col) else col;s.add(V,F,cs)
+        cs=[('V',[col(V[k]) for k in f]) for f in F] if callable(col) else col;s.add(V,F,cs)
     def done(s,name,ao=True,dist=.6,k=.75):
         m=bpy.data.meshes.new(name);m.from_pydata(s.v,[],s.f);m.update();o=bpy.data.objects.new(name,m);S.collection.objects.link(o)
         for p,z in zip(m.polygons,s.sm):p.use_smooth=z
         a=m.color_attributes.new('Col','FLOAT_COLOR','CORNER');L=np.ones((len(m.loops),4),'f')
         for p,c in zip(m.polygons,s.c):
-            for li in p.loop_indices:L[li,:3]=c
+            w=c[1] if c[0]=='V' else None;mi=max((getattr(q,'m',0) for q in w),key=lambda g:sum(getattr(q,'m',0)==g for q in w)) if w else getattr(c,'m',0)
+            for i,li in enumerate(p.loop_indices):L[li,:3]=w[i] if w else c;L[li,3]=1-mi/20
         if ao:
             q=m.color_attributes.new('ao','FLOAT_COLOR','CORNER');m.color_attributes.active_color=q;S.world.light_settings.distance=dist;S.cycles.samples=24
             for x in S.objects:x.hide_render=x is not o;x.select_set(x is o)
@@ -49,8 +68,17 @@ class B: # 면을 모아 한 덩이로. 면마다 빛깔
         a=m.color_attributes['Col'];a.data.foreach_set('color',L.ravel());m.color_attributes.active_color=a
         if any(n is not None for n in s.n):m.normals_split_custom_set_from_vertices([Vector(n).normalized() if n else Vector((0,0,0)) for n in s.n])
         ALL.append(o);return o
-h=lambda x:tuple((int(x[i:i+2],16)/255)**2.2 for i in(0,2,4))
-mixc=lambda a,b,t:tuple(x+(y-x)*t for x,y in zip(a,b))
+# 빛깔은 재질 번호(m)를 함께 지닌다. 번호는 꼭짓점 빛깔의 넷째 칸으로 나가고, 화면에서는 kit/stage.js 의 surf 가 결을 그린다
+MID={k:i for i,k in enumerate('plain cloth wood metal gloss snow skin glass stone leaf fur rubber woodz glow bake brick'.split())};AUTO={}
+class Col(tuple):
+    m=0
+def h(x,m=None):c=Col((int(x[i:i+2],16)/255)**2.2 for i in(0,2,4));c.m=MID[m or AUTO.get(x,'plain')];return c
+def mixc(a,b,t):c=Col(x+(y-x)*t for x,y in zip(a,b));c.m=getattr(a,'m',0);return c
+def MAT(**k):
+    for m,v in k.items():
+        for x in v.split():AUTO[x]=m
+import pathlib
+exec((pathlib.Path(__file__).parent/'arcade_kit.py').read_text())
 
 # ── 나무: 가지 끝마다 잎 뭉치. 잎은 작은 마름모, 빛은 뭉치의 바깥쪽을 본다
 LO=1 # 먼 나무는 잎을 적고 크게
@@ -88,7 +116,7 @@ def roof(b,w,d,z,hh,col,over=.35,rows=9):
         for i in range(rows):
             t=(i+.5)/rows;y=s*(d/2+over)*(1-t);zz=z+hh-(hh)*(abs(y)/(d/2));n=int(w/.55)
             for j in range(n):
-                x=(j+.5)/n*(w+over*2)-(w/2+over);b.box((x,y,zz+.06+R()*.02),((w+over*2)/n*.97,L/rows*1.18,.07),mixc(col,h('3a2418'),R()*.35),(-s*a*1.0+.06*s,0,0))
+                x=(j+.5)/n*(w+over*2)-(w/2+over);b.box((x,y,zz+.06+R()*.02),((w+over*2)/n*.97,L/rows*1.18,.07),mixc(col,h('3a2418'),R()*.35),(-s*a*1.0+.06*s,0,0),bev=0)
 def house(name,wall,rf,w=6,d=4.6,z=2.7,hh=2.2,trim=h('f4efe2')):
     b=B();V=[(-w/2,-d/2,0),(w/2,-d/2,0),(w/2,d/2,0),(-w/2,d/2,0),(-w/2,-d/2,z),(w/2,-d/2,z),(w/2,d/2,z),(-w/2,d/2,z),(-w/2,0,z+hh),(w/2,0,z+hh)];b.add(V,[(0,1,5,4),(2,3,7,6),(1,2,6,9,5),(3,0,4,8,7)],wall,smooth=False);roof(b,w,d,z,hh,rf)
     b.box((0,0,.2),(w+.16,d+.16,.5),h('8d8577'))
@@ -102,10 +130,10 @@ def barn():
     V=[(x,y,q) for x in(-w/2,w/2) for y,q in P];b.add(V,[tuple(range(n)),tuple(reversed(range(n,2*n)))],red,smooth=False);b.add(V,[(i,i+n,(i+1)%n+n,(i+1)%n) for i in(1,6)],red,smooth=False)
     for i in range(18):
         x=-w/2+(i+.5)*w/18
-        for s in(-1,1):b.box((x,s*(d/2+.03),z/2),(w/18*.86,.06,z),mixc(red,h('7c241b'),R()*.6))
+        for s in(-1,1):b.box((x,s*(d/2+.03),z/2),(w/18*.86,.06,z),mixc(red,h('7c241b'),R()*.6),bev=0)
     for s in(-1,1):
         for i in range(12):
-            y=-d/2+(i+.5)*d/12;t=z+2.9*(1-abs(y)/(d/2))**.72 if abs(y)>0 else z;b.box((s*(w/2+.03),y,t/2),(.06,d/12*.86,t),mixc(red,h('7c241b'),R()*.6))
+            y=-d/2+(i+.5)*d/12;t=z+2.9*(1-abs(y)/(d/2))**.72 if abs(y)>0 else z;b.box((s*(w/2+.03),y,t/2),(.06,d/12*.86,t),mixc(red,h('7c241b'),R()*.6),bev=0)
         b.box((s*(w/2+.09),0,1.3),(.06,2.6,2.6),h('eee5d3'));b.box((s*(w/2+.12),0,1.3),(.06,2.3,2.3),red)
         for r in(-.78,.78):b.box((s*(w/2+.16),0,1.3),(.05,.16,3.1),h('eee5d3'),(r,0,0))
     for(y0,z0),(y1,z1) in zip(P[2:6],P[3:7]):
