@@ -70,7 +70,7 @@ export default {
     ['PSM 1999년 3월호 인터뷰(silenthillmemories.net 전재)', 'https://www.silenthillmemories.net/creators/interviews/1999.03_toyama_psm_en.htm'],
     ['PC Gamer(2024): 안개를 걷어 낸 이용자들', 'https://www.pcgamer.com/games/horror/silent-hill-2-players-are-modding-away-the-fog-and-freeing-the-camera-to-discover-hidden-detail-in-the-remake/'],
     ['스미스소니언 매거진(2005): Fire in the Hole', 'https://www.smithsonianmag.com/travel/fire-in-the-hole-77895126/'],
-    ['GAMINGbible(2022-07-20): 재가 아니라 눈', 'https://www.gamingbible.com/news/silent-hill-dev-clears-up-falling-ash-misconception-20220722'],
+    ['GAMINGbible(2022-07-22): 재가 아니라 눈', 'https://www.gamingbible.com/news/silent-hill-dev-clears-up-falling-ash-misconception-20220722'],
     ['The Escapist(2012): 고화질판과 사라진 안개', 'https://www.escapistmagazine.com/silent-hill-hd-collection-miffs-series-art-director/'],
     ['미국 국립기상청: Advection Fog', 'https://www.weather.gov/safety/fog-advection'],
     ['플레이스테이션 블로그(2026-07-30): 스코틀랜드를 무대로 고른 까닭', 'https://blog.playstation.com/2026/07/30/silent-hill-townfall-developers-discuss-the-scottish-setting-retro-technology-first-person-combat/'],
