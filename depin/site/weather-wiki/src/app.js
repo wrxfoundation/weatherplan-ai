@@ -256,18 +256,18 @@ $$('.pin.cl').forEach(function(a){a.setAttribute('role','button');a.setAttribute
 
 /* 글을 열 때 기상현상 하나가 가운데에 잠깐 떴다 사라진다. video/op-*.mp4 는 위 절반이 색, 아래 절반이 비치는 정도라 배경이 없다.
    다음에 띄울 것을 미리 골라 받아 두고, 누르거나 굴리면 바로 물러난다. 움직임 줄이기 · 데이터 아끼기 · 전자책 화면에서는 나오지 않는다 */
-(function(){var O=['sun','rain','snow','bolt','wind','twist','moon','hail','bow','bow2','aurora','halo','crystal','petal','cumulus','sunset'],k=store.get('ww-op'),off=function(){R.classList.remove('op')};
+(function(){var O=['sun','rain','snow','bolt','wind','twist','moon','hail','bow','bow2','aurora','halo','crystal','petal','cumulus','sunset','fog','typhoon','meteor','dew','icicle','wave','lens','dust','sunrain','rays','anvil','spout','irid','rime'],k=store.get('ww-op'),off=function(){R.classList.remove('op')};
   if(calm==='instant'||(navigator.connection&&navigator.connection.saveData)||R.dataset.paper==='ink')return off();
   function next(){var l=O.filter(function(x){return x!==k}),n=l[Math.floor(Math.random()*l.length)];fetch('video/op-'+n+'.mp4').then(function(r){if(r.ok)return r.blob()}).then(function(b){if(b)store.set('ww-op',n)}).catch(function(){})}
   function later(){setTimeout(next,600)}
   if(!D.body.classList.contains('dp')||location.hash){off();if(O.indexOf(k)<0)later();return}
   if(O.indexOf(k)<0)k=O[Math.floor(Math.random()*O.length)];
-  var box=el('div','opn'),c=el('canvas'),v=el('video'),g=c.getContext('webgl',{alpha:true,premultipliedAlpha:true}),on=true,late,stop=['pointerdown','keydown','wheel','touchmove'];c.width=c.height=448;box.setAttribute('aria-hidden','true');g&&g.viewport(0,0,448,448);
+  var box=el('div','opn'),c=el('canvas'),v=el('video'),g=c.getContext('webgl',{alpha:true,premultipliedAlpha:true}),on=true,late,stop=['pointerdown','keydown','wheel','touchmove'];c.width=c.height=640;box.setAttribute('aria-hidden','true');g&&g.viewport(0,0,640,640);
   function end(){if(!on)return;on=false;clearTimeout(late);off();box.classList.add('out');v.pause();setTimeout(function(){box.remove();v.removeAttribute('src')},260);stop.forEach(function(e){removeEventListener(e,end)});later()}
   if(!g)return end();
   var P=g.createProgram();function sh(t,x){var s=g.createShader(t);g.shaderSource(s,x);g.compileShader(s);g.attachShader(P,s)}
   sh(g.VERTEX_SHADER,'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}');
-  sh(g.FRAGMENT_SHADER,'precision mediump float;varying vec2 u;uniform sampler2D t;void main(){float a=smoothstep(.03,.97,texture2D(t,vec2(u.x,.502+u.y*.496)).r);vec3 c=texture2D(t,vec2(u.x,.002+u.y*.496)).rgb;gl_FragColor=vec4(min(c,vec3(a)),a);}');
+  sh(g.FRAGMENT_SHADER,'precision mediump float;varying vec2 u;uniform sampler2D t;void main(){float a=clamp((texture2D(t,vec2(u.x,.502+u.y*.496)).r-.02)/.96,0.,1.);vec3 c=texture2D(t,vec2(u.x,.002+u.y*.496)).rgb;gl_FragColor=vec4(min(c,vec3(a)),a);}');
   g.bindAttribLocation(P,0,'p');g.linkProgram(P);g.useProgram(P);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
   g.bindTexture(g.TEXTURE_2D,g.createTexture());[g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T].forEach(function(w){g.texParameteri(g.TEXTURE_2D,w,g.CLAMP_TO_EDGE)});g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);
   function draw(){if(!on)return;if(v.readyState>1){g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,v);g.drawArrays(g.TRIANGLES,0,3);box.classList.add('go')}requestAnimationFrame(draw)}
