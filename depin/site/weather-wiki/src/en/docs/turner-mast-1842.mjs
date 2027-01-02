@@ -2,7 +2,7 @@ export default {
   title: 'Turner, tied to the mast',
   hook: 'He said he was lashed there for four hours in a storm. Was he?',
   lead: 'In 1842 a strange picture of the sea hung in a London exhibition. You could hardly see the ship. Snow, smoke and water whirled around in one mass. Critics jeered that he had thrown in everything from the kitchen. The painter answers. I was in that storm, he says, and I held out for four hours, tied to the mast. But look for that ship, and something does not add up.',
-  tags: ['Paintings', 'Blizzards', 'Sea', 'United Kingdom', 'Turner'],
+  tags: ['Paintings', 'Blizzards', 'Sea', 'United Kingdom', 'J. M. W. Turner'],
   place: 'Off Harwich, United Kingdom',
   names: ['J. M. W. Turner', 'Turner’s snow storm'],
   alt: 'An old paddle steamer pouring out black smoke leans over in high waves, and behind it snow and cloud swirl in a great circle around a bright light. Waves break on a stone pier in front, and far off a lighthouse is lit.',
