@@ -8,6 +8,7 @@ var log={};try{log=JSON.parse(store.get('ww-forecaster')||'{}')||{}}catch(e){}if
 var desk=$('.wf-desk'),pick=$('.wf-pick'),done=$('.wf-done'),D=null,S=null,gid=0;
 var still=function(){return matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.dataset.paper==='ink'};
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var url=function(h,rep){try{history[rep?'replaceState':'pushState'](null,'',h||location.pathname+location.search)}catch(e){}}; // 갇힌 창(미리보기)에서는 주소를 못 바꿀 수 있다
 var save=function(){log[D.id]=S;store.set('ww-forecaster',JSON.stringify(log))};
 var SURE=[['거의 확실하다','거의 확실합니다.'],['그럴 가능성이 높다','그럴 가능성이 높습니다.'],['반반에 가깝다','반반에 가깝습니다. 새 관측이 들어오면 고쳐 내겠습니다.']];
 var WHAT={인수인계:'교대하며 앞 근무조의 이야기를 넘겨받습니다.','관측 읽기':'지금 하늘이 어떤지부터 봅니다.',일기도:'관측한 숫자를 지도에 놓고 그 시각 하늘의 모양을 찾습니다.','예보 토의':'직책과 상관없이 근거로만 따집니다.','예보문 쓰기':'쉬운 말로, 얼마나 확실한지도 함께 적습니다.','결과와 견주기':'내보낸 예보와 실제 하늘을 견줍니다.',되짚기:'책상에 없던 자료를 하나씩 엽니다.',기록:'그날 있었던 일과 그 뒤에 바뀐 것입니다.'};
@@ -102,13 +103,13 @@ desk.addEventListener('click',function(e){var b=e.target.closest('button');if(!b
  else if(g==='line'){S.tap=1;save();draw();$('.wf-p h3').focus({preventScroll:true})}
  else if(g==='send'){var m=$('.wf-msg');if(!S.p||S.s<0||S.w<0){m.textContent=(!S.p?'결정을':S.s<0?'얼마나 확실한지를':'가장 무겁게 본 자료를')+' 골라 주세요.';return}go(last())}
  else if(g==='again'){delete log[D.id];store.set('ww-forecaster',JSON.stringify(log));table();open(D.id,1)}
- else if(g==='list'){history.replaceState(null,'',location.pathname+location.search);shut();scrollTo({top:scrollY+pick.getBoundingClientRect().top-76,behavior:still()?'auto':'smooth'});$('a',pick).focus({preventScroll:true})}});
+ else if(g==='list'){url('',1);shut();scrollTo({top:scrollY+pick.getBoundingClientRect().top-76,behavior:still()?'auto':'smooth'});$('a',pick).focus({preventScroll:true})}});
 function keep(i){if(S.st[i]==null&&!D.read)S.st[i]=i?S.st[i-1]||0:0}
 desk.addEventListener('change',function(e){var t=e.target,l=t.closest('.wf-l');if(l){S.st[+l.dataset.i]=+t.value;S.o=Math.max(S.o,+l.dataset.i);save();return}
  if(t.name==='p')S.p=t.value;else if(t.name==='s')S.s=+t.value;else if(t.name==='w')S.w=+t.value;else return;$('.wf-msg').textContent='';save();pv()});
 desk.addEventListener('submit',function(e){e.preventDefault()});
-pick.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();if(location.hash!=='#'+a.dataset.d)history.pushState(null,'','#'+a.dataset.d);open(a.dataset.d,1)});
-done.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();history.pushState(null,'',a.getAttribute('href'));open(a.getAttribute('href').slice(1),1)});
+pick.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();if(location.hash!=='#'+a.dataset.d)url('#'+a.dataset.d);open(a.dataset.d,1)});
+done.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();url(a.getAttribute('href'));open(a.getAttribute('href').slice(1),1)});
 addEventListener('popstate',function(){var k=location.hash.slice(1);if(by[k])open(k,1);else if(D)shut()});
 table();marks();if(by[location.hash.slice(1)])open(location.hash.slice(1),1);
 })();
