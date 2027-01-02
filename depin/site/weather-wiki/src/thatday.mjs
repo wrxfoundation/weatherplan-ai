@@ -51,7 +51,7 @@ export const ML=[31,29,31,30,31,30,31,31,30,31,30,31],W2=x=>String(x).padStart(2
 export const thatFiles=['thatday.js','thatday.css'];
 // 쪽이 쓰는 자료 파일(thatday-data.js): 날마다의 사건과, 거기에 나오는 문서의 앞글 · 곳
 export function thatData(docs){const{out}=events(docs),d={},p={};for(const e of out){(d[e.md]??=[]).push(e.src?[e.y,e.s,e.t,e.soft,e.src]:[e.y,e.s,e.t,e.soft]);const x=docs.get(e.s);p[e.s]??=[x.lead,x.place||'']}
- return'window.WWT='+JSON.stringify({d,p}).replace(/</g,'\\u003c')+';\n'}
+ return'window.WWTD='+JSON.stringify({d,p}).replace(/</g,'\\u003c')+';\n'}
 export function thatPage({L,ico,esc,docs}){
  const{out}=events(docs),by={};for(const e of out)(by[e.md]??=[]).push(e);const full=Object.keys(by).length,none=366-full;
  const yr=y=>y?(y<0?`기원전 ${-y}년`:y+'년'):'해마다';
