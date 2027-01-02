@@ -9,7 +9,7 @@ export default {
   region: 'eu',
   place: '포르투갈 리스본 북쪽 빌라프랑카드시라 · 오디벨라스', geo: [39.0, -8.97],
   names: ['리스본 홍수', '1967년 리스본 홍수'],
-  img: 'lisbon-flood-1967', alt: '',
+  img: 'lisbon-flood-1967', alt: '흙탕물에 잠긴 마을 골목. 붉은 기와를 얹은 하얀 집들 사이로 나무 의자와 빨래통이 떠 있고, 위쪽 작은 창에 등잔불 하나가 켜져 있다. 언덕 위로 비구름이 갈라지며 분홍빛 하늘이 보인다',
   key: ['462', '명'], keyLabel: '검열이 멈춰 세운 사망자 수. 실제는 500명에서 700명이 넘는 것으로 봄',
   facts: [['언제', '1967년 11월 25일 밤에서 26일 새벽'], ['어디', '포르투갈 리스본과 그 둘레의 작은 강가 마을'], ['내린 비', '리스본 타파다 관측소 112.5mm, 한 해 비의 5분의 1쯤'], ['당국이 밝힌 사망자', '462명'], ['뒤에 나온 사망자 수', '500명 넘게, 또는 700명 넘게'], ['가장 큰 피해', '킨타스 마을. 주민 3분의 1이 넘게 숨짐'], ['도우러 나온 학생', '6,000명쯤']],
   days: [['11-25', 1967, '리스본 홍수의 밤']],
@@ -53,7 +53,7 @@ export default {
 == 비였을까, 집이었을까
 리스본대 연구진이 그날 비를 시간별로 다시 셈해 보니, 정말로 드문 비이기는 했다. 특히 4시간에서 9시간 사이에 몰린 세기가 100년에 한 번, 또는 그보다 드문 수준이었다[^1].
 
-그런데 비교할 밤이 있다. 1983년과 2008년에도 이 지역에 비슷한 세기의 비가 내렸다. 숨진 사람과 집을 떠난 사람은 훨씬 적었다[^1]. 1967년에 숨진 사람은 대개 작은 개울의 범람원, 곧 물이 넘치면 잠기는 땅에 허가 없이 지은 허술한 집에서 자다가 물을 만난 이들이었다[^1].
+그런데 비교할 밤이 있다. 1983년과 2008년에도 이 지역에 비슷한 세기의 비가 내렸다. 숨진 사람과 집을 떠난 사람은 훨씬 적었다[^1]. 1967년에 숨진 사람은 대개 작은 개울의 범람원, 곧 물이 넘치면 잠기는 땅에 허가 없이 지은 허름한 집에서 자다가 물을 만난 이들이었다[^1].
 
 당시 건축가 누누 포르타스와 조경가 곤살루 히베이루 텔르스도 학생들이 만든 책자에서 같은 것을 짚었다. 땅을 아무렇게나 쓴 일과 살 집이 모자란 일이 재난을 키웠다는 것이다[^5].
 
@@ -64,7 +64,8 @@ export default {
 # 2001년 연구 | 700 |
 
 == 여담
-* 물이 빠진 뒤에는 병이 따라왔다. 오염된 물로 옮는 렙토스피라병에 걸린 사람이 32명쯤으로 어림되고, 여덟 명이 병원에 실려 갔다. 숨진 사람은 보고되지 않았다[^2]. 비가 그친 뒤의 병은 [[mozambique-2000|다른 큰 홍수]]에서도 되풀이되는 걱정거리다.
+* 물이 빠진 뒤에는 병이 따라왔다. 오염된 물로 옮는 렙토스피라병에 걸린 사람이 32명쯤으로 어림되고, 여덟 명이 병원에 실려 갔다. 숨진 사람은 보고되지 않았다[^2].
+* 작은 물길이 갑자기 큰물로 바뀌는 일은 이베리아반도에서 되풀이된다. 2024년 [[valencia-dana-2024|스페인 발렌시아]]에서는 비가 거의 오지 않은 마을에 물이 닥쳤다.
 * 이웃 스페인은 장티푸스 백신 10만 명분을 비행기로 보냈다[^2].
 * 알렝케르 마을의 어느 집 벽에는 여러 홍수의 물 높이가 새겨져 있다. 1967년의 금이 가장 높아서 길바닥에서 3m 7cm다[^4].
 * 알렝케르의 언덕에는 겨울마다 키 6m의 커다란 성탄 인형들이 선다. 홍수 때 사람들이 서로 도운 것을 떠올리며 이듬해부터 세운 것이다[^4].
@@ -74,7 +75,7 @@ export default {
   tail: ['숨진 사람의 수가 나라의 비밀이 된 재난은 또 있습니다. 1975년 중국에서는 댐 예순두 개가 하룻밤 사이에 무너졌고, 세상은 오래도록 그 일을 몰랐습니다.', 'banqiao-1975'],
   src: [
     ['트리구 등(ICUR2016 학술대회, 리스본대 저장소): Revisiting the outstanding flooding episode of November 1967 in the greater metropolitan Lisbon area', 'https://repositorio.ulisboa.pt/entities/publication/b3d01b80-287d-4ef4-b4e6-d64dd3366829/full'],
-    ['코스타 등(Finisterra): As inundações de 1967 na Grande Lisboa, saúde pública e ação voluntária estudantil', 'https://revistas.rcaap.pt/finisterra/article/view/21155/18605'],
+    ['코스타 등(Finisterra): As inundações de 1967 na Grande Lisboa, saúde pública e ação voluntária estudantil', 'https://revistas.rcaap.pt/finisterra/article/download/21155/18635?inline=1'],
     ['옵세르바도르(2017-11-24): 살라자르가 감추려 한 1967년 홍수', 'https://observador.pt/2017/11/24/cheias-de-1967-21-fotos-do-rasto-de-morte-que-salazar-quis-ocultar/'],
     ['디아리우 드 노티시아스(2017): Cheias de 1967. O mar de lama e dor que mostrou o país', 'https://www.dn.pt/sociedade/cheias-de-1967-o-mar-de-lama-e-dor-que-mostrou-o-pais-8942334.html'],
     ['포르투갈 RTP · 루자 통신(2017-11-18): 500명이 넘게 숨지고 학생 6천 명이 나선 홍수', 'https://www.rtp.pt/noticias/pais/cheias-de-1967-fizeram-mais-de-500-mortos-e-mobilizaram-seis-mil-estudantes_n1041058'],
