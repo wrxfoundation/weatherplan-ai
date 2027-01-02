@@ -10,7 +10,7 @@
 - 배포 묶음(www/)에는 쓰지 않는다. `node build.mjs --html` 을 다시 돌리면 처음으로 돌아간다.
 Pillow 가 있어야 한다.
 """
-import base64,os,re,shutil,sys
+import base64,hashlib,os,re,shutil,sys,tempfile
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 
@@ -24,11 +24,14 @@ if not docs:sys.exit('data.js 에서 표지를 찾지 못함')
 have=set(os.listdir(os.path.join(out,'img')))
 docs+=sorted(n for n in (f[:-10] for f in have if f.endswith('-1600.webp')) if n not in docs and n+'-800.webp' in have)
 
+CACHE=os.path.join(tempfile.gettempdir(),'ww-preview-1280');os.makedirs(CACHE,exist_ok=True) # 줄인 그림은 남겨 두고 다시 쓴다
 def one(n):
     big,small,to=(os.path.join(out,'img',n+s) for s in('-1600.webp','-800.webp','.webp'))
-    im=Image.open(big).convert('RGB')
-    im.resize((1280,round(im.height*1280/im.width)),Image.LANCZOS).save(to,quality=80,method=4)
-    os.remove(big);os.remove(small)
+    c=os.path.join(CACHE,hashlib.sha1(open(big,'rb').read()).hexdigest()+'.webp')
+    if not os.path.exists(c):
+        im=Image.open(big).convert('RGB')
+        im.resize((1280,round(im.height*1280/im.width)),Image.LANCZOS).save(c+'.tmp',format='WEBP',quality=80,method=4);os.replace(c+'.tmp',c)
+    shutil.copyfile(c,to);os.remove(big);os.remove(small)
 with ThreadPoolExecutor(4) as ex:list(ex.map(one,docs))
 
 names=re.compile(r'img/('+'|'.join(map(re.escape,sorted(docs,key=len,reverse=True)))+r')-(?:800|1600)\.webp')

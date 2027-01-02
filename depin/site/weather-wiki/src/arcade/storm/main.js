@@ -10,6 +10,10 @@ const mmss=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`,
 const name=(k,b)=>b?`${SKY[k].n} + ${SKY[b].n}`:SKY[k].n,icon=k=>{const i=GS.indexOf(k);return`<i class="gi" style="background-position:${i%4/3*100}% ${(i>>2)/3*100}%"></i>`},pips=(n,a)=>`<u>${Array.from({length:MAXG},(_,i)=>`<s class="${i<n?'on':i<a?'up':''}"></s>`).join('')}</u>`;
 const V=makeView($('c')),A=makeSound();let W,s,mode='home',acc=0,last=0,tm=0,bot=null,dead=0,stop=0,slow=1,frames=0,fsum=0,slowN=0,roll=false,won=0;
 const today=kst();if(db.day.d!==today)db.day={d:today,best:0};
+// 친구가 보낸 기록: #d=날짜.기록(오늘의 하늘) 이나 #x=기록(아무 하늘). 주소에만 있고 어디에도 저장하지 않는다
+const FR=(m=>m&&{d:m[1],n:+m[2]})(location.hash.match(/^#(?:d=(\d{4}-\d\d-\d\d)|x)[.=](\d{1,7})$/)),same=FR&&FR.d===today;if(FR?.d)db.mode='day';
+if(FR){const p=document.querySelector('.ttl p');p.style.textWrap='balance';p.textContent=`친구는 ${!FR.d?'':same?'오늘 하늘에서 ':`${+FR.d.slice(5,7)}월 ${+FR.d.slice(8)}일 하늘에서 `}${mmss(FR.n)} 견뎠음. ${same?'같은':FR.d?'오늘':'다른'} 하늘에서 겨루기`}
+const versus=v=>{if(FR&&!!FR.d===(db.mode==='day'))$('en').textContent+=($('en').textContent?' · ':'')+(v>FR.n?`친구보다 ${mmss(v-FR.n)} 앞섬`:v<FR.n?`친구까지 ${mmss(FR.n-v)}`:'친구와 똑같음')};
 const nb=()=>KS.filter(k=>db.beat[k]).length,canStart=()=>nb()>=4;
 
 // ── 처음 화면: 뒤에서 자동 조종이 견디고 있다
@@ -60,7 +64,7 @@ $('cards').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 // ── 끝
 const TIP=w=>{const t={'벼락':'thunder','물을 타고 온 벼락':'thunder','날아온 것':s.kind==='tornado'||s.kind==='typhoon'?s.kind:'gust','우박':'hail','추위':s.kind==='cold'?'cold':'blizzard','눈덩이':'blizzard','회오리':'tornado','더위':'heat','들불':'fire','연기':'fire','큰물':'flood','서릿바람':'cold','얼음 조각':s.kind==='icerain'?'icerain':'cold','부러진 가지':'icerain','얼음비':'icerain','태풍의 벽':'typhoon','황사':'dust','굴러온 덤불':s.kind==='tsunami'?'tsunami':'dust','통나무':'fog','갈라진 땅':'drought','목마름':'drought','산사태':'slide','굴러온 돌':'slide','쓰나미':'tsunami'}[w];return t||'thunder'};
 function finish(){mode='end';document.body.dataset.m='end';$('hud').hidden=true;const d=s.t,daily=db.mode==='day',prev=daily?db.day.best:db.best,best=d>prev;if(d>db.best)db.best=d;if(daily&&best)db.day.best=d;save();const k=TIP(s.why);
-  $('ek').textContent=daily?`오늘의 하늘 · ${+today.slice(5,7)}월 ${+today.slice(8)}일`:'아무 하늘';$('ed').textContent=mmss(d);$('en').textContent=best?prev?`${mmss(d-prev)} 더 견뎠음`:'첫 기록':`기록까지 ${mmss(prev-d)}`;$('en').className=best?'nb':'';
+  $('ek').textContent=daily?`오늘의 하늘 · ${+today.slice(5,7)}월 ${+today.slice(8)}일`:'아무 하늘';$('ed').textContent=mmss(d);$('en').textContent=best?prev?`${mmss(d-prev)} 더 견뎠음`:'첫 기록':`기록까지 ${mmss(prev-d)}`;versus(Math.floor(s.t));$('en').className=best?'nb':'';
   $('ew').innerHTML=`<b>${s.why}</b>에 쓰러짐. ${SKY[k].h}.`;$('er').innerHTML=s.log.map(([a,b,o])=>`<li class="${o?'ok':''}">${name(a,b)}</li>`).join('');$('eg').innerHTML=GS.filter(g=>s.g[g]).map(g=>`<span>${icon(g)}${pips(s.g[g])}</span>`).join('');$('end').hidden=false;if(best)A.ev('level')}
 
 // ── 시간이 흐르는 곳
@@ -103,9 +107,10 @@ const sheet=h=>{$('sh').innerHTML=h;$('sheet').hidden=false;$('sheet').firstElem
 on('sg',()=>{sheet(`<h2>처음 챙길 것</h2><p>한 번이라도 골라 본 장비를 하나 들고 나갈 수 있음.</p><div class="gl">${GS.map(k=>`<button data-g="${k}"${db.seen[k]?'':' disabled'} aria-pressed="${db.sg===k}">${icon(k)}<b>${db.seen[k]?GEAR[k][0]:'아직 모름'}</b></button>`).join('')}</div>`)});
 $('sh').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){db.sg=db.sg===b.dataset.g?null:b.dataset.g;save();ui();$('sheet').hidden=true;A.ev('ui')}});
 on('bk',()=>sheet(`<h2>견딘 재난 ${nb()}/16</h2><p>재난 하나를 끝까지 견디면 여기에 남음. 아래에는 게임에서 견디는 법과 정말은 어떤지를 적었음.</p><ul class="bk">${KS.map(k=>`<li class="${db.beat[k]?'ok':''}"><h3>${SKY[k].n}<span>${db.beat[k]?`${db.beat[k]}번 견딤`:'아직'}</span></h3><p>${SKY[k].h}.</p>${FACT[k]?`<p class="f">${FACT[k]}</p>`:''}</li>`).join('')}</ul><h3>게임이라서 다른 것</h3><p>실제 재난에서는 밖에서 견디는 것보다 미리 튼튼한 건물로 들어가는 것이 먼저다. 불길을 굴러서 넘거나 벼락 가까이 가는 일은 게임에서만 된다.</p><ol class="src">${SRC.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join('')}</ol><p class="cr">그림은 힉스필드로 만들었음. 소리는 이 쪽에서 바로 만들어 냄. 기록은 이 브라우저에만 남음.</p>`));
-on('share',async()=>{const t=`하늘이 무너져도 · ${db.mode==='day'?`오늘의 하늘(${+today.slice(5,7)}/${+today.slice(8)})`:'아무 하늘'}\n${mmss(s.t)} 견딤 · ${s.log.filter(l=>l[2]).map(l=>name(l[0],l[1])).join(', ')||'첫 재난에서'} · ${s.why}에 쓰러짐`,b=$('share');const say=x=>{b.textContent=x;setTimeout(()=>b.textContent='기록 나누기',1800)};
-  try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({text:t});return}}catch(e){if(e.name==='AbortError')return}
-  try{await navigator.clipboard.writeText(t);say('복사했음')}catch{sheet(`<h2>기록</h2><pre>${t}</pre>`)}});
+on('share',async()=>{const t=`하늘이 무너져도 · ${db.mode==='day'?`오늘의 하늘(${+today.slice(5,7)}/${+today.slice(8)})`:'아무 하늘'}\n${mmss(s.t)} 견딤 · ${s.log.filter(l=>l[2]).map(l=>name(l[0],l[1])).join(', ')||'첫 재난에서'} · ${s.why}에 쓰러짐`,b=$('share'),u=location.href.split(/[?#]/)[0]+(db.mode==='day'?`#d=${today}.${Math.floor(s.t)}`:`#x=${Math.floor(s.t)}`);const say=x=>{b.textContent=x;setTimeout(()=>b.textContent='기록 나누기',1800)};
+  try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({text:t,url:u});return}}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(t+'\n'+u);say('복사했음')}catch{sheet(`<h2>기록</h2><pre>${t}
+${u}</pre>`)}});
 addEventListener('resize',()=>V&&V.size());new ResizeObserver(()=>V&&V.size()).observe($('c'));
 
 if(!V)fail('이 브라우저에서는 게임 그림(WebGL 2)을 그릴 수 없음. 다른 브라우저에서 열어 보기.');
