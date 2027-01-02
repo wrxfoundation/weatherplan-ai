@@ -20,6 +20,7 @@ UVF = (1, 5, 6, 7, 9)
 def close(a, b): return sum(abs(x - y) for x, y in zip(a, b)) < .09
 def matid(name, c, f):
     if f in (1, 5): return WINDOW
+    if name == 'ship' and c in SEA_BOX: return METAL
     if f in (4, 6, 7, 9): return PAINT
     if name in ('car', 'bus', 'container', 'boat', 'ship', 'crane', 'turbine', 'rotor', 'parasol', 'gatedoor'): return PAINT
     if name in ('warehouse', 'green'): return METAL
@@ -89,6 +90,12 @@ class M:
         s.take(bm, c, f, smooth, T)
         rr = r if r2 is None else r2
         if cap and rr > .01: s.poly([T @ Vector((rr * math.cos(a * 2 * math.pi / n), rr * math.sin(a * 2 * math.pi / n), h / 2)) for a in range(n)], c, f)
+    # 옥상 물탱크: 둥근 몸통에 띠 셋, 둥그스름한 뚜껑과 꼭지, 물 들어오는 관
+    def drum(s, x, y, z, r, h, c, f=0):
+        s.cyl(x, y, z, r, h, c, f, n=24, cap=False)
+        for k in (.12, .5, .88): s.cyl(x, y, z + h * k - .04, r * 1.025, .08, c, f, n=24, cap=False)
+        s.cyl(x, y, z + h, r * 1.03, .1, c, f, n=24, r2=r * .96, cap=False); s.cyl(x, y, z + h + .1, r * .96, .2, c, f, n=24, r2=r * .58, cap=False); s.cyl(x, y, z + h + .3, r * .58, .08, c, f, n=24, r2=.22); s.cyl(x, y, z + h + .38, .24, .1, c, f, n=12)
+        s.pipe(x + r + .1, y, z - .1, h * .9, STEEL, .04)
     def beam(s, a, b, w, c, f=0):
         a, b = Vector(a), Vector(b); d = b - a
         T = Matrix.Translation(a) @ d.to_track_quat('Z', 'Y').to_matrix().to_4x4()
@@ -262,7 +269,7 @@ def house2():
     m = M(); m.box(0, 0, 0, 10.4, 9.4, .3, STONE); m.box(0, 0, .3, 9.6, 8.6, 6.2, WALL, 2, nz=4); m.box(0, 0, 6.5, 10.2, 9.2, .3, CONC)
     for a, w, x, y in ((0, 9.6, 0, -4.3), (math.pi, 9.6, 0, 4.3), (math.pi/2, 8.6, 4.8, 0), (-math.pi/2, 8.6, -4.8, 0)): m.wins(x, y, .3, w - 1, 6.2, 3, 2, 1.6, 1.5, a, frame=WHITE, sill=CONC)
     for x, y, w, d in ((0, -4.5, 10.2, .2), (0, 4.5, 10.2, .2), (5, 0, .2, 9.2), (-5, 0, .2, 9.2)): m.box(x, y, 6.8, w, d, .8, WALL, 2)
-    m.box(-2.6, 2.4, 6.8, 3.2, 3, 2.3, CREAM, 2); m.box(-2.6, 2.4, 9.1, 3.8, 3.6, .2, CONC, 3); m.cyl(2.4, 2.4, 7.3, 1.05, 1.7, YEL, 3); m.cyl(2.4, 2.4, 9, 1.05, .35, YEL, 3, r2=.3)
+    m.box(-2.6, 2.4, 6.8, 3.2, 3, 2.3, CREAM, 2); m.box(-2.6, 2.4, 9.1, 3.8, 3.6, .2, CONC, 3); m.drum(2.4, 2.4, 7.3, 1.05, 1.7, YEL, 3)
     for i in (-1, 1): m.box(2.4 + i*.7, 2.4, 6.8, .2, 1.6, .5, STEEL)
     m.box(1.8, -5.1, 3.2, 5, 1.5, .18, CONC); m.box(1.8, -5.8, 3.38, 5, .1, .8, hx('5f8f8a'))
     for x in (-.6, 4.2): m.beam((x, -5.7, .3), (x, -5.7, 3.2), .14, STEEL)
@@ -304,7 +311,7 @@ def roofbits(m, w, d, z, seed):
     for x, y, a, b in ((0, -d/2 + .15, w, .3), (0, d/2 - .15, w, .3), (w/2 - .15, 0, .3, d), (-w/2 + .15, 0, .3, d)): m.box(x, y, z, a, b, .9, CONC)
     m.box(-w*.2, d*.15, z, w*.3, d*.35, 2.8, WALL, 2); m.box(-w*.2, d*.15, z + 2.8, w*.33, d*.39, .25, CONC)
     for i in range(3): m.box(w*.12 + i * 2.2 - 1, -d*.18 + r.random() * d*.2, z, 1.5, 1.2, 1.2, STEEL, bev=.08)
-    m.cyl(w*.28, d*.24, z + .4, 1.1, 1.7, hx('d9d3c4')); m.cyl(w*.28, d*.24, z + 2.1, 1.1, .3, hx('d9d3c4'), r2=.25); m.box(w*.28, d*.24, z, 1.8, 1.8, .4, STEEL)
+    m.drum(w*.28, d*.24, z + .4, 1.1, 1.7, hx('d9d3c4')); m.box(w*.28, d*.24, z, 1.8, 1.8, .4, STEEL)
     for x, y, a, b in ((0, -d/2 + .15, w + .12, .46), (0, d/2 - .15, w + .12, .46), (w/2 - .15, 0, .46, d + .12), (-w/2 + .15, 0, .46, d + .12)): m.box(x, y, z + .9, a, b, .1, DUCT)
     m.box(-w*.05 + .02, d*.15, z, .06, 1, 2.1, hx('4f5b62')); m.ladder(-w*.2, d*.15 - d*.175, z, z + 3, 0); m.box(-w*.2, d*.15, z + 3.05, 1.6, 1.2, .8, STEEL)
     m.beam((w*.12 - 1.4, -d*.12, z + .5), (w*.12 + 5, -d*.12, z + .5), .34, DUCT); m.beam((w*.12 + 2, -d*.12, z + .5), (w*.12 + 2, d*.3, z + .5), .3, DUCT); m.beam((-w*.2, d*.15, z + 3.8), (-w*.2, d*.15, z + 7), .07, STEEL); [m.beam((-w*.2 - .6, d*.15, z + 5.4 + k * .5), (-w*.2 + .6, d*.15, z + 5.4 + k * .5), .04, STEEL) for k in range(3)]
@@ -479,13 +486,58 @@ def boat():
     m.box(-1.8, 0, 3.3, 4.6, 3.1, .2, TEAL); m.beam((-1, 0, 3.4), (-1, 0, 8), .16, DARK); m.beam((3.4, 0, 1), (3.4, 0, 5.6), .16, DARK); m.beam((3.4, 0, 5.5), (-1, 0, 7.6), .05, DARK); m.beam((3.4, 0, 5.5), (7.4, 0, 2.3), .05, DARK)
     for i in range(5): m.blob(1.3 + i * 1.1, 0, 4.7 - .1 * abs(i - 2), .24, hx('ffe3a0'), 4, sub=1, amp=0)
     m.box(-5, 0, 1, 1.4, 2.2, .8, BLUE); [m.cyl(x, y * 1.95 - .1, .9, .36, .2, DARK, rx=-math.pi/2, n=8) for x in (-3.6, -.6, 2) for y in (-1, 1)]; m.rail([(5.6, -1.1), (6.8, 0), (5.6, 1.1)], 1.5, .8, WHITE, step=1); m.cyl(-2.6, 0, 3.5, .5, .25, WHITE, n=10); m.cyl(-5.8, 1.2, 1, .3, .3, hx('c4703a'), n=8); m.box(4.2, .6, 1, 1.2, 1, .5, RED); m.done('boat', ground=False)
+# 컨테이너선: 물 밑은 좁고 갑판은 넓게 벌어진 뱃머리, 물 위로 들린 고물, 층마다 난간이 둘린 선교
+SEA_BOX = [hx(c) for c in ('8f3a30', '2f5f86', '3f7d78', 'b8862f', '6f7a80', '9c4f2c', 'bdb8aa', '35506b')]
 def ship():
-    m = M(); hull(m, 128, 20, 9, 4, hx('3c5f78'), hx('a4513f'), hx('8a9a93'), bow=2.4, stern=.92, n=16); cols = [RED, TEAL, YEL, BLUE, hx('d9d2c2'), hx('6f8f6a')]; r = random.Random(4)
-    for i in range(7):
-        for j in range(6):
-            for k in range(r.choice((1, 2, 2, 3))): m.box(-24 + i * 12.8, -7.8 + j * 3.1, 9 + k * 2.65, 12.2, 2.9, 2.55, r.choice(cols))
-    m.box(-46, 0, 8.6, 12, 18, 15, WHITE, bev=.15, nz=3); m.wins(-40, 0, 9.4, 17, 10, 6, 3, 1.5, 1.1, math.pi/2); m.wins(-46, -9, 9.4, 11, 10, 4, 3, 1.5, 1.1, 0); m.wins(-46, 9, 9.4, 11, 10, 4, 3, 1.5, 1.1, math.pi); m.wins(-40, 0, 20, 18, 3, 7, 1, 2.2, 1.8, math.pi/2)
-    m.box(-46, 0, 23.6, 8, 23, .6, WHITE); m.rail([(-50, -11.4), (-42, -11.4), (-42, 11.4), (-50, 11.4)], 24.2, 1, WHITE, step=2, w=.08); m.box(-45, 0, 32, .3, 4, .4, WHITE); m.box(-45, 0, 29, .3, 6, .2, WHITE); [m.box(-46, y, 14, 7, 1.4, 1.6, hx('c4703a')) for y in (-9.9, 9.9)]; m.rail([(52, -5), (60, 0), (52, 5)], 10.6, 1.2, WHITE, step=2, w=.08); m.box(-55, 0, 8.6, 5, 7, 13, hx('d9714a')); m.box(-55, 0, 21.6, 5.4, 7.4, 1.4, DARK); m.beam((-45, 0, 24), (-45, 0, 34), .4, WHITE); m.done('ship', ground=False)
+    m = M(); r = random.Random(4); cl = lambda v, a=0, b=1: max(a, min(b, v)); ss = lambda a, b, v: (lambda t: t * t * (3 - 2 * t))(cl((v - a) / (b - a))); mix = lambda a, b, t: a + (b - a) * t
+    HULL, BOOT, DECK, LINE = hx('27476b'), hx('8c3a2c'), hx('6f4a3c'), hx('dfe3e4')
+    top = lambda t: 9 + 3.1 * ss(.855, .875, t) + 1.1 * ss(.88, 1, t); keel = lambda t: mix(2.2, -4, ss(0, .2, t))
+    def at(t, v):  # t 고물 0 → 뱃머리 1, v 용골 0 → 물금 1 → 갑판 2
+        zk, zd = keel(t), top(t); zw = max(.7, zk + .15); z = mix(zk, zw, v) if v < 1 else mix(zw, zd, v - 1); q = cl((z + 4) / 16); x = mix(-62.5 - 1.5 * q, 56.5 + 8.5 * cl(z / 13) ** 1.5, t)
+        e = cl((1 - t) / mix(.44, .17, q)); f = math.sin(math.pi / 2 * e) ** mix(1.25, .72, q); a = mix(mix(.3, 1, ss(0, .3, t)), mix(.9, 1, ss(0, .12, t)), ss(.3, .62, q)); b = .66 + .34 * math.sin(math.pi / 2 * cl((z - zk) / 2.6 + .05))
+        return Vector((x, -10 * f * a * b, z))
+    T = [0, .02, .05, .09, .14, .2, .28, .4, .55, .66, .73, .78, .82, .855, .875, .9, .922, .942, .96, .975, .988, 1]; V = [0, .2, .5, 1, 1.1, 1.35, 1.65, 1.9, 2]; F = lambda p: Vector((p.x, -p.y, p.z))
+    def nm(t, v):
+        a, b = at(min(1, t + .004), v) - at(max(0, t - .004), v), at(t, min(2, v + .03)) - at(t, max(0, v - .03)); n = a.cross(b); return n.normalized() if n.length > 1e-7 else Vector((1, 0, 0))
+    for t0, t1 in zip(T, T[1:]):
+        for v0, v1 in zip(V, V[1:]):
+            c = BOOT if v1 <= 1 else LINE if v0 >= 1.9 else HULL; q = [(t0, v0), (t1, v0), (t1, v1), (t0, v1)]; P = [at(*k) for k in q]; N = [nm(*k) for k in q]; s_ = lambda n: F(n)
+            m.p.append((P, c, 2 if c is HULL else 0, N)); m.p.append(([F(k) for k in P[::-1]], c, 2 if c is HULL else 0, [s_(n) for n in N[::-1]]))
+        a, b = at(t0, 2), at(t1, 2); d = Vector((0, 0, -1.1 if t0 >= .875 else -.05)); m.poly([a + d, b + d, F(b) + d, F(a) + d], DECK)
+        if t0 >= .875: m.poly([b, a, a + d, b + d], LINE); m.poly([F(a), F(b), F(b) + d, F(a) + d], LINE)
+    for v0, v1 in zip(V, V[1:]): a, b = at(0, v0), at(0, v1); m.poly([b, a, F(a), F(b)], BOOT if v1 <= 1 else LINE if v0 >= 1.9 else HULL, 0)
+    a = at(.86, 2); m.box(a.x - .2, 0, 8.9, .3, -2 * a.y * .97, 3.1, WHITE)
+    for k in (-1, 1): q = at(.93, 1.62); m.box(q.x, k * (abs(q.y) + .1), q.z - 1, 1.5, .5, 1.9, DARK, rot=-k * .5)
+    for i, (x, w) in enumerate(((-26, 8), (-12.9, 8), (.2, 8), (13.3, 8), (26.4, 8), (39.2, 6))):  # 화물칸 덮개와 컨테이너
+        m.box(x, 0, 8.9, 12.4, w * 2.46 - .6, 1.5, hx('5f6a6e')); hi = [r.choice((2, 3, 3, 4)) for _ in range(w)]; hi = [max(2, min(h, 4 - (i > 3) - (i > 4))) for h in hi]; hi[1] = hi[2]; hi[w-2] = hi[w-1]
+        for j in range(w):
+            for k in range(hi[j]):
+                if 0 < j < w - 1 and k < min(hi[j-1], hi[j+1], hi[j] - 1) and 0 < i < 5: continue
+                y, z = (j - (w - 1) / 2) * 2.46, 10.45 + k * 2.62
+                if r.random() < .3: [m.box(x + o * 3.07, y, z, 6.02, 2.38, 2.55, r.choice(SEA_BOX)) for o in (-1, 1)]
+                else: m.box(x, y, z, 12.17, 2.38, 2.55, r.choice(SEA_BOX))
+        if i < 5:  # 칸 사이의 쇠다리
+            X = x + 6.55
+            for y in (-9.4, -4.7, 0, 4.7, 9.4): m.beam((X, y, 8.9), (X, y, 15.6), .28, hx('8a9498'))
+            for z in (12.4, 15.5): m.box(X, 0, z, .62, 19.2, .14, hx('8a9498'))
+            m.rail([(X, -9.5), (X, 9.5)], 15.6, 1, hx('b9c0c2'), step=2.4, w=.06)
+    for k in (-1, 1): m.rail([(-33, k * 9.9), (44, k * 9.9)], 9, 1, WHITE, step=2.6, w=.06)
+    X, W = -43, 16.4  # 선교: 네 층의 살림칸 위에 좌우로 넓게 나온 조타실
+    for k in range(4):
+        z = 9 + k * 2.8; m.box(X, 0, z, 10 - k * .35, W - k * .5, 2.8, WHITE); m.box(X, 0, z + 2.72, 12 - k * .3, W + 2.2 - k * .5, .16, hx('b9bfbd')); w, d = W - k * .5, 10 - k * .35; n = 7
+        m.wins(X + d / 2, 0, z + .1, w - 1, 2.5, n, 1, 1, 1, math.pi / 2); m.wins(X - d / 2, 0, z + .1, w - 1, 2.5, 5, 1, 1, 1, -math.pi / 2); m.wins(X, -w / 2, z + .1, d - 1.5, 2.5, 4, 1, 1, 1, 0); m.wins(X, w / 2, z + .1, d - 1.5, 2.5, 4, 1, 1, 1, math.pi)
+        a, b = (12 - k * .3) / 2 - .1, (W + 2.2 - k * .5) / 2 - .1; m.rail([(X - a, -b), (X + a, -b), (X + a, b), (X - a, b), (X - a, -b)], z + 2.88, .95, WHITE, step=1.9, w=.05)
+    Z = 20.2; m.box(X + .6, 0, Z, 7.4, 13, 3, WHITE); m.wins(X + 4.3, 0, Z + .9, 12.6, 1.6, 9, 1, 1.22, 1.4, math.pi / 2, frame=WHITE); m.wins(X + .6, -6.5, Z + .9, 7, 1.6, 5, 1, 1.2, 1.4, 0); m.wins(X + .6, 6.5, Z + .9, 7, 1.6, 5, 1, 1.2, 1.4, math.pi); m.wins(X - 3.1, 0, Z + .9, 12, 1.6, 5, 1, 1.4, 1.2, -math.pi / 2)
+    for k in (-1, 1): m.box(X + 1.6, k * 8.9, Z - .1, 3.6, 4.9, .2, hx('b9bfbd')); m.box(X + 3.35, k * 8.9, Z, .1, 4.9, 1.15, WHITE); m.box(X + 1.6, k * 11.3, Z, 3.6, .1, 1.15, WHITE); m.beam((X + 1.6, k * 11, Z), (X + 1.6, k * 8, Z - 2.6), .18, WHITE)
+    m.box(X + .6, 0, Z + 3, 8.2, 13.8, .22, hx('b9bfbd')); m.rail([(X - 3.3, -6.7), (X + 4.5, -6.7), (X + 4.5, 6.7), (X - 3.3, 6.7), (X - 3.3, -6.7)], Z + 3.2, .9, WHITE, step=1.9, w=.05)
+    m.beam((X, 0, Z + 3.2), (X, 0, Z + 12), .42, WHITE); [m.beam((X - 1.6, y, Z + 3.2), (X, 0, Z + 9), .16, WHITE) for y in (-1.3, 1.3)]; m.box(X, 0, Z + 7.6, .24, 5.4, .16, WHITE); m.box(X + .7, 0, Z + 9.2, .3, 3.6, .32, WHITE); m.box(X + .7, 0, Z + 6.2, .26, 2.6, .28, WHITE)
+    for y in (-4.6, 4.6): m.cyl(X - 1, y, Z + 3.2, .22, .8, WHITE, n=8); m.blob(X - 1, y, Z + 4.7, .85, WHITE, sub=2, amp=0)
+    m.box(-53, 0, 8.9, 7.4, 8.4, 5.6, WHITE); m.box(-53, 0, 14.5, 5.4, 5.8, 8.6, hx('a8412c'), bev=.35, taper=.86); m.box(-53, 0, 18.6, 5.16, 5.52, 1.9, hx('e6e3da'), bev=.35, taper=.97); m.box(-53, 0, 23.1, 4.9, 5.3, .9, DARK, bev=.3); [m.cyl(-53 + a, b, 24.3, .36, 1.5, DARK, n=10) for a in (-1.1, .9) for b in (-.8, .8)]
+    for k in (-1, 1):  # 구명정
+        m.box(-43, k * 9.5, 15.2, 7.2, 2.3, 1.3, hx('d2622b'), bev=.55); m.box(-43, k * 9.5, 16.3, 5.6, 1.9, 1.1, hx('d2622b'), bev=.5); [m.beam((-43 + o, k * 8, 14.6), (-43 + o, k * 9.7, 18.3), .26, WHITE) for o in (-2.9, 2.9)]; [m.beam((-43 + o, k * 9.7, 18.3), (-43 + o, k * 9.6, 17), .07, DARK) for o in (-2.9, 2.9)]
+    for x, z in ((-59.5, 9), (52, 12.1)):  # 밧줄 감는 틀과 말뚝
+        for y in (-2.6, 2.6): m.cyl(x, y - .9, z + .9, .7, 1.8, hx('5e7a6c'), rx=-math.pi / 2, n=12); m.box(x, y, z, 1.5, 2.3, .5, hx('5e7a6c'))
+    m.beam((55, 0, 12), (55, 0, 21), .34, WHITE); m.beam((55, 0, 20.4), (55.6, 0, 20.4), .4, hx('ffe3a0'), 4); m.rail([(-63, -8.6), (-63, 8.6)], 9, 1, WHITE, step=1.9, w=.06); [m.rail([(-63, k * 8.8), (-50, k * 9.7)], 9, 1, WHITE, step=1.9, w=.06) for k in (-1, 1)]; m.done('ship', ground=False)
 def wheel(m, x, y, r, w=.2):
     k = 1 if y > 0 else -1; m.cyl(x, y - (w if k > 0 else 0), r, r, w, hx('1f2225'), rx=-math.pi/2, n=14); q = [(x + r * .62 * math.cos(a * math.pi / 5), y + k * .012, r + r * .62 * math.sin(a * math.pi / 5)) for a in range(10)]; m.poly(q[::-1] if k > 0 else q, hx('9aa0a4'))
 def car():

@@ -19,12 +19,12 @@ export class Forest{
    // 그림자는 빛 쪽으로 나무 반 그루쯤 나간 자리에서 살핀다. 그러지 않으면 제 그림자가 제 앞면을 비스듬히 가른다
    .replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n#ifdef USE_SHADOWMAP\nworldPosition.xyz+=sunV*iP.w*.62;\n#endif');
    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
-   uniform sampler2D aD,aN,noise;uniform float time,wet,snow,dry,night,ice;uniform vec3 leaf;varying vec2 vU;varying vec3 vT3,vB3,vV3,vWp;varying vec4 vI;varying float vH;${SKY}vec3 tN3;float tLf;`)
+   uniform sampler2D aD,aN,noise;uniform float time,wet,snow,dry,night,ice;uniform vec3 leaf;varying vec2 vU;varying vec3 vT3,vB3,vV3,vWp;varying vec4 vI;varying float vH;${SKY}vec3 tN3;float tLf,lfD=1.;`)
    .replace('#include <color_fragment>',`{vec4 d=texture2D(aD,vU);vec4 nz=texture2D(noise,vU*vec2(16.,30.)+vI.z*7.);float a=d.a;vec3 n=texture2D(aN,vU).rgb;tLf=n.b;float bu=vI.y;
-    a*=1.-smoothstep(.3,.75,bu)*tLf*step(.25,nz.g);a=clamp((a-.42)/max(fwidth(a),.002)+.5,0.,1.);if(a<.03)discard;diffuseColor.a=a;
-    vec3 c=pow(d.rgb,vec3(2.2));c*=mix(vec3(1.),leaf*(vec3(.75+.5*vI.x,.86+.28*vI.x,.8+.3*fract(vI.x*7.3))),tLf);c=mix(c,mix(vec3(.17,.12,.05),vec3(.24,.17,.07),vI.x),dry*tLf*(.35+.5*fract(vI.z*5.7)));
+    float mg=length(fwidth(vU))*900.,nl=smoothstep(.9,.16,mg);if(nl>.01){vec2 lu=vU*vec2(150.,290.)+vI.z*9.;vec4 l1=texture2D(noise,lu/7.),l2=texture2D(noise,lu/2.6);a+=tLf*nl*((l1.g-.5)*1.7+(l2.a-.5)*.9)*smoothstep(1.02,.5,abs(a-.45)*2.);lfD=mix(1.,.25+1.55*(l1.g*.6+l2.a*.4),nl*tLf);}a*=1.-smoothstep(.3,.75,bu)*tLf*step(.25,nz.g);a=clamp((a-.42)/max(fwidth(a),.002)+.5,0.,1.);if(a<.03)discard;diffuseColor.a=a;
+    vec3 c=pow(d.rgb,vec3(2.2))*lfD;c*=mix(vec3(1.),leaf*(vec3(.75+.5*vI.x,.86+.28*vI.x,.8+.3*fract(vI.x*7.3))),tLf);c=mix(c,mix(vec3(.17,.12,.05),vec3(.24,.17,.07),vI.x),dry*tLf*(.35+.5*fract(vI.z*5.7)));
     c=mix(c,vec3(.012,.01,.009),smoothstep(0.,.45,bu));vec2 e=n.rg*2.-1.;tN3=vec3(e,sqrt(max(.05,1.-dot(e,e))));vec3 wn=normalize(vT3*tN3.x+vB3*tN3.y+vV3*tN3.z);float up=clamp(wn.y*.8+.35,0.,1.);
-    c=mix(c,vec3(.82,.86,.92),smoothstep(.25,.6,snow*1.8*up+(nz.g-.5)*.5*step(.01,snow)));c=mix(c,vec3(.5,.56,.62),ice*wet*.5*step(.35,nz.g));c*=1.-wet*.25;c*=mix(.5,1.,smoothstep(0.,.45,vH));diffuseColor.rgb=c;}`)
+    c=mix(c,mix(vec3(.6,.7,.86),vec3(.84,.87,.92),clamp(up*1.2+(nz.r-.5)*.6,0.,1.))*mix(1.,lfD,.35),smoothstep(.25,.6,snow*1.8*up+(nz.g-.5)*.5*step(.01,snow)));c=mix(c,vec3(.5,.56,.62),ice*wet*.5*step(.35,nz.g));c*=1.-wet*.25;c*=mix(.5,1.,smoothstep(0.,.45,vH));diffuseColor.rgb=c;}`)
    .replace('#include <normal_fragment_begin>','vec3 normal=normalize((viewMatrix*vec4(vT3*tN3.x+vB3*tN3.y+vV3*tN3.z,0.)).xyz);vec3 nonPerturbedNormal=normal;')
    .replace('#include <aomap_fragment>','reflectedLight.indirectSpecular*=.25+.75*wet;')
    .replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=diffuseColor.rgb*glowAt(vWp.xz)*exp(-max(vH,0.)*1.1)*.8;')
