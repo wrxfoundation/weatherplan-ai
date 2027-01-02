@@ -53,6 +53,8 @@ export default {
 
 스키장 이야기로만 끝나면 마음이 덜 무거울 겁니다. 그런데 이 산줄기의 얼음은 라파스와 이웃 도시 엘알토 사람들의 물이기도 해요. 가뭄이 들면 얼음 녹은 물이 라파스가 쓰는 물의 85%까지 댄다고 합니다[^1]. 얼음은 비가 오지 않는 철을 위해 산이 맡아 둔 물이었던 거예요.
 
+2021년 무렵까지 다섯 해 사이에 라파스 사람들은 여러 번 물을 나누어 받아 써야 했습니다. 산 아래 고원의 농부들도 마른 밭을 걱정하며 어머니 대지에 제물을 올리는 일이 잦아졌다고 해요[^1].
+
 과라치는 이렇게 말했습니다. 돈이 많은 것보다 물이 있는 게 낫다고. 빙하가 없어지면 돈이 있어도 물을 살 수 없다고요[^1].
 
 == 사라지기까지
@@ -68,7 +70,7 @@ export default {
 * 산장은 바위 능선 위에 아직 서 있다[^5].
 * 눈이 모자란 스키장은 다른 답을 찾기도 했다. [[snowmaking-1950|정원 호스로 눈을 만들고]], [[snow-farming|여름 내내 톱밥 밑에 눈을 묻어 둔다]].
 * 1964년 인스브루크에서는 군인들이 [[innsbruck-1964|산에서 눈을 져 날랐다]].
-* 높은 땅의 추위는 적도에서 멀지 않아도 매섭다. 아프리카 레소토의 산마을에서는 [[basotho-blanket|담요]]가 외투가 되었다.
+* 높은 땅의 추위는 더운 대륙에서도 매섭다. 아프리카 레소토의 산마을에서는 [[basotho-blanket|담요]]가 외투가 되었다.
 `,
   tail: ['한 해에 사라지는 빙하의 수가 가장 많아지는 때가 곧 온다고 합니다. 그해가 지나면 줄어드는데, 좋은 소식은 아니에요.', 'glacier-extinction'],
   src: [['Gulf News(AFP): World’s highest ski resort now a Bolivian memory(2021)', 'https://gulfnews.com/photos/news/photos-worlds-highest-ski-resort-now-a-bolivian-memory-1.1636208612106'], ['Inside Climate News: Bolivia’s Chacaltaya Glacier melts to nothing 6 years early(2009)', 'https://insideclimatenews.org/news/06052009/bolivias-chacaltaya-glacier-melts-nothing-6-years-early/'], ['Pesquisa FAPESP: Thaw in the Andes', 'https://revistapesquisa.fapesp.br/en/thaw-in-the-andes/'], ['Weather to Ski: Going, going, gone(2013)', 'https://weathertoski.co.uk/our-blog/going-going-gone'], ['National Geographic: The world’s highest ski resort has melted', 'https://www.nationalgeographic.com/adventure/article/the-worlds-highest-ski-resort-has-melted']],
