@@ -73,7 +73,7 @@ export function sail(s,i){const o=s.offers[i],c=CARGO[o.cargo],h=s.up.hold||0,n=
 export const leak=s=>[s.K.leak,burn(s,s.v)];
 const burn=(s,v)=>s.K.burn*(.12+(v/11.5)**3*2.35);
 const lose=(s,k,why)=>{k=Math.min(s.n,Math.max(1,Math.round(k)));if(s.n<=0||k<=0)return;s.n-=k;const d=s.pay0*.82*k/s.N;s.gain-=d;s.lostv+=d;s.ev.push(['lose',k,why,Math.round(d)])};
-const hurt=(s,d,why)=>{d*=s.K.hit;s.hull-=d;s.shake=1;s.ev.push(['hurt',d,why]);if(s.c.shock&&d>2)lose(s,d*s.c.shock,'shock');if(s.c.spill&&d>3){const q=s.pay0*Math.min(.3,d*.011);s.gain-=q;s.lostv+=q;s.ev.push(['spill',Math.round(q)])}if(s.hull<=0){s.hull=0;s.dead=1;s.ph='sunk';s.ev.push(['sunk'])}};
+const hurt=(s,d,why,o)=>{d*=s.K.hit;s.hull-=d;s.shake=1;s.ev.push(['hurt',d,why,o]);if(s.c.shock&&d>2)lose(s,d*s.c.shock,'shock');if(s.c.spill&&d>3){const q=s.pay0*Math.min(.3,d*.011);s.gain-=q;s.lostv+=q;s.ev.push(['spill',Math.round(q)])}if(s.hull<=0){s.hull=0;s.dead=1;s.ph='sunk';s.ev.push(['sunk'])}};
 export function step(s,dt=DT){if(s.ph!=='sea')return s;const w=s.w,K=s.K,e=env(w,s.x,s.p,s.e||(s.e={}));s.t+=dt;w.t+=dt;s.cool-=dt;
   for(const q of w.st){q.x+=q.vx*dt;q.p+=q.vp*dt}
   if(w.gust){w.gt=(w.gt||3)-dt;if(w.gt<0){w.gd=w.gd?0:(s.rt()<.5?-1:1);w.gt=w.gd?2.6+s.rt()*1.6:2.2+s.rt()*2;if(w.gd)s.ev.push(['gust',w.gd])}w.base.wx+=(((w.gd||0)*(15+w.lv*1.6))-w.base.wx)*Math.min(1,dt*1.6)}
@@ -106,12 +106,12 @@ export function step(s,dt=DT){if(s.ph!=='sea')return s;const w=s.w,K=s.K,e=env(w
     if(d>R+(o.k==='box'||o.k==='raft'||o.k==='duck'?1.2:0))continue;
     if(o.k==='box'||o.k==='duck'){o.gone=1;const g=Math.round(s.pay0*.06);s.gain+=g;s.extra+=g;s.ev.push([o.k,g,o])}
     else if(o.k==='raft'){if(s.v<9.2){o.gone=1;const g=Math.round(s.pay0*.16);s.gain+=g;s.extra+=g;s.ev.push(['raft',g,o])}else if(!o.miss){o.miss=1;s.ev.push(['miss',0,o])}}
-    else if(o.k==='floe'){o.gone=1;if(s.up.bow)s.ev.push(['crush',0,o]);else{s.v*=.72;hurt(s,2.4,'floe');s.ev.push(['crush',1,o])}}
-    else if(s.cool<0){s.cool=1.1;const n=hyp(dx,dp)||1,v=s.v;bounce(s,dx/n,dp/n,R-d+.6);if(o.k==='whale'){const g=Math.round(s.pay0*.1);s.gain-=g;s.lostv+=g;hurt(s,4,'whale');s.ev.push(['whalehit',g,o])}else hurt(s,7+v*1.25,o.k);if(o.k==='boat'){o.vx=0;o.gone=1}}}
+    else if(o.k==='floe'){o.gone=1;if(s.up.bow)s.ev.push(['crush',0,o]);else{s.v*=.72;hurt(s,2.4,'floe',o);s.ev.push(['crush',1,o])}}
+    else if(s.cool<0){s.cool=1.1;const n=hyp(dx,dp)||1,v=s.v;bounce(s,dx/n,dp/n,R-d+.6);if(o.k==='whale'){const g=Math.round(s.pay0*.1);s.gain-=g;s.lostv+=g;hurt(s,4,'whale',o);s.ev.push(['whalehit',g,o])}else hurt(s,7+v*1.25,o.k,o);if(o.k==='boat'){o.vx=0;o.gone=1}}}
   // 물길의 가장자리와 방파제
-  if(w.canal){const c=canalX(w,s.p),W=canalW(w,s.p)-2.2,d=s.x-c;if(Math.abs(d)>W){const g=Math.sign(d);s.x=c+g*W;if(s.cool<0){s.cool=1.6;hurt(s,5+s.v*.55,'bank');s.v*=.25;s.stun=1.1;s.ev.push(['bank',g])}s.hd=wrap(s.hd-g*dt*1.4)}}
+  if(w.canal){const c=canalX(w,s.p),W=canalW(w,s.p)-2.2,d=s.x-c;if(Math.abs(d)>W){const g=Math.sign(d);s.x=c+g*W;if(s.cool<0){s.cool=1.6;hurt(s,5+s.v*.55,'bank',{x:s.x+g*4,p:s.p+2,r:3});s.v*=.25;s.stun=1.1;s.ev.push(['bank',g])}s.hd=wrap(s.hd-g*dt*1.4)}}
   else if(Math.abs(s.x)>HALF){s.x=Math.sign(s.x)*HALF;if(!s.hint)s.hint=s.ev.push(['edge'])}
-  const bw=w.L-18,gw=w.canal?30:13;if(!w.canal&&s.p>bw-2&&s.p<bw+2.4&&Math.abs(s.x-w.gate)>gw-1.4){const v=s.v;s.p=bw-2.2;s.v*=.2;s.stun=.8;if(s.cool<0){s.cool=1.4;hurt(s,6+v*1.1,'wall')}s.x+=Math.sign(w.gate-s.x)*dt*5}
+  const bw=w.L-18,gw=w.canal?30:13;if(!w.canal&&s.p>bw-2&&s.p<bw+2.4&&Math.abs(s.x-w.gate)>gw-1.4){const v=s.v;s.p=bw-2.2;s.v*=.2;s.stun=.8;if(s.cool<0){s.cool=1.4;hurt(s,6+v*1.1,'wall',{x:s.x,p:bw+5,r:2})}s.x+=Math.sign(w.gate-s.x)*dt*5}
   if(s.p>bw+2.4&&!w.canal)s.x=clamp(s.x,w.gate-gw-6,w.gate+gw+6);
   if(s.p<1){s.p=1}
   if(s.p>=w.L&&s.ph==='sea')dock(s);return s}
