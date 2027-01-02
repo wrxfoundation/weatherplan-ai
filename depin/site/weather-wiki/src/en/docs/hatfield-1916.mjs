@@ -64,6 +64,7 @@ Before him too there were many who said they would make rain. Believing the old 
 * Around Dulzura, east of San Diego, it is said that you can still see boulders the flood rolled down from the hills and gullies that it dug[^3].
 * What the twenty-three chemicals were remained a secret to the end[^1].
 * The kings of Joseon also asked for rain. Instead of chemicals they did it with a text setting down their own faults. That is the story of [[giuje|giuje]], Korea's rain rites. Some people chose instead to count how much rain had fallen. See the [[cheugugi|cheugugi]]. How a city holds out when the rain stops appears in [[cape-town-2018|Cape Town's Day Zero]].
+* Before him, someone had [[dyrenforth-1891|bombed the sky]] with money from the US Congress.
 `,
   tail: 'Hatfield was not the only one who asked the sky for rain. A king of Joseon stood under the blazing sun.',
   src: [
@@ -71,5 +72,5 @@ Before him too there were many who said they would make rain. Believing the old 
     'City of San Diego Digital Archives: Rainmaker Charles Hatfield',
     'Voice of San Diego: on Hatfield and the flood of 1916',
   ],
-  stamp: 'ad4d9112ba471350',
+  stamp: 'defc433b1fe6e4f6',
 };

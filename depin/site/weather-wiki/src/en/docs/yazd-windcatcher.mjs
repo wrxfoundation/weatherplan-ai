@@ -57,6 +57,7 @@ Even at the same temperature, when wind brushes past you, your sweat dries and y
 * The visitor center at Zion National Park in the United States was built with windcatchers and other natural cooling. The difference between outdoors and indoors has been as wide as 16°C (29°F)[^2].
 * Iran's qanats have gone down from 50,000 in the middle of the 20th century to about 33,000 today. Pumping up too much groundwater is a big reason[^1].
 * How far desert heat can go is in [[death-valley-1913|Death Valley, 56.7°C]] and [[el-azizia-1922|El Azizia, 58°C]], and the story of a land without rain is in the [[atacama|Atacama Desert]].
+* For a palace that tamed the heat with water and shade, see [[alhambra-cooling|the Alhambra]] in Spain.
 `,
   tail: 'The people of Yazd drew down the wind to escape the heat. But where and how did the record for the hottest place on Earth come about? Doubt follows that number around.',
   src: [
@@ -65,5 +66,5 @@ Even at the same temperature, when wind brushes past you, your sweat dries and y
     'UNESCO World Heritage Centre: Historic City of Yazd',
     'Research paper (2016): Evaluation of airflow and thermal comfort in buildings ventilated with wind catchers, Yazd',
   ],
-  stamp: 'a352529ef4aba800',
+  stamp: '6885bd7d6ac71903',
 };

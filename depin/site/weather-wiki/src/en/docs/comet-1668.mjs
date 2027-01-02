@@ -60,6 +60,7 @@ The path of the comet of 1668 is not known exactly, though. The only surviving p
 * One study makes a point of saying that the mountain the astronomer climbed on Ganghwa was Mount Goryeo, not Mount Mani[^3]. When Koreans think of watching the sky from a mountain on Ganghwa, Mount Mani is the one that comes to mind.
 * To find something hanging low in the west after sunset you need open ground. Light near the horizon can also [[fata-morgana|bend and show double]].
 * [[kepler-1604-joseon|The guest star of 1604]], which appeared 64 years earlier, was all head and no tail.
+* The stone on which Joseon carved the sky is [[cheonsang-yeolcha|the Cheonsang Yeolcha Bunyajido]]. A place said to be where Goryeo watched the stars is [[kaesong-cheomseongdae|the Kaesong Cheomseongdae]].
 `,
   tail: 'About a hundred years later the opposite kind of guest came to the sky of Joseon. This comet had a clear head, but it moved so fast that the eye could hardly keep up.',
   src: [
@@ -71,5 +72,5 @@ The path of the comet of 1668 is not known exactly, though. The only surviving p
     'Korea Astronomy and Space Science Institute, ancient astronomical records: March 24 and April 1, 1668 (in Korean)',
     'Encyclopedia of Korean Culture: Song I-yeong (in Korean)',
   ],
-  stamp: '1044031c63cc16e9',
+  stamp: 'f3bddc27a1257203',
 };

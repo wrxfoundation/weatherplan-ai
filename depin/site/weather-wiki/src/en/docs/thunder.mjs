@@ -68,6 +68,7 @@ Inside a storm cloud, tiny ice crystals fly around together with larger pellets 
 * On how hot the channel is, the US National Weather Service says five times the surface of the sun, while one science magazine says three times. Both give the same figure of 50,000°F[^1][^2].
 * From 2000 to 2007, lightning killed about five people a year in South Korea by one count. Many of them had been working in fields or hiking[^8].
 * For the longest lightning, see [[megaflash|the 829 km flash]]. For the man hit seven times, see [[roy-sullivan|Roy Sullivan]]. For the red light that rises above the clouds, see [[sprites|sprites]].
+* Thunder moves fiction, too. [[rip-van-winkle-thunder|Rip Van Winkle]] heard it in the mountains, and Harry Potter played [[quidditch-thunderstorm|Quidditch in a storm]].
 `,
   tail: 'There is a lake where lightning strikes on more than a hundred nights a year.',
   src: [
@@ -80,5 +81,5 @@ Inside a storm cloud, tiny ice crystals fly around together with larger pellets 
     'Park Jong-chun (2018): The thunder god in Korean belief and ritual (in Korean)',
     'Journal of the Korean Institute of Illuminating and Electrical Installation Engineers (2009): Lightning casualties in Korea, 2000 to 2007 (in Korean)',
   ],
-  stamp: 'a57fb92c48ffb3e7',
+  stamp: '6098dce7b465e9ae',
 };

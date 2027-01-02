@@ -66,6 +66,7 @@ On top of this the lake added snow. The cold wind took up moisture as it crossed
 * The cold air behind this storm came down as a trough high in the sky deepened[^3]. The wind that flows along that trough is [[jet-stream|the jet stream]].
 * How to recognize a storm by how fast the pressure drops is in [[barometer|the barometer]].
 * On the same day there was also a house where the door did open. [[buffalo-christmas-2022|Spicy pork in a blizzard]] is the story of that house.
+* A year earlier, in Britain, guests spent three nights in [[tan-hill-inn-2021|a snowbound pub]].
 `,
   tail: 'Eighty years earlier, in a blizzard in the same country, a pilot flew a small plane over a frozen river.',
   src: [
@@ -75,5 +76,5 @@ On top of this the lake added snow. The cold wind took up moisture as it crossed
     'US National Weather Service, Buffalo, and SSEC, University of Wisconsin (2023): Christmas Blizzard',
   ],
   quotes: 'original',
-  stamp: 'b93a7a7474b6af07',
+  stamp: 'b5d8d355b839eb8a',
 };

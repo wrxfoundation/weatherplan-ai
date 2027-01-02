@@ -58,6 +58,7 @@ People of old noticed these whims without a barometer and gave them the name of 
 * The rites of the haenyeo are kept up in some thirty fishing cooperatives on Jeju. In 2022 they were held in thirty-four. As the divers grew older and the cost became a burden the number shrank, so since 2018 the province has helped pay[^6].
 * The true hosts of Chilmeoridang are a married couple of gods. The husband looks after the lives of the villagers, and the wife looks after haenyeo and fishermen. But in the rite the guest, Yeongdeung, is honored more grandly[^3].
 * That Jeju is an island of wind is also there in the records. At Gosan, 60 m/s (134 mph) was measured in [[typhoon-maemi-2003|Typhoon Maemi]]. The custom of naming typhoons is in [[typhoon-names|typhoon names]].
+* The poet Yun Seondo is said to have been on his way to Jeju when the wind made him land at [[eobusasisa-bogildo|Bogildo]].
 `,
   tail: 'The grandmother of Jeju brings the wind. The wind god of Greece locks up the winds of the winter sea for a daughter. If you look for those calm days in 54 years of observations from Athens, how many do you find?',
   src: [
@@ -69,5 +70,5 @@ People of old noticed these whims without a barometer and gave them the name of 
     'Kyunghyang Shinmun (2022): Haenyeo rites in the fishing cooperatives of Jeju (in Korean)',
   ],
   quotes: 'translated',
-  stamp: '7867a5e19b4608d8',
+  stamp: 'd530a70c355b3536',
 };

@@ -62,6 +62,7 @@ In 2020 Son Chang-geun, who had been looking after the picture, gave it to the n
 * The poet who wrote about longing on a snowy day is [[yun-dongju-snow-map|Yun Dong-ju]].
 * The bitterest cold ever measured in Korea is the [[yangpyeong-coldest-day|−32.6°C in Yangpyeong]].
 * For the customs of the long winter nights, see [[dongji-patjuk|red bean porridge for the winter solstice]].
+* Another winter picture from Joseon is Choe Buk’s [[choi-buk-snow-night|night of wind and snow]].
 `,
   tail: 'There is something else people notice only when winter comes. Koreans of old wrapped up the first snow and sent it to each other as a prank.',
   src: [
@@ -71,5 +72,5 @@ In 2020 Son Chang-geun, who had been looking after the picture, gave it to the n
     'Encyclopedia of Korean Culture: Kim Man-deok (in Korean)',
     'National Museum of Korea press release (2020): Sehando comes to the National Museum of Korea (in Korean)',
   ],
-  stamp: '7f1734426c753c97',
+  stamp: '4605f988baf69307',
 };

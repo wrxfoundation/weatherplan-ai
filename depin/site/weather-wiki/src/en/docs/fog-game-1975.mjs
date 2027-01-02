@@ -57,6 +57,7 @@ Cold air is heavy and settles low. So the fog stayed low over the ice, and when 
 * The announcer says the fog did not surprise him. Many arenas had no air conditioning then, and he had seen it before[^3].
 * For your own shadow cast on fog at a mountaintop, see the [[brocken-spectre|Brocken spectre]], and for fog in a novel, see [[mujin-fog|the fog of Mujin]].
 * There is also a story about the wind in an arena shaking a match. See [[incheon-shuttlecock-2014|the shuttlecock and the air conditioning]].
+* In Canada, fog stretched a championship final [[grey-cup-fog-1962|over two days]].
 `,
   tail: 'If one arena had fog because it had no air conditioning, another had a quarrel because it did. That was Incheon, in 2014.',
   src: [
@@ -65,5 +66,5 @@ Cold air is heavy and settles low. So the fog stayed low over the ice, and when 
     'The Buffalo News: the Fog Game, remembered by those who were there',
     'The Hockey News: Greatest Games, Buffalo Sabres, Bad Weather and a Dead Bat',
   ],
-  stamp: 'ae115b748dfdd87f',
+  stamp: 'd71d99b8dd37aa56',
 };

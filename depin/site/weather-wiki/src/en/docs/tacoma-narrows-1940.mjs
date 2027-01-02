@@ -71,6 +71,8 @@ The sides of the bridge were solid steel plates 2.4 m (8 feet) high, with no gap
 * The worker who bet that it would not last a year won, but said there was no collecting the money now.[^1]
 * On his way off, Brown is said to have remembered being told that it was 10 cents to go back, too.[^3]
 * How to judge the strength of wind by eye is in the [[beaufort-scale|Beaufort scale]]. The man who worked backward from wrecked houses to the speed of a tornado is in [[fujita|Fujita]]. Korea's own record for strong wind is in [[typhoon-maemi-2003|Typhoon Maemi]].
+* Does a swaying bridge sway the heart as well? [[suspension-bridge-1974|An experiment on a suspension bridge]] asked that in 1974.
+* In Scotland, [[tay-bridge-1879|the Tay Bridge]] fell in a winter storm.
 `,
   tail: 'The engineers of Tacoma learned about wind from a broken bridge. Another man could read the speed of the wind just from broken houses and fallen trees.',
   src: [
@@ -80,5 +82,5 @@ The sides of the bridge were solid steel plates 2.4 m (8 feet) high, with no gap
     'Washington State Department of Transportation: Stories from the Aftermath (the insurance agent French)',
     'Washington State Department of Transportation: Lessons from the Failure of a Great Machine',
   ],
-  stamp: '07a5717b80a7ef11',
+  stamp: 'aaef2694dc349003',
 };

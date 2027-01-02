@@ -64,6 +64,7 @@ Is it the same thing? In the summer of 2023 the Korea Meteorological Administrat
 * NOAA, the US weather and ocean agency, gave the temperature in Lytton as 49.5°C, and the researchers as 49.6°C. This article follows the researchers' value[^1][^2]. [*It is a difference of only 0.1 degree, but with records people argue over that 0.1 degree too.]
 * In Seattle 44% of homes had air conditioning at the time. Many homes had large windows facing south, which made the heat worse[^1].
 * The experts who took part in the review recommended bringing heat warnings into a single system, knowing in advance which neighbors are at risk and helping them, and altering homes so that they don't get hot[^3].
+* When a large high stands still and bars the way, it is called [[atmospheric-blocking|blocking]]. The sea has heat waves of its own, [[marine-heatwave|marine heatwaves]].
 `,
   tail: 'Heat that doesn’t cool down even at night has become common in Korea too.',
   src: [
@@ -73,5 +74,5 @@ Is it the same thing? In the summer of 2023 the Korea Meteorological Administrat
     'Kyunghyang Shinmun: Double high pressure and 39-degree heat (July 28, 2026, in Korean)',
     'Newsis: The Korean Peninsula trapped by interlocking highs (August 1, 2023, in Korean)',
   ],
-  stamp: '878df0ef7db8bf83',
+  stamp: '35fce4518745d31f',
 };

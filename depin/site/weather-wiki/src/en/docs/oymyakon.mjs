@@ -57,6 +57,7 @@ The lowest temperature on the whole Earth is −89.2°C (−128.6°F), at Vostok
 * Winters in eastern Siberia warmed by about 3 degrees Celsius over the 20th century[^1].
 * Yakut horses live outdoors even in winter, digging through the snow with their hooves to eat the grass. Cattle spend the winter in thickly insulated barns[^6].
 * The coldest record on Earth is in [[vostok-1983|Vostok Station]], South Korea's is in [[yangpyeong-coldest-day|Yangpyeong]], and the number at the opposite end is in [[death-valley-1913|Death Valley]]. For a heat record that was erased after 90 years, see [[el-azizia-1922|El Azizia]].
+* The cold here has made its own food as well: [[stroganina-yakutia|stroganina]], thin shavings of frozen fish.
 `,
   tail: 'The cold record was argued over because of the alcohol in a thermometer. One heat record was erased after 90 years because someone had misread theirs. How was it found out?',
   src: [
@@ -68,5 +69,5 @@ The lowest temperature on the whole Earth is −89.2°C (−128.6°F), at Vostok
     'Radio Free Europe/Radio Liberty (January 19, 2018): Siberia’s Pole Of Cold',
     'My Modern Met: Interview with Amos Chapple',
   ],
-  stamp: '29e6736db604157f',
+  stamp: '8175cd013b6c4bf1',
 };

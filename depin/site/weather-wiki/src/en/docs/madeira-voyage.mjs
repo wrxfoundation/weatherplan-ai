@@ -67,8 +67,9 @@ In other wines, being cooked by heat and being spoiled by air are both faults. M
 * Madeira is a subtropical island with an average yearly temperature of 19°C (66°F). Warmth may sound like a good thing, but a vine needs the cold of winter to know when to put out its leaves and flowers. Growers there actually hope for cold days[^2].
 * A fungal disease swept through the island's vineyards in 1852, and a root-eating insect did the same in 1872[^2].
 * The winds and storms that passed this island gave rise to other stories. One is that of [[tempest-1609|the ship that reached Bermuda in 1609]].
+* Whisky, too, lives through the weather in its cask, and gives up [[angels-share|the angels’ share]].
 `,
   tail: 'Ships bound across the ocean did not always come back. One ship caught in a storm in 1609 was given up for lost, and ten months later its people walked out alive. Where had they been in the meantime?',
   src: ['Wine Anorak: The Story of Madeira (with a record of the 1971 voyage)', 'Neel Burton (2020): The Wines of Madeira', 'University of Madeira: Madeira wine and its nomination as intangible cultural heritage, The Heritage', 'South China Morning Post: The four styles of Madeira and how to identify the best', 'SOMM TV Magazine (2022): 4 Approaches to Madeira Winemaking'],
-  stamp: 'dfc54a906932a470',
+  stamp: '45a7f39c9b45bf70',
 };

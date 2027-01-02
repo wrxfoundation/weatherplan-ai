@@ -59,6 +59,7 @@ There is also research that looks at this age through weather on a longer scale.
 * There is a story that one of the shallows of the Taedong River was called the **Horse Rapids** (Malyeoul, or Matan) because so many horses were swept away there at this time[^2].
 * The story of thunder and rain that scattered a great army in China is in [[kunyang-storm-23|Thunder and flying roof tiles at Kunyang]], and a battle in Japan where hail fell first is in [[okehazama-hail-1560|Hail at Okehazama]].
 * The story of a wind made into the guardian god of a country is in [[kamikaze|Kamikaze, the divine wind]], and the story of how Joseon, the kingdom after Goryeo, began to measure the amount of rain is in [[cheugugi|Cheugugi, the Korean rain gauge]].
+* Weather once turned a Goryeo army around: [[wihwado-rain-1388|the heavy rain at Wihwado]].
 `,
   tail: 'In Japan, 541 years later, ice like stones fell on a hill at lunchtime.',
   src: [
@@ -67,5 +68,5 @@ There is also research that looks at this age through weather on a longer scale.
     'Digital humanities lab, Academy of Korean Studies: Lee Yong-hwan, "The Battle of Gwiju" (in Korean)',
     'The Korea Economic Daily: review of a book on Korean history read through climate (in Korean)',
   ],
-  stamp: '5cd9fd93d41808e8',
+  stamp: '405871a9dee755b7',
 };

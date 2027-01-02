@@ -61,6 +61,7 @@ In 2011 bananas added about 0.2 percentage points to second-quarter inflation[^3
 * Cyclones and typhoons are the same kind of storm under different names. Each region has its own rules for [[typhoon-names|naming them]].
 * One reason typhoons around the Korean harvest holiday of Chuseok are so dreaded is that ripe fruit is hanging in the orchards. [[typhoon-maemi-2003|Typhoon Maemi]] struck during that holiday.
 * A larger case of weather moving prices far away is [[year-without-summer|the year without a summer]].
+* A storm also shook the farms of a whole country on [[ivan-nutmeg-2004|the nutmeg island]] in the Caribbean.
 `,
   tail: 'For the banana farmers the trouble was wind. In a small town in the middle of Australia, the trouble was that it did not rain. Six thousand thirsty guests came knocking. Who were they?',
   src: [
@@ -71,5 +72,5 @@ In 2011 bananas added about 0.2 percentage points to second-quarter inflation[^3
     'The Age (via InvestSMART, 2011): Banana prices bend up as cyclone shortage hits',
     'The New Daily (2017): What Cyclone Debbie could do to Australia’s fruit prices',
   ],
-  stamp: '27be06b2b435db1a',
+  stamp: 'becf1f5dd8a29b67',
 };

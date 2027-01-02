@@ -58,6 +58,7 @@ Wind alone is not enough to get rid of heat. Water warmed inside passes its heat
 * The water astronauts drink includes moisture collected from the air. It comes from people's sweat and breath[^1].
 * In 1985 a banana meant for a monkey went missing on a spacecraft, and the whole crew went looking for it[^4].
 * For an attempt to put the whole Earth inside glass, see [[biosphere-2|the oxygen that vanished from a glass house]], and for sandstorms on another planet, see [[martian-storm|the storm on Mars]]. For fast winds high in the sky, see [[jet-stream|the jet stream]].
+* In the novel [[orbital-typhoon|"Orbital,"]] astronauts look down on a typhoon from a space station. An older station, [[skylab-esperance-1979|Skylab]], was dragged down by the air.
 `,
   tail: 'Astronauts are not the only people whose lives depend on the air and temperature of a tiny room. For babies born too early, a glass box was their spaceship.',
   src: [
@@ -70,5 +71,5 @@ Wind alone is not enough to get rid of heat. Water warmed inside passes its heat
     'NASA: The Dust Never Settles on the Space Station',
     'Space.com: Space stations are loud, that’s why NASA is making a quiet fan',
   ],
-  stamp: '7c022df87594a1db',
+  stamp: 'db6a86e772b34c9f',
 };

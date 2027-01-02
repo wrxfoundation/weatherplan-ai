@@ -58,6 +58,7 @@ If it clouds over, the night does not cool enough to freeze them, and if it rain
 * Right next to the highlands where chuño is made is the driest land in the world, the [[atacama|Atacama]].
 * The big hand that shakes up Andean weather is in the ocean. It is [[el-nino|El Niño]]. When drought comes to the highlands, chuño comes out of the storehouse.
 * In 1925 it poured for months on the Peruvian coast, where rain hardly ever fell. That was [[peru-1925|Peru in 1925]]. If rain like that had come to this valley often, the two lumps would not have survived.
+* Andean farmers stood up to frost with [[titicaca-raised-fields|raised fields ringed by ditches]], and looked to [[pleiades-potato|the Pleiades]] to decide when to plant potatoes.
 `,
   tail: 'What kept the chuño for 500 years was a land without rain. What does the driest place in the world look like?',
   src: [
@@ -67,5 +68,5 @@ If it clouds over, the night does not cool enough to freeze them, and if it rain
     'Archaeology Magazine (June 16, 2026): Preserved Potatoes Discovered in Inca Site in Southern Peru',
     'ZME Science: Meet Chuño',
   ],
-  stamp: 'b54029702beaecc8',
+  stamp: '7e6407d3cd28aed0',
 };

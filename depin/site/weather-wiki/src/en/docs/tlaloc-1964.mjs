@@ -63,6 +63,7 @@ It is also worth thinking about how memory works. If it had been clear on the da
 * The wide road cut to carry the stone out is still there. Follow it to the end and you come to a huge pit[^2].
 * There were people who kept an eye on where rainwater gathers in Joseon Korea too. The story of measuring the depth of rain caught in a vessel is in [[cheugugi|the cheugugi]].
 * Jeju Island in Korea also has a custom of carefully welcoming and seeing off a god who brings the weather. It is [[yeongdeung-halmang|Yeongdeung Halmang]].
+* One time when the Aztecs longed for rain was [[one-rabbit-1454|the year One Rabbit]].
 `,
   tail: 'The city the rain god passed through got wet for just one night. But how do people live in a village where close to 12 m of rain falls in a year?',
   src: [
@@ -73,5 +74,5 @@ It is also worth thinking about how memory works. If it had been clear on the da
     'La Jornada: Un mito rodea el 50 aniversario de la salida del monolito del pueblo de Coatlinchán (in Spanish)',
   ],
   quotes: 'translated',
-  stamp: '8286cdd826f5fba8',
+  stamp: '285f2dccee546f32',
 };

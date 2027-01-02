@@ -66,6 +66,7 @@ Then is today's warming due to this beat as well? It is not. Over about the past
 * The 1924 book that first made his graph known to the world was written by Köppen and his son-in-law, Wegener. That is the same Wegener who said that the continents move[^3].
 * This beat is not left only in ice. It is said to appear in layers of rock billions of years old too[^1].
 * How one volcano changed the climate for a few years is in [[year-without-summer|the year without a summer]], and the fun people had when a river froze solid is in the [[thames-frost-fair|Thames frost fairs]]. The ice of the coldest place today lies piled up beneath [[vostok-1983|Vostok]].
+* Reading the temperature of ancient seas from fossils began with [[belemnite-thermometer|a thermometer inside a stone]].
 `,
   tail: 'A beat of 600,000 years is too slow for one person to see. But there was someone who watched a number that rises every year by measuring it every day.',
   src: [
@@ -73,5 +74,5 @@ Then is today's warming due to this beat as well? It is not. Over about the past
     'NASA Earth Observatory: Milutin Milankovitch',
     'Linda Hall Library: Scientist of the Day, Milutin Milanković',
   ],
-  stamp: 'e7e75fd3666bad12',
+  stamp: '1363ecb941517e7f',
 };

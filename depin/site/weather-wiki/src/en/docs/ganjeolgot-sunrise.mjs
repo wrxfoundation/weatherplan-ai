@@ -67,6 +67,7 @@ The last sun of the year stays on the opposite side. On December 31, 2026, the s
 * There is a giant mailbox by the sea. Drop a postcard in and it really is delivered[^1].
 * Under Japanese rule (1910 to 1945) the name was changed to Ganjeolgap. It is written that way on a map made in 1918[^1].
 * The wish for the days to grow longer is also in [[dongji-patjuk|the red bean porridge of the winter solstice]]. When the sun over the sea looks flattened, or hangs in empty air, it is a trick of light like a [[fata-morgana|mirage]]. At the moment when the upper edge of the sun just appears there is, very rarely, [[green-flash|a flash of green]].
+* Another sunrise spot on Korea’s east coast is [[sandglass-jeongdongjin|Jeongdongjin]], made famous by a television drama.
 `,
   tail: 'In winter, when the sun stays low, people cooked a red porridge. On the day with the longest night of the year, why red beans, of all things?',
   src: [
@@ -76,5 +77,5 @@ The last sun of the year stays on the opposite side. On December 31, 2026, the s
     'Seoul Shinmun: The quarrel over the original sunrise (December 2002, in Korean)',
     'Kyunghyang Shinmun: First sunrise of 2027 and last sunset (December 2026, in Korean)',
   ],
-  stamp: '6d8829719286b79c',
+  stamp: '543484a99e85dc6f',
 };

@@ -65,6 +65,7 @@ How much hotter it will get is not fixed. It depends on the amount of gas that w
 * Over the past 10,000 years there has been no time when it warmed as fast as now[^2]. [*Temperatures of long ago are read not from thermometers but from ice, tree rings and mud on the sea floor.]
 * The average temperature of the Earth in 2025 is estimated at about 15.08°C (59.14°F). But this value itself may be wrong by up to 0.5°C (0.9°F). Scientists always speak in differences because they know far more exactly how much it has risen from a baseline[^7].
 * When winter is cold, warming seems like a lie. But [[cold-wave|a cold wave]] is weather, and climate is an average over decades.
+* How strongly people believe in climate change is said to shift with [[local-warming-belief|how hot it is today]]. The pain of watching your home place being damaged has been given a name: [[solastalgia|solastalgia]].
 `,
   tail: 'The heat that the sea has swallowed takes away the land of seaside villages little by little.',
   src: [
@@ -76,5 +77,5 @@ How much hotter it will get is not fixed. It depends on the amount of gas that w
     'Money Today: projected features of a subtropical climate (June 16, 2026, in Korean)',
     'World Meteorological Organization (January 2026): WMO confirms 2025 was one of warmest years on record',
   ],
-  stamp: '9430b33aec76f873',
+  stamp: '76ce8a7fa2e2e489',
 };

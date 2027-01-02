@@ -60,6 +60,7 @@ The drought that Hamel and his companions went through also took place in a coun
 * Some of the party who went to a temple in the mountains in the winter of 1662 saw houses and trees buried in snow, and people going from house to house through tunnels dug in the snow. People walked about on the snow with small boards tied to their feet[^2].
 * Whether this storm was a typhoon cannot be settled from the journal alone. But as wind and rain that struck Jeju in August, it overlaps with the paths of [[typhoon-sarah-1959|Sarah]] and [[typhoon-maemi-2003|Maemi]].
 * The story of a Joseon official who was driven the other way from the same sea off Jeju, all the way to China, is in [[choe-bu-1488|Choe Bu’s record of drifting across the sea]].
+* Japan had its own sailor who arrived on a storm-driven Dutch ship. He was the model for the series [[shogun-storm-1600|"Shogun."]]
 `,
   tail: 'The place that a ship bound from Jeju to Naju was driven to by the wind was Ming China. On board was an official in mourning clothes.',
   src: [
@@ -69,5 +70,5 @@ The drought that Hamel and his companions went through also took place in a coun
     'The Korea Times: Hamel and Weltevree',
   ],
   quotes: 'translated',
-  stamp: 'bd3a94a57203ef02',
+  stamp: '4065568ddc558c95',
 };

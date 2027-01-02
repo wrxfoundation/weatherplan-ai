@@ -66,6 +66,7 @@ At the same temperature, wind takes heat from the body much faster. On a ridge w
 * Material from a museum in Jämtland, Sweden, puts the number who froze to death in the blizzard while crossing at 3,000[^3].
 * Something similar happened later. [[napoleon-1812|The army that retreated from Russia in 1812]] was also breaking down from hunger before the cold.
 * The story of an army stopped by rain is in [[mud-march-1863|the Mud March]].
+* Soldiers were also trapped by a blizzard on [[hakkoda-1902|the Hakkoda Mountains]] in Japan.
 `,
   tail: 'It was not only in the mountains that weather stood in the way of armed forces. In the winter of 1759, in a storm, two fleets plunged into a bay full of reefs.',
   src: [
@@ -73,5 +74,5 @@ At the same temperature, wind takes heat from the body much faster. On a ridge w
     'EPOCH Magazine: The Swedish Campaign in Trøndelag, 1718-1719',
     'Jamtli, museum of Jämtland: material on the Armfeldt campaign by Anders Hansson (in Swedish)',
   ],
-  stamp: 'ce6f3b6cd6e78896',
+  stamp: 'd3032d6441fc0d25',
 };

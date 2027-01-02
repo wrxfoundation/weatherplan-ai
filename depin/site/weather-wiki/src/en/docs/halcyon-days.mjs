@@ -57,6 +57,7 @@ Lately there have been more of them. Leaving out 2012 and 2017, every year since
 * How long the calm lasts depends on who tells it. There are stories of seven days, a record of fourteen and stories of fifteen[^2][^3][^4].
 * Jeju, in Korea, also has a season when a wind deity comes to visit. This one does not lock up the wind but brings it along. It is the story of [[yeongdeung-halmang|Yeongdeung Halmang]].
 * A custom from the dead of winter is [[dongji-patjuk|red bean porridge at the winter solstice]]. Pliny's calendar also had the solstice right in the middle.
+* [[hero-leander|Hero and Leander]] is the story of a lover who could not wait for the sea to grow calm.
 `,
   tail: 'In Greece the god of the winds stopped the wind for his daughter. On Jeju the weather depends on whether the wind goddess comes with her daughter or with her daughter-in-law. With which of them does it rain?',
   src: [
@@ -66,5 +67,5 @@ Lately there have been more of them. Leaving out 2012 and 2017, every year since
     'Pliny, The Natural History, Book II, chapter 47 (translated by Bostock and Riley, 1855)',
     'The Irish Times: The halcyon days of this Irish winter',
   ],
-  stamp: '0fb47faf731aa7a0',
+  stamp: 'dd55f5060a5765c6',
 };

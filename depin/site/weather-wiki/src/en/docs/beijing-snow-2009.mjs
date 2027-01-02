@@ -56,6 +56,7 @@ Xiao Gang, a professor at the Chinese Academy of Sciences, said that nobody coul
 * The fact that silver iodide freezes clouds was discovered at a research laboratory in the United States around 1946[^5]. You can see what a single snowflake grows from in [[snow-crystals|snow crystals]].
 * There was also a country that used cloud seeding in war. After that came to light, an international promise was made not to use the weather as a weapon[^5].
 * How Korea decides what counts as the first snow is in [[first-snow|first snow]], and the kinds of cloud are in [[ten-clouds|the ten cloud types]].
+* In Russia, an effort to keep rain off a national holiday dropped [[moscow-cement-2008|a sack of cement]] on a house.
 `,
   tail: 'Whether people helped or not, every snowflake grows from a single seed. There was a farmer who spent a lifetime looking into their faces.',
   src: [
@@ -65,5 +66,5 @@ Xiao Gang, a professor at the Chinese Academy of Sciences, said that nobody coul
     'South China Morning Post (November 2, 2009): Winter comes early as snow covers capital',
     'MIT Technology Review (December 21, 2009): A Change in the Weather',
   ],
-  stamp: '34c0b4e07821215c',
+  stamp: '14b45f3d60c3d1ee',
 };

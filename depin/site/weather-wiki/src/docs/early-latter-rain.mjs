@@ -62,6 +62,7 @@ export default {
 * 비를 기다려 온 나라가 재는 그릇을 만든 곳은 조선이다. [[cheugugi|측우기]]다.
 * 인도의 비는 한 철에 몰려온다. 그 비를 정면으로 맞는 마을이 [[mawsynram|마우신람]]이다.
 * 봄의 비를 반기며 부침개를 부치는 [[rain-and-jeon|비 오는 날의 전]]은 우리의 비 풍습이다.
+* 마른철과 비철이 뚜렷한 땅이라 [[harvest-thunder|밀 거둘 때 친 천둥]]은 두려운 일이었고, [[elijah-little-cloud|손바닥만 한 구름]]은 반가운 조짐이었다.
 `,
   tail: ['한 땅에서는 두 번의 비를 기다리고, 어떤 마을에서는 여름 내내 그칠 줄을 모릅니다. 사람들은 대나무로 거북 등딱지 같은 우산을 엮었어요. 그곳의 한 해는 어떨까요?', 'mawsynram'],
   src: [['The Forward: And Rains in Their Due Season', 'https://forward.com/culture/137488/and-rains-in-their-due-season'], ['Mechon-Mamre: Deuteronomy 11 (JPS 1917)', 'https://mechon-mamre.org/p/pt/pt0511.htm'], ['Jewish Virtual Library: Rain', 'https://www.jewishvirtuallibrary.org/rain'], ['Encyclopaedia Judaica: Gezer Calendar', 'https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/gezer-calendar'], ['Mechon-Mamre: Ezra 10 (JPS 1917)', 'https://mechon-mamre.org/p/pt/pt35a10.htm'], ['Jewish Encyclopedia: Rain', 'https://www.jewishencyclopedia.com/articles/12541-rain'], ['Mechon-Mamre: Joel 2 (JPS 1917)', 'https://mechon-mamre.org/p/pt/pt1402.htm']],

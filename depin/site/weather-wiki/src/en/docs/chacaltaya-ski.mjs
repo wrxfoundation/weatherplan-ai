@@ -70,6 +70,7 @@ It wasn't alone, either. Measurements of 476 glaciers in this range showed that 
 * Some ski resorts short of snow have found other answers. They [[snowmaking-1950|make snow with a garden hose]], or [[snow-farming|keep it buried under sawdust all summer]].
 * In Innsbruck in 1964, soldiers [[innsbruck-1964|carried snow down from the mountains]].
 * Cold on high ground is bitter even on a hot continent. In the mountain villages of Lesotho, in Africa, [[basotho-blanket|a blanket]] became a coat.
+* Ice near the equator is also shrinking in Africa’s [[rwenzori-ice|Rwenzori Mountains]].
 `,
   tail: 'The time is coming soon, they say, when more glaciers will vanish in a single year than ever before or after. Past that year the number will fall, but that isn’t good news.',
   src: [
@@ -79,5 +80,5 @@ It wasn't alone, either. Measurements of 476 glaciers in this range showed that 
     'Weather to Ski (2013): Going, going, gone',
     'National Geographic: The World’s Highest Ski Resort Has Melted',
   ],
-  stamp: '71aceacc0260e8c3',
+  stamp: 'baca8d6c5110201c',
 };

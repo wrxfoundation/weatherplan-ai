@@ -64,6 +64,7 @@ The computer of 1987 did 4 million calculations a second. That was impressive th
 * British scholars name this broadcast and the "[[barbecue-summer-2009|barbecue summer]]" of 2009 together as the classic examples of forecasts that failed[^3].
 * That a small difference in the starting values greatly changes the forecast for a distant day is known as the [[butterfly-effect|butterfly effect]]. [[fitzroy|Robert FitzRoy]], who first put forecasts in a newspaper in Britain, was also blamed when they failed.
 * The other way around, there is [[juno-apology-2015|an American forecaster]] who predicted heavy snow and apologized when less of it fell.
+* [[ensemble-forecast|Ensemble forecasting]], which runs the model many times from slightly different starting points, tries to cover the weak spot of a forecast that gives only one answer.
 `,
   tail: 'Some people are blamed even though the forecast was right, and some are loved even though it was wrong. Which was the person who first put tomorrow’s weather in a British newspaper?',
   src: [
@@ -71,5 +72,5 @@ The computer of 1987 did 4 million calculations a second. That was impressive th
     'The Telegraph, via Yahoo (2017): Weatherman Michael Fish on missing the Great Storm of 1987',
     'The Conversation (2014): Can predictions of barbecue summer ever be reliable?',
   ],
-  stamp: 'a02d152df9e24a65',
+  stamp: 'a5048e3fb9b062bb',
 };

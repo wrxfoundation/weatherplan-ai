@@ -79,6 +79,7 @@ Roads over lake ice exist in many countries. The sea is harder. Because of its s
 * Accidents do happen, though rarely. The road authority says again and again that driving anywhere but on the official road means risking your life[^2].
 * A whole town once opened on ice. That was [[thames-frost-fair|the Thames frost fair]] in London. There are also things that have moved over ice by themselves. [[sailing-stones|The sailing stones]] of Death Valley left their tracks when thin sheets of ice pushed them along.
 * For winter in an even colder place, see [[vostok-1983|Vostok Station]]. [*Antarctic ice is kilometers thick, so there is no fear of a car falling through.]
+* In Canada, trucks drive over [[ice-road-trucker|frozen lakes]]. The Roman poet Ovid wrote of [[black-sea-freeze-ovid|a frozen Black Sea]].
 `,
   tail: 'Estonians drove their cars over a frozen sea. People in old London set up shops on a frozen river and roasted meat. Why does that fair never open anymore?',
   src: [
@@ -87,5 +88,5 @@ Roads over lake ice exist in many countries. The sea is harder. Because of its s
     'Estonian World: Driving Estonia’s ice roads',
     'ERR News, Estonian public broadcaster: Behind the scenes of Estonia’s newly opened Saaremaa-Hiiumaa ice road',
   ],
-  stamp: 'e23537e1172d5eec',
+  stamp: '13efce2c06ce5ab1',
 };

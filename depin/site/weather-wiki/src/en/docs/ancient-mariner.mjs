@@ -54,6 +54,7 @@ The seed of the shooting is thought to be a book that Shelvocke wrote about his 
 * It also describes the sea at night burning green and blue and white[^2]. It brings to mind the light of sea creatures glinting in the waves, or [[st-elmos-fire|St. Elmo's fire]] at the tip of a mast.
 * An educational website that teaches about Antarctic research uses the poem as material for learning about the weather of the southern seas[^1].
 * There are other stories in which the path of the wind decided a ship's fate, in [[fitzroy|FitzRoy]] and [[bermuda-triangle|the Bermuda Triangle]]. When the equatorial winds of the Pacific weaken, weather changes all over the world. That is [[el-nino|El Niño]].
+* Other poems that hold the weather of the sea are Hopkins’s on [[eurydice-1878|the Eurydice]] and Longfellow’s on [[hesperus-1839|the wreck of the Hesperus]].
 `,
   tail: 'There are years when the winds of the equator weaken. The sea warms, and rain and drought change places on the other side of the globe.',
   src: [
@@ -62,5 +63,5 @@ The seed of the shooting is thought to be a book that Shelvocke wrote about his 
     'Strongman: Captain Cook’s voyages and "The Rime of the Ancient Mariner" (Junctures)',
     'University of Texas Marine Science Institute: The Doldrums',
   ],
-  stamp: '1954e8eef6405dce',
+  stamp: '20f7e75e6e9aa4de',
 };

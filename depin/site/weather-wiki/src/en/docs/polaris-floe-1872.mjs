@@ -68,6 +68,7 @@ Arctic sea ice never stands still. Wind and currents are always pushing it. In t
 * After the rescue, the first thing the sealers peered into was a pot left on the ice. In it was soup made from the last seal they had caught[^3].
 * Something similar had happened three years earlier in the waters on the other side of Greenland. There [[hansa-floe-1869|the crew of the Hansa]] built a house out of coal. [*The two drifts took place in different seas. The Polaris was west of Greenland and the Hansa was east of it.]
 * It was [[fram-1893|Nansen of the Fram]] who found that ice does not follow the wind but moves at an angle to it. For how fog and mirages along the shore fool sailors, see [[fata-morgana|Fata Morgana]].
+* In 2009, [[lake-erie-ice-2009|people ice fishing]] on Lake Erie were stranded when the ice broke away from shore.
 `,
   tail: 'There was another crew carried off on a sheet of ice. This time the sailors had built a house before the ship went down. The bricks were coal.',
   src: [
@@ -77,5 +78,5 @@ Arctic sea ice never stands still. Wind and currents are always pushing it. In t
     'National Geographic: The Polaris expedition and the death of Captain Hall',
   ],
   quotes: 'original',
-  stamp: '7680ad155411e9b8',
+  stamp: '05ae30db40f51f80',
 };

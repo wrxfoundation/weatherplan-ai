@@ -59,6 +59,8 @@ It is not as if Egypt never has snow. On the mountains of Sinai, over 2,000 m (6
 * When a view that cannot be there looks real, it may be worth suspecting a [[fata-morgana|Fata Morgana]].
 * The difference between the clouds that make snow and hail can be seen in [[ten-clouds|the ten types of clouds]].
 * Korea also has strict rules for deciding the date of the first snow. See [[first-snow|first snow]].
+* Snow is rare, but Egypt does have a winter. People make [[egypt-lentil-winter|lentil soup]].
+* Snow falls now and then in nearby Jerusalem. The Bible has a story of [[jerusalem-snow-lion|a lion in a pit on a snowy day]].
 `,
   tail: 'This was the story of snow that was not there being made into photos. In Guadalajara, Mexico, it was the other way around. Photos of ice piled 1.5 m deep in midsummer were all real. How could that be?',
   src: [
@@ -67,5 +69,5 @@ It is not as if Egypt never has snow. On the mountains of Sinai, over 2,000 m (6
     'AAP FactCheck (2021): Fake pyramids photo is the ultimate snow job',
     'Euronews (December 17, 2013): New snowy Cairo picture debunked',
   ],
-  stamp: 'f97833c8fc8556c9',
+  stamp: 'a5c502fd73e900f9',
 };

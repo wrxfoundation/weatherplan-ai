@@ -61,6 +61,7 @@ The mountains of Ötzi's own time had also just come out of a warm spell. When r
 * His bearskin cap was found the following summer, when the ice was melted away with steam[^1].
 * It is not unusual for desert dust to cross the sea. Dust was once proposed as the cause of [[kerala-red-rain|the red rain of Kerala]] too.
 * Ice keeping things and then giving them back is the other side of stories in which cold plays the lead, like [[napoleon-1812|the Russian winter]] or [[vostok-1983|a station in Antarctica]].
+* Alpine ice has given back people from closer to our own time as well: [[dumoulin-2017|the Dumoulins]], a couple who vanished in 1942.
 `,
   tail: 'The ice of the Alps drew back in a single hot summer. Then how low can the temperature go over ice that hardly ever melts? There is a number measured at a station in Antarctica.',
   src: [
@@ -71,5 +72,5 @@ The mountains of Ötzi's own time had also just come out of a warm spell. When r
     'Scientific American blog (2011): September 19, 1991: The Iceman Natural History',
     'Columbia Climate School, State of the Planet (2021): Scientists Reconstruct the Glacial Conditions During Ötzi the Iceman’s Lifetime',
   ],
-  stamp: 'c35eca0f6d2bd2e1',
+  stamp: 'a9c36306f93b8c01',
 };

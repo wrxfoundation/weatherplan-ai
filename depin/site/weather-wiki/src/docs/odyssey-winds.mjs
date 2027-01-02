@@ -61,6 +61,7 @@ export default {
 * 놀런이 아끼는 장면은 전투가 아니다. 거친 바다에서 배 옆으로 돌고래가 뛰노는 장면이다. 많은 사람이 그림으로 만든 줄 알지만 진짜라고 한다[^1]. [*돌고래는 출연료를 받지 않았다.]
 * 배우들 사이에는 다음 촬영지는 편하겠지 하는 농담이 돌았다. 아이슬란드에서는 비가 옆으로 왔다[^6].
 * 폭풍 하나가 문학이 된 다른 이야기는 [[tempest-1609|템페스트의 난파]]에, 바람이 나라의 운명을 바꾼 이야기는 [[kamikaze|가미카제]]에 있다. 뱃사람이 폭풍 속 돛대에서 본 파란 불꽃은 [[st-elmos-fire|세인트 엘모의 불]]이다.
+* 지중해의 바람은 성경에서도 배를 흔든다. [[jonah-storm-east-wind|요나]]의 폭풍과 [[paul-euroclydon|바울의 배를 몰고 간 유라굴로]]가 그렇다.
 `,
   tail: ['시인의 말로 적힌 바람에 숫자를 붙인 사람은 해군이었습니다', 'beaufort-scale'],
   src: [['BFI, 놀런과 배우들이 말하는 「오디세이」', 'https://www.bfi.org.uk/interviews/the-odyssey-christopher-nolan-matt-damon-anne-hathaway-cast'], ['「오디세이아」에 담긴 기상 요소 연구', 'https://mdpi.com/2673-4931/26/1/177'], ['호메로스, 오디세이아 (새뮤얼 버틀러 영역)', 'https://www.gutenberg.org/files/1727/1727-0.txt'], ['GamesRadar, 바다에서 보낸 넉 달', 'https://www.gamesradar.com/entertainment/fantasy-movies/christopher-nolan-says-he-shot-almost-400-miles-of-film-for-the-odyssey-including-four-months-on-the-open-sea/'], ['TIME, 놀런의 「오디세이」', 'https://time.com/article/2026/05/12/christopher-nolan-odyssey-interview/'], ['HuffPost UK, 진짜 뱃멀미를 찍다', 'https://www.huffingtonpost.co.uk/entry/christopher-nolan-the-odyssey-tough-shoot_uk_6a5603c0e4b0ac1765ef76c2'], ['Variety, 마지막 폭풍을 찍은 방법', 'https://variety.com/2026/artisans/news/the-odyssey-hoyte-van-hoytema-thunderstorm-imax-1236948974/'], ['The Irish Times, 에게해의 시원한 북풍', 'https://www.irishtimes.com/news/the-aegean-waits-for-cool-etesian-breeze-1.291431']],

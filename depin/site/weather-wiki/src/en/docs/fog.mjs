@@ -68,6 +68,7 @@ At about 9:45 a.m. on February 11, 2015, 106 vehicles piled up on Yeongjong Brid
 * The fog of [[great-smog-1952|London in 1952]] had coal smoke mixed into it. It was the result of natural fog meeting smoke made by people.
 * There is also a novel about a town known for its fog. In [[mujin-fog|Mujin]], the local specialty was fog.
 * If you stand on a mountain with the sun behind you and fog in front, a giant shadow is cast on it. It is the [[brocken-spectre|Brocken spectre]].
+* Fog pools in land shaped like a bowl. [[punchbowl-yanggu|The Punchbowl in Yanggu]], in Korea’s Gangwon Province, is such a place.
 `,
   tail: 'In front of someone looking down at the fog from a mountaintop there appeared a giant wrapped in a rainbow. When they waved, the giant waved too. Who was it?',
   src: [
@@ -78,5 +79,5 @@ At about 9:45 a.m. on February 11, 2015, 106 vehicles piled up on Yeongjong Brid
     'US National Weather Service: Driving in Fog',
     'US National Weather Service: Fog',
   ],
-  stamp: '22a06c5f3b2e4c1b',
+  stamp: 'c024d6e72837969c',
 };

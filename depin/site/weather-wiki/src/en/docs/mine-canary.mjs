@@ -61,6 +61,7 @@ Where to measure is also laid down. It should be 1.2 to 1.5 m (4 to 5 feet) abov
 * Sources describe the end a little differently. One says canaries were banned in December 1986[^1], and another says that they were to be phased out from then on[^3].
 * The story of how coal smoke changed a city's air is in [[great-smog-1952|the London smog of 1952]], and the story of dust that covered the sky and turned midday into night is in [[black-sunday-1935|Black Sunday]].
 * The weather outside was tied up with the air in the mine as well. The story of the instrument that weighed the outside air is in [[barometer|The barometer]].
+* There is also the story of [[grant-canaries-1873|the canaries at a ball]], said to have frozen in the cold.
 `,
   tail: 'Birds gave warning of bad air in the mines. But in London in 1952 the air of a whole city turned poisonous for days, and nobody sounded a warning.',
   src: [
@@ -69,5 +70,5 @@ Where to measure is also laid down. It should be 1.2 to 1.5 m (4 to 5 feet) abov
     'Nautilus: When Canaries Actually Worked in Coal Mines',
     'Seoul Metropolitan Government: Measuring indoor air quality in public facilities (in Korean)',
   ],
-  stamp: '01a70c57562681bb',
+  stamp: '21d6de57bf20fa23',
 };

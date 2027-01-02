@@ -70,6 +70,7 @@ The World Health Organization gives this advice[^3].
 * The number of people who die of heat grew from about 335,000 a year in the 1990s to about 546,000 in 2012 to 2021[^1].
 * Even at the same temperature it is hotter when there is more moisture. That is because sweat does not dry. How that is worked out is in [[humidity|humidity and dew point]].
 * The value of the work lost because of heat in 2023 is estimated at 835 billion dollars worldwide[^1].
+* The most dangerous illness that heat brings is [[heat-stroke|heatstroke]]. King Jeongjo of Joseon sent the builders of Hwaseong Fortress [[hwaseong-cheokseodan|pills to wash away the heat]].
 `,
   tail: 'What happens when heat sits down in one place? In the summer of 2021 a small village in Canada showed the answer within three days.',
   src: [
@@ -81,5 +82,5 @@ The World Health Organization gives this advice[^3].
     'KMA: climate analysis for summer 2026 (September 3, 2026, in Korean)',
     'KMA: criteria for issuing weather alerts (in Korean)',
   ],
-  stamp: 'd54d4bc8a6db0a0c',
+  stamp: '35c9c744c04eb95f',
 };

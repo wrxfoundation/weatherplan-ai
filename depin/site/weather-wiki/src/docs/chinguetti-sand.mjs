@@ -69,6 +69,7 @@ export default {
 * 사하라의 먼지는 여기서 끝나지 않는다. 더 동쪽 [[bodele-dust|보델레 저지]]의 먼지는 바다를 건너간다.
 * 모래에 묻혔다는 이야기 가운데는 [[cambyses-army|5만 군대]]처럼 아직 찾지 못한 것도 있다.
 * 진흙 벽은 비가 오면 다시 발라야 한다. 말리의 [[djenne-mud-mosque|젠네]]에서는 그 일이 온 마을의 잔치다.
+* 반대로 바람과 바다가 [[dooagh-beach-2017|모래를 돌려준]] 해변도 있다.
 `,
   tail: ['진흙으로 지은 집은 비가 내릴 때마다 조금씩 사라집니다. 그래서 해마다 온 마을이 벽을 다시 바르는 도시가 있어요.', 'djenne-mud-mosque'],
   src: [['Smithsonian Magazine: Endangered site, Chinguetti, Mauritania', 'https://www.smithsonianmag.com/travel/endangered-site-chinguetti-mauritania-54168194/'], ['UNESCO: Ancient Ksour of Ouadane, Chinguetti, Tichitt and Oualata', 'https://whc.unesco.org/en/list/750'], ['Euronews(AP): Surrounded by an ocean of sand(2025)', 'https://euronews.com/green/2025/02/23/surrounded-by-an-ocean-of-sand-desertification-pushes-ancient-city-to-the-brink-of-oblivio'], ['Al Jazeera: The man guarding Mauritania’s rare Islamic books(2026)', 'https://www.aljazeera.com/features/2026/4/27/the-man-guarding-mauritanias-rare-islamic-texts']],

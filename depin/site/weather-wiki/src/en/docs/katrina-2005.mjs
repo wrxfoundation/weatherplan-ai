@@ -70,9 +70,11 @@ The new count separates direct deaths, from water and wind, from indirect deaths
 * A year before, in July 2004, government agencies held an exercise with an imaginary storm called Hurricane Pam. In that scenario too, water went over the levees of New Orleans.[^2]
 * The storm that the warning used for comparison was Hurricane Camille of 1969.[^2] Camille was stronger at landfall, but Katrina was far larger, and its high surge covered a longer stretch of coast.[^1]
 * Korea, too, has had a storm surge fill a city. It happened in Masan in 2003, in [[typhoon-maemi-2003|Typhoon Maemi]]. For the opposite case, where the warning did not reach people, there is [[bhola-1970|the Bhola cyclone]].
+* On the same Mississippi coast, [[hurricane-party-1969|a story about a party]] during Hurricane Camille in 1969 went around for years. When it was checked, it did not hold up.
+* What happened in a hospital cut off by the water is the subject of the series [[memorial-heat-2005|"Five Days at Memorial."]]
 `,
   tail: 'Katrina was foreseen this exactly a day ahead. So why can no one get a hurricane right a month ahead? The answer lies with a meteorologist who dropped the last digits of a number he put into his computer.',
   src: ['NHC Tropical Cyclone Report: Hurricane Katrina (revised January 2023)', 'NWS Service Assessment: Hurricane Katrina (2006)', 'NBC News: interview with Robert Ricks', 'ASCE External Review Panel: What Went Wrong and Why (2007)', 'US House select committee report: Evacuation (2006)', 'Brunkard et al. (2008): Hurricane Katrina Deaths, Louisiana, 2005', 'NHC: Tropical Cyclone Naming History and Retired Names'],
   quotes: 'original',
-  stamp: '734ca7551248fc6d',
+  stamp: '56a735f0a680d4bf',
 };

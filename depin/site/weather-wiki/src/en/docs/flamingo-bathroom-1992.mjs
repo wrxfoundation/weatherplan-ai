@@ -62,6 +62,7 @@ It is hard for a zoo to take its animals far away to safety, because being moved
 * When another storm came from the same sea, a sheriff had to ask people [[shoot-hurricane-irma-2017|not to shoot at the hurricane]]. Summers in Florida are always this busy.
 * When a storm comes near, the pressure falls. How people long ago noticed that is in the article on [[barometer|the barometer]].
 * How to judge the strength of the wind from the look of trees and roofs is in [[beaufort-scale|the Beaufort wind scale]].
+* One flamingo left its zoo on a stormy evening: [[flamingo-492|No. 492]].
 `,
   tail: 'The flamingos held out for two days in a restroom. Thirteen years later, before a storm from the same sea, people had to hold out on their roofs.',
   src: [
@@ -69,5 +70,5 @@ It is hard for a zoo to take its animals far away to safety, because being moved
     'Snopes (2022): Flamingos in a Zoo Bathroom',
     'WLRN, Miami public radio (2012): The Flamingo Photo',
   ],
-  stamp: '70170421c698eb7b',
+  stamp: '0bf5663cc91f4249',
 };

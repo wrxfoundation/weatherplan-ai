@@ -59,6 +59,7 @@ When raindrops hit dry ground, tiny air bubbles burst and throw these smells int
 * In one country rain brings to mind not a smell but a sound and some hot oil. That is [[rain-and-jeon|rainy-day pancakes]] in Korea.
 * The two children in the short story [[sonagi|The Shower]] also walked over earth wet with sudden rain.
 * The story of an Indian summer when red rain fell is in [[kerala-red-rain|the red rain of Kerala]].
+* Elsewhere, too, people time their work to the weather to catch a scent. In Bulgaria’s [[rose-valley-dew|Rose Valley]], the flowers are picked at dawn, with dew on them.
 `,
   tail: 'Rain in India has more than a smell. One summer it had a color as well.',
   src: [
@@ -67,5 +68,5 @@ When raindrops hit dry ground, tiny air bubbles burst and throw these smells int
     'The National (2023): How perfumers in India’s fragrance capital bottle the sweet smell of rain',
     'National Geographic: How did Kannauj become the perfume capital of India?',
   ],
-  stamp: 'b30e103edb20b099',
+  stamp: 'b099129ae011c239',
 };

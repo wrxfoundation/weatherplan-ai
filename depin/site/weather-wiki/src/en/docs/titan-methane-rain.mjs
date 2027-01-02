@@ -67,6 +67,7 @@ It is rare, but when it comes, it comes hard. Researchers picture Titan's weathe
 * NASA is preparing to send **Dragonfly**, a probe with spinning rotors, to Titan. A day on Titan is 16 Earth days, and the plan is for it to fly to a new spot once every one or two of those days[^6]. Turtle leads this mission too.
 * Compared with [[venus-acid-rain|Venus]], where rain never once reaches the ground, Titan is much more like Earth.
 * On Earth, a village counted among the rainiest is [[mawsynram|Mawsynram]] in India. When people name the places with the least rain, the [[atacama|Atacama Desert]] is always there. Titan's equator is closer to the Atacama.
+* Farther out, on Pluto, [[pluto-heart|a heart of nitrogen ice]] drives the winds.
 `,
   tail: 'At the north pole of Saturn, the planet Titan circles, there is a hexagonal cloud.',
   src: [
@@ -78,5 +79,5 @@ It is rare, but when it comes, it comes hard. Researchers picture Titan's weathe
     'NASA: Dragonfly mission',
   ],
   quotes: 'original',
-  stamp: '1b9a651b3119631b',
+  stamp: '79dbfbcd0176394b',
 };

@@ -55,6 +55,7 @@ Radar that watches only the wind was set up at airports too. It is said that at 
 * Look at the data from the balloon launched that morning by today's standards, and it was a sky in which microbursts form easily. At the time nobody knew how to read that pattern[^2].
 * What a thundercloud looks like is under cumulonimbus in [[ten-clouds|the ten types of clouds]], and how long lightning can be is in [[megaflash|the megaflash]].
 * There was also a trial at sea, sixty years before this one, about the fault of not hearing a forecast. It is [[tj-hooper-1928|the trial of the tugboats without radios]].
+* Two years earlier, [[andrews-microburst-1983|a microburst]] hit an air force base only minutes after the president’s plane had landed there.
 `,
   tail: 'The first person to recognize what this plunging wind was had been studying the marks left by an atomic bomb and by fallen trees.',
   src: [
@@ -64,5 +65,5 @@ Radar that watches only the wind was set up at airports too. It is said that at 
     'NASA: Wind Shear Accident Was Catalyst for Technology',
     'US Federal Aviation Administration, Lessons Learned: The Dallas accident of 1985',
   ],
-  stamp: '92305342bb5ba855',
+  stamp: 'e5121bb261be1943',
 };

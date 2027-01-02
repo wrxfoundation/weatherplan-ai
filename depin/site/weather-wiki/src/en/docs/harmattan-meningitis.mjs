@@ -60,6 +60,7 @@ Where type A has withdrawn, other types remain. Between October 2023 and the fol
 * Dusty winds do not only carry disease, but everywhere they are a burden on people's breath. For the dust storms of the United States in the 1930s, see [[black-sunday-1935|Black Sunday]].
 * Sources differ a little on how often epidemics return. NASA says every 8 to 12 years, and the vaccine alliance says every 5 to 12[^2][^1].
 * Foreseeing illness from weather is done elsewhere too. For a city winter in which the air itself killed people, see [[great-smog-1952|London's Great Smog]].
+* In Niger, [[niamey-night-lights|measles]] also rose in the dry season. In the United States, a dust storm spread [[valley-fever-dust-1977|valley fever]].
 `,
   tail: 'On a clear Sunday in April 1935, a black wall came toward the American plains. It was not cloud. It was earth. What had happened?',
   src: [
@@ -68,5 +69,5 @@ Where type A has withdrawn, other types remain. Between October 2023 and the fol
     'Open-access paper, US National Library of Medicine: Temporal Relationships Between Saharan Dust Proxies, Climate, and Meningitis in Senegal',
     'World Health Organization (April 12, 2024): In world first, Nigeria introduces new 5-in-1 vaccine against meningitis',
   ],
-  stamp: '669ae9e8139deff2',
+  stamp: '13cb50b9cb6f1c84',
 };

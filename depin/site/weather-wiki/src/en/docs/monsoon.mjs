@@ -57,6 +57,7 @@ There are also monsoons in northern Australia, in Africa and in parts of South A
 * The record of [[mawsynram|Mawsynram]], said to have the most rain in a year, was also made by the summer monsoon running into mountains.
 * In 1705 Halley worked out the year in which a comet would return. It was nineteen years after he published the map of winds[^3].
 * The way of calling the strength of wind by numbers was polished by [[beaufort-scale|Beaufort]] more than a hundred years after that.
+* [[zheng-he-monsoon|Zheng He]] of Ming China crossed the seas by the monsoon’s timetable. In Mizoram, India, [[mautam-bamboo|the flowering of the bamboo]] runs a race with the rains.
 `,
   tail: 'What happens when the summer monsoon runs into mountains? There is a village where people have to cover their roofs with grass to soften the sound of the rain.',
   src: [
@@ -68,5 +69,5 @@ There are also monsoons in northern Australia, in Africa and in parts of South A
     'KMA forecasting techniques: jangma, the rainy season (in Korean)',
     'Merriam-Webster dictionary: monsoon',
   ],
-  stamp: 'f9899309db4aa000',
+  stamp: 'ea5308b6833799f2',
 };

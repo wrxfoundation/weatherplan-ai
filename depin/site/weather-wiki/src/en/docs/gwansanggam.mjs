@@ -66,6 +66,7 @@ This history, along with the methods of observation, is set down in the Seoungwa
 * The Halley's Comet records are making another try for UNESCO's Memory of the World register. They failed the domestic screening in 2024[^7].
 * These officials also logged, with the time, days when thick dust fell from the sky. Those entries are used to count [[hwangsa|yellow dust]] in the past. In Seoul, reading the [[cheugugi|cheugugi rain gauge]] and reporting the figure was this office's job too[^10].
 * In a drought, praying to the sky came before watching it. That story is in [[giuje|rites for rain]].
+* [[gwancheondae|Gwancheondae]], the platform its observers climbed, [[ganuidae|the Ganuidae]] of King Sejong’s day and [[joseon-almanac|the almanac]] issued every year each have a page.
 `,
   tail: 'Among the things these officials wrote down were days when dirt fell from the sky.',
   src: [
@@ -80,5 +81,5 @@ This history, along with the methods of observation, is set down in the Seoungwa
     "Electronic Times (1999): Gwansanggam's observation records and Wada Yuji (in Korean)",
     'Study of weather records from the Cheonggyecheon and Han River water gauges in late Joseon registers of rain rites (in Korean)',
   ],
-  stamp: '78bd9e72705792ec',
+  stamp: '7ebadbd48b5b1f59',
 };

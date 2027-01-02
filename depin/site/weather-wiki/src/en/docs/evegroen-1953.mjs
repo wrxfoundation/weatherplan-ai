@@ -60,6 +60,7 @@ The islands to the south were not so lucky that night. In the villages where the
 * When wind pushes the water up and low pressure draws it higher, it is called a storm surge. [[bhola-1970|The Bhola cyclone of 1970]] shows how frightening that force is.
 * The story of another city whose levees broke continues in [[katrina-2005|Katrina]].
 * In Korea too, high tide and a storm surge coincided during [[typhoon-maemi-2003|Typhoon Maemi]].
+* By contrast, one man went to prison for [[levee-1993|breaking a levee on purpose]].
 `,
   tail: 'Here is one more storm. This time it is the story of a man who was patrolling a beach on horseback, alone. There was a ship in the waves.',
   src: [
@@ -70,5 +71,5 @@ The islands to the south were not so lucky that night. In the villages where the
     'Watersnoodmuseum, Netherlands: The Hollandsche IJssel storm surge barrier',
   ],
   quotes: 'translated',
-  stamp: '10c030a24273275b',
+  stamp: '77da230ab151d793',
 };

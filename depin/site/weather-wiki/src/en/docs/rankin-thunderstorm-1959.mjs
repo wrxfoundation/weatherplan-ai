@@ -68,6 +68,7 @@ A person with an open parachute falls slowly. If the rising wind is faster than 
 * The height at which the engine stopped also differs a little from source to source, from 14 km to 15 km (47,000 to 49,000 feet)[^1][^3].
 * In the preface to his book Rankin wrote that he did not like the title because it was too loud[^3].
 * Aircraft have met these winds too. [[fujita|Tetsuya Fujita]] found that wind pouring down from a thunderstorm can bring down a plane, and [[megaflash|the megaflash]] is a bolt of lightning 829 km (515 miles) long that was made by a mass of such clouds.
+* Another man jumped into a stormy night sky by choice: the hijacker [[db-cooper-1971|D. B. Cooper]].
 `,
   tail: 'The lightning that Rankin saw in the cloud could not be counted. But over a certain lake there is lightning at night for more than half the year. Why that lake, of all places?',
   src: [
@@ -77,5 +78,5 @@ A person with an open parachute falls slowly. If the rising wind is faster than 
     'KNMI, Royal Netherlands Meteorological Institute (2006): If cannons cannot fight hail, what else? (how hail grows)',
   ],
   quotes: 'original',
-  stamp: '7c127e7fa93c57e2',
+  stamp: 'efb8593be401a05c',
 };

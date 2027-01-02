@@ -60,6 +60,7 @@ A stone building is one that endures. The mosque of Djenné is one that **repeat
 * Because the old town is a World Heritage Site, the outward look of its houses can't be changed. For residents who would like to make their homes more comfortable, this can be frustrating[^4].
 * On the nearby site of an even older city, people lived from around the 3rd century BC[^2].
 * A roof that catches rain for drinking instead of keeping it off is in [[bermuda-white-roof|the white roofs of Bermuda]], and houses dug into the ground to escape the heat are in [[matmata-pit-house|the underground homes of Matmata]]. The village with the most rain is [[mawsynram|Mawsynram]].
+* Another building designed around the yearly rains is [[makoko-floating-school|the floating school]] in Nigeria.
 `,
   tail: 'The walls of Djenné wash away in the rains of a single season. So how do people live in a village where it pours for much of the year?',
   src: [
@@ -68,5 +69,5 @@ A stone building is one that endures. The mosque of Djenné is one that **repeat
     'Instruments for Africa: Why Does the Great Mosque of Djenne Need to be Repaired Every Year?',
     'Smithsonian Magazine (2013): How the City of Mud Stays Standing: Meet the Masons of Djenné, Mali',
   ],
-  stamp: 'fe7329b64b5ac452',
+  stamp: '1eef317e686979b2',
 };

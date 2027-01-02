@@ -69,6 +69,7 @@ You don't look at the clouds through a telescope. You count **the missing teeth 
 * Even the distance varies slightly, 63 light-years in some sources and 64 in others. [*NASA's 2013 material says 63 light-years, and the University of Maryland's 2024 material says 64.]
 * Eliza Kempton, one of the researchers who found the hydrogen sulfide, had already observed this planet in 2008 as a graduate student. The space telescope used then was the size of a suitcase[^3].
 * Two planets in our own solar system are also blue without having seas: Uranus and Neptune. Methane in their air sends back blue light[^2].
+* Some researchers think [[diamond-rain|diamond rain]] falls deep inside Neptune and Uranus.
 `,
   tail: 'Why does the sulfuric acid rain of Venus never reach the ground?',
   src: [
@@ -76,5 +77,5 @@ You don't look at the clouds through a telescope. You count **the missing teeth 
     'Scientific American (2013): This Blue Alien Planet Is Not at All Earth-Like',
     'University of Maryland (2024): Nearby Exoplanet Reeks of Rotten Eggs, and That’s a Good Thing',
   ],
-  stamp: 'd7c19b9b3da49b4a',
+  stamp: 'cb7961c8e5847757',
 };

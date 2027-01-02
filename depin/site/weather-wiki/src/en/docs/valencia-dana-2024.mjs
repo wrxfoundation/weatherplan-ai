@@ -57,6 +57,7 @@ A criminal investigation into why the alert came so late is still under way. At 
 * In 1957, too, the Turia River in Valencia overflowed and about 150 people died. Afterward a new channel was dug for the river[^3].
 * For the most rain in one hour in Korea see [[hourly-rain-record|the one-hour rainfall record]], for a short downpour [[sonagi|sonagi, the sudden shower]], and for why the great stream of wind meanders [[jet-stream|the jet stream]].
 * Korea, too, has known water arriving late, after the rain had stopped. That was the morning of the [[osong-2023|Osong underpass]]. Another city where a dry valley became a river in one night is [[derna-2023|Derna]].
+* The same Valencia has an old court for the times when there is too little water: [[valencia-water-court|the Water Tribunal]].
 `,
   tail: 'How much rain is 184.6 mm in an hour? Korea, too, has had an hour when it came down so hard that it took the breath away.',
   src: [
@@ -68,5 +69,5 @@ A criminal investigation into why the alert came so late is still under way. At 
     'Valencia Plaza (2024): Ages and home towns of the 216 victims (in Spanish)',
     'Valencia Plaza (December 2026): Victims hope 2027 will bring justice and truth (in Spanish)',
   ],
-  stamp: 'bbe6a9055f9f9336',
+  stamp: '0127851d093540ac',
 };

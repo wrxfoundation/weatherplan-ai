@@ -70,6 +70,7 @@ export default {
 * 물이 지나간 뒤에는 길을 씻고 냄새를 막는 약을 뿌리도록 정해 두었다[^2].
 * 도시마다 물을 다루는 법이 다르다. 베네치아는 바다에 [[venice-gate-2100|문을 달았고]], [[seoul-rain-2022|2022년 서울]]에서는 한 시간에 141.5mm가 쏟아져 물이 계단을 타고 땅속으로 내려갔다.
 * 비가 오는 날 지하로 내려가도 되는지는 터널마다 다르다. 물을 막을 문도 사람을 내보낼 사람도 없는 지하차도라면 들어가지 않는 것이 답이다.
+* 미리 지은 물길이 없던 솔트레이크시티는 1983년 [[salt-lake-river-1983|큰길을 강으로]] 썼다.
 `,
   tail: ['한 시간에 얼마나 쏟아지면 도시가 못 버틸까요? 사람이 잰 가장 거센 한 시간의 비를 보면 짐작이 갑니다.', 'hourly-rain-record'],
   src: [['Malay Mail: How KL’s SMART Tunnel switches from highway to flood channel(2026)', 'https://www.malaymail.com/news/malaysia/2026/10/29/a-road-when-its-dry-a-river-when-it-pours-how-kls-smart-tunnel-switches-from-highway-to-flood-channel/240340'], ['Ingenia(영국 왕립공학원): A dual purpose tunnel', 'https://ingenia.org.uk/articles/a-dual-purpose-tunnel/'], ['Malay Mail: The hidden work behind its flood-fighting operation(2026)', 'https://www.malaymail.com/news/malaysia/2026/10/29/inside-kls-smart-tunnel-the-hidden-work-behind-its-flood-fighting-operation/240836']],

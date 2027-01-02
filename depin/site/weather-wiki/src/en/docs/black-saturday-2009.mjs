@@ -66,6 +66,7 @@ Afterward a new category was added to the fire danger ratings for scores above 1
 * For winds that turn dry and hot as they cross mountains and feed fires, see [[foehn|foehn]].
 * Another day has a similar name: [[black-sunday-1935|Black Sunday]] in the United States, when dust covered the sky.
 * How drought and heat connect to the temperature of distant oceans is explained in [[el-nino|El Niño]].
+* Australian bushfires have also given birth to [[fire-tornado|a fire tornado]].
 `,
   tail: 'In villages north of the Alps, a hot wind can suddenly blow in the middle of winter. Snow melts overnight, and people say their heads ache. Where did this wind pick up its heat?',
   src: [
@@ -73,5 +74,5 @@ Afterward a new category was added to the fire danger ratings for scores above 1
     'Bureau of Meteorology, Australia (2025): Remembering Black Saturday',
     '2009 Victorian Bushfires Royal Commission: Final Report Summary',
   ],
-  stamp: '32ca30d593937baf',
+  stamp: 'db73cc5e9a1b9dd4',
 };

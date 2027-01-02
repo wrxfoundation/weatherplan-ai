@@ -63,6 +63,7 @@ One article wonders whether it was a huge windstorm that ran for hundreds of kil
 * Five years earlier in New York it was [[long-island-fog-1776|Washington's army]] that escaped across a river at night, and there the weather helped.
 * In the same war, [[trenton-storm-1776|a winter storm]] played its part too.
 * Thunderclouds can startle people in another way, as you can see in [[st-elmos-fire|St. Elmo's fire]].
+* In 1814, the day after British troops set fire to Washington, [[washington-tornado-1814|a great storm]] struck the city.
 `,
   tail: 'Some eighty years later, in the same Virginia, it was rain that swallowed an entire army.',
   src: [
@@ -70,5 +71,5 @@ One article wonders whether it was a huge windstorm that ran for hundreds of kil
     'Teaching American History: Cornwallis to Clinton',
     'National Museum of the United States Army: Cornwallis attempts to escape Yorktown',
   ],
-  stamp: '59b947167a063d66',
+  stamp: '291ad4503188ea1a',
 };

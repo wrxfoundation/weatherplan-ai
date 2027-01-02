@@ -54,6 +54,7 @@ The irony was in what the scientists said. Most meteorologists thought **both si
 * The ruling set [[cloud-ownership-1958|the Texas ranch case]] of ten years earlier side by side with the New York one, and remarked that the New York judge had given little basis for saying nobody has rights in the clouds[^2].
 * Attempts to stop hail are far older than these planes. In the vineyards of Europe people rang bells and fired cannons.
 * Why air dries out after crossing a mountain is explained in [[foehn|foehn]]. Fulton County sits on just that kind of lee side[^2].
+* Another attempt to soften the weather’s blows ended up in court: [[ice-minus-1987|the bacteria that hold off frost]].
 `,
   tail: 'Why do clouds vanish after they cross a mountain? There are valleys where that happens every day, with no planes at all.',
   src: [
@@ -61,5 +62,5 @@ The irony was in what the scientists said. Most meteorologists thought **both si
     'Court of Common Pleas of Fulton County, Pennsylvania: 44 Pa. D. & C.2d 749 (1968)',
     'Texas Court of Civil Appeals: 320 S.W.2d 211 (1958), the case the ruling compared',
   ],
-  stamp: '49b349cd2fb60d14',
+  stamp: 'b3b58202898220db',
 };

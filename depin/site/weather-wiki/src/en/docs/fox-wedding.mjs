@@ -64,6 +64,7 @@ When this happens, try standing with your back to the sun. With sunlight and rai
 * The linguist Lee Chungmin told Vaux that there is also a word children use, "tiger rain"[^3].
 * People in southwest England also speak of a fox's wedding. It is said to mean the moment late in the afternoon when the sun is low and a wall in front of black clouds shines brightly[^3].
 * If you are curious about strange visitors on rainy days, see [[fish-rain|raining fish]], and if you are curious about the taste of rainy days, see [[rain-and-jeon|rainy-day pancakes]].
+* Weddings and rain also meet in the old belief about [[june-bride-rain|the June bride]].
 `,
   tail: 'A sunshower is soon over. There is a story named after a rain that is just as short. How much did it rain on the day the boy met the girl?',
   src: [
@@ -74,5 +75,5 @@ When this happens, try standing with your back to the sun. With sunlight and rai
     'Astronomy: Rain in sunshine and a rainbow seen in South Africa',
     'The Weather Channel: Weather Words, Sun Showers',
   ],
-  stamp: 'baaeb9b5e64e389a',
+  stamp: 'b463e014b9de8a1e',
 };

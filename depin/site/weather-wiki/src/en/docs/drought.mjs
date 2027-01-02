@@ -61,6 +61,8 @@ In neighboring Sokcho the stream called Ssangcheon is only 11 km (7 miles) long 
 * One analysis says that about 74 percent of the droughts that occur in the world are flash droughts. In Korea, flash droughts rose from 41.2 cases a year in the 1990s to 76 in the 2020s[^4].
 * The number of people who died because of drought between 1970 and 2019 is counted at about 650,000[^8]. [*Not because houses fell, but because there was nothing to eat and nothing to drink.] When a drought goes on for several years, whole villages leave.
 * The [[cheugugi|cheugugi]], the rain gauge of the Joseon dynasty, also came from worrying about drought and flood. You had to measure the rain to get an idea of the harvest.
+* One old way of bringing water to dry land is Iran’s [[persian-qanat|qanat]].
+* For sharing water wisely, [[bali-subak|the subak of Bali]], where temples set the days for watering the fields, is well known.
 `,
   tail: 'There are also places where it is normal for no rain to fall all year.',
   src: [
@@ -74,5 +76,5 @@ In neighboring Sokcho the stream called Ssangcheon is only 11 km (7 miles) long 
     'World Meteorological Organization: Drought',
     'News1 (October 3, 2025): The Gangneung drought that stopped just short of a water cutoff (in Korean)',
   ],
-  stamp: '1791e089916639ed',
+  stamp: '30fa9489760846bf',
 };

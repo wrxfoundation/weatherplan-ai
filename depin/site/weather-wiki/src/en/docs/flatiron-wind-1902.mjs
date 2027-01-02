@@ -55,6 +55,8 @@ One explanation adds that, since there were no other tall buildings around at th
 * The wind also appears in a book of New York tales published in 1904. What was a pleasant breeze elsewhere, it said, was a gale around this building[^4].
 * How to judge the strength of the wind by eye is in [[beaufort-scale|the Beaufort scale]]. If it is hard to walk while holding down your skirt, that is quite a strong wind.
 * How mountains change the character of a wind can be seen in [[foehn|foehn]]. The faster wind high in the sky is the [[jet-stream|jet stream]].
+* The photographer Alfred Stieglitz also pressed the shutter in [[stieglitz-blizzard-1893|a New York blizzard]].
+* A few years earlier, women in New York had formed [[rainy-daisies-1896|a club]] for wearing shorter skirts on rainy days.
 `,
   tail: 'That was the story of how one building changed the wind. But who was the first to sort the strength of the wind into twelve steps?',
   src: [
@@ -65,5 +67,5 @@ One explanation adds that, since there were no other tall buildings around at th
     'Designing Buildings: Wind adjacent to tall buildings',
     '6sqft: Vintage 1901 film captures the infamous 23 Skidoo of the Flatiron',
   ],
-  stamp: '879720ff6689f691',
+  stamp: '5fe51bd404a05e8f',
 };

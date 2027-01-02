@@ -64,6 +64,7 @@ Ski slopes have appeared even in places where snow never falls, such as Dubai[^2
 * Too much snow is awkward for ski areas as well. If a big snow comes on a Friday night, a ski area manager in Vermont said, the customers get stuck on the roads and cannot come[^2].
 * There is also a place where real snow piles up without end. It is the setting of Yasunari Kawabata's [[snow-country|novel Snow Country]].
 * Ski area owners and lovers alike wait for the first snow. On what date did [[first-snow|the first snow in Korean dramas]] fall?
+* Snow inside a glass ball had been made long before: [[snow-globe-1900|the snow globe]].
 `,
   tail: 'A machine can make snow, but it cannot make six-sided crystals. How does the sky shape them, with no two exactly alike?',
   src: [
@@ -72,5 +73,5 @@ Ski slopes have appeared even in places where snow never falls, such as Dubai[^2
     'Fox Weather (interview with the director of the New England Ski Museum): History of snowmaking',
   ],
   quotes: 'original',
-  stamp: '8e1ab96e48706cba',
+  stamp: '2d776a79f3793353',
 };

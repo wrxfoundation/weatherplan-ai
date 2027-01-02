@@ -56,6 +56,7 @@ The other is the number of animals. In thirty years it has more than doubled, to
 * One sack of feed keeps one sheep going for about a week. In the winter of 2024 more than 40,000 households ran out of feed[^3].
 * The United Nations Development Programme wrote that there were cases in which even households with small herds had saved their animals by reducing their number in advance, storing up grass and repairing their pens[^4].
 * The story of snow that shuts people in is in Japan's [[snow-country|Snow Country]], and the story of a winter that brought down an army is in [[napoleon-1812|Napoleon in 1812]]. What happened when a Mongol fleet met the wind at sea is [[kamikaze|the kamikaze]].
+* On the steppe of nearby Kazakhstan, a snow-bearing wind called [[kazakh-buran|the buran]] blows.
 `,
   tail: 'There is a village to the north even colder than Mongolia. The thermometer there pointed to −67.7°C (−89.9°F), and yet the name of the village means "water that doesn’t freeze." Why was it given a name like that?',
   src: [
@@ -64,5 +65,5 @@ The other is the number of animals. In thirty years it has more than doubled, to
     'Yale Environment 360 (2024): The dzud of Mongolia',
     'United Nations Development Programme: Socio-economic impact assessment of the 2023 to 2024 dzud',
   ],
-  stamp: '2eba0a5d39aa572f',
+  stamp: 'f82771568bf77be5',
 };

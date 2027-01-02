@@ -66,6 +66,7 @@ These are the middle values for the path that cuts emissions and the path that e
 * The old city center had 170,000 residents in the early 1950s, and by 2024 the number had fallen below 50,000. More than 22 million tourists come each year[^5].
 * Wind pushing up the sea also happens when a typhoon comes. It was so in the Korean port of Masan in [[typhoon-maemi-2003|Typhoon Maemi]] in 2003, and in [[bhola-1970|the Bhola cyclone]] of 1970 far more people lost their lives.
 * Seoul is also a city that changed the course of its water while trying to tame it. That is the story of [[great-flood-1925|the great flood of 1925]].
+* Kuala Lumpur has [[smart-tunnel|a road that turns into a river]] in heavy rain.
 `,
   tail: 'Korea too has had a night when the wind pushed up the sea and it came over a city. It was the Chuseok harvest holiday of 2003.',
   src: [
@@ -76,5 +77,5 @@ These are the middle values for the path that cuts emissions and the path that e
     'Lionello et al., Scientific Reports (2026): Long-term adaptation pathways for Venice and its lagoon under sea-level rise',
     'Lionello et al., NHESS (2021): Extreme floods of Venice',
   ],
-  stamp: '78375869bd1692d8',
+  stamp: '9ab531b242105e57',
 };

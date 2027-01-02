@@ -78,9 +78,11 @@ When they put the volcano into the calculation, the cold fell into place. They f
 * The family of the young Abraham Lincoln lived through this year on a farm in Kentucky.[^1]
 * It has been suggested that the sunset glow in the harbors painted by Caspar David Friedrich was also left by Tambora.[^3] The link between volcanoes and sunsets was recorded in far more detail at the time of [[krakatoa-1883|Krakatoa in 1883]].
 * Not everything around this time was Tambora's fault. Napoleon's army [[napoleon-1812|froze in Russia]] in 1812, before the eruption.
+* There is also a novel about a world where volcanoes erase the summer. [[fifth-season-volcanic-winter|The Fifth Season]] sets the story beside real eruptions.
+* A widely told story says that this year’s failed harvests gave rise to [[draisine-1817|the running machine]], the ancestor of the bicycle.
 `,
   tail: 'In London, a year before Tambora erupted, the river had already frozen over and people had set up a fair on the ice. It had nothing to do with the volcano. So why was there never another fair after that?',
   src: ['US National Park Service: 1816, The Year Without Summer', 'Fairbanks Museum: Vermont’s snow of June 1816', 'German Historical Museum: The year without a summer', 'Scientific American: 1816, The Year without Summer (book excerpt)', 'UCAR Center for Science Education: Mount Tambora and the Year Without a Summer', 'Mary Shelley: introduction to the 1831 edition of Frankenstein', 'Live Science: Frankenstein’s Moon', 'EurekAlert (IOP Publishing): the causes of the summer of 1816 and the Tambora eruption', 'Climate of the Past, vol. 21: Drought and famine in Korea, 1809 to 1815 (Kim, 2025)', 'National Geographic: 200 years since the Tambora eruption', 'ingenieur.de: a volcanic eruption and the invention of the bicycle (in German)', 'WCAX: the snowstorm of June 1816'],
   quotes: 'original',
-  stamp: '85653128f3f8b8e2',
+  stamp: 'ca8a20fc757f6df5',
 };

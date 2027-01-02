@@ -65,6 +65,7 @@ The number of dead and wounded also differs from source to source. A battlefield
 * In that park two granite monuments to the two generals stand side by side[^1].
 * Sixteen days later the two armies met again at Antietam. It is recorded as the day of war on which the most people were killed and wounded in a single day in the United States[^1].
 * How thunder and lightning can reach far into the distance is told in [[megaflash|The 829 km lightning bolt]], and the strange lights held in the same sky are in [[st-elmos-fire|St. Elmo's fire]] and [[ball-lightning|Ball lightning]].
+* The best known battle turned by wet gunpowder is [[plassey-1757|Plassey]], in India.
 `,
   tail: 'Three months later, in the night sky of the same Virginia, it was not rain that appeared but a red light.',
   src: [
@@ -74,5 +75,5 @@ The number of dead and wounded also differs from source to source. A battlefield
     'Clio: Battle of Chantilly (Ox Hill Battlefield Park)',
     'American Battlefield Trust, battle map and casualty estimates: Chantilly (Ox Hill), September 1, 1862',
   ],
-  stamp: '44fcdde822885a55',
+  stamp: '9514452088bdb228',
 };

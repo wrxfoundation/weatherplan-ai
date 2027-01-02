@@ -55,6 +55,7 @@ Why she woke with no brain damage from a place with only a third of the oxygen h
 * An association of cloud lovers wrote that this resembled what happened to William Rankin in the 1950s. Having bailed out of a fighter jet, he passed through a thundercloud from top to bottom[^4]. [*One person went up, in other words, and the other came down.]
 * That year's championship in Manilla was due to be held as planned the following week[^2].
 * The cloud that pilots must avoid is the cumulonimbus, the last of the [[ten-clouds|ten kinds of clouds]]. Another person who came out of a thunderstorm alive is [[koepcke-1971|Juliane Koepcke]], and the sparks that join cloud and ground are in [[catatumbo|Catatumbo lightning]].
+* A paraglider carried off by the wind also opens the Korean drama [[crash-landing-paraglider|"Crash Landing on You."]]
 `,
   tail: 'Is the wind only an enemy to those who fly? Around 1899, brothers who ran a bicycle shop turned to the weather service to ask where the wind was steadiest.',
   src: [
@@ -64,5 +65,5 @@ Why she woke with no brain damage from a place with only a third of the oxygen h
     'Cloud Appreciation Society: on the paraglider sucked into a cloud',
     'CBS News: Paraglider Cheats Death In Thunderstorm',
   ],
-  stamp: 'c159f72fda84fdf3',
+  stamp: 'd3d17f1e158a5054',
 };

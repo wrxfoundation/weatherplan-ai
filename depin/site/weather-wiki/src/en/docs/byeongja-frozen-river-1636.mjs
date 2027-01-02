@@ -70,6 +70,7 @@ The Han River still freezes in winter today. The sea off Ganghwa, which is joine
 * Another army that used ice as a road is in [[mongol-hungary-1242|Hungary in 1242]].
 * For a side that paid the price of not counting winter in, there is [[napoleon-1812|the retreat of 1812]].
 * There is also a place nearby where the same tides, the other way around, became a date fixed by heaven. It is [[typhoon-kezia-1950|Incheon in 1950]].
+* In [[bakssi-jeon-hail|The Tale of Lady Pak]], an old novel about the same war, rain and hail freeze the hooves of the enemy’s horses to the ground.
 `,
   tail: 'Forty years before that, by the southern sea, a commander picked up a brush every day and wrote about the sky first.',
   src: [
@@ -80,5 +81,5 @@ The Han River still freezes in winter today. The sea off Ganghwa, which is joine
     'Seoul Shinmun, Rereading the Manchu invasion (94): The sun has no light (in Korean)',
     'KoreaScience: The weather of Seoul in late Joseon, from the Diary of the Royal Secretariat (in Korean)',
   ],
-  stamp: 'c17865d90f642d21',
+  stamp: '17b3813dd4d9578d',
 };

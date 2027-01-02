@@ -59,6 +59,7 @@ With an ordinary forest fire, where particles of many sizes are mixed, this is r
 * The Chinchaga fire was more than twice the size of the 2016 Fort McMurray fire that swept into a city, but because it was in a remote place few people know its name[^3].
 * Volcanoes change the color of the sky too. After [[krakatoa-1883|the eruption of Krakatoa]], sunsets were different all over the world.
 * For the time the rain itself turned blood red, see [[kerala-red-rain|the red rain of Kerala]].
+* Wildfire smoke can also turn day into night, as on New England’s [[dark-day-1780|Dark Day]] of 1780.
 `,
   tail: 'The blue sun was the work of smoke. But in 2009 a blue spiral appeared in the dawn sky of Norway and turned round and round. This time it had come up not from a forest but from under the sea.',
   src: [
@@ -67,5 +68,5 @@ With an ordinary forest fire, where particles of many sizes are mixed, this is r
     'The Tyee: Lessons of a Chinchaga Firestorm',
     'New Scientist, The Last Word (reproduced by Tel Aviv University): Blue moon',
   ],
-  stamp: 'f88d0c06ff27cbaf',
+  stamp: '740a38467531dcdc',
 };

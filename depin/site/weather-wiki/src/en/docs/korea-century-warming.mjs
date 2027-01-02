@@ -72,6 +72,7 @@ Part of the rise comes from the growth of the cities. A study that compared the 
 * In 2025 it stayed hot even after Cheoseo, the solar term in late August when the heat is supposed to break. The last third of August averaged 27.8°C (82.0°F), 3.9 degrees Celsius above normal[^3].
 * Temperatures in Korea are rising faster than the global average[^2].
 * There are separate articles on [[yangpyeong-coldest-day|the coldest day]] and [[yangsan-hottest-day|the hottest day]] in South Korea. For what pushes the temperature up, see [[greenhouse-effect|the greenhouse effect]]. For the summer when heat changed the law, see [[heatwave-2018|the heat wave of 2018]].
+* Research suggests that it takes [[boiling-frog-weather|only a few years]] for people to start treating changed weather as normal.
 `,
   tail: 'Someone once worked out, with two bottles, that a gas in the air can change the temperature.',
   src: [
@@ -79,5 +80,5 @@ Part of the rise comes from the growth of the cities. A study that compared the 
     'Korea Meteorological Administration press release (April 28, 2021): How climate change has altered Korea’s four seasons and 24 solar terms (in Korean)',
     'Kyunghyang Shinmun (December 30, 2025): Report on 113 years of climate change (in Korean)',
   ],
-  stamp: 'e9a51ae92f9cf6f9',
+  stamp: '3e2241f6607f90e5',
 };

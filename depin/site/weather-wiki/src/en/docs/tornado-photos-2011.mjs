@@ -56,6 +56,7 @@ The map is useful. If a tornado one day sucks up something poisonous, people wil
 * The way of rating a tornado by the damage it leaves was created by [[fujita|Fujita]].
 * The day a single tornado crossed three states is in [[tri-state-tornado-1925|the Tri-State Tornado]].
 * The root of the story in which wind moves a whole house is in [[oz-tornado|the tornado in Oz]].
+* There is also a tornado in the photo of a happy day: [[tornado-proposal-2017|a proposal made in front of one]].
 `,
   tail: 'Paper is weaker against water than against wind. In Florence in 1966 a million books went under muddy water in a single night. Who rescued them all?',
   src: [
@@ -64,5 +65,5 @@ The map is useful. If a tornado one day sucks up something poisonous, people wil
     'AP, via Claims Journal (December 28, 2011)',
     'EarthSky: study of the April 27, 2011 tornadoes',
   ],
-  stamp: 'a8b52408f344eee9',
+  stamp: 'ad5202c4a604d613',
 };

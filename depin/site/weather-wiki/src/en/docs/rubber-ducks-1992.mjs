@@ -71,6 +71,7 @@ The ducks could travel this far because they do not rot. Many are thought to be 
 * There are plenty of tales of strange things lost at sea in the [[bermuda-triangle|Bermuda Triangle]] too. Most of those are exaggerated.
 * Baby sea turtles also drift around the ocean for years along the currents. How they begin is decided by [[sea-turtle-sand|the temperature of the sand]].
 * When the temperature of the Pacific changes, the currents shift and so does weather around the world. That is the story of [[el-nino|El Niño]].
+* One giant duck had trouble with the weather in [[rubber-duck-taiwan-2013|Taiwan]]. Other cargo that a storm washed onto a beach was [[napoli-2007|the motorcycles of the Napoli]].
 `,
   tail: 'In 1997, in the same Pacific, instruments picked up a loud sound that nobody could identify.',
   src: [
@@ -80,5 +81,5 @@ The ducks could travel this far because they do not rot. Many are thought to be 
     'The Register (2007): Doomed ducks sail oceans for all eternity',
     'Futura: In January 1992, a storm dumped 28,800 bath toys into the Pacific',
   ],
-  stamp: '64a2193e99cd1983',
+  stamp: 'd637aecfec5d3817',
 };

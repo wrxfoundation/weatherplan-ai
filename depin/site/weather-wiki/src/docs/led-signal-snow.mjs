@@ -66,6 +66,7 @@ LED는 전기를 90%까지 덜 쓴다. 쓰지 않는 그 전기가 예전에는 
 * 편리한 물건으로 바꿀 때 사라지는 것은 이름이 붙지 않은 쓸모일 때가 많다. 신호등의 경우에는 그것이 눈을 녹이는 일이었다.
 * 바람의 세기를 눈으로 어림하는 법은 [[beaufort-scale|보퍼트 풍력 계급]]에 있다. 시속 16km면 나뭇잎과 잔가지가 쉬지 않고 흔들리는 정도다.
 * 눈이 드문 곳의 도시는 이런 고민을 하지 않는다. 한국에서 첫눈을 어떻게 정하는지는 [[first-snow|첫눈]]에, 눈이 끝없이 쌓이는 고장의 이야기는 [[snow-country|설국]]에 있다.
+* 어둠과 안개 속의 운전자를 돕는 또 다른 장치는 길에 박힌 [[cats-eye-1934|고양이 눈]]이다.
 `,
   tail: ['신호등에 달라붙는 눈송이는 왜 저마다 모양이 다를까요?', 'snow-crystals'],
   src: [['AP 통신 · NBC 「에너지를 아끼는 신호등, 사고의 원인으로 지목」(2009)', 'https://www.nbcnews.com/id/wbna34436730'], ['미국 연방도로청 「눈 오는 날의 LED 신호등 연구 보고서」 FHWA-HOP-13-010', 'https://ops.fhwa.dot.gov/publications/fhwahop13010/index.htm'], ['거번먼트 테크놀로지 「LED는 전기를 아끼지만 겨울에 약하다」(2009)', 'https://www.govtech.com/public-safety/LEDs-Save-Energy-but-Have-Winter-Weather.html'], ['ABC 뉴스 「신호등의 뜻밖의 겨울 문제」(2010)', 'https://abcnews.go.com/amp/GMA/ConsumerNews/led-traffic-lights-unusual-potentially-deadly-winter-problem/story?id=9506449']],

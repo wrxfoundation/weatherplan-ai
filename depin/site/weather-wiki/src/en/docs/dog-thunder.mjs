@@ -62,6 +62,7 @@ Dreschel says that it is important to prevent it from the start. Turn the time w
 * When he talked about static, Dodman gave as examples [[st-elmos-fire|St. Elmo's fire]], which sailors used to see at the tips of their masts, and cattle with glowing tips to their horns[^5].
 * The dogs that Dodman saw often showed mild fright at around one or two years of age and then suddenly got much worse between five and nine[^5].
 * What about dogs in a place like [[catatumbo|Catatumbo]], where the night sky flashes on more than a hundred nights a year? In the sources we looked through for this article there was no answer.
+* Among people, the one famous for fearing thunder is [[augustus-thunder|Augustus]], the first emperor of Rome.
 `,
   tail: 'When Dodman explained the static electricity that builds up in a dog’s fur, he thought of the blue fire at the tip of a mast. What was that fire, which sailors feared and were glad to see at the same time?',
   src: [
@@ -72,5 +73,5 @@ Dreschel says that it is important to prevent it from the start. Turn the time w
     'Nicholas Dodman (Psychology Today, 2016): Thunderstorm Phobia in Dogs',
     'Scientific Reports (EurekAlert, 2020): Animal behavior: Anxieties and problematic behaviors may be common in pet dogs',
   ],
-  stamp: '8ad077957522c897',
+  stamp: '796037309fb33d90',
 };

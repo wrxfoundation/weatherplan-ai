@@ -74,6 +74,7 @@ The two days are alike, but they ask in different ways. Groundhog Day asks an an
 * Some writers say that the animal that looked at its shadow in Europe was a hedgehog.[^4] This article has badger, following an account by the Library of Congress that draws on folklore research.[^3]
 * Staten Island Chuck once bit a mayor of New York. The Lander Lil statue was stolen in 2001 and found at a dump.[^7]
 * There was also a year when winter really did not leave. It was 1816, [[year-without-summer|the year without a summer]].
+* February also has the old tale of [[valentine-birds|the day the birds choose their mates]].
 `,
   tail: 'Even if you ask a supercomputer instead of a groundhog, it cannot tell you the weather on a day six weeks from now. Is it that our machines are not good enough, or is that just how the sky is?',
   quotes: 'original',
@@ -87,5 +88,5 @@ The two days are alike, but they ask in different ways. Groundhog Day asks an an
     'NOAA (2026): Grading the groundhogs',
     'Encyclopedia of Korean Culture: Gyeongchip (in Korean)',
   ],
-  stamp: '5a119c30d155e7fb',
+  stamp: '0a7c8665fdd657a2',
 };

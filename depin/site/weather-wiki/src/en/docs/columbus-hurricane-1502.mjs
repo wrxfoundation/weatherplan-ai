@@ -55,6 +55,8 @@ Today satellites do this job. Five hundred years ago, the **eyes and mouths** of
 * This was Columbus's fourth and last voyage[^3].
 * There are other seas where a storm gave history a twist. One is the [[kamikaze|kamikaze]], which fell on the ships of the Mongol army, and another is [[tempest-1609|the storm of 1609]], which reached Shakespeare.
 * The story of a man who practically invented the storm warning all over again is in [[fitzroy|FitzRoy]].
+* [[lunar-eclipse|Lunar eclipses]], which come only at full moon, and the reason the Moon turns red have a page of their own.
+* Storms went on taking treasure. A hurricane sank [[treasure-fleet-1715|the fleet of 1715]], and two years later a storm broke up the pirate ship [[whydah-1717|Whydah]].
 `,
   tail: 'These were ships that would have survived if the warning had been heeded. About 350 years later, another man would be laughed at for trying to sound a warning over the sea.',
   src: [
@@ -62,5 +64,5 @@ Today satellites do this job. Five hundred years ago, the **eyes and mouths** of
     'Washington Irving, The Life and Voyages of Christopher Columbus, vol. II (Project Gutenberg)',
     'University of Rhode Island, Hurricanes: Science and Society: The 1502 hurricane',
   ],
-  stamp: '8e2463397544e093',
+  stamp: '77739154783348e4',
 };

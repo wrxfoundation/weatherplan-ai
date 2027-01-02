@@ -57,6 +57,7 @@ The number and depth of the piles were calculated on the assumption that the tem
 * In a survey of eight villages in central Yakutia, 72% of those who answered said that the ground under their homes was sinking[^4].
 * In Yakutsk the season from when the ground begins to thaw until it freezes again grew from 155 days in 1953 to 170 in 2012[^2].
 * There are other reasons for keeping a building off the ground. [[halley-on-skis|The base on skis]] in Antarctica has legs so that it won't be buried in snow. For the limit of cold see [[vostok-1983|Vostok Station]], for an army that collapsed in Russia's cold see [[napoleon-1812|Napoleon in 1812]], and for South Korea's coldest day see [[yangpyeong-coldest-day|−32.6°C in Yangpyeong]].
+* Another building job that had to manage its own heat was [[hoover-dam-cooling|Hoover Dam]], where the concrete was cooled with water.
 `,
   tail: 'For the people of Yakutsk −40°C is said to be a bearable cold. Then how far down has the lowest temperature ever measured by people gone?',
   src: [
@@ -65,5 +66,5 @@ The number and depth of the piles were calculated on the assumption that the tem
     'The Guardian (2016): Slow-motion wrecks, how thawing permafrost is destroying Arctic cities',
     'Reuters (2021): Thawing permafrost destroying Russian homes',
   ],
-  stamp: '713b00b84dcc6c96',
+  stamp: '60bfe035d856f64e',
 };

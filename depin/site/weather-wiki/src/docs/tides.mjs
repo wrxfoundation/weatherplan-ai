@@ -71,6 +71,7 @@ export default {
 * 달이 아예 없었다면 바다는 어땠을까? [[no-moon|달이 없다면]]에서 따져 보았다.
 * 달이 비를 부른다는 말은 밀물만큼 또렷하지 않다. [[moon-rain|달이 바뀌면 비가 온다]]에 있다.
 * 갯벌에 나갈 때는 들어가는 때가 아니라 **물이 돌아서는 때**를 먼저 봐야 한다. 국립해양조사원이 곳마다 시각을 알린다.
+* 물때에 맞추어 배가 드나든 옛 항구로 고려의 [[byeokrando-tide|벽란도]]가 있다.
 `,
   tail: ['달이 정말로 사라지면 바다는 멈출까?', 'no-moon'],
   src: [['미국 해양청, 밀물과 썰물은 왜 생기나', 'https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html'],

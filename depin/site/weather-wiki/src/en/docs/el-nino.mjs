@@ -75,9 +75,11 @@ The link is not a thick one. In 1999 researchers at Daegu University compared th
 * During the El Niño drought of 2010, the lake with the most frequent lightning in the world fell silent. That story is in the article on [[catatumbo|Catatumbo lightning]].
 * In 1982 and 1983 the seabirds of Christmas Island, in the middle of the Pacific, left their chicks and flew out to sea to look for food[^1]. An island named after Christmas was hit by water named after Christmas.
 * A flow that lasts for months, like El Niño, can be anticipated, but the weather on a single day three months from now cannot be predicted. The reason is in the article on [[butterfly-effect|the butterfly effect]].
+* El Niño leaves its mark on animals and rivers, too. [[golden-toad|The golden toad]] of Monteverde, [[galapagos-iguana|the iguanas of the Galápagos]] that shrink and grow again, and [[iguazu-water|Iguazu Falls]], whose flow swings widely, all come up as examples.
+* Disease can follow the rain as well. Two such stories are [[sin-nombre-1993|the virus without a name]] in the United States in 1993 and [[rift-valley-fever-2006|Rift Valley fever]], forecast from the temperature of the sea.
 `,
   tail: 'El Niño can even make flowers bloom in that desert. How dry is it the rest of the time?',
   src: ['NASA: El Niño', 'Nature Scitable: El Niño’s Grip on Climate', 'Geophysical Institute of Peru (Ken Takahashi): advances in the knowledge and forecasting of El Niño and its diversity (in Spanish)', 'NOAA Climate Prediction Center: ENSO Diagnostic Discussion (December 10, 2026)', 'Korea Meteorological Administration: Notes on the three-month outlook (November 23, 2026) (in Korean)', 'Statistical Science (Katz, 2002): Sir Gilbert Walker and a Connection between El Niño and Statistics', 'Journal of the Korean Association of Regional Geographers (1999): Effects of El Niño and La Niña on winter climate and sea temperature in Korea (in Korean)', 'Kyunghyang Shinmun: KMA forecasts one of the strongest El Niños on record (November 6, 2026) (in Korean)', 'El Peruano (Peru): El Niño terrible y la historia (in Spanish)', 'WMO: Record-breaking El Niño set to continue until at least March 2027 (December 3, 2026)'],
   quotes: 'translated',
-  stamp: '81fe58b91dd93589',
+  stamp: 'bfbdf5fd1ca53091',
 };

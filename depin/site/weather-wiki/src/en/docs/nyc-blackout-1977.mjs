@@ -67,6 +67,7 @@ After the blackout the company decided that when a thunderstorm was approaching,
 * [[st-elmos-fire|St. Elmo's fire]], which burns blue on the tips of towers and masts, also appears under clouds charged with lightning.
 * There is also a place where lightning strikes almost every day. At [[catatumbo|Catatumbo]] the same sky flashes night after night.
 * Very long lightning can cross hundreds of kilometers. That is [[megaflash|a megaflash]].
+* New York’s blackouts come with a legend, too: that [[hurricane-babies|many babies were born nine months later]], after the one in 1965.
 `,
   tail: 'It took only a few strokes of lightning to put New York out. Somewhere on Earth there is a lake that is lit up by lightning more than a hundred nights a year.',
   src: [
@@ -75,5 +76,5 @@ After the blackout the company decided that when a thunderstorm was approaching,
     'WeatherWorks (2026): The Night New York City Went Dark',
     'Report for the US Department of Energy (1978): Impact Assessment of the 1977 New York City Blackout',
   ],
-  stamp: '5c3b3ef86215ff59',
+  stamp: '8844669898a47f2c',
 };

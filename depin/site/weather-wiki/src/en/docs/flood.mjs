@@ -59,6 +59,7 @@ Since May 2026, the phones of the people under the rain cloud ring first. If mor
 * There are floods in deserts too. People who rest in a dry valley without knowing that it is a path for water are in danger[^1]. [*Dry ground does not necessarily soak up water well.]
 * In the Joseon dynasty, the work of measuring the rain with a vessel and reporting it to the state went on for a long time. Thanks to those records, Seoul became one of the rare cities where the rain can be counted from 1777 on[^7].
 * Drowning is the cause of 75 percent of deaths in floods[^2].
+* A river can flood without rain. On the Yellow River, ice blocks the channel in what is called [[yellow-river-ice-flood|lingxun]].
 `,
   tail: 'There was a summer when the Han River redrew the map of Seoul.',
   src: [
@@ -71,5 +72,5 @@ Since May 2026, the phones of the people under the rain cloud ring first. If mor
     'Journal of the Korean Geographical Society: Summer rainy season precipitation in Seoul since the mid-Joseon period (2016) (in Korean)',
     'Newsis (May 12, 2026): Emergency text messages for disastrous rain introduced (in Korean)',
   ],
-  stamp: '6f013b4bd6968d1a',
+  stamp: '039602ee76302ac7',
 };

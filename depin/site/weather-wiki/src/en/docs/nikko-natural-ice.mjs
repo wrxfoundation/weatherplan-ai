@@ -64,8 +64,9 @@ On a clear night the ground and the water cool by giving off heat to the sky. Th
 * The water of Nikko soaks into the ground in forested mountains more than 2,000 m (6,600 feet) high and comes down from there. Sake, buckwheat noodles and tofu skin are made with it too, as well as ice[^1].
 * Some people find the snowflakes on their ice a nuisance, and one person spent a lifetime photographing nothing else. That is [[wilson-bentley|Wilson Bentley]].
 * There was also a city where the whole river froze and a market opened on it. See the [[thames-frost-fair|frost fairs on the Thames]].
+* Whether people want [[kakigori-or-icecream|shaved ice or ice cream]] on a hot day is said to depend on the humidity.
 `,
   tail: 'Some people work hard to get a pond to freeze. And in one city, on certain winter mornings, the river froze all by itself. Londoners put up tents on it and roasted meat.',
   src: ['SHUNGATE: One Day, One Layer at a Time. Natural Ice Created by Nikko’s Exquisite Water', 'Hoshino Resorts travel guide: The story of a natural icehouse in Nikko (in Korean)', 'GIGAZINE (July 31, 2013): Shaved ice made with Nikko natural ice (in Japanese)'],
-  stamp: '56f510c0246ccd45',
+  stamp: 'b1b7705cbbf021d4',
 };

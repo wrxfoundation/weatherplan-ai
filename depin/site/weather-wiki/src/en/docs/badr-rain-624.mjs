@@ -66,6 +66,7 @@ So it is possible for the same rain to make a road on one side and a bog on the 
 * There has also been a battle whose day was fixed by waiting for a gap in the weather: [[d-day-forecast|the forecast for Normandy]].
 * People have held that the wind, too, takes sides. Like the [[kamikaze|kamikaze]] that scattered the Mongol ships, wind has been read as heaven's help in many places.
 * The prayer that asked for rain in times of drought is still held today. It is described in [[istisqa-prayer|the prayer for rain]].
+* Another battle decided by water was [[hattin-1187|Hattin]] in 1187.
 `,
   tail: 'If it is a story of rain and mud swallowing an army you want, there is this one too. Was the army of more than 500,000 that set out for Moscow beaten by the cold, or by the heat?',
   src: [
@@ -75,5 +76,5 @@ So it is possible for the same rain to make a road on one side and a bog on the 
     'University of Amsterdam: Ancient Egyptians transported pyramid stones over wet sand',
     'Physics World: Top tips for super sandcastles',
   ],
-  stamp: 'd89986b5fa3f8f0b',
+  stamp: 'abfe391c26379665',
 };

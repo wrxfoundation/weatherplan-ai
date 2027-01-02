@@ -72,6 +72,7 @@ The cause was a warm sea. The Yellow Sea was at 14 to 16°C that November, about
 * Fingernails grow 1.8 to 4.5 mm a month[^15]. If you dye them on August 1, it is 111 days to Seoul's average first snow. By then the color will have moved about 7 to 16 mm toward the fingertip.
 * Articles give different figures for Seoul's snow in November 2024. The 16.5 cm figure runs only to the morning of the 27th[^13], and 28.6 cm is the value that replaced it on the 28th[^11].
 * Why snowflakes come in so many shapes is in [[snow-crystals|snow crystals]]. The farmer who photographed them all his life is [[wilson-bentley|Wilson Bentley]]. The poet who wrote a letter in snow is in [[yun-dongju-snow-map|Yun Dong-ju's "Snowy Map"]].
+* There is also a study of cold days and [[cold-romance-movie|romance films]].
 `,
   tail: 'Perhaps the first snow is exciting because it is rare. In a village where the snow piles up higher than a person every winter, a novel was born.',
   src: [
@@ -91,5 +92,5 @@ The cause was a warm sea. The Yellow Sea was at 14 to 16°C that November, about
     'Encyclopedia of Korean Culture: Dyeing nails with balsam flowers (in Korean)',
     'KorMedi: How fast fingernails and toenails grow (in Korean)',
   ],
-  stamp: 'f679de207882472c',
+  stamp: 'fb99c190336363d4',
 };

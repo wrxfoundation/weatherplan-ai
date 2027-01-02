@@ -43,7 +43,6 @@ export default {
 #bars 신라가 100년마다 남긴 하늘 기록의 평균[^7] | 건
 # 첨성대 이전 | 7
 # 첨성대 이후 | 33
-#end
 
 수만 늘어난 것이 아니다. 앞 시대의 기록은 일식이나 혜성처럼 누구나 고개를 들면 보이는 것이 많았다. 뒤 시대에는 유성과 행성처럼 밤마다 지켜봐야 알 수 있는 것이 늘었다. 647년, 673년, 710년, 768년의 유성은 떨어진 자리까지 적혀 있다. 그 자리들을 이으면 가운데에 첨성대가 놓인다[^7].
 
@@ -59,6 +58,7 @@ export default {
 * 첨성대 몸통은 돌을 27단 쌓아 올렸다. 13단에서 15단에 걸쳐 네모난 창이 나 있고, 꼭대기에는 우물 정(井) 자로 짠 돌이 얹혔다[^6].
 * 하늘을 읽어 힘을 얻은 이야기는 바다 건너에도 있다. [[tempest-1609|템페스트]]의 마법사는 폭풍을 부리고, [[fitzroy|피츠로이]]는 폭풍을 미리 알리려다 욕을 먹었다.
 * 비를 재는 일이 나라의 일이 된 것은 훨씬 뒤다. 조선의 [[cheugugi|측우기]] 이야기로 이어진다.
+* 선덕여왕 때 세웠다고 전하는 [[cheomseongdae|첨성대]]와 [[goguryeo-tomb-stars|고구려 무덤의 별자리]]는 그 시대가 하늘을 본 흔적이다.
 `,
   tail: ['하늘을 재는 그릇을 고을마다 나눠 준 임금이 있었습니다', 'cheugugi'],
   src: [['텐아시아, 「선덕여왕」 연구', 'https://www.tenasia.co.kr/article/2020012148404'], ['텐아시아, 「선덕여왕」과 월천대사', 'https://www.tenasia.co.kr/article/2020012148384'], ['TVmaze, 「선덕여왕」 28회', 'https://www.tvmaze.com/episodes/719496/queen-seon-deok-1x28-bi-dam-is-at-the-stake-to-be-executed-by-fire'], ['TVmaze, 「선덕여왕」 29회', 'https://www.tvmaze.com/episodes/719497/queen-seon-deok-1x29-after-so-long-comes-the-intensifying-ultimate-duel-of-two-women'], ['텐아시아, 일식 장면 평', 'https://www.tenasia.co.kr/article/2020012148284'], ['한국민족문화대백과사전, 경주 첨성대', 'https://encykorea.aks.ac.kr/Article/E0002925'], ['한국천문연구원 김봉규, 신라의 천문관측 기록과 첨성대의 역할', 'https://koreascience.kr/article/CFKO201123861063444.pdf'], ['한국민족문화대백과사전, 인덕력', 'https://encykorea.aks.ac.kr/Article/E0080842'], ['한국천문학회지, 삼국의 역일과 일식 기록 검토', 'https://koreascience.kr/article/JAKO202115153150363.pdf']],

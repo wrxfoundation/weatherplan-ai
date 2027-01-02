@@ -65,6 +65,7 @@ The use of knowing this relationship does not lie in suspecting people. It lies 
 * Korea's great heat is written about in [[summer-1994|the summer of 1994]] and [[yangsan-hottest-day|the hottest day in Yangsan]].
 * Cities are hotter than the countryside because concrete and asphalt go on giving off the heat of the day into the night.
 * The Alps too have a belief that people grow touchy when a hot wind that has crossed the mountains is blowing. It can be seen in [[foehn|the foehn]].
+* One street experiment measured whether drivers [[phoenix-horn-1984|lean on the horn longer]] on hot days.
 `,
   tail: 'People in the Alps blamed the hot wind from over the mountains for headaches and for quarrels. Is that true?',
   src: [
@@ -73,5 +74,5 @@ The use of knowing this relationship does not lie in suspecting people. It lies 
     'CBS Los Angeles: Crime Soars Nearly 6% On Hotter Days',
     'University of Adelaide, School of Economics (2019): Do You Feel the Heat Around the Corner?',
   ],
-  stamp: '1000579010f996cc',
+  stamp: '02abb5440f386c99',
 };

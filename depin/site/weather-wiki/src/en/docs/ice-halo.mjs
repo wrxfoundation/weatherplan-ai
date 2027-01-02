@@ -65,6 +65,7 @@ You can measure the ring with your hand. Stretch out your arm, spread your finge
 * Joseon's records of solar halos are most frequent from March to May, between noon and about two in the afternoon[^7].
 * The Annals of the Joseon Dynasty for the same years contain about 30 percent of the sky records found in the crown prince's diary[^7]. That is how much of the sky would have been lost without a diary kept day by day.
 * Like the [[green-flash|green flash]], halos are best looked for when the sun is low. The six-sided ice that makes them is also the simplest form of a [[snow-crystals|snow crystal]]. What water drops do in the same sky is the [[rainbow|rainbow]].
+* Among the colors seen in clouds, [[iridescent-clouds|iridescence]] comes not from refraction but from light spreading as it bends around tiny particles.
 `,
   tail: 'Many people saw three suns. But those who said they saw green light at the moment of sunset were long told they had imagined it. Had they?',
   src: [
@@ -78,5 +79,5 @@ You can measure the ring with your hand. Stretch out your arm, spread your finge
     'University of Alaska Fairbanks Geophysical Institute: Rings Around the Moon',
     'Live Science: Why does the moon sometimes have a halo?',
   ],
-  stamp: '051a39d61aff7d20',
+  stamp: '09d01f6b205b7ef6',
 };

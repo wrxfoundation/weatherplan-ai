@@ -59,6 +59,7 @@ There are things the two agree on as well. In **a land short of rain, the circle
 * Australia has a similar pattern of bare patches[^4].
 * Not every strange pattern in a field is the work of nature. Some are made in secret by people at night. The [[sailing-stones|stones of Death Valley]] that move by themselves gave up their answer only after cameras were set up.
 * As a mystery that can be seen only after rain, it is like [[star-jelly|star jelly on the grass]].
+* Another round pattern on the land is [[crop-circles|the crop circle]]. Whirlwinds were among the first explanations.
 `,
   tail: 'Holes do not open only in grassland. In the summer of 2014, one more than 50 meters deep appeared in the frozen ground of Siberia, with blasted-out soil piled around it.',
   src: [
@@ -67,5 +68,5 @@ There are things the two agree on as well. In **a land short of rain, the circle
     'National Geographic: Africa’s Weird Fairy Circles are Termite-Built Water Traps',
     'The Weather Network: New theory demystifies Namibia’s strange fairy circles',
   ],
-  stamp: 'bd38fd40a350c0b6',
+  stamp: '0fe52822ba7001fc',
 };

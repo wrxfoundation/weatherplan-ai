@@ -74,6 +74,7 @@ export default {
 * 폭풍에 맞은 한 위성은 며칠 만에 발전 능력의 5%를 잃었다. 보통이라면 다섯 해에 걸쳐 닳을 몫이다[^3].
 * 전쟁의 하늘에 날씨가 끼어든 이야기로는 [[kamikaze|몽골 함대를 막은 바람]]과 [[d-day-forecast|노르망디의 예보]]가 이름났다. 이번에는 날씨가 1억 5천만 km 밖에서 왔다.
 * 우주 신호로 오해받은 부엌의 전파 이야기는 [[peryton-microwave-2015|점심시간에만 오는 신호]]에 있다.
+* 태양 폭풍은 땅의 전기도, 하늘의 위성도 흔든다. 1989년에는 [[quebec-blackout-1989|퀘벡의 전기]]가 끊겼고, 2022년에는 [[satellite-drag-2022|위성 38대]]가 떨어졌다.
 `,
   tail: ['그날 밤 영국 하늘을 밝힌 빛, 오로라는 어떻게 켜질까?', 'aurora'],
   src: [['스페이스닷컴, 태양 폭발이 바다의 기뢰를 터뜨렸다 (2018)', 'https://www.space.com/42402-solar-flares-triggered-navy-mines-vietnam-war.html'], ['사이언티픽 아메리칸, 베트남 전쟁의 기뢰와 태양 폭풍 (2018)', 'https://www.scientificamerican.com/article/a-solar-storm-detonated-u-s-navy-mines-during-the-vietnam-war/'], ['아틀라스 옵스큐라, 태양이 터뜨린 기뢰 (2018)', 'https://www.atlasobscura.com/articles/solar-storm-sets-off-mines'], ['미국 대기연구대학연합(UCAR), 베트남 전쟁의 수수께끼', 'https://news.ucar.edu/132638/1972-solar-storm-triggered-vietnam-war-mystery'], ['미국 항공우주국(NASA), 우주 방사선에서 우주인을 지키는 법', 'https://svs.gsfc.nasa.gov/13275']],

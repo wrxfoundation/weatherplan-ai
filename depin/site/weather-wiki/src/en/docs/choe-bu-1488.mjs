@@ -58,6 +58,7 @@ What he had learned from the sea was put to use in a drought. Later, when there 
 * The story of a Dutch ship that was driven onto Jeju from the other direction in the same seas is in [[hamel-1653|the story of Hamel]].
 * Another sea where the wind changed history is that of [[kamikaze|the kamikaze]].
 * Hundreds of years later the sea routes of Jeju and the south coast were still weak against the wind. [[typhoon-sarah-1959|Typhoon Sarah]] shows it.
+* There are other records of voyages at the mercy of the wind. The Japanese monk [[ennin-silla-wind-847|Ennin]] crossed the seas of Silla, and the skate seller [[mun-sundeuk|Mun Sundeuk]] drifted as far as the Philippines.
 `,
   tail: 'Into the sea where Choe Bu drifted away, a Dutch ship came drifting one hundred and sixty-five years later. This time Jeju was the strange land.',
   src: [
@@ -69,5 +70,5 @@ What he had learned from the sea was put to use in a drought. Later, when there 
     'Academy of Korean Studies, Digital Humanities: The drifting of Choe Bu and his party (in Korean)',
   ],
   quotes: 'translated',
-  stamp: 'd021b79f5d53ab14',
+  stamp: '98c7f2b5260a6eb4',
 };

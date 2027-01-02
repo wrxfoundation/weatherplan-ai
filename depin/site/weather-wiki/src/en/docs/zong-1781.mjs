@@ -59,6 +59,7 @@ The rainy season in the Caribbean is mostly summer and fall, and showers are com
 * If there had been a proper log, it would have shown the days when it rained and how much water was left. Why it disappeared has never been explained[^1].
 * In the same seas a storm once did just the opposite. In 1835 a storm [[enterprise-1835|pushed a ship carrying slaves to Bermuda]], and seventy-two people gained their freedom.
 * The sailors' habit of writing down wind and waves every day later gave rise to a common language like the [[beaufort-scale|Beaufort scale]]. Much of the rain and wind of the old seas is left only in writing, like [[tempest-1609|the storm in The Tempest]].
+* Taking a life at sea in order to survive came before the courts again in the case of [[mignonette-1884|the Mignonette]].
 `,
   tail: 'Fifty years later a storm took a ship to an island of freedom. There were seventy-eight people on board.',
   src: [
@@ -66,5 +67,5 @@ The rainy season in the Caribbean is mostly summer and fall, and showers are com
     'International Review of Social History (Cambridge): A Chain of Murder in the Slave Trade',
     'New Histories, University of Sheffield: Aboard the Zong',
   ],
-  stamp: '677d8580131e8a4c',
+  stamp: '43c1bb7ad8749440',
 };

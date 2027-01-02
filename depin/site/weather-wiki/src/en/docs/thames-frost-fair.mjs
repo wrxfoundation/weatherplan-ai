@@ -77,9 +77,10 @@ It is also a mistake to think of the age of the fairs as cold all the way throug
 * The fair was a pleasure for the public but a disaster for the port. Ships could not come in or go out.[^5]
 * The Thames froze in the winter of 1963 as well, though at Windsor, upstream, and not in London. People played football on it.[^3]
 * The year after the last fair, [[year-without-summer|the volcano Tambora]] erupted. So the cold that froze the river for the fair had nothing to do with Tambora. In the winter a little over a year before, [[napoleon-1812|Napoleon's army]] had collapsed in Russia.
+* At Niagara, too, winter brought people out onto [[niagara-ice-bridge-1912|the ice bridge]], until the accident of 1912.
 `,
   tail: 'In the winters of a London whose river no longer froze, another guest remained. It was the fog that had turned back the Prince Regent in 1813. Some 140 years later, that fog swallowed the city for five days.',
   src: ['William Andrews: Famous Frosts and Frost Fairs in Great Britain (1887)', 'Climate Lab Book: Frost fairs and the Little Ice Age', 'Astronomy & Geophysics (Lockwood et al., 2017): Frost fairs, sunspots and the Little Ice Age', 'EurekAlert (Royal Astronomical Society): frost fairs and the Little Ice Age', 'Royal Museums Greenwich: The Fair on the Thames, February 4, 1814', 'Historic UK: The Thames Frost Fairs', 'Regency History: The Frost Fair of 1814'],
   quotes: 'original',
-  stamp: '7b6d9af3f8183b09',
+  stamp: '4f873a4302f87814',
 };

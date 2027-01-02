@@ -64,6 +64,7 @@ Spring went on being dangerous here. On May 13, 1996, several tornadoes formed o
 * Among the records the World Meteorological Organization settled on the same day is the cyclone that struck Bangladesh in 1970. That story is in [[bhola-1970|the Bhola cyclone]].
 * The tornado that took the most lives in the United States was the [[tri-state-tornado-1925|Tri-State Tornado of 1925]], which killed 695[^2].
 * The person who devised a way to rate tornadoes by wrecked houses was [[fujita|Fujita]]. Where houses differ in strength, that ruler wavers too.
+* Another tornado that struck farming villages in Asia was [[yancheng-tornado-2016|Yancheng in 2016]], in China.
 `,
   tail: 'One night in November 1970, on the coast of the same country, water rose like a wall. There was a warning, but it did not reach the people. That night even changed the fate of the nation. What happened?',
   src: [
@@ -74,5 +75,5 @@ Spring went on being dangerous here. On May 13, 1996, several tornadoes formed o
     'Al Jazeera (April 28, 2014): The deadliest tornado remembered',
   ],
   quotes: 'original',
-  stamp: '00aae94ae13489ff',
+  stamp: '22afa803759e4118',
 };

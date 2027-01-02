@@ -60,6 +60,7 @@ When the ultraviolet light in sunshine reaches the skin, the body makes more dar
 * There was also a city with so little sunlight that day was as dark as night. London's days under smoke and fog are in [[great-smog-1952|the Great Smog of London]].
 * A record from the land of the fiercest sun is in [[death-valley-1913|Death Valley]], and the story of a year when summer did not come is in [[year-without-summer|the year without a summer]].
 * A summer of exceptional heat in Korea was [[summer-1994|the summer of 1994]].
+* Some swimmers cover even the face. [[facekini-qingdao|The facekini]] of Qingdao is a swim mask, though the Sun was not why it was first made.
 `,
   tail: 'This was the story of people who flocked to the beach in search of the sun. But there was a year when the summer sun went missing altogether. What covered the sun in 1816?',
   src: [
@@ -68,5 +69,5 @@ When the ultraviolet light in sunshine reaches the skin, the body makes more dar
     'U.S. National Library of Medicine, PMC: Paper on the history of attitudes toward the sun',
     'The Skin Cancer Foundation: Why Do We Still Tan?',
   ],
-  stamp: '735d072dac4353bc',
+  stamp: '4698083523d720b8',
 };

@@ -75,6 +75,7 @@ People went on mistaking strange things in the sky. [[fata-morgana|Mirages]] bec
 * The flight time varies a little from source to source. Franklin said that it came down a little after six, and another book says that it flew for about 45 minutes[^1][^2].
 * Franklin wrote that this spectacle might one day "pave the way" to discoveries in the study of nature[^1]. [*Balloons did indeed come to be used for observing the weather.]
 * It is easy to laugh at the people of Gonesse. But when something falls from the sky, fear still tends to come first. It was the same in Indian villages where [[kerala-red-rain|red rain]] fell.
+* Another balloon that left Paris came down in [[paris-balloon-norway-1870|Norway]].
 `,
   tail: 'What fell on Gonesse was a ball made of cloth. In 2001 a rain as red as blood fell on India, and some even said it came from outer space. What was in the water?',
   src: [
@@ -84,5 +85,5 @@ People went on mistaking strange things in the sky. [[fata-morgana|Mirages]] bec
     'Atlas Obscura: Double Sunsets and Peasants with Pitchforks',
   ],
   quotes: 'translated',
-  stamp: '87a65b2530b392f5',
+  stamp: 'ee7a69ad56f69a1e',
 };

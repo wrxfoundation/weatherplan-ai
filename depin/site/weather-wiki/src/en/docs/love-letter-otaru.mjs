@@ -63,6 +63,7 @@ The heavy snow on Korea's Ulleungdo and in its Yeongdong region comes from the s
 * There is also snow research that was born in Hokkaido. The person who first grew [[snow-crystals|snow crystals]] in a laboratory worked on this island.
 * To Koreans snow is a promise for the day of [[first-snow|the first snow]], and to the people of Otaru it is a job to be done every morning.
 * A novel with the cold of the same Hokkaido in it is [[hyoten-asahikawa-cold|Freezing Point]].
+* Whether cold days make us want romance films [[cold-romance-movie|has been tested]].
 `,
   tail: 'The sea that made Otaru’s snow also piled it up on the far side of a tunnel. Is that region really one of the snowiest places in the world?',
   src: [
@@ -75,5 +76,5 @@ The heavy snow on Korea's Ulleungdo and in its Yeongdong region comes from the s
     'CNN Japan (2025): Security guards posted at Funamizaka, Otaru (in Japanese)',
     'Japan Meteorological Agency, Sapporo: Three patterns of heavy snow in Hokkaido (in Japanese)',
   ],
-  stamp: '8e2e073c322e9172',
+  stamp: 'e8f5cf266c43e7b0',
 };

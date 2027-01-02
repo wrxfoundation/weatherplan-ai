@@ -61,6 +61,7 @@ One rheumatologist wrote of believing the patients who say their joints can tell
 * There is an object that reads air pressure in place of a knee. It is called a [[barometer|barometer]], and this one really does move before it rains.
 * The custom of asking animals about the weather lives on in [[groundhog-day|Groundhog Day]]. There too it is easy to remember only the years it was right.
 * Pain is not the only thing rain brings on. There are also [[rain-and-jeon|savory pancakes]], which Koreans crave on rainy days.
+* Donald Redelmeier, the doctor who studied [[rainy-interview-2009|medical school interviews on rainy days]], has long looked into weather and human judgment.
 `,
   tail: 'There is a glass tube that tells of rain more honestly than a knee. It was made by accident, by people who were having trouble pumping up water.',
   src: [
@@ -70,5 +71,5 @@ One rheumatologist wrote of believing the patients who say their joints can tell
     'STAT (2017): The belief about joints and weather that will not go away',
     'Harvard Health Blog (2019): Does weather affect arthritis pain?',
   ],
-  stamp: '18d8e8ee10dc0722',
+  stamp: '0a6a7e31dbcda250',
 };

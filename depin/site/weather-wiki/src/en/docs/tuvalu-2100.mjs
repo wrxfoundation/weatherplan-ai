@@ -65,6 +65,7 @@ The bars show the days on which places now flooded for fewer than five days a ye
 * The sea is roughest in driving people out when it comes with a storm. So it was on the night of [[bhola-1970|Bhola in 1970]]. The pattern that shakes the sea level and the rain of the Pacific is [[el-nino|El Niño]].
 * Some cities hold out with gates against the sea. The story goes on in [[venice-gate-2100|the gates of Venice]].
 * There is also a sea that is shrinking instead. It is [[caspian-2100|the Caspian]], which is not connected to the ocean.
+* In the Maldives, which shares the same worry, ministers put on air tanks and held [[maldives-underwater-cabinet|a meeting under the sea]].
 `,
   tail: 'An island has nowhere to go, but a city built gates. How long will those gates hold?',
   src: [
@@ -75,5 +76,5 @@ The bars show the days on which places now flooded for fewer than five days a ye
     'NASA (2024): NASA analysis shows irreversible sea level rise for Pacific islands',
     'SBS News: First Tuvaluans arrive in Australia under the Falepili treaty',
   ],
-  stamp: '655f0eb0e06ed64f',
+  stamp: 'd41cdff064d3982c',
 };

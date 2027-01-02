@@ -65,6 +65,7 @@ The explanation offered by people who know Morse code well is a matter of spacin
 * The other 90% of the plane is probably still in the ice, and may come out little by little[^2].
 * In Greenland fighter planes abandoned in 1942 lay buried. When they were found again, they were under 76 m (250 feet) of ice[^2].
 * The first person to notice the strong wind above the clouds was a Japanese meteorologist, and that story is in [[jet-stream|The jet stream]]. How stories grow around lost ships and planes can be seen in [[bermuda-triangle|The Bermuda Triangle]], and a day when a weather forecast decided many lives in [[d-day-forecast|The D-Day weather forecast]].
+* A glacier also gave back, after many years, [[dumoulin-2017|the Dumoulins]] of Switzerland.
 `,
   tail: 'The wind that held Stardust back did not even have a proper name then. But there was someone who had measured it twenty years earlier. Why did nobody know?',
   src: [
@@ -74,5 +75,5 @@ The explanation offered by people who know Morse code well is a matter of spacin
     'UK Ministry of Civil Aviation accident report, page 3: weather and conclusions',
     'PBS NOVA: STENDEC Theories',
   ],
-  stamp: 'e86e34d783dffcca',
+  stamp: '2fb9168c649bcf4f',
 };

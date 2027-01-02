@@ -61,6 +61,7 @@ The Samguk sagi, a 12th-century history of Korea's early kingdoms, even mentions
 * For how far the heat has gone in Korea, see [[yangsan-hottest-day|the hottest day]] and [[summer-1994|the summer of 1994]].
 * Cloth is not the only thing that damp weather calls for. There are savory pancakes too, in [[rain-and-jeon|rainy-day pancakes]].
 * India has a coffee that is deliberately left out in the wet wind: [[monsoon-malabar|monsooned coffee]].
+* Another summer cloth born in a hot country is [[seersucker|seersucker]].
 `,
   tail: 'Damp days call for more than cloth. Why does rain make Koreans want savory pancakes?',
   src: [
@@ -69,5 +70,5 @@ The Samguk sagi, a 12th-century history of Korea's early kingdoms, even mentions
     'Encyclopedia of Korean Culture: Hansan fine ramie weaving (in Korean)',
     'UNESCO: Weaving of Mosi (fine ramie) in the Hansan region',
   ],
-  stamp: '27976514f8222f55',
+  stamp: '576009055e8a7326',
 };

@@ -64,6 +64,7 @@ export default {
 * 요즘은 얼지 않는 강도 추운 시대에는 얼었다. 런던 템스강 위에 장이 섰던 [[thames-frost-fair|서리 장터]]가 그렇다.
 * 얼음 위의 돌이 저절로 움직인 데스밸리의 [[sailing-stones|떠다니는 돌]]도 얇은 얼음판과 바람이 풀어낸 수수께끼다. 이쪽은 사람이 직접 보고 확인했다.
 * 추위의 끝은 어디까지일까. 남극 [[vostok-1983|보스토크 기지]]에 답이 있다.
+* 같은 호수에는 갑자기 이는 [[galilee-storm|돌풍]] 이야기도 있다.
 `,
   tail: ['사막 바닥의 무거운 돌이 혼자 길을 냈습니다. 오랫동안 아무도 까닭을 몰랐는데, 범인은 아침에만 있다 사라지는 얇은 얼음이었어요. 어떻게 잡았을까요?', 'sailing-stones'],
   src: [['World English Bible: Matthew 14', 'https://ebible.org/engwebp/MAT14.htm'], ['EurekAlert / Florida State University (2006): Jesus walked on ice, says study', 'https://www.eurekalert.org/news-releases/638287'], ['Journal of Geophysical Research (2007): Lake Kinneret case', 'https://tzin.bgu.ac.il/~ashkena/Papers/JGR_112_C12024_2007.pdf'], ['Live Science (2006): Jesus Could Have Walked on Ice, Scientist Says', 'https://www.livescience.com/4023-jesus-walked-ice-scientist.html']],

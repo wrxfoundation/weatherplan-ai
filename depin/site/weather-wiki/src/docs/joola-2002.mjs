@@ -73,6 +73,7 @@ export default {
 * 숨진 사람 수는 유족 단체가 2,000명 넘게로 본다[^2].
 * 아프리카에서 바람을 만나 사라진 여객선은 또 있다. 1909년 [[waratah-1909|와라타호]]는 흔적도 남기지 않았다.
 * 이 스콜 줄기가 대서양으로 나가면 드물게 허리케인의 씨앗이 된다. [[harmattan-meningitis|하르마탄]]이 부는 겨울과 달리 여름의 사헬은 [[monsoon|몬순]]의 땅이다.
+* 우리나라에서도 짐과 사람을 너무 많이 실은 배가 가라앉았다. [[namyoung-1970|1970년 남영호]]와 [[seohae-ferry-1993|1993년 서해훼리호]]다.
 `,
   tail: ['1909년에는 더 큰 배가 아프리카 바닷가에서 사라졌습니다. 211명이 탄 와라타호는 어디로 갔을까요?', 'waratah-1909'],
   src: [['세네갈 기술조사위원회: 줄라호 침몰 원인 보고서(2002년 11월, 프랑스 해양사고조사국이 실음)', 'https://www.bea-mer.developpement-durable.gouv.fr/IMG/pdf/RET_JOOLA_2002_Site.pdf'], ['Africanews(AFP): Senegal ferry disaster town remembers, 20 years after(2022)', 'https://www.africanews.com/2022/09/26/senegal-ferry-disaster-town-remembers-20-years-after-1900-drowned/'], ['New Zealand Herald: Deadlier than the Titanic', 'https://nzherald.co.nz/world/deadlier-than-the-titanic-a-ferry-set-out-with-about-1900-aboard-only-64-survived/DNBU7TNH4WONLOAD2DXN3RBWCM']],

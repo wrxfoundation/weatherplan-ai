@@ -56,6 +56,7 @@ When the two eruptions were put into a model, the average temperature of the Nor
 * **238** volcanic eruptions have been found in the ice of the last 2,500 years. Nearly all of the unusually cold summers of the Northern Hemisphere matched up with a volcano[^1].
 * The cold period that began at this time is called the "Late Antique Little Ice Age." One view is that in Europe it lasted until about 660[^2].
 * Volcanoes changing sunsets and the color of the sky is in [[krakatoa-1883|Krakatau]], and another cold that was left in tree rings is in [[stradivari-cold|Stradivari and the cold trees]].
+* Norse myth tells of [[fimbulwinter|Fimbulwinter]], winter after winter with no summer between. Among the hard winters in written records is the one that sent [[bosporus-ice-763|mountains of ice into the Bosporus in 763]].
 `,
   tail: 'Thirteen hundred years later a volcano erases a summer once more. This time some young people shut up in a villa in the rain made a monster.',
   src: [
@@ -64,5 +65,5 @@ When the two eruptions were put into a model, the average temperature of the Nor
     'University of Oslo (2016): The volcanic eruptions of 536 and 540 and the crisis of Late Antiquity',
     'Live Science (2018): Volcanic glass from 536 in Alpine ice',
   ],
-  stamp: 'cd0a553bdfe40766',
+  stamp: '4684524faed133af',
 };

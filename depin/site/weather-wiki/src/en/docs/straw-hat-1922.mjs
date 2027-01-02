@@ -59,6 +59,7 @@ Pittsburgh's extra half month is worth noticing. The rule had finally accepted t
 * There are many customs that judge a season by a single date. In England there is a saying that reads the summer from [[st-swithin|July 15]], and [[groundhog-day|Groundhog Day]] asks a groundhog when spring will come.
 * In Korea, people made red bean porridge on the shortest day of the year. It is [[dongji-patjuk|dongji patjuk]].
 * People also decide when the first snow is. Not every snowfall counts. The standard for the [[first-snow|first snow]] is at the weather station.
+* Another thing not to be worn past its season in America was [[white-after-labor-day|white]]. The best known of summer hats is [[panama-hat|the Panama hat]] of Ecuador.
 `,
   tail: 'People decided the day to take off a hat. Who decides the day when spring comes? One American town asks an animal every February 2.',
   src: [
@@ -68,5 +69,5 @@ Pittsburgh's extra half month is worth noticing. The rule had finally accepted t
     'The Saturday Evening Post (2024): The Straw Hat Riots Come to a Head',
   ],
   quotes: 'original',
-  stamp: 'c458b9c8931a6e29',
+  stamp: '3aeca7587132078b',
 };

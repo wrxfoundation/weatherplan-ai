@@ -55,6 +55,7 @@ So on moon-watching days people watch the weather forecast as well. On March 18,
 * The Korean lunar calendar is set by calculation. Clouds do not change the date of Lunar New Year. The same goes for [[dongji-patjuk|the winter solstice]], which is set by the movement of the sun.
 * If you would like to know the names of clouds at sunset, see [[ten-clouds|the ten kinds of clouds]]. Low clouds near the horizon are a moon watcher's biggest worry.
 * There is also a day when people trusted an animal to look at the sky and set the season. It is [[groundhog-day|Groundhog Day]], when a cloudy sky means spring is coming. There, clouds are good news.
+* The dark part of a crescent moon glows faintly because of [[earthshine-albedo|earthshine]].
 `,
   tail: 'There is a day when clouds are good news. It is the day when an animal comes out of the ground and looks for its own shadow.',
   src: [
@@ -62,5 +63,5 @@ So on moon-watching days people watch the weather forecast as well. On March 18,
     'The Philadelphia Inquirer (May 16, 2018): Muslims look to new moon for start of Ramadan, but few saw it this year',
     'Gulf News (March 18, 2026): Will today’s weather impact Shawwal crescent moon sighting?',
   ],
-  stamp: '62f9e0a884e55484',
+  stamp: 'c0aba7e7b721bed7',
 };

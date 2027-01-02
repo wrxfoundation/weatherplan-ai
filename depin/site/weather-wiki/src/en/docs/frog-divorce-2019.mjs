@@ -59,6 +59,7 @@ That does not mean that the ceremony did nothing. In flooded neighborhoods, peop
 * Koreans had the same wish for rain. Joseon Korea prayed for rain and at the same time decided to measure it, and the vessel was the [[cheugugi|cheugugi]].
 * How much rain one country's monsoon can pour down is in [[mawsynram|Mawsynram]]. The Indian summer when red water fell from the sky is in the [[kerala-red-rain|red rain of Kerala]].
 * India's rain also sways with the temperature of a faraway ocean. In years when the Pacific is hot, the monsoon tends to weaken, and that story goes on in [[el-nino|El Niño]].
+* Researchers have found that [[divorce-season|divorce has its seasons]], and a study in India looked at [[rain-insurance-marriage|marriages that share out the risk of rain]].
 `,
   tail: 'The people of Bhopal separated the frogs because there was too much rain. How do people live in a village that gets 11 meters (36 feet) of rain a year?',
   src: [
@@ -67,5 +68,5 @@ That does not mean that the ceremony did nothing. In flooded neighborhoods, peop
     'ETV Bharat: Incessant rains force people to divorce frog couple (September 12, 2019)',
     'Deccan Herald: Frogs who were married for rain, divorced to stop it (September 2019)',
   ],
-  stamp: '75df28cdf47e38a7',
+  stamp: 'abfb8c8a3ca142c8',
 };

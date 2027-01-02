@@ -55,6 +55,7 @@ The idea that it strikes without warning is only half right too. If a lot of new
 * The story of the dogs that rescued people buried in snow is in [[st-bernard-brandy|the brandy barrel of the Saint Bernard]].
 * It is the shape of snowflakes, in the end, that makes the weak layer too. [[snow-crystals|Snow crystals]] and [[wilson-bentley|the person who photographed snowflakes]] go well with this article.
 * The warm wind that comes down the mountains, the [[foehn|foehn]], melts the snow on the ground quickly.
+* In one case, an avalanche struck trains that had been waiting six days in the snow: [[wellington-1910|Wellington, 1910]].
 `,
   tail: 'The snow didn’t give way to sound. Then what about cold? There is a saying that it can be too cold to snow. So where did the snow of Antarctica come from?',
   src: [
@@ -62,5 +63,5 @@ The idea that it strikes without warning is only half right too. If a lot of new
     'PowderGuide: Avalanche triggered by sound?',
     'Deseret News: Avalanche dangers, myths and realities, with the Utah Avalanche Center (2008)',
   ],
-  stamp: 'fc261302fdb996bd',
+  stamp: '00c40f94a3e14d50',
 };

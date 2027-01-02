@@ -61,6 +61,7 @@ There was also a device that combined the two. A person turned blades inside a b
 * Punkahs still hang in old churches and barracks in Kochi and Agra, India[^3].
 * Tatties are still used. More people are turning to them again as a way to cool a room without electricity[^6].
 * For an attempt to cool the air with ice, see [[garfield-cooler-1881|the machine that cooled a president's sickroom]]. For a village in India that counts its rain, see [[mawsynram|Mawsynram]], and for a strange rain brought by the monsoon, see [[kerala-red-rain|Kerala's red rain]].
+* The idea of drying sweat with moving air has led to [[fan-jacket|a jacket with fans]].
 `,
   tail: 'Some homes set out to hold the temperature of a room with walls and windows instead of human arms. In 1991 four families in Germany moved into them.',
   src: [
@@ -71,5 +72,5 @@ There was also a device that combined the two. A person turned blades inside a b
     'University of the Witwatersrand seminar paper: Reconfiguring Atmospheres, citing Johnson’s medical book',
     'PreventionWeb: India, the aromatic roots for cooling relief',
   ],
-  stamp: '098261785c16c8bf',
+  stamp: 'd6de619339e76ef2',
 };

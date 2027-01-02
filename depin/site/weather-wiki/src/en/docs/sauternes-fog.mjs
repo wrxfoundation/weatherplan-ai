@@ -65,9 +65,10 @@ The soil of the region plays a part too. Many places drain poorly, so the ground
 * In 1949 a bottle from one well-known Sauternes estate sold for the same price as the best red wines of Bordeaux. By 1971, when sweet wine had gone out of fashion, it fetched one-tenth the price of those reds[^1].
 * The story of fog on low land by the sea that changed even people's hearts is in [[mujin-fog|The fog of Mujin]], and the time when fog mixed with factory smoke covered a city is in [[great-smog-1952|The Great Smog of London]].
 * Cold water makes fog on a bigger scale as well. The fog of [[atacama|the Atacama Desert]] comes from the sea.
+* Another sweet wine that waits on the weather is [[ice-wine|ice wine]], made from frozen grapes.
 `,
   tail: 'The growers of Sauternes wait for fog. In a city in one Korean story, the fog surrounds people like an enemy army that has marched in overnight. What city is it?',
   src: ['Decanter (Clive Coates): Dicing with the Devil', 'IVES, International Viticulture and Enology Society: The Sauternes appellation', 'Wine Spectator: Could a Train Line Endanger the Sweet Wines of Sauternes?', 'Decanter (2012): A Sauternes estate decides not to release its 2012 vintage'],
   quotes: 'original',
-  stamp: 'da50ba8711f3e2e7',
+  stamp: 'cfdd0beb271a38ea',
 };

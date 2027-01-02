@@ -83,9 +83,10 @@ The government paid farmers to change their methods. There was money for plowing
 * There was a joke that birds were flying backward to keep the sand out of their eyes.[^9]
 * In 1925, just ten years before Black Sunday, [[tri-state-tornado-1925|a single tornado crossed three states]] in the American Midwest, and Korea went through [[great-flood-1925|the great flood of 1925]]. The [[death-valley-1913|highest temperature]] recorded in the United States is older still, from 1913.
 * Dust storms do not blow only on Earth. Whether the wind on Mars is strong enough to throw a person is worked out in [[martian-storm|the dust storm in The Martian]].
+* In the middle of this drought, a man turned up who promised to bring rain by [[tex-thornton-1935|blowing up the clouds]].
 `,
   tail: 'When the ground dries out completely, how hot can the air get? In a desert of the same country, a number that an observer read from a thermometer and wrote down has stood as the world record for more than a hundred years.',
   src: ['NWS Norman: The Black Sunday Dust Storm of April 14, 1935', 'Oklahoma Mesonet: Black Sunday Remembered', 'PBS American Experience: The Drought', 'WETA Boundary Stones: Hugh Bennett and the Perfect Storm', 'Oklahoma Historical Society: Dust Bowl', 'PBS American Experience: Hugh Hammond Bennett', '5280 Magazine: The Man Who Saved the Nation (2020)', 'HISTORY: Dust storm sweeps from Great Plains across Eastern states', 'National Drought Mitigation Center: The Dust Bowl'],
   quotes: 'original',
-  stamp: '55f8854d854311a7',
+  stamp: '60729fd073245ce1',
 };

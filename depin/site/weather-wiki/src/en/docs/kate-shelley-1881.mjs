@@ -59,6 +59,7 @@ Her nephew Jack Shelley and the head of the Boone County historical society say 
 * Around 1900 a new railroad bridge 818 m (2,685 feet) long and 56 m (185 feet) high was built over the Des Moines River, and people called it the Kate Shelley bridge. For the new bridge built beside it in 2009, that became the official name[^1][^3].
 * Stories of people who knew of danger by its sound on a night of rising water are not rare. That heavy rain first eats away the supports of a bridge was also true in [[great-flood-1925|the great flood of 1925]] and in [[rusa-gangneung-870mm|Typhoon Rusa in 2002]].
 * The light that Kate relied on was [[megaflash|lightning]]. When it spreads far, lightning can reach for hundreds of kilometers.
+* In Scotland, people stranded by a swollen stream were once picked up by the train known as [[hogwarts-express-rescue-2017|the Hogwarts Express]].
 `,
   tail: 'There were also people who tied a rope to their bodies to save others in a storm. It is the story of a rescue crew who got their medal only after a hundred years.',
   src: [
@@ -67,5 +68,5 @@ Her nephew Jack Shelley and the head of the Boone County historical society say 
     'Amusing Planet (2023): How Kate Shelley Saved a Train',
   ],
   quotes: 'original',
-  stamp: '1cf0a7418436e5d3',
+  stamp: 'e26ebdc6051d29f8',
 };

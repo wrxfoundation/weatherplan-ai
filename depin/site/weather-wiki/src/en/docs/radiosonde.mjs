@@ -55,6 +55,8 @@ It can drift more than 300 km (190 miles) from where it was launched[^5]. In Sou
 * The twice-daily launch times are 00 and 12 hours in Universal Time. In Korea that is 9 in the morning and 9 at night.
 * Pohang's data also goes into a worldwide network that follows climate change over the long term. The station was chosen for it on June 28, 2004[^6].
 * The United States has measured the sky with radiosondes since the late 1930s[^5]. For the struggles of an age that had to guess tomorrow from readings on the ground alone, see [[fitzroy|Robert FitzRoy]]. For the forecast that settled one day of a war, see [[d-day-forecast|the D-Day forecast]].
+* One man tied weather balloons to a chair and [[lawnchair-larry-1982|went up into the sky]].
+* Temperatures high in the sky are also measured without a balloon, from [[gps-radio-occultation|the bending of navigation satellite signals]].
 `,
   tail: 'High in the sky the balloon runs into a ferocious wind. Who were the first people to feel the road that wind takes?',
   src: [
@@ -67,5 +69,5 @@ It can drift more than 300 km (190 miles) from where it was launched[^5]. In Sou
     'Korea Meteorological Administration: Upper-air observation (in Korean)',
     'NOAA JetStream: Radiosondes',
   ],
-  stamp: '1dc0f97ec4dba9f4',
+  stamp: '396946dc4b5974d2',
 };

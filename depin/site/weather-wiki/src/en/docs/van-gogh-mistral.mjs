@@ -54,6 +54,7 @@ The wind is dry and cold. Because it sweeps the clouds away, the days when it bl
 * At Istres, near Arles, gusts pass 100 km/h (62 mph) on about ten days a year on average[^1].
 * It is interesting to compare it with [[foehn|the foehn]], a wind that turns hot and dry as it crosses mountains. Judging the strength of wind by eye is in [[beaufort-scale|the Beaufort scale]].
 * Another animal that had a strange time with the wind is [[tornado-plucked-chicken|the plucked chicken]].
+* Among the Japanese prints Van Gogh loved was [[hiroshige-atake-1857|Hiroshige’s sudden shower]].
 `,
   tail: 'The wind left a grasshopper in a painting. What does the cold leave behind? Some say it was the most expensive violin in the world.',
   src: [
@@ -63,5 +64,5 @@ The wind is dry and cold. Because it sweeps the clouds away, the days when it bl
     'The Art Newspaper (2021): How a grasshopper got stuck in Van Gogh’s painting on a summer’s day in Provence',
     'Smithsonian Magazine (2021): How Did This Grasshopper End Up Trapped in a Vincent van Gogh Painting?',
   ],
-  stamp: '1c2a8efcc0341341',
+  stamp: '0b2b6a65baf630d5',
 };

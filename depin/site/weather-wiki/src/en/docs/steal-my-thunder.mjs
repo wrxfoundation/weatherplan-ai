@@ -65,6 +65,7 @@ The book also has a strange label. Its title includes the words "Not written by 
 * A church where people said they saw lightning floating in the shape of a ball is in [[ball-lightning|Ball lightning]].
 * Korean also has many weather expressions for human feelings. A disaster that comes out of nowhere is a bolt of lightning from a dry sky.
 * Another weather expression was born not in the theater but in slang. [[cloud-nine|Cloud nine]], which means happiness, began as a word for being drunk.
+* One theater still sounds its old thunder machine: [[drottningholm-thunder|the court theater at Drottningholm]] in Sweden.
 `,
   tail: 'One of Shakespeare’s plays opens with a storm. Did that storm come from a real hurricane that wrecked a ship?',
   src: [
@@ -72,5 +73,5 @@ The book also has a strange label. Its title includes the words "Not written by 
     'World Wide Words: Steal one’s thunder',
     'Encyclopædia Britannica, Ninth Edition (1877): John Dennis',
   ],
-  stamp: 'ec81510f2f37fa4f',
+  stamp: 'a203d414d308bd39',
 };

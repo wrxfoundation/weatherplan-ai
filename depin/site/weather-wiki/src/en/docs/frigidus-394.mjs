@@ -62,6 +62,7 @@ Whether the wind **ended the battle** is another matter. There was the commander
 * On the roof of a university building in Ajdovščina there is an instrument that measures the speed of the wind up to four times a second[^3].
 * The bora comes pouring down cold. The [[foehn|foehn]], which turns hot and dry after crossing a mountain, is its sibling and its opposite.
 * Another story of a wind from heaven protecting a country is [[kamikaze|the kamikaze]], the divine wind.
+* [[trieste-bora|The bora]], the wind spoken of in this battle, still blows hard in Trieste today.
 `,
   tail: 'The bora crosses the mountains and pours down cold. Yet there is a wind that crosses mountains in just the same way and turns hot enough to melt snow.',
   src: [
@@ -70,5 +71,5 @@ Whether the wind **ended the battle** is another matter. There was the commander
     'University of Nova Gorica: Strong Bora winds in the Vipava valley',
     'Gastro Obscura: The Secret Ingredient in a Slovenian Valley’s Food and Wine Is Wind',
   ],
-  stamp: 'e34e388b3c94f735',
+  stamp: '81d1caa3cb0a0aa9',
 };

@@ -67,6 +67,7 @@ The Korea Meteorological Administration worked these out from temperatures at si
 * For the kinds of air that come and go over Korea each season, see [[air-mass|Air masses]].
 * There was a year when a single volcano wiped out the summer. That is [[year-without-summer|The year without a summer]].
 * Korea's hottest day is in the article on [[yangsan-hottest-day|Yangsan]], and its coldest in the one on [[yangpyeong-coldest-day|Yangpyeong]].
+* In Japan, people change their wardrobe all at once on a set day, a custom called [[koromogae|koromogae]].
 `,
   tail: 'Has there ever been a year when summer did not come at all?',
   src: [
@@ -77,5 +78,5 @@ The Korea Meteorological Administration worked these out from temperatures at si
     'FOX Weather (2023): When is the warmest time of the year?',
     'Financial News (2021): Summer 20 days longer, winter 22 days shorter (in Korean)',
   ],
-  stamp: 'a444077da9984223',
+  stamp: '22eb17e9b669b3bc',
 };

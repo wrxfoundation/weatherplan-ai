@@ -58,6 +58,7 @@ In midsummer in a city with no wind, light-colored, loose clothes are still a go
 * In July 1917, crossing a plain in a parching wind, Lawrence of Arabia had his lips crack. He wrote that his companions pulled their head cloths up over their noses and drew the front down over their foreheads like a visor, looking out through only a narrow slit[^4].
 * The cloth was woven from the hair of camels, sheep and goats[^4]. The clothing of the desert, then, was heavy wool.
 * The record for the hottest air on Earth is in [[death-valley-1913|56.7°C in Death Valley]], and South Korea's hottest day is in [[yangsan-hottest-day|42.5°C in Yangsan]]. The phantoms of the desert are shown by the [[fata-morgana|Fata Morgana]]. The story of a country that changed its dress code for the heat is [[cool-biz-2005|the country that took off its ties]].
+* Against the same Sun, British soldiers wore [[spine-pad|a strip of cloth]] down the spine.
 `,
   tail: 'Clothes could get a person through the heat of the desert. Then when was the hottest day a thermometer ever got through?',
   src: [
@@ -66,5 +67,5 @@ In midsummer in a city with no wind, light-colored, loose clothes are still a go
     'Telegrafi (2026): If the best clothes for the heat are white, why do Bedouins dress in black?',
     'PBS: Lawrence of Arabia: Desert Survival, Clothing',
   ],
-  stamp: '62b9ed09f42ed94a',
+  stamp: '2fc09fa86d80bee1',
 };

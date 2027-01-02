@@ -67,6 +67,7 @@ export default {
 * 장마 구름이 산에 걸리면 비는 걷잡을 수 없이 불어난다. [[mawsynram|마우신람]]이 그런 곳이다.
 * 비를 피해 머문 자리에서 이야기가 태어난 것은 일본 영화도 마찬가지다. [[rashomon-rain|라쇼몽의 비]]를 보라.
 * 오스트레일리아 북쪽에서는 하늘의 무지개를 뱀으로 본다. [[rainbow-serpent|무지개 뱀]]이다.
+* 불교의 나라 부탄에는 물이 거룩해진다는 [[bhutan-blessed-rain|복된 비의 날]]이 있다.
 `,
   tail: ['부서진 문 아래로 세 사람이 비를 피해 모여듭니다. 비가 그치기를 기다리며 한 사건을 이야기하는데, 말이 모두 달라요. 그 세찬 비는 어떻게 만들었을까요?', 'rashomon-rain'],
   src: [['Access to Insight: Udana 2.1 Muccalinda Sutta', 'https://www.accesstoinsight.org/tipitaka/kn/ud/ud.2.01.than.html'], ['LACMA: Buddha Shakyamuni Sheltered by the Serpent King Muchalinda', 'https://collections.lacma.org/object/82762'], ['United Nations: Vesak Day', 'https://www.un.org/en/observances/vesak-day'], ['Journal of the Siam Society 98 (2010): Naga-Buddha Images of the Dvaravati Period', 'https://thesiamsociety.org/knowledge-hub/uploads/research/108/663ce9ad36e57.pdf'], ['인도 정부 공보국(PIB): 몬순 평년 날짜 새로 정함(2020)', 'https://pib.gov.in/PressReleasePage.aspx?PRID=1614696'], ['Wisdom Library: The Great Chronicle of Buddhas (Mingun Sayadaw)', 'https://www.wisdomlib.org/buddhism/book/the-great-chronicle-of-buddhas/d/doc364468.html']],

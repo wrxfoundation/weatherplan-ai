@@ -55,6 +55,7 @@ A gas would tend to scatter the moment it left the water. On the other hand, eve
 * There is a photo that goes around as evidence of the Naga. It shows thirty American servicemen holding up a fish more than 7 m (23 feet) long, and it seems to be an oarfish, which lives in the deep sea[^6].
 * Stories of fire from water resemble the [[will-o-wisp|will-o'-the-wisp]]. But that is a faint blue fire, and it doesn't shoot into the air.
 * If it is floating balls of fire you are after, there is also [[ball-lightning|ball lightning]]. That appears on days of thunder and lightning.
+* In the same region of Isan, people fire [[toad-king-rockets|rockets that call the rain]] as the wet season begins.
 `,
   tail: 'The fire rising from the river had a clue in the form of a bullet. This time it is a sound. On a clear day there was the boom of cannon from the sea, and there was no cannon anywhere.',
   src: [
@@ -65,5 +66,5 @@ A gas would tend to scatter the moment it left the water. On the other hand, eve
     'South China Morning Post: Great balls of fire',
     'Science Times (December 13, 2023): Naga Fireballs Explained',
   ],
-  stamp: 'ed3ee32fd55a8f01',
+  stamp: 'dcbcc86cbcd3cca4',
 };

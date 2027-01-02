@@ -56,6 +56,7 @@ The Niagara River is the only large outlet for the water of Lake Erie. More than
 * Some residents grumbled that the ice boom made spring come later[^5].
 * In the 19th century people from both countries enjoyed themselves together on the ice below the falls. London also had winter festivals on a river. That is the story of the [[thames-frost-fair|Thames frost fairs]]. The power of wind to move ice and stone can be seen in the [[sailing-stones|sailing stones]] too.
 * Here old things came out of a riverbed that was suddenly bare. For the opposite, when water fell upon villages, see [[great-flood-1925|the great flood of 1925]] in Korea.
+* In 1912 three people died on [[niagara-ice-bridge-1912|the ice bridge]] that used to form below the falls.
 `,
   tail: 'Some people were startled when the sound of a river vanished. Others built a town on top of the ice. It is the story of a river that an elephant is rumored to have walked across.',
   src: [
@@ -65,5 +66,5 @@ The Niagara River is the only large outlet for the water of Lake Erie. More than
     'Niagara Now: on ice in the falls and the river',
     'Network in Canadian History and Environment (NiCHE): on ice at Niagara',
   ],
-  stamp: '180f1506ed41928a',
+  stamp: '0f85b7d8a0c6384b',
 };

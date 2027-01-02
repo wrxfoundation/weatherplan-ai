@@ -61,6 +61,7 @@ Korea has a tree of the same family. The sap of the **gorosoe**, a Korean maple,
 * Toward the end of the season the sap turns cloudy and its sugar falls below 1 percent[^2].
 * For people waiting for spring in Quebec, too, the weather is always fickle. [[groundhog-day|Groundhog Day]], a guess at when winter will end, is a custom of the same continent.
 * Vermont, famous for maple syrup, was also the home of [[wilson-bentley|Wilson Bentley]], the farmer who photographed snow crystals.
+* Bengal also has a sugar made from sap that is gathered only in the cold months: [[nolen-gur|nolen gur]].
 `,
   tail: 'Every winter a farmer in Vermont held his breath in a shed and took photographs. What he was trying to capture disappeared within minutes. What was it?',
   src: [
@@ -70,5 +71,5 @@ Korea has a tree of the same family. The sap of the **gorosoe**, a Korean maple,
     'Cornell University: Maple weekends could be two months earlier by 2080',
     'Kyunghyang Shinmun (January 30, 2025): Gorosoe sap, a mainstay of the farming off-season, brings in 13.2 billion won a year (in Korean)',
   ],
-  stamp: '5d3ecbb26e0ea5e0',
+  stamp: 'a01ece4990548e25',
 };

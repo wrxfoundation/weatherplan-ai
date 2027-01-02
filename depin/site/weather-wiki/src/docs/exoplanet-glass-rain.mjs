@@ -72,6 +72,7 @@ export default {
 * 거리도 63광년과 64광년으로 자료마다 조금 다르다. [*미국 항공우주국의 2013년 자료는 63광년, 메릴랜드대의 2024년 자료는 64광년으로 적었다.]
 * 황화 수소를 찾은 연구자 엘리자 켐프턴은 2008년 대학원생 때도 이 행성을 봤다. 그때 쓴 우주망원경은 여행 가방만 했다[^3].
 * 푸르지만 바다가 없는 행성은 태양계에도 둘 있다. 천왕성과 해왕성이다. 공기 속 메탄이 푸른빛을 되쏜다[^2].
+* 해왕성과 천왕성의 깊은 속에서는 [[diamond-rain|다이아몬드 비]]가 내린다고 보는 연구자들이 있다.
 `,
   tail: ['금성의 황산 비는 왜 땅에 닿지 않을까?', 'venus-acid-rain'],
   src: [['미국 항공우주국(NASA), 허블이 찾은 진짜 푸른 행성 (2013)', 'https://www.nasa.gov/news-release/nasa-hubble-finds-a-true-blue-planet/'], ['사이언티픽 아메리칸, 지구를 전혀 닮지 않은 푸른 행성 (2013)', 'https://www.scientificamerican.com/article/this-blue-alien-planet-is-not-at-all-earth-like/'], ['메릴랜드대학교, 썩은 달걀 냄새가 나는 외계 행성 (2024)', 'https://cmns.umd.edu/news-events/news/nearby-exoplanet-reeks-rotten-eggs-and-thats-good-thing']],

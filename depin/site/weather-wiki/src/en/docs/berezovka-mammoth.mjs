@@ -62,6 +62,7 @@ The mammoth was set up at the zoological museum in St. Petersburg, restored down
 * When the animal died differs greatly by source. The Alaska article says 10,000 years ago, but it is an old article and hard to take as it stands[^1].
 * It is not only mammoths that frozen ground has been holding on to. Today there are also [[siberian-craters|craters where gas has burst out]].
 * A world that freezes suddenly is often shown in movies. Why that is hard to do is worked out in the article on [[day-after-tomorrow|The Day After Tomorrow]].
+* In the ice age, when mammoths lived, the sea stood far lower than it does today. [[yellow-sea-land|The Yellow Sea was dry land]] then.
 `,
   tail: 'Sometimes traces left in the cold have to be read backward. In 1959, in the Ural Mountains, a tent torn from the inside and the prints of bare feet were found. People did not suspect the snow. That may have been the mistake.',
   src: [
@@ -69,5 +70,5 @@ The mammoth was set up at the zoological museum in St. Petersburg, restored down
     'Excerpts from Otto Herz’s field diary, Scientific American Supplement (January 21, 1905)',
     'Cambridge University Press: Mammoths and the Environment, excerpt',
   ],
-  stamp: '0b9612b16798ccc9',
+  stamp: '6b03fa1691f8a7bf',
 };

@@ -59,6 +59,7 @@ Goethe thanked him for having unlocked the secrets of the sky[^5]. The two never
 * He traveled between London and the Lake District in the north, painting clouds[^2].
 * Today clouds are divided into ten types. You can see how Howard's names survived in [[ten-clouds|the ten cloud types]].
 * The work of putting numbers on the wind was [[beaufort-scale|the Beaufort scale]], and the man who put the word "forecast" into wide use was [[fitzroy|FitzRoy]].
+* Weather also runs through [[brownings-1846|the letters of the Brownings]], who waited for the east wind to stop.
 `,
   tail: 'Around the same time, on a hill north of London, a painter was painting nothing but clouds. He had brought his sick wife and their children to stay there.',
   src: [
@@ -69,5 +70,5 @@ Goethe thanked him for having unlocked the secrets of the sky[^5]. The two never
     'The Irish Times: How Goethe lifted a cloud of gloom over lunch',
   ],
   quotes: 'original',
-  stamp: '8bc27d62815ea2dd',
+  stamp: '7c2596b38fb71f98',
 };

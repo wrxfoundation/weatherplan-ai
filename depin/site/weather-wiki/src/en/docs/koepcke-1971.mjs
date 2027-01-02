@@ -59,6 +59,7 @@ Inside a thunderstorm there is wind that shoots upward. That it is strong enough
 * Search planes flew overhead but did not see the girl under the trees. After a few days that sound stopped too[^2].
 * She took over the forest research station that her mother and father had founded and looked after it[^1].
 * Other stories about the nature of lightning are [[catatumbo|Catatumbo lightning]] and [[ball-lightning|ball lightning]], and a single flash that runs for hundreds of kilometers is in [[megaflash|megaflash]].
+* The next year, a plane came down in the snow of [[andes-1972|the Andes]], and its survivors held out for 72 days.
 `,
   tail: 'The wind in a thunderstorm does not only bring people down. It can also lift them higher than Everest.',
   src: [
@@ -66,5 +67,5 @@ Inside a thunderstorm there is wind that shoots upward. That it is strong enough
     'Vice: interview with Juliane Koepcke, The Woman Who Fell to Earth',
     'ExplorersWeb: Her Plane Disintegrated in Mid-Air, and That Was the Easy Part: How This Teen Survived An Impossible Ordeal',
   ],
-  stamp: 'a3688a7e849ffd05',
+  stamp: '380605435949904e',
 };

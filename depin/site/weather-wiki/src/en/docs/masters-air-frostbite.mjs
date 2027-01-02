@@ -56,6 +56,7 @@ Thick clothes alone were no good. Someone wearing enough to sit still at −40°
 * Leaving your face unwashed to keep the oil on the skin was also used as a way to prevent frostbite[^4].
 * The fog that brought the war to a standstill on the ground is in [[bastogne-fog-1944|the fog of Bastogne]], and the forecast that changed a date is in [[d-day-forecast|the D-Day weather forecast]].
 * Another enemy that bombers met in the high sky, a strong wind, is in [[jet-stream|the jet stream]].
+* In [[pacific-gloucester-rain|"The Pacific,"]] a series about the same war, the enemy is not the cold but rain that will not stop.
 `,
   tail: 'There was a river in the sky that pushed bombers backward.',
   src: [
@@ -66,5 +67,5 @@ Thick clothes alone were no good. Someone wearing enough to sit still at −40°
     'US Defense Technical Information Center: Frostbite in bomber crews',
     'Warfare History Network: The 100th Bomb Group',
   ],
-  stamp: '9e7d4c82a8cbc629',
+  stamp: '0b19f54a293eb2e9',
 };

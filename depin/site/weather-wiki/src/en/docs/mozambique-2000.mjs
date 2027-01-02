@@ -61,6 +61,7 @@ Hanlon said that what was more surprising than the rescue of 45,000 people was t
 * There were farmers who would not get on the helicopter because they could not leave their animals. Eight in ten people in Mozambique lived off the land[^2].
 * Libya sent soldiers on three planes, and with them diving gear and even heavy weapons[^4].
 * Cyclone is the name used in the Indian Ocean and the South Pacific, and it is the same thing as a typhoon or a hurricane. Unlike [[bhola-1970|the Bhola cyclone of 1970]], which did greater damage by pushing up seawater, the lead role in this flood was played by rivers. There are stories of rivers that swallowed cities in [[great-flood-1925|the Han River in 1925]] and in [[katrina-2005|New Orleans in 2005]].
+* In Bosnia in 2014, [[bosnia-flood-mines-2014|a flood moved]] land mines left behind by war.
 `,
   tail: 'What swallowed the people of Mozambique was river water. Thirty years earlier, in the Bay of Bengal, the sea covered islands in a single night. Why did the warning never get through?',
   src: [
@@ -72,5 +73,5 @@ Hanlon said that what was more surprising than the rescue of 45,000 people was t
     'BBC (January 12, 2026), via MyJoyOnline: ‘Miracle baby’ born in a tree dies aged 25',
     'Club of Mozambique (January 12, 2026): Rosita, born on a tree during the 2000 floods, passes away',
   ],
-  stamp: '5cad3c1cb7ca314c',
+  stamp: 'bd7855d74ebb20c3',
 };

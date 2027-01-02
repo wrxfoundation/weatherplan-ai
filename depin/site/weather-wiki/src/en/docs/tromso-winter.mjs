@@ -62,6 +62,7 @@ Still, the story leaves something behind. Some questions settle half of the answ
 * The [[aurora|aurora]] appears in the winter sky of Tromsø. It is a light you can see because it is the season without sun.
 * The longest night of the year in Korea is the winter solstice. Cooking and eating [[dongji-patjuk|red bean porridge]] that day must also be a way of getting through the dark together.
 * A novel that portrays winter in a snowbound village is [[snow-country|the story of the snow country]]. The winter there is far to the south of Tromsø, yet the snow is deeper.
+* Winter and the heart also meet in a popular phrase, [[cuffing-season|cuffing season]].
 `,
   tail: 'A green curtain hangs in the sky from which the sun has disappeared. That light in fact set out from a place 150 million km (93 million miles) away.',
   src: [
@@ -69,5 +70,5 @@ Still, the story leaves something behind. Some questions settle half of the answ
     'International Journal of Wellbeing: Winter is coming: Wintertime mindset and wellbeing in Norway (2020)',
     'Stanford University: on the Norwegian winter mindset (2020)',
   ],
-  stamp: '866064cb6b4ebb94',
+  stamp: 'a07e804d20e2448c',
 };

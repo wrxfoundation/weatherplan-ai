@@ -64,9 +64,10 @@ Today refrigerated rooms take care of the first few months, imitating the season
 * The rule book gives temperatures, humidity and numbers of days, but it does not say when to open the windows. It says only to decide by comparing the humidity inside and out[^2].
 * By moving hams through a series of rooms that imitate the seasons, a similar ham can be made all year round in any country. It cannot use the name Parma, though[^3].
 * Food dried in the wind does not always wait for a wind from the mountains. How to judge the force of the wind by eye is in [[beaufort-scale|The Beaufort scale]].
+* Italy also has [[gragnano-wind-street|a town that laid out its street to dry pasta]].
 `,
   tail: 'Why does a wind that has crossed mountains turn dry and warm? People in the Alps saw snow melt in a single day when this wind blew.',
   src: ['Italian Ministry of Agriculture and Google Arts & Culture: Prosciutto di Parma', 'EU register of geographical indications: Production rules and historical material for Prosciutto di Parma (in Italian)', 'America’s Test Kitchen: Why is Prosciutto Made in Parma?', 'CNN (carried by KESQ, November 17, 2024): Parma ham is one of Italy’s tastiest exports. Now it’s in big trouble', 'CSQA (on an article in Corriere della Sera): Parma Ham DOP, a question of microclimate'],
   quotes: 'original',
-  stamp: '341fad81ae64fbea',
+  stamp: '8e142218c50855c1',
 };

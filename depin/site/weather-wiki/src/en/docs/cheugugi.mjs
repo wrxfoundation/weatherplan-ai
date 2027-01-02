@@ -68,6 +68,7 @@ How accurate was it? By one calculation, a vessel 14 cm wide catches rain with a
 * In Europe, Benedetto Castelli of Italy is known for measuring rain in a vessel in 1639, about 200 years after the cheugugi[^3].
 * Rain on the 10th day of the 5th lunar month was called "King Taejong's rain". Taejong died during a drought, and the story goes that he asked heaven for rain. Under King Yeongjo the annals still note with pleasure that it rained on that day[^3].
 * Long records also tell us how unusual a given rain is. They are the yardstick for [[hourly-rain-record|Korea's one-hour rainfall record]] and for [[great-flood-1925|the great flood of 1925]].
+* Alongside the rain gauge, King Sejong’s reign also produced [[angbu-ilgu|the Angbuilgu]], a sundial that shows both the hour and the season by its shadow.
 `,
   tail: 'So there was a vessel for measuring rain. How do you measure the weight of air, which nobody can see? Someone filled a long glass tube with mercury.',
   src: [
@@ -77,5 +78,5 @@ How accurate was it? By one calculation, a vessel 14 cm wide catches rain with a
     'Seoul Metropolitan Government news: National Meteorological Museum (in Korean)',
     'Research paper (2012): Study of the Seoul cheugugi rainfall data (in Korean)',
   ],
-  stamp: '2c8a2762c86c67a6',
+  stamp: '776bd4b13dca5879',
 };

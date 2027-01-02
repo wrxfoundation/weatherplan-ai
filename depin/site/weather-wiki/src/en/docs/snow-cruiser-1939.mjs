@@ -67,6 +67,7 @@ That was the last time. In Antarctica, snow piles up and presses the ice below i
 * For another tale of machines and armies that underestimated the cold, there is [[napoleon-1812|Russia in 1812]].
 * You can see how cold the interior of Antarctica gets at [[vostok-1983|Vostok]].
 * How slippery snow is depends on the shape of its grains and the temperature. Their shapes are in [[snow-crystals|snow crystals]].
+* It was a smaller machine that really ran on snow. Quebec’s [[snowmobile-1937|snowmobile]] had been patented two years before.
 `,
   tail: 'Vehicles are not all that the ice has swallowed. In the Arctic Ocean in 1931, the ice took a ship, gave it back a few days later, and took it again. The empty ship drifted for thirty-eight years after that.',
   src: [
@@ -75,5 +76,5 @@ That was the last time. In Antarctica, snow piles up and presses the ice below i
     'Rare Historical Photos: The Antarctic Snow Cruiser',
     'HuffPost: Admiral Byrd’s Antarctic Snow Cruiser',
   ],
-  stamp: 'eb8356ad03c0284a',
+  stamp: '51c7f8e4d057b8b8',
 };

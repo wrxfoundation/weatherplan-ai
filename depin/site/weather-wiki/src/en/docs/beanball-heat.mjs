@@ -58,6 +58,7 @@ This study looked at records and didn't measure pitchers' minds directly. Whethe
 * There are many stories of heat getting onto the playing field in other sports too. In [[yangsan-hottest-day|Yangsan, South Korea]], on the day the temperature record changed, it was hard even to stand outside.
 * People also argued for a long time over the record for the hottest place. [[el-azizia-1922|The 58°C of Libya]] was struck from the books after 90 years.
 * If you ask Koreans to name a summer when they couldn't sleep for the heat, [[summer-1994|1994]] is always among them.
+* In the heat, a referee once [[sikazwe-2022|ended a match early, twice]].
 `,
   tail: 'What separated 27% from 22% was the temperature. Then how hot was the hottest day people have lived through? The answer is written down at a ranch in the American desert.',
   src: [
@@ -65,5 +66,5 @@ This study looked at records and didn't measure pitchers' minds directly. Whethe
     'Association for Psychological Science: Pitchers Bean More Batters in the Heat of the Summer (2011)',
     'The Duke Chronicle: Heated ball games (2011)',
   ],
-  stamp: '9112c97181d1ab45',
+  stamp: '1714e6a753ad0e38',
 };

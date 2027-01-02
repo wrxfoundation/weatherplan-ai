@@ -60,6 +60,7 @@ Still, not everyone finds such a probability easy to read. How differently peopl
 * In Atlanta in 2014 schools were not closed ahead of time despite a snow warning, and about a million drivers came out onto icing roads all at once. The reason the governor gave was that he had not wanted to be accused of crying wolf[^3].
 * One country made a map that announces danger in four colors. It is [[vigilance-map-2001|France's warning map]].
 * The boy in Aesop's fable lied, but forecasters do not. [*They have a right to feel hard done by.]
+* Why people hesitate even after a warning was also the question raised by [[joplin-2011|the second siren in Joplin]].
 `,
   tail: 'People trusted advice more when it came with a probability. But what on earth is "a 30% chance of rain" 30% of?',
   src: [
@@ -67,5 +68,5 @@ Still, not everyone finds such a probability easy to read. How differently peopl
     'The Christian Science Monitor: Tornado watchers are missing more storms, giving shorter notice, and saving more lives (2017)',
     'Journal article: The Cry Wolf Effect and Weather-Related Decision Making (Risk Analysis, 2015)',
   ],
-  stamp: 'c3e234e5024a1026',
+  stamp: '05f3cb28cfddffe8',
 };

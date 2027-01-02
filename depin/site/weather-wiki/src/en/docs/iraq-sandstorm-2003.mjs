@@ -65,6 +65,7 @@ The yellow dust that comes to the skies of Korea every spring works on the same 
 * The satellite image shows waves the color of sand covering Iraq between two bands of cloud[^4].
 * Another day when dust swallowed the sky is [[black-sunday-1935|Black Sunday]], and the real sandstorms of Mars are in [[martian-storm|The sandstorm in The Martian]].
 * If you are curious about colored rain, see [[kerala-red-rain|The red rain of Kerala]], and for a mirage, see [[fata-morgana|Fata Morgana]].
+* In eastern Iran, [[sistan-120-wind|a wind that blows for 120 days]] carries the sand.
 `,
   tail: 'There was a day when it was not sand but soil that covered the sky. It began in the wheat fields of the United States.',
   src: [
@@ -74,5 +75,5 @@ The yellow dust that comes to the skies of Korea every spring works on the same 
     'NASA Earth Observatory: Dust and Smoke over Iraq and the Middle East',
     'Dawn, Reuters (March 27, 2003): Weather now a military secret',
   ],
-  stamp: '9d16650b2dadfe14',
+  stamp: 'b5e823cc7f2c6215',
 };

@@ -71,6 +71,7 @@ export default {
 * 바람이 엇갈리는 곳에 이상한 모양이 자리 잡는 일은 토성에도 있다. 북극의 [[saturn-hexagon|육각형 구름]]이다.
 * 지구의 하늘 높은 곳을 달리는 바람의 강은 [[jet-stream|제트기류]]다. 목성에는 이런 강이 여러 줄 나란히 흐른다.
 * 태양계 밖으로 나가면 더 험한 날씨도 있다. [[exoplanet-glass-rain|유리 비]]가 옆으로 날 것으로 보이는 행성이다.
+* 지어낸 행성을 쉬지 않고 도는 [[stormlight-highstorm|폭풍]]을 그린 소설도 있다.
 `,
   tail: ['토성의 북극에는 육각형 폭풍이 있다. 누가 그린 듯 반듯하게', 'saturn-hexagon'],
   src: [['유니버스 투데이, 대적점은 1800년대 초에 태어났을 것 (2024)', 'https://www.universetoday.com/articles/the-great-red-spot-probably-formed-in-the-early-1800s'], ['미국 항공우주국(NASA), 줄어들며 키가 크는 대적점 (2018)', 'https://science.nasa.gov/missions/juno/jupiters-great-red-spot-getting-taller-as-it-shrinks/'], ['미국 항공우주국(NASA), 주노가 본 목성 대기의 입체 모습 (2021)', 'https://www.nasa.gov/news-release/nasas-juno-science-results-offer-first-3d-view-of-jupiter-atmosphere/'], ['미국 항공우주국(NASA), 허블이 본 흔들리는 대적점 (2024)', 'https://science.nasa.gov/missions/hubble/nasas-hubble-watches-jupiters-great-red-spot-behave-like-a-stress-ball/']],

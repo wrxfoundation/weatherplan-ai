@@ -58,6 +58,7 @@ Since the study came out the streets have changed again, with more ride-hailing 
 * Some people simply got wet and danced, like the actor who filmed [[singin-in-the-rain|that song in the rain]].
 * Taxi records are useful in weather research as well. They show, minute by minute, when and in which neighborhoods rain slows a city down[*The study used for this article compared hourly rainfall with the trip records.].
 * Sometimes a small shower is enough to start a story. It was for the boy and girl caught without an umbrella in [[sonagi|The Shower]], a Korean short story.
+* Another study found that [[rainy-day-work|work goes well on rainy days]]. The setting there was a bank office.
 `,
   tail: 'The tale of two children looking for shelter from the rain has lasted longer than any taxi ride.',
   src: [
@@ -65,5 +66,5 @@ Since the study came out the streets have changed again, with more ride-hailing 
     'Route Fifty (2014): Why New Yorkers Can’t Find a Taxi When It Rains',
     'National Bureau of Economic Research (2014): Why You Can’t Find a Taxi in the Rain and Other Labor Supply Lessons from Cab Drivers',
   ],
-  stamp: 'a29e125fd488e5e7',
+  stamp: '1d0fd5631b1ae2ff',
 };

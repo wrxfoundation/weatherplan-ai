@@ -63,6 +63,7 @@ Jacobson's alternative was to put **solar panels** on the roof. The panels take 
 * The exact opposite experiment, laying dark panels on a desert, is in [[sahara-solar|What if we covered the Sahara with solar panels?]]
 * What happens when the particles in the air disappear is covered in [[no-aerosol|What if the air suddenly turned clean?]]
 * For a summer when the heat of Korea's cities was extreme, see [[summer-1994|the summer of 1994]]. Why the city of Yangsan is known for its heat is told in [[yangsan-hottest-day|the hottest day in Yangsan]].
+* Instead of painting the roof white, some places cover it with soil and plants. [[sejong-rooftop-garden|The roof garden in Sejong]] is one.
 `,
   tail: 'If the color of roofs is not the answer, what about trees? Would planting a trillion of them cool the Earth?',
   src: [
@@ -70,5 +71,5 @@ Jacobson's alternative was to put **solar panels** on the roof. The panels take 
     'KQED and Climate Central (November 1, 2011): The easy fix that isn’t',
     'Discover (October 20, 2011): White roofs may actually add to global warming',
   ],
-  stamp: 'ad2664bab7c41b3f',
+  stamp: '9254e72592c8e2e9',
 };

@@ -69,6 +69,7 @@ export default {
 * 몸무게 8.5kg인 앨버트로스가 시속 70km로 나는 데 드는 힘을 휘발유로 바꾸면 하루 0.9리터쯤이다. [*논문에 실린 견줌이다. 앨버트로스는 이 힘을 먹이가 아니라 바람에서 얻는다.][^1]
 * 벌새는 1초에 70번쯤 날개를 치고 날마다 제 몸무게의 세 배까지 먹는다. 앨버트로스와 정반대로 사는 새다[^2].
 * 높은 하늘에는 훨씬 센 바람길인 [[jet-stream|제트기류]]가 있다. 비행기는 이 바람을 등에 업고 시간을 아낀다.
+* 바람을 읽는 먼 길의 새로는 북극과 남극을 오가는 [[arctic-tern-wind|극제비갈매기]]와 쉬지 않고 태평양을 건넌 [[godwit-b6-2022|큰뒷부리도요 B6]]도 있다.
 `,
   tail: ['비행기가 등에 업고 나는 하늘의 강, 제트기류는 누가 찾았을까?', 'jet-stream'],
   src: [['Sachs 외, 힘들이지 않고 나는 앨버트로스의 비밀 (PLoS ONE, 2012)', 'https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0041449'], ['내셔널 지오그래픽, 큰 새는 어떻게 1만 마일을 날까', 'https://www.nationalgeographic.com/animals/article/how-giant-birds-can-fly-nearly-10-000-miles-in-one-go'], ['Richardson 외, 바람과 나그네앨버트로스의 속도 (Movement Ecology, 2018)', 'https://nora.nerc.ac.uk/id/eprint/519363/1/Richardson.pdf'], ['Sakamoto 외, 검은눈썹앨버트로스의 심장박동과 날갯짓 (2013)', 'https://nora.nerc.ac.uk/503065/1/sakamoto_accepted.pdf'], ['영국 남극조사소, 앨버트로스의 세계 일주', 'https://www.bas.ac.uk/data/our-data/publication/global-circumnavigations-tracking-year-round-ranges-of-nonbreeding-albatrosses/']],

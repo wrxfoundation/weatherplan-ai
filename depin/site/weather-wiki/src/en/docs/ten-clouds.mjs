@@ -77,8 +77,9 @@ The words in the names are Latin. Cirrus means a lock of hair, cumulus a heap, s
 * Howard also recorded the weather of London for decades. In a book of 1833 he showed that London was warmer than the countryside around it, which is what we now call an urban heat island[^4].
 * The cloud that makes a round halo around the sun or moon is cirrostratus. It appears when ice crystals in the cloud bend the light. You can see the shapes of ice crystals in the article on [[snow-crystals|snow crystals]].
 * When cumulonimbus clouds form a group, they sometimes produce [[megaflash|a long flash of lightning]] that runs for hundreds of kilometers. [[catatumbo|Catatumbo]] in Venezuela is known as a place where cumulonimbus comes every night.
+* [[mammatus|Mammatus]], with its rounded pouches hanging from the cloud base, is not one of the ten. It forms on other clouds.
 `,
   tail: 'There was a night when a cloud held back by mountains grew to 13 km (8 miles). What was going on beneath it?',
   src: ['WMO International Cloud Atlas: Definitions of clouds', 'WMO International Cloud Atlas: History of the atlas', 'Linda Hall Library: Luke Howard', 'Science Museum: Luke Howard, studying the clouds', 'WMO International Cloud Atlas: Etymology of the Latin names of clouds'],
-  stamp: '60a25e72642d4f59',
+  stamp: 'e59e2b52592d91f5',
 };

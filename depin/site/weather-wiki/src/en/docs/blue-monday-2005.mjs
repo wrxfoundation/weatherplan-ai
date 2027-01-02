@@ -58,6 +58,7 @@ What is most worrying is something else. It makes depression look as if it visit
 * There was a different year when the weather really did make people gloomy. In 1816, when summer did not come, people shut themselves indoors and made up scary stories. It is the story of [[year-without-summer|the year without a summer]].
 * A winter when fog and smoke covered a city also belongs to Britain. [[great-smog-1952|London in 1952]] is remembered not by a formula but by records.
 * In the same British January there were merry times too. When the river froze, [[thames-frost-fair|a frost fair]] was held on it.
+* English has another popular phrase for winter, [[cuffing-season|cuffing season]], the time of year for finding a partner.
 `,
   tail: 'Gloomy January, you say? In a winter when the Thames froze hard, Londoners put up tents on the river and roasted meat. Some even say that an elephant crossed.',
   src: [
@@ -66,5 +67,5 @@ What is most worrying is something else. It makes depression look as if it visit
     'Atlas Obscura: Cheer up, the saddest day of the year is a hoax',
     'Snopes: Is Blue Monday the most depressing day of the year?',
   ],
-  stamp: '01f6f0fa208ecec1',
+  stamp: '2837b69c092976b6',
 };

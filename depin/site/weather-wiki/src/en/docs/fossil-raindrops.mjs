@@ -57,6 +57,7 @@ The planetary scientist Ralph Lorenz said that to declare it was all thanks to g
 * It rains on Titan, a moon of Saturn, too. The rain is methane, not water, and it falls as slowly as snowflakes do on Earth[^4].
 * An instrument for measuring air pressure did not appear until 1644[^2]. That story is in [[barometer|The barometer]].
 * The instrument that caught rain and measured it is [[cheugugi|the cheugugi, Korea's royal rain gauge]], and the man who photographed snowflakes one by one is [[wilson-bentley|Wilson Bentley]].
+* In Korea, the floor of [[goseong-dinosaur-lake|the dinosaur lake of Goseong]] keeps traces of ancient rain and drought.
 `,
   tail: 'In the days when those raindrops fell, the sky may not have been blue as it is now. If you had looked up 2.7 billion years ago, what color would you have seen?',
   src: [
@@ -66,5 +67,5 @@ The planetary scientist Ralph Lorenz said that to declare it was all thanks to g
     'PBS News: What a Baking Pan and Hairspray Taught Us',
     'Kavanagh & Goldblatt (2015), abstract, Virtual Planetary Laboratory',
   ],
-  stamp: 'e844c38e9f00a477',
+  stamp: '1e8d665234688564',
 };

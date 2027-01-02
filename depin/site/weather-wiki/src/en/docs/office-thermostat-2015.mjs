@@ -59,6 +59,7 @@ If you fit the room to one person, another is uncomfortable. Some also say that 
 * There is a temperature fight in Kingma's home too. He says that when he gets home he turns down the temperature his wife has turned up[^1].
 * Setting the cooling just 1°C (1.8°F) higher cuts the electricity a building uses. So this fight is also a story about climate.
 * For an old fight over the temperature of a whole debating chamber, see [[reid-parliament-air|the chemist in charge of Parliament's air]]. For outdoor records, see [[yangsan-hottest-day|Korea's hottest day]] and [[yangpyeong-coldest-day|Korea's coldest day]].
+* Others have tested whether the color of the walls changes how cold we feel. Is [[blue-room-cold|a blue room]] really colder?
 `,
   tail: 'There is no temperature that suits everyone. But for seeds there is one that is just right. It is −18°C (0°F).',
   src: [
@@ -66,5 +67,5 @@ If you fit the room to one person, another is uncomfortable. Some also say that 
     'CBS News (2015): women feel colder at the office because of an old formula based on men',
     'Science News (2015): Building standards aren’t to blame for chilly offices',
   ],
-  stamp: 'b8ef43d649b9f2c2',
+  stamp: '8325dbdc30643b1d',
 };

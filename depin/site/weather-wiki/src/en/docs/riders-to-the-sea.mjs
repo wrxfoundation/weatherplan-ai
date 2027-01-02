@@ -54,6 +54,7 @@ To the eye of science, reading the direction of the wind by the doors makes good
 * One old man told him how the wind had sent all the wool he was drying flying over the whole island. But when it was spun later, he said, there was none missing[^2].
 * A way to read the strength of the wind from smoke and branches is in [[beaufort-scale|the Beaufort scale]]. A novel in which the wind shakes even the people indoors is [[wuthering-heights|"Wuthering Heights"]].
 * As a story of boats that did not come back from the sea, [[typhoon-sarah-1959|Typhoon Sarah of 1959]] is worth reading alongside it.
+* Another play in which the weather acts like a character is the fogbound [[long-days-journey-fog|"Long Day’s Journey Into Night."]]
 `,
   tail: 'There is also a place where the wind became the name of a house. On a hill on the moors of northern England, the firs by that house all leaned one way.',
   src: [
@@ -62,5 +63,5 @@ To the eye of science, reading the direction of the wind by the doors makes good
     'John Millington Synge: "Riders to the Sea" (Project Gutenberg)',
     'O’Brien et al.: Catalogue of extreme wave events in Ireland (NHESS, 2018)',
   ],
-  stamp: '2bc5ab3029102bf6',
+  stamp: '7496d55a5ef1700a',
 };

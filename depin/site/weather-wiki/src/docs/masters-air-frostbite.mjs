@@ -59,6 +59,7 @@ export default {
 * 얼굴을 씻지 않고 기름기를 남겨 두는 것도 동상을 막는 방법으로 쓰였다[^4].
 * 땅 위에서 전쟁을 멈춰 세운 안개는 [[bastogne-fog-1944|바스토뉴의 안개]]에, 날짜를 바꾼 예보는 [[d-day-forecast|디데이 예보]]에 있다.
 * 높은 하늘에서 폭격기들이 만난 또 다른 적, 센 바람은 [[jet-stream|제트기류]]에 있다.
+* 같은 전쟁을 다룬 드라마 [[pacific-gloucester-rain|「더 퍼시픽」]]에서는 추위 대신 그치지 않는 비가 적이 된다.
 `,
   tail: ['폭격기를 뒤로 밀어낸 하늘의 강이 있었습니다', 'jet-stream'],
   src: [['야후 뉴스, 「마스터스 오브 디 에어」 1회 정리', 'https://news.yahoo.com/masters-air-part-one-baptism-130455552.html'], ['왓 투 워치, 「마스터스 오브 디 에어」 2회 정리', 'https://whattowatch.com/features/masters-of-the-air-episode-2-recap-today-is-tomorrow'], ['미국 산악회지, 전쟁과 개인 장비(1946년)', 'https://publications.americanalpineclub.org/articles/12194623500/Personal-Equipment'], ['데일리 도즈, 제15공군의 의무 기록', 'https://dailydosedocumentary.com/?p=7533'], ['미국 국방기술정보센터, 폭격기 승무원의 동상', 'https://apps.dtic.mil/sti/pdfs/ADA422588.pdf'], ['워페어 히스토리 네트워크, 제100폭격전대', 'https://warfarehistorynetwork.com/?p=22983']],

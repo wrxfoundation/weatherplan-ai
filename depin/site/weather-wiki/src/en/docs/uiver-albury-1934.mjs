@@ -57,6 +57,7 @@ The Netherlands sent the mayor of Albury a decoration[^3]. But the story does no
 * When a plane meets a lightning storm, blue flames sometimes form on its wingtips. It is the glow that sailors called [[st-elmos-fire|St. Elmo's fire]].
 * For a voyage that ended in the wrong place because of a storm and became a story, there is [[tempest-1609|the Bermuda shipwreck of 1609]].
 * The cloud that a plane in the night sky fears most, now as then, is the [[ten-clouds|cumulonimbus]].
+* One of the first people to guide planes from the ground was [[archie-league-1929|Archie League]], who did it with two flags.
 `,
   tail: 'In Albury, lights on the ground saved a plane. But in 1988 an airliner over New Orleans had no lights and no working engines. Where did its captain set it down?',
   src: [
@@ -65,5 +66,5 @@ The Netherlands sent the mayor of Albury a decoration[^3]. But the story does no
     'Storyplace (Museums & Galleries of NSW): The Uiver Incident',
     'Albury Airport: The Uiver Story',
   ],
-  stamp: '12e7188357e5c16f',
+  stamp: '4b038007da694cab',
 };

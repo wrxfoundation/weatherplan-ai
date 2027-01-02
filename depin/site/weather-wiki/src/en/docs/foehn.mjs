@@ -83,8 +83,10 @@ Some people may be affected, but it is too early to say that the foehn causes he
 * In the Alps the foehn blows both ways. With a south wind the northern valleys warm up, and with a north wind the southern ones do[^4].
 * Air compressed on its way down also plays a part in the heat of [[death-valley-1913|Death Valley]], which is walled in by mountains.
 * There is also a hill where a word for the wind became the title of a book. It is [[wuthering-heights|Wuthering Heights]].
+* There are other winds with names. [[zonda|The zonda]], which crosses the Andes, is hot and dry like the foehn, while [[trieste-bora|the bora]], which drops to the Adriatic, is cold. Istanbul has a warm south wind, [[istanbul-lodos|the lodos]].
+* Mountains divide the rain in novels, too, as in [[middle-earth-climate|the climate of Middle-earth]], which a scientist worked out, and [[twilight-forks-rain|the rainy town of Forks]].
 `,
   tail: 'Hongcheon’s 41.0°C stood as the record for eight years. What wind did it meet when it was broken?',
   src: ['UK Met Office: Foehn effect', 'Encyclopedia of Korean Culture: Nopsae wind (in Korean)', 'US National Weather Service, Rapid City: The Black Hills Remarkable Temperature Change of January 22, 1943', 'MeteoSwiss: Foehn', 'Historical Dictionary of Switzerland: Glarus', 'Swiss National Museum: From Glarus to America', 'Atmosphere (Kim Seok-hwan, Lee Jae-gyoo and Kim Yu-jin, 2021): Foehn winds in the record heat at Hongcheon on August 1, 2018 (in Korean)', 'American Academy of Neurology (ScienceDaily, 2000): chinooks and migraine', 'University of Calgary (2025): Chinook winds and migraine attack onset in children and adolescents', 'ZDF, German public broadcaster: a history of the hair dryer (in German)', 'The Irish Times: Suffering the effects of a warm, dry wind'],
-  stamp: '0a41ae0edf1c914d',
+  stamp: '9a28a98c2921353d',
 };

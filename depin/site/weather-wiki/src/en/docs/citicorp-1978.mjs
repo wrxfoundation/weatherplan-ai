@@ -63,6 +63,7 @@ It is no longer clear whether that summer's welding was strictly needed. What is
 * The newspapers came back out a few weeks after the welding was all done[^2].
 * Looking down from a plane, LeMessurier saw a pillar of fire rising into the night sky. It was the welding on his own building[^2].
 * A storm's path can change right to the end. A film that imagines a storm swallowing New York is [[day-after-tomorrow|The Day After Tomorrow]]. For a storm that came after clear warnings, read [[katrina-2005|Katrina]]. How wind is sorted by strength is in the [[beaufort-scale|Beaufort scale]].
+* In other cases it was not wind but the weight of snow that brought down a roof: [[knickerbocker-1922|the Knickerbocker Theatre]] in Washington and [[gyeongju-gym-2014|a gym in Gyeongju]], Korea.
 `,
   tail: 'Ella turned aside at the last moment. A hurricane twenty-seven years later did not. The warnings were already there.',
   src: [
@@ -70,5 +71,5 @@ It is no longer clear whether that summer's welding was strictly needed. What is
     'Duke University course material: The Fifty-Nine-Story Crisis (The New Yorker, May 29, 1995)',
     'National Institute of Standards and Technology paper: Citicorp Center Tower Repairs Revisited',
   ],
-  stamp: '05ca4a80767b4680',
+  stamp: 'cf11fcf7a0db6dc4',
 };

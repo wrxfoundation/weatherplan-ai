@@ -69,8 +69,9 @@ The flow that divides stage 1 from stage 2 is the same in the design article and
 * After the water has gone through, the rules call for washing the road and spraying something to keep down the smell[^2].
 * Each city handles water in its own way. Venice [[venice-gate-2100|put gates]] on the sea, and in [[seoul-rain-2022|Seoul in 2022]] 141.5 mm (5.6 inches) poured down in an hour, and water ran down the stairs into the ground.
 * Whether it is safe to go underground on a rainy day depends on the tunnel. If it is an underpass with no gate to stop the water and no one to get people out, the answer is not to go in.
+* With no such channel ready, Salt Lake City used [[salt-lake-river-1983|a main street as a river]] in 1983.
 `,
   tail: 'How hard does it have to rain in an hour before a city cannot cope? The fiercest hour of rain ever measured gives some idea.',
   src: ['Malay Mail: A road when it’s dry, a river when it pours: How KL’s SMART Tunnel switches from highway to flood channel (2026)', 'Ingenia (Royal Academy of Engineering, UK): A dual purpose tunnel', 'Malay Mail: Inside KL’s SMART Tunnel: The hidden work behind its flood-fighting operation (2026)'],
-  stamp: 'b5e1c4a85b0a10d7',
+  stamp: '4d0a338d84e1ce6a',
 };

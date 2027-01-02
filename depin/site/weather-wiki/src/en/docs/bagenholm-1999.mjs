@@ -57,6 +57,7 @@ Even so, a result like this is rare. Most people who become that cold do not sur
 * Cooling the body on purpose to gain time is also done in operating rooms[^3].
 * A man who lived because his body did not cool down in the sea was the [[fridthorsson-1984|fisherman who swam for six hours]]. A man who lost his legs to the cold and still climbed again was [[hugh-herr-1982|Hugh Herr]].
 * How low the cold can go is shown by the record from [[vostok-1983|Vostok Station]].
+* What happens to the body, step by step, as it cools is set out in [[hypothermia|hypothermia]].
 `,
   tail: 'She was brought back from the water under the ice. The next story is about thirteen people trapped in a cave as rainwater rose around them.',
   src: [
@@ -66,5 +67,5 @@ Even so, a result like this is rare. Most people who become that cold do not sur
     'Index: nobody is dead until they are warm and dead (in Hungarian)',
   ],
   quotes: 'original',
-  stamp: '0245489ab0e75eb0',
+  stamp: 'd3de01d1c0a4adb1',
 };

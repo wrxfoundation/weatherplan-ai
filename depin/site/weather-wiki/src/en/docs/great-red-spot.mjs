@@ -68,6 +68,7 @@ NASA researchers say the storm may shrink a little more and then stop, or it may
 * Saturn, too, has a strange shape sitting where winds pass each other. It is the [[saturn-hexagon|hexagonal cloud]] at the north pole.
 * The river of wind that runs high in Earth's sky is the [[jet-stream|jet stream]]. On Jupiter several such rivers flow side by side.
 * Outside the solar system there is even rougher weather. On one planet, [[exoplanet-glass-rain|glass rain]] appears to fly sideways.
+* There is also a novel about [[stormlight-highstorm|a storm]] that keeps circling an invented planet.
 `,
   tail: 'At the north pole of Saturn there is a storm in the shape of a hexagon, as neat as if someone had drawn it.',
   src: [
@@ -76,5 +77,5 @@ NASA researchers say the storm may shrink a little more and then stop, or it may
     'NASA (2021): NASA’s Juno: Science Results Offer First 3D View of Jupiter Atmosphere',
     'NASA (2024): NASA’s Hubble Watches Jupiter’s Great Red Spot Behave Like a Stress Ball',
   ],
-  stamp: '5fcef51c5435cc9d',
+  stamp: '13e74670ccf2ae91',
 };

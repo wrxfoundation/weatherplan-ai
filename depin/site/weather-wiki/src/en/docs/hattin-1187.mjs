@@ -65,6 +65,7 @@ The part about emptying the water pots appears only in accounts from one side. H
 * News of this battle shook Europe and led to a new crusade[^5].
 * The story that pairs with this one, in which heat defeated an army, is [[napoleon-1812|Napoleon in 1812]], when it was the cold.
 * What to count as the hottest temperature on Earth is still a matter of argument. [[el-azizia-1922|The 58°C of El Azizia]] was struck out after 90 years, and [[death-valley-1913|Death Valley]] holds the record now.
+* The twentieth century also had a conflict known as [[chaco-thirst-1932|the war of thirst]].
 `,
   tail: 'The army at Hattin fell apart for want of water. Six hundred and twenty-five years later a much larger army walked into exactly the opposite weather.',
   src: [
@@ -75,5 +76,5 @@ The part about emptying the water pots appears only in accounts from one side. H
     'EBSCO Research Starters: Battle of Hattin',
     'Fordham University, Internet Medieval Sourcebook: De Expugnatione Terrae Sanctae per Saladinum',
   ],
-  stamp: 'ddb8f17acf96abb1',
+  stamp: 'ac23d7c68f4791a7',
 };

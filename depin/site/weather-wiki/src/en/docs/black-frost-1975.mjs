@@ -72,6 +72,7 @@ There are other reasons mixed into the two years of rising prices as well. It ta
 * Paiva remembers that July 18 was a Friday and that the moon was waning. The clearer and more cloudless the night, the faster the ground cools.[^4]
 * It was not only the coffee that froze. The pastures were all burned too, and it is said that there was nothing to feed the cattle.[^4]
 * Cold also changed the map of farming in [[florida-freeze-1895|Florida]]. The story of summer cold that took away the rice is in [[budori-cold-summer|Budori's cold summer]], and the story of how a distant sea changes the rain in South America is in [[el-nino|El Niño]].
+* Cold air in South America sometimes pushes as far as the Amazon, where it is called [[manaus-friagem|a friagem]]. On the Colombian plateau, the worry is [[valentine-rose-frost|frost in the rose fields]].
 `,
   tail: 'The coffee trees could not run away. Then were cattle, which could, all right? In the spring of 1887, cowboys in the American West see the answer in ravines where the snow had melted.',
   src: [
@@ -81,5 +82,5 @@ There are other reasons mixed into the two years of rising prices as well. It ta
     'Brazilian Confederation of Agriculture and Livestock (CNA): Geada negra, 50 anos (in Portuguese)',
   ],
   quotes: 'translated',
-  stamp: 'b7188c34bab22d4d',
+  stamp: '9bcc3ced42286c1e',
 };

@@ -64,6 +64,7 @@ What travels farther than the fire is the smoke. Wildfire smoke has very fine pa
 * One in five of the fires in 2025 broke out outside the official wildfire season. The fixed season for wildfires is disappearing[^2].
 * Wildfires break out in summer too. In the 10 years up to 2025, there were 49.2 wildfires a year on average between June and August, about twice as many as in the 10 years before. One of the reasons is flash drought, which dries out the ground within weeks[^7].
 * In Korea, if you see smoke in the mountains, report it to 119 first.
+* One fire that burned most of a town was [[lahaina-2023|Lahaina]], in Hawaii, in 2023.
 `,
   tail: 'The reason big fires break out every spring on the same coast lies in the path of the wind.',
   src: [
@@ -75,5 +76,5 @@ What travels farther than the fire is the smoke. Wildfire smoke has very fine pa
     'World Health Organization: Wildfires',
     'Seoul Shinmun (September 3, 2025): Flash drought and summer wildfires (in Korean)',
   ],
-  stamp: '5ceeb8f2dfebce81',
+  stamp: '9801e42e8701d34a',
 };

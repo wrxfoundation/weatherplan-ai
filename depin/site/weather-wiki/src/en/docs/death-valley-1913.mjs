@@ -77,9 +77,10 @@ There is a caution about today's readings too. Reid believes that more trees and
 * In 1929 and in 1953 no rain was recorded all year[^5].
 * At Stovepipe Wells, another station in the valley, the coolest moment of July 11, 2021, was 42.1°C[^7]. That is only 0.4°C short of [[yangsan-hottest-day|South Korea's all-time high]], 42.5°C.
 * On a dry lake in the same national park there are [[sailing-stones|stones that move by themselves]].
+* The high temperature accepted for Asia is the record from [[mitribah-2016|Mitribah]], Kuwait.
 `,
   tail: 'Death Valley was second for 90 years. How did the 58°C above it come to be erased overnight?',
   src: ['WMO archive: Highest Temperature 56.7°C', 'NOAA NCEI: On This Day, Earth’s Hottest Temperature', 'University of Alabama in Huntsville: UAH researchers question world record (October 30, 2025)', 'Live Science: Death Valley record may be due to a human error (December 3, 2025)', 'US National Park Service: Death Valley, Weather', 'WMO: WMO is monitoring potential new temperature records (July 17, 2023)', 'Yale Climate Connections: Death Valley breaks the all-time world heat record (July 2021)', 'Outside: Overturning the Record for the World’s Hottest Temperature (2012)', 'American Meteorological Society: Global Record in Question (November 14, 2025)'],
   quotes: 'original',
-  stamp: '095fbb533819d031',
+  stamp: 'ac26e1168dabccf1',
 };

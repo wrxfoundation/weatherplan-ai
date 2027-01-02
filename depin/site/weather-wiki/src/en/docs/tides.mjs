@@ -67,6 +67,7 @@ Weather has a hand in it too. A strong wind toward the sea makes the water go ou
 * What would the sea be like with no moon at all? We worked through that in [[no-moon|What if there were no Moon?]]
 * The saying that the moon brings rain is not as clear-cut as the tides. See [[moon-rain|Does the Moon bring rain?]]
 * If you go out on a tidal flat, check first **when the water turns back**, not when you can walk out. In Korea the Korea Hydrographic and Oceanographic Agency gives the times for each place.
+* One old port where ships came and went with the tide was Goryeo’s [[byeokrando-tide|Byeongnando]].
 `,
   tail: 'If the moon really vanished, would the sea stop moving?',
   src: [
@@ -77,5 +78,5 @@ Weather has a hand in it too. A strong wind toward the sea makes the water go ou
     'Journal of the Oceanological Society of Korea (1980): Variability of Tidal Range at Incheon',
     'NOAA National Ocean Service: Tidal Variations, The Influence of Position and Distance',
   ],
-  stamp: 'ed1b01d2e7b2a389',
+  stamp: '33f12d1902339a3d',
 };

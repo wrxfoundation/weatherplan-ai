@@ -59,6 +59,7 @@ Rip currents between sandbars can stay in one place for days or even months. Loc
 * Waves arrive even while a [[typhoon|typhoon]] is still far out at sea. The sky may be clear and the sea already rough.
 * It is also streams of water that warm the summer sea and bring the fish. The bigger ones are called [[ocean-currents|ocean currents]].
 * When the wind gets stronger the waves get higher too. The table for reading the strength of the wind just from the look of the waves is the [[beaufort-scale|Beaufort scale]].
+* The lifeguards who pull people out of these currents became the television series [[baywatch-rip-current|"Baywatch."]]
 `,
   tail: 'On the beach there are small streams, and in the whole of the ocean there is a great stream that takes a thousand years to go around once.',
   src: [
@@ -70,5 +71,5 @@ Rip currents between sandbars can stay in one place for days or even months. Loc
     'Journal article: A rip current warning index for Haeundae (2013, in Korean)',
     'Herald Business: Real-time rip current monitoring expanded (June 22, 2026, in Korean)',
   ],
-  stamp: 'df85e028b69e0cf2',
+  stamp: '2a2772056603bd85',
 };

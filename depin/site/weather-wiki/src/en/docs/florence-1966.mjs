@@ -60,6 +60,7 @@ The number of deaths differs by source. One article gives more than thirty in Fl
 * Work on the north doors of the Baptistery was finished only in 2016. It was fifty years after the flood[^2].
 * For Korean stories of heavy rain that changed a city, see [[great-flood-1925|the great flood of 1925]], and for the day 870 mm (34 inches) came down in one day, [[rusa-gangneung-870mm|Rusa and Gangneung]].
 * A city going under when its levees broke happened again with [[katrina-2005|Katrina]].
+* In November of the following year, [[lisbon-flood-1967|Lisbon]] was struck by a great flood.
 `,
   tail: 'The young people did not mind getting wet. Thirteen years earlier, in London, someone else had not minded either. That person was a queen, and her carriage did have a roof.',
   src: [
@@ -70,5 +71,5 @@ The number of deaths differs by source. One article gives more than thirty in Fl
     'Firenze Made in Tuscany: The mud angels',
   ],
   quotes: 'original',
-  stamp: '2f82fb52c6c806d5',
+  stamp: 'a6a1eb668a1c8413',
 };

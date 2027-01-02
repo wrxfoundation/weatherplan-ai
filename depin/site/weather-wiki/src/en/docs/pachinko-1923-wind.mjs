@@ -42,7 +42,6 @@ In Tokyo the wind was about 8 m/s (18 mph) and the temperature about 30°C (86°
 #bars People killed in the Great Kanto Earthquake, and those killed by fire[^4] | people
 # All | 105000
 # By fire | 92000
-#end
 
 Of those dead or missing, nearly nine in ten were lost not to the shaking but to fire[^4].
 
@@ -66,5 +65,5 @@ On an open lot in Tokyo about 40,000 people had gathered, carrying their belongi
     'Cabinet Office of Japan, Central Disaster Management Council: Report on the 1923 Great Kanto Earthquake, part 2 (in Japanese)',
     'Meteorological Society of Japan, SOLA: Reconstructing the weather at the time of the Great Kanto Earthquake',
   ],
-  stamp: 'ed661d0115ca053e',
+  stamp: '48f3089c8f050616',
 };

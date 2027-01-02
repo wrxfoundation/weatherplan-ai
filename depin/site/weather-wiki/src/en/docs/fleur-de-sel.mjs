@@ -66,9 +66,10 @@ The principle is simple. Seawater is 96.5 percent water, and the other 3.5 perce
 * Salt forming crystals looks like snow forming, but the two differ. The coarse salt that sets on the bottom is cubic, and the fleur de sel afloat on the surface is pyramid-shaped[^5]. [[snow-crystals|Snow crystals]] grow six-sided.
 * The salt cooperative of Guérande once said that it kept about three and a half years' worth of coarse salt in store against bad harvests[^2]. [*At the time the cooperative had 220 salt workers.]
 * The people who measured rain instead of salt took pains to keep water from evaporating. The story of rain caught in a vessel is in [[cheugugi|Cheugugi, the Korean rain gauge]].
+* In Korea’s salt fields, [[salt-farmer-rain|the salt farmer]] watches for rain while gathering the salt.
 `,
   tail: 'The coarse salt on the floor of a salt pan sets in cubes. So why does the ice that grows in the sky always have six sides?',
   src: ['INAO, the French national institute for origin and quality: Sel de Guérande and Fleur de sel de Guérande', 'L’Info Durable (AFP): A Guérande, les paludiers veillent au grain pendant la récolte de sel', 'Reuters (2022, carried by Yahoo Canada): The unwitting winners of France’s drought: salt farmers', 'Pleinchamp (2024): 2024 restera une année noire pour les paludiers', 'Website of a Guérande salt producer: Salt crystals, where do they come from?'],
   quotes: 'translated',
-  stamp: 'b40731b22c55794d',
+  stamp: '5b5981704229ea40',
 };

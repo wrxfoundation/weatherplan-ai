@@ -59,6 +59,7 @@ export default {
 * 「폭싹 속았수다」는 제주말로 수고 많으셨다는 뜻이다[^8]. [*속았다는 말이 아니니 화낼 일이 아니다.]
 * 관식이 탄 옛 여객선은 부경대학교의 탐사선이고, 두 사람이 부산으로 달아날 때 탄 배는 한국해양대학교의 실습선이다[^1].
 * 제주를 할퀸 태풍으로는 1959년 추석의 [[typhoon-sarah-1959|사라]]도 오래 이야기된다. 바다에서 폭풍을 만난 어선의 이야기는 [[perfect-storm-1991|퍼펙트 스톰]]에 있다.
+* 바람에 눈까지 겹치면 섬은 문을 닫는다. 2016년 1월 [[jeju-airport-snow-2016|제주공항]]이 그랬다.
 `,
   tail: ['그날 고산의 풍속계를 흔든 태풍은 어떤 태풍이었을까요?', 'typhoon-maemi-2003'],
   src: [['씨네21, 「폭싹 속았수다」 부산 제작기', 'https://cine21.com/news/view/?mag_id=108646'], ['스타데일리뉴스, 「폭싹 속았수다」 촬영 · 미술 · 음악감독 인터뷰', 'https://www.stardailynews.co.kr/news/articleView.html?idxno=482919'], ['대한지리학회지, 제주도 해안마을의 돌담 높이 연구', 'https://koreascience.or.kr/article/JAKO201231433524374.pub?orgId=kgs'], ['제주대학교, 태풍 매미 때 제주 연안 폭풍해일 연구', 'https://koreascience.kr/article/CFKO200810335356190.pdf'], ['주간경향, 자연의 광풍은 무서웠다', 'https://weekly.khan.co.kr/article/5550'], ['연합뉴스, 한라산 방패설은 사실일까', 'https://v.daum.net/v/20250726090311661'], ['제주도를 지나는 태풍의 바람 강도 분석 (학술대회 논문)', 'https://koreascience.kr/article/CFKO201035161994412.pdf'], ['이코노미스트, 「폭싹 속았수다」 촬영지', 'https://economist.co.kr/article/view/ecn202503160005']],

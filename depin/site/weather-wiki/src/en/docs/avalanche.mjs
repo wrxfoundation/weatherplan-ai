@@ -67,6 +67,7 @@ And an avalanche forecast is issued every day. The danger is divided into five l
 * The idea that a loud noise sets off avalanches is widespread, but the triggers that the agencies list are new snow, wind, rain, sudden changes of temperature, and the weight of a person.
 * A novel set in a mountain district of Japan famous for its deep snow is [[snow-country|Snow Country]]. In places where snow shuts people in, avalanches too were a part of life.
 * It is rare for an avalanche to come down as far as a city. In Korea, the day a city first meets the snow has a name of its own, [[first-snow|the first snow]], and people look forward to it.
+* Records of avalanches reaching places where people lived include [[alps-winter-1951|the Alpine winter of 1951]], [[galtur-1999|Galtür]], where snow entered a zone thought to be safe, and [[yungay-1970|Yungay]] in Peru, where an earthquake brought down the mountain.
 `,
   tail: 'How is it that every snowflake is born with a shape of its own?',
   src: [
@@ -78,5 +79,5 @@ And an avalanche forecast is issued every day. The danger is divided into five l
     'Scientific American (2004): The 10 worst snow disasters',
     'US National Avalanche Center: Avalanche encyclopedia',
   ],
-  stamp: '1f1501b553644fdb',
+  stamp: 'c3db1cbf5659fabe',
 };

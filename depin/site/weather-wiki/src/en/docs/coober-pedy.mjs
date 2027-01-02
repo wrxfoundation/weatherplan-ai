@@ -58,6 +58,7 @@ Homes like these will not work just anywhere. The ground has to be soft and yet 
 * The underground cities of Cappadocia in Türkiye stay at 13°C (55°F) all year. They are now used as storerooms for potatoes, lemons and cabbages[^2].
 * An underground home has few insects and is quiet, but no daylight comes in, and without a clock you would not know it was morning.[*That no daylight comes in is from our sources. The part about the clock is our own inference.]
 * Other stories about measuring desert heat are [[death-valley-1913|Death Valley's 56.7°C]] and [[el-azizia-1922|El Azizia's 58°C]]. The desert where rain is rarest is [[atacama|the Atacama]].
+* Another Australian town famous for its heat is [[marble-bar-1923|Marble Bar]], with a record run of 160 hot days.
 `,
   tail: 'People went underground to escape the heat. But one weather observer stood in the thick of it and read a thermometer. Can we trust the number he wrote down?',
   src: [
@@ -66,5 +67,5 @@ Homes like these will not work just anywhere. The ground has to be soft and yet 
     'Smithsonian Magazine (2016): Unearthing Coober Pedy, Australia’s Hidden City',
     'Coober Pedy visitor guide: Underground Living In Dugouts',
   ],
-  stamp: 'abbebf4fe27d035b',
+  stamp: 'b169dcda23a97900',
 };

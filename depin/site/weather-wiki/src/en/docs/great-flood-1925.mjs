@@ -66,6 +66,7 @@ Part of the reason why Yongsan, in Seoul, was flooded so badly was human error. 
 * In Hanam the critical time was from 1 p.m. to 6:30 p.m. on July 18. In five and a half hours of rain, more than 600 of 820 households suffered damage[^2].
 * For a disaster of water on a world scale, there is the [[bhola-1970|Bhola cyclone]] of 1970. There it was not river water but seawater pushed up by the storm that covered the villages.
 * For rain that fell in a short time, see [[hourly-rain-record|152.2 mm in one hour in Gunsan]], and for the one-day record, [[rusa-gangneung-870mm|Typhoon Rusa]].
+* After the floods in Seoul in the autumn of 1984, [[flood-aid-1984|North Korea sent rice]].
 `,
   tail: 'More than 480 years earlier, someone had thought hard about why it matters to measure rain and write it down. It was the son of a king.',
   src: [
@@ -75,5 +76,5 @@ Part of the reason why Yongsan, in Seoul, was flooded so badly was human error. 
     'Encyclopedia of Korean Culture: The earthen fortress in Pungnap-dong, Seoul (in Korean)',
     'Maeil Shinmun: Typhoon damage is worst in September (September 17, 2006, in Korean)',
   ],
-  stamp: 'ffb9bc26a68102bf',
+  stamp: '9436eec1c36b9c19',
 };

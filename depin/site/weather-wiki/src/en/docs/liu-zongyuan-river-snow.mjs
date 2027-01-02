@@ -53,6 +53,7 @@ The silence without birds or people is the poet's skill, and it is also a proper
 * Liu's tale of dogs barking at snow gave rise to an old saying about people who know little and are amazed by trifles.
 * The scene of "River Snow" later became a favorite subject for painters: a single boat on a wide expanse of blank paper.
 * The first snow in a place that rarely sees it always makes a story. How the first snow is decided each year is in [[first-snow|first snow]]. A poem in which snow cuts the roads to a village is in [[heavy-snow-warning-poem|"Heavy Snow Warning"]]. The shapes of snow are in [[snow-crystals|snow crystals]].
+* Bai Juyi, a poet of the same age, wrote of [[bai-juyi-charcoal|a charcoal seller who prays for cold]].
 `,
   tail: 'Liu Zongyuan’s river may not have been imaginary. Shall we go through a tunnel to a place where the world falls as quiet as this?',
   src: [
@@ -60,5 +61,5 @@ The silence without birds or people is the poet's skill, and it is also a proper
     'China Writers Association website: The solitude of Liu Zongyuan (in Chinese)',
     'Hao Zhixin and others: Past analogues of the 2008 snow disaster in central and southern China (Climate Research, 2011)',
   ],
-  stamp: '4486e39adaccca16',
+  stamp: '8fed6e9e9fd48a68',
 };

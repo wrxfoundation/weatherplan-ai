@@ -64,6 +64,7 @@ The path of a boat without a sail is decided by wind and current. Around Tonga i
 * Much longer ago, too, people driven onto an island by a storm became literature. That was the [[tempest-1609|storm of 1609]].
 * There is a table for telling the strength of the wind from the look of the sea. It is the [[beaufort-scale|Beaufort scale]].
 * What shakes up Pacific weather on a large scale is the temperature of the sea. You can read about it under [[el-nino|El Niño]].
+* Another boy cast up on a desert island was [[john-manjiro-1841|Manjiro]] of Japan.
 `,
   tail: 'Did they make it because there were six of them? In southern waters in 1997 one person held out for four days inside a capsized boat. Those who found it heard a sound from inside and still could not be sure.',
   src: [
@@ -74,5 +75,5 @@ The path of a boat without a sail is decided by wind and current. Around Tonga i
     'RNZ (2020): The true story of six Tongan teenage castaways in 1965',
   ],
   quotes: 'original',
-  stamp: 'fbf8438587bb2955',
+  stamp: 'fe1c4a18204cf97f',
 };

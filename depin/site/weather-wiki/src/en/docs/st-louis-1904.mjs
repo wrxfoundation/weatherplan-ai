@@ -56,6 +56,7 @@ The temperature differs by source. Smithsonian Magazine says the low 90s Fahrenh
 * Officials who had watched the race came close to abolishing the marathon altogether[^1].
 * For records of midsummer heat, see [[death-valley-1913|the 56.7°C of Death Valley]] and [[summer-1994|Korea's summer of 1994]].
 * What happens when the dust of dry land covers the sky can be seen in [[black-sunday-1935|Black Sunday, 1935]].
+* Eight years later, in Stockholm, [[kanakuri-1912|Kanakuri]] vanished from the race, worn out by the heat. Researchers have since worked out [[marathon-temperature|the fastest temperature for a marathon]].
 `,
   tail: 'Dust does not only lie on roads. Some thirty years later, in the middle of the United States, it turned day into night.',
   src: [
@@ -63,5 +64,5 @@ The temperature differs by source. Smithsonian Magazine says the low 90s Fahrenh
     'Olympics.com: St Louis marathon, the strangest race in Olympic history',
     'Populous Magazine: The Bizarre Tale of the 1904 St. Louis Marathon',
   ],
-  stamp: 'b7a5bcae8c6f6db9',
+  stamp: '025ecf18aa65db85',
 };

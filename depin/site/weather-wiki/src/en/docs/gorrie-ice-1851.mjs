@@ -67,6 +67,7 @@ Part of Gorrie's thinking was wrong. Heat itself does not cause yellow fever. Th
 * Any source of power would do to run the machine. Horses, water, wind in sails and steam could all be used[^4].
 * For stories of heat recorded on a thermometer, see [[death-valley-1913|Death Valley, 56.7°C]] and [[el-azizia-1922|El Azizia, 58°C]]. Unlike Gorrie's port, both are bone-dry places.
 * Humid heat like that of Gorrie's port is harder for people to bear. Summers in Korea are like that. It is one reason people there talked for so long about [[summer-1994|1994]], when the three summer months had an average of 28.5 heat wave days.
+* Two stories from before anyone knew what caused fevers are [[yellow-fever-1793|yellow fever in Philadelphia]] and [[malaria-bad-air|malaria, named after "bad air."]]
 `,
   tail: 'Gorrie tried to beat the summer. But there was also a year when the summer disappeared altogether. Why did snow fall in June 1816?',
   src: [
@@ -76,5 +77,5 @@ Part of Gorrie's thinking was wrong. Heat itself does not cause yellow fever. Th
     'University of South Florida, educational materials: FL History 1803-1855, John Gorrie',
   ],
   quotes: 'original',
-  stamp: 'd285bcc482d5578d',
+  stamp: 'b8ba8acb8657e9f2',
 };

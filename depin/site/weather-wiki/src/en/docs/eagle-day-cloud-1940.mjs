@@ -70,6 +70,7 @@ Clouds were not always on the side of the defenders. Low cloud hides a target, b
 * One view is that the factory district of Rochester escaped serious damage thanks to the clouds[^3].
 * When the same sea was crossed in the opposite direction four years later, it was a forecaster who set the date. See [[d-day-forecast|The D-Day weather forecast]].
 * How clouds got their names is told in [[ten-clouds|The ten types of cloud]], and the high wind that led planes astray is in [[jet-stream|The jet stream]].
+* In one city, fog hid people from the bombers: [[chongqing-fog|Chongqing]], in China.
 `,
   tail: 'At the opposite end of the same war, on an island in Alaska, fog and wet brought down more people than the enemy did.',
   src: [
@@ -77,5 +78,5 @@ Clouds were not always on the side of the defenders. Low cloud hides a target, b
     'The Battle of Britain Historical Timeline: Tuesday 13 August 1940',
     'Aviation News: 13 August 1940 "Eagle Day"',
   ],
-  stamp: '39ad77bedb14649f',
+  stamp: 'de30337b71da2743',
 };

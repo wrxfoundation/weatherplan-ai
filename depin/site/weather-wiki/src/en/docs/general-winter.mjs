@@ -66,6 +66,7 @@ In the winter of 1941 both sides suffered. When the Soviet army went on the coun
 * Russia also has a "General Mud." When autumn rain turned the roads to swamp, armies sank in up to their knees[^3].
 * The day this general set South Korea's lowest number is in [[yangpyeong-coldest-day|Yangpyeong, −32.6°C]], and the lowest number on Earth is in [[vostok-1983|Vostok Station, −89.2°C]].
 * Weather on the battlefield has saved lives too. The forecast that put off a landing by one day is in [[d-day-forecast|The D-Day weather forecast]].
+* That the cold turned back a great army is also recorded at [[ansi-retreat-645|Ansi Fortress]] in Goguryeo.
 `,
   tail: 'Did General Winter really beat Napoleon? One man drew the size of the retreating army and the temperature on a single sheet of paper.',
   src: [
@@ -74,5 +75,5 @@ In the winter of 1941 both sides suffered. When the Soviet army went on the coun
     'Russia Beyond: General Frost, how the Russian winter terrified the country’s enemies',
     'word histories (August 19, 2022): General Winter',
   ],
-  stamp: 'e4cfce346194ad74',
+  stamp: 'ac2f75069538c6cf',
 };

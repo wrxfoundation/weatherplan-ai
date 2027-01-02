@@ -63,6 +63,7 @@ In 1915 a hurricane no weaker than that of 1900 came again. This time the number
 * Cline studied hurricanes for the rest of his life and put his effort into showing that the most dangerous thing is not the wind but the seawater[^5].
 * The grain elevators were not badly damaged, and eleven days after the disaster the railroad to the mainland was connected again[^1].
 * The tragedy of seawater striking a city was repeated. [[katrina-2005|New Orleans in 2005]], [[bhola-1970|the Bay of Bengal in 1970]] and, in Korea, [[typhoon-maemi-2003|Masan in 2003]] went through storm surges.
+* One country moved its capital after a storm: Belize, after [[hattie-1961|Hurricane Hattie]].
 `,
   tail: 'The people of Galveston built a wall and held back the sea. A hundred years later New Orleans had walls too. Why did those walls not hold?',
   src: [
@@ -73,5 +74,5 @@ In 1915 a hurricane no weaker than that of 1900 came again. This time the number
     'Ohio State University, Origins (2025): Galveston 1900, 125 Years After the Storm',
   ],
   quotes: 'original',
-  stamp: '65d149ed189e56ad',
+  stamp: '321b642c5100ac8d',
 };

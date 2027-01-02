@@ -84,6 +84,7 @@ The damage was great all the same. There were 169 people dead and 18 missing, an
 * The rain came the next year as well, in 1926. In Tumbes 1,265 mm (50 inches) fell[^2]. This time, unlike in 1925, the middle of the Pacific was warm too[^1].
 * The story of an attempt to measure the rain of an entire country with a standard vessel is in [[cheugugi|cheugugi]].
 * In the same summer of 1925, the Korean Peninsula had [[great-flood-1925|the great flood of 1925]]. There is nothing in the sources read for this article to connect the two.
+* Neighboring Brazil remembers the opposite, [[ceara-drought-1877|the Great Drought of Ceará]], when the rain stopped.
 `,
   tail: 'The desert of Peru went under in three months of rain. Farther south, in a desert where no rain had fallen for 172 months, there was also a day when it poured. What lived there, and what died?',
   src: [
@@ -96,5 +97,5 @@ The damage was great all the same. There were 169 people dead and 18 missing, an
     'Geophysical Institute of Peru (Ken Takahashi): Advances in the knowledge and prediction of El Niño and its diversity (in Spanish)',
     'PLOS ONE (2023): Reflections on the impact and response to the Peruvian 2017 Coastal El Niño event',
   ],
-  stamp: '37cea1432c191775',
+  stamp: 'a154cb18c32a3831',
 };

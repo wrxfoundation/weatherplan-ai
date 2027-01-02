@@ -59,6 +59,7 @@ Researchers lean toward several causes overlapping rather than a single culprit.
 * Farmers who raise sheep around there today also worry more about summers short of rain than about cold ones[^1].
 * This landscape, where Viking farms and the Inuit farms of today stand together, is on the World Heritage List under the name Kujataa[^5].
 * The story of cities that came to a stop in dry years is in [[maya-drought|The Maya and drought]], the cold that made all Europe shiver is in [[thames-frost-fair|The frost fairs on the Thames]], and the winter that takes the livestock is in [[dzud|The Mongolian dzud]].
+* Whether this was really a warm age is examined in [[medieval-warm-period|the Medieval Warm Period]]. The name Iceland is said to come from the story of [[floki-iceland|Floki]].
 `,
   tail: 'The dry summers of Greenland were written down in the mud of a lake. The dry summers of the Maya, on the other side of the world, were being written down by a stone in a cave. And it wrote one line a year.',
   src: [
@@ -68,5 +69,5 @@ Researchers lean toward several causes overlapping rather than a single culprit.
     'Smithsonian Magazine (2022): on the drought study and the objections to it',
     'UNESCO World Heritage: Kujataa Greenland',
   ],
-  stamp: '4e5be71f1b7cc1b3',
+  stamp: '6b727d6ed97d0f7a',
 };

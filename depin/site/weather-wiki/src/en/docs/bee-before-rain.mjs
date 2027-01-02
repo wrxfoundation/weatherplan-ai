@@ -61,6 +61,7 @@ What do bumblebees do when they get rained on? A 2024 study made artificial rain
 * Not every story about animals that foresee rain is right. The saying that [[cow-lying-rain|it will rain when cows lie down]] was named as false by Britain's Met Office.
 * A famous case of turning an animal's behavior into numbers is [[cricket-thermometer|the cricket thermometer]]. That one tells you the temperature now and not tomorrow's.
 * The strangest case in which bees and rain were tangled up came in the Cold War. Nations quarreled over what [[yellow-rain-1981|yellow rain]] really was.
+* Some people [[beekeeper-blossom-road|move their hives]] to follow the blossom and the weather.
 `,
   tail: 'After the story of bees that read the rain comes a story of bees that made it rain. In 1981 yellow drops fell from the sky, and people suspected a chemical weapon.',
   src: [
@@ -69,5 +70,5 @@ What do bumblebees do when they get rained on? A 2024 study made artificial rain
     'Clarke and Robert (Apidologie, 2018): Predictive modelling of honey bee foraging activity using local weather conditions',
     'Reeves and others (Royal Society Open Science, 2024): The behavioural responses of bumblebees Bombus terrestris to simulated rain',
   ],
-  stamp: '53cb07b8d57e9cb4',
+  stamp: 'e877daa42a915186',
 };

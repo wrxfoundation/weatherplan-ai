@@ -58,6 +58,7 @@ If it falls 10 m, the land laid bare reaches 112,000 square kilometers (43,000 s
 * The title of the 2020 paper is "The other side of sea level change". The researchers pointed out that shrinking lakes are missing from the big climate reports[^1].
 * Even if you mark out a protected area, it is no use once the shoreline moves. The team said that a form of protection that moves with the water is needed[^3].
 * The story of the side where the sea rises is in [[tuvalu-2100|Tuvalu]] and [[venice-gate-2100|Venice]]. What land looks like when water is gone for good can be seen in [[atacama|the Atacama]], and how frightening the dust from dry land can be in [[black-sunday-1935|Black Sunday of 1935]].
+* The winds on this sea can be fierce. In 2015 there was a major accident at [[guneshli-storm-2015|Guneshli]].
 `,
   tail: 'There was a day when dust from dry land turned midday into night. It was on the Great Plains of the United States in 1935.',
   src: [
@@ -65,5 +66,5 @@ If it falls 10 m, the land laid bare reaches 112,000 square kilometers (43,000 s
     'Naturalis Biodiversity Center (2020): Caspian crisis',
     'University of Leeds, EurekAlert (April 10, 2025): Caspian Sea decline threatens endangered seals',
   ],
-  stamp: '0a2a7db5534de530',
+  stamp: 'd4efd6ca58d00df2',
 };

@@ -66,6 +66,7 @@ But on May 5 the front page of the New York Times carried the story of the radio
 * Listening for the radio waves of distant thunder is a method used today to locate lightning. The [[megaflash|megaflash]], a single bolt that ran 829 km (515 miles), is lightning seen from a satellite.
 * When a thundercloud is charged, [[st-elmos-fire|St. Elmo's fire]] sometimes lights up the tips of a ship's masts. Sailors of old watched for thunder with their eyes, and Jansky with his ears.
 * When particles thrown out by the sun strike the atmosphere, the [[aurora|aurora]] appears. At such times, too, there is static in radio communications.
+* In Russia, [[popov-storm-detector-1895|Alexander Popov]] had already been listening for lightning in the static.
 `,
   tail: 'In some places the thunder that plagued Jansky strikes almost every night. Why does lightning flash night after night over one lake in Venezuela?',
   src: [
@@ -74,5 +75,5 @@ But on May 5 the front page of the New York Times carried the story of the radio
     'US National Institute of Standards and Technology: Grote Reber, Radio Astronomer',
   ],
   quotes: 'original',
-  stamp: '7ebfbaacae134075',
+  stamp: '0299d5d17d5678eb',
 };

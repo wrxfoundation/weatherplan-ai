@@ -68,6 +68,7 @@ The floor is earth. The ground was dug out, and charcoal, lime, salt and sand we
 * During the Japanese invasions of the 1590s, too, they escaped harm because the mountains were so deep[^1].
 * There is also a trace of a plan under President Syngman Rhee to put up a building with cast-iron roof tiles. It is the pile of tiles on the floor of the old hall[^3].
 * A way of drying a room with fire instead of wind is in [[ondol|ondol floor heating]]. A place where trying to control the air by machine ended in trouble is [[lascaux-cave-air|the cave of Lascaux]], and the Joseon instrument made to measure rain is [[cheugugi|the cheugugi]].
+* Another story of rain, damp and old treasures is that of [[muryeong-tomb-rain|the royal tomb that the rainy season uncovered]].
 `,
   tail: 'The bigger the building, the bigger the path for the wind. So could a building be so large that clouds form and rain falls inside it?',
   src: [
@@ -78,5 +79,5 @@ The floor is earth. The ground was dug out, and charcoal, lime, salt and sand we
     'Heo Nam-geon and others (2007): Ventilation windows and ventilation performance of Janggyeong Panjeon (in Korean)',
     'Seoul Shinmun (1995): Rain leaks into the woodblock storehouse at Haeinsa (in Korean)',
   ],
-  stamp: 'cf599cdcb0bbea37',
+  stamp: 'ab04eb5b5b2e4977',
 };

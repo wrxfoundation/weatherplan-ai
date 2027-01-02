@@ -57,6 +57,7 @@ Brian Toon of the University of Colorado said it is astonishing how much smoke c
 * Volcanic ash cools the Earth too when it rises high into the sky. The cold after the eruption of Tambora in 1815 is told in [[year-without-summer|the year without a summer]].
 * Dust from [[krakatoa-1883|the 1883 eruption of Krakatoa]] colored sunsets red around the world for months. It showed how far powder high in the sky can travel.
 * An asteroid impact brings a similar winter. The story goes on in [[bennu-2182|What if the asteroid Bennu hit Earth?]]
+* Dust and soot are thought to have blocked the Sun once before, in [[chicxulub-winter|the last winter the dinosaurs saw]].
 `,
   tail: 'There really was a year when dust in the sky wiped out the summer. In 1816, what fell on the fields of Europe and America?',
   src: [
@@ -65,5 +66,5 @@ Brian Toon of the University of Colorado said it is astonishing how much smoke c
     'Robock et al. (2019), Bulletin of the Atomic Scientists: How an India-Pakistan nuclear war could start, and have global consequences',
     'University of Colorado Boulder (August 15, 2022): Nuclear war would cause global famine and kill billions',
   ],
-  stamp: '40af145f7d330f31',
+  stamp: 'e34e3039522d6196',
 };

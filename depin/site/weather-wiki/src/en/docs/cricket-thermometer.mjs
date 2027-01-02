@@ -59,6 +59,7 @@ Korea's crickets are different species. We found no study that checks whether th
 * There is also a furry caterpillar that is supposed to foretell the winter. [[woolly-bear|The bands of the woolly bear]] are not as reliable as crickets.
 * The weight of air is told by [[barometer|the barometer]], and the strength of the wind by [[beaufort-scale|branches and waves]]. The temperature, you could say, is told by crickets.
 * Weather became a science thanks to people who counted for themselves and made a formula. One of them, who photographed more than 5,000 snowflakes, is [[wilson-bentley|Wilson "Snowflake" Bentley]].
+* Insects of the night change with the heat. [[cicada-tropical-night|Cicadas]] sing on through hot nights, and [[muju-fireflies|fireflies]] light up only in their season.
 `,
   tail: 'Crickets are quite good at telling you the temperature now. Can a groundhog tell you about the next six weeks?',
   src: [
@@ -66,5 +67,5 @@ Korea's crickets are different species. We found no study that checks whether th
     'Priceonomics: How crickets became thermometers',
     'Snopes: Cricket chirps and temperature',
   ],
-  stamp: 'b695dd822f952053',
+  stamp: '373285eb69676740',
 };

@@ -71,6 +71,7 @@ In 1972 there were two flights to the moon. They were Apollo 16 and 17. The stor
 * One satellite hit by the storm lost 5% of its power output in a few days. Normally that much would wear away over five years[^3].
 * Well-known stories of weather stepping into the skies of a war are [[kamikaze|the wind that stopped the Mongol fleet]] and [[d-day-forecast|the forecast for Normandy]]. This time the weather came from 150 million km (93 million miles) away.
 * The story of radio waves from a kitchen that were mistaken for a signal from space is in [[peryton-microwave-2015|the signal that came only at lunchtime]].
+* Solar storms shake the power on the ground and the satellites above it. In 1989 [[quebec-blackout-1989|Quebec went dark]], and in 2022 [[satellite-drag-2022|38 satellites]] came down.
 `,
   tail: 'The light that lit up the English sky that night was the aurora. How is it switched on?',
   src: [
@@ -80,5 +81,5 @@ In 1972 there were two flights to the moon. They were Apollo 16 and 17. The stor
     'University Corporation for Atmospheric Research (UCAR), A Vietnam War mystery',
     'NASA, How to protect astronauts from space radiation',
   ],
-  stamp: 'b0553c8c44cbd6ee',
+  stamp: '69a188b1de9cb764',
 };

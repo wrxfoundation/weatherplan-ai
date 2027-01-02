@@ -66,6 +66,7 @@ Warming the Earth as much as Budori wished is being done not by volcanoes but by
 * Some accounts give Budori's age when he left for the volcanic island as twenty-eight, but the original text says that the cold came back in the year he turned twenty-seven[^2].
 * The real year when a volcano took away the summer is [[year-without-summer|1816]]. After [[krakatoa-1883|Krakatoa]] erupted, the colors of the sun and the sky changed all over the world.
 * A film about a sky that has altered the climate is "[[day-after-tomorrow|The Day After Tomorrow]]". In that one the world freezes instead.
+* For Kenji Miyazawa’s story about the wind, see [[kaze-no-matasaburo|Matasaburo of the Wind]].
 `,
   tail: 'Not in a story but in real life, there was a year when a single volcano erased the summer over much of the world.',
   src: [
@@ -77,5 +78,5 @@ Warming the Earth as much as Budori wished is being done not by volcanoes but by
     'Osaka Science Museum: Arrhenius and Miyazawa Kenji (2022, in Japanese)',
     'US Geological Survey: Volcanoes can affect climate',
   ],
-  stamp: 'd58b05b4ad59287e',
+  stamp: '303a8632f285b1c6',
 };

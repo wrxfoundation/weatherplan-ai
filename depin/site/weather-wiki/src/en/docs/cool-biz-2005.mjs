@@ -52,6 +52,7 @@ The number was small, but something had changed. For the first time people asked
 * Once before, a prime minister had tried to spread a suit with short sleeves. All he heard was that it looked ridiculous[^2].
 * In the 1970s a US president appeared on television in winter wearing a sweater and asked people to save on heating. People laughed[^2].
 * There are also places that beat the heat with roofs and walls instead of clothes. They are [[yazd-windcatcher|the windcatchers of Yazd]] and [[hanok-eaves|the eaves of the hanok]], the traditional Korean house. Korea's own heat records are in [[summer-1994|the summer of 1994]] and [[yangsan-hottest-day|Yangsan's hottest day]].
+* Heat also changed office wear in Hawaii, with [[aloha-shirt|the aloha shirt]]. Japan has gone on to encourage [[higasa-danshi|men to carry parasols]].
 `,
   tail: 'A whole country was in a stir over whether people could bear 28 degrees. But in Seoul in the summer of 1994 there were 36 nights on which it did not fall below 25°C (77°F) even in the dark.',
   src: [
@@ -59,5 +60,5 @@ The number was small, but something had changed. For the first time people asked
     'NPR, New Hampshire Public Radio (2007): Japan Trades In Suits, Cuts Carbon Emissions',
     'AP, NBC News (2005): Summer dress in Japan’s government offices',
   ],
-  stamp: '9fe310df683bcbdf',
+  stamp: 'ccdbefa4fc961836',
 };

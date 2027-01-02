@@ -63,6 +63,7 @@ In the United States, when more than 6.4 mm (a quarter inch) of ice builds up on
 * Water in winter changes its form with a shift in temperature. When water vapor freezes directly, it becomes a [[snow-crystals|snow crystal]]. When cold raindrops freeze on a road, they become a sheet of glass.
 * Whether snow or rain falls from a winter sky also changes what a city remembers. In Korea the [[first-snow|first snow]] is a day for keeping promises. The first freezing rain tends to be news of accidents.
 * Fog makes black ice as well. Damp riversides, valleys and roads that lie in shade all day are places that easily freeze by themselves in winter[^6].
+* In [[china-ice-storm-2008|southern China]] in 2008, just before the Lunar New Year, this kind of rain stopped both roads and power lines.
 `,
   tail: 'There was a farmer who believed that every ice crystal had a face of its own. He photographed more than 5,000 snowflakes.',
   src: [
@@ -73,5 +74,5 @@ In the United States, when more than 6.4 mm (a quarter inch) of ice builds up on
     'Maeil Shinmun (2026): Black ice crashes at the Namsangju interchange (in Korean)',
     'Seoul Shinmun (2025): The four types of black ice (in Korean)',
   ],
-  stamp: 'be7a0ddfdc7fc4db',
+  stamp: '364e6e602aaa2f14',
 };

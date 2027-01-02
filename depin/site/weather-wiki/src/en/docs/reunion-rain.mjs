@@ -66,6 +66,7 @@ The value can change depending on which day you start counting from, or on wheth
 * The most rain in a single year came not from this island but from Cherrapunji. It was 26,470 mm (1,042 inches), from August 1860 to July 1861[^1].
 * The story of a long-lived storm that reached this same ocean is in [[freddy-2023|Cyclone Freddy]], and the heaviest hour of rain in Korea is in [[hourly-rain-record|Gunsan's 152.2 mm in one hour]].
 * There was a day when 870.5 mm (34.3 inches) fell on Gangneung, on Korea's east coast. That day is described in [[rusa-gangneung-870mm|Typhoon Rusa]].
+* The neighboring island of Mauritius was badly hit by [[carol-1960|Cyclone Carol]] in 1960.
 `,
   tail: 'Réunion set its records with rain brought by cyclones. So how do people live in a village where heavy rain comes every year without fail? Let us go to the hills of northeastern India.',
   src: [
@@ -76,5 +77,5 @@ The value can change depending on which day you start counting from, or on wheth
     'Météo-Paris (February 26, 2017): Gamède and the world rainfall records on Réunion (in French)',
     'Australian Bureau of Meteorology: World Record Rainfall',
   ],
-  stamp: '9e0067a47efd1f0d',
+  stamp: 'd38fd9cf758b9096',
 };

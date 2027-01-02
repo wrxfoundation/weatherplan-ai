@@ -61,6 +61,7 @@ A question still remains. In the fall female frogs don't make that much jelly, s
 * The nature reserve said that frogs were the likely answer but added that slime molds, fungi and blue-green algae can look similar[^3].
 * There are other cases in which something believed to have fallen from the sky had come from the ground. Compare [[kerala-red-rain|the red rain of Kerala]] and [[fish-rain|raining fish]].
 * Something as clear as jelly can also sprout from winter branches. This time it is [[hair-ice|hair ice]].
+* Among the things said to have fallen from the sky is [[kentucky-meat-shower-1876|meat]], in Kentucky in 1876.
 `,
   tail: 'The jelly on the grass belonged to frogs. But yellow drops that fell on leaves became a great quarrel between powers. In 1981 the United States called them poison gas.',
   src: [
@@ -68,5 +69,5 @@ A question still remains. In the fall female frogs don't make that much jelly, s
     'The Irish Times: Starshot, snot and algae that look like dog droppings',
     'Yahoo News UK (announcement by the Royal Society for the Protection of Birds): Mystery Over Weird Green Slime Solved',
   ],
-  stamp: '74300267ace45a6d',
+  stamp: '13be42dec69d45b4',
 };

@@ -61,6 +61,7 @@ For snow to pack, it needs to be slightly wet. Snow that falls when it is a litt
 * That year the family and neighbors began building in mid-November and finished on Christmas Eve[^4].
 * Why snow crystals all have different shapes is in the article on [[snow-crystals|snow crystals]], and the farmer who began to capture those shapes in photographs is in the article on [[wilson-bentley|Wilson Bentley]]. The feeling of waiting for the first snow is in the article on [[first-snow|first snow]].
 * In one town it was not a snowman but snowballs that fell foul of the rules. That is the story of [[severance-snowball-2018|the snowball fight in Severance]].
+* Snowmen became [[snowman-fatwa-2015|a matter of dispute]] in Saudi Arabia as well.
 `,
   tail: 'How many snowflakes made up Snowzilla? A farmer in Vermont spent his whole life looking at snowflakes one at a time.',
   src: [
@@ -70,5 +71,5 @@ For snow to pack, it needs to be slightly wet. Snow that falls when it is a litt
     'Anchorage Daily News (2023): Snowzilla returns to Airport Heights after 10-year hiatus',
     'Royal Meteorological Society, UK: White Christmas',
   ],
-  stamp: '2897209b93729801',
+  stamp: '5315e73bab4d155a',
 };

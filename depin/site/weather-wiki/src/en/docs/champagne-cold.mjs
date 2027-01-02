@@ -61,8 +61,9 @@ The weather did not leave the scene after that. Henry Vizetelly, an English writ
 * Fewer than 10,000 bottles of sparkling wine from Champagne were sold in 1710[^1].
 * When bubbles burst in a poured glass, tiny drops jump about 2.5 cm (1 inch) upward and carry the scent to your nose. Close to 2 million bubbles come out of one glass before it goes flat[^5].
 * In the days when Champagne was colder than it is now, [[thames-frost-fair|fairs were held on the frozen Thames]] across the water in London. In [[year-without-summer|1816]] even summer failed to come.
+* Winter makes other drinks as well: [[applejack-freeze|applejack]], strengthened by freezing, and [[lambic-coolship|lambic]], cooled in the winter night air.
 `,
   tail: 'In the vineyards of Champagne a cold spring was always a worry. But in 1816 spring was not followed by summer at all. What had happened, and where?',
   src: ['National Geographic: Who put the bubbles in Champagne?', 'Discover Magazine: A Brief History of Champagne', 'Atlas Obscura: How an English Energy Crisis Helped Create Champagne', 'Henry Vizetelly, Facts About Champagne and Other Sparkling Wines (19th-century book, Project Gutenberg)', 'Smithsonian Magazine: The Science of Champagne, the Bubbling Wine Created By Accident'],
-  stamp: '03dfe284d5be4c3a',
+  stamp: '821443d8d276c169',
 };

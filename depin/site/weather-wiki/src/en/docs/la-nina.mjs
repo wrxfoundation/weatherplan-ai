@@ -67,6 +67,7 @@ When La Niña comes, the average temperature of the whole Earth goes down a litt
 * El Niño comes a little more often than La Niña[^2].
 * If the state of the sea is known, the trend of the weather one to six months ahead can be estimated. That is why people who prepare ahead for farming, fishing and electricity look at this sea[^4].
 * The rain that poured down on the desert of Peru in 1925 was the work of the opposite side, [[peru-1925|a warm sea]].
+* The neighboring Indian Ocean has a seesaw of its own between east and west, [[indian-ocean-dipole|the dipole]].
 `,
   tail: 'On the other side of the seesaw, flowers bloomed in the desert and the sea stood empty.',
   src: [
@@ -77,5 +78,5 @@ When La Niña comes, the average temperature of the whole Earth goes down a litt
     'Kyunghyang Shinmun: strongest El Niño on record expected (November 6, 2026, in Korean)',
     'World Meteorological Organization (January 2026): WMO confirms 2025 was one of warmest years on record',
   ],
-  stamp: 'ab94cc7d5a52c7db',
+  stamp: 'ca39fdc708d9e39e',
 };

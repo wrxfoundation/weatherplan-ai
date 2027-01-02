@@ -59,6 +59,7 @@ This table is for going slowly. In the 1970s Canadian researchers put instrument
 * In January 1943 even tanks of nearly 50 tons crossed the ice[^1].
 * Ice roads in northern Europe and Canada have speed limits to this day. In Estonia several ice roads open every winter[^1].
 * A story of frozen water turning into a street is in [[thames-frost-fair|the fair on the frozen Thames]].
+* Two years earlier, the Soviet Union and Finland had fought [[winter-war-1939|the Winter War]] nearby.
 `,
   tail: 'There were people who saved a city by stepping out on the ice, and there were people who hid for four months on a snowy plateau and brought a factory to a stop.',
   src: [
@@ -66,5 +67,5 @@ This table is for going slowly. In the 1970s Canadian researchers put instrument
     'Gateway to Russia: How the Road of Life saved Leningrad',
     'Journal of Glaciology: Deflection of a floating ice sheet caused by moving vehicles',
   ],
-  stamp: 'e678b1fbd3b4b1c4',
+  stamp: 'ffdd63a02a737dde',
 };

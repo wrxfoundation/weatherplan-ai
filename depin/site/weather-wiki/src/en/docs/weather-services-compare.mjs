@@ -76,6 +76,7 @@ The way of telling people is harder to match, because warnings follow what the p
 * North Korea's agency has a name that means weather and hydrology. It looks after weather and rivers in one place. It began in July 1946 as the Central Meteorological Observatory and took its present name in 1961[^17].
 * Britain's service is called the Met Office. The modest word "office" comes from the small room that gathered records from the sea in 1854. The head of that room was [[fitzroy|FitzRoy]].
 * When you travel abroad, look less at the color than at which step it is and out of how many. In some countries yellow is the lowest, and in others it comes after green.
+* Checking another country’s forecast has earned a joking name in Korea: [[weather-exile-2020|weather exile]].
 `,
   tail: 'Agencies set the criteria, but the voice belongs to a person. And who that person is also differs from country to country.',
   src: [
@@ -98,5 +99,5 @@ The way of telling people is harder to match, because warnings follow what the p
     'Encyclopedia of Korean Culture: Hydro-Meteorological Service (in Korean)',
     'Japan Meteorological Agency (April 14, 2026): New disaster weather information begins May 29 (in Japanese)',
   ],
-  stamp: '84795a5a2728486b',
+  stamp: 'bb9c3b5bdbf36593',
 };

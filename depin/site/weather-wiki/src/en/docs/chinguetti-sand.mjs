@@ -68,9 +68,10 @@ A UNESCO report in 2006 worried about two things at once. Sandstorms were becomi
 * The dust of the Sahara does not stop here. Farther east, dust from [[bodele-dust|the Bodélé Depression]] crosses the ocean.
 * Some things said to be buried in the sand, like [[cambyses-army|an army of 50,000]], have still not been found.
 * Mud walls have to be plastered again after rain. In [[djenne-mud-mosque|Djenné]], Mali, that work is a festival for the whole town.
+* Elsewhere, wind and sea [[dooagh-beach-2017|gave the sand back]] to a beach.
 `,
   tail: 'A house built of mud wears away a little each time it rains. So there is a town where everyone turns out each year to plaster the walls again.',
   src: ['Smithsonian Magazine: Endangered Site: Chinguetti, Mauritania', 'UNESCO World Heritage Centre: Ancient Ksour of Ouadane, Chinguetti, Tichitt and Oualata', 'Euronews (AP): “Surrounded by an ocean of sand”: desertification in Chinguetti (2025)', 'Al Jazeera: The man guarding Mauritania’s rare Islamic texts (2026)'],
   quotes: 'original',
-  stamp: '69d36a86d56f39d6',
+  stamp: 'b7943583d105938a',
 };

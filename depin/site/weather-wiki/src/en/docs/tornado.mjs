@@ -66,6 +66,7 @@ The US National Weather Service says to go to a basement or an inner room withou
 * Compared with a typhoon or hurricane the wind is stronger but the area far smaller. The property damage they do in the United States in a year is about one-tenth of that from hurricanes[^2].
 * The cloud that gave birth to the Goyang tornado rose to a height of 12 km (39,000 feet)[^4]. A cloud that had grown to the height where airliners fly was sitting on top of the greenhouses.
 * The twister in the movie lifted up [[oz-tornado|Dorothy's house]]. The US tornado in which the most people died is [[tri-state-tornado-1925|the one that crossed three states in 1925]].
+* A picture of a storm chaser [[tornado-proposal-2017|proposing in front of a tornado]] also spread widely.
 `,
   tail: 'Was the tornado of 1925, in which 695 people died, really never broken off once while it crossed three states?',
   src: [
@@ -78,5 +79,5 @@ The US National Weather Service says to go to a basement or an inner room withou
     'US National Weather Service, Norman: The Enhanced Fujita Scale',
     'US National Weather Service: During a Tornado',
   ],
-  stamp: 'a1c844f7f0bb86e2',
+  stamp: 'f28f738764884794',
 };

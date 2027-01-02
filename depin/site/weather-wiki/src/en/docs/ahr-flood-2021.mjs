@@ -56,6 +56,7 @@ The amount of water was about the same, yet the level was higher in 2021. Roggen
 * Since February 2023 Germany has used emergency alerts that sound loudly on every cell phone in the area concerned[^7].
 * Of the houses that were destroyed, only 34 may not be rebuilt. Critics say a wider strip should be kept empty[^7].
 * High-water marks on a wall are not enough on their own to compare an old flood with a recent one[^5]. For a great river flood in Korea see [[great-flood-1925|the flood of 1925]], for mountain streams that swelled overnight [[rusa-gangneung-870mm|Typhoon Rusa and Gangneung]], for why rain clouds stall in one place [[jet-stream|the jet stream]], and for the different ways rivers overflow [[flood|floods]].
+* Germany’s flood records also include [[magdalene-flood-1342|the St. Mary Magdalene’s flood of 1342]].
 `,
   tail: 'A valley town where the water rose overnight: Korea’s east coast has known that too. What happened in Gangneung on the day 870 mm of rain fell?',
   src: [
@@ -67,5 +68,5 @@ The amount of water was about the same, yet the level was higher in 2021. Roggen
     'SRF, Swiss public broadcaster (2024): Ahr valley disaster was unforeseeable, investigation closed (in German)',
     'Federal Agency for Civic Education, Germany (2023): After the 2021 flood on the Ahr (in German)',
   ],
-  stamp: '8a9fd22ac74aacb6',
+  stamp: 'e3c175096aace7a9',
 };

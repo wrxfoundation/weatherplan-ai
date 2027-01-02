@@ -69,6 +69,7 @@ export default {
 * 지금까지 잰 가장 높은 기온은 [[death-valley-1913|데스밸리]], 우리나라에서는 [[yangsan-hottest-day|양산]]이다.
 * 거꾸로 몸이 너무 식어 버리는 병은 [[hypothermia|저체온증]]이다. 여름에도 생긴다.
 * 이 글은 공공기관의 안내를 간추린 것이고, 의사의 진료를 대신하지 않는다.
+* 더위의 짐은 바깥에서 일하는 사람에게 몰린다. [[heat-food-delivery|더운 날의 배달]]과 [[cane-kidney|사탕수수밭의 콩팥병]]이 그 이야기다.
 `,
   tail: ['우리나라의 여름이 가장 오래 펄펄 끓었던 해는 언제일까?', 'summer-1994'],
   src: [['미국 기상청, 더위와 관련된 병', 'https://www.weather.gov/safety/heat-illness'],

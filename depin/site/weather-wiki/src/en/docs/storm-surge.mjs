@@ -60,6 +60,7 @@ A [[tsunami|tsunami]] also sends the sea onto the land, but it is a different th
 * After a surge has gone back out, there is still work to do. Salt water gets into estuaries and wetlands and kills plants and trees, and snakes driven off the land sometimes come into towns[^1].
 * Low air pressure also pulls the sea up a little. But most of a surge is the work of the wind.
 * During a surge, being below ground is extremely dangerous. Once water begins to come in, do not go down to get your car out. The same goes for [[osong-2023|low-lying roads]].
+* The same surge reaches a different height depending on whether it lands at high or low water. Why the sea rises and falls twice a day is explained in [[tides|tides]].
 `,
   tail: 'What happened in the Bay of Bengal that night, and what changed afterward?',
   src: [
@@ -70,5 +71,5 @@ A [[tsunami|tsunami]] also sends the sea onto the land, but it is a different th
     'University of Rhode Island: The Bhola cyclone of 1970',
     'Seoul Shinmun (September 15, 2003): Masan, clawed by a typhoon (in Korean)',
   ],
-  stamp: '61d9dc355111db8c',
+  stamp: '45158c76925dc767',
 };

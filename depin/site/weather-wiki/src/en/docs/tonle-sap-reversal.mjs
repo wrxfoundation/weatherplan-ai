@@ -72,8 +72,9 @@ When the river turns around again, grown fish and eggs ride the water out to the
 * The Mekong has another riddle too. Farther upstream, red balls of fire are said to rise from the river, [[naga-fireballs|the Naga fireballs]].
 * There was another place where the height of the river foretold how the year would go. It was [[nilometer|the nilometer]] in Egypt.
 * [[el-nino|El Niño]] is thought to have helped bring on the drought of 2019[^4].
+* Another river whose water runs against the season is Africa’s [[okavango-dry-flood|Okavango]]. [[angkor-drought|Angkor]], which grew up beside the Tonle Sap, could not withstand drought.
 `,
   tail: 'There was once a country that carved the height of the river on a stone column and even set its taxes by it. Too little water meant trouble, and so did too much.',
   src: ['Stimson Center: When will this year’s Tonle Sap reversal occur? (2019)', 'KPBS (NPR): The Lake That Feeds The Mekong Basin Is Facing A Shortage Of Fish (2019)', 'The Jakarta Post (Reuters): Fishermen without fish as Cambodia’s river reversal runs late (2020)', 'Stimson Center: Tonle Sap Lake Finally Begins to Expand After Weakened Mekong Monsoon Pulse (2019)', 'Chua et al.: Drastic decline of flood pulse in the Cambodian floodplains (HESS, 2022)', 'Al Jazeera: Cambodia’s Water Festival (2010)'],
-  stamp: '4e4119300ef94134',
+  stamp: '59dd1aae9358a424',
 };

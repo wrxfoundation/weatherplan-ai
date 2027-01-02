@@ -58,6 +58,7 @@ This doesn't mean that mood and weather have nothing to do with each other. Some
 * There is also a story of how the feelings of a rainy day were settled with food. It is [[rain-and-jeon|rainy-day pancakes]].
 * For someone who is happy while getting rained on, [[singin-in-the-rain|the dance in the rain]] from the movie comes to mind first. The actor is said to have had a high fever that day.
 * In fiction rain sometimes calls for a parting too. The best-known example in Korea is [[sonagi|the short story "Sonagi" (The Shower)]].
+* Others have measured weather and mood in different ways: whether [[rain-mood-contagion|posts from a rainy city]] spread to a sunny one, whether [[spring-thirty-minutes|thirty minutes outdoors in spring]] changes how people feel, and whether [[sunny-day-flirt-2013|flirting works better in sunshine]].
 `,
   tail: 'If you ask the movies whether a clear sky really makes people happy, the answer is plain. The one dancing in the rain looks far happier.',
   src: [
@@ -65,5 +66,5 @@ This doesn't mean that mood and weather have nothing to do with each other. Some
     'Journal article (2013): Does life seem better on a sunny day?',
     'British Psychological Society: on weather and mood (2019)',
   ],
-  stamp: 'd8b19fc398d368cf',
+  stamp: '30984aeb9fbc7b97',
 };

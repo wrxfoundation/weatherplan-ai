@@ -70,8 +70,9 @@ Ordinary people read the coming year from the weather on the day. If it was mild
 * In winter the roadside taverns sold it too, to fill the stomachs of people on the road[^5]. For food on a rainy day, there is [[rain-and-jeon|jeon]].
 * On the day of the solstice people wrote the Chinese character for snake and pasted it upside down on a wall or pillar. It was meant to keep out snakes and other bad things[^4].
 * In the Southern Hemisphere it is the reverse. Korea's winter solstice is the longest day of the year there.
+* Around the winter solstice, Joseon handed out [[joseon-almanac|the almanac]] for the coming year.
 `,
   tail: 'On those long winter nights, where was the coldest place in South Korea? It is not Cheorwon, the town most Koreans would name.',
   src: ['Segye Ilbo: Rice cake instead of porridge on a baby solstice (December 22, 2025) (in Korean)', 'Aju Business Daily: The solstice and little New Year (Won Yong-jun, December 20, 2017) (in Korean)', 'Seoul Metropolitan Government news: Enjoying the solstice, the little New Year (December 23, 2025) (in Korean)', 'Encyclopedia of Korean Culture: Dongji (in Korean)', 'Encyclopedia of Korean Culture: Patjuk (in Korean)'],
-  stamp: '8ac75f740133c26a',
+  stamp: '6956c9795e18f742',
 };

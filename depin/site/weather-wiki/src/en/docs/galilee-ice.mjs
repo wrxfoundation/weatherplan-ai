@@ -61,6 +61,7 @@ For the bars we turned the odds into the number of times in a thousand years. Th
 * Rivers that do not freeze today did freeze in colder ages. London's [[thames-frost-fair|frost fairs]], held on the Thames, are an example.
 * The [[sailing-stones|sailing stones]] of Death Valley, which moved by themselves, are another riddle solved by thin sheets of ice and wind. That one people saw with their own eyes and confirmed.
 * How far down does cold go? The answer is at [[vostok-1983|Vostok Station]] in Antarctica.
+* The same lake has the story of [[galilee-storm|a sudden squall]] as well.
 `,
   tail: 'Heavy stones on a desert floor made tracks all by themselves. For a long time nobody knew why, and the culprit was thin ice that is there only in the morning. How was it caught?',
   src: [
@@ -69,5 +70,5 @@ For the bars we turned the odds into the number of times in a thousand years. Th
     'Journal of Geophysical Research (2007): Lake Kinneret case',
     'Live Science (2006): Jesus Could Have Walked on Ice, Scientist Says',
   ],
-  stamp: '0358f4b67b3702c1',
+  stamp: 'c8f757d48065b8dc',
 };

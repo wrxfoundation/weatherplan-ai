@@ -59,6 +59,8 @@ In northwestern Europe the wind usually blows from the west. For an east wind to
 * Dates differ by source. England used **the old calendar** until 1752, so its dates are ten days behind. The dates here are on the new calendar[^4].
 * The number of soldiers he brought also differs by source, from 15,000 to 28,000[^1][^3].
 * Another story of wind direction deciding history is [[kamikaze|the divine wind]] that struck the fleets off Japan. How to gauge the strength of the wind is in the article on the [[beaufort-scale|Beaufort wind scale]].
+* Another army that waited for a wind to England was that of [[norman-wind-1066|William the Conqueror]] in 1066.
+* Exactly a hundred years earlier, [[spanish-armada-1588|the Spanish Armada]] came for England and was scattered by storms.
 `,
   tail: 'People were waiting for the wind 108 years later too. This time a French fleet got to just off Ireland, close enough to toss a biscuit ashore.',
   src: [
@@ -67,5 +69,5 @@ In northwestern Europe the wind usually blows from the west. For an east wind to
     'The Guardian (via Inkl): How wind direction changed the course of English history in 1688',
     'The Irish Times: Of Popish winds and Popish plots',
   ],
-  stamp: '2f72ada4ab3d0c28',
+  stamp: 'aeb94800042d55b4',
 };

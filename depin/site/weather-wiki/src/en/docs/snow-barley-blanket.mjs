@@ -72,6 +72,7 @@ Snow was not always welcome, either. According to a newspaper, the Annals of the
 * How a snowflake grows into a shape that holds air is in [[snow-crystals|Snow crystals]].
 * Farmers were not the only ones who waited for the first snow. The royal family's first-snow prank is in [[first-snow|First snow in Korean dramas]], and a place where snow becomes not a blanket but a wall is in [[snow-country|The snow in "Snow Country"]].
 * Here is another weather proverb from the fields. The one that reads a clear day in a foggy morning is in [[morning-fog-proverb|Morning fog and a sunny day]].
+* [[snow-carrot|Snow carrots]] spend the winter under the same kind of blanket, and [[frost-sweet-spinach|winter spinach]] turns sweet in the cold.
 `,
   tail: 'Pick out a single flake from the snow that covers the barley and look closely. People say no two are alike. Why does snow grow with six corners?',
   src: [
@@ -82,5 +83,5 @@ Snow was not always welcome, either. According to a newspaper, the Annals of the
     'FAO AGRIS: Winter wheat survival and soil temperatures under snow (1979)',
     'US National Snow and Ice Data Center: Why Snow Matters',
   ],
-  stamp: 'dd7202ed93c96021',
+  stamp: '430f478c7ade45ae',
 };

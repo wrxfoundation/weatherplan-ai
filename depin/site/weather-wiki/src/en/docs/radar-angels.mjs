@@ -59,6 +59,7 @@ At the same moment, on the screen of the weather office far away, rings were spr
 * Swarms of mayflies, wildfire smoke and dust from the Sahara also show up on radar[^2].
 * Birds are not the only reason radar sees things in an empty sky. When temperatures form layers, radio waves bend toward the ground, and distant buildings or trees can show up[^2].
 * The [[washington-ufo-1952|unidentified flying objects]] over Washington in 1952 are also a story that began on a radar screen.
+* [[ladybug-winter-mountain|Ladybugs]] also travel in swarms on the wind, heading for the mountains to spend the winter.
 `,
   tail: 'The angels were birds. But what if people disappeared into a cloud? At Gallipoli in 1915 a British unit vanished in the middle of a battle. Fifty years later someone came forward who said they had seen it march into a cloud.',
   src: [
@@ -67,5 +68,5 @@ At the same moment, on the screen of the weather office far away, rings were spr
     'IEEE Aerospace and Electronic Systems Society: The History Column: Ring Angels',
     'US National Weather Service, Binghamton: Radar detection of birds',
   ],
-  stamp: 'cb0354821e36cbc2',
+  stamp: '2c57e6c48b6ce4f9',
 };

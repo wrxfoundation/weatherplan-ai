@@ -66,6 +66,7 @@ This way of flying has one great weakness. **It does not work without wind.** In
 * For an albatross of 8.5 kg (19 pounds) flying at 70 km/h (43 mph), the energy it needs, converted to gasoline, comes to about 0.9 liters (a quarter gallon) a day. [*This comparison is from the paper. The albatross gets this energy from the wind, not from food.][^1]
 * A hummingbird beats its wings about 70 times a second and eats up to three times its own weight every day. It lives in exactly the opposite way to an albatross[^2].
 * High in the sky there is a much stronger path of wind, the [[jet-stream|jet stream]]. Airplanes ride it to save time.
+* Other long-distance birds that read the wind are [[arctic-tern-wind|the Arctic tern]], which travels between the two poles, and [[godwit-b6-2022|the godwit B6]], which crossed the Pacific without a stop.
 `,
   tail: 'Airplanes ride a river in the sky called the jet stream. Who found it?',
   src: [
@@ -75,5 +76,5 @@ This way of flying has one great weakness. **It does not work without wind.** In
     'Sakamoto et al., on heart rate and flapping in black-browed albatrosses (2013)',
     'British Antarctic Survey: Global circumnavigations: tracking year-round ranges of nonbreeding albatrosses',
   ],
-  stamp: '5604cea3a2c69288',
+  stamp: '946f8fc538764632',
 };

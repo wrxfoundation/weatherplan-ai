@@ -57,6 +57,7 @@ The newspaper commentary compared these three as well and asked whether it would
 * There are days when only schools are closed and workplaces stay open. When it is not clear whether the wind will reach the standard, classes alone can be stopped first for the safety of students[^1].
 * Neighboring cities are supposed to consult with one another before they announce. If only one side has a day off, people who commute between them get confused[^1].
 * How to read the names and strength of typhoons can be seen in [[typhoon-names|typhoon names]] and [[typhoon-wind-minutes|1 minute and 10 minutes]]. Stories of typhoons that came to South Korea are in [[typhoon-hinnamnor-2022|Hinnamnor]] and [[typhoon-maemi-2003|Maemi]].
+* One typhoon the people of Taiwan do not forget is [[morakot-2009|Morakot]], in 2009.
 `,
   tail: 'What counts as a "strong typhoon" differs from country to country too. They measure the same typhoon and get different numbers. It is the difference between 1 minute and 10 minutes.',
   src: [
@@ -66,5 +67,5 @@ The newspaper commentary compared these three as well and asked whether it would
     'Storm Media: How strong must wind and rain be for a typhoon day off? (in Chinese)',
     'NOWnews (2024): Standards and pay for typhoon days off (in Chinese)',
   ],
-  stamp: 'beb64e69efb1b04a',
+  stamp: '851fb112f36510f1',
 };
