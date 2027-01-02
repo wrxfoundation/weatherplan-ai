@@ -52,7 +52,7 @@ if(typeof document!=='undefined')(()=>{
   Z.forEach(e=>{const u=+e.dataset.u,g=e.dataset.g&&e.dataset.g.split(',').map(Number);set($('.y-ov',e),F2.t(o.x+u*10)+'<small>도</small>');$('.y-ob',e).style.cssText=`--a:${W(g?g[0]:u)}%;--b:${W(g?g[1]:u)}%;--m:${W(u)}%`});set($('.y-o0'),F2.t(o.x)+'도');
   $$('.y-nt tbody tr').forEach((e,i)=>e.toggleAttribute('data-on',i===pl));
   $$('[data-q]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.q==='t'?F2.doy(now.getMonth()+1,Math.min(now.getDate(),F2.ML[now.getMonth()])):+b.dataset.q)===k)));
-  const[m,dd]=F2.md(k);history.replaceState(null,'',`?place=${encodeURIComponent(p.n)}&day=${pad(m)}-${pad(dd)}&year=${yr}`+location.hash)};
+  const[m,dd]=F2.md(k);try{history.replaceState(null,'',`?place=${encodeURIComponent(p.n)}&day=${pad(m)}-${pad(dd)}&year=${yr}`+location.hash)}catch(e){}};
  const tell=()=>{say.textContent=`${P[pl].n} ${F2.say(k)}. `+UP.map((u,i)=>`${C.nm[i]} 낮 ${F2.t(o.x+u)}도`).join(', ')};
  let tm;const go=(keep,quiet)=>{draw(keep);clearTimeout(tm);if(!quiet)tm=setTimeout(tell,500)};
  const place=i=>{const e=$('.y-er');e.hidden=true;R.toggleAttribute('data-wait',!D[P[i].st]);return load(P[i].st).then(v=>{d=v;pl=i;store.set('ww-y21',P[i].n);go(1)}).catch(()=>{e.hidden=false;$('#y-pl').value=pl}).finally(()=>R.removeAttribute('data-wait'))};
