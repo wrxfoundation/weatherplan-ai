@@ -3,9 +3,9 @@
 // 영문판을 만들고, 한국어 쪽에 언어 단추와 검색용 언어 표시를 끼운다. build.mjs 가 만든 결과만 만지고 원본은 건드리지 않는다. 쓰는 법은 src/en/WRITING-EN.md
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
 import {render,esc} from './src/markup.mjs';import {ico,CATICO,GENREICO} from './src/icons.mjs';import * as HOME from './src/home.mjs';
-import {loadEn,stamp,curl} from './src/en/load.mjs';import {lintEn} from './check-en.mjs';import {FIG} from './src/en/figs.mjs';import {XFIG,addFigs,fit} from './src/en/figs-fit.mjs';import {PLAY} from './src/en/play.mjs';
+import {loadEn,stamp,curl} from './src/en/load.mjs';import {lintEn} from './check-en.mjs';import {FIG} from './src/en/figs.mjs';import {XFIG,addFigs,fit} from './src/en/figs-fit.mjs';import {PLAY} from './src/en/play.mjs';import {MOREEN} from './src/en/days.mjs';
 import {NAME,CATS,CATNOTE,GENRES,REGIONS,MONTHS,STARTERS,COPY,TRY,HERO,TEXT,PATTERN,JS,KEYS,ALLOW} from './src/en/ui.mjs';
-const {HEROES,ODDDOCS}=HOME;
+const {HEROES}=HOME;
 const HERE=path.dirname(fileURLToPath(import.meta.url)),S=path.join(HERE,'src'),E=path.join(S,'en'),HTML=process.argv.includes('--html'),OUT=path.join(HERE,HTML?'preview':'www'),DIR=path.join(OUT,'en');
 const fail=m=>{console.error('영문판 멈춤: '+m);process.exit(1)},HAN=/[ㄱ-ㅎ가-힣]/;
 if(!fs.existsSync(path.join(OUT,'index.html')))fail(`${path.basename(OUT)}/ 가 없다. build.mjs 를 먼저 돌린다`);
@@ -20,7 +20,9 @@ const json=o=>JSON.stringify(o).replace(/</g,'\\u003c'),n=x=>x.toLocaleString('e
 // 가나다 대신 ABC: 따옴표와 앞머리 The 는 빼고 줄을 세운다
 const bare=d=>d.title.replace(/^[^A-Za-z0-9\u00c0-\u024f]+/,'').replace(/^The [^A-Za-z0-9\u00c0-\u024f]*/,'');
 const docs=await loadEn(),ALL=[...docs.values()].sort((a,b)=>bare(a).localeCompare(bare(b),'en')),has=s=>docs.has(s);
-for(const d of ALL){const e=lintEn(d);if(e.length)fail(d.slug+': '+e.join(' / '));if(d.raw.stamp&&d.raw.stamp!==stamp(d.ko))console.warn('살필 것: 옮긴 뒤에 한국어 글이 바뀜',d.slug);if(ODDDOCS?.includes(d.slug)&&!d.genre.includes('odd'))d.genre=[...d.genre,'odd']}
+for(const d of ALL){const e=lintEn(d);if(e.length)fail(d.slug+': '+e.join(' / '));if(d.raw.stamp&&d.raw.stamp!==stamp(d.ko))console.warn('살필 것: 옮긴 뒤에 한국어 글이 바뀜',d.slug);}
+// 장르는 build.mjs 가 태그로 모아 둔 것(data.js 의 e)을 그대로 쓴다. 글이 모자라 한국어 쪽에 없는 장르 칸은 영어 쪽에도 없다
+{const w={};new Function('window','with(window){'+fs.readFileSync(path.join(OUT,'data.js'),'utf8')+'}')(w);const W=w.WW,G=new Map(W.items.map(x=>[x.s,x.e]));for(const k of Object.keys(W.genres))if(!GENRES[k])fail('장르의 영어가 없다(src/en/ui.mjs) '+k);for(const k of Object.keys(GENRES))if(!W.genres[k])delete GENRES[k];for(const d of ALL)d.genre=(G.get(d.slug)||fail('data.js 에 없는 글 '+d.slug)).filter(k=>GENRES[k])}
 // 현상 글 원리 그림
 const NX=await addFigs(docs,fail);Object.assign(FIG,XFIG);
 // 화면 말 바꾸기: 글 마디와 이름표 속성에 남은 한글을 사전으로 바꾼다. 사전에 없으면 멈춘다
@@ -45,7 +47,9 @@ const plainOf=d=>R[d.slug].plain,mins=d=>Math.max(1,Math.round((d.lead+' '+plain
 const overview=d=>{const p=d.body.split('\n').map(s=>s.trim()).find(s=>s&&!s.startsWith('=='));return p.replace(/\[\[[a-z0-9-]+\|([^\]]+)\]\]/g,'$1').replace(/\[\^\d+\]|\s*\[\*[^\]]+\]|\*\*/g,'').replace(/\([가-힣 ]+, /g,'(').replace(/ \([가-힣 ]+\)/g,'')};
 const brief=(s,max=160)=>{if(s.length<=max)return s;const l=s.split(/(?<=[.?!]”?)\s+/);let o=l[0];for(const x of l.slice(1)){if((o+' '+x).length>max)break;o+=' '+x}return o};
 const day=s=>{const[y,m,d]=s.split('-');return`${MONTHS[m-1]} ${+d}, ${y}`};
-const days=ALL.flatMap(d=>d.days.map(([md,y,t])=>{const[m,dd]=md.split('-').map(Number);return{m,d:dd,y,t,s:d.slug}})).sort((a,b)=>a.m-b.m||a.d-b.d||(a.y||0)-(b.y||0));
+// 「오늘, 그날의 날씨」가 있으면 한국어 쪽처럼 날짜를 확인한 사건만 쓴다. 글의 days 에 없는 일의 영어는 src/en/days.mjs
+const THAT=fs.existsSync(path.join(S,'thatday.mjs'))?await import('./src/thatday.mjs'):null,ONCE=THAT&&new Set(THAT.MORE.map(x=>x[0]+' '+x[1]));
+const days=(THAT?THAT.events(new Map(ALL.map(d=>[d.slug,d.ko]))).out.map(e=>{const k=e.s+' '+e.md,d=docs.get(e.s),i=ONCE.has(k)?-1:d.ko.days.findIndex(x=>x[0]===e.md&&x[2]===e.t);return{m:+e.md.slice(0,2),d:+e.md.slice(3),y:e.y,t:i<0?MOREEN[k]||fail('그날의 일에 영어가 없다(src/en/days.mjs) '+k):d.days[i][2],s:e.s,o:e.soft}}):ALL.flatMap(d=>d.days.map(([md,y,t])=>{const[m,dd]=md.split('-').map(Number);return{m,d:dd,y,t,s:d.slug}}))).sort((a,b)=>a.m-b.m||a.d-b.d||(a.y||0)-(b.y||0));
 const yearOf=d=>(d.days.find(x=>x[1])||[])[1],eraOf=y=>!y?'':y<1900?'a':y<2000?'b':'c',ERAS={a:'Before 1900',b:'1900 to 1999',c:'2000 and later'};
 const near=d=>{const sc=x=>(R[d.slug].links.has(x.slug)?3:0)+(R[x.slug].links.has(d.slug)?2:0)+x.ko.tags.filter(t=>d.ko.tags.includes(t)).length*2+x.genre.filter(g=>d.genre.includes(g)).length+(x.cat===d.cat?1:0)+(x.region===d.region?1:0);return ALL.filter(x=>x!==d).map(x=>[sc(x),x]).sort((a,b)=>b[0]-a[0]).map(x=>x[1])};
 
@@ -115,7 +119,7 @@ page('',{home:1,here:'home',og:'world-og.jpg',desc:DESC,
 <p class="try">${TRY.filter(([s])=>has(s)).map(([s,t])=>`<a href="${L(s)}">${esc(t)}</a>`).join('')}<a href="${L(ALL[0].slug)}" data-random>${I.dice}Random</a></p></div></div>${PAUSE}</section>
 <section class="blk gal" id="stories"><div class="wrap"><div class="head"><h2>Start with these stories</h2>${ALL.length<koDocs.size?`<p>${ALL.length<100?'The first batch in English. ':''}More are on the way.</p>`:''}</div>
 <div class="grid one">${[...STARTERS.filter(has).map(s=>docs.get(s)),...ALL.filter(d=>!STARTERS.includes(d.slug))].slice(0,9).map(card).join('')}</div><p class="all0"><a class="btn line" href="${L('docs')}">${ico('grid')}See all ${COUNT}</a></p></div></section>
-<section class="blk" id="today"><div class="wrap today" data-s="${T0.slug}"><a class="pic" href="${L(T0.slug)}" tabindex="-1" aria-hidden="true">${pic(T0,'(max-width:820px) 100vw, 620px')}</a><div class="tt"><p class="when">${MONTHS[+T0.days[0][0].slice(0,2)-1]} ${+T0.days[0][0].slice(3)}</p><h2><a href="${L(T0.slug)}">${esc(T0.title)}</a></h2><p class="lead">${esc(T0.hook)}</p><p class="ev0"></p><div class="mon"><h3 class="hi">${ico('cal')}Around this time of year</h3><ul>${days.slice(0,6).map(d=>`<li><a href="${L(d.s)}"><b>${MONTHS[d.m-1].slice(0,3)} ${d.d}</b><span>${esc(d.t)}</span><small>${d.y||''}</small></a></li>`).join('')}</ul></div></div></div></section>
+<section class="blk" id="today"><div class="wrap today" data-s="${T0.slug}"><a class="pic" href="${L(T0.slug)}" tabindex="-1" aria-hidden="true">${pic(T0,'(max-width:820px) 100vw, 620px')}</a><div class="tt"><p class="when">${MONTHS[+T0.days[0][0].slice(0,2)-1]} ${+T0.days[0][0].slice(3)}</p><h2><a href="${L(T0.slug)}">${esc(T0.title)}</a></h2><p class="lead">${esc(T0.hook)}</p><p class="ev0"></p><div class="mon"><h3 class="hi">${ico('cal')}Around this time of year</h3><ul>${days.slice(0,6).map(d=>`<li><a href="${L(d.s)}"><b>${MONTHS[d.m-1].slice(0,3)} ${d.d}</b><span>${esc(d.t)}</span><small>${d.y<0?-d.y+' BC':d.y||''}</small></a></li>`).join('')}</ul></div></div></div></section>
 <section class="blk idx"><div class="wrap"><div class="head"><h2 class="hi">${ico('grid')}Browse by topic</h2></div><table class="ct"><caption>Articles by topic</caption><thead><tr><th scope="col">Topic</th><th scope="col">What it covers</th><th scope="col">Articles</th></tr></thead><tbody>${cats.map(([k,v,l])=>`<tr><th scope="row"><a href="${docsUrl('c='+k)}">${ico(CATICO[k])}<span>${v}</span></a></th><td class="cn">${CATNOTE[k]}</td><td><ul>${l.slice(0,12).map(d=>`<li><a href="${L(d.slug)}">${esc(d.title)}</a></li>`).join('')}</ul></td></tr>`).join('')}</tbody></table></div></section>`});
 
 // ── 모든 글
@@ -176,7 +180,7 @@ ${HTML?'':`<h2>Counting visits</h2><p>We count page visits to learn which articl
 const strip=s=>s.replace(/\/\*[\s\S]*?\*\//g,'').replace(/(^|[\s;{}])\/\/.*$/gm,'$1');
 let js='';for(const f of Object.keys(JS)){let s=strip(fs.readFileSync(path.join(S,f),'utf8'));for(const[a,b]of JS[f]){if(!s.includes(a))fail(`${f} 에서 바꿀 말을 못 찾았다(원본이 바뀜): ${a.slice(0,70)}`);s=s.replaceAll(a,b)}
  let t=s;for(const x of ALLOW)t=t.replaceAll(x,'');const left=t.split('\n').filter(x=>HAN.test(x));if(left.length)fail(`${f} 에 옮기지 않은 말이 있다: ${left[0].match(/.{0,40}[ㄱ-ㅎ가-힣].{0,40}/)[0]}`);js+=s+'\n'}
-js=js.replaceAll("'video/",`'${A}video/`).replace("s.src='text.js'",`s.src='${HTML?'':'/en/'}text.js'`).replace("'use strict';\nvar D=document",`'use strict';\nvar MN=${json(MONTHS)};function ago(n,u){return n+' '+u+(n===1?'':'s')+' ago'}\nvar D=document`);
+js=js.replaceAll("'video/",`'${A}video/`).replace("s.src='text.js'",`s.src='${HTML?'':'/en/'}text.js'`).replace("'use strict';\nvar D=document",`'use strict';\nvar MN=${json(MONTHS)};function ago(n,u){return n.toLocaleString('en-US')+' '+u+(n===1?'':'s')+' ago'}\nvar D=document`);
 for(const k of KEYS)js=js.replaceAll(`'${k}'`,`'${k.replace('ww-','ww-en-')}'`);
 if(!js.includes('var MN='))fail('app.js 의 머리가 바뀌었다');
 
@@ -186,7 +190,7 @@ fs.rmSync(DIR,{recursive:true,force:true});fs.mkdirSync(DIR,{recursive:true});
 for(const[k,h]of Object.entries(pages)){const m=h.replace(/<(\w+)[^>]*lang="ko"[^>]*>[\s\S]*?<\/\1>/g,'').replace(/<script[\s\S]*?<\/script>/g,'').replace(/title="한국어로 보기"/,'').replace(/href="[^"]*"/g,'').match(/.{0,50}[가-힣].{0,30}/);if(m)fail(`${k}: 한글이 남음 ${m[0]}`);fs.writeFileSync(path.join(DIR,k+'.html'),h)}
 fs.writeFileSync(path.join(DIR,'app.js'),js);
 fs.copyFileSync(path.join(E,'en.css'),path.join(DIR,'en.css'));
-fs.writeFileSync(path.join(DIR,'data.js'),'window.WW='+json({cats:CATS,regs:REGIONS,genres:GENRES,works:{},sub:[],items:ALL.map(d=>({s:d.slug,h:L(d.slug),t:d.title,k:d.hook,i:A+'img/'+d.img,a:d.alt,c:d.cat,r:d.region,e:d.genre,w:'',o:'',g:d.tags,n:d.names,p:d.place||'',y:eraOf(yearOf(d)),yy:yearOf(d)||0,m:mins(d)})),days:days.map(({m,d,y,t,s})=>[m,d,y||0,t,s])})+';\n');
+fs.writeFileSync(path.join(DIR,'data.js'),'window.WW='+json({cats:CATS,regs:REGIONS,genres:GENRES,works:{},sub:[],items:ALL.map(d=>({s:d.slug,h:L(d.slug),t:d.title,k:d.hook,i:A+'img/'+d.img,a:d.alt,c:d.cat,r:d.region,e:d.genre,w:'',o:'',g:d.tags,n:d.names,p:d.place||'',y:eraOf(yearOf(d)),yy:yearOf(d)||0,m:mins(d)})),days:days.map(({m,d,y,t,s,o})=>o?[m,d,y||0,t,s,1]:[m,d,y||0,t,s])})+';\n');
 fs.writeFileSync(path.join(DIR,'text.js'),'window.WWT='+json(Object.fromEntries(ALL.map(d=>[d.slug,[d.lead,...d.facts.flat(),plainOf(d)].join('\n')])))+';\n');
 // 글꼴: 영어 쪽에 나오는 글자가 든 조각만. 미리보기 판에서는 파일 수를 아끼려고 CSS 안에 담는다
 {const cps=[...new Set([...Object.values(pages).join('')+js].map(c=>c.codePointAt(0)))].filter(c=>c<0xac00||c>0xd7a3||[...'한국어로보기판'].some(x=>x.codePointAt(0)===c));let css='';

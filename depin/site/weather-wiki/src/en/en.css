@@ -7,3 +7,5 @@ h1,h2,h3,.logo,.top0 h1,.tpc h1{letter-spacing:-.022em}
 .cap-en{color:var(--ink-3);font-size:14.5px}
 .ct li a{white-space:normal}
 .logo small{margin-left:.5em;font:500 .62em/1 var(--sans);letter-spacing:0;color:var(--ink-2)}
+.mon li a{grid-template-columns:4em minmax(0,1fr) 3.9em}
+.mon b{white-space:nowrap}

@@ -2,7 +2,7 @@
 export const NAME='Weather WIKI';
 export const CATS={record:'Records',disaster:'Disasters',phenomenon:'Phenomena',forecast:'Observing and forecasting',history:'History',people:'People',culture:'Culture',story:'Weather in stories'};
 export const CATNOTE={record:'The hottest, coldest and wettest places',disaster:'Days the sky changed',phenomenon:'Why does that happen?',forecast:'Tools for finding out tomorrow’s weather',history:'Wars and famines decided by weather',people:'Those who kept looking up',culture:'Food, songs and customs left by the weather',story:'Rain, snow and wind in films, dramas and novels'};
-export const GENRES={odd:'Strange but true',really:'Is it true?',mystery:'Mystery',wonder:'Wonder',horror:'Horror',suspense:'Suspense',tragedy:'Tragedy',war:'War',adventure:'Adventure',people:'Lives',discovery:'Discovery',folk:'Customs',crime:'Crime and trials',love:'Love and kindness',future:'Weather ahead',home:'Homes and clothes'};
+export const GENRES={odd:'Strange but true',really:'Is it true?',mystery:'Mystery',wonder:'Wonder',horror:'Horror',suspense:'Suspense',tragedy:'Tragedy',war:'War',adventure:'Adventure',people:'Lives',discovery:'Inventions and discoveries',folk:'Customs',crime:'Crime and trials',love:'Love and kindness',future:'Weather ahead',home:'Homes and clothes',whatif:'What if?',taste:'Flavors made by weather',joseon:'Strange skies of Joseon'};
 export const REGIONS={kr:'Korea',asia:'Asia',eu:'Europe',na:'North America',sa:'Latin America',af:'Africa',oc:'Oceania',polar:'Polar regions',world:'Worldwide'};
 export const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 // 첫 화면 차례와 문구. 문구는 [윗줄, 아랫줄, 설명 앞머리, 앞머리에 나온 글]. 글이 없으면 그 문구는 빠진다
@@ -35,8 +35,8 @@ export const PATTERN=[[/^(.+)에서 (.+)까지 밀어서 비교$/,'Slide to comp
 // 스크립트(app.js · ease.js · figv.js)의 말. 앞에서부터 차례로 바꾼다. 자리를 못 찾으면 멈춘다(원본이 바뀐 것이다)
 export const JS={
 'app.js':[
- ["g===0?'오늘, '+M+'월 '+Dd+'일'+(d[2]&&d[2]<n.getFullYear()?' · '+(n.getFullYear()-d[2])+'년 전':''):d[0]+'월 '+d[1]+'일 · 오늘에서 '+Math.abs(g)+'일 '+(g>0?'뒤':'전')","(g===0?'Today, ':'')+MN[d[0]-1]+' '+d[1]+(g===0?(d[2]&&d[2]<n.getFullYear()?' · '+ago(n.getFullYear()-d[2],'year'):''):' · '+(g>0?'in '+Math.abs(g)+(g===1?' day':' days'):ago(-g,'day')))"],
- ["(d[2]?d[2]+'년, ':'')","(d[2]?d[2]+': ':'')"],
+ ["g===0?'오늘, '+M+'월 '+Dd+'일'+(d[2]&&d[2]<n.getFullYear()?' · '+(n.getFullYear()-d[2]-(d[2]<0?1:0)).toLocaleString('ko-KR')+'년 전':''):d[0]+'월 '+d[1]+'일 · 오늘에서 '+Math.abs(g)+'일 '+(g>0?'뒤':'전')","(g===0?'Today, ':'')+MN[d[0]-1]+' '+d[1]+(g===0?(d[2]&&d[2]<n.getFullYear()?' · '+ago(n.getFullYear()-d[2]-(d[2]<0?1:0),'year'):''):' · '+(g>0?'in '+Math.abs(g)+(g===1?' day':' days'):ago(-g,'day')))"],
+ ["y<0?'기원전 '+-y:y||''","y<0?-y+' BC':y||''"],["(d[2]?yr(d[2])+'년, ':'')","(d[2]?yr(d[2])+': ':'')"],
  ["el('b','',x[0]+'.'+x[1])","el('b','',MN[x[0]-1].slice(0,3)+' '+x[1])"],
  ["'오늘 '+M+'월 '+Dd+'일로 가기'","'Go to today, '+MN[M-1]+' '+Dd"],["'오늘 '+M+'월 '+Dd+'일'","'Today, '+MN[M-1]+' '+Dd"],
  ["b.previousElementSibling.textContent+(open?' 접기':' 펴기')","(open?'Collapse ':'Expand ')+b.previousElementSibling.textContent"],
