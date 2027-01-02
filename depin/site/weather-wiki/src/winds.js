@@ -31,7 +31,7 @@ var L=[];
 function seed(){L=pins().map(function(p){var w=W[p.dataset.k],n=w.f==null?8:5,a=[];for(var i=0;i<n+4;i++)a.push([Math.random(),.75+Math.random()*.5,Math.random()*6.283]);return{w:w,x:parseFloat(p.style.left)/100,y:parseFloat(p.style.top)/100,a:a,n:n}})}
 var C={};function tones(){var g=getComputedStyle(R);['h','c','n'].forEach(function(t){C[t]=g.getPropertyValue('--w'+t).trim()})}
 function way(w){return w.b!=null&&mon&&w.bm.charAt(mon-1)==='1'?w.b:w.f}
-function draw(once){var bw=box.clientWidth,bh=box.clientHeight;cx.clearRect(0,0,bw,bh);cx.lineCap='round';
+function draw(once){var bw=box.clientWidth,bh=box.clientHeight;cx.clearRect(0,0,bw,bh);cx.lineCap='butt';
  L.forEach(function(q){var w=q.w,me=w.k===cur;if(!me&&!blows(w))return;var X=q.x*bw*tr.s+tr.x,Y=q.y*bw*H*tr.s+tr.y;if(X<-60||Y<-60||X>bw+60||Y>bh+60)return;
   var f=way(w),eu=view==='world'&&w.g==='eu',k=Math.max(.62,Math.min(1.150,bw/1200))*(view==='world'?eu?.55:1:1.350),len=(me?150:72)*k,wid=(me?46:24)*k,n=me?q.n+4:eu?3:q.n,dim=cur&&!me?.5:1;
   for(var i=0;i<n;i++){var l=q.a[i],u=(l[0]+(still?.35:now*l[1]*(me?.3:.24)))%1,pts=[],r,ang;
