@@ -691,6 +691,9 @@ footer{border-top:.7px solid var(--line)}
 /* 직접 해 보는 날씨: 그림이 먼저, 이름과 한 줄은 그림 아래(12/29) */
 .plg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 22px}.plg a{position:relative;display:block;color:var(--ink);text-decoration:none}.plg img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:var(--r2);margin-bottom:12px;box-shadow:0 0 0 .7px var(--rim)}.plg b{display:flex;align-items:center;gap:8px;font:600 20.5px/1.4 var(--disp);letter-spacing:-.03em}.plg .ic{width:20px;height:20px;color:var(--sky)}.plg span{display:block;margin-top:4px;font-size:15.5px;line-height:1.6;color:var(--ink-2)}.plg a:hover b{color:var(--sky)}
 /* 다섯이면 위에 둘, 아래에 셋 */
+/* 여덟이면 넷씩 두 줄 */
+@media (min-width:1000px){.plg:has(li:nth-child(8):last-child){grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px}.plg:has(li:nth-child(8):last-child) b{font-size:18.5px}.plg:has(li:nth-child(8):last-child) span{font-size:15px}}
+@media (min-width:761px) and (max-width:999px){.plg:has(li:nth-child(8):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:761px){.plg:has(li:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}.plg:has(li:nth-child(5):last-child) li{grid-column:span 2}.plg:has(li:nth-child(5):last-child) li:nth-child(-n+2){grid-column:span 3}.plg:has(li:nth-child(5):last-child) li:nth-child(-n+2) img{aspect-ratio:2/1}}
 @media (max-width:760px){.plg{grid-template-columns:1fr;gap:16px}.plg a{display:grid;grid-template-columns:132px minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 14px;align-items:start}.plg img{grid-row:1/3;aspect-ratio:4/3;margin:0}.plg b{font-size:18px;align-self:end;margin-top:4px}.plg span{font-size:14.5px;line-height:1.5}}
 @media print{.plays{display:none}}

@@ -105,16 +105,19 @@ $$('.lv').forEach(function(box){
 if($('.top0')){
   var mw=$('.mw'),kr=$('.pin.many');if(mw&&kr&&mw.scrollWidth>mw.clientWidth)mw.scrollLeft=kr.offsetLeft-mw.clientWidth*.62;
   // the day closest to today
-  var best=W.days.map(function(d){return{d:d,g:gap(d[0],d[1])}}).sort(function(a,b){return Math.abs(a.g)-Math.abs(b.g)||b.g-a.g||b.d[2]-a.d[2]})[0],d=best.d,g=best.g,T=$('.today'),it=by[d[4]];
-  $('.when',T).textContent=g===0?'오늘, '+M+'월 '+Dd+'일'+(d[2]&&d[2]<n.getFullYear()?' · '+(n.getFullYear()-d[2])+'년 전':''):d[0]+'월 '+d[1]+'일 · 오늘에서 '+Math.abs(g)+'일 '+(g>0?'뒤':'전');
-  if(it.t.indexOf(d[3])<0)$('.ev0',T).textContent=(d[2]?d[2]+'년, ':'')+d[3];
+  var best=W.days.map(function(d){return{d:d,g:gap(d[0],d[1])}}).sort(function(a,b){return Math.abs(a.g)-Math.abs(b.g)||b.g-a.g||b.d[2]-a.d[2]})[0],d=best.d,g=best.g,T=$('.today'),it;
+  // 같은 날 일이 여럿이면 꼭 백 년 · 쉰 해가 되는 일을, 아니면 해마다 차례로 하나를 앞에 둔다(「오늘, 그날의 날씨」의 thatday.js main 과 같은 차례)
+  (function(){var l=W.days.filter(function(x){return x[0]===d[0]&&x[1]===d[1]}),h=l.filter(function(x){return!x[5]}),a,Y=n.getFullYear();if(!h.length)h=l;[100,50].some(function(k){return a=h.filter(function(x){var q=Y-x[2];return x[2]>0&&q>0&&q%k===0})[0]});d=a||h[(Y+d[1])%h.length]})();it=by[d[4]];
+  var yr=function(y){return y<0?'기원전 '+-y:y||''};
+  $('.when',T).textContent=g===0?'오늘, '+M+'월 '+Dd+'일'+(d[2]&&d[2]<n.getFullYear()?' · '+(n.getFullYear()-d[2]-(d[2]<0?1:0)).toLocaleString('ko-KR')+'년 전':''):d[0]+'월 '+d[1]+'일 · 오늘에서 '+Math.abs(g)+'일 '+(g>0?'뒤':'전');
+  if(it.t.indexOf(d[3])<0)$('.ev0',T).textContent=(d[2]?yr(d[2])+'년, ':'')+d[3];
   if(it.s!==T.dataset.s){var im=$('img',T);im.src=it.i+'-1600.webp';im.srcset=it.i+'-800.webp 800w, '+it.i+'-1600.webp 1600w';im.alt=it.a;
     $('.pic',T).href=it.h;$('h2 a',T).href=it.h;$('h2 a',T).textContent=it.t;$('.lead',T).textContent=it.k}
   // 위의 아홉 편에 오늘 이야기가 들어 있으면 그 자리를 다른 이야기로 바꾼다
   var sg=$('#stories .grid'),du=$('[data-s="'+it.s+'"]:not(.spare)',sg),sp=$('.spare',sg);if(du&&sp){sp.hidden=false;sg.replaceChild(sp,du)}
   var ul=$('.mon ul'),lm=W.days.filter(function(x){return x[0]===M});ul.textContent='';
   if(!lm.length)lm=W.days.filter(function(x){return Math.abs(gap(x[0],x[1]))<31});
-  lm.map(function(x){return[Math.abs(gap(x[0],x[1])),x]}).sort(function(a,b){return a[0]-b[0]}).slice(0,6).map(function(x){return x[1]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}).forEach(function(x){var li=el('li'),a=el('a');a.href=by[x[4]].h;a.appendChild(el('b','',x[0]+'.'+x[1]));a.appendChild(el('span','',x[3]));a.appendChild(el('small','',x[2]||''));if(x[0]===M&&x[1]===Dd)li.className='on';li.appendChild(a);ul.appendChild(li)})
+  lm.map(function(x){return[Math.abs(gap(x[0],x[1])),x]}).sort(function(a,b){return a[0]-b[0]}).slice(0,6).map(function(x){return x[1]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}).forEach(function(x){var li=el('li'),a=el('a');a.href=by[x[4]].h;a.appendChild(el('b','',x[0]+'.'+x[1]));a.appendChild(el('span','',x[3]));a.appendChild(el('small','',yr(x[2])));if(x[0]===M&&x[1]===Dd)li.className='on';li.appendChild(a);ul.appendChild(li)})
 }
 
 /* 좁은 화면의 아래 메뉴: 내려 읽는 동안 비켜 있다가 올리면 나온다 */

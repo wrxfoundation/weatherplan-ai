@@ -81,7 +81,7 @@ function birth(v,P,B){var box=$('#mb');box.textContent='';var t=utc(v.y,v.m,v.d)
     var g=el('div','bd');g.setAttribute('aria-hidden','true');L.forEach(function(a,i){var c=el('i',(a[1].p>=1?'w':'')+(a[0]===hi[0]?' h':a[0]===lo[0]?' c':''));c.style.height=H(a[1].x)+'%';c.style.setProperty('--d',(i*.012).toFixed(3)+'s');c.title=a[0]+'년 '+f1(a[1].x)+'℃'+(a[1].p>=1?', 비 '+a[1].p+'mm':'');g.appendChild(c)});box.appendChild(g);
     var ax=el('p','ax');ax.appendChild(el('span','',L[0][0]+'년'));ax.appendChild(el('span','','막대는 낮 최고기온, 파란 막대는 비나 눈이 온 생일'));ax.appendChild(el('span','',L[L.length-1][0]+'년'));box.appendChild(ax)}
   var ev=W.days.filter(function(x){return Math.abs(utc(2000,x[0],x[1])-utc(2000,v.m,v.d))<=3*DAY}).slice(0,4);
-  if(ev.length){txt(box,'h3','생일 언저리에 있었던 일');var ul=el('ul','evs');ev.forEach(function(x){var li=el('li'),a=el('a','wl',x[3]);a.href=by[x[4]].h;li.appendChild(el('b','',x[0]+'월 '+x[1]+'일'));li.appendChild(a);li.appendChild(el('small','',x[2]?x[2]+'년':'해마다'));ul.appendChild(li)});box.appendChild(ul)}
+  if(ev.length){txt(box,'h3','생일 언저리에 있었던 일');var ul=el('ul','evs');ev.forEach(function(x){var li=el('li'),a=el('a','wl',x[3]);a.href=by[x[4]].h;li.appendChild(el('b','',x[0]+'월 '+x[1]+'일'));li.appendChild(a);li.appendChild(el('small','',x[2]?(x[2]<0?'기원전 '+-x[2]:x[2])+'년':'해마다'));ul.appendChild(li)});box.appendChild(ul)}
 }
 function fate(v,P){var box=$('#mg');box.textContent='';var J=judge(P,v.body,v.mbti),g=J.slice(0,2),b=J.slice(-2).reverse(),n0=SG[P.k]+'자리';last={g:g[0].k.n,b:b[0].k.n,gi:g[0].k.i,bi:b[0].k.i};
   txt(box,'h2','좋은 날씨, 나쁜 날씨');

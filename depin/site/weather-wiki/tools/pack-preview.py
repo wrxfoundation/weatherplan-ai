@@ -56,7 +56,8 @@ for r,dirs,files in os.walk(out):
         # 첫 화면 영상의 표지는 이름을 스크립트가 끼워 넣는다(home-@k)
         b=re.sub(r'img/home-@k-(?:800|1600)\.webp','img/home-@k.webp',b)
         if spot:b=re.sub(r'<img src="img/(gq-[a-z0-9-]+\.webp)"',sheeted,b)
-        if f=='app.js':b=re.sub(r"\.i\+'-(?:800|1600)\.webp",".i+'.webp",b)
+        if f=='worlds.js':b=re.sub(r'(ow-\$\{w\.k\})-(?:800|1600)\.webp',r'\1.webp',b)
+        if f in('app.js','trial.js','thatday.js'):b=re.sub(r"\.i\+'-(?:800|1600)\.webp",".i+'.webp",b)
         if b!=a:open(p,'w',encoding='utf8').write(b)
 
 for f in os.listdir(os.path.join(out,'fonts')):
