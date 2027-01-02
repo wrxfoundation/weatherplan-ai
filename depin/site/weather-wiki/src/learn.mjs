@@ -10,7 +10,7 @@ const SND=Object.values(PLAY.snd).every(s=>fs.existsSync(path.join(HERE,s[0])))?
 export const learnFiles=['learn.css','learn-chart.js','learn-play.js','learn-exp.js','learn-inq.js','learn-teach.css','learn-teach.js'];
 export const learnSounds=SND?Object.values(SND).map(s=>s[0]):[];
 export const learnImgs=['ln-play','ln-play-clear','ln-play-rain','ln-play-snow','learn-exp','learn-data',...['umbrella','boots','mittens','scarf','hat','fan','sun','puff','cloud','pin'].map(x=>'ln-'+x),...EXP.map(e=>'ln-e-'+e.id),...['rain','wind','thunder','snow'].map(x=>'ln-s-'+x)];
-const CSS='<link rel="stylesheet" href="learn.css"><link rel="stylesheet" href="learn-teach.css">',WHEN={rain:'비 오는 날',sun:'맑은 날',in:'집 안에서'},WHO=['혼자서','어른과 함께'];
+const CSS='<link rel="stylesheet" href="learn.css"><link rel="stylesheet" href="learn-teach.css">',WHEN={rain:'비 오는 날',snow:'눈 오는 날',sun:'맑은 날',in:'집 안에서'},WHO=['혼자서','어른과 함께'];
 const AGE=[['learn-play','유아','3~6세','날씨 놀이터','그림을 눌러 비와 눈과 무지개를 불러요.','ln-play','기와집 마당과 큰 나무, 빨랫줄이 있는 맑은 들판'],['learn-exp','초등','7~12세','집에서 하는 날씨 실험','컵과 병과 솔방울로 재고, 적고, 그래프로 봐요.','learn-exp','창가 책상에 놓인 유리병과 얼음컵, 솔방울, 펼친 공책'],['learn-data','청소년','13~18세','날씨 탐구실','진짜 관측 자료를 만지며 숫자에 속지 않는 법을 익힙니다.','learn-data','노을 진 도시 옥상의 백엽상과 풍속계, 기록지를 펼친 책상']];
 const json=o=>JSON.stringify(o).replace(/</g,'\\u003c');
 // 나이대마다 이어 볼 쪽과 글. 있는 것만 나온다
@@ -61,7 +61,7 @@ const rec=(e,esc)=>{const r=e.rec,inp=(n,l)=>`<input class="ln-in" name="${n}" t
 const stdOf=s=>/^\d과/.test(s)?'성취기준 '+s:s;
 
 export function expPage({L,esc,docs,site=''}){
- const D=s=>docs.get(s),desc=`찬 컵의 물방울, 유리병 속의 비, 솔방울 습도계, 페트병 우량계까지. 집에 있는 것으로 하는 날씨 실험 ${EXP.length}가지와 기록장입니다.`;
+ const D=s=>docs.get(s),desc=`찬 컵의 물방울, 검은 종이에 받은 눈송이, 바람이 말린 사과, 페트병 우량계까지. 집에 있는 것으로 하는 날씨 실험 ${EXP.length}가지와 기록장입니다.`;
  const one=e=>{const dl=e.docs.filter(D);return`<article class="ln-e" id="${e.id}"><a class="ln-bk" href="#list">모든 실험</a><header><h2>${e.t}</h2><p>${e.s}</p></header>
 <div class="ln-e1"><img src="img/ln-e-${e.id}-800.webp" width="800" height="600" alt="${e.alt}" loading="lazy"><div><p class="ln-mt"><span>${WHO[e.who]}</span><span>${e.time}</span><span>${e.when.map(w=>WHEN[w]).join(', ')}</span><span>${stdOf(e.std)}</span></p>
 <div class="ln-ho"><h3>먼저 예상해요</h3><p>${e.h[0]}</p><div role="group" aria-label="예상 고르기">${e.h[1].map(o=>`<button type="button" aria-pressed="false">${o}</button>`).join('')}</div><p class="ln-hs" aria-live="polite"></p></div></div></div>
