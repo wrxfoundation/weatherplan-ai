@@ -221,7 +221,7 @@ for(const f of fs.readdirSync(OUT).filter(f=>f.endsWith('.html'))){const p=path.
  if(!h.includes(AT))fail(`${f}: 언어 단추를 넣을 자리(${AT})가 없다. 머리 모양이 바뀌었으면 build-en.mjs 의 AT 를 고친다`);
  h=h.replace(AT,`<a class="ib lg" href="${HTML?'en/'+(mate?k:'index')+'.html':mate?'/en'+(u&&'/'+u):'/en'}" hreflang="en" lang="en" title="${mate?'Read this page in English':'English edition'}">EN</a>`+AT);btn++;
  if(mate){h=h.replace('</head>',alts(u,u)+'</head>');paired++}fs.writeFileSync(p,h)}
-{const p=path.join(OUT,'style.css'),c=fs.readFileSync(p,'utf8'),l=fs.readFileSync(path.join(E,'lang.css'),'utf8');if(!c.includes('.ib.lg'))fs.writeFileSync(p,c+l)}
+{const p=path.join(OUT,'style.css'),c=fs.readFileSync(p,'utf8'),l=fs.readFileSync(path.join(E,'lang.css'),'utf8');if(!c.includes(l.trim()))fs.writeFileSync(p,c+l)}
 if(!HTML){const x=(a,b)=>`<xhtml:link rel="alternate" hreflang="${a}" href="${b}"/>`;
  fs.writeFileSync(path.join(DIR,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${Object.keys(pages).map(k=>k==='index'?'':k).map(u=>`<url><loc>${EU(u)}</loc><lastmod>${docs.get(u)?.checked||ALL.reduce((a,d)=>d.checked>a?d.checked:a,'')}</lastmod>${x('ko',KU(u))}${x('en',EU(u))}${x('x-default',EU(u))}</url>`).join('\n')}\n</urlset>\n`);
  const r=path.join(OUT,'robots.txt'),t=fs.existsSync(r)?fs.readFileSync(r,'utf8'):'User-agent: *\nAllow: /\n',m=`Sitemap: ${SITE}/en/sitemap.xml\n`;if(!t.includes(m))fs.writeFileSync(r,t+m)}
