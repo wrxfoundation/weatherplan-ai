@@ -22,7 +22,7 @@
 | 파일 | 하는 일 |
 |---|---|
 | `HealthLinkActivity` | 웹(`/band`)의 '동의하고 연결하기'가 `kcare://health-link?code=…` 로 연다. 이름 확인 → 권한 → 기기 토큰 → 첫 기록 |
-| `HealthSync` | 15분마다 읽어 `/api/health/ingest` 로 올림 (WorkManager). 서버가 '연결 끊김'이라고 하면 토큰을 지우고 멈춘다 |
+| `HealthSync` | 15분마다, 그리고 앱을 열 때(`LauncherActivity`) 읽어 `/api/health/ingest` 로 올림 (WorkManager). 서버가 '연결 끊김'이라고 하면 토큰을 지우고 멈춘다 |
 | `HealthReader` · `SleepMath` | 시간별 · 날짜별 요약 만들기. 수면 묶기는 단위 시험이 있다 |
 | `HealthStore` | 기기 토큰을 안드로이드 키 저장소로 잠가 둔다 |
 | `HealthRationaleActivity` | 헬스 커넥트가 요구하는 '데이터를 이렇게 씁니다' 화면 |
@@ -30,7 +30,9 @@
 ```bash
 ./gradlew :app:testDebugUnitTest :app:assembleDebug   # 시험용 'K-CARE 시험' (com.kcarelife.app.test) — 스토어 앱과 같이 깔린다
 ```
-시험용 앱은 앱-도메인 연결이 없어 주소창이 보인다 (정상). 아이콘 메뉴 파일도 따로다(`src/debug/res/xml/shortcuts.xml` — 시험용 앱을 연다 · 2027-01-01). 단추를 누를 서버는 운영 사이트다 — 웹 배포와 `supabase/health.sql` 이 먼저다.
+`OpenSyncTest` 는 Robolectric 을 쓴다 — 처음 돌릴 때 안드로이드 틀 파일(300MB쯤)을 받는다.
+
+시험용 앱은 지우지 말고 위에 깐다(지우면 연결과 권한이 사라진다). 앱-도메인 연결이 없어 주소창이 보인다 (정상). 아이콘 메뉴 파일도 따로다(`src/debug/res/xml/shortcuts.xml` — 시험용 앱을 연다 · 2027-01-01). 단추를 누를 서버는 운영 사이트다 — 웹 배포와 `supabase/health.sql` 이 먼저다.
 
 ## 서명 키
 

@@ -3,9 +3,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { currentHousehold, withFamily } from "./scope";
 import { useAuth } from "./auth";
+import { hcMode } from "./app-mode";
 
 const EMPTY = { ready: false, elders: [], askedAt: null, failed: false };
 const AGAIN_MS = 5 * 60e3; // 켜 둔 화면(관제)이 다시 읽는 간격 — 앱은 15분마다 올린다
+const APP_MS = [5e3, 15e3]; // 앱은 열릴 때도 한 번 올린다 (앱 1.1.0-시험4 부터 · 2027-01-02) — 그 값이 저절로 보이게 잠시 뒤 두 번 더 읽는다
 
 export function useHealth({ on = true } = {}) {
   const user = useAuth().user;
@@ -30,13 +32,24 @@ export function useHealth({ on = true } = {}) {
     return undefined;
   }, [key]);
   useEffect(() => {
-    load();
     // 앱의 연결 화면에서 돌아왔을 때 · 화면을 다시 켰을 때 새로 읽는다
     const again = () => document.visibilityState === "visible" && load();
-    document.addEventListener("visibilitychange", again);
+    let soon = [];
+    const later = () => {
+      soon.forEach(clearTimeout);
+      soon = live && hcMode() ? APP_MS.map((ms) => setTimeout(again, ms)) : [];
+    };
+    const opened = () => {
+      again();
+      later();
+    };
+    load();
+    later();
+    document.addEventListener("visibilitychange", opened);
     const t = live ? setInterval(again, AGAIN_MS) : null;
     return () => {
-      document.removeEventListener("visibilitychange", again);
+      document.removeEventListener("visibilitychange", opened);
+      soon.forEach(clearTimeout);
       clearInterval(t);
     };
   }, [load, live]);

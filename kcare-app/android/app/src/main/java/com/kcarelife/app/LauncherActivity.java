@@ -15,10 +15,16 @@
  */
 package com.kcarelife.app;
 
+import android.content.Context;
 import android.content.pm.ActivityInfo;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+
+import androidx.browser.customtabs.CustomTabsCallback;
+
+import com.google.androidbrowserhelper.trusted.QualityEnforcer;
+import com.kcarelife.app.health.HealthSync;
 
 
 
@@ -40,6 +46,21 @@ public class LauncherActivity
         } else {
             setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
         }
+        // 밴드 기록을 바로 한 번 받는다 (2027-01-02) — 연결한 적이 없으면 아무 일도 하지 않는다
+        HealthSync.now(this);
+    }
+
+    // 끄지 않고 둔 앱으로 돌아오면 onCreate 가 돌지 않는다 — 크롬이 '화면이 다시 보인다'고 알려 줄 때 받는다
+    @Override
+    protected CustomTabsCallback getCustomTabsCallback() {
+        final Context app = getApplicationContext();
+        return new QualityEnforcer() {
+            @Override
+            public void onNavigationEvent(int event, Bundle extras) {
+                super.onNavigationEvent(event, extras);
+                if (event == TAB_SHOWN) HealthSync.now(app);
+            }
+        };
     }
 
     @Override
