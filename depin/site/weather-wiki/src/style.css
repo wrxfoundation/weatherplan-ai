@@ -681,6 +681,8 @@ footer{border-top:.7px solid var(--line)}
 @media print{.opn{display:none}.op .ah,.op .ab{animation:none}}
 /* 새 쪽 칸이 여섯을 넘으면 넷씩 두 줄로 놓는다. 기상 · 실외 · 실내 단추도 장르 단추와 같은 테두리 */
 @media (min-width:1101px){.tm0.lf:has(>:nth-child(6)){grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1101px){.tm0.lf:has(>:nth-child(9):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:821px) and (max-width:1100px){.tm0.lf>:nth-child(9):last-child{grid-column:span 2}}
 .gchips.wchips,.tools .schips{gap:8px}.tools .schips button{box-shadow:0 0 0 .7px var(--rim)}
 /* 기록 챕터(라이브 날씨 · 특출난 기록 · 세계와 한국): 한 쪽 안에서 칸을 바꾼다 */
 .chh{padding-top:clamp(28px,4vw,52px)}.chh h1{font-size:clamp(30px,3.6vw,46px)}.chh p{margin-top:8px;color:var(--ink-2);max-width:42em}.chh .view{display:none;margin:22px 0 0}.js .chh .view{display:flex;gap:clamp(18px,2.6vw,34px);border-bottom:1px solid var(--line)}.chh .view button,.chh .view button[aria-pressed=true]{padding:0 0 2px;border:0;border-bottom:3px solid transparent;border-radius:0;margin-bottom:-1px;background:none;box-shadow:none;color:var(--ink-2);font-size:clamp(17px,1.5vw,20px);font-weight:600}.chh .view button[aria-pressed=true]{color:var(--now);border-bottom-color:var(--now)}.js .chs:not(.on),.js .chs .ch{display:none}.chs>.wrap{padding-top:clamp(20px,2.4vw,32px)}.chs .lv-h,.chs .rx-hd{padding-top:0;margin-top:0}
