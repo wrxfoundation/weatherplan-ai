@@ -112,7 +112,7 @@ const PAIR=[['thunder','gust'],['hail','tornado'],['blizzard','cold'],['flood','
 const draw=(r,a,n)=>{a=[...a];const o=[];while(o.length<n&&a.length)o.push(a.splice(r()*a.length|0,1)[0]);return o};
 export const YEAR=TAKE.reduce((a,b)=>a+b)+1;
 // 다음에 올 날씨를 미리 정해 쉬는 동안 알려 준다
-function plan(s){const i=s.wave,j=i%YEAR;if(!j){const y=i/YEAR|0;s.order=y?[...draw(s.r,PAIR,YEAR-1),['typhoon',y>1?'thunder':null]]:[...TIER.flatMap((t,k)=>draw(s.r,t,TAKE[k])).map(k=>[k,null]),['typhoon',null]]}if(!i&&s.order[0][0]==='dust')[s.order[0],s.order[2]]=[s.order[2],s.order[0]];s.up=s.order[j]}
+function plan(s){const i=s.wave,j=i%YEAR;if(!j||!s.order){const y=i/YEAR|0;s.order=y?[...draw(s.r,PAIR,YEAR-1),['typhoon',y>1?'thunder':null]]:[...TIER.flatMap((t,k)=>draw(s.r,t,TAKE[k])).map(k=>[k,null]),['typhoon',null]]}if(!i&&s.order[0][0]==='dust')[s.order[0],s.order[2]]=[s.order[2],s.order[0]];s.up=s.order[j]}
 function next(s){const i=s.wave++,y=Math.floor(i/YEAR);s.year=y+1;s.lvl=i<YEAR?.1+i*.17:1.5+(i-YEAR)*.28;[s.kind,s.sub]=s.up;s.wt=0;s.sp={};s.wa2=s.wa=s.r()*TAU;s.long=s.kind==='typhoon'?32:s.kind==='tsunami'?26:WT;s.ev.push(['wave0',s.kind,s.sub,i])}
 
 // 한 걸음. mx,my 는 가고 싶은 쪽(길이 1까지), roll 은 구르기를 누른 순간
