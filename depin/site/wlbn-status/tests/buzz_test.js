@@ -1,0 +1,129 @@
+// wlbn-status 38차 — 웹 언급 동향 · 소셜 지수: 읽기(뉴스 RSS · 텔레그램 공개 쪽) · 쌓기 · 계산 · 화면(내부판 4200)
+//   node with_server.js "node buzz_test.js"
+const { chromium } = require('playwright');
+const ROOT = '/home/user/weatherplan-ai/depin/site/wlbn-status', BASE = 'http://localhost:4200/';
+const buzz = require(ROOT + '/lib/buzz'), core = require(ROOT + '/lib/core'), edition = require(ROOT + '/lib/edition'), fs = require('fs');
+let pass = 0, fail = 0;
+const t = (name, ok, extra) => { if (ok) pass++; else fail++; console.log((ok ? 'PASS ' : 'FAIL ') + name + (extra !== undefined ? '  → ' + String(typeof extra === 'string' ? extra : JSON.stringify(extra)).slice(0, 360) : '')); };
+const NOW = Math.floor(Date.parse('2026-11-26T03:00:00Z') / 1000), DAY = 86400;
+const rfc = (sec) => new Date(sec * 1000).toUTCString();
+const item = (title, src, sec, link) => '<item><title>' + title + '</title><link>' + (link || 'https://news.example.com/a/' + sec) + '</link><guid isPermaLink="false">g' + sec + '-' + (src || 'x').length + '</guid><pubDate>' + rfc(sec) + '</pubDate><source url="https://example.com">' + src + '</source></item>';
+const rss = (items) => '<?xml version="1.0"?><rss><channel><title>x</title>' + items.join('') + '</channel></rss>';
+const tgPage = (extra) => '<html><div class="tgme_page_extra">' + extra + '</div></html>';
+const tgPost = (id, sec, views) => '<div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message" data-post="wellbianlabs/' + id + '">' + (views === null ? '' : '<span class="tgme_widget_message_views">' + views + '</span>') + '<a class="tgme_widget_message_date"><time datetime="' + new Date(sec * 1000).toISOString() + '" class="time">x</time></a></div></div>';
+(async () => {
+  // ── 읽기
+  const xml = rss([item('케이웨더, &#39;웰비안&#39; 출시 - 뉴시스', '뉴시스', NOW - 5 * DAY), item('[더벨]Wellbian 공개 - 머니투데이 - 머니투데이', '머니투데이', NOW - 6 * DAY), item('<![CDATA[WLBN & RLUSD 풀]]>', '블로터', NOW - 7 * DAY), item('주소가 http 인 기사 웰비안', '어디', NOW - 8 * DAY, 'http://insecure.example.com/x'), '<item><title>날짜 없는 웰비안</title><link>https://a.example.com/1</link></item>']);
+  const pn = buzz.parseNews(xml);
+  t('뉴스 읽기: 제목 끝의 「 - 매체」를 떼고(두 번 붙어도) 글자 표기를 푼다 · https 가 아닌 주소 · 날짜 없는 글은 버린다', pn.length === 3 && pn[0].title === "케이웨더, '웰비안' 출시" && pn[0].src === '뉴시스' && pn[1].title === '[더벨]Wellbian 공개' && pn[2].title === 'WLBN & RLUSD 풀' && pn.every((x) => /^https:\/\//.test(x.url) && x.at > 0), pn.map((x) => x.title));
+  t('숫자 글 읽기: 「1 234」 · 「1.2K」 · 「3.4M」 · 「86」 · 글자가 섞이면 값 없음', buzz.num('1 234') === 1234 && buzz.num('1.2K') === 1200 && buzz.num('3.4M') === 3400000 && buzz.num('86') === 86 && buzz.num('abc') === null && buzz.num('') === null);
+  const pg1 = buzz.parsePage(tgPage('1 234 subscribers')), pg2 = buzz.parsePage(tgPage('23 members, 3 online')), pg3 = buzz.parsePage('<html>nothing</html>');
+  t('텔레그램 소개 쪽: 구독자 수 / 인원 · 접속 수 · 없으면 빈 값', pg1.subs === 1234 && pg2.members === 23 && pg2.online === 3 && Object.keys(pg3).length === 0, [pg1, pg2, pg3]);
+  const pp = buzz.parsePosts(tgPost(25, NOW - DAY, '329') + tgPost(24, NOW - 2 * DAY, null) + tgPost(23, NOW - 3 * DAY, '1.2K') + '<div class="tgme_widget_message_wrap"><div data-post="otherchannel/9"></div></div>', 'wellbianlabs');
+  t('텔레그램 글 읽기: 번호 · 시각 · 조회 수(없으면 빈 값 · 1.2K → 1200) · 다른 채널 글은 버린다', pp.length === 3 && pp[0].id === 25 && pp[0].views === 329 && pp[1].views === null && pp[2].views === 1200 && pp[0].at === NOW - DAY, pp);
+  const liveGrid = (a, b2, c2, d2) => '<aside><div class="side-card"><div class="side-h"><span class="live-dot"></span> 지금 웰비안즈</div><div class="live-grid"><div><b>' + a + '</b><span>24시간 새 글</span></div><div><b>' + b2 + '</b><span>24시간 댓글</span></div><div><b><!-- -->' + c2 + '<!-- --></b><span>활동 회원</span></div><div><b>' + d2 + '</b><span>운영 장소</span></div></div></div><div class="side-card newcomers"><a class="handle" href="/u/someone">someone</a><b>999</b><span>다른 칸</span></div></aside>';
+  const placesPage = (tot, open) => '<p class="lead">공개에 동의한 장소입니다.<br/> 전체 <!-- -->' + tot + '<!-- -->곳 중 <!-- -->' + open + '<!-- -->곳이 공개되어 있습니다.</p>';
+  const pc1 = buzz.parseCommunity(liveGrid(3, 0, '1,032', 7)), pc2 = buzz.parseCommunity('<html><b>5</b><span>24시간 새 글</span></html>'), pl1 = buzz.parsePlaces(placesPage('1,204', 87)), pl2 = buzz.parsePlaces('<html>nothing</html>');
+  t('커뮤니티 첫 쪽 읽기: 「지금 웰비안즈」 칸 넷만(새 글 · 댓글 · 활동 회원 · 운영 장소) · 쉼표 든 수 · 그 칸 밖의 숫자와 회원 이름은 읽지 않는다 · 칸이 없으면 빈 값', JSON.stringify(pc1) === '{"posts24":3,"comments24":0,"members":1032,"places":7}' && Object.keys(pc2).length === 0, [pc1, pc2]);
+  t('설치 장소 쪽 읽기: 「전체 N곳 중 M곳이 공개」 → 전체 · 공개 수 · 글이 없으면 빈 값', pl1.pub_total === 1204 && pl1.pub_open === 87 && Object.keys(pl2).length === 0, [pl1, pl2]);
+  // ── 쌓기(가짜 응답)
+  let failSite = false, epoch0 = 0; const dstr = (off) => new Date((NOW - off * DAY + 9 * 3600) * 1000).toISOString().slice(0, 10);
+  const netJson = () => JSON.stringify({ devices: { total: 3627, active: 3067, online24h: 3067, operators: 105 }, earnersTotal: 101, topOperators: [], epochs: Array.from({ length: 14 }, (_, i) => ({ date: dstr(i - epoch0), budget: 175000, eligibleNodes: 3000 + i, distributed: 10000.4 })) });
+  const exJson = () => JSON.stringify({ trustlines: 366, holders: 144, claims: { count: 1054, total: 1 } });
+  let failComm = false, commPosts = 3, calls = [], failNews = false, failTg = false, posts = [tgPost(25, NOW - 40 * DAY, '300'), tgPost(24, NOW - 45 * DAY, '100')];
+  let news = [item('웰비안 기사 하나', '매체A', NOW - 3 * DAY), item('웰비안 기사 하나', '매체A', NOW - 2 * DAY, 'https://news.example.com/dup'), item('관계없는 기사', '매체B', NOW - 2 * DAY), item('Wellbian launches', 'MediaC', NOW - 50 * DAY)];
+  const fake = async (url) => { calls.push(url); const ok = (text) => ({ ok: true, status: 200, text: async () => text });
+    if (/news\.google\.com/.test(url)) { if (failNews) throw new Error('news down'); return ok(/hl=ko/.test(url) ? rss(news) : rss([])); }
+    if (/wellbian\.io\/api\/network$/.test(url)) return failSite ? { ok: false, status: 503, text: async () => '' } : ok(netJson());
+    if (/wellbian\.io\/api\/explorer$/.test(url)) return failSite ? { ok: false, status: 503, text: async () => '' } : ok(exJson());
+    if (/^https:\/\/wellbians\.io\/$/.test(url)) return failComm ? { ok: false, status: 502, text: async () => '' } : ok(liveGrid(commPosts, 0, 32, 0));
+    if (/^https:\/\/wellbians\.io\/places$/.test(url)) return failComm ? { ok: false, status: 502, text: async () => '' } : ok(placesPage(0, 0));
+    if (failTg) return { ok: false, status: 500, text: async () => '' };
+    if (/t\.me\/s\/wellbianlabs/.test(url)) return ok(/before=/.test(url) ? '' : posts.join(''));
+    if (/t\.me\/wellbianlabs$/.test(url)) return ok(tgPage('86 subscribers'));
+    if (/t\.me\/wellbiantalk$/.test(url)) return ok(tgPage('23 members, 3 online'));
+    return { ok: false, status: 404, text: async () => '' }; };
+  const S = {}; const u1 = await buzz.update(S, { now: NOW, fetchImpl: fake });
+  const its = Object.values(S.buzz.web.items);
+  t('처음 받기: 제목에 이름이 든 기사만(관계없는 기사는 버림) · 같은 제목 · 같은 매체는 이른 것 하나 · 텔레그램 값', u1.changed && its.length === 2 && its.some((v) => v[1] === '웰비안 기사 하나' && v[0] === NOW - 3 * DAY) && its.some((v) => v[1] === 'Wellbian launches') && S.buzz.tg.subs === 86 && S.buzz.tg.members === 23 && S.buzz.tg.online === 3 && Object.keys(S.buzz.tg.posts).length === 2 && S.buzz.at === NOW, [u1, its.map((v) => v[1])]);
+  t('그날의 구독자 · 인원을 한국 날짜로 적어 둔다', JSON.stringify(S.buzz.tg.log) === '{"2026-11-26":[86,23]}', S.buzz.tg.log);
+  t('받는 곳은 뉴스 검색 · 텔레그램 공개 쪽 · wellbian.io 공개 API · wellbians.io 공개 쪽 두 장뿐이다', calls.length >= 8 && calls.every((u) => /^https:\/\/(news\.google\.com\/rss\/search\?|t\.me\/|wellbian\.io\/api\/(network|explorer)$|wellbians\.io\/(places)?$)/.test(u)), calls.map((u) => u.slice(0, 40)));
+  const st1 = S.buzz.site;
+  t('wellbian.io 공개 값: 운영자 · 보상 받은 지갑 · 보유 지갑 · 신뢰선 · 기기 · 청구 건수와 날짜별 보상 대상 기기 수 14일 치 · 그날 기록', u1.site === 14 && st1.operators === 105 && st1.earners === 101 && st1.holders === 144 && st1.trustlines === 366 && st1.devices_total === 3627 && st1.devices_active === 3067 && st1.claims === 1054 && Object.keys(st1.epochs).length === 14 && st1.epochs[dstr(0)][0] === 3000 && st1.epochs[dstr(0)][1] === 10000 && JSON.stringify(st1.log['2026-11-26']) === '[3627,3067,105,101,144,366,1054]', [u1.site, st1.operators, Object.keys(st1.epochs).length]);
+  const cm1 = S.buzz.comm;
+  t('wellbians.io 커뮤니티 값: 새 글 3 · 댓글 0 · 활동 회원 32 · 운영 장소 0 · 공개된 설치 장소 0곳(전체 0) · 그날 기록 한 줄 — 숫자와 사이트 이름 말고는 아무것도 쌓지 않는다', u1.comm === 1 && cm1.posts24 === 3 && cm1.comments24 === 0 && cm1.members === 32 && cm1.places === 0 && cm1.pub_total === 0 && cm1.pub_open === 0 && cm1.host === 'wellbians.io' && JSON.stringify(cm1.log) === '{"2026-11-26":[3,0,32,0,0]}' && Object.keys(cm1).sort().join() === 'at,comments24,host,log,members,places,posts24,pub_open,pub_total', cm1);
+  calls = []; const u2 = await buzz.update(S, { now: NOW + 3600, fetchImpl: fake });
+  t('20시간 안에 다시 부르면 받지 않는다', u2.skipped === true && u2.changed === false && calls.length === 0);
+  news.push(item('웰비안 새 기사', '매체D', NOW + DAY - 100)); failTg = true; epoch0 = 1; const u3 = await buzz.update(S, { now: NOW + DAY, fetchImpl: fake });
+  t('하루 뒤: 새 기사가 쌓인다 · 텔레그램이 안 받아져도 지난 값(구독자 86 · 글 2)을 그대로 둔다', u3.changed && u3.web === 1 && !!u3.tg_error && Object.keys(S.buzz.web.items).length === 3 && S.buzz.tg.subs === 86 && Object.keys(S.buzz.tg.posts).length === 2, u3);
+  t('날짜별 기기 수는 받을 때마다 쌓인다: 하루 뒤 15일 치(사이트는 늘 14일 치만 준다) · 그날 기록이 하나 더', u3.site === 15 && Object.keys(S.buzz.site.log).length === 2, [u3.site, Object.keys(S.buzz.site.log)]);
+  failTg = false; failNews = true; const u4 = await buzz.update(S, { now: NOW + 2 * DAY, fetchImpl: fake });
+  t('뉴스가 안 받아져도 쌓아 둔 기사는 그대로 · 텔레그램은 새로 받는다(그날 기록이 하나 더)', !!u4.web_error && Object.keys(S.buzz.web.items).length === 3 && Object.keys(S.buzz.tg.log).length === 2, u4);
+  failNews = false; failSite = true; const u5 = await buzz.update(S, { now: NOW + 3 * DAY, fetchImpl: fake });
+  t('wellbian.io 가 안 받아져도 쌓아 둔 값(15일 치 · 운영자 105)은 그대로', !!u5.site_error && Object.keys(S.buzz.site.epochs).length === 15 && S.buzz.site.operators === 105 && Object.keys(S.buzz.site.log).length === 3, u5);      // 기록은 받은 날마다 한 줄(첫날 · 하루 뒤 · 이틀 뒤)
+  failSite = false; failComm = true; commPosts = 9; const u5b = await buzz.update(S, { now: NOW + 4 * DAY, fetchImpl: fake });
+  t('wellbians.io 가 안 받아져도 쌓아 둔 값(받은 날 넷 · 활동 회원 32)은 그대로 · 다른 자료원은 새로 받는다', !!u5b.comm_error && u5b.changed && Object.keys(S.buzz.comm.log).length === 4 && S.buzz.comm.members === 32 && S.buzz.comm.posts24 === 3, [u5b.comm_error, Object.keys(S.buzz.comm.log)]);
+  failComm = false; const u5c = await buzz.update(S, { now: NOW + 5 * DAY, fetchImpl: fake });
+  t('다시 받아지면 그날 값(새 글 9)이 한 줄 더 쌓인다', u5c.comm === 5 && S.buzz.comm.posts24 === 9 && S.buzz.comm.log[new Date((NOW + 5 * DAY + 9 * 3600) * 1000).toISOString().slice(0, 10)][0] === 9, [u5c.comm, S.buzz.comm.log]);
+  commPosts = 3; failSite = false; calls = []; const S2 = {}; const u6 = await buzz.update(S2, { now: NOW, fetchImpl: fake, ext: { network: JSON.parse(netJson()), explorer: JSON.parse(exJson()) } });
+  t('이미 받은 사이트 값을 넘기면 wellbian.io 를 다시 부르지 않는다', u6.site >= 14 && S2.buzz.site.operators === 105 && calls.every((u) => !/wellbian\.io/.test(u)), calls.filter((u) => /wellbian/.test(u)).length);
+  // ── 계산(배포 상태에 가짜 자료를 끼워 buildDatasets 로)
+  const st = JSON.parse(fs.readFileSync(ROOT + '/lib/snapshot-state.json', 'utf8')), mkB = (web, tgp, extra) => ({ at: NOW, web: { at: NOW, items: Object.fromEntries(web.map((d, i) => ['w' + i, [NOW - d * DAY, '웰비안 ' + i, '매체' + (i % 3), 'https://n.example.com/' + i]])) }, tg: Object.assign({ at: NOW, subs: 500, members: 40, online: 5, channel: 'wellbianlabs', group: 'wellbiantalk', posts: Object.fromEntries(tgp.map((x, i) => [100 + i, [NOW - x[0] * DAY, x[1]]])), log: { '2026-11-20': [480, 38], '2026-11-26': [500, 40] } }, extra || {}) });
+  st.buzz = mkB([1, 20, 40, 45, 50, 55, 60, 70, 80, 85, 200, 400], [[2, 200], [5, 240], [10, 200], [15, 160], [20, 200], [25, 200], [35, 100], [40, 100], [45, 90], [50, 110], [55, 100], [60, 100], [65, 100], [70, 100], [75, 100], [80, 100], [85, 100], [88, 100]]);
+  const out = core.buildDatasets(JSON.parse(JSON.stringify(st)), {}), w = out.web, so = out.social;
+  t('웹 언급 셈: 최근 30일 2 · 그 앞 30일 4 · 최근 90일 10(매체 3곳) · 1년 11(400일 전 기사는 뺀다) · 가장 최근 = 하루 전', w.d30 === 2 && w.p30 === 4 && w.d90 === 10 && w.srcs90 === 3 && w.year === 11 && w.last === '2026-11-25' && w.weeks.length === 16 && w.weeks.reduce((n, x) => n + x.n, 0) === 10 && w.items.length === 11 && w.items[0].title === '웰비안 0', [w.d30, w.p30, w.d90, w.srcs90, w.year, w.last]);
+  const pr = Object.fromEntries(so.parts.map((x) => [x.key, x]));
+  t('소셜 지수: 갈래마다 「최근 30일 ÷ 그 앞 60일의 한 달 평균」 — 웹 2÷4 = 50% · 글 수 6÷6 = 100% · 조회 수 200÷100 = 200%(100점에서 자른다) → (25 + 50 + 100) ÷ 3 = 58', pr.web.now === 2 && pr.web.base === 4 && pr.web.ratio === 0.5 && pr.posts.now === 6 && pr.posts.base === 6 && pr.posts.ratio === 1 && pr.views.now === 200 && pr.views.base === 100 && pr.views.ratio === 2 && so.index === 58 && so.used === 3, [so.index, so.parts.map((x) => x.ratio)]);
+  t('소셜 값: 구독자 · 인원 · 접속 · 최근 30일 글 6 · 그 앞 60일 12 · 최근 글 열 개의 가운데 값 · 마지막 글 날짜 · 날짜별 기록', so.subs === 500 && so.members === 40 && so.online === 5 && so.posts30 === 6 && so.posts_prev60 === 12 && so.views_med === 180 && so.last_post === '2026-11-24' && so.log.length === 2 && so.weeks.length === 16, [so.posts30, so.posts_prev60, so.views_med, so.last_post]);
+  const epochsOf = (vals) => Object.fromEntries(vals.map((v, i) => [new Date((NOW - (vals.length - 1 - i) * DAY) * 1000).toISOString().slice(0, 10), [v, 10000]]));
+  const withSite = (vals) => { const b = mkB([1, 20, 40, 45, 50, 55, 60, 70, 80, 85, 200, 400], [[2, 200], [5, 240], [10, 200], [15, 160], [20, 200], [25, 200], [35, 100], [40, 100], [45, 90], [50, 110], [55, 100], [60, 100], [65, 100], [70, 100], [75, 100], [80, 100], [85, 100], [88, 100]]); b.site = { at: NOW, devices_total: 3627, devices_active: 3067, operators: 105, earners: 101, holders: 144, trustlines: 366, claims: 1054, epochs: epochsOf(vals), log: { '2026-11-20': [3600, 3050, 100, 95, 140, 360, 1000], '2026-11-26': [3627, 3067, 105, 101, 144, 366, 1054] } }; st.buzz = b; return core.buildDatasets(JSON.parse(JSON.stringify(st)), {}).social; };
+  const s14 = withSite([2000, 2000, 2000, 2000, 2000, 2000, 2000, 3000, 3000, 3000, 3000, 3000, 3000, 3000]), n14 = s14.parts.filter((x) => x.key === 'nodes')[0];
+  t('넷째 갈래(wellbian.io 보상 대상 기기 수): 14일 치면 최근 7일 평균 3,000 ÷ 그 앞 7일 2,000 = 150% → 75점 · 지수 = (25 + 50 + 100 + 75) ÷ 4 = 63', n14.now === 3000 && n14.base === 2000 && n14.ratio === 1.5 && n14.win === '최근 7일 ÷ 그 앞 7일' && s14.index === 63 && s14.used === 4, [n14, s14.index]);
+  const s10 = withSite([3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000]), n10 = s10.parts.filter((x) => x.key === 'nodes')[0];
+  t('14일 치가 안 되면 그 갈래는 견주지 않는다(지수는 나머지 셋으로 58)', n10.ratio === null && n10.base === null && /14일 치부터/.test(n10.win) && s10.index === 58 && s10.used === 3, [n10, s10.index]);
+  const s90 = withSite(Array.from({ length: 90 }, (_, i) => (i < 60 ? 1500 : 3000))), n90 = s90.parts.filter((x) => x.key === 'nodes')[0];
+  t('90일 치가 쌓이면 최근 30일 ÷ 그 앞 60일로 견준다(3,000 ÷ 1,500 = 200% → 100점)', n90.now === 3000 && n90.base === 1500 && n90.ratio === 2 && n90.win === '최근 30일 ÷ 그 앞 60일' && s90.site.epochs.length === 30, n90);
+  t('사이트 공개 값과 처음 적은 날의 값이 함께 나간다(변화를 보여 주려고)', s14.site.operators === 105 && s14.site.earners === 101 && s14.site.holders === 144 && s14.site.trustlines === 366 && s14.site.devices_total === 3627 && s14.site.claims === 1054 && s14.site.days === 2 && s14.site.first.date === '2026-11-20' && s14.site.first.operators === 100, s14.site.first);
+  { const b = mkB([1], []); delete b.tg; b.site = { at: NOW, operators: 105, earners: 101, holders: 144, trustlines: 366, devices_total: 3627, devices_active: 3067, claims: 1054, epochs: epochsOf([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]), log: {} }; st.buzz = b; const so2 = core.buildDatasets(JSON.parse(JSON.stringify(st)), {}).social;
+    t('텔레그램을 못 받았어도 사이트 값만으로 소셜 구역이 나온다(텔레그램 갈래는 빠진다)', !!so2 && so2.has_tg === false && so2.subs === null && so2.parts.map((x) => x.key).join() === 'web,nodes' && so2.site.operators === 105, so2 && so2.parts.map((x) => x.key)); }
+  const commOf = (vals) => ({ at: NOW, host: 'wellbians.io', posts24: vals[vals.length - 1], comments24: 1, members: 40, places: 2, pub_total: 3, pub_open: 2, log: Object.fromEntries(vals.map((v2, i) => [new Date((NOW - (vals.length - 1 - i) * DAY) * 1000).toISOString().slice(0, 10), [v2, 1, 30 + i, 2, 2]])) });
+  const withComm = (vals) => { const b3 = mkB([1, 20, 40, 45, 50, 55, 60, 70, 80, 85, 200, 400], [[2, 200], [5, 240], [10, 200], [15, 160], [20, 200], [25, 200], [35, 100], [40, 100], [45, 90], [50, 110], [55, 100], [60, 100], [65, 100], [70, 100], [75, 100], [80, 100], [85, 100], [88, 100]]); b3.comm = commOf(vals); st.buzz = b3; return core.buildDatasets(JSON.parse(JSON.stringify(st)), {}).social; };
+  const c14 = withComm([2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 5]), k14 = c14.parts.filter((x) => x.key === 'comm')[0];
+  t('다섯째 갈래(wellbians.io 커뮤니티 하루 새 글 수): 14일 치면 최근 7일 평균 4.1 ÷ 그 앞 7일 2 = 207% → 100점에서 자른다 · 지수 = (25 + 50 + 100 + 100) ÷ 4 = 69', k14.now === 4.1 && k14.base === 2 && Math.abs(k14.ratio - 2.05) < 1e-9 && k14.win === '최근 7일 ÷ 그 앞 7일' && k14.unit === '건' && c14.index === 69 && c14.used === 4, [k14, c14.index]);
+  const c5 = withComm([1, 2, 3, 4, 5]), k5 = c5.parts.filter((x) => x.key === 'comm')[0];
+  t('14일 치가 안 되면 커뮤니티 갈래는 견주지 않는다(가장 최근 값만 보이고 지수는 나머지 셋으로 58) · 처음 적은 날의 값이 함께 나간다', k5.ratio === null && k5.base === null && k5.now === 5 && /14일 치부터/.test(k5.win) && c5.index === 58 && c5.used === 3 && c5.comm.days === 5 && c5.comm.first.members === 30 && c5.comm.members === 40 && c5.comm.pub_open === 2 && c5.comm.pub_total === 3 && c5.comm.host === 'wellbians.io', [k5, c5.comm]);
+  { const b4 = mkB([1], []); delete b4.tg; b4.comm = commOf([3]); st.buzz = b4; const so3 = core.buildDatasets(JSON.parse(JSON.stringify(st)), {}).social;
+    t('텔레그램 · wellbian.io 를 못 받았어도 커뮤니티 값만으로 소셜 구역이 나온다', !!so3 && so3.has_tg === false && so3.site === null && so3.parts.map((x) => x.key).join() === 'web,comm' && so3.comm.posts24 === 3, so3 && so3.parts.map((x) => x.key)); }
+  st.buzz = mkB([], [[2, 100]]); const o2 = core.buildDatasets(JSON.parse(JSON.stringify(st)), {});
+  t('견줄 값이 없으면(앞선 60일에 글 · 기사가 없다) 지수는 빈 값 — 0 으로 꾸미지 않는다', o2.social.index === null && o2.social.used === 0 && o2.web.d30 === 0 && o2.web.last === null, [o2.social.index, o2.social.parts.map((x) => x.ratio)]);
+  delete st.buzz; const o3 = core.buildDatasets(JSON.parse(JSON.stringify(st)), {});
+  t('받은 자료가 없으면 두 구역의 자료 자체가 없다(구역이 숨는다)', !('web' in o3) && !('social' in o3));
+  const pruned = ['free', 'lite', 'std', 'pro'].map((p) => { const r = edition.prune(out, p, {}); return [!!r.web, !!r.social].join(); });
+  t('상품판: 웹 언급은 스탠더드부터 · 소셜 지수는 프로에서만 자료가 나간다', JSON.stringify(pruned) === JSON.stringify(['false,false', 'false,false', 'true,false', 'true,true']), pruned);
+  // ── 배포에 든 실제 자료 · 화면(내부판)
+  const real = JSON.parse(fs.readFileSync(ROOT + '/public/snapshot.json', 'utf8'));
+  t('배포에 든 자료: 웹 언급 · 소셜이 들어 있고 기사 주소는 모두 https · 제목에 이름이 있다', !!real.web && !!real.social && real.web.items.length >= 1 && real.web.items.every((x) => /^https:\/\//.test(x.url) && /wellbian|웰비안|wlbn/i.test(x.title)) && real.social.subs > 0 && real.social.channel === 'wellbianlabs' && real.social.site.operators > 0 && real.social.site.holders > 0, [real.web.items.length, real.social.subs, real.social.index]);
+  const b = await chromium.launch(), c = await b.newContext({ viewport: { width: 1280, height: 900 } }), p = await c.newPage(), errs = [];
+  p.on('pageerror', (e) => errs.push(String(e.message).slice(0, 160))); await p.goto(BASE, { waitUntil: 'networkidle' }); await p.waitForTimeout(800);
+  await p.evaluate(() => { ['web', 'social'].forEach((id) => { const s = document.getElementById(id); if (s.classList.contains('shut')) s.querySelector('.sec-h').click(); }); }); await p.waitForTimeout(600);
+  for (const id of ['web', 'social', 'chart-socnodes', 'chart-socweek']) { await p.evaluate((x) => document.getElementById(x).scrollIntoView({ block: 'center' }), id); await p.waitForTimeout(500); }
+  const v = await p.evaluate(() => { const q = (s) => document.querySelector(s), vis = (x) => !!x && !x.hidden && getComputedStyle(x).display !== 'none'; return {
+    web: vis(q('#web')), social: vis(q('#social')), ico: [q('#web .h-ico').getAttribute('data-ico'), q('#social .h-ico').getAttribute('data-ico')], nav: Array.from(document.querySelectorAll('.nav a')).map((a) => a.getAttribute('href')).join(' '),
+    wt: Array.from(document.querySelectorAll('#web-tiles .card')).map((a) => a.innerText.replace(/\s+/g, ' ').trim()), st: Array.from(document.querySelectorAll('#soc-tiles .card')).map((a) => a.innerText.replace(/\s+/g, ' ').trim()), sit: Array.from(document.querySelectorAll('#soc-site-tiles .card')).map((a) => a.innerText.replace(/\s+/g, ' ').trim()), cmt: Array.from(document.querySelectorAll('#soc-comm-tiles .card')).map((a) => a.innerText.replace(/\s+/g, ' ').trim()), cmh: vis(q('[data-soc-comm]')) ? q('[data-soc-comm] .h3').textContent : '', order: q('[data-soc-comm]').compareDocumentPosition(q('[data-soc-site]')) & 4, nodes: document.querySelectorAll('#chart-socnodes svg rect').length, ncap: (q('[data-soc-nodes-cap]') || {}).textContent, h2: q('#h-social').firstChild.textContent.trim(),
+    news: Array.from(document.querySelectorAll('#web-list li')).map((li) => { const a = li.querySelector('a'); return { d: li.querySelector('.nd').textContent, s: li.querySelector('.ns').textContent, t: a ? a.textContent : '', href: a ? a.href : '', target: a ? a.target : '', rel: a ? a.rel : '' }; }),
+    bars: [document.querySelectorAll('#chart-webweek svg rect').length, document.querySelectorAll('#chart-socweek svg rect').length], rows: document.querySelectorAll('#tb-social tbody tr').length, src: q('[data-soc-src]').textContent, sums: [q('[data-sum="web"]').textContent, q('[data-sum="social"]').textContent], tone: document.querySelectorAll('#web .st-ok, #web .st-bad, #web .st-warn, #social .st-ok, #social .st-bad, #social .st-warn').length, pos: [q('#market').compareDocumentPosition(q('#web')) & 4, q('#social').compareDocumentPosition(q('#sum')) & 4] }; });
+  t('내부 화면: 두 구역이 시장 다음 · 한눈에 앞에 있고 메뉴 · 아이콘(신문 · 말풍선)이 붙는다', v.web && v.social && JSON.stringify(v.ico) === '["web","social"]' && /#market #web #social #sum/.test(v.nav) && v.pos[0] === 4 && v.pos[1] === 4, [v.ico, v.nav.slice(0, 60)]);
+  t('웹 언급 구역: 칸 넷(최근 30일 · 90일 · 1년 · 가장 최근) · 주별 막대 16개 · 기사 목록 = 자료의 기사 수', v.wt.length === 4 && /^최근 30일 기사 \d+ 건 그 앞 30일 \d+건$/.test(v.wt[0]) && /^최근 90일 기사 \d+ 건 실은 매체 \d+곳$/.test(v.wt[1]) && v.bars[0] >= 16 && v.news.length === real.web.items.length, [v.wt, v.bars]);
+  t('기사 목록: 날짜 · 매체 · 제목, 제목은 https 주소로 새 탭에서 열리고 원래 화면을 건드리지 못한다(noopener)', v.news.every((x) => /^\d+\/\d+$/.test(x.d) && x.s && x.t && /^https:\/\//.test(x.href) && x.target === '_blank' && /noopener/.test(x.rel) && /nofollow/.test(x.rel)), v.news.slice(0, 2));
+  t('소셜 구역: 칸 넷(지수 · 구독자 · 인원 · 최근 30일 글) · 갈래 표 5줄(견준 기간 칸) · 주별 막대 16개 · 출처 줄에 텔레그램 · wellbian.io 와 「X 는 없다」', v.h2 === '소셜 지수 · 텔레그램 · 커뮤니티 · 네트워크 참여' && v.st.length === 4 && /^소셜 지수 (\d+ \/ 100|—)/.test(v.st[0]) && /^채널 구독자 [\d,]+ 명 @wellbianlabs/.test(v.st[1]) && /^대화방 인원 [\d,]+ 명 @wellbiantalk/.test(v.st[2]) && v.rows === 5 && v.bars[1] >= 16 && /공지 채널 @wellbianlabs · 대화방 @wellbiantalk/.test(v.src) && /wellbian\.io 공개 API\(네트워크 · 탐색기\)/.test(v.src) && /X\(트위터\)와 검색량은 들어 있지 않다/.test(v.src), [v.st, v.rows]);
+  t('커뮤니티(wellbians.io 공개 값): 칸 넷(24시간 새 글 · 24시간 댓글 · 활동 회원 · 운영 장소와 공개된 설치 장소) · 네트워크 참여 앞에 놓인다 · 출처 줄에 사이트 이름', v.cmh === '커뮤니티 · wellbians.io가 공개한 값' && v.order === 4 && v.cmt.length === 4 && /^24시간 새 글 [\d,]+ 건 확인한 때부터 앞 24시간/.test(v.cmt[0]) && /^24시간 댓글 [\d,]+ 건/.test(v.cmt[1]) && /^활동 회원 [\d,]+ 명 wellbians\.io/.test(v.cmt[2]) && /^운영 장소 [\d,]+ 곳 커뮤니티에 등록돼 운영 중인 장소\(기기 수와는 다른 값\) · 공개된 설치 장소 [\d,]+곳\(전체 [\d,]+곳\)/.test(v.cmt[3]) && /표기 그대로\(세는 기준은 사이트에 없다\)/.test(v.cmt[2]) && /변화는 \d+\/\d+부터 쌓는다/.test(v.cmt[2]) && /wellbians\.io 공개 화면\(커뮤니티\)/.test(v.src) && /커뮤니티 활동 회원 [\d,]+명/.test(v.sums[1]), [v.cmt, v.cmh]);
+  t('네트워크 참여(wellbian.io 공개 값): 칸 넷(운영자 · 보상 받은 지갑 · 보유 지갑과 신뢰선 · 등록 기기와 활성) · 날짜별 보상 대상 기기 수 막대', v.sit.length === 4 && /^운영자 [\d,]+ 곳 기기를 등록한 지갑/.test(v.sit[0]) && /^보상 받은 지갑 [\d,]+ 곳 사이트 누계 · 보상 청구 [\d,]+건/.test(v.sit[1]) && /^WLBN 보유 지갑 [\d,]+ 곳 신뢰선 [\d,]+곳/.test(v.sit[2]) && /^등록 기기 [\d,]+ 대 활성 [\d,]+대/.test(v.sit[3]) && v.nodes >= real.social.site.epochs.length && real.social.site.epochs.length >= 14 && /날짜별 보상 대상 기기 수 · \d+\/\d+~\d+\/\d+\(\d+일/.test(v.ncap), [v.sit, v.nodes, v.ncap]);
+  t('구역 한 줄 요약이 붙고, 두 구역에는 긍정 · 부정 판정 표시가 없다(숫자만)', /최근 30일 기사 \d+건/.test(v.sums[0]) && /소셜 지수/.test(v.sums[1]) && v.tone === 0, v.sums);
+  const m = await b.newContext({ viewport: { width: 390, height: 844 } }), mp = await m.newPage(); mp.on('pageerror', (e) => errs.push('phone: ' + String(e.message).slice(0, 160)));
+  await mp.goto(BASE, { waitUntil: 'networkidle' }); await mp.waitForTimeout(700); await mp.evaluate(() => { ['web', 'social'].forEach((id) => { const s = document.getElementById(id); if (s.classList.contains('shut')) s.querySelector('.sec-h').click(); }); }); await mp.waitForTimeout(600);
+  const ov = await mp.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  t('휴대폰(390px): 두 구역을 펴도 옆으로 넘치지 않는다 · 스크립트 오류 없음', ov <= 0 && errs.length === 0, [ov, errs.slice(0, 3)]);
+  await b.close();
+  console.log('\n' + (fail ? 'FAILED' : 'ALL PASS') + ' — ' + pass + ' passed, ' + fail + ' failed');
+  process.exit(fail ? 1 : 0);
+})();

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>번개 거리 재기</title>
+<style>
+:root{--bg:#161a33;--ink:#f4f3ff;--mu:#b9bbdc;--sf:#262b4f;--ln:#3c427a;--ac:#ffe16b;--on:#1c1a05;color-scheme:dark}
+/*base.css*/
+.map{position:relative;aspect-ratio:1;max-width:400px;margin:0 auto;width:100%}.map{border-radius:26px;overflow:hidden;background:url({{img:thunder-map:760:58}}) 50%/cover}.map svg{width:100%;height:100%;display:block}.lb{font-size:16px;font-weight:700;fill:#fff;paint-order:stroke;stroke:#0e1433;stroke-width:5px;stroke-linejoin:round}
+.art .now{position:absolute;left:20px;right:20px;bottom:6px;text-align:center;text-shadow:0 2px 16px #0c0f26}.big{font-size:58px;font-weight:800;line-height:1.1;letter-spacing:-.03em}
+.btn{min-height:76px;font-size:20px}
+.tip{background:var(--sf);border-radius:18px;padding:16px 18px}.tip.bad{background:#7d1f2d}
+ol{list-style:none;padding:0;display:grid;gap:0}ol li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--ln)}
+</style>
+</head>
+<body>
+<main class="app st">
+  <div class="art" id="art"><img src="{{img:thunder:1080:58}}" alt="바다 건너 구름 속에서 번개가 치는 밤, 밭머리 원두막" width="1440" height="1078"><div class="now" aria-live="polite"><div class="big num" id="d">0.0초</div><p id="s">아직 잰 번개가 없어요</p></div></div>
+  <div><h1>번개가 얼마나 멀리서 쳤을까요</h1><p class="mu">번쩍할 때 누르고, 우르릉 들리면 다시 눌러요</p></div>
+  <button class="btn" id="b" type="button">번쩍! 했어요</button>
+  <button class="btn s" id="x" type="button" hidden style="min-height:50px;font-size:16px">천둥이 안 들려요</button>
+  <div class="map"><svg viewBox="0 0 400 400" role="img" aria-label="나를 가운데 둔 거리 고리"><g fill="none" stroke="#fff" stroke-width="1.500" stroke-dasharray="1 7" stroke-linecap="round"><circle cx="200" cy="200" r="60"/><circle cx="200" cy="200" r="120"/><circle cx="200" cy="200" r="180"/></g><g class="lb" text-anchor="middle"><text x="200" y="145">3km</text><text x="200" y="85">6km</text><text x="200" y="25">10km</text></g><circle id="wv" cx="200" cy="200" r="0" fill="rgba(255,225,107,.1)" stroke="#ffe16b" stroke-width="3.500"/><g id="bo"></g><text class="lb" x="200" y="236" text-anchor="middle">나</text></svg></div>
+  <div class="tip" id="t"><h3 id="th">30초 안에 들리면 안으로</h3><p class="sm" id="tp" style="margin-top:4px">번쩍한 뒤 30초 안에 천둥이 들리면 건물이나 자동차 안으로 들어가세요. 마지막 천둥이 울린 뒤 30분은 더 기다리세요.</p></div>
+  <section id="lg" hidden><div class="row" style="margin-bottom:4px"><h2>이번 천둥번개</h2><button id="c" type="button" class="mu sm" style="flex:none;min-height:44px">지우기</button></div><p class="mu sm" id="tr"></p><ol id="l" class="num"></ol></section>
+  <p class="sm mu">소리는 1초에 약 340m를 가요. 기온과 바람에 따라 조금 달라서 어림값이에요. 거리 판의 마을은 보기 그림이고, 번개가 친 방향은 알 수 없어요.</p>
+</main>
+<script>
+/*js:base.js*/
+/*js:fx.js*/
+var fx=FX($("#art"));fx.scene({kind:"rain",n:34,clip:[[.12,.42],[.88,.42],[.88,.74],[.12,.74]]});
+var t0=0,raf=0,L=(store.get('thunder',[])||[]).filter(function(v){return Date.now()-v[0]<36e5*3}),b=$('#b'),wv=$('#wv');
+function px(km){return Math.min(190,km<=3?km*20:km<=6?60+(km-3)*20:120+(km-6)*15)}
+function loop(){var s=(performance.now()-t0)/1000;$('#d').textContent=s.toFixed(1)+'초';wv.setAttribute('r',px(s*.34));if(s>60){cancel('1분이 지나도 안 들리면 약 20km 넘게 떨어진 번개예요');return}raf=requestAnimationFrame(loop)}
+function cancel(m){cancelAnimationFrame(raf);t0=0;b.textContent='번쩍! 했어요';$('#x').hidden=true;wv.setAttribute('r',0);$('#d').textContent='0.0초';$('#s').textContent=m}
+b.onclick=function(){if(!t0){t0=performance.now();fx.flash();b.textContent='우르릉! 들려요';$('#x').hidden=false;$('#s').textContent='소리가 오고 있어요';loop();return}
+ var s=(performance.now()-t0)/1000,km=s*.34;cancelAnimationFrame(raf);t0=0;b.textContent='번쩍! 했어요';$('#x').hidden=true;buzz(20);L.unshift([Date.now(),+km.toFixed(2),+s.toFixed(1)]);L=L.slice(0,20);store.set('thunder',L);$('#d').textContent='약 '+(km<1?Math.round(km*100)*10+'m':km.toFixed(1)+'km');$('#s').textContent=s.toFixed(1)+'초 만에 들렸어요';wv.setAttribute('r',px(km));show()};
+$('#x').onclick=function(){cancel('취소했어요')};$('#c').onclick=function(){L=[];store.set('thunder',L);show()};
+function show(){$('#lg').hidden=!L.length;var o=$('#l'),g=$('#bo');o.textContent='';g.innerHTML='';L.forEach(function(v,i){var d=new Date(v[0]),li=el('li');li.append(el('span','mu',pad(d.getHours())+':'+pad(d.getMinutes())),el('b','',v[1].toFixed(1)+'km'));o.appendChild(li);if(i<6){var a=(v[0]/1000%628)/100,r=px(v[1]);g.innerHTML+='<image href="{{img:act@4x3x10:120:62}}" x="'+(200+Math.cos(a)*r-24)+'" y="'+(200+Math.sin(a)*r-24)+'" width="48" height="48" opacity="'+(1-i*.14)+'"/>'}});
+ var f=L[0],near=f&&f[2]<=30&&Date.now()-f[0]<18e5;$('#t').className='tip'+(near?' bad':'');$('#th').textContent=near?'지금 안으로 들어가세요':'30초 안에 들리면 안으로';$('#tp').textContent=near?'번개가 칠 수 있는 거리예요. 건물이나 자동차 안으로 가고, 큰 나무와 우산, 골프채처럼 긴 물건에서 떨어지세요. 마지막 천둥 뒤 30분은 더 기다리세요.':'번쩍한 뒤 30초 안에 천둥이 들리면 건물이나 자동차 안으로 들어가세요. 마지막 천둥이 울린 뒤 30분은 더 기다리세요.';
+ var q=L.length>1?L[0][1]-L[1][1]:0;$('#tr').textContent=L.length<2?'한 번 더 재면 가까워지는지 알 수 있어요':q<-.4?'점점 가까워지고 있어요':q>.4?'점점 멀어지고 있어요':'거리가 비슷해요'}
+show();
+</script>
+</body>
+</html>

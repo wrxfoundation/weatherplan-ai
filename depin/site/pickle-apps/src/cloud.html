@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>구름 이름 찾기</title>
+<style>
+:root{--bg:#f3f8fc;--ink:#13304a;--mu:#4d6a82;--sf:#dfebf4;--ln:#c4d8e6;--ac:#1e63a8;--on:#fff;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1e2b;--ink:#eef6fc;--mu:#a4bccf;--sf:#1d3142;--ln:#34495b;--ac:#7dbaf2;--on:#062038}}
+/*base.css*/
+.app{padding:0 0 calc(24px + env(safe-area-inset-bottom))}.stg{position:relative;overflow:hidden;aspect-ratio:1080/1912}.stg .in{position:absolute;left:0;right:0;top:0;transition:transform .9s cubic-bezier(.3,0,.1,1)}.stg img{display:block;width:100%}
+.pin{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;display:grid;place-items:center}.pin i{width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid #1e63a8;box-shadow:0 0 0 5px rgba(255,255,255,.45);transition:.25s}.pin.s i{border-color:#f0b400}.pin[aria-pressed=true] i{transform:scale(1.5);background:#f0b400;border-color:#fff}
+.tt{position:absolute;left:20px;right:20px;top:calc(18px + env(safe-area-inset-top));color:#fff;pointer-events:none}.tt h1{font-size:27px;text-shadow:0 1px 14px rgba(18,60,120,.85)}.stg.z .tt{opacity:0}.tt{transition:opacity .4s}
+.inf.on{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));margin:0 auto;max-width:536px;z-index:20;min-height:0}.inf{position:relative;margin:-24px 12px 0;background:var(--bg);border-radius:26px;padding:20px 20px 18px;box-shadow:0 -8px 30px rgba(20,60,110,.18);display:grid;gap:10px;align-content:start}.inf h2{font-size:24px}.inf dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px}.inf dt{color:var(--mu);font-size:15px;white-space:nowrap}.inf dd{margin:0;font-size:16px}
+.pad{padding:22px 20px 0;display:grid;gap:16px}.q{display:grid;gap:9px}.q button{min-height:56px;text-align:left;padding:12px 16px;border-radius:16px;background:var(--sf);font-weight:600}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="stg" id="st"><div class="in" id="in"><img src="{{img:cloud:1000:58}}" alt="여러 높이의 구름이 한꺼번에 떠 있는 하늘과 산골 마을" width="1080" height="1912"></div><div class="tt"><h1>저 구름,<br>이름이 뭘까요</h1></div></div>
+  <section class="inf" id="nf" aria-live="polite"></section>
+  <div class="pad"><section class="st" style="gap:12px"><h2 id="qh">지금 하늘의 구름은 어떤가요</h2><div class="q" id="q"></div></section><p class="mu" id="sn"></p><p class="sm mu">구름은 모양이 계속 바뀌고 여러 가지가 섞여 있을 때가 많아요. 가장 넓게 보이는 것부터 골라 보세요.</p></div>
+</main>
+<script>
+/*js:base.js*/
+var CLD=[['ci','권운',.62,.045,'새털구름','보통 6km보다 높은 곳','얼음 알갱이로 된 하얀 깃털이나 실 모양','당장은 맑아요. 점점 늘고 두꺼워지면 하루쯤 뒤에 비가 오기도 해요'],['cs','권층운',.2,.235,'면사포구름','보통 6km보다 높은 곳','하늘을 얇게 덮고 해와 달에 둥근 무리를 둘러요','햇무리가 보이면 비구름이 다가오는 중일 때가 많아요'],['cc','권적운',.73,.175,'비늘구름','보통 6km보다 높은 곳','아주 작은 알갱이가 잔물결처럼 줄지어 있어요','오래 가지 않고 곧 다른 모양으로 바뀌어요'],['ac','고적운',.17,.39,'양떼구름','2km에서 6km 사이','작은 덩어리가 무리 지어 있고 밑이 살짝 어두워요','대체로 맑지만, 무더운 아침에 보이면 오후에 소나기가 오기도 해요'],['sc','층적운',.2,.55,'두루마리구름','2km보다 낮은 곳','크고 납작한 덩어리가 넓게 이어져요','흐려도 비는 거의 안 오거나 조금 와요'],['cu','적운',.33,.695,'뭉게구름','밑면이 2km보다 낮은 곳','밑은 평평하고 위는 솜처럼 부풀어요','맑은 날의 구름이에요. 위로 자꾸 자라면 소나기구름이 돼요'],['cb','적란운',.74,.4,'소나기구름','낮은 곳에서 10km 넘게 솟아요','탑처럼 솟고 꼭대기가 옆으로 퍼져요','소나기와 번개, 우박이 올 수 있어요. 보이면 안으로 들어가세요'],['le','렌즈구름',.155,.8,'접시구름','산 위나 산 뒤쪽 하늘','접시나 비행접시처럼 매끈해요','산을 넘는 바람이 세다는 표시예요. 산 위는 바람이 거셀 수 있어요'],['st','층운',.26,.925,'안개구름','땅 가까이에서 2km 사이','회색 이불처럼 낮게 깔려 산허리를 가려요','이슬비가 내리기도 해요. 해가 오르면 걷힐 때가 많아요']];
+var seen=store.get('cloud',[]),sel=null,IN=$('#in');
+CLD.forEach(function(c){var b=el('button','pin');b.type='button';b.style.left=c[2]*100+'%';b.style.top=c[3]*100+'%';b.appendChild(el('i'));b.setAttribute('aria-label',c[1]+', '+c[4]);b.onclick=function(){sel===c?out():go(c)};c.b=b;IN.appendChild(b)});
+function mark(){CLD.forEach(function(c){c.b.setAttribute('aria-pressed',String(c===sel));c.b.classList.toggle('s',seen.indexOf(c[0])>=0)});$('#sn').textContent=seen.length?'지금까지 아홉 가지 가운데 '+seen.length+'가지를 봤어요. 본 구름은 노란 점이에요.':'하늘에서 본 구름은 「나도 봤어요」를 눌러 모아 두세요.'}
+function out(){sel=null;$('#nf').classList.remove('on');IN.style.transform='';$('#st').classList.remove('z');home();mark()}
+function go(c){sel=c;var S=$('#st'),w=S.clientWidth,h=S.clientHeight,H=w*1912/1080,z=1.75,x=Math.min(0,Math.max(w-w*z,w/2-c[2]*w*z)),y=Math.min(0,Math.max(h-H*z,h*.4-c[3]*H*z));IN.style.transformOrigin='0 0';IN.style.transform='translate('+x+'px,'+y+'px) scale('+z+')';S.classList.add('z');
+ var n=$('#nf');n.classList.add('on');var r=el('div','row'),t=el('div'),d=el('dl'),b=el('button','chip',seen.indexOf(c[0])>=0?'본 구름이에요':'나도 봤어요');n.textContent='';t.append(el('h2','',c[1]),el('p','mu',c[4]+'이라고도 불러요'.replace('이라고',(c[4].charCodeAt(c[4].length-1)-44032)%28?'이라고':'라고')));b.type='button';b.style.flex='none';b.setAttribute('aria-pressed',String(seen.indexOf(c[0])>=0));b.onclick=function(){var i=seen.indexOf(c[0]);i<0?seen.push(c[0]):seen.splice(i,1);store.set('cloud',seen);buzz(10);go(c)};r.append(t,b);[['높이',c[5]],['모양',c[6]],['날씨',c[7]]].forEach(function(a){d.append(el('dt','',a[0]),el('dd','',a[1]))});n.append(r,d);var k=el('button','mu','전체 하늘로 돌아가기');k.type='button';k.style.cssText='min-height:44px;justify-self:start;font-weight:600';k.onclick=out;n.append(k);mark()}
+function home(){var n=$('#nf');n.textContent='';n.append(el('h2','','점을 눌러 보세요'),el('p','','한 하늘에 구름 아홉 가지를 높이대로 그려 두었어요. 누르면 가까이 다가가요.'),el('p','mu sm','크기로 가르는 법: 팔을 쭉 뻗었을 때 덩어리 하나가 새끼손톱보다 작으면 권적운, 손가락 두세 개 너비면 고적운, 주먹만 하면 층적운이에요.'))}
+/* 물어서 찾기 */
+var TR={a:['지금 하늘의 구름은 어떤가요',['깃털이나 실처럼 가늘어요','=ci'],['작은 덩어리가 많이 모여 있어요','b'],['솜뭉치처럼 부풀어 있어요','c'],['하늘을 판판하게 덮었어요','d'],['접시처럼 매끈해요','=le']],b:['팔을 뻗어 견주면 덩어리 하나가',['새끼손톱보다 작아요','=cc'],['손가락 두세 개 너비예요','=ac'],['주먹만 하거나 더 커요','=sc']],c:['위로 얼마나 솟았나요',['옆으로 넓고 키는 작아요','=cu'],['탑처럼 높고 밑이 시커메요','=cb']],d:['해가 있는 자리가 보이나요',['해 둘레에 둥근 무리가 있어요','=cs'],['해가 안 보이고 낮게 깔렸어요','=st'],['군데군데 틈으로 파란 하늘이 보여요','=sc']]};
+function ask(k){var t=TR[k],q=$('#q');$('#qh').textContent=t[0];q.textContent='';t.slice(1).forEach(function(a){var b=el('button','',a[0]);b.type='button';b.onclick=function(){if(a[1][0]==='='){var c=CLD.filter(function(z){return z[0]===a[1].slice(1)})[0];go(c);scrollTo({top:0,behavior:calm?'auto':'smooth'});toast(jo(c[1],'이에요','예요').replace(/^/,'그 구름은 '));ask('a')}else ask(a[1])};q.appendChild(b)});if(k!=='a'){var b=el('button','','처음부터 다시');b.type='button';b.style.background='none';b.onclick=function(){ask('a')};q.appendChild(b)}}
+home();mark();ask('a');
+</script>
+</body>
+</html>

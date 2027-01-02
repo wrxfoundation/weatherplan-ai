@@ -1,0 +1,54 @@
+/* 오늘, 그날의 날씨. 색은 style.css 의 변수만 쓰고, 이름은 모두 td- 로 시작한다 */
+.td{padding-block:clamp(22px,3vw,40px) 72px}.td [hidden]{display:none!important}
+.td-h h1{font-size:clamp(30px,3.6vw,46px)}.td-h p{margin-top:8px;color:var(--ink-2);max-width:42em}.td-no{margin-top:18px}
+.td-g{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(28px,4vw,60px);margin-top:30px;align-items:start;scroll-margin-top:84px}
+/* 일력: 철한 윗부분, 뜯는 금, 아래로 비치는 남은 장 */
+.td-c{position:sticky;top:92px;display:grid;gap:16px}
+.td-w{position:relative;padding-top:22px;perspective:900px;touch-action:pan-y}
+.td-w::before{content:"";position:absolute;inset:0 0 auto;height:30px;border-radius:5px 5px 0 0;background:linear-gradient(var(--teal),color-mix(in srgb,var(--teal) 82%,#000));z-index:3}
+.td-w::after{content:"";position:absolute;inset:36px 5px -9px;border-radius:0 0 4px 4px;background:var(--card);border:1px solid var(--line);box-shadow:0 5px 0 -2px var(--paper),0 6px 0 -2px var(--line),0 18px 30px -14px var(--sh);z-index:0}
+.td-l{position:relative;z-index:1;display:grid;justify-items:center;padding:30px 16px 22px;background:var(--paper);border:1px solid var(--line);border-top:1px dashed var(--ink-3);border-radius:0 0 4px 4px;transform-origin:50% 0;--dc:var(--ink)}
+.td-l.su{--dc:var(--now)}.td-l.sa{--dc:var(--sky)}
+.td-m{font-size:22px;font-weight:600;color:var(--dc);line-height:1.3}.td-d{font:700 168px/1 var(--disp);letter-spacing:-.06em;color:var(--dc);font-variant-numeric:lining-nums;margin:2px 0 10px -.06em}
+.td-k{font-weight:600;font-size:17px}.td-u{font-size:15px;color:var(--ink-3);min-height:1.75em}
+.td-off{position:absolute;inset:22px 0 auto;z-index:2;animation:tdt .7s cubic-bezier(.4,0,.8,.5) forwards;pointer-events:none}
+@keyframes tdt{0%{transform:none;opacity:1}30%{transform:rotateX(-24deg) rotate(-2deg);opacity:1}100%{transform:translate(-50px,300px) rotateX(-50deg) rotate(-15deg);opacity:0}}
+.td-w.in .td-l{animation:tdi .4s var(--ez)}@keyframes tdi{from{transform:rotateX(-70deg);opacity:.2}}
+.td-n{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.td-n .btn{justify-content:center}.td-n .ic{color:inherit}.td-n .fl{transform:scaleX(-1)}
+.td-f{display:grid;gap:6px;font-size:15px;color:var(--ink-2)}.td-f>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.td-f select{min-height:46px;padding:0 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--ctl);border:1px solid var(--ctb);border-radius:var(--r0);background-clip:padding-box}
+.td-t{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:var(--sky);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+/* 이야기 */
+.td-s{min-width:0}.td-p{display:block;aspect-ratio:15/8;overflow:hidden;border-radius:var(--r1);background:var(--air);position:relative}.td-p img{width:100%;height:100%;object-fit:cover}.td-p::after{content:"";position:absolute;inset:0;border:.7px solid var(--rim);border-radius:inherit}
+.td-x{margin-top:22px;max-width:44em}.td-y{color:var(--teal);font-weight:600;font-variant-numeric:tabular-nums}.td-x h2{font-size:clamp(25px,2.7vw,36px);margin-top:4px}
+.td-r{margin-top:10px;font-weight:600;color:var(--ink-2)}.td-r:empty{display:none}.td-o{margin-top:12px;color:var(--ink-2)}
+.td-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.td-a .btn{min-height:50px}.td-src{flex-basis:100%;font-size:15px;color:var(--ink-3)}
+.td-s.td-0 .td-x{margin-top:0;padding-top:28px;border-top:1px solid var(--line)}
+/* 같은 날, 다른 해 */
+.td-e,.td-i,.td-b{margin-top:clamp(48px,6vw,76px)}.td-e h2,.td-i h2,.td-b h2{font-size:24px}.td-i>p,.td-b p{margin-top:8px;color:var(--ink-2);max-width:46em}
+.td-e ol{margin-top:14px;border-top:1px solid var(--line)}.td-e li{border-bottom:1px solid var(--line)}
+.td-e button{display:grid;grid-template-columns:7.2em 88px minmax(0,1fr);gap:18px;align-items:center;width:100%;padding:12px 0;border:0;background:none;text-align:left}
+.td-e b{font-size:18px;font-variant-numeric:tabular-nums;color:var(--ink-2)}.td-e img{width:88px;height:66px;object-fit:cover;border-radius:6px;background:var(--air)}
+.td-et{display:grid}.td-et>span{font-weight:600;line-height:1.5}.td-et small{font-size:15px;color:var(--ink-3)}
+.td-e button:hover .td-et>span{color:var(--sky);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.td-e [aria-pressed=true] b,.td-e [aria-pressed=true] .td-et>span{color:var(--now)}
+/* 한 해를 한눈에 */
+.td-q{margin-top:18px}.td-z{display:grid;grid-template-columns:3.2em repeat(31,minmax(0,1fr));grid-template-rows:1.7em repeat(12,auto);gap:3px}
+.td-z b{grid-row:calc(var(--m) + 1);grid-column:1;font-size:14px;font-weight:500;color:var(--ink-3);align-self:center}.td-z i{grid-row:1;grid-column:calc(var(--d) + 1);font-style:normal;font-size:13px;color:var(--ink-3);text-align:center;font-variant-numeric:tabular-nums}
+.td-z a{grid-row:calc(var(--m) + 1);grid-column:calc(var(--d) + 1);aspect-ratio:1;border-radius:3px;background:color-mix(in srgb,var(--teal) var(--t,0%),var(--card))}
+.td-z .n0{background:none;border:1px dashed var(--ink-3)}.td-z .n1{--t:22%}.td-z .n2{--t:42%}.td-z .n3{--t:64%}.td-z .n4{--t:90%}
+.td-z a:hover{outline:2px solid var(--ink);outline-offset:1px}.td-z [aria-current]{outline:3px solid var(--now);outline-offset:1px;z-index:1}
+.td-v{min-height:1.75em;margin-top:12px;font-weight:500}
+@media(max-width:820px){
+ .td-g{grid-template-columns:minmax(0,1fr);gap:26px;margin-top:20px}.td-c{position:static}.td-s{scroll-margin-top:76px}
+ .td-l{grid-template-columns:auto 1fr;grid-template-areas:"d m" "d k" "d u";justify-items:start;align-content:center;column-gap:22px;padding:20px 22px 14px}.td-d{grid-area:d;font-size:112px;min-width:1.12em;text-align:center;margin:0}.td-m{grid-area:m;align-self:end}.td-k{grid-area:k}.td-u{grid-area:u}
+ /* 전 · 월 · 일 · 뒤를 한 줄에 놓아 이야기가 첫 화면에 들어오게 한다 */
+ .td-c{grid-template-columns:52px 1fr 1fr 52px;gap:8px}.td-w{grid-column:1/-1;margin-bottom:10px}.td-n,.td-f,.td-f>div{display:contents}.td-n .btn{grid-row:2;padding:0}.td-n .btn span,#tdfl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .td-n [data-go="-1"]{grid-column:1}.td-n [data-go="1"]{grid-column:4}#tdm{grid-row:2;grid-column:2}#tdd{grid-row:2;grid-column:3}.td-t{grid-column:1/-1}
+ .td-off{animation-name:tdm}.td-p{aspect-ratio:4/3;border-radius:var(--r2)}.td-x{margin-top:18px}.td-a .go{flex-basis:100%;justify-content:center}.td-a .line{flex:1;justify-content:center}
+ .td-e button{grid-template-columns:72px minmax(0,1fr);gap:2px 14px}.td-e img{grid-row:1/3;width:72px;height:72px}.td-e b{font-size:15px;align-self:end}.td-et{align-self:start}
+ /* 좁은 화면은 달을 가로로, 날을 세로로 눕혀 칸을 손가락 크기로 키운다 */
+ .td-z{grid-template-columns:1.8em repeat(12,minmax(0,1fr));grid-template-rows:1.9em repeat(31,auto);gap:3px}.td-z b{grid-row:1;grid-column:calc(var(--m) + 1);text-align:center;font-size:12px;letter-spacing:-.04em}.td-z i{grid-row:calc(var(--d) + 1);grid-column:1;align-self:center}
+ .td-z a{grid-row:calc(var(--d) + 1);grid-column:calc(var(--m) + 1);aspect-ratio:auto;height:24px}}
+@keyframes tdm{0%{transform:none;opacity:1}100%{transform:translate(-30px,170px) rotateX(-50deg) rotate(-10deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.td-off,.td-w.in .td-l{animation:none}}
+@media print{.td-c,.td-i,.td-a{display:none}}

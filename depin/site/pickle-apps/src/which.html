@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>이 하늘 어디게</title>
+<style>
+:root{--bg:#1c2058;--ink:#fff;--mu:#c9cdf2;--sf:rgba(255,255,255,.13);--ln:rgba(255,255,255,.26);--ac:#ffd75e;--on:#33280a;color-scheme:dark}
+/*base.css*/
+.app{display:flex;flex-direction:column;gap:14px;min-height:100vh;min-height:100dvh}
+.cov{margin:-22px -20px 0;height:60vh;height:62svh;overflow:hidden;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}.cov img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;max-width:none}
+.home{display:flex;flex-direction:column;gap:14px;flex:1}.home h1{font-size:34px;line-height:1.22;margin-top:-6px;position:relative}.home .btn{margin-top:auto}@media(min-width:600px){.cov{margin-top:0}}
+.play{display:flex;flex-direction:column;gap:14px}
+.hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.hd b{font-size:18px;font-variant-numeric:tabular-nums}.dots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:-6px}.dots i{height:7px;border-radius:4px;background:var(--sf)}.dots i.on{background:var(--ac)}.dots i.now{background:#fff}
+.sky{position:relative;padding-top:124px;user-select:none;-webkit-user-select:none}.sky::after{content:"";display:block;padding-top:100%}
+.rd{position:absolute;left:0;top:0;right:132px;height:116px;display:grid;align-content:center;gap:6px;font-size:15px;line-height:1.4}.rd b{color:var(--ac);margin-right:6px}.rd .m b{color:#ff9b7d}
+.v{position:absolute;transition:none}.v canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.v.big{left:0;top:124px;width:100%;aspect-ratio:1}.v.sm{right:0;top:0;width:118px;height:118px;cursor:pointer}.v.sm.g{border-radius:50%}
+#glo.big{touch-action:none;cursor:crosshair;border-radius:22px;overflow:hidden}#sw{position:absolute;right:0;top:0;width:118px;height:118px;border-radius:50%;z-index:2}#sw span{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);background:#fff;color:#1c2058;font-weight:700;font-size:14px;border-radius:13px;padding:2px 11px;white-space:nowrap}
+.zm{position:absolute;right:0;bottom:0;display:flex;gap:8px;z-index:2}.zm button{width:46px;height:46px;border-radius:50%;background:#fff;color:#1c2058;font-size:24px;font-weight:600;line-height:1}
+.hint{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hint button{min-height:56px;border-radius:16px;background:var(--sf);font-weight:700;font-size:15px;line-height:1.35;padding:8px}.hint small{display:block;font-size:14px;font-weight:500;color:var(--mu)}.hint button:disabled{opacity:.5}
+#go:disabled{background:var(--sf);color:var(--mu)}
+.res{display:grid;gap:8px}.res strong{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}.res ol{list-style:none;padding:0}.res li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--ln);font-variant-numeric:tabular-nums}
+details ul{list-style:none;padding:0;display:grid;gap:8px;font-size:15px}details li{padding-left:16px;position:relative}details li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--ac)}details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}details summary::before{content:"";width:9px;height:9px;border:solid;border-width:0 2px 2px 0;transform:rotate(-45deg);margin:0 12px 0 3px;transition:transform .15s}details[open] summary::before{transform:rotate(45deg)}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="home" id="home"><div class="cov"><img src="{{img:g-which:1000:58}}" alt="은하수가 뜬 언덕 위 탁자에 놓인 지구본과 망원경, 잠든 고양이와 노란 우산"></div><h1>지금 이 하늘은<br>어느 도시일까요</h1><p class="mu">해와 달, 별자리를 보고 지구본에 핀을 꽂아 주세요. 날마다 새 하늘이 다섯 번 나와요.</p><button class="btn" id="st" type="button">첫째 하늘 보기</button></div>
+  <div class="play" id="play" hidden>
+    <div class="hd"><h2 id="tt"></h2><b id="sum"></b></div><div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="sky" id="stage"><div class="rd" id="rd"></div>
+      <div class="v big" id="sky"><canvas id="sG" aria-hidden="true"></canvas><canvas id="s2" role="img" aria-label="올려다본 하늘 전체. 가운데가 머리 위, 가장자리가 지평선이에요."></canvas></div>
+      <div class="v sm" id="glo"><canvas id="gG" aria-hidden="true"></canvas><canvas id="g2" role="img" aria-label="지구본. 누르면 핀을 꽂고 끌면 돌아가요."></canvas></div>
+      <button id="sw" type="button"><span></span></button><div class="zm" id="zm" hidden><button type="button" id="zo" aria-label="작게">−</button><button type="button" id="zi" aria-label="크게">＋</button></div></div>
+    <section class="res" id="res" aria-live="polite" hidden></section>
+    <button class="btn" id="go" type="button"></button><button class="btn s" id="b2" type="button" hidden></button>
+    <div class="hint" id="hint"><button id="hc" type="button">해 높이 고리<small>점수 85%만 받기</small></button><button id="hg" type="button">내 핀의 하늘<small>점수 60%만 받기</small></button></div>
+    <details><summary>하늘 읽는 법</summary><ul><li>둥근 하늘의 가운데가 머리 위, 가장자리가 지평선이에요. 올려다본 하늘이라 지도와 달리 동쪽이 왼쪽에 있어요.</li><li>해가 높이 떠 있을수록 지구본의 노란 해 표시와 가까운 곳이에요.</li><li>해가 동쪽에 낮으면 아침, 서쪽에 낮으면 저녁이에요. 지구본에서 낮과 밤이 만나는 곳을 살펴보세요.</li><li>해가 북쪽 하늘에 있으면 대개 남반구예요.</li><li>북극성의 높이는 그곳의 위도와 같아요. 북극성 대신 남십자성이 보이면 남반구예요.</li></ul></details>
+    <p class="sm mu">해와 달, 별의 자리를 계산해 구름 없는 맑은 하늘로 그렸어요. 지금 그곳의 실제 날씨와는 달라요.</p>
+  </div>
+</main>
+<script>
+/*js:base.js*/
+/*raw:which-sky/src/astro.js*/
+var LAND=/*raw:which-sky/src/land.json*/;
+/*js:which.js*/
+</script>
+</body>
+</html>

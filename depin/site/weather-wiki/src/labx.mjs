@@ -1,0 +1,22 @@
+// 날씨 실험실에서만 쓰는 실험의 HTML. 사진(img) 위에 캔버스를 얹고, 움직임은 labx.js 가 맡는다. 자바스크립트가 없으면 사진과 글만 보인다
+import {beau,LABS} from './play.mjs';
+const e=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const rng=(id,l,min,max,val,step,out)=>`<label class="labr"><span>${l}</span><input type="range" data-i="${id}" min="${min}" max="${max}" value="${val}" step="${step}"><output data-o="${id}">${out}</output></label>`;
+const seg=(id,l,o,on)=>`<div class="labs" role="group" aria-label="${l}"><span>${l}</span>${o.map(([v,t])=>`<button type="button" data-g="${id}" value="${v}" aria-pressed="${v===on}">${t}</button>`).join('')}</div>`;
+// 첫 그림은 바탕(alt 가 붙는다), 나머지는 재료라 보이지 않게 받는다. [이름, 너비, 높이]
+const view=(a,alt,chips='')=>`<div class="labv lxv">${a.map(([n,w,h],i)=>`<img src="img/${n}.webp" width="${w}" height="${h}" alt="${i?'':e(alt)}" loading="lazy" decoding="async">`).join('')}<canvas width="1200" height="800" aria-hidden="true"></canvas>${chips}</div>`;
+const chip=(k,x,y,t,o=k,c='')=>`<span class="lxc${c}" data-c="${k}"${o?` data-o="${o}"`:''} style="left:${x}%;top:${y}%">${t}</span>`;
+const say=t=>`<p class="labt" data-t aria-live="polite">${t}</p>`,btn=(a,t,c='line',x='')=>`<button class="btn ${c}" type="button" data-a="${a}"${x}>${t}</button>`;
+export const LABX={
+ snow:{t:LABS.snow.t,h:()=>view([['lx-ice',1200,800]],'겨울 아침 빛이 둥글게 번진 옅은 하늘색 바탕')+seg('t','구름 속 온도',[['2','영하 2도'],['6','영하 6도'],['15','영하 15도']],'15')+seg('w','물기',[['0','적게'],['1','넉넉히']],'1')+`<div class="labb">${btn('grow','한 송이 더','go')}</div>`+say('영하 15도 부근에서 물기가 넉넉하면 가지가 많은 별이 됩니다.')},
+ beaufort:{t:LABS.beaufort.t,h:d=>{const r=beau(d)[6];return view([0,1,2,3].map(i=>['lx-wind'+i,1500,1000]),'바닷가 언덕 위의 흰 집과 깃대, 큰 나무')+rng('bf','계급',0,12,6,1,'6')+say(`<b>${r[1]}</b> 초속 ${r[2]}m. ${r[3]}`)+`<script type="application/json" data-j>${JSON.stringify(beau(d)).replace(/</g,'\\u003c')}</script>`}},
+ foehn:{t:LABS.foehn.t,h:()=>view([['lx-plain',1500,1000],['lx-peak',1500,831],['lx-cloud',1500,700]],'왼쪽은 푸른 논, 오른쪽은 마른 풀밭인 넓은 들',chip('l',8.500,68,'20도','')+chip('top',50.5,30,'꼭대기 10도')+chip('end',91,68,'30도','end',' wm'))+rng('m','산 높이',500,4000,2000,100,'2,000m')+say('20도로 출발한 공기가 꼭대기에서 10도, 반대편 바닥에서는 30도가 됩니다. 10도가 남습니다.')},
+ rainbow:{t:'해를 올렸다 내려 보기',h:()=>view([['lx-meadow',1500,1000]],'비구름이 물러가는 하늘 아래 햇빛을 받은 젖은 풀밭',chip('top',50,45,'꼭대기 30도'))+rng('s','해 높이',0,50,12,1,'12도')+say('해가 12도 높이면 무지개 꼭대기는 30도에 걸립니다. 해가 오를수록 무지개는 내려갑니다.')},
+ sunset:{t:'해를 지평선까지 내려 보기',h:()=>view([['lx-isle',1500,510]],'소나무가 선 바위섬 둘',chip('am',14,10,'공기 12배'))+rng('s','해 높이',-4,50,4,1,'4도')+say('햇빛이 지나는 공기가 머리 위에서 올 때의 약 12배입니다. 파란빛이 먼저 흩어져 해 둘레가 누렇고 붉어집니다.')},
+ drop:{t:'빗방울을 키워 보기',h:()=>view([['lx-garden',1200,800]],'비 갠 뒤 흐리게 번진 연두색 정원',chip('v',86,10,'초속 6.5m')+chip('mm',8.500,88.8,'1mm','',' sm'))+rng('d','지름',.5,6,2,.5,'2mm')+say('커질수록 아래에서 받치는 공기에 눌려 햄버거 빵처럼 납작해집니다. 높이 1km에서 떨어지면 땅까지 약 2분 35초 걸립니다.')},
+ hail:{t:'우박을 키우고 쪼개 보기',h:()=>view([['lx-tower',1400,933],['lx-hail',1536,512]],'양쪽으로 솟아오른 흰 소나기구름 사이의 하늘',chip('z',40,26,'골프공만 한 우박')+chip('g',84.5,90,'골프공 4.4cm','',' sm'))+rng('n','크기',0,9,4,1,'4.4cm')+`<div class="labb">${btn('cut','쪼개 보기','line',' aria-pressed="false"')}</div>`+say('골프공만 한 우박입니다. 지름 4.4cm, 떨어질 때는 시속 40~64km로 봅니다. 이만큼 자라려면 그 무게를 떠받치는 오름바람이 있어야 합니다.')},
+ dew:{t:'찬 컵에 이슬 맺기',h:()=>view([['lx-cup0',1400,933],['lx-cup1',1400,933]],'나무 식탁 위, 얼음물이 담긴 맑은 유리컵',chip('d',16,10,'이슬점 21.4도'))+rng('t','방 온도',10,35,26,1,'26도')+rng('h','습도',10,100,76,1,'76%')+say('방 공기의 이슬점은 21.4도입니다. 물방울이 서로 붙어 흘러내리고 컵 둘레가 젖습니다.')},
+ cloud:{t:'구름 밑을 올리고 내려 보기',h:()=>view([['lx-field',1500,1000],['lx-cloud',1500,700]],'강이 굽이도는 푸른 들판과 구름 없는 하늘',chip('z',20,10,'구름 밑 약 970m'))+rng('t','기온',0,35,24,1,'24도')+rng('h','습도',15,100,62,1,'62%')+say('땅 위 공기가 약 970m만 떠오르면 이슬점까지 식어 구름이 됩니다.')},
+ lorenz:{t:LABS.lorenz.t,h:()=>view([['lx-ice',1200,800]],'옅은 하늘색 바탕',chip('k',50,70,'여기서 갈라짐','',' wm'))+rng('dg','적어 넣을 자리',1,5,3,1,'.506')+`<div class="labb">${btn('again','다시 달리기')}</div>`+say('파란 선은 .506127, 주황 선은 .506에서 출발했습니다.')}};
+export const labx=(k,cap,d)=>`<figure class="play lab fg0" data-lx="${k}"><p class="labh">${LABX[k].t}</p>${LABX[k].h(d).replace('<canvas',`<noscript><img class="lxf" src="img/lx-t-${k}.webp" width="360" height="240" alt=""></noscript><canvas`)}<figcaption>${cap}</figcaption></figure>`;
+export const LXIMG=['ice','wind0','wind1','wind2','wind3','plain','peak','cloud','meadow','isle','garden','tower','hail','cup0','cup1','field'].map(x=>'lx-'+x);

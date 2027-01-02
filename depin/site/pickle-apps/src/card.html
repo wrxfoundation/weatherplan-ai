@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>날씨 안부 카드</title>
+<style>
+:root{--bg:#eef5f8;--ink:#1c3346;--mu:#536b7d;--sf:#fff;--ln:#cbdbe4;--ac:#d9482f;--on:#fff;--fd:#fff;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#12202b;--ink:#eef5f8;--mu:#a3b8c6;--sf:#1e303d;--ln:#35495a;--ac:#f26a4f;--on:#260a04;--fd:#1e303d}}
+/*base.css*/
+.rk{display:flex;gap:12px;overflow-x:auto;margin:-46px -20px 0;padding:0 20px 14px;position:relative;scrollbar-width:none}.rk::-webkit-scrollbar{display:none}.rk button{flex:none;width:84px;padding:5px 5px 7px;background:#fffdf8;color:#1c3346;font-size:13px;font-weight:650;border-radius:4px;box-shadow:0 5px 14px rgba(20,50,80,.2);transition:transform .2s}.rk button:nth-child(odd){transform:rotate(-2.2deg)}.rk button:nth-child(even){transform:rotate(1.7deg)}.rk i{display:block;aspect-ratio:1;background:center/cover;border-radius:2px;margin-bottom:5px}.rk [aria-pressed=true]{transform:translateY(-10px) rotate(0);box-shadow:0 0 0 3px var(--ac),0 10px 18px rgba(20,50,80,.25)}
+canvas#pv{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 14px 34px rgba(20,50,80,.22)}
+.art>img{-webkit-mask-image:none!important;mask-image:none!important}.art::after{content:"";position:absolute;inset:70% 0 0;background:linear-gradient(transparent,var(--bg) 92%)}
+</style>
+</head>
+<body>
+<main class="app st">
+  <div class="art"><img src="{{img:card:1080:58}}" alt="바닷가 언덕의 작은 엽서 가게, 노란 우산과 그림엽서 진열대" width="1440" height="1078"></div>
+  <div class="rk" id="rk" role="group" aria-label="엽서 고르기"></div>
+  <div class="row"><h1>오늘 하늘을<br>엽서로 보내요</h1><div id="ct" style="flex:0 0 108px"></div></div>
+  <canvas id="pv" width="1080" height="1440" role="img"></canvas>
+  <div class="st" style="gap:10px"><label for="m">하고 싶은 말</label><textarea id="m" maxlength="48" rows="2"></textarea><div id="ex" class="chips"></div></div>
+  <div class="st" style="gap:10px"><label for="to">받는 사람</label><input id="to" type="text" maxlength="12" placeholder="적지 않아도 돼요"></div>
+  <button class="btn" id="go" type="button">엽서 만들기</button>
+</main>
+<script>
+/*js:base.js*/
+/*js:weather.js*/
+var K={clear:['맑은 날','{{img:a-sea@0_0_100_56.5:820:56}}',['하늘이 맑아서 네 생각이 났어','오늘은 창문을 열어 두기 좋은 날','볕이 좋아. 잠깐 걷자']],cloud:['구름 낀 날','{{img:cloud@0_4_100_56.5:820:56}}',['구름이 많은데 예쁘다. 하늘 좀 봐','흐려도 괜찮은 하루였으면','저 구름, 뭐 닮지 않았어?']],rain:['비 오는 날','{{img:a-eave@0_2_100_56.5:820:56}}',['우산 챙겼지? 비 온대','빗소리 들으면서 네 생각 했어','비 그치면 만나자']],snow:['눈 오는 날','{{img:a-walk@0_20_100_56.5:820:56}}',['눈 온다! 창밖 봐','길 미끄러워. 천천히 와','첫 발자국은 네가 찍어']],storm:['천둥 치는 날','{{img:a-storm@0_4_100_56.5:820:56}}',['천둥 쳐도 걱정 마. 곧 지나가','오늘은 집에 있자','요란한 하늘 아래 조용한 안부']],fog:['안개 낀 날','{{img:a-fog@0_4_100_56.5:820:56}}',['안개가 짙어. 운전 조심해','천천히 가도 도착해','안 보여도 거기 있는 거 알아']],dusk:['노을 진 날','{{img:sun@0_20_100_56.5:820:56}}',['오늘 노을은 같이 봤어야 했는데','하루 잘 버텼다. 고생했어','해가 지는 쪽으로 걷는 중']],night:['별 뜬 밤','{{img:a-night@0_0_100_56.5:820:56}}',['잘 자. 내일 하늘도 알려 줄게','별이 보여. 너도 보여?','조용한 밤이야. 푹 쉬어']]};
+var k=store.get('card-k','snow'),info='',I={},c=$('#pv'),x=c.getContext('2d'),SF='"Hahmlet Variable","Nanum Myeongjo","Apple SD Gothic Neo","Noto Serif KR",serif';if(!K[k])k='snow';
+Object.keys(K).forEach(function(n){var b=el('button'),i=el('i');i.style.backgroundImage='url('+K[n][1]+')';b.type='button';b.append(i,D.createTextNode(K[n][0]));b.k=n;b.onclick=function(){set(n)};$('#rk').appendChild(b);var g=I[n]=new Image();g.onload=function(){if(n===k)draw()};g.src=K[n][1]});
+function set(n,keep){var old=K[k][2].indexOf($('#m').value)>=0||!$('#m').value;k=n;store.set('card-k',k);$$('#rk button').forEach(function(b){var on=b.k===k;b.setAttribute('aria-pressed',String(on));if(on&&!keep)b.scrollIntoView({block:'nearest',inline:'center',behavior:calm?'auto':'smooth'})});if(old)$('#m').value=K[k][2][0];var e=$('#ex');e.textContent='';K[k][2].forEach(function(t){var b=el('button','chip',t);b.type='button';b.onclick=function(){$('#m').value=t;draw()};e.appendChild(b)});draw()}
+function draw(){var g=I[k],d=new Date(),W=1080;x.fillStyle='#fffdf7';x.fillRect(0,0,W,1440);if(g.width){var s=Math.min(g.width,g.height);x.drawImage(g,0,0,s,s,44,44,992,992)}else{x.fillStyle='#dbe6ec';x.fillRect(44,44,992,992)}
+ x.fillStyle='#22303c';x.textBaseline='alphabetic';var to=$('#to').value.trim(),y=1122;if(to){x.font='600 38px '+SF;x.fillStyle='#7a6a55';x.fillText(to+'에게',60,y);y+=72}else y+=22;x.fillStyle='#22303c';x.font='700 54px '+SF;wrap(x,$('#m').value.trim()||' ',760).slice(0,3).forEach(function(l){x.fillText(l,60,y);y+=74});
+ x.font='500 32px '+FF;x.fillStyle='#8a7c68';x.fillText(d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일'+(info?' · '+info:''),60,1384);
+ /* 우표와 소인 */
+ x.save();x.translate(934,1186);x.fillStyle='#fff';x.strokeStyle='#d9ccb4';x.lineWidth=2;x.beginPath();x.rect(-72,-88,144,176);x.fill();x.setLineDash([7,7]);x.stroke();x.setLineDash([]);x.fillStyle='#dcecf4';x.fillRect(-58,-74,116,148);x.fillStyle='#f5bd1f';x.strokeStyle='#7a5608';x.lineWidth=3;x.beginPath();x.moveTo(-46,4);x.quadraticCurveTo(-40,-52,0,-54);x.quadraticCurveTo(40,-52,46,4);x.quadraticCurveTo(31,-9,15,4);x.quadraticCurveTo(0,-9,-15,4);x.quadraticCurveTo(-31,-9,-46,4);x.closePath();x.fill();x.stroke();x.beginPath();x.moveTo(0,-2);x.lineTo(0,42);x.quadraticCurveTo(0,56,12,54);x.quadraticCurveTo(20,52,19,44);x.stroke();
+ x.strokeStyle='rgba(60,70,110,.5)';x.lineWidth=3;x.beginPath();x.arc(-74,66,52,0,7);x.stroke();x.beginPath();x.arc(-74,66,40,0,7);x.stroke();for(var i=0;i<3;i++){x.beginPath();x.moveTo(-22,52+i*15);x.bezierCurveTo(4,40+i*15,26,66+i*15,74,52+i*15);x.stroke()}x.fillStyle='rgba(60,70,110,.75)';x.textAlign='center';x.font='700 24px '+FF;x.fillText((d.getMonth()+1)+'.'+d.getDate(),-74,75);x.restore();x.textAlign='left';c.setAttribute('aria-label',K[k][0]+' 엽서. '+$('#m').value)}
+$('#m').oninput=$('#to').oninput=draw;$('#go').onclick=function(){draw();card(c,'sky-card')};var hr=new Date().getHours();set(k,true);
+cityPick($('#ct'),function(ci){now(ci,function(w){info=w.place+' '+(w.t<0?'−':'')+Math.abs(w.t)+'℃';set(w.k==='clear'&&(hr>=20||hr<5)?'night':w.k,true)})});if(D.fonts&&D.fonts.ready)D.fonts.ready.then(draw);
+</script>
+</body>
+</html>

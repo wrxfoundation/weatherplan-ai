@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>태풍의 눈 퍼즐</title>
+<style>
+:root{--bg:#0e4d66;--ink:#fff;--mu:#c3e2ec;--sf:rgba(255,255,255,.14);--ln:rgba(255,255,255,.28);--ac:#ffd75e;--on:#33280a;color-scheme:dark}
+/*base.css*/
+.app{display:flex;flex-direction:column;gap:14px;min-height:100vh;min-height:100dvh}
+.cov{margin:-22px -20px 0;height:60vh;height:62svh;overflow:hidden;-webkit-mask-image:linear-gradient(#000 91%,transparent);mask-image:linear-gradient(#000 91%,transparent)}.cov img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;max-width:none}
+.home{display:flex;flex-direction:column;gap:14px;flex:1}.home h1{font-size:34px;line-height:1.22;margin-top:-4px;position:relative}.home .btn{margin-top:auto}@media(min-width:600px){.cov{margin-top:0}}
+.play{display:flex;flex-direction:column;gap:14px}.play .btn.s{background:var(--sf)}
+.lv{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.lv button{min-height:56px;border-radius:16px;background:var(--sf);font-weight:750;font-size:18px;line-height:1.2;font-variant-numeric:tabular-nums}.lv small{display:block;font-size:14px;letter-spacing:0;white-space:nowrap;color:#7fb3c4;font-weight:400}.lv small b{color:var(--ac);font-weight:400}.lv button[aria-current=true]{background:#fff;color:#0e4d66}.lv button[aria-current=true] small{color:#a9c3cc}.lv button[aria-current=true] small b{color:#c98a00}
+.hd p{color:var(--mu);margin-top:4px;min-height:50px}
+.map{position:relative;width:100%;border-radius:22px;overflow:hidden;background:#74c3cf;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 0 0 1px rgba(255,255,255,.4)}.map canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#cL{pointer-events:none}#cT{touch-action:manipulation}#cT.arm{cursor:crosshair}#cT.grab{cursor:grab}
+.hud{position:absolute;left:10px;bottom:10px;pointer-events:none;background:rgba(255,255,255,.93);color:#17343f;border-radius:16px;padding:5px 12px;font-size:14px;font-weight:650;font-variant-numeric:tabular-nums}.hud b{color:#c03a22}
+.say{position:absolute;left:50%;top:12px;transform:translate(-50%,-8px);width:max-content;max-width:calc(100% - 24px);background:#12303b;color:#fff;border-radius:14px;padding:9px 16px;font-size:15px;text-align:center;opacity:0;transition:.2s;pointer-events:none}.say.on{opacity:1;transform:translate(-50%,0)}
+.tools{display:flex;gap:8px}.tool{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:60px;padding:6px 4px;white-space:nowrap;border-radius:18px;background:var(--sf);font-weight:700;font-size:16px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}.tool i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:17px;color:#fff;border:2.5px solid #fff}.tool.H i{background:#1c68b8}.tool.L i{background:#c8402c}.tool.S i{background:#1d7f5c;border-radius:12px}.tool[aria-pressed=true]{background:#fff;color:#0e4d66}.tool:disabled{opacity:.4}.tool span{font-variant-numeric:tabular-nums}
+.act{display:flex;gap:8px}.act #go{flex:1}.act #cl{width:auto;flex:none}
+.risk{display:grid;gap:8px}.risk .v{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}.risk ul{list-style:none;padding:0;display:grid;gap:8px;margin-top:4px}.risk li{display:grid;grid-template-columns:76px 1fr 48px;gap:10px;align-items:center;font-size:15px}.risk li i{height:10px;border-radius:5px;background:var(--sf);overflow:hidden}.risk li i u{display:block;height:100%;background:#ff9b7d;border-radius:5px}.risk li b{text-align:right;font-variant-numeric:tabular-nums}
+.res{display:grid;gap:10px}.res strong{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.25}.stars{font-size:46px;letter-spacing:4px;line-height:1;color:rgba(255,255,255,.28)}.stars b{color:var(--ac)}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+details ul{list-style:none;padding:0;display:grid;gap:8px;font-size:15px}details li{padding-left:16px;position:relative}details li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--ac)}details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}details summary::before{content:"";width:9px;height:9px;border:solid;border-width:0 2px 2px 0;transform:rotate(-45deg);margin:0 12px 0 3px;transition:transform .15s}details[open] summary::before{transform:rotate(45deg)}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="home" id="home"><div class="cov"><img src="{{img:g-eye:1000:58}}" alt="바다 위에서 도는 커다란 태풍과 가운데 고요한 눈, 절벽 위 등대와 노란 우산"></div><h1>태풍의 길을<br>바꿔 주세요</h1><p class="mu">고기압과 저기압을 지도에 놓으면 바람이 바뀌어요. 태풍이 도시를 비켜 가게 해 보세요.</p><button class="btn" id="st" type="button">태풍 만나러 가기</button></div>
+  <div class="play" id="play" hidden>
+    <nav class="lv" id="lv" aria-label="태풍 고르기"></nav>
+    <div class="hd"><h2 id="tt"></h2><p id="hint"></p></div>
+    <div class="map" id="map"><canvas id="cB" aria-hidden="true"></canvas><canvas id="cL" aria-hidden="true"></canvas><canvas id="cT" tabindex="0" role="img" aria-label="동아시아 지도. 태풍과 예보 선, 도시, 놓은 기압이 보여요."></canvas><div class="hud" id="hud"></div><div class="say" id="say" role="status" aria-live="polite"></div></div>
+    <section class="res" id="res" aria-live="polite" hidden></section>
+    <div class="tools" id="tools"></div>
+    <div class="act" id="act"><button class="btn" id="go" type="button">태풍 출발</button><button class="btn s" id="cl" type="button">모두 거두기</button></div>
+    <section class="risk" id="risk"></section>
+    <details><summary>놀이 방법</summary><ul><li>도구를 지도로 끌어다 놓거나, 도구를 누른 다음 지도를 눌러 놓아요. 놓는 순간 예보가 다시 그려져요.</li><li>붉은 점선이 태풍이 갈 만한 길이고, 가는 선 서른 개는 조금씩 다른 예보예요. 출발하면 그 가운데 하나가 진짜 길이 돼요.</li><li>도시 옆 숫자는 그 도시가 강한 바람에 들 확률이에요.</li><li>놓은 도구를 한 번 누르면 엑스 표시가 나와요. 그것을 누르면 거둬요.</li><li>별 셋은 모든 도시가 무사할 때 받아요. 피해 도시가 두 곳까지면 통과이고, 셋째 태풍은 한 곳까지예요.</li></ul></details>
+    <details><summary>태풍이 움직이는 규칙</summary><ul><li>고기압 둘레의 바람은 시계 방향, 저기압 둘레의 바람은 반시계 방향으로 돌아요. 태풍은 그 흐름을 타고 가요.</li><li>태풍이 저기압에 닿으면 그 저기압을 삼켜요.</li><li>바닷물이 26℃보다 따뜻하면 태풍이 세지고, 찬 바다와 육지에서는 약해져요. 주황 점선이 26℃ 자리예요.</li><li>센 태풍이 육지에 닿으면 가장 가까운 도시가 피해를 입어요.</li><li>놓은 고기압과 저기압은 60시간이 지나면 약해지고 100시간이면 흩어져요. 관측소는 끝까지 남아요.</li></ul></details>
+    <p class="sm mu">배우려고 단순하게 만든 모형 날씨예요. 실제 예보가 아니에요.</p>
+  </div>
+  <img id="mp" src="{{img:g-map:900:58}}" alt="" hidden><img id="ty" src="{{img:g-typhoon:480:60}}" alt="" hidden>
+</main>
+<script>
+/*js:base.js*/
+/*raw:storm-eye/src/sim.js*/
+var MASK=/*raw:storm-eye/src/mask.json*/;
+/*js:eye.js*/
+</script>
+</body>
+</html>

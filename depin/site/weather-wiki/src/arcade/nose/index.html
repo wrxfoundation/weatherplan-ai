@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>코가 없다 - 날씨위키 미니게임</title>
+<meta name="description" content="코 없는 눈사람에게 당근을 던져 코를 꽂는 3D 게임. 꽁꽁 언 날은 세게, 포근한 날은 살살. 바람과 눈보라와 햇볕이 훼방을 놓는다.">
+<meta property="og:title" content="코가 없다"><meta property="og:description" content="코 없는 눈사람에게 당근을 던져 코를 꽂는 3D 게임. 꽁꽁 언 날은 세게, 포근한 날은 살살. 바람과 눈보라와 햇볕이 훼방을 놓는다."><meta property="og:image" content="poster.webp">
+<meta name="theme-color" content="#8fb6dc">
+<link rel="stylesheet" href="../../fonts.css"><link rel="stylesheet" href="game.css">
+</head>
+<body class="ld" data-m="home">
+<canvas id="c" aria-label="게임 화면. 누르고 있으면 힘이 차고, 떼면 당근이 날아간다."></canvas>
+<div id="hud" hidden>
+  <div class="sc"><b id="sc">0</b><div id="lf" aria-label="남은 당근"></div><span id="ch"></span></div>
+  <div id="wv"><b></b><span></span></div>
+  <button id="pz" class="rb" aria-label="잠시 멈추기"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+  <svg id="rt" viewBox="-70 -70 140 140" aria-hidden="true"><path class="bg" pathLength="100"/><path class="bd" pathLength="100"/><path class="pw" pathLength="100"/><line id="nd" x1="0" y1="-60" x2="0" y2="-42"/><circle r="3.4"/><path class="cr" d="M0-17v8M0 9v8M-17 0h8M9 0h8"/></svg>
+  <div id="ban" aria-live="polite"><em></em><b></b><span></span></div>
+  <div id="tip" hidden></div>
+</div>
+<img id="spl" src="art/splat.webp" alt="" hidden>
+<div id="pops" aria-hidden="true"></div>
+<main id="home" hidden>
+  <header><a class="rb" id="back" href="../index.html" aria-label="미니게임 코너로"><svg viewBox="0 0 24 24"><path d="M14.5 5 8 12l6.5 7"/></svg></a>
+    <button class="rb snd" aria-label="소리"><svg viewBox="0 0 24 24"><path d="M4.5 9.5v5h3.5l4.5 4v-13L8 9.5z"/><path class="w" d="M16 9a4.5 4.5 0 0 1 0 6M18.6 6.5a8 8 0 0 1 0 11"/><path class="x" d="m16.5 9.5 5 5m0-5-5 5"/></svg></button></header>
+  <div class="ttl"><h1>코가 없다</h1><p>당근을 던져 꽂아 주기</p></div>
+  <div class="dock"><p id="fr" hidden></p>
+    <div class="seg" role="radiogroup" aria-label="어느 눈밭에서 던질까"><button role="radio" data-m="day" aria-checked="true">오늘의 눈밭</button><button role="radio" data-m="any" aria-checked="false">아무 눈밭</button></div>
+    <button id="go" class="go">당근 잡기</button>
+    <div class="foot"><span id="bestl"></span><button id="bk">꽂아 본 곳 <b id="bc"></b></button></div>
+  </div>
+</main>
+<section id="end" hidden aria-live="polite"><div class="card">
+  <div class="ph"><img id="pic" alt="마지막 눈사람의 모습"></div>
+  <div class="in"><p class="k" id="ek"></p><h2><b id="ed">0</b><i>점</i></h2><p id="en"></p><p id="es"></p>
+  <div class="row"><button class="go" id="again">다시 던지기</button></div>
+  <div class="row two"><button id="share">기록 나누기</button><button id="toh">처음으로</button></div></div></div></section>
+<section id="pause" hidden><div class="card sm"><h2>잠시 멈춤</h2><div class="row"><button class="go" id="res">이어 던지기</button></div><div class="row two"><button id="re2">처음부터</button><button id="qt">그만두기</button></div><button class="snd txt">소리 <b></b></button></div></section>
+<section id="sheet" hidden><div class="card"><button class="rb cl" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div id="sh"></div></div></section>
+<div id="err" hidden><p></p></div>
+<script src="../../share.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

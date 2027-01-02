@@ -1,0 +1,13 @@
+/* 날씨 물음(ask). 색은 style.css 의 변수만 쓴다 */
+.aq{padding-top:clamp(36px,6vw,72px);padding-bottom:72px}
+.aq header nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.aq section{margin-top:clamp(44px,6vw,72px);scroll-margin-top:84px}
+.aqg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 40px;margin-top:22px}
+.aqg article{display:grid;grid-template-columns:148px minmax(0,1fr);gap:18px;align-items:start;scroll-margin-top:96px}
+.aqg .pic{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:8px}
+.aqg .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.aqg h3{font-size:19px;line-height:1.4;margin:0;text-wrap:pretty}
+.aqg p{margin:8px 0 0;font-size:16px;line-height:1.7}
+.aqg a{display:inline-block;margin-top:8px;font-size:15px}
+@media (max-width:973px){.aqg{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.aq header nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.aq header .btn{padding-inline:6px;justify-content:center;text-align:center;white-space:nowrap}.aqg article{grid-template-columns:96px minmax(0,1fr);gap:14px}.aqg h3{font-size:17.5px}.aqg p{font-size:15.5px}}

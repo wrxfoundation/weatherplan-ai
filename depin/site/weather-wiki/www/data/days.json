@@ -1,0 +1,652 @@
+{
+ "name": "날씨위키",
+ "url": "https://weatherwiki.vercel.app",
+ "checked": "2026-12-22",
+ "cite": "문서 이름과 주소, 확인한 날을 함께 적어 주세요",
+ "items": [
+  {
+   "month": 1,
+   "day": 1,
+   "year": 2000,
+   "event": "태풍에 아시아 이름을 쓰기 시작",
+   "url": "https://weatherwiki.vercel.app/typhoon-names"
+  },
+  {
+   "month": 1,
+   "day": 5,
+   "year": 1981,
+   "event": "양평 영하 32.6도",
+   "url": "https://weatherwiki.vercel.app/yangpyeong-coldest-day"
+  },
+  {
+   "month": 1,
+   "day": 13,
+   "year": 1806,
+   "event": "보퍼트가 일지에 바람 번호를 적다",
+   "url": "https://weatherwiki.vercel.app/beaufort-scale"
+  },
+  {
+   "month": 1,
+   "day": 15,
+   "year": 1885,
+   "event": "눈 결정 하나를 처음 찍다",
+   "url": "https://weatherwiki.vercel.app/wilson-bentley"
+  },
+  {
+   "month": 1,
+   "day": 22,
+   "year": 1943,
+   "event": "2분 만에 27도",
+   "url": "https://weatherwiki.vercel.app/foehn"
+  },
+  {
+   "month": 1,
+   "day": 31,
+   "year": 1101,
+   "event": "고려 하늘의 붉은 기운",
+   "url": "https://weatherwiki.vercel.app/aurora"
+  },
+  {
+   "month": 2,
+   "day": 1,
+   "year": 1814,
+   "event": "마지막 서리 장터가 선 날",
+   "url": "https://weatherwiki.vercel.app/thames-frost-fair"
+  },
+  {
+   "month": 2,
+   "day": 2,
+   "year": 1887,
+   "event": "그라운드호그의 첫 공식 봄 예보",
+   "url": "https://weatherwiki.vercel.app/groundhog-day"
+  },
+  {
+   "month": 2,
+   "day": 6,
+   "year": 1814,
+   "event": "템스강 얼음이 떠내려감",
+   "url": "https://weatherwiki.vercel.app/thames-frost-fair"
+  },
+  {
+   "month": 2,
+   "day": 9,
+   "year": 2020,
+   "event": "대서양 4시간 56분",
+   "url": "https://weatherwiki.vercel.app/jet-stream"
+  },
+  {
+   "month": 2,
+   "day": 19,
+   "year": 2023,
+   "event": "라자마누의 물고기 비",
+   "url": "https://weatherwiki.vercel.app/fish-rain"
+  },
+  {
+   "month": 3,
+   "day": 12,
+   "year": 1941,
+   "event": "윤동주, 「눈 오는 지도」",
+   "url": "https://weatherwiki.vercel.app/yun-dongju-snow-map"
+  },
+  {
+   "month": 3,
+   "day": 18,
+   "year": 1925,
+   "event": "미국 트라이스테이트 토네이도",
+   "url": "https://weatherwiki.vercel.app/tri-state-tornado-1925"
+  },
+  {
+   "month": 3,
+   "day": 25,
+   "year": 2015,
+   "event": "아타카마 큰비",
+   "url": "https://weatherwiki.vercel.app/atacama"
+  },
+  {
+   "month": 3,
+   "day": 27,
+   "year": 1952,
+   "event": "영화 사랑은 비를 타고 첫 상영",
+   "url": "https://weatherwiki.vercel.app/singin-in-the-rain"
+  },
+  {
+   "month": 4,
+   "day": 5,
+   "year": 1815,
+   "event": "탐보라에서 첫 폭발음",
+   "url": "https://weatherwiki.vercel.app/year-without-summer"
+  },
+  {
+   "month": 4,
+   "day": 14,
+   "year": 1935,
+   "event": "미국 대평원의 블랙 선데이",
+   "url": "https://weatherwiki.vercel.app/black-sunday-1935"
+  },
+  {
+   "month": 4,
+   "day": 21,
+   "year": 1914,
+   "event": "크로커랜드를 보다",
+   "url": "https://weatherwiki.vercel.app/fata-morgana"
+  },
+  {
+   "month": 5,
+   "day": 5,
+   "year": 1945,
+   "event": "오리건 풍선폭탄",
+   "url": "https://weatherwiki.vercel.app/jet-stream"
+  },
+  {
+   "month": 5,
+   "day": 10,
+   "year": 1861,
+   "event": "글라루스 대화재",
+   "url": "https://weatherwiki.vercel.app/foehn"
+  },
+  {
+   "month": 5,
+   "day": 12,
+   "year": 2024,
+   "event": "화천에서 찍힌 오로라",
+   "url": "https://weatherwiki.vercel.app/aurora"
+  },
+  {
+   "month": 5,
+   "day": 19,
+   "year": 1441,
+   "event": "세자가 빗물을 재다",
+   "url": "https://weatherwiki.vercel.app/cheugugi"
+  },
+  {
+   "month": 5,
+   "day": 23,
+   "year": 1797,
+   "event": "하우에가 본 거인",
+   "url": "https://weatherwiki.vercel.app/brocken-spectre"
+  },
+  {
+   "month": 5,
+   "day": 28,
+   "year": 2004,
+   "event": "영화 투모로우 개봉",
+   "url": "https://weatherwiki.vercel.app/day-after-tomorrow"
+  },
+  {
+   "month": 5,
+   "day": 30,
+   "year": 1879,
+   "event": "어빙을 두 번 친 토네이도",
+   "url": "https://weatherwiki.vercel.app/oz-tornado"
+  },
+  {
+   "month": 5,
+   "day": 30,
+   "year": 2019,
+   "event": "영화 「기생충」 개봉",
+   "url": "https://weatherwiki.vercel.app/parasite-rain"
+  },
+  {
+   "month": 6,
+   "day": 3,
+   "year": 1944,
+   "event": "블랙소드의 기압계",
+   "url": "https://weatherwiki.vercel.app/d-day-forecast"
+  },
+  {
+   "month": 6,
+   "day": 6,
+   "year": 1944,
+   "event": "노르망디 상륙",
+   "url": "https://weatherwiki.vercel.app/d-day-forecast"
+  },
+  {
+   "month": 6,
+   "day": 7,
+   "year": 1816,
+   "event": "버몬트의 6월 폭설",
+   "url": "https://weatherwiki.vercel.app/year-without-summer"
+  },
+  {
+   "month": 6,
+   "day": 10,
+   "year": 2018,
+   "event": "오퍼튜니티의 마지막 교신",
+   "url": "https://weatherwiki.vercel.app/martian-storm"
+  },
+  {
+   "month": 6,
+   "day": 11,
+   "year": 1644,
+   "event": "공기의 바다 밑에 산다고 쓴 편지",
+   "url": "https://weatherwiki.vercel.app/barometer"
+  },
+  {
+   "month": 6,
+   "day": 12,
+   "year": 1982,
+   "event": "토네이도 박사가 처음 본 토네이도",
+   "url": "https://weatherwiki.vercel.app/fujita"
+  },
+  {
+   "month": 6,
+   "day": 13,
+   "year": 1934,
+   "event": "가와바타, 유자와 첫 방문",
+   "url": "https://weatherwiki.vercel.app/snow-country"
+  },
+  {
+   "month": 6,
+   "day": 15,
+   "year": 1442,
+   "event": "측우기 제도를 정하다",
+   "url": "https://weatherwiki.vercel.app/cheugugi"
+  },
+  {
+   "month": 6,
+   "day": 16,
+   "year": 1995,
+   "event": "체라푼지 이틀 2,493mm",
+   "url": "https://weatherwiki.vercel.app/mawsynram"
+  },
+  {
+   "month": 6,
+   "day": 18,
+   "year": 2020,
+   "event": "17.1초 번개",
+   "url": "https://weatherwiki.vercel.app/megaflash"
+  },
+  {
+   "month": 6,
+   "day": 19,
+   "year": 1944,
+   "event": "상륙 해안에 큰 폭풍",
+   "url": "https://weatherwiki.vercel.app/d-day-forecast"
+  },
+  {
+   "month": 6,
+   "day": 24,
+   "year": 1812,
+   "event": "나폴레옹군이 네만강을 건넘",
+   "url": "https://weatherwiki.vercel.app/napoleon-1812"
+  },
+  {
+   "month": 6,
+   "day": 24,
+   "year": 1975,
+   "event": "뉴욕 공항 사고, 보이지 않는 바람",
+   "url": "https://weatherwiki.vercel.app/fujita"
+  },
+  {
+   "month": 6,
+   "day": 24,
+   "year": 1982,
+   "event": "화산재 속의 푸른 불빛",
+   "url": "https://weatherwiki.vercel.app/st-elmos-fire"
+  },
+  {
+   "month": 7,
+   "day": 10,
+   "year": 1913,
+   "event": "데스밸리 56.7도",
+   "url": "https://weatherwiki.vercel.app/death-valley-1913"
+  },
+  {
+   "month": 7,
+   "day": 14,
+   "year": 1865,
+   "event": "마터호른의 십자가",
+   "url": "https://weatherwiki.vercel.app/brocken-spectre"
+  },
+  {
+   "month": 7,
+   "day": 18,
+   "year": 1925,
+   "event": "을축년 대홍수, 한강 11.76m",
+   "url": "https://weatherwiki.vercel.app/great-flood-1925"
+  },
+  {
+   "month": 7,
+   "day": 21,
+   "year": 1983,
+   "event": "보스토크 영하 89.2도",
+   "url": "https://weatherwiki.vercel.app/vostok-1983"
+  },
+  {
+   "month": 7,
+   "day": 23,
+   "year": 2012,
+   "event": "구상번개 분광 기록",
+   "url": "https://weatherwiki.vercel.app/ball-lightning"
+  },
+  {
+   "month": 7,
+   "day": 24,
+   "year": 1609,
+   "event": "시 벤처호가 허리케인을 만나다",
+   "url": "https://weatherwiki.vercel.app/tempest-1609"
+  },
+  {
+   "month": 7,
+   "day": 24,
+   "year": 1994,
+   "event": "서울 38.4도",
+   "url": "https://weatherwiki.vercel.app/summer-1994"
+  },
+  {
+   "month": 7,
+   "day": 25,
+   "year": 2001,
+   "event": "케랄라에 붉은 비",
+   "url": "https://weatherwiki.vercel.app/kerala-red-rain"
+  },
+  {
+   "month": 7,
+   "day": 28,
+   "year": 1609,
+   "event": "버뮤다에 좌초, 모두 살다",
+   "url": "https://weatherwiki.vercel.app/tempest-1609"
+  },
+  {
+   "month": 7,
+   "day": 31,
+   "year": 1998,
+   "event": "순천 한 시간 145mm",
+   "url": "https://weatherwiki.vercel.app/hourly-rain-record"
+  },
+  {
+   "month": 8,
+   "day": 1,
+   "year": 1861,
+   "event": "신문에 실린 첫 일기예보",
+   "url": "https://weatherwiki.vercel.app/fitzroy"
+  },
+  {
+   "month": 8,
+   "day": 1,
+   "year": 2018,
+   "event": "홍천 41.0도",
+   "url": "https://weatherwiki.vercel.app/yangsan-hottest-day"
+  },
+  {
+   "month": 8,
+   "day": 2,
+   "year": 2026,
+   "event": "양산 42.5도",
+   "url": "https://weatherwiki.vercel.app/yangsan-hottest-day"
+  },
+  {
+   "month": 8,
+   "day": 6,
+   "year": 1753,
+   "event": "리히만, 벼락에 숨지다",
+   "url": "https://weatherwiki.vercel.app/ball-lightning"
+  },
+  {
+   "month": 8,
+   "day": 8,
+   "year": 2022,
+   "event": "서울 동작구 한 시간 141.5mm",
+   "url": "https://weatherwiki.vercel.app/parasite-rain"
+  },
+  {
+   "month": 8,
+   "day": 12,
+   "year": 1939,
+   "event": "영화 오즈의 마법사 첫 상영",
+   "url": "https://weatherwiki.vercel.app/oz-tornado"
+  },
+  {
+   "month": 8,
+   "day": 15,
+   "year": 1643,
+   "event": "메시나의 하늘 궁전",
+   "url": "https://weatherwiki.vercel.app/fata-morgana"
+  },
+  {
+   "month": 8,
+   "day": 16,
+   "year": 2020,
+   "event": "데스밸리 54.4도",
+   "url": "https://weatherwiki.vercel.app/death-valley-1913"
+  },
+  {
+   "month": 8,
+   "day": 23,
+   "year": 1281,
+   "event": "원정군을 덮친 태풍",
+   "url": "https://weatherwiki.vercel.app/kamikaze"
+  },
+  {
+   "month": 8,
+   "day": 26,
+   "year": 1950,
+   "event": "영화 「라쇼몽」 개봉",
+   "url": "https://weatherwiki.vercel.app/rashomon-rain"
+  },
+  {
+   "month": 8,
+   "day": 27,
+   "year": 1883,
+   "event": "크라카타우 대폭발",
+   "url": "https://weatherwiki.vercel.app/krakatoa-1883"
+  },
+  {
+   "month": 8,
+   "day": 29,
+   "year": 2005,
+   "event": "허리케인 카트리나 상륙",
+   "url": "https://weatherwiki.vercel.app/katrina-2005"
+  },
+  {
+   "month": 8,
+   "day": 31,
+   "year": 2002,
+   "event": "루사, 강릉 하루 870.5mm",
+   "url": "https://weatherwiki.vercel.app/rusa-gangneung-870mm"
+  },
+  {
+   "month": 9,
+   "day": 1,
+   "year": 1859,
+   "event": "캐링턴 사건",
+   "url": "https://weatherwiki.vercel.app/aurora"
+  },
+  {
+   "month": 9,
+   "day": 1,
+   "year": 1931,
+   "event": "시미즈 터널 개통",
+   "url": "https://weatherwiki.vercel.app/snow-country"
+  },
+  {
+   "month": 9,
+   "day": 2,
+   "year": 1824,
+   "event": "크로 힐의 습지가 터지다",
+   "url": "https://weatherwiki.vercel.app/wuthering-heights"
+  },
+  {
+   "month": 9,
+   "day": 6,
+   "year": 2022,
+   "event": "태풍 힌남노, 포항",
+   "url": "https://weatherwiki.vercel.app/typhoon-hinnamnor-2022"
+  },
+  {
+   "month": 9,
+   "day": 7,
+   "year": 2025,
+   "event": "군산 한 시간 152.2mm",
+   "url": "https://weatherwiki.vercel.app/hourly-rain-record"
+  },
+  {
+   "month": 9,
+   "day": 12,
+   "year": 2003,
+   "event": "태풍 매미, 초속 60m",
+   "url": "https://weatherwiki.vercel.app/typhoon-maemi-2003"
+  },
+  {
+   "month": 9,
+   "day": 13,
+   "year": 1922,
+   "event": "리비아 58도, 90년 뒤 취소",
+   "url": "https://weatherwiki.vercel.app/el-azizia-1922"
+  },
+  {
+   "month": 9,
+   "day": 17,
+   "year": 1959,
+   "event": "태풍 사라, 추석날",
+   "url": "https://weatherwiki.vercel.app/typhoon-sarah-1959"
+  },
+  {
+   "month": 9,
+   "day": 19,
+   "year": 1648,
+   "event": "산으로 올라간 기압계",
+   "url": "https://weatherwiki.vercel.app/barometer"
+  },
+  {
+   "month": 10,
+   "day": 12,
+   "year": 1979,
+   "event": "태풍 팁, 최저기압 870hPa 관측",
+   "url": "https://weatherwiki.vercel.app/typhoon-tip-1979"
+  },
+  {
+   "month": 10,
+   "day": 19,
+   "year": 1812,
+   "event": "모스크바에서 철수 시작",
+   "url": "https://weatherwiki.vercel.app/napoleon-1812"
+  },
+  {
+   "month": 10,
+   "day": 21,
+   "year": 1638,
+   "event": "와이드컴 교회의 불덩이",
+   "url": "https://weatherwiki.vercel.app/ball-lightning"
+  },
+  {
+   "month": 10,
+   "day": 22,
+   "year": 2017,
+   "event": "829km 번개",
+   "url": "https://weatherwiki.vercel.app/megaflash"
+  },
+  {
+   "month": 10,
+   "day": 23,
+   "year": 1947,
+   "event": "마크스빌의 물고기 비",
+   "url": "https://weatherwiki.vercel.app/fish-rain"
+  },
+  {
+   "month": 10,
+   "day": 25,
+   "year": 1859,
+   "event": "로열 차터호를 삼킨 폭풍",
+   "url": "https://weatherwiki.vercel.app/fitzroy"
+  },
+  {
+   "month": 11,
+   "day": 8,
+   "year": 2026,
+   "event": "서울 첫눈, 평년보다 12일 일러",
+   "url": "https://weatherwiki.vercel.app/first-snow"
+  },
+  {
+   "month": 11,
+   "day": 12,
+   "year": 1970,
+   "event": "볼라 사이클론이 동파키스탄에 상륙",
+   "url": "https://weatherwiki.vercel.app/bhola-1970"
+  },
+  {
+   "month": 11,
+   "day": 26,
+   "year": 1274,
+   "event": "하카타의 하룻밤",
+   "url": "https://weatherwiki.vercel.app/kamikaze"
+  },
+  {
+   "month": 11,
+   "day": 27,
+   "year": 1883,
+   "event": "붉은 하늘에 소방차가 출동한 날",
+   "url": "https://weatherwiki.vercel.app/krakatoa-1883"
+  },
+  {
+   "month": 11,
+   "day": 28,
+   "year": 1772,
+   "event": "구름에 이름을 붙인 루크 하워드 태어남",
+   "url": "https://weatherwiki.vercel.app/ten-clouds"
+  },
+  {
+   "month": 11,
+   "day": 28,
+   "year": 1812,
+   "event": "베레지나강을 건넘",
+   "url": "https://weatherwiki.vercel.app/napoleon-1812"
+  },
+  {
+   "month": 11,
+   "day": 28,
+   "year": 2024,
+   "event": "서울 11월 최고 적설 28.6cm",
+   "url": "https://weatherwiki.vercel.app/first-snow"
+  },
+  {
+   "month": 12,
+   "day": 2,
+   "year": 1924,
+   "event": "초속 72m를 본 풍선",
+   "url": "https://weatherwiki.vercel.app/jet-stream"
+  },
+  {
+   "month": 12,
+   "day": 5,
+   "year": 1945,
+   "event": "19편대가 돌아오지 않다",
+   "url": "https://weatherwiki.vercel.app/bermuda-triangle"
+  },
+  {
+   "month": 12,
+   "day": 5,
+   "year": 1952,
+   "event": "런던 스모그가 시작됨",
+   "url": "https://weatherwiki.vercel.app/great-smog-1952"
+  },
+  {
+   "month": 12,
+   "day": 21,
+   "year": 2013,
+   "event": "돌이 움직이는 것을 처음 봄",
+   "url": "https://weatherwiki.vercel.app/sailing-stones"
+  },
+  {
+   "month": 12,
+   "day": 22,
+   "year": null,
+   "event": "동지",
+   "url": "https://weatherwiki.vercel.app/dongji-patjuk"
+  },
+  {
+   "month": 12,
+   "day": 29,
+   "year": 1972,
+   "event": "브라질 나비와 텍사스 토네이도",
+   "url": "https://weatherwiki.vercel.app/butterfly-effect"
+  },
+  {
+   "month": 12,
+   "day": 29,
+   "year": 2021,
+   "event": "텍사캐나의 물고기 비",
+   "url": "https://weatherwiki.vercel.app/fish-rain"
+  }
+ ]
+}
