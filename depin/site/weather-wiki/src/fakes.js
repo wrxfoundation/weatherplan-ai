@@ -2,7 +2,7 @@
 (function(){
 var W=document.getElementById('fk');if(!W)return;
 var D=JSON.parse(document.getElementById('fk-d').textContent),I=D.i,N=I.length,Q=function(s){return W.querySelector(s)};
-var P=Q('.fk-p'),S=Q('.fk-s'),B=Q('.fk-box'),IM=B.querySelector('img'),O=Q('.fk-o'),G=Q('.fk-l'),C=Q('.fk-ctl'),R=Q('.fk-r'),E=Q('.fk-end'),TH=W.querySelectorAll('.fk-n a');
+var P=Q('.fk-p'),B=Q('.fk-box'),IM=B.querySelector('img'),O=Q('.fk-o'),G=Q('.fk-l'),C=Q('.fk-ctl'),R=Q('.fk-r'),E=Q('.fk-end'),TH=W.querySelectorAll('.fk-n a');
 var AN={r:'진짜',w:'진짜 사진에 틀린 설명',m:'만들거나 고친 사진'},KEY='ww-fakes',Z=2.5;
 var st={},cur=-1,seen=0,open=-1,view=null,lens=matchMedia('(hover:hover) and (pointer:fine)').matches,pos=[50,50];
 try{var o=JSON.parse(localStorage.getItem(KEY)||'{}');for(var k in o)if(I[k]&&o[k]&&AN[o[k][0]])st[k]=[o[k][0],o[k][1]|0]}catch(e){}
@@ -36,7 +36,7 @@ function top(el,f){if(f){f.focus({preventScroll:true})}var y=el.getBoundingClien
 function go(i,move){cur=i;seen=0;open=-1;E.hidden=true;P.hidden=false;O.hidden=true;G.hidden=true;show(base());draw();
  [I[i].m,I[i].cmp&&I[i].cmp[1]].concat(I[i].c.map(function(c){return c[3]})).forEach(function(f){if(f)(new Image).src='img/'+f});
  var n=next();if(n>=0)(new Image).src='img/'+I[n].p;
- if(move)top(S,R.querySelector('h2'))}
+ if(move)top(P,R.querySelector('h2'))}
 function end(move){var c={hit:0,look:0,half:0,miss:0},m=D.q.map(function(){return[0,0]});I.forEach(function(x,i){var g=grade(i);c[g]++;m[x.q][1]++;if(g==='half'||g==='miss')m[x.q][0]++});
  var w=m.map(function(a,i){return[a[0],a[1],D.q[i]]}).filter(function(a){return a[0]}).sort(function(a,b){return b[0]/b[1]-a[0]/a[1]});
  P.hidden=true;E.hidden=false;
@@ -55,9 +55,9 @@ B.addEventListener('blur',function(){G.hidden=true});
 function center(){lensAt(pos[0],pos[1]);put(pos[0]/100*B.clientWidth,pos[1]/100*B.clientHeight)}
 B.addEventListener('keydown',function(e){var d={ArrowLeft:[-4,0],ArrowRight:[4,0],ArrowUp:[0,-5],ArrowDown:[0,5]}[e.key];if(!lens||!d)return;e.preventDefault();pos=[Math.max(0,Math.min(100,pos[0]+d[0])),Math.max(0,Math.min(100,pos[1]+d[1]))];center()});
 W.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var x=I[cur],k=b.dataset.k;
- if(b.dataset.a){st[cur]=[b.dataset.a,seen];save();open=-1;O.hidden=true;show(base());draw();top(S,R.querySelector('h2'))}
+ if(b.dataset.a){st[cur]=[b.dataset.a,seen];save();open=-1;O.hidden=true;show(base());draw();top(P,R.querySelector('h2'))}
  else if(b.dataset.c){var j=+b.dataset.c;open=open===j?-1:j;seen=1;var c=x.c[j];if(open<0){show(base());ring()}else{show(c[3]||base());ring(c)}draw();R.querySelector('[data-c="'+j+'"]').focus({preventScroll:true});
-  if(open>=0&&(c[2]||c[3])&&S.getBoundingClientRect().top<-B.clientHeight*.4)top(S)}
+  if(open>=0&&(c[2]||c[3])&&B.getBoundingClientRect().top<-B.clientHeight*.4)top(P)}
  else if(k==='lens'){lens=!lens;ctl();if(lens){pos=[50,50];center()}C.querySelector('[data-k=lens]').focus({preventScroll:true})}
  else if(k==='cmp'){show(view===x.cmp[1]?base():x.cmp[1]);O.hidden=true;ctl();C.querySelector('[data-k=cmp]').focus({preventScroll:true})}
  else if(k==='back'){show(base());open=-1;O.hidden=true;draw();C.querySelector('button').focus({preventScroll:true})}

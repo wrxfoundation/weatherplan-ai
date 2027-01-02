@@ -18,10 +18,10 @@ export function fakes({L,esc,docs}){
  return{here:'fakes',url:'fake-photos',title:'가짜 날씨 사진 가려내기 | 날씨위키',og:'fakes-og.jpg',imgs:['fakes'],
   desc:'진짜 날씨 사진과 가짜를 그림자와 물결, 날짜로 가려 보세요. 사진 열세 장을 돋보기로 살피고, 답과 함께 근거와 출처를 확인합니다.',
   js:`<script type="application/json" id="fk-d">${json}</script><script src="fakes.js"></script>`,
-  body:`<link rel="stylesheet" href="fakes.css"><div class="wrap fk-w" id="fk"><header class="fk-h"><h1>가짜 날씨 사진 가려내기</h1><p>떠도는 날씨 사진 가운데에는 진짜도 있고, 설명만 바뀐 것도 있고, 처음부터 없던 장면도 있습니다. 돋보기로 살펴보고 골라 보세요.</p></header>
+  body:`<link rel="stylesheet" href="fakes.css"><div class="wrap fk-w" id="fk"><header class="fk-h"><h1>가짜 날씨 사진 가려내기</h1><p>떠도는 날씨 사진에는 진짜도, 설명만 바뀐 것도, 아예 없던 장면도 있습니다. 살펴보고 골라 보세요.</p></header>
 <noscript><p>이 놀이는 자바스크립트를 켜야 움직입니다.</p></noscript>
 <div class="fk-p"><div class="fk-s"><div class="fk-box" role="group" aria-label="문제 사진"><img src="img/fk-01.webp" alt="${esc(D[0].alt)}" width="1440" height="1080" draggable="false"><i class="fk-o" hidden></i><div class="fk-l" hidden></div></div><div class="fk-ctl"></div></div><div class="fk-r"></div></div>
 <section class="fk-end" hidden></section>
 <nav class="fk-n" aria-label="사진 고르기"><ol>${D.map((x,i)=>`<li><a href="#${i+1}" aria-label="사진 ${i+1}"><span style="background-position:${(i/(n-1)*100).toFixed(3)}% 0"></span><small>${i+1}</small></a></li>`).join('')}</ol></nav>
 <section class="fk-q"><h2>날씨 사진을 볼 때 던지는 물음 다섯</h2><ol>${QS.map(q=>`<li><b>${esc(q[0])}</b><p>${esc(q[1])}</p></li>`).join('')}</ol></section>
-<section class="fk-note"><h2>자료와 그림</h2><p>사진은 나사와 미국 해양대기청, 국립공원청이 공개한 것과 보호 기간이 지난 옛 사진입니다. 찍은 이와 이용 조건은 답과 함께 적었습니다.</p><p>몇 장은 날씨위키가 생성형 AI로 만들거나 고친 것입니다. 어느 사진인지는 답에서 밝히고, 그때부터는 「날씨위키가 만든 가짜」라는 무늬를 새긴 판으로 바꿔 보여 드립니다. 맨 위 공유 그림도 AI로 그렸습니다.</p><p>푼 기록은 이 브라우저에만 남습니다.</p></section></div>`}}
+<section class="fk-note"><h2>자료와 그림</h2><p>사진은 나사와 미국 해양대기청, 국립공원청이 공개한 것과 보호 기간이 지난 옛 사진입니다. 찍은 이와 이용 조건은 답과 함께 적었습니다.</p><p>몇 장은 날씨위키가 생성형 AI로 만들거나 고친 것입니다. 어느 사진인지는 답에서 밝히고, 그때부터는 「날씨위키가 만든 가짜」라는 무늬를 새긴 판으로 바꿔 보여 드립니다. 목록과 공유에 쓰는 표지 그림도 AI로 그렸습니다.</p><p>푼 기록은 이 브라우저에만 남습니다.</p></section></div>`}}
