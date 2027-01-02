@@ -59,7 +59,7 @@ function result(play){now.textContent='';done.hidden=true;real(play);
  var nx=null;for(var k=1;k<C.length;k++){var x=C[(c.n+k)%C.length];if(!valid(log[x.id])){nx=x;break}}
  if(nx)a.appendChild(btn('다음 사건','btn jt-nx',function(){open(nx,true)}));else a.appendChild(el('p','jt-tx','열여덟 사건을 모두 판결했습니다.'));
  a.appendChild(btn('이 사건 다시 판결하기','btn line jt-ag',function(){delete log[c.id];save();table();open(c,true)}));
- if(c.doc){var l=el('a','jt-doc');l.href=c.doc.h;var m=el('img');m.src='img/'+c.doc.i+'-800.webp';m.alt=c.doc.alt;m.width=800;m.height=600;m.loading='lazy';m.decoding='async';l.appendChild(m);var s=el('span');s.appendChild(el('small','','자세한 이야기'));s.appendChild(el('b','',c.doc.t));l.appendChild(s);a.appendChild(l)}
+ if(c.doc){var l=el('a','jt-doc');l.href=c.doc.h;var m=el('img');m.src='img/'+c.doc.i+'-800.webp';m.alt=c.doc.alt;m.width=800;m.height=600;m.loading='lazy';m.decoding='async';m.onerror=function(){m.remove();l.classList.add('no')};l.appendChild(m);var s=el('span');s.appendChild(el('small','','자세한 이야기'));s.appendChild(el('b','',c.doc.t));l.appendChild(s);a.appendChild(l)}
  var d=el('details','jt-src');d.appendChild(el('summary','','출처 '+c.src.length+'곳'));var u=el('ul');c.src.forEach(function(s){var li=el('li'),z=el('a','',s[0]);z.href=s[1];z.rel='noopener';li.appendChild(z);u.appendChild(li)});d.appendChild(u);a.appendChild(d);
  now.appendChild(a);if(play){live.textContent='실제 답은 '+VER[c.a]+'. '+c.v;h.focus({preventScroll:true});if(innerWidth<900)$('.jt-s').scrollIntoView({block:'start',behavior:still()?'auto':'smooth'});else if(now.getBoundingClientRect().top<70)g.scrollIntoView({block:'start',behavior:still()?'auto':'smooth'})}}
 function open(x,move){timers.forEach(clearTimeout);timers=[];c=x;var r=log[c.id];head();
