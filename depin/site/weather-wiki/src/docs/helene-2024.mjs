@@ -1,7 +1,7 @@
 export default {
   title: '허리케인 헐린(2024)',
   hook: '세계의 날씨를 보관하던 도시가 잠긴 날',
-  lead: '미국 산골 도시 애슈빌에는 온 세계의 날씨 기록을 모아 두는 기관이 있습니다. 2024년 9월 27일 그 도시가 허리케인에 잠겼습니다. 바다에서 500km 넘게 떨어진 산속이었어요. 세계의 기후 자료가 드나들던 창도 그날 닫혔습니다. 허리케인은 어떻게 산까지 올라왔을까요?',
+  lead: '미국 산골 도시 애슈빌에는 온 세계의 날씨 기록을 모아 두는 기관이 있습니다. 2024년 9월 27일 그 도시가 허리케인에 잠겼습니다. 허리케인이 처음 닿은 플로리다 바닷가에서 500km 넘게 떨어진 산속이었어요. 세계의 기후 자료가 드나들던 창도 그날 닫혔습니다. 허리케인은 어떻게 산까지 올라왔을까요?',
   cat: 'disaster',
   topic: 'disaster.storm',
   genre: ['tragedy', 'suspense'],
@@ -63,7 +63,7 @@ export default {
 `,
   tail: ['바다에서 먼 산이 허리케인에 무너진 일은 전에도 있었습니다. 1998년 중앙아메리카에서는 닷새 동안 무슨 일이 벌어졌을까요?', 'mitch-1998'],
   src: [
-    ['미국 국립허리케인센터(2025): 허리케인 헐린 보고서', 'https://www.nhc.noaa.gov/data/tcr/AL092024_Helene.pdf'],
+    ['미국 국립허리케인센터(2026): 허리케인 헐린 보고서', 'https://www.nhc.noaa.gov/data/tcr/AL092024_Helene.pdf'],
     ['AFP·말레이메일(2024): 미국 기후학자가 눈앞에서 본 헐린', 'https://www.malaymail.com/news/world/2024/10/10/a-us-climate-scientist-sees-hurricane-helenes-devastation-firsthand/153063'],
     ['노스캐롤라이나주 기후관(2024): 헐린 뒤에 온 역사적 홍수', 'https://climate.ncsu.edu/blog/2024/09/rapid-reaction-historic-flooding-follows-helene-in-western-nc/'],
     ['미국 지질조사국: 허리케인 헐린이 남긴 산사태', 'https://www.usgs.gov/news/featured-story/hurricane-helenes-landslide-legacy'],
