@@ -89,6 +89,7 @@ def locks(b,hc,c=(0,0,1.47),r=.31,bang=7,part=.25,back=True,m='fur',hat=False,sh
 def scarf(b,c,z=1.16,r=.215,tail='back',m='cloth'):
     k=h(c,m);k2=mixc(k,h('ffffff'),.25)
     for zz,rr,t in((z-.035,r+.02,.062),(z+.035,r,.058)):b.tube([(math.cos(a)*rr*1.0,math.sin(a)*rr*1.06,zz+.012*math.sin(a*3)) for a in np.linspace(0,TAU,29)],t,k,9,cap=False)
+    if tail=='none':return
     P=[(-.2,.12,z),(-.36,.17,z-.02),(-.5,.15,z+.03),(-.64,.17,z+.01)] if tail=='back' else [(.21,.1,z-.02),(.3,.14,z-.14),(.335,.15,z-.27),(.33,.16,z-.4)]
     b.ball(P[0],(.07,.075,.075),k,12,8);Q=crv(P,4);W=V3_((0,0,1)) if tail=='back' else V3_((0,1,0));G=[]
     for i,p in enumerate(Q):w=.05+.04*min(1,i/4);o=V3_((0,.022,0)) if tail=='back' else V3_((.022,0,0));p=V3_(p);G.append([p-W*w-o,p+W*w-o,p+W*w+o,p-W*w+o])
