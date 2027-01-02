@@ -207,11 +207,11 @@ const simBand=`<section class="blk simb" id="do"><div class="wrap"><div class="h
 // ── 글이 아니라 해 보는 쪽: 쪽을 만드는 파일이 있을 때만 나온다. [파일, 주소, 아이콘, 이름, 한 줄, 그림]
 const PLAYS=[
  ['forecaster','forecaster','duty','그날의 예보관','노르망디 앞바다부터 불꽃놀이의 밤까지, 그날 책상에 있던 자료만 보고 예보를 정합니다.','d-day-forecast'],
+ ...(F21?[['future','forecast-2100','cal','2100년의 일기예보','내 고장의 하루가 2100년에는 몇 도일지, 온실가스를 줄인 세상과 많이 내보낸 세상을 나란히 봅니다.','f21-cover']]:[]),
  ['where','where','pin','여기가 어디게','날씨 단서만 보고 어느 도시인지 맞힙니다. 하루에 한 문제입니다.','where'],
  ['trial','trial','gavel','날씨 속설 재판','번개는 같은 곳에 두 번 치지 않을까요. 증거를 저울에 올리고 판결합니다.','trial'],
  ['worlds','other-worlds','planet','지구 밖 일기예보','금성과 화성, 타이탄에 내려 우산을 펴고 연을 날려 봅니다.','ow-titan'],
  ['thatday','that-day','leaf','오늘, 그날의 날씨','일력을 한 장씩 넘기며 같은 날짜에 하늘에서 벌어진 일을 만납니다.','seoul-observatory-1907'],
- ...(F21?[['future','forecast-2100','cal','2100년의 일기예보','내 고장의 하루가 2100년에는 몇 도일지, 온실가스를 줄인 세상과 많이 내보낸 세상을 나란히 봅니다.','f21-cover']]:[]),
  ['elevator','sky-elevator','lift','하늘 엘리베이터','땅에서 기상위성까지, 화면을 밀어 올리면 높이마다 날씨가 바뀝니다.','el-anvil'],
  ['orbit','space-day','globe','우주에서 본 그날','날짜를 고르면 그날 위성이 찍은 지구와 한반도의 사진이 나옵니다.','orbit'],
  ['lab','lab','drop','날씨 실험실','천둥을 세어 거리를 재고, 온도를 바꿔 눈송이를 기릅니다.','snowflake'],
