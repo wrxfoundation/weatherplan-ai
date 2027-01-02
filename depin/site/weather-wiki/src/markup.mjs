@@ -14,6 +14,10 @@ const plain=x=>x.replace(/\[\^[^\]]*\]/g,''),upright=(r,unit)=>{const k=Math.max
 export const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const HANGUL=/[가-힣A-Za-z0-9]/;
 // ctx: {slug, docs(Map slug→doc), href(slug), auto:[[이름,slug]…긴 것부터]}
+// 저절로 잇지 않는 이름: 흔한 말과 글자가 같아 엉뚱한 곳에 걸린다(「바람을 만나」, 「모두의 양이」, 「외치고」, 전깃줄 「전선」). 잇고 싶으면 본문에 [[주소|이름]] 으로 적는다
+const NOAUTO=new Set(['만나','양이','외치','치우기','피도','전선','조드']);
+// 뒤에 이 글자가 오면 다른 말이다(게르하르트, 이상적인, 흑기사, 프레디 영)
+const NOTWITH={'게르':/^(하르트|마니|만 |트 )/,'이글루':/^릭/,'이상적':/^인/,'흑기':/^사/,'뇌성':/^마비/,'니와':/^코/,'한웨이':/^칭/,'프레디':/^ 영/,'투발루':/^호/};
 export function render(doc,ctx){
   const errs=[],links=new Set(),notes=[],refAt={},toc=[],seen=new Set([doc.slug]);
   const noteNo=(kind,val)=>{ // 같은 출처는 같은 번호
@@ -25,8 +29,8 @@ export function render(doc,ctx){
   const mark=n=>{(refAt[n]??=0);refAt[n]++;const id=`r${n}-${refAt[n]}`;return `&#8288;<sup class="fn"><a href="#n${n}" id="${id}" data-n="${n}" aria-label="각주 ${n}">${n}</a></sup>`};
   function auto(t){ // 다른 문서 이름이 처음 나오면 저절로 잇는다
     const hits=[];
-    for(const[name,slug]of ctx.auto){if(seen.has(slug))continue;let i=-1;
-      while((i=t.indexOf(name,i+1))>=0){if(i&&HANGUL.test(t[i-1]))continue;if(hits.some(h=>i<h.i+h.n&&h.i<i+name.length))continue;hits.push({i,n:name.length,slug,name});seen.add(slug);break}}
+    for(const[name,slug]of ctx.auto){if(seen.has(slug)||NOAUTO.has(name))continue;let i=-1;
+      while((i=t.indexOf(name,i+1))>=0){if(i&&HANGUL.test(t[i-1])||NOTWITH[name]?.test(t.slice(i+name.length)))continue;if(hits.some(h=>i<h.i+h.n&&h.i<i+name.length))continue;hits.push({i,n:name.length,slug,name});seen.add(slug);break}}
     hits.sort((a,b)=>a.i-b.i);let o='',p=0;for(const h of hits){o+=esc(t.slice(p,h.i))+link(h.slug,h.name);p=h.i+h.n}return o+esc(t.slice(p))}
   const inline=(t,plain)=>{let o='',p=0;const re=/\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]|\[\^(\d+)\]|\[\*([^\]]+)\]|\*\*([^*]+)\*\*/g;let m;
     // 본문에 직접 적은 연결은 자동 연결보다 먼저다
