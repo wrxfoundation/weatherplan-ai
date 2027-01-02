@@ -10,12 +10,28 @@
 .ws-o input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--sky)}.ws-o.one input{display:none}.ws-o.one label{cursor:auto}
 .ws-b{display:grid;gap:8px;margin-top:18px}.ws-b .btn{justify-content:center;width:100%}.ws-b .btn:disabled{opacity:.5;cursor:default}
 .ws-m{min-height:1.6em;margin-top:10px;font-size:15px;color:var(--teal)}
+.ws-t{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99;max-width:calc(100vw - 32px);margin:0;padding:12px 18px;border-radius:10px;background:#10263a;color:#fff;font-size:15px}
+/* 보낼 곳. 카카오톡만 제 색, 나머지는 먹빛 한 가지 */
+.ws-to{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 4px;margin-top:18px}.ws-to [hidden]{display:none}
+.ws-to>*{display:grid;justify-items:center;gap:6px;margin:0;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:13px;line-height:1.35;text-align:center;text-decoration:none;cursor:pointer;letter-spacing:-.02em;white-space:nowrap}
+.ws-to svg{box-sizing:border-box;width:48px;height:48px;padding:13px;border-radius:12px;background:var(--mist);fill:currentColor;transition:transform .18s var(--ez,ease)}
+.ws-to svg.l{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.ws-to svg.b{stroke-width:3.6}
+.ws-to .to-kk svg{padding:10px;background:#fee500;color:#191600}.ws-to>:disabled{opacity:.45;cursor:default}
+@media (hover:hover){.ws-to>:hover svg{transform:translateY(-2px)}.ws-to>:hover span{text-decoration:underline;text-underline-offset:3px}}
+.ws-end{margin-top:36px;margin-bottom:28px}.ws-end h2{font-size:18px;margin:0}.ws-end .ws-to{margin-top:14px;max-width:760px}
+.ws-go{display:flex;width:max-content;margin-top:14px;justify-self:start;align-self:start}.btn.ws-go{color:inherit;background:color-mix(in srgb,currentColor 5%,transparent);border-color:color-mix(in srgb,currentColor 26%,transparent)}.ws-go svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* 제목과 말이 한 줄인 머리에는 기호만 */
+.ws-go.s{flex:none;margin:0;align-self:center;padding:10px 12px}.ws-go.s span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (min-width:761px){.ws-end .ws-to{grid-template-columns:repeat(10,minmax(0,1fr))}}
+/* 날씨위키 틀이 아닌 쪽(미니게임 · 재난 체험)에서 쓸 때의 색 */
+.ws-al{--paper:#fff;--ink:#10263a;--ink-2:#4a5a69;--line:#d5e0e8;--mist:#edf3f7;--sky:#0a5a83;--teal:#0f6b66;--sh:rgba(10,22,32,.3);--r0:10px;--r1:16px;--ez:ease;text-align:left}.ws-al h2{margin:0}.ws-to.ws-al{--ink:currentColor;--mist:color-mix(in srgb,currentColor 8%,transparent)}
+.ws-al .btn{min-height:48px;padding:10px 16px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
 .lk0{display:flex;flex-wrap:wrap;gap:8px}
 /* 친구가 보낸 도전을 알리는 한 줄 */
 .ws-f{margin:16px 0 18px;padding:12px 16px;border-radius:var(--r0);background:var(--sky-soft);color:var(--ink);line-height:1.6;text-wrap:pretty}
 @media screen and (max-width:760px){
  .ws{width:100%;max-width:none;margin:auto 0 0;padding:20px 20px calc(18px + env(safe-area-inset-bottom));border-radius:var(--r1) var(--r1) 0 0;max-height:92dvh}.ws.np{width:100%}
- .ws h2{font-size:21px}.ws-g{grid-template-columns:96px minmax(0,1fr);gap:6px 16px;margin-top:12px}.ws-r{display:contents}.ws-b,.ws-m{grid-column:1/-1}.ws-b{margin-top:10px}.ws.np .ws-g{display:block}
+ .ws h2{font-size:21px}.ws-g{grid-template-columns:96px minmax(0,1fr);gap:6px 16px;margin-top:12px}.ws-r{display:contents}.ws-to,.ws-b,.ws-m{grid-column:1/-1}.ws .ws-to{margin-top:10px}.ws-b{margin-top:10px}.ws.np .ws-g{display:block}
 }
 @media (prefers-reduced-motion:no-preference){.ws[open]{animation:ws-in .28s var(--ez)}@keyframes ws-in{from{opacity:0;transform:translateY(18px)}}}
 :root[data-paper="ink"] .ws{animation:none;box-shadow:none;border:1px solid var(--ink)}
