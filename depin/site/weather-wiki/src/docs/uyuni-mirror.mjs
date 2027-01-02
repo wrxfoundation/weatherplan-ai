@@ -70,7 +70,7 @@ export default {
   tail: ['우유니는 비가 한 번 오면 세상이 뒤집히는 땅입니다. 그런데 비가 와서 생명이 죽은 사막도 있어요. 미생물이 물에 놀라 터져 버린 곳, 어디일까요?', 'atacama'],
   src: [
     ['스프링거 네이처 연구자 커뮤니티: 우유니의 물 표면을 잰 연구진의 뒷이야기', 'https://communities.springernature.com/posts/salar-de-uyuni-is-the-8th-natural-wonder-of-the-world'],
-    ['코페르니쿠스 센티널(2025-11-07): Sentinel-3 reveals the Salar de Uyuni’s seasonal transformation', 'https://sentinels.copernicus.eu/web/success-stories/-/sentinel-3-reveals-the-salar-de-uyuni-s-seasonal-transformation'],
+    ['코페르니쿠스 센티널(2025-11-17): Sentinel-3 reveals the Salar de Uyuni’s seasonal transformation', 'https://sentinels.copernicus.eu/web/success-stories/-/sentinel-3-reveals-the-salar-de-uyuni-s-seasonal-transformation'],
     ['빌스 등(2007) 『Remote Sensing of Environment』: 위성으로 잰 우유니의 물 깊이', 'https://misr.jpl.nasa.gov/media/documents/bills2007.pdf'],
     ['스크립스 해양연구소: The Hills and Valleys of Earth’s Largest Salt Flat', 'https://scripps.ucsd.edu/news/hills-and-valleys-earths-largest-salt-flat'],
   ],
