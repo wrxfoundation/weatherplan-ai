@@ -9,7 +9,7 @@
 /* 사건 한 판 */
 .dt-top{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--ink-2)}.dt-top a{min-height:44px;display:inline-flex;align-items:center;color:var(--sky);text-underline-offset:4px}.dt-top span{align-self:center;font-variant-numeric:tabular-nums}
 .dt-p{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"s t" "s r";grid-template-rows:auto 1fr;gap:20px clamp(28px,4vw,60px);align-items:start;margin-top:8px}
-.dt-t{grid-area:t}.dt-s{grid-area:s;position:sticky;top:78px;min-width:0;width:min(100%,max(440px,(100vh - 300px)*1.333))}.dt-r{grid-area:r;min-width:0}
+.dt-p.rest .dt-say,.dt-p.rest .dt-ctl{display:none}.dt-t{grid-area:t}.dt-s{grid-area:s;position:sticky;top:78px;min-width:0;width:min(100%,max(440px,(100vh - 300px)*1.333))}.dt-r{grid-area:r;min-width:0}
 .dt-box{position:relative;aspect-ratio:4/3;border-radius:var(--r2);overflow:hidden;background:var(--mist)}.dt-box img,.dt-box canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.dt-box canvas{touch-action:pan-y}.dt-box canvas.grab{cursor:grab;touch-action:none}
 .dt-hot{position:absolute;inset:0;pointer-events:none}.dt-hot button{position:absolute;pointer-events:auto;min-width:44px;min-height:44px;padding:0;border:0;background:none;border-radius:50%;translate:-50% -50%}.dt-hot button:active{translate:-50% -50%}
 .dt-say{min-height:1.7em;margin-top:10px;font-size:16px;line-height:1.7;color:var(--ink);font-variant-numeric:tabular-nums}.dt-ctl{display:flex;flex-wrap:wrap;align-items:end;gap:6px 24px;margin-top:8px}.dt-ctl>*{flex:1 1 230px}.dt-ctl>.btn{flex:0 0 auto}.dt-ctl [disabled]{opacity:.5;cursor:default}
