@@ -1,0 +1,3 @@
+// 「눈덩이가 커진다」 난이도 재기: node tools/arcade-roll-bots.mjs [판수]
+import{start,step,pilot,PEOPLE,far}from'../src/arcade/roll/core.js';
+const N=+process.argv[2]||60;for(const k in PEOPLE){const D=[],L=[],H=[];for(let i=0;i<N;i++){const s=start(100+i),p=pilot(PEOPLE[k],i);let hit=0;while(!s.dead&&s.t<400){step(s,p(s));for(const e of s.ev)if(e[0]==='hit')hit++;s.ev.length=0}D.push(s.top*2);L.push(s.t);H.push(hit)}D.sort((a,b)=>a-b);L.sort((a,b)=>a-b);const q=(a,f)=>a[a.length*f|0];console.log(k.padEnd(7),'지름',far(q(D,.1)),far(q(D,.5)),far(q(D,.9)),'최고',far(D.at(-1)),'| 시간',q(L,.1).toFixed(0),q(L,.5).toFixed(0),q(L,.9).toFixed(0),'초')}

@@ -60,7 +60,7 @@ for r,dirs,files in os.walk(out):
         b=re.sub(r'img/home-@k-(?:800|1600)\.webp','img/home-@k.webp',b)
         if spot:b=re.sub(r'<img src="img/(gq-[a-z0-9-]+\.webp)"',sheeted,b)
         if f=='worlds.js':b=re.sub(r'(ow-\$\{w\.k\})-(?:800|1600)\.webp',r'\1.webp',b)
-        if f in('app.js','trial.js','thatday.js'):b=re.sub(r"\.i\+'-(?:800|1600)\.webp",".i+'.webp",b)
+        if f in('app.js','trial.js','thatday.js','debate.js'):b=re.sub(r"\.i\+'-(?:800|1600)\.webp",".i+'.webp",b)
         if b!=a:open(p,'w',encoding='utf8').write(b)
 
 for f in os.listdir(os.path.join(out,'fonts')):

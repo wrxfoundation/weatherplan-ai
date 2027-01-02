@@ -1,9 +1,9 @@
 /* 「우주에서 본 그날」: 고른 날짜의 위성 사진을 도는 지구와 큰 지도에 얹는다.
-   사진은 나사 GIBS 에서 바로 받는다(열쇠 없음). window.WWS 가 있으면 바깥 연결 없이 담아 둔 사진으로 돈다(미리보기 전용).
+   사진은 나사 GIBS 에서 바로 받는다(열쇠 없음). window.WWS 가 있으면(공유 창 share.js 의 WWS 는 빼고) 바깥 연결 없이 담아 둔 사진으로 돈다(미리보기 전용).
    WWS.day 가 없으면 골라 둔 사건 날만 보이고, WWS.more 는 아무 날짜나 볼 수 있는 곳의 주소다. WWS.plain 이면 글 링크를 글자로만 둔다 */
 (function(){
 'use strict';
-var D=document,P=window.WWP,U=window.WWU,W=window.WW,S=window.WWS||0,Z=S&&!S.day;if(!P||!U)return;
+var D=document,P=window.WWP,U=window.WWU,W=window.WW,S=window.WWS&&!WWS.open?WWS:0,Z=S&&!S.day;if(!P||!U)return;
 var $=U.$,$$=U.$$,el=U.el,PI=Math.PI,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var EV={};P.ev.forEach(function(e){EV[e.d]=e});
 var GB='https://gibs.earthdata.nasa.gov/',FIRST='2000-02-24';

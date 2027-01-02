@@ -1,13 +1,13 @@
-// 화면과 조작을 잇는 곳. 규칙은 core.js, 그림은 gl.js, 소리는 sound.js, 진짜 이야기는 facts.js
+// 화면과 조작을 잇는 곳. 규칙은 core.js, 그림은 view.js(three.js), 소리는 sound.js, 진짜 이야기는 facts.js
 import{makeSite,startFlight,step,startRun,settle,pilot,PEOPLE,SKY,DT,LIVES,clamp,target,ground}from'./core.js';
-import{makeView}from'./gl.js';import{makeSound}from'./sound.js';import{FACT,SRC,SPORT}from'./facts.js';
+import{makeView}from'./view.js';import{makeSound}from'./sound.js';import{FACT,SRC,SPORT}from'./facts.js';
 const $=i=>document.getElementById(i),Q=new URLSearchParams(location.search),KEY='ww-arcade-glide',KS=Object.keys(SKY),FAST=1.35;
 const fail=m=>{$('home').hidden=true;$('err').hidden=false;$('err').firstElementChild.textContent=m};
 const db=(()=>{let d={};try{d=JSON.parse(localStorage.getItem(KEY))||{}}catch{}return Object.assign({best:0,day:{},runs:0,fl:0,seen:{},near:0,mode:'day',snd:true},d)})();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch{}};
 const kst=()=>new Date(Date.now()+324e5).toISOString().slice(0,10),seedOf=d=>[...d].reduce((a,c)=>Math.imul(a^c.charCodeAt(0),16777619)>>>0,2166136261);
 const num=n=>Math.round(n).toLocaleString('ko-KR'),far=d=>d<10?d.toFixed(1):Math.round(d).toLocaleString('ko-KR'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(pointer:coarse)').matches;
-const V=makeView($('c')),A=makeSound();let run,W,s,mode='home',acc=0,tm=0,last=0,bot=null,after=0,landed=false,frames=0,fsum=0,slowN=0,hint=0,joy=null;const keys=new Set;
+const V=makeView($('c')),A=makeSound();let run,W,s,mode='home',acc=0,tm=0,last=0,bot=null,after=0,landed=false,frames=0,fsum=0,slowN=0,hint=0,joy=null,hit=0;const keys=new Set;
 const today=kst();if(db.day.d!==today)db.day={d:today,best:0};
 // 친구가 보낸 기록: #d=날짜.기록(오늘의 하늘) 이나 #x=기록(아무 하늘). 주소에만 있고 어디에도 저장하지 않는다
 const FR=(m=>m&&{d:m[1],n:+m[2]})(location.hash.match(/^#(?:d=(\d{4}-\d\d-\d\d)|x)[.=](\d{1,7})$/)),same=FR&&FR.d===today;if(FR?.d)db.mode='day';
@@ -27,13 +27,13 @@ const score=()=>{$('sc').textContent=num(run.score);$('ch').textContent=run.chai
 let banT=0;function ban(a,b,c,t=3000){const e=$('ban');e.children[0].textContent=a;e.children[1].textContent=b;e.children[2].textContent=c;e.className='on';clearTimeout(banT);banT=setTimeout(()=>e.className='',t)}
 const pop=(t,c)=>{if(document.hidden)return;const e=document.createElement('b'),[x,y]=V.toScreen(s.x,s.y,s.h+5);e.textContent=t;e.className=c;e.style.left=clamp(x,60,V.cw-60)+'px';e.style.top=Math.max(110,y)+'px';$('pops').append(e);setTimeout(()=>e.remove(),1100)},buzz=p=>{try{navigator.vibrate&&db.snd&&navigator.vibrate(p)}catch{}};
 function events(){for(const[n,a,b]of s.ev){if(mode==='home'){if(n!=='land')continue}
-  if(n==='orb'){A.ev('orb',a);pop(`꽃 ${a}송이`,'p');V.burst(s.x,s.y,s.h,10,{k:'puff',w:1.2,c:[1,.9,.5],v:7,up:5,T:.8})}
+  if(n==='orb'){A.ev('orb',a);pop(`기러기 떼 ${a}`,'p');V.burst(s.x,s.y,s.h,10,{k:'puff',w:1.2,c:[1,.9,.5],v:7,up:5,T:.8})}
   else if(n==='stall'){A.ev('stall');buzz(40);if(db.fl<12)ban('','너무 느림','위로 밀어 속도를 되찾기',1500)}
-  else if(n==='land'){const d=s.done,g=ground(W,s.x,s.y),k=b==='물에 빠짐'?'splash':'dust';V.burst(s.x,s.y,Math.max(g,-1.2),d.bad?16:d.soft?3:8,{k:W.k==='snow'&&k==='dust'?'puff':k,w:d.bad?3.6:2,v:d.bad?8:4,up:d.bad?6:2,T:1.2});if(d.bad&&!still)V.shake=.7;if(mode==='play'){A.ev(d.bad?'crash':d.ok?d.bull?'bull':'ok':'miss',d.soft);buzz(d.bad?[60,40,80]:20)}}}s.ev.length=0}
+  else if(n==='land'){const d=s.done,g=ground(W,s.x,s.y),k=b==='물에 빠짐'?'splash':'dust';V.burst(s.x,s.y,Math.max(g,-1.2),d.bad?16:d.soft?3:8,{k:W.k==='snow'&&k==='dust'?'puff':k,w:d.bad?1.9:1.3,v:d.bad?7:3.5,up:d.bad?6:2,T:1.2});hit=d.bad?.1:d.bull?.06:0;if(d.bad&&!still)V.shake=.9;if(mode==='play'){A.ev(d.bad?'crash':d.ok?d.bull?'bull':'ok':'miss',d.soft);buzz(d.bad?[60,40,80]:20)}}}s.ev.length=0}
 const TIP={'곤두박질':'발이 닿기 바로 앞에서 아래로 당기면 가라앉기가 늦춰짐. 너무 일찍 당기면 떠올랐다가 떨어짐','너무 빨라 구름':'바람을 안고 내려앉으면 땅에 닿는 속도가 줄어듦','나무에 걸림':'나무 뒤에서는 공기가 가라앉음. 넉넉히 높게 넘기','물에 빠짐':'물 쪽에서 불어오는 바람을 생각하고 더 높이 들어가기','날개 끝이 걸림':'땅 가까이에서는 날개를 수평으로','멀리 떠내려감':'바람을 등지면 생각보다 멀리 감'};
 function result(){landed=true;const d=s.done,r0=run.chain,p=settle(run,d,W);db.fl++;if(d.ok){db.seen[W.k]=(db.seen[W.k]||0)+1;if(!db.near||d.d<db.near)db.near=d.d}save();mode='land';score();document.body.dataset.m='land';
   const miss=!d.bad&&!d.ok;$('lk').textContent=`${run.lv}번째 자리 · ${SKY[W.k].n}`;$('ld').className=d.bad?'w':'';$('ld').innerHTML=d.bad?d.bad:`${far(d.d)}<i>m</i>`;
-  const L=d.ok?[['가운데에서 벗어난 거리',d.base],d.bull&&['한가운데',200],d.soft&&['사뿐히 내려앉음',300],d.got&&[`꽃 ${d.got}송이`,d.got*150]].filter(Boolean):[];$('lp').innerHTML=L.map(([a,b])=>`<li>${a}<b>${num(b)}</b></li>`).join('')+(d.ok&&r0?`<li>${r0}번 잇달아<b>×${(1+Math.min(10,r0)*.1).toFixed(1)}</b></li>`:'')+(d.ok?`<li class="sum">이번 자리<b>${num(p)}점</b></li>`:'');
+  const L=d.ok?[['가운데에서 벗어난 거리',d.base],d.bull&&['한가운데',200],d.soft&&['사뿐히 내려앉음',300],d.got&&[`기러기 떼 ${d.got}번`,d.got*150]].filter(Boolean):[];$('lp').innerHTML=L.map(([a,b])=>`<li>${a}<b>${num(b)}</b></li>`).join('')+(d.ok&&r0?`<li>${r0}번 잇달아<b>×${(1+Math.min(10,r0)*.1).toFixed(1)}</b></li>`:'')+(d.ok?`<li class="sum">이번 자리<b>${num(p)}점</b></li>`:'');
   $('lt').textContent=d.bad?TIP[d.bad]+'.':miss?`원의 가장자리까지 ${far(d.d-W.R)}m 모자랐음.`:d.soft?'':d.gs>6.4?'발이 닿기 바로 앞에서 아래로 당겨 속도를 죽이면 사뿐히 내려앉음.':'너무 일찍 당겨 떠올랐다가 떨어졌음. 조금만 늦게 당기면 사뿐히 내려앉음.';
   $('next').textContent=run.lives?'다음 자리로':'기록 보기';$('land').hidden=false}
 const next=()=>{if(mode!=='land')return;run.lives?fly():finish()};
@@ -46,8 +46,8 @@ const dirs=()=>{if(keys.size)return[(keys.has('r')?1:0)-(keys.has('l')?1:0),(key
 function loop(t){requestAnimationFrame(loop);if(!V.ready||document.hidden)return;const dt=Math.min(.05,(t-last)/1000||0);last=t;
   if(dt>0&&dt<.05){fsum+=dt;if(++frames>=50){const f=fsum/frames;if(f>.0215&&V.q>.5){if(++slowN>1){V.q=Math.max(.5,V.q-.15);V.size();slowN=0}}else slowN=0;frames=fsum=0}}
   const on=mode!=='pause';if(on){tm+=dt;acc+=dt*(mode==='home'?1:FAST);let n=0;while(acc>=DT&&n++<6){acc-=DT;if(!s.done){step(s,...(bot?bot(s):dirs()));events()}}if(n>6)acc=0;
-    if(s.done){after+=dt;if(mode==='play'&&!landed&&after>(s.done.bad?1.1:1.5))result();if(mode==='home'&&after>4.5)demo()}}
-  V.draw(s,{dt:on?dt*(s.done||mode==='home'?1:FAST):0,tm,still,guess:mode==='play'});if(mode==='play')hud();A.frame(s,mode==='play'&&!s.done,mode)}
+    if(s.done){after+=dt;if(mode==='play'&&!landed&&after>(s.done.bad?2.1:1.9))result();if(mode==='home'&&after>4.5)demo()}}
+  if(hit>0)hit-=dt;V.draw(s,{dt:on&&hit<=0?dt*(s.done?s.done.bad&&after<.75?.62:1:mode==='home'?1:FAST):0,tm,still,guess:mode==='play'});if(mode==='play')hud();A.frame(s,mode==='play'&&!s.done,mode)}
 function hud(){const a=Math.max(0,s.agl),f=db.fl<5;$('al').textContent=a<10?a.toFixed(1):Math.round(a);const v=s.vz,z=$('vz');z.textContent=s.done?'':v>.3?`오름 ${v.toFixed(1)}`:`내림 ${Math.max(0,-v).toFixed(1)}`;z.className=v>.3?'u':v<-2.4?'d':'';
   const w=s.wind,l=Math.hypot(w[0],w[1]);$('ws').textContent=`바람 ${l.toFixed(1)}`;const c=V.cam?V.cam.a:s.a;$('wa').style.transform=`rotate(${(c-Math.atan2(w[1],w[0]))*180/Math.PI}deg)`;$('wa').style.opacity=l<.4?.25:1;
   const T=$('tg'),gz=ground(W,s.tx,s.ty),[x,y,q]=V.toScreen(s.tx,s.ty,gz+3),d=Math.hypot(s.tx-s.x,s.ty-s.y),m=46,vis=q>0&&x>m&&x<V.cw-m&&y>90&&y<V.ch-120;T.lastElementChild.textContent=`${Math.round(d)}m`;T.className=vis?'on':'';T.hidden=!!s.done||vis&&d<45;
@@ -77,6 +77,6 @@ ${u}</pre>`)}});
 addEventListener('resize',()=>V&&V.size());new ResizeObserver(()=>V&&V.size()).observe($('c'));
 
 if(!V)fail('이 브라우저에서는 게임 그림(WebGL 2)을 그릴 수 없음. 다른 브라우저에서 열어 보기.');
-else{document.body.classList.add('ld');V.load('art/').then(()=>{document.body.classList.remove('ld');V.size();home();requestAnimationFrame(loop)}).catch(e=>{console.error(e);fail('그림을 받지 못했음. 연결을 확인하고 다시 열어 보기.')});$('c').addEventListener('webglcontextlost',e=>{e.preventDefault();save();location.reload()})}
+else{document.body.classList.add('ld');V.load('art/3d/').then(()=>{document.body.classList.remove('ld');V.size();home();requestAnimationFrame(loop)}).catch(e=>{console.error(e);fail('그림을 받지 못했음. 연결을 확인하고 다시 열어 보기.')});$('c').addEventListener('webglcontextlost',e=>{e.preventDefault();save();location.reload()})}
 if(Q.has('test')){const C=await import('./core.js');window.T={V,C,db,get s(){return s},get W(){return W},get mode(){return mode},get run(){return run},play,home,finish,pause,next,bot:b=>bot=b,
   scene(k,lv,sec,seed=5,p='good'){let w=makeSite(seed,lv);for(let q=seed;q<seed+400&&k&&w.k!==k;q++)w=makeSite(q,lv);if(run)run.lv=lv;W=w;s=startFlight(W);bot=pilot(PEOPLE[p],3);V.site(W);landed=false;after=0;for(let i=0;i<sec*60&&!s.done;i++){step(s,...bot(s));s.ev.length=0}for(let i=0;i<7;i++)V.draw(s,{dt:.5,tm:i*.5,guess:true});if(run)score();return[W.k,s.agl,s.t,s.done]}}}
