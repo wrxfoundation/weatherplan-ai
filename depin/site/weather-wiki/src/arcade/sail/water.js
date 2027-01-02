@@ -12,3 +12,8 @@ export const HULL=`uniform vec4 shp,shl;
 vec2 shipL(vec2 p){vec2 d=p-shp.xy;return vec2(dot(d,vec2(shp.z,-shp.w)),dot(d,vec2(shp.w,shp.z)))/shl.z;}
 float shipW(float a){if(a>shl.x){float s=clamp((a-shl.x)/2.5,0.,1.);return 1.15*pow(1.-pow(s,2.1),.96);}if(a<shl.y){float u=clamp((shl.y-a)/4.3,0.,1.),e=4.3*(1.-u);float w=1.15*(1.-.1*smoothstep(.45,1.,u))*(1.-.19*pow(u,1.5));return w-(e<.42?.42-sqrt(max(0.,.1764-(.42-e)*(.42-e))):0.);}return 1.15;}
 float shipD(vec2 q){float hi=shl.x+2.5,lo=shl.y-4.3,c=abs(q.y);if(q.x>hi)return length(vec2(c,q.x-hi));if(q.x<lo)return length(vec2(max(c-.8,0.),lo-q.x));return c-shipW(q.x);}`;
+
+// 세 방향에서 입힌 결: 면이 어디를 보든 늘어나지 않고, 멀어지면 저절로 잦아든다
+export const TRI=`uniform sampler2D nz;vec3 triW(vec3 n){vec3 w=pow(abs(inverseTransformDirection(n,viewMatrix)),vec3(4.));return w/(w.x+w.y+w.z);}
+float tH(vec3 p,vec3 w){return texture2D(nz,p.zy).r*w.x+texture2D(nz,p.xz).r*w.y+texture2D(nz,p.xy).r*w.z;}
+vec3 tB(vec3 n,vec3 q,float k){vec3 N=inverseTransformDirection(n,viewMatrix),w=triW(n);float h=tH(q,w);vec2 e=vec2(.006,0.);vec3 g=vec3(tH(q+e.xyy,w),tH(q+e.yxy,w),tH(q+e.yyx,w))-h;g=g/e.x;g-=N*dot(g,N);return normalize((viewMatrix*vec4(normalize(N-g*k),0.)).xyz);}`;
