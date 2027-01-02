@@ -78,7 +78,7 @@ export default {
     ['캐나다 천연자원부: Mountain pine beetle', 'https://natural-resources.canada.ca/forest-forestry/insects-disturbances/mountain-pine-beetle'],
     ['PLOS ONE(2020): 산소나무좀 어른벌레의 추위 채비', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6948739'],
     ['Global News(2022-12-16): Mountain pine beetle population decimated in Jasper National Park', 'https://globalnews.ca/news/9355311/jasper-national-park-mountain-pine-beetle-population'],
-    ['The Weather Network(2023): Mountain pine beetle populations down by 94 per cent in Alberta', 'https://www.theweathernetwork.com/en/news/nature/animals/mountain-pine-beetle-populations-down-by-94-per-cent-in-alberta-since-2019'],
+    ['The Weather Network(2022-12-13): Mountain pine beetle populations down by 94 per cent in Alberta', 'https://www.theweathernetwork.com/en/news/nature/animals/mountain-pine-beetle-populations-down-by-94-per-cent-in-alberta-since-2019'],
   ],
   checked: '2027-01-02',
 };
