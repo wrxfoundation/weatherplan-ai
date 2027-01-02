@@ -94,7 +94,7 @@ ${PUB}</head>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="logo" href="${L('')}">${NAME}</a>
 <nav aria-label="Main menu"><a href="${L('docs')}"${here==='docs'?' aria-current="page"':''}>${ico('grid')}Stories</a><a href="${L('')}#today">${ico('cal')}Today</a><a href="${L('about')}"${here==='about'?' aria-current="page"':''}>${ico('info')}About</a></nav>
-<a class="ib lg" href="${K(ko)}" hreflang="ko" lang="ko" title="한국어로 보기">한국어</a><a class="ib rd" href="${L('docs')}" data-random title="Random article">${I.dice}<span>Random</span></a><a class="ib" href="${L('docs')}" data-find aria-label="Search articles">${I.q}</a>${tr(gear,TEXT,'톱니')}</div></header>
+<a class="ib lg" href="${K(ko)}" hreflang="ko" lang="ko" title="한국어로 보기">한국어</a><a class="ib rd" href="${L('docs')}" data-random title="Random article">${I.dice}<span>Random</span></a><a class="ib" href="${L('docs')}" data-find aria-label="Search articles">${I.q}</a>${tr(gear,TEXT,'톱니')}<a class="ib mnb" href="${L('docs')}" data-menu aria-label="Menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a></div></header>
 ${PANEL(cls==='dp'?here:'')}
 <main id="main">${body}</main>
 <footer><div class="wrap"><p class="fn0">${NAME}</p><p><a href="${L('docs')}">All stories</a> · <a href="${L('about')}">How we make this</a> · <a href="${K('')}" lang="ko" hreflang="ko">한국어판</a></p></div></footer>
@@ -143,7 +143,7 @@ ${cats.map(([k,v])=>`<div class="gchips subc" role="group" aria-label="Inside ${
 <div class="view" role="group" aria-label="View"><button type="button" value="pic" aria-pressed="true">Pictures</button><button type="button" value="abc" aria-pressed="false">A to Z</button><button type="button" value="tag" aria-pressed="false">Tags</button></div></div></div>
 <div class="tgw"><p class="tgh">Pick a tag to see only the articles that carry it.</p><div class="tg0" role="group" aria-label="Tags"><section class="h-sky"><h3>${ico('list')}Tags</h3><p>${TG.map(([t,c],i)=>`<a href="${docsUrl('t='+encodeURIComponent(t))}" data-t="${esc(t)}" data-n="${TG.map((x,j)=>j!==i&&ALL.some(d=>d.tags.includes(t)&&d.tags.includes(x[0]))?j:-1).filter(j=>j>=0).slice(0,6).join(' ')}" style="--f:${17+Math.min(9,c*2)}px">${esc(t)}<small>${c}</small></a>`).join('')}</p></section></div></div>
 <p class="tagon" aria-live="polite" hidden></p>
-<div class="grid" id="vpic">${ALL.map(card).join('\n')}</div>
+<div class="grid" id="vpic">${ALL.slice(0,24).map(card).join('\n')}</div>
 <p class="dmore" hidden><button type="button" class="btn line"></button></p>
 <div class="abc" id="vabc">${Object.entries(abc).sort().map(([k,l])=>`<section><h2>${k}</h2><ul>${l.map(d=>`<li data-s="${d.slug}"><a href="${L(d.slug)}">${esc(d.title)}</a><span>${esc(d.hook)}</span><small>${kind(d)}</small></li>`).join('')}</ul></section>`).join('')}</div>
 <p class="none" hidden></p></div></section>`});
@@ -198,7 +198,10 @@ fs.rmSync(DIR,{recursive:true,force:true});fs.mkdirSync(DIR,{recursive:true});
 for(const[k,h]of Object.entries(pages)){const m=h.replace(/<(\w+)[^>]*lang="ko"[^>]*>[\s\S]*?<\/\1>/g,'').replace(/<script[\s\S]*?<\/script>/g,'').replace(/title="한국어로 보기"/,'').replace(/href="[^"]*"/g,'').match(/.{0,50}[가-힣].{0,30}/);if(m)fail(`${k}: 한글이 남음 ${m[0]}`);fs.writeFileSync(path.join(DIR,k+'.html'),h)}
 fs.writeFileSync(path.join(DIR,'app.js'),js);
 fs.copyFileSync(path.join(E,'en.css'),path.join(DIR,'en.css'));
-fs.writeFileSync(path.join(DIR,'data.js'),'window.WW='+json({cats:{...CATS,...TNAME},old:OLD,regs:REGIONS,genres:GENRES,works:{},sub:[],items:ALL.map(d=>({s:d.slug,h:L(d.slug),t:d.title,k:d.hook,i:A+'img/'+d.img,a:d.alt,c:d.topic,r:d.region,e:d.genre,w:'',o:'',g:d.tags,n:d.names,p:d.place||'',y:eraOf(yearOf(d)),yy:yearOf(d)||0,m:mins(d)})),days:days.map(({m,d,y,t,s,o})=>o?[m,d,y||0,t,s,1]:[m,d,y||0,t,s])})+';\n');
+// 메뉴(nav.js)가 쓰는 것. 뜻은 build.mjs 의 NAV 와 같다
+const NAV={d:docsUrl(''),q:[[L('docs'),'grid','Stories','docs'],[L('')+'#today','cal','Today','today'],[L('about'),'info','About','about']],c:Object.fromEntries(cats.map(([k])=>[k,[CATICO[k],TOPICS[k].t]])),g:Object.fromEntries(gens.map(([k])=>[k,GENREICO[k]]))};
+NAV.i=Object.fromEntries([...new Set([...NAV.q.map(x=>x[1]),...Object.values(NAV.c).map(x=>x[0]),...Object.values(NAV.g),'book','globe'])].map(k=>[k,ico(k)]));
+fs.writeFileSync(path.join(DIR,'data.js'),'window.WW='+json({cats:{...CATS,...TNAME},old:OLD,regs:REGIONS,genres:GENRES,works:{},sub:[],nav:NAV,items:ALL.map(d=>({s:d.slug,h:L(d.slug),t:d.title,k:d.hook,i:A+'img/'+d.img,a:d.alt,c:d.topic,r:d.region,e:d.genre,w:'',o:'',g:d.tags,n:d.names,p:d.place||'',y:eraOf(yearOf(d)),yy:yearOf(d)||0,m:mins(d)})),days:days.map(({m,d,y,t,s,o})=>o?[m,d,y||0,t,s,1]:[m,d,y||0,t,s])})+';\n');
 fs.writeFileSync(path.join(DIR,'text.js'),'window.WWT='+json(Object.fromEntries(ALL.map(d=>[d.slug,[d.lead,...d.facts.flat(),plainOf(d)].join('\n')])))+';\n');
 // 글꼴: 영어 쪽에 나오는 글자가 든 조각만. 미리보기 판에서는 파일 수를 아끼려고 CSS 안에 담는다
 {const cps=[...new Set([...Object.values(pages).join('')+js].map(c=>c.codePointAt(0)))].filter(c=>c<0xac00||c>0xd7a3||[...'한국어로보기판'].some(x=>x.codePointAt(0)===c));let css='';

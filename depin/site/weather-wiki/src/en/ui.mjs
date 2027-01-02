@@ -55,17 +55,15 @@ export const JS={
  ["k?'「'+t+'」 이야기가 있는 날 '+k+'번. ':'「'+t+'」 글에는 날짜가 적힌 이야기가 없습니다. '","k?k+' dates tagged “'+t+'”. ':'No dated events are tagged “'+t+'”. '"],
  ["'문서 '+all+'편 보기'","'See '+all.toLocaleString('en-US')+' articles'"],
  ["split(' 문서 ')","split(': ')"],["nm+' '+l.length+'편'","nm+' · '+l.length"],["nm+' 글 모두 보기'","'See all from '+nm"],["x.yy+'년'","String(x.yy)"],
- ["Math.min(STEP,i-lim)+'편 더 보기 (남은 글 '+(i-lim)+'편)'","'Show '+Math.min(STEP,i-lim)+' more ('+(i-lim)+' left)'"],["hid.length+'편 더 보기'","'Show '+hid.length+' more'"],
+ ["Math.min(STEP,hit.length-lim)+'편 더 보기 (남은 글 '+(hit.length-lim)+'편)'","'Show '+Math.min(STEP,hit.length-lim)+' more ('+(hit.length-lim)+' left)'"],["hid.length+'편 더 보기'","'Show '+hid.length+' more'"],
  ["k+'개'","k.toLocaleString('en-US')+(k===1?' article':' articles')"],["x.m+'분 읽기'","x.m+' min read'"],
  ["'나에게 좋은 날씨는 '+mr.g","'Your best weather: '+mr.g"],["'나쁜 날씨는 '+mr.b+'입니다. 이 브라우저에 기억해 둔 결과입니다.'","'Your worst weather: '+mr.b+'. Saved in this browser.'"],
  [".replace(' 펼치기','')",""],["+l.length+'편',l,function(){var c=cur","+l.length,l,function(){var c=cur"],["'」 '+l.length+'편',l,null","'” '+l.length,l,null"],
- ["'」에 맞는 문서가 없습니다. 다른 낱말로 찾아보세요.'","'”. Try another word.'"],["'「'+di.value.trim()","'Nothing found for “'+di.value.trim()"],
  ["'「'+tag+'」 태그가 달린 글입니다. '","'Tagged “'+tag+'”. '"],["'「'+qx","'“'+qx"],
  ["on?'저장함':'저장'","on?'Saved':'Save'"],["'이 브라우저에 저장했습니다'","'Saved in this browser'"],["'저장을 지웠습니다'","'Removed from saved articles'"],
  ["on?'추천함':'이 글 추천'","on?'Recommended':'Recommend this article'"],["'이 글을 추천했습니다'","'You recommended this article'"],["'추천을 거뒀습니다'","'Recommendation removed'"],
  ["'주소를 복사했습니다'","'Link copied'"],["'주소를 복사하지 못했습니다. 주소창에서 복사해 주세요'","'Could not copy the link. Please copy it from the address bar'"],
  ["'인용 문구를 복사했습니다'","'Citation copied'"],["'복사하지 못했습니다. 문구를 직접 골라 복사해 주세요'","'Could not copy. Please select the text and copy it'"],
- ["'문서 이름, 지역, 연도, 낱말로 찾습니다. ㅌㅍ처럼 초성만 써도 됩니다.'","'Search by title, place, year or any word.'"],
  ["'모두 접기'","'Collapse all'"],["'모두 펴기'","'Expand all'"],["'배경 영상 재생'","'Play background video'"],["'배경 영상 멈춤'","'Pause background video'"],["'모두 보기'","'See all'"],
  ["'황당한 실화'","'Strange but true'"],["'저장한 문서가 없습니다. 그림 위의 책갈피를 누르면 여기에 모입니다.'","'No saved articles yet. Tap the bookmark on a picture to keep it here.'"],
  ["'찾는 문서가 없습니다. 조건을 줄이거나 다른 낱말로 찾아보세요.'","'No articles match. Try fewer filters or another word.'"],["'다시 보기'","'See again'"],["'맨 위로'","'Back to top'"],["'닫기'","'Close'"],
@@ -82,6 +80,18 @@ export const JS={
  ["'글이 고쳐져 그 문장을 찾지 못했습니다'","'That sentence has changed and could not be found'"],["'지우기'","'Remove'"],["'책갈피'","'Bookmarks'"],["'표시한 문장'","'Highlights'"],["'여기에 책갈피를 꽂았습니다'","'Bookmark placed here'"],["'이어서 읽기 '","'Continue reading '"],
  ["'<div><h2>목차</h2><button class=\"ib\" type=\"button\" aria-label=\"닫기\">'","'<div><h2>Contents</h2><button class=\"ib\" type=\"button\" aria-label=\"Close\">'"],["'목차 열기. 지금 읽는 대목: '","'Open contents. Now reading: '"],["'목차'","'Contents'"]],
 'figv.js':[["'그림 멈추기'","'Pause picture'"],["'그림 움직이기'","'Play picture'"]],
+'nav.js':[
+ ["'최근 찾은 말','모두 지우기'","'Recent searches','Clear all'"],["'읽던 글'","'Keep reading'"],["'갈래에서 고르기'","'Browse by topic'"],
+ ["'문서 이름, 지역, 연도, 낱말로 찾습니다. ㅌㅍ처럼 초성만 써도 됩니다.'","'Search by title, place, year or any word.'"],
+ ["c['g='+k],'장르'","c['g='+k],'Mood'"],["c['r='+k],'지역'","c['r='+k],'Region'"],["c['c='+k],'갈래'","c['c='+k],'Topic'"],["'바로 가기'","'Go to'"],
+ ["any?'모두 든 글은 없어 하나라도 든 글을 찾았습니다':'글 '+num(l.length)+'편'","any?'No article has every word. These have at least one':num(l.length)+(l.length===1?' article':' articles')"],
+ ["'갈래로 좁히기'","'Narrow by topic'"],["'전체'","'All'"],
+ ["Math.min(20,L.length-lim)+'편 더 보기 (남은 글 '+(L.length-lim)+'편)'","'Show '+Math.min(20,L.length-lim)+' more ('+(L.length-lim)+' left)'"],
+ ["'「'+v+'」에 맞는 문서가 없습니다. 다른 낱말로 찾아보세요.'","'Nothing found for “'+v+'”. Try another word.'"],
+ ["'본문에서도 찾는 중입니다'","'Searching the full text too'"],["'본문까지 찾기'","'Search the full text'"],["'본문에서 찾는 중입니다'","'Searching the full text'"],
+ ["'aria-label','메뉴')","'aria-label','Menu')"],["'메뉴 닫기'","'Close menu'"],["'글 '+num(W.items.length)+'편에서 찾기'","'Search '+num(W.items.length)+' articles'"],["'주 메뉴'","'Main menu'"],
+ ["'랜덤 읽기'","'Random'"],["'보기 설정'","'Display'"],["'aria-label','갈래')","'aria-label','Topics')"],["'장르'","'Moods'"],["'지역'","'Regions'"],["'해 보기'","'Try it'"],["'찾아보기'","'Look up'"],
+ ["W.cats[k]+' 모두'","'All in this topic'"],["$('span',t).textContent+' 모두 보기'","'See all'"],["'거르기'","'Filters'"],["r[0]+' 지우기'","'Remove '+r[0]"],["num(k)+'편 보기'","'Show '+num(k)+(k===1?' article':' articles')"],["'ko-KR'","'en-US'"]],
 'play.js':[["c.t.textContent=km+'km 떨어진 번개의 천둥은 약 '+Math.round(s)+'초 뒤에 들립니다. 소리는 1초에 약 340m를 갑니다.'","c.t.textContent='Thunder from a flash '+km+' km away arrives after about '+Math.round(s)+' seconds. Sound travels about 340 m per second.'"],
  ["c.o('km',km+'km')","c.o('km',km+' km')"],
  ["mute?'소리 켜기':'소리 끄기'","mute?'Sound on':'Sound off'"],
@@ -107,6 +117,6 @@ export const JS={
  ["rain:'그림 위에서 좌우로 움직이면 바람이 붑니다.',snow:'그림 위에서 좌우로 움직이면 바람이 붑니다.',fog:'그림을 문지르면 안개가 걷힙니다.',storm:'그림을 누르면 번개가 한 번 더 번쩍합니다.',dusk:'그림 위에서 아래로 내려가면 해가 더 집니다.'","rain:'',snow:'',fog:'',storm:'',dusk:''"],
  ["p?'그림 움직이기':'그림 멈추기'","p?'Play picture':'Pause picture'"]]};
 // 글 목록과 이어지는 기록은 언어마다 따로 둔다. 화면 설정(ww-read · ww-paper · ww-theme · ww-bg · ww-pen · ww-hero · ww-op)은 함께 쓴다
-export const KEYS=['ww-saved','ww-liked','ww-rand','ww-pos','ww-marks','ww-hl','ww-dl','ww-view','ww-ix','ww-myr'];
-// 남아도 되는 한글: 초성 찾기 줄
+export const KEYS=['ww-saved','ww-liked','ww-rand','ww-pos','ww-marks','ww-hl','ww-dl','ww-view','ww-ix','ww-myr','ww-q'];
+// 남아도 되는 한글: 초성 찾기 줄(app.js · nav.js)
 export const ALLOW=["var CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';","/[가-힣]/g","/^[ㄱ-ㅎ]+$/"];
