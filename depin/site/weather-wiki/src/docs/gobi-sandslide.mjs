@@ -61,7 +61,7 @@ export default {
 * 비가 땅에 남긴 또 다른 흔적은 [[fossil-raindrops|돌이 된 빗방울]]에 있다.
 * 사막 바닥의 돌이 저 혼자 미끄러진 까닭은 [[sailing-stones|움직이는 돌]]에서, 오늘의 고비에서 날아오는 먼지는 [[hwangsa|황사]]에서 볼 수 있다.
 `,
-  tail: ['모래에 묻힌 공룡이 있었다면, 눈을 맞으며 산 공룡도 있었을까요? 알래스카의 강 절벽에서 핀 머리보다 작은 이빨이 나왔습니다.', 'arctic-dinosaurs'],
+  tail: ['모래에 묻힌 공룡이 있었다면, 눈을 맞으며 산 공룡도 있었을까요? 알래스카의 강 절벽에서 핀 머리만 한 이빨이 나왔습니다.', 'arctic-dinosaurs'],
   src: [
     ['Loope · Mason · Dingus, Journal of Geology(1999): Lethal Sandslides from Eolian Dunes', 'https://eas2.unl.edu/~dloope/pdf/Lethal.pdf'],
     ['Dingus · Loope, Natural History(2000): Death in the Dunes', 'https://eas2.unl.edu/~dloope/pdf/NatHistory.pdf'],
