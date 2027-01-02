@@ -92,38 +92,10 @@ foehn:function(c){
     c.o('m',n(h)+'m');c.o('h',n(h)+'m');c.o('top',dg(top));c.o('end',dg(end));c.q('[data-o="top"]').setAttribute('y',Math.max(18,s-16));c.q('[data-o="h"]').setAttribute('y',Math.min(204,Math.max(150,y+34)));
     c.t.textContent='20도로 출발한 공기가 꼭대기에서 '+dg(top)+', 반대편 바닥에서는 '+dg(end)+'가 됩니다. '+dg(end-20)+'가 남습니다.'})},
 
-beaufort:function(c){
-  var J=JSON.parse(c.q('[data-j]').textContent),r=c.i('bf'),cv=c.q('canvas'),g=cv.getContext('2d'),W=cv.width,H=cv.height,bf=6,w=6,sm=[],fly=[],seed=[];for(var i=0;i<60;i++)seed.push(Math.random());
-  var col={},tone=function(){var s=getComputedStyle(c.f);col={ink:css('--ink'),i3:css('--ink-3'),land:s.getPropertyValue('--fland'),sea:s.getPropertyValue('--fsea'),card:css('--card'),warm:s.getPropertyValue('--warm'),cold:s.getPropertyValue('--cold')}};tone();
-  var L=function(p,cl,lw){g.beginPath();p.forEach(function(q,i){i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.strokeStyle=cl;g.lineWidth=lw;g.lineCap=g.lineJoin='round';g.stroke()};
-  var tree=function(x,y,a,l,n,t,k){var s=a+(w/12)*.16*(6-n)+Math.sin(t*(1.6+w*.35)+n*1.300+k*2.1)*(w/12)*.09*(6-n)*.6,x2=x+Math.sin(s)*l,y2=y-Math.cos(s)*l;L([[x,y],[x2,y2]],col.ink,n*2.500);
-    if(n<=2){var keep=w<8?1:w<10?.7:.35;if(seed[(k*7+n)%60]<keep){g.beginPath();g.ellipse(x2,y2,27,19,s,0,7);g.fillStyle=col.leaf;g.globalAlpha=.62;g.fill();g.globalAlpha=1}}
-    if(n>1){tree(x2,y2,a-.42,l*.76,n-1,t,k*2);tree(x2,y2,a+.38,l*.74,n-1,t,k*2+1)}};
-  var draw=function(t,dt){w+=(bf-w)*Math.min(1,dt*2.500);var sp=w*w*.06+w*.5;g.clearRect(0,0,W,H);col.leaf='#6f9a72';
-    // 바다
-    var sx=W*.4;g.save();g.beginPath();g.moveTo(0,H*.62);g.lineTo(sx,H*.62);g.quadraticCurveTo(sx+30,H*.86,sx-20,H);g.lineTo(0,H);g.clip();g.fillStyle=col.sea;g.fillRect(0,H*.4,sx+60,H);
-    for(var k=0;k<5;k++){var y0=H*(.665+k*.075),am=1+Math.pow(w,1.300)*(.3+k*.1),wl=26+w*2.600+k*5;g.beginPath();for(var x=-20;x<=sx+60;x+=8){var p=(x-t*(30+w*16)*(1-k*.05))/wl,y=y0-am*(Math.pow(Math.sin(p)*.5+.5,1.600)*2-1);x>-20?g.lineTo(x,y):g.moveTo(x,y)}g.strokeStyle=col.cold;g.globalAlpha=.35+k*.09;g.lineWidth=3;g.stroke();
-      if(w>=3){g.globalAlpha=clamp((w-2.500)/7,0,1);for(x=0;x<sx+60;x+=4){p=(x-t*(30+w*16)*(1-k*.05))/wl;var q=Math.sin(p);if(q>.93&&seed[Math.floor(p/6.2832-.25+600)%60]<w/11){y=y0-am*(Math.pow(q*.5+.5,1.600)*2-1);g.fillStyle='#fff';g.beginPath();g.arc(x,y,1.500+w*.3,0,7);g.fill()}}}g.globalAlpha=1}g.restore();
-    // 땅
-    g.beginPath();g.moveTo(sx-20,H);g.quadraticCurveTo(sx+30,H*.86,sx,H*.62);g.bezierCurveTo(W*.52,H*.6,W*.7,H*.7,W,H*.66);g.lineTo(W,H);g.closePath();g.fillStyle=col.land;g.fill();
-    // 집과 연기
-    var hx=W*.49,hy=H*.7;g.fillStyle=col.card;g.strokeStyle=col.ink;g.lineWidth=4;g.beginPath();g.rect(hx,hy-78,128,78);g.fill();g.stroke();g.beginPath();g.moveTo(hx-16,hy-78);g.lineTo(hx+64,hy-134);g.lineTo(hx+144,hy-78);g.closePath();g.fillStyle=col.warm;g.fill();g.stroke();
-    var top=[hx+97,hy-150];g.fillStyle=col.card;g.beginPath();g.rect(hx+88,hy-148,20,40);g.fill();g.stroke();g.strokeRect(hx+22,hy-52,26,26);
-    if(dt&&Math.random()<dt*(18+w*5))sm.push({x:top[0],y:top[1],a:0,v:rnd(.8,1.2)});
-    sm=sm.filter(function(s){return s.a<3.400&&s.x<W+40});sm.forEach(function(s){s.a+=dt;s.x+=sp*34*dt*Math.min(1,s.a*1.6+.12);s.y-=(58-Math.min(50,w*7))*s.v*dt;s.x+=Math.sin(t*3+s.v*9)*w*.12;var R=8+s.a*12;g.globalAlpha=.2*(1-s.a/3.400);g.fillStyle=col.i3;g.beginPath();g.ellipse(s.x,s.y,R*(1+w*.28),R,0,0,7);g.fill()});g.globalAlpha=1;
-    // 깃발
-    var fx=W*.7,fy=H*.68;L([[fx,fy],[fx,fy-230]],col.ink,6);var up=clamp(w/4.500,.04,1),pts=[[],[]];for(var i=0;i<=12;i++){var u=i/12,an=(1-up)*1.450,wv=Math.sin(u*6-t*(3+w*1.500))*u*(5+w*1.1)*Math.min(1,w/2);[0,1].forEach(function(e){var bx=fx+Math.cos(an)*u*108,by=fy-226+e*62*(1-.25*(1-up)*u)+Math.sin(an)*u*108+wv;pts[e].push([bx,by])})}
-    g.beginPath();pts[0].concat(pts[1].reverse()).forEach(function(q,i){i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.closePath();g.fillStyle=col.cold;g.fill();
-    // 나무: 10부터는 뿌리째 기운다
-    g.save();var tx=W*.87,ty=H*.68;g.translate(tx,ty);g.rotate(clamp((w-9.200)/2.800,0,1)*.95);tree(0,0,0,88,6,t,1);if(w>9.500){L([[0,0],[-34,16]],col.ink,8);L([[0,0],[-18,34]],col.ink,6)}g.restore();
-    // 날리는 것: 4 먼지와 종이, 8 잔가지, 9 기와
-    if(dt&&w>=3.500&&Math.random()<dt*(w-2)*2)fly.push(w>=8.500&&Math.random()<.4?{x:hx+rnd(0,130),y:hy-110,k:2}:w>=7.500&&Math.random()<.5?{x:tx-20,y:ty-rnd(160,330),k:1}:{x:rnd(sx,W*.8),y:H*.68,k:0});
-    fly=fly.filter(function(o){return o.x<W+30&&o.y<H*.74});fly.forEach(function(o){o.r=(o.r||0)+dt*(4+w*.6);o.x+=sp*62*dt;o.y+=w<3?90*dt:Math.sin(o.r)*2.400+(o.k?1.100:-.5);g.save();g.translate(o.x,o.y);g.rotate(o.r);g.globalAlpha=.85;if(o.k===1)L([[-13,0],[13,0],[5,-8]],col.ink,3);else{g.fillStyle=o.k?col.warm:col.card;g.strokeStyle=col.i3;g.lineWidth=2;g.beginPath();o.k?g.rect(-10,-6,20,12):g.rect(-7,-5,14,10);g.fill();g.stroke()}g.restore()});g.globalAlpha=1;
-    // 바람 줄기
-    if(w>=1){g.strokeStyle=col.i3;g.lineWidth=2.500;for(i=0;i<Math.round(w*1.400);i++){var X=((seed[i]*W*1.400+t*sp*90*(.7+seed[i+20]*.6))%(W*1.400))-W*.2,Y=H*(.06+seed[i+40]*.5),l=30+w*13;g.globalAlpha=.32;g.beginPath();g.moveTo(X,Y);g.quadraticCurveTo(X+l*.5,Y-7,X+l,Y);g.stroke()}g.globalAlpha=1}};
-  var lp=loop(cv,draw),one=function(){w=bf;sm=[];for(var i=0;i<60;i++)draw(4+i*.05,.05)};
-  r.addEventListener('input',function(){bf=+r.value;var d=J[bf];c.o('bf',String(bf));r.setAttribute('aria-valuetext',bf+' '+d[1]);c.t.textContent='';c.t.appendChild(U.el('b','',d[1]));c.t.appendChild(document.createTextNode(' 초속 '+d[2].replace(' 이상','')+'m'+(/이상/.test(d[2])?' 이상':'')+'. '+d[3]));if(!lp.running)one()});
-  one();lp.on(true);new MutationObserver(function(){tone();lp.on(true);if(!lp.running)one()}).observe(R,{attributes:true,attributeFilter:['data-theme','data-paper']})}
+beaufort:function(c){ // 장면 영상과 바람 줄기는 figv.js 의 WWB 가 맡는다
+  var J=JSON.parse(c.q('[data-j]').textContent),r=c.i('bf'),set=window.WWB(c.q('.bfv'));
+  r.addEventListener('input',function(){var bf=+r.value,d=J[bf];set(bf);c.o('bf',String(bf));r.setAttribute('aria-valuetext',bf+' '+d[1]);c.t.textContent='';c.t.appendChild(U.el('b','',d[1]));c.t.appendChild(document.createTextNode(' 초속 '+d[2].replace(' 이상','')+'m'+(/이상/.test(d[2])?' 이상':'')+'. '+d[3]))});
+  set(6)}
 };
 $$('[data-lab]').forEach(function(f){var k=f.dataset.lab,q=function(s){return $(s,f)};
   if(LAB[k])LAB[k]({f:f,q:q,t:q('[data-t]'),i:function(n){return q('[data-i="'+n+'"]')},o:function(n,v){q('[data-o="'+n+'"]').textContent=v},a:function(n,fn){q('[data-a="'+n+'"]').addEventListener('click',fn)}})});
@@ -165,11 +137,13 @@ var sk=$('#sky');if(sk){(function(){
 })()}
 
 /* 표지 그림 위의 점: 그림이 잘리는 만큼 자리를 다시 셈하고, 글과 겹치면 감춘다 */
-var hero=$('.hero'),hs=$$('.hs');if(hero&&hs.length){(function(){var pic=$('img',hero),IW=1760,IH=762;
-  var place=function(){var b=hero.getBoundingClientRect(),s=Math.max(b.width/IW,b.height/IH),op=getComputedStyle(pic).objectPosition.split(' ').map(parseFloat),ox=(b.width-IW*s)*op[0]/100,oy=(b.height-IH*s)*op[1]/100;
-    var no=$$('.hero h1,.hero .wrap>p,.hero .sbox,.vbtn').map(function(e){return e.getBoundingClientRect()});
+$$('.hero').forEach(function(hero){var hs=$$('.hs',hero),pic=$('img',hero),IW=1760,IH=762;if(!hs.length)return;
+  var place=function(){var b=hero.getBoundingClientRect();if(!b.width)return;var s=Math.max(b.width/IW,b.height/IH),op=getComputedStyle(pic).objectPosition.split(' ').map(parseFloat),ox=(b.width-IW*s)*op[0]/100,oy=(b.height-IH*s)*op[1]/100;
+    var no=$$('.vbtn',hero).map(function(e){return e.getBoundingClientRect()});
     hs.forEach(function(a){var x=ox+a.dataset.x*IW*s,y=oy+a.dataset.y*IH*s;a.style.left=x+'px';a.style.top=y+'px';a.hidden=false;var r=a.getBoundingClientRect(),out=r.left<b.left+8||r.right>b.right-8||r.top<b.top+8||r.bottom>b.bottom-8;a.hidden=out||no.some(function(q){return r.left<q.right+10&&r.right>q.left-10&&r.top<q.bottom+10&&r.bottom>q.top-10});if(!a.hidden)no.push(r)})};
-  place();addEventListener('resize',place);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place)})()}
+  place();addEventListener('resize',place);hero.addEventListener('ww-show',place);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place)});
+/* 한 폭 그림 셋 가운데 하나를 고른다. JS 가 없으면 셋이 차례로 보인다 */
+$$('.pano .view button').forEach(function(b,i,l){b.addEventListener('click',function(){l.forEach(function(x){x.setAttribute('aria-pressed',x===b)});$$('.pano .hsc').forEach(function(h){var on=h.dataset.k===b.value;h.classList.toggle('on',on);if(on)$('.hero',h).dispatchEvent(new Event('ww-show'))})})});
 
 /* 문서 머리 그림을 천천히 움직이는 영상으로. 데이터 아끼기나 움직임 줄이기면 그림 그대로 */
 var vp=$('.ah .pic[data-v]');if(vp&&!(navigator.connection&&navigator.connection.saveData)&&R.dataset.paper!=='ink'){(function(){
