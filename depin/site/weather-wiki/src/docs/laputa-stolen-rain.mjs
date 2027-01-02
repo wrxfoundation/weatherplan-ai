@@ -45,7 +45,7 @@ export default {
 || 섬의 물웅덩이는 낮에 햇빛으로 말라 넘치지 않음[^1] || 물이 증발하는 것은 맞음 ||
 || 섬이 비를 막으면 아래는 가뭄 || 우산처럼 바로 아래는 막히지만, 바람이 세면 비가 비스듬히 들이침 ||
 
-구름의 높이는 크게 틀렸다. 그래도 구름 **위에서는 비를 맞지 않는다**는 생각은 사람이 아직 하늘을 날아 본 적이 없던 때의 것이다. 첫 열기구가 사람을 태운 것은 쉰 해도 더 지난 1783년이다.
+구름의 높이는 크게 틀렸다. 그래도 구름 **위에서는 비를 맞지 않는다**는 생각은 사람이 아직 하늘을 날아 본 적이 없던 때의 것이다. 첫 열기구가 사람을 태운 것은 쉰 해도 더 지난 1783년이다[^5].
 
 == 비를 끊는 벌은 정말 통할까
 비가 끊기면 밭은 몇 주 만에 마른다. 그러나 도시의 물은 강과 우물에서 온다. 위쪽 땅에 비가 오면 강은 계속 흐른다. 그러니 왕의 벌은 도시보다 **그 둘레의 밭**을 먼저 쓰러뜨렸을 것이다.
@@ -66,6 +66,7 @@ export default {
     ['린다 홀 도서관: 조너선 스위프트(2026)', 'https://www.lindahall.org/about/news/scientist-of-the-day/jonathan-swift/'],
     ['미국 해양대기청: 구름의 네 갈래', 'https://www.noaa.gov/jetstream/clouds/four-core-types-of-clouds'],
     ['과학소설 백과: 날씨 조작', 'https://sf-encyclopedia.com/entry/weather_control'],
+    ['린다 홀 도서관: 장프랑수아 필라트르 드 로지에', 'https://www.lindahall.org/about/news/scientist-of-the-day/jean-francois-pilatre-de-rozier/'],
   ],
   checked: '2027-01-02',
 };
