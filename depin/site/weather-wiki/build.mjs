@@ -12,7 +12,7 @@ const HERE=path.dirname(fileURLToPath(import.meta.url)),S=path.join(HERE,'src'),
 // 라이브 날씨(src/live.mjs)는 파일이 있을 때만 첫 화면과 쪽에 잇는다
 const LIVE=fs.existsSync(path.join(S,'live.mjs'))?await import('./src/live.mjs'):null,EXT=fs.existsSync(path.join(S,'extremes.mjs'))?await import('./src/extremes.mjs'):null,ELV=fs.existsSync(path.join(S,'elevator.mjs'))?await import('./src/elevator.mjs'):null;
 // 라이브 날씨 · 특출난 기록 · 세계와 한국의 기록은 「기록」 한 쪽(records)에 함께 산다. L('live') 와 L('extremes') 는 그 안의 자리로 이어진다
-const SPACE=fs.existsSync(path.join(S,'orbit.mjs'))?await import('./src/orbit.mjs'):null,WHERE=fs.existsSync(path.join(S,'where.mjs'))?await import('./src/where.mjs'):null; // 우주에서 본 그날
+const SPACE=fs.existsSync(path.join(S,'orbit.mjs'))?await import('./src/orbit.mjs'):null,WHERE=fs.existsSync(path.join(S,'where.mjs'))?await import('./src/where.mjs'):null,TRIAL=fs.existsSync(path.join(S,'trial.mjs'))?await import('./src/trial.mjs'):null,OWD=fs.existsSync(path.join(S,'worlds.mjs'))?await import('./src/worlds.mjs'):null,THAT=fs.existsSync(path.join(S,'thatday.mjs'))?await import('./src/thatday.mjs'):null; // 우주에서 본 그날
 const CHAP={...(LIVE&&{live:'#now'}),...(EXT&&{extremes:'#best'})};
 export const CONFIG={site:'https://weatherwiki.vercel.app',contact:''}; // contact: 정정 요청 받을 주소. 비우면 화면에 나오지 않는다
 const {site,contact}=CONFIG,L=s=>(CHAP[s]?'records':s)+(HTML?'.html':'')+(CHAP[s]||''),HOME=HTML?'index.html':'./';
@@ -35,7 +35,9 @@ const back=Object.fromEntries(ALL.map(d=>[d.slug,ALL.filter(x=>x!==d&&(R[x.slug]
 if(!DRAFT)for(const d of ALL)if(!back[d.slug].length)console.warn('살필 것: 이 문서를 가리키는 문서가 없음',d.slug);
 const near=d=>{const sc=x=>(R[d.slug].links.has(x.slug)?3:0)+(R[x.slug].links.has(d.slug)?2:0)+x.tags.filter(t=>d.tags.includes(t)).length*2+x.genre.filter(g=>d.genre.includes(g)).length+(x.cat===d.cat?1:0)+(x.region===d.region?1:0);return ALL.filter(x=>x!==d&&x.slug!==d.tail[1]).map(x=>[sc(x),x]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1])};
 // ── 날짜
-const days=ALL.flatMap(d=>d.days.map(([md,y,t])=>{const[m,dd]=md.split('-').map(Number);return{m,d:dd,y,t,s:d.slug}})).sort((a,b)=>a.m-b.m||a.d-b.d||(a.y||0)-(b.y||0));
+// 「오늘, 그날의 날씨」가 있으면 날짜를 확인한 사건만(thatday.mjs 의 events) 달력과 첫 화면에도 똑같이 쓴다
+const yk=(y,none='')=>!y?none:y<0?'기원전 '+-y:y;
+const days=THAT?THAT.events(docs).out.map(e=>({m:+e.md.slice(0,2),d:+e.md.slice(3),y:e.y,t:e.t,s:e.s,o:e.soft})):ALL.flatMap(d=>d.days.map(([md,y,t])=>{const[m,dd]=md.split('-').map(Number);return{m,d:dd,y,t,s:d.slug}})).sort((a,b)=>a.m-b.m||a.d-b.d||(a.y||0)-(b.y||0));
 // ── 조각
 const sv=(p,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const I={bm:sv('<path d="M6.5 4h11v16l-5.5-4-5.5 4z"/>','bm'),
@@ -52,6 +54,7 @@ const chars=d=>(d.lead+R[d.slug].plain).replace(/\s/g,'').length,mins=d=>Math.ma
 const card=(d,i)=>`<article class="it" data-s="${d.slug}"><span class="pic">${pic(d,'(max-width:640px) 50vw, 380px')}</span><div class="k"><span>${kindH(d)}</span> <span>${mins(d)}분 읽기</span></div><h3><a href="${L(d.slug)}">${esc(d.title)}</a></h3><p>${esc(d.hook)}</p><button class="sv" type="button" data-save="${d.slug}" aria-pressed="false" aria-label="${esc(d.title)} 저장">${I.bm}</button></article>`;
 // 서비스 이름: 이름 자리(로고 · 탭 제목 · 공유 · 아래쪽)에는 한글과 영문을 함께, 글 문장 속에서는 「날씨위키」만 쓴다
 const NAME='날씨위키 Weather WIKI';
+const DO=['trial','other-worlds','that-day','sky-elevator','space-day','where','lab','birthday-typhoon']; // 메뉴에서 「체험」에 드는 쪽
 const SIMU=m=>(HTML?'sim/index.html':'sim')+(m?'?m='+m:'');
 function page({title,desc,url,og,body,here,ld,home,md,cls='',js='',no}){
 title=title.replace(/(^| \| )날씨위키$/,'$1'+NAME);if(title.indexOf(NAME)<0)title+=' | '+NAME;
@@ -74,7 +77,7 @@ ${ld?`<script type="application/ld+json">${json(ld)}</script>\n`:''}</head>
 <body class="${cls}" data-here="${here||''}">
 <a class="skip" href="#main">본문으로 가기</a>
 <header class="top"><div class="wrap"><a class="logo" href="${HOME}">날씨위키<span lang="en">Weather WIKI</span></a>
-<nav aria-label="주 메뉴"><a href="${L('topics')}"${here==='topics'?' aria-current="page"':''}>${ico('grid')}갈래</a><a class="w" href="${HOME}#map">${ico('pin')}지도</a><a href="${L('records')}"${here==='records'?' aria-current="page"':''}>${ico('medal')}기록</a><a href="${L('calendar')}"${here==='calendar'?' aria-current="page"':''}>${ico('cal')}달력</a><a href="${L('game')}"${here==='game'?' aria-current="page"':''}>${ico('bars')}예측</a><a href="${SIMU()}">${ico('quake')}체험</a><a href="${L('memory')}"${here==='memory'?' aria-current="page"':''}>${ico('talk')}기억</a><a class="nm" href="${L('docs')}"${here==='docs'?' aria-current="page"':''}>${ico('doc')}문서</a><a href="${L('my')}"${here==='my'?' aria-current="page"':''}>${ico('me')}나</a></nav>
+<nav aria-label="주 메뉴"><a href="${L('topics')}"${here==='topics'?' aria-current="page"':''}>${ico('grid')}갈래</a><a class="w" href="${HOME}#map">${ico('pin')}지도</a><a href="${L('records')}"${here==='records'?' aria-current="page"':''}>${ico('medal')}기록</a><a href="${L('calendar')}"${here==='calendar'?' aria-current="page"':''}>${ico('cal')}달력</a><a href="${L('game')}"${here==='game'?' aria-current="page"':''}>${ico('bars')}예측</a><a href="${HOME}#do"${DO.includes(here)?' aria-current="page"':''}>${ico('quake')}체험</a><a href="${L('memory')}"${here==='memory'?' aria-current="page"':''}>${ico('talk')}기억</a><a class="nm" href="${L('docs')}"${here==='docs'?' aria-current="page"':''}>${ico('doc')}문서</a><a href="${L('my')}"${here==='my'?' aria-current="page"':''}>${ico('me')}나</a></nav>
 <a class="ib rd" href="${L('docs')}" data-random title="랜덤 읽기">${I.dice}<span>랜덤 읽기</span></a><a class="ib" href="${L('docs')}" data-find aria-label="문서 찾기">${I.q}</a>${gear}</div></header>
 ${panel(cls==='dp'?here:'',I,L('my'))}
 <main id="main">${body}</main>
@@ -182,9 +185,17 @@ for(const[k]of HEROES)for(const f of[`img/home-${k}-1600.webp`,`img/home-${k}-80
 const heroes=`<noscript>${heroOf(...HEROES[0])}</noscript><script>(function(H,s,q,l,h){try{s=JSON.parse(localStorage.getItem('ww-hero')||'[]')}catch(e){}if(!Array.isArray(s))s=[];l=H.filter(function(x){return s.indexOf(x[0])<0});if(!l.length){q=s[s.length-1];s=[];l=H.filter(function(x){return x[0]!==q})}q=(location.search.match(/[?&]sky=(\\w+)/)||[])[1];h=H.filter(function(x){return x[0]===q})[0]||l[Math.floor(Math.random()*l.length)];if(s.indexOf(h[0])<0)s.push(h[0]);try{localStorage.setItem('ww-hero',JSON.stringify(s))}catch(e){}document.currentScript.insertAdjacentHTML('afterend',${json(heroOf('@k','@a','@p'))}.replace(/@k/g,h[0]).replace('@a',h[1]).replace(/@p/g,h[2]))})(${json(HEROES)},[])</script>`;
 const COPYS=COPY.filter(c=>c[3].every(has)),copy=`<h1><span>${COPYS[0][0]}</span> <span>${COPYS[0][1]}</span></h1><p><span>${COPYS[0][2]}</span> 이야기로 읽고 출처로 확인하는 세계 날씨 백과사전입니다.</p><script>(function(C,s,l,i,e){try{s=JSON.parse(localStorage.getItem('ww-copy')||'[]')}catch(x){}if(!Array.isArray(s))s=[];l=C.map(function(_,n){return n}).filter(function(n){return s.indexOf(n)<0});if(!l.length){i=s[s.length-1];s=[];l=C.map(function(_,n){return n}).filter(function(n){return n!==i})}i=l[Math.floor(Math.random()*l.length)];s.push(i);try{localStorage.setItem('ww-copy',JSON.stringify(s))}catch(x){}e=document.currentScript.parentNode.querySelectorAll('h1 span,p span');for(l=0;l<3;l++)e[l].textContent=C[i][l]})(${json(COPYS.map(c=>c.slice(0,3)))})</script>`;
 // ── 첫 화면
-const simBand=`<section class="blk simb"><div class="wrap"><div class="head"><h2 class="hi">${ico('quake')}재난 체험</h2><p>방조벽과 숲을 놓고 태풍을 일으켜, 무엇이 도시를 지키는지 봅니다. 재난은 열여섯 가지입니다.</p><p class="sk">${[['typhoon','태풍'],['tornado','토네이도'],['flood','홍수'],['tsunami','쓰나미'],['cold','한파'],['heat','폭염'],['lightning','번개'],['fog','짙은 안개']].map(([k,t])=>`<a href="${SIMU(k)}">${t}</a>`).join('')}</p></div><div class="simw lv"><a href="${SIMU('typhoon')}"><span class="svp"><img src="img/sim-1600.webp" srcset="img/sim-800.webp 800w, img/sim-1600.webp 1600w" sizes="(max-width:1240px) 100vw, 1200px" width="1600" height="720" alt="바다 쪽에서 바라본 해안 도시. 모래밭 뒤로 아파트와 붉은 지붕의 집, 주황색 기중기가 선 항구, 등대가 있는 방파제와 유람선이 보인다" loading="lazy" decoding="async"><video data-l="video/sim.mp4" data-s="video/sim-s.mp4" muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video></span><span class="cap"><b>도시로 들어가기</b><span>3D로 만든 도시라 처음 여는 데 시간이 조금 걸립니다.</span></span></a>${PAUSE}</div></div></section>`;
+const simBand=`<section class="blk simb" id="do"><div class="wrap"><div class="head"><h2 class="hi">${ico('quake')}재난 체험</h2><p>방조벽과 숲을 놓고 태풍을 일으켜, 무엇이 도시를 지키는지 봅니다. 재난은 열여섯 가지입니다.</p><p class="sk">${[['typhoon','태풍'],['tornado','토네이도'],['flood','홍수'],['tsunami','쓰나미'],['cold','한파'],['heat','폭염'],['lightning','번개'],['fog','짙은 안개']].map(([k,t])=>`<a href="${SIMU(k)}">${t}</a>`).join('')}</p></div><div class="simw lv"><a href="${SIMU('typhoon')}"><span class="svp"><img src="img/sim-1600.webp" srcset="img/sim-800.webp 800w, img/sim-1600.webp 1600w" sizes="(max-width:1240px) 100vw, 1200px" width="1600" height="720" alt="바다 쪽에서 바라본 해안 도시. 모래밭 뒤로 아파트와 붉은 지붕의 집, 주황색 기중기가 선 항구, 등대가 있는 방파제와 유람선이 보인다" loading="lazy" decoding="async"><video data-l="video/sim.mp4" data-s="video/sim-s.mp4" muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video></span><span class="cap"><b>도시로 들어가기</b><span>3D로 만든 도시라 처음 여는 데 시간이 조금 걸립니다.</span></span></a>${PAUSE}</div></div></section>`;
 // ── 글이 아니라 해 보는 쪽: 쪽을 만드는 파일이 있을 때만 나온다. [파일, 주소, 아이콘, 이름, 한 줄, 그림]
-const PLAYS=[['where','where','pin','여기가 어디게','날씨 단서만 보고 어느 도시인지 맞힙니다. 하루에 한 문제입니다.','where'],['orbit','space-day','cal','우주에서 본 그날','날짜를 고르면 그날 위성이 찍은 지구와 한반도의 사진이 나옵니다.','orbit'],['elevator','sky-elevator','pin','하늘 엘리베이터','땅에서 기상위성까지, 화면을 밀어 올리면 높이마다 날씨가 바뀝니다.','el-anvil'],['lab','lab','drop','날씨 실험실','천둥을 세어 거리를 재고, 온도를 바꿔 눈송이를 기릅니다.','snowflake'],['tybirth','birthday-typhoon','twist','내 생일의 태풍','생일과 같은 날 바다를 건너던 태풍의 길을 찾아봅니다.','orbital-typhoon']].filter(x=>fs.existsSync(path.join(S,x[0]+'.mjs'))&&fs.existsSync(path.join(S,'img',x[5]+'-1600.webp')));
+const PLAYS=[
+ ['where','where','pin','여기가 어디게','날씨 단서만 보고 어느 도시인지 맞힙니다. 하루에 한 문제입니다.','where'],
+ ['trial','trial','gavel','날씨 속설 재판','번개는 같은 곳에 두 번 치지 않을까요. 증거를 저울에 올리고 판결합니다.','trial'],
+ ['worlds','other-worlds','planet','지구 밖 일기예보','금성과 화성, 타이탄에 내려 우산을 펴고 연을 날려 봅니다.','ow-titan'],
+ ['thatday','that-day','leaf','오늘, 그날의 날씨','일력을 한 장씩 넘기며 같은 날짜에 하늘에서 벌어진 일을 만납니다.','seoul-observatory-1907'],
+ ['elevator','sky-elevator','lift','하늘 엘리베이터','땅에서 기상위성까지, 화면을 밀어 올리면 높이마다 날씨가 바뀝니다.','el-anvil'],
+ ['orbit','space-day','globe','우주에서 본 그날','날짜를 고르면 그날 위성이 찍은 지구와 한반도의 사진이 나옵니다.','orbit'],
+ ['lab','lab','drop','날씨 실험실','천둥을 세어 거리를 재고, 온도를 바꿔 눈송이를 기릅니다.','snowflake'],
+ ['tybirth','birthday-typhoon','twist','내 생일의 태풍','생일과 같은 날 바다를 건너던 태풍의 길을 찾아봅니다.','orbital-typhoon']].filter(x=>fs.existsSync(path.join(S,x[0]+'.mjs'))&&fs.existsSync(path.join(S,'img',x[5]+'-1600.webp')));
 const plays=PLAYS.length?`<section class="blk plays"><div class="wrap"><div class="head"><h2>직접 해 보는 날씨</h2></div><ul class="plg">${PLAYS.map(([,u,i,t,n,g])=>`<li><a href="${L(u)}"><img src="img/${g}-1600.webp" srcset="img/${g}-800.webp 800w, img/${g}-1600.webp 1600w" sizes="(max-width:760px) 40vw, 390px" width="1600" height="900" alt="" loading="lazy" decoding="async"><b>${ico(i)}${t}</b><span>${n}</span></a></li>`).join('')}</ul></div></section>`:'';
 const unit=v=>esc(v).replace(/^약 /,'<small>약</small> ').replace(/(mm|km|hPa)$/,'<small>$1</small>');
 const pages={},T0=docs.get('dongji-patjuk')||ALL[0],rec=l=>l.filter(r=>has(r.slug)).map(r=>`<tr><th scope="row"><span class="ri">${ico(r.i)}${esc(r.what)}</span></th><td class="v">${unit(r.v)}</td><td class="wh"><a href="${L(r.slug)}">${esc(r.where)}</a></td><td class="pv">${esc(r.note)}</td></tr>`).join('');
@@ -201,7 +212,7 @@ ${plays}
 <section class="blk gal" id="stories"><div class="wrap"><div class="head"><h2>처음 오셨다면 이 이야기부터</h2></div>
 <div class="grid one">${STARTERS.filter(has).map(s=>card(docs.get(s))).join('')}${has(SPARE)?card(docs.get(SPARE)).replace('<article class="it"','<article class="it spare" hidden'):''}</div><p class="all0"><a class="btn line" href="${L('docs')}">${ico('grid')}문서 ${ALL.length}개 모두 보기</a></p></div></section>
 ${HOMERECS?`<section class="recs" id="records"><div class="wrap sch"><h2>날씨가 남긴 숫자들</h2><p>내려가면서 하나씩 재어 봅니다. 숫자마다 출처를 적은 문서로 이어집니다. <a href="${L('records')}">기록을 표로 보기</a></p></div>${show('v')}</section>`:''}
-<section class="blk" id="today"><div class="wrap today" data-s="${T0.slug}"><a class="pic" href="${L(T0.slug)}" tabindex="-1" aria-hidden="true">${pic(T0,'(max-width:820px) 100vw, 620px')}</a><div class="tt"><p class="when">12월 22일</p><h2><a href="${L(T0.slug)}">${esc(T0.title)}</a></h2><p class="lead">${esc(T0.hook)}</p><p class="ev0"></p><div class="mon"><h3 class="hi">${ico('cal')}이달의 날씨</h3><ul>${days.filter(d=>d.m===12).map(d=>`<li><a href="${L(d.s)}"><b>${d.m}.${d.d}</b><span>${esc(d.t)}</span><small>${d.y||''}</small></a></li>`).join('')}</ul><p><a href="${L('calendar')}">열두 달 모두 보기</a></p></div></div></div></section>
+<section class="blk" id="today"><div class="wrap today" data-s="${T0.slug}"><a class="pic" href="${L(T0.slug)}" tabindex="-1" aria-hidden="true">${pic(T0,'(max-width:820px) 100vw, 620px')}</a><div class="tt"><p class="when">12월 22일</p><h2><a href="${L(T0.slug)}">${esc(T0.title)}</a></h2><p class="lead">${esc(T0.hook)}</p><p class="ev0"></p><div class="mon"><h3 class="hi">${ico('cal')}이달의 날씨</h3><ul>${days.filter(d=>d.m===12).map(d=>`<li><a href="${L(d.s)}"><b>${d.m}.${d.d}</b><span>${esc(d.t)}</span><small>${yk(d.y)}</small></a></li>`).join('')}</ul><p>${THAT?`<a href="${L('that-day')}">오늘의 일력 펴 보기</a> · `:''}<a href="${L('calendar')}">열두 달 모두 보기</a></p></div></div></div></section>
 ${pick}
 ${shelf}
 ${pano}
@@ -253,10 +264,10 @@ pages.docs=page({here:'docs',url:'docs',title:'모든 문서 | 날씨위키',og:
 <p class="none" hidden></p></div></section>`});
 // ── 달력
 pages.calendar=page({here:'calendar',url:'calendar',title:'날씨 달력 | 날씨위키',og:'hero-og.jpg',desc:'열두 달, 그날에 있었던 세계의 날씨를 날짜로 찾습니다.',
- body:`<section class="cband"><img src="img/hero.webp" alt="왼쪽 봄 새벽부터 여름 소나기구름, 가을 하늘, 눈 내리는 겨울 바다까지 한 해가 한 폭에 이어진 그림" width="1760" height="742" fetchpriority="high"><div class="wrap"><h1>날씨 달력</h1><p>오늘과 같은 날짜에 하늘에서 일어난 일을 찾아보세요.</p><a class="btn line" id="tonow" href="#now" hidden></a></div></section>
+ body:`<section class="cband"><img src="img/hero.webp" alt="왼쪽 봄 새벽부터 여름 소나기구름, 가을 하늘, 눈 내리는 겨울 바다까지 한 해가 한 폭에 이어진 그림" width="1760" height="742" fetchpriority="high"><div class="wrap"><h1>날씨 달력</h1><p>오늘과 같은 날짜에 하늘에서 일어난 일을 찾아보세요.</p><a class="btn line" id="tonow" href="#now" hidden></a>${THAT?` <a class="btn line" href="${L('that-day')}">하루씩 넘겨 보기</a>`:''}</div></section>
 <nav class="mnav" aria-label="달"><div class="wrap">${Array.from({length:12},(_,i)=>`<a href="#m${i+1}">${i+1}월</a>`).join('')}</div></nav>
 <section class="wrap ctg" id="topics"><div class="head"><h2>주제로 찾기</h2><p>태그를 누르면 그 이야기가 있는 날만 남습니다.</p></div>${tagMap}<p class="tagon" aria-live="polite" hidden></p></section>
-<div class="wrap cal">${Array.from({length:12},(_,i)=>{const l=days.filter(d=>d.m===i+1);return`<section id="m${i+1}" data-m="${i+1}"><h2>${i+1}월</h2>${l.length?`<ul>${l.map(d=>`<li data-md="${d.m}-${d.d}" data-s="${d.s}"><a href="${L(d.s)}"><b>${d.d}일</b><span>${esc(d.t)}</span><small>${d.y||'해마다'}</small></a></li>`).join('')}</ul>`:'<p class="none">아직 문서가 없습니다.</p>'}</section>`}).join('')}</div>`});
+<div class="wrap cal">${Array.from({length:12},(_,i)=>{const l=days.filter(d=>d.m===i+1);return`<section id="m${i+1}" data-m="${i+1}"><h2>${i+1}월</h2>${l.length?`<ul>${l.map(d=>`<li data-md="${d.m}-${d.d}" data-s="${d.s}"><a href="${L(d.s)}"><b>${d.d}일</b><span>${esc(d.t)}</span><small>${yk(d.y,'해마다')}</small></a></li>`).join('')}</ul>`:'<p class="none">아직 문서가 없습니다.</p>'}</section>`}).join('')}</div>`});
 // ── 문서
 const tocOf=t=>{let o='',open=0;for(const[lv,no,h]of t){if(lv===1){if(open)o+=open===2?'</ol></li>':'</li>';o+=`<li><a href="#s${no}"><i>${no}.</i>${esc(h)}</a>`;open=1}else{if(open===1){o+='<ol>';open=2}o+=`<li><a href="#s${no}"><i>${no}.</i>${esc(h)}</a></li>`}}return`<ol>${o}${open===2?'</ol></li>':open?'</li>':''}</ol>`};
 for(const d of ALL){const r=R[d.slug],nx=docs.get(d.tail[1])||ALL.find(x=>x!==d),bk=back[d.slug],toc=[...r.toc,[1,'각주','각주']];
@@ -331,6 +342,9 @@ pages.memory=page({here:'memory',url:'memory',no:1,title:'날씨의 기억 | 날
 if(ELV)pages['sky-elevator']=page(ELV.skyElevator({L,ico,esc,docs}));
 const GAME=game({L,ico,esc,docs});pages.game=page(GAME);
 const WG=WHERE?WHERE.where({L,esc,docs,LAND:land}):null;if(WG)pages.where=page(WG);
+const TRL=TRIAL?TRIAL.trial({L,esc,docs}):null;if(TRL)pages.trial=page(TRL);
+if(OWD)pages['other-worlds']=page(OWD.otherWorlds({L,ico,esc,docs}));
+if(THAT)pages['that-day']=page(THAT.thatPage({L,ico,esc,docs}));
 if(SPACE)pages['space-day']=page(SPACE.spacePage({L,ico,esc,docs}));
 pages.about=page({url:'about',here:'about',title:'만드는 방법 | 날씨위키',og:'world-og.jpg',desc:'날씨위키의 글과 그림을 만드는 방법, 출처를 다루는 원칙입니다.',
  body:`<div class="wrap"><div class="doc tx"><h1>만드는 방법</h1>
@@ -345,11 +359,14 @@ pages.about=page({url:'about',here:'about',title:'만드는 방법 | 날씨위�
 // ── 쓰기
 fs.rmSync(OUT,{recursive:true,force:true});fs.mkdirSync(path.join(OUT,'fonts'),{recursive:true});
 for(const[k,h]of Object.entries(pages))fs.writeFileSync(path.join(OUT,k+'.html'),h);
-const use=new Set([...GAME.imgs,...(ELV?ELV.IMGS:[]),...PLAYS.map(p=>p[5]),...(WG?WG.imgs:[]),...(EXT?["extremes-tall","extremes-man"]:[]),'bg','bg-d','sim','world',...PANO.map(p=>p[2]),'map-world','map-world-d','map-kr','map-kr-d','map-krw','map-krw-d','hero','my',...HEROES.map(h=>'home-'+h[0]),...(HOMESKY?SKIES.map(s=>'sky-'+s[0]):[]),...Object.values(CMP).map(c=>c.b),'cmp-catatumbo',...ALL.map(d=>d.img)]);
+const use=new Set([...GAME.imgs,...(ELV?ELV.IMGS:[]),...PLAYS.map(p=>p[5]),...(WG?WG.imgs:[]),...(TRL?TRL.imgs:[]),...(OWD?OWD.IMGS:[]),...(EXT?["extremes-tall","extremes-man"]:[]),'bg','bg-d','sim','world',...PANO.map(p=>p[2]),'map-world','map-world-d','map-kr','map-kr-d','map-krw','map-krw-d','hero','my',...HEROES.map(h=>'home-'+h[0]),...(HOMESKY?SKIES.map(s=>'sky-'+s[0]):[]),...Object.values(CMP).map(c=>c.b),'cmp-catatumbo',...ALL.map(d=>d.img)]);
 fs.cpSync(path.join(S,'video'),path.join(OUT,'video'),{recursive:true,filter:f=>!OLDV.has(path.basename(f,'.mp4'))});fs.mkdirSync(path.join(OUT,'img'));fs.cpSync(path.join(S,'birth'),path.join(OUT,'birth'),{recursive:true});
 for(const f of fs.readdirSync(path.join(S,'img')))if(use.has(f.replace(/(-(1600|800|og))?\.(webp|jpg)$/,'')))fs.copyFileSync(path.join(S,'img',f),path.join(OUT,'img',f));fs.copyFileSync(path.join(S,'img/bg-g.png'),path.join(OUT,'img/bg-g.png'));
 // 보기 설정(ease)과 휴대폰 읽기(read-m)는 따로 받지 않게 style.css 와 app.js 뒤에 이어 붙인다
 for(const[f,...g]of[['style.css','ease.css','read-m.css'],['app.js','ease.js']])fs.writeFileSync(path.join(OUT,f),[f,...g].map(x=>fs.readFileSync(path.join(S,x),'utf8')).join('\n'));
+if(TRL)for(const f of TRIAL.trialFiles)fs.copyFileSync(path.join(S,f),path.join(OUT,f));
+if(OWD)for(const f of['worlds.js','worlds.css'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));
+if(THAT){for(const f of THAT.thatFiles)fs.copyFileSync(path.join(S,f),path.join(OUT,f));fs.writeFileSync(path.join(OUT,'thatday-data.js'),THAT.thatData(docs))}
 if(WG)for(const f of['where.js','where.css'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));
 if(SPACE){for(const f of SPACE.spaceFiles)fs.copyFileSync(path.join(S,f),path.join(OUT,f));for(const f of SPACE.spaceDirs)fs.cpSync(path.join(S,f),path.join(OUT,f),{recursive:true})}
 if(LIVE)for(const f of['live.js','live.css'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));for(const f of['live-pic','live-loop'])if(fs.existsSync(path.join(S,f)))fs.cpSync(path.join(S,f),path.join(OUT,f),{recursive:true});
@@ -359,12 +376,12 @@ if(ELV)for(const f of['elevator.js','elevator.css'])fs.copyFileSync(path.join(S,
 fs.cpSync(path.join(S,'sim'),path.join(OUT,'sim'),{recursive:true});
 {const f=path.join(OUT,'sim/index.html');let h=fs.readFileSync(f,'utf8');const n=h.length;h=HTML?h.replace("docs:'../'","docs:'../',ext:'.html'").replace('class="logo" href="../"','class="logo" href="../index.html"'):h.replace('<base href="./">','<base href="/sim/">');if(h.length===n)fail('sim/index.html 의 이음 자리가 바뀌었다');fs.writeFileSync(f,h)}
 // 찾기와 미리보기에 쓰는 목록(data.js), 본문 찾기용 글(text.js, 찾기를 열 때만 받는다)
-fs.writeFileSync(path.join(OUT,'data.js'),'window.WW='+json({cats:CATS,regs:REGIONS,genres:GENRES,works:WORKS,items:ALL.map(d=>({s:d.slug,h:L(d.slug),t:d.title,k:d.hook,i:'img/'+d.img,a:d.alt,c:d.cat,r:d.region,e:d.genre,w:workOf(d),g:d.tags,n:d.names,p:d.place||'',y:eraOf(yearOf(d)),yy:yearOf(d)||0,m:mins(d)})),days:days.map(({m,d,y,t,s})=>[m,d,y||0,t,s])})+';\n');
+fs.writeFileSync(path.join(OUT,'data.js'),'window.WW='+json({cats:CATS,regs:REGIONS,genres:GENRES,works:WORKS,items:ALL.map(d=>({s:d.slug,h:L(d.slug),t:d.title,k:d.hook,i:'img/'+d.img,a:d.alt,c:d.cat,r:d.region,e:d.genre,w:workOf(d),g:d.tags,n:d.names,p:d.place||'',y:eraOf(yearOf(d)),yy:yearOf(d)||0,m:mins(d)})),days:days.map(({m,d,y,t,s,o})=>o?[m,d,y||0,t,s,1]:[m,d,y||0,t,s])})+';\n');
 // 하위 소재와 나라도 태그처럼 찾히게 붙인다(색인에서 「모든 문서」로 이어 주는 주소가 t= 를 쓴다)
 fs.appendFileSync(path.join(OUT,'data.js'),`WW.sub=${json(ALL.map(d=>[...new Set([subName(d),['kr','world','polar'].includes(d.region)?'':nationOf(d)])].filter(x=>x&&!d.tags.includes(x))))};WW.items.forEach(function(x,i){x.g=x.g.concat(WW.sub[i])});\n`);
 fs.writeFileSync(path.join(OUT,'text.js'),'window.WWT='+json(Object.fromEntries(ALL.map(d=>[d.slug,[d.lead,...d.facts.flat(),R[d.slug].plain].join('\n')])))+';\n');
 // 글꼴: 공식 배포본의 조각 파일을 고치지 않고, 화면에 나오는 글자가 든 조각만 골라 싣는다
-const text=Object.values(pages).join('')+fs.readFileSync(path.join(OUT,'app.js'),'utf8')+fs.readFileSync(path.join(S,'my.js'),'utf8')+fs.readFileSync(path.join(S,'play.js'),'utf8')+fs.readFileSync(path.join(S,'rec.js'),'utf8')+fs.readFileSync(path.join(S,'memory.js'),'utf8')+fs.readFileSync(path.join(S,'game.js'),'utf8')+(LIVE?fs.readFileSync(path.join(S,'live.js'),'utf8'):'')+(SPACE?fs.readFileSync(path.join(S,'orbit.js'),'utf8'):'')+fs.readFileSync(path.join(OUT,'data.js'),'utf8')+['index.html',...fs.readdirSync(path.join(S,'sim/js'),{recursive:true}).filter(f=>f.endsWith('.js')).map(f=>'js/'+f)].map(f=>fs.readFileSync(path.join(S,'sim',f),'utf8')).join(''),cps=[...new Set([...text].map(c=>c.codePointAt(0)))];
+const text=Object.values(pages).join('')+[TRL&&'trial.js',OWD&&'worlds.js',THAT&&'thatday.js'].filter(Boolean).map(f=>fs.readFileSync(path.join(S,f),'utf8')).join('')+(THAT?THAT.thatData(docs):'')+fs.readFileSync(path.join(OUT,'app.js'),'utf8')+fs.readFileSync(path.join(S,'my.js'),'utf8')+fs.readFileSync(path.join(S,'play.js'),'utf8')+fs.readFileSync(path.join(S,'rec.js'),'utf8')+fs.readFileSync(path.join(S,'memory.js'),'utf8')+fs.readFileSync(path.join(S,'game.js'),'utf8')+(LIVE?fs.readFileSync(path.join(S,'live.js'),'utf8'):'')+(SPACE?fs.readFileSync(path.join(S,'orbit.js'),'utf8'):'')+fs.readFileSync(path.join(OUT,'data.js'),'utf8')+['index.html',...fs.readdirSync(path.join(S,'sim/js'),{recursive:true}).filter(f=>f.endsWith('.js')).map(f=>'js/'+f)].map(f=>fs.readFileSync(path.join(S,'sim',f),'utf8')).join(''),cps=[...new Set([...text].map(c=>c.codePointAt(0)))];
 // 아티팩트 미리보기는 파일을 512개까지만 받는다. 그래서 미리보기 판에서만 하멜릿 조각 일흔 개를 CSS 하나(fonts-h.css)에 담아 뒤늦게 붙인다
 let css='',cssH='',nf=0;
 for(const f of['pretendard','hahmlet'])for(const b of fs.readFileSync(path.join(S,'fonts',f,'source.css'),'utf8').match(/@font-face\s*{[^}]*}/g)){
