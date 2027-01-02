@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>날씨 미니게임 - 날씨위키</title>
+<meta name="claude:search" content="날씨위키의 미니게임 코너. 바람과 비, 벼락, 추위가 그대로 조작과 규칙이 되는 짧은 아케이드 게임을 골라서 한다. 첫 게임은 지는 해를 쫓는 한 손가락 활공 게임 「해 지기 전에」.">
+<meta name="description" content="바람과 비, 벼락이 그대로 규칙이 되는 짧은 아케이드 게임.">
+<link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="hub.css">
+</head>
+<body>
+<header><a class="bk" href="../index.html">날씨위키</a><h1>날씨 미니게임</h1></header>
+<main id="games">
+  <a class="g" href="sunset/index.html" data-k="ww-arcade-sunset">
+    <picture><source media="(max-width:700px)" srcset="sunset/poster-t.webp"><img src="sunset/poster.webp" width="1600" height="1075" alt="노을 진 바다 위를 나는 흰 활공기. 금빛 꼬리를 끌며 수평선 위의 해를 따라간다."></picture>
+    <div><h2>해 지기 전에</h2><p>오르는 바람에서 들고, 내리는 바람에서 숙이기. 바람을 타고 지는 해를 쫓음.</p><span class="b">날아오르기</span><em></em></div>
+  </a>
+</main>
+<footer><p>한 판은 몇 분. 누르기 하나로 시작해서, 잘하려면 날씨를 읽어야 함.</p><p>기록은 이 브라우저에만 남음.</p></footer>
+<script>
+for(const g of document.querySelectorAll('.g[data-k]')){try{const d=JSON.parse(localStorage.getItem(g.dataset.k));if(d&&d.best)g.querySelector('em').textContent='가장 멀리 '+Math.floor(d.best).toLocaleString('ko-KR')+(g.dataset.u||'m')}catch{}}
+</script>
+</body>
+</html>

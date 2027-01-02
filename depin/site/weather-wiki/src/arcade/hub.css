@@ -1,0 +1,18 @@
+/* 미니게임 코너 첫 화면. 게임마다 그 게임에서 찍은 그림 한 장을 화면 가득 편다 */
+:root{--ink:#10263a;--paper:#f5f7f8;--sub:#4a5a69;--ol:0 0 1px rgba(9,26,56,.95),0 1px 3px rgba(9,26,56,.7),0 2px 18px rgba(9,26,56,.5);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#e8eef3;--paper:#111a23;--sub:#b3c0cb;color-scheme:dark}}
+:root[data-theme=dark]{--ink:#e8eef3;--paper:#111a23;--sub:#b3c0cb;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.7 'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+header{display:flex;align-items:baseline;gap:14px;padding:calc(18px + env(safe-area-inset-top,0px)) clamp(18px,4vw,44px) 14px}
+h1{font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.3}.bk{color:var(--sub);text-decoration:none;font-weight:500;padding:10px 0}.bk::after{content:'/';margin-left:14px;opacity:.5}
+main{display:grid;gap:10px}
+.g{position:relative;display:flex;align-items:flex-end;min-height:min(78svh,760px);overflow:hidden;color:#fff;text-decoration:none;isolation:isolate}
+.g img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform 1.6s cubic-bezier(.16,1,.3,1)}
+.g>div{padding:0 clamp(18px,4vw,44px) clamp(24px,5vh,48px);max-width:620px;text-shadow:var(--ol)}
+.g h2{font-size:clamp(40px,7vw,68px);font-weight:700;letter-spacing:-.05em;line-height:1.1}.g p{margin:10px 0 18px;font-size:17px;font-weight:500;line-height:1.6}
+.b{display:inline-block;min-height:52px;padding:0 30px;border-radius:14px;background:#fff;color:#10263a;font-weight:700;font-size:18px;line-height:52px;text-shadow:none}.g em{font-style:normal;font-weight:600;margin-left:16px}
+@media (hover:hover){.g:hover img{transform:scale(1.025)}.g:hover .b{background:#ffe9b8}}
+.g:focus-visible{outline:4px solid #ffe08a;outline-offset:-4px}.bk:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+footer{padding:26px clamp(18px,4vw,44px) calc(40px + env(safe-area-inset-bottom,0px));color:var(--sub);font-size:15.5px}
+@media (prefers-reduced-motion:reduce){.g img{transition:none}}

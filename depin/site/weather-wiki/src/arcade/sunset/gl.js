@@ -27,7 +27,7 @@ void main(){vec2 px=v*res/res.y;float y=(v.y-hy)/(1.-hy);
  vec2 d=(v-sun)*vec2(res.x/res.y,1.);float r=length(d);
  float gw=(.3*exp(-r*3.4)+.34*exp(-r*r*48.))*(1.-.35*dk);c=mix(c,sc,clamp(gw,0.,.8));
  float w=.006*(texture(nz,v*2.3).g-.5);
- float R=.047;c=mix(c,mix(sc,vec3(1.14,1.1,.93),.84),smoothstep(R+.0035+w,R-.0035+w,r));c=mix(c,c*vec3(.96,.86,.74),smoothstep(.0045,.0,abs(r-R-w-.001))*.3);c+=vec3(.16,.13,.05)*smoothstep(.11,.045,r)*step(R,r);
+ float R=.047;c=mix(c,mix(sc,vec3(1.18,1.05,.85),.84),smoothstep(R+.0035+w,R-.0035+w,r));c=mix(c,c*vec3(.96,.86,.74),smoothstep(.0045,.0,abs(r-R-w-.001))*.3);c+=vec3(.16,.13,.05)*smoothstep(.11,.045,r)*step(R,r);
  float sh=dk*smoothstep(.95,.0,v.x+(n-.5)*.18+.1*(1.-v.y));c=mix(c,z*.55+vec3(.0,.01,.05),sh*.72);
  if(st>.01){vec2 g=px*38.;vec2 id=floor(g);float q=fract(sin(dot(id,vec2(12.9,78.2)))*43758.5);vec2 f=fract(g)-.5-.3*vec2(fract(q*91.)-.5,fract(q*37.)-.5);c+=st*step(.9,q)*smoothstep(.1+.07*fract(q*17.),.0,length(f))*(.65+.35*sin(tm*1.6+q*60.))*smoothstep(.1,.5,y);}
  o=vec4(c,1);}`;
