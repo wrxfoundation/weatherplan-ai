@@ -16,7 +16,7 @@ export function makeView(cv){const R=new T.WebGLRenderer({canvas:cv,antialias:tr
   // ── 받기
   V.load=async base=>{const tl=new T.TextureLoader(),t=(n,srgb,rep)=>tl.loadAsync(base+n+'.webp').then(x=>{x.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace;x.flipY=!!rep;x.anisotropy=4;if(rep)x.wrapS=x.wrapT=T.RepeatWrapping;return TX[n]=x});
     const pl=k=>tl.loadAsync(base+'plate-'+k+'.webp').then(x=>{x.colorSpace=T.SRGBColorSpace;x.generateMipmaps=false;x.minFilter=T.LinearFilter;PL[k]=x}),en=k=>tl.loadAsync(base+'env-'+k+'.webp').then(x=>{x.colorSpace=T.SRGBColorSpace;x.mapping=T.EquirectangularReflectionMapping;EN[k]=x});
-    const g=new T.GLTFLoader().loadAsync(base+'parts.glb').then(g=>g.scene.traverse(o=>{if(o.isMesh)G[o.name]=o.geometry}));
+    const g=import('./art/parts.js').then(m=>new T.GLTFLoader().parseAsync(Uint8Array.from(atob(m.default),c=>c.charCodeAt(0)).buffer,'')).then(g=>g.scene.traverse(o=>{if(o.isMesh)G[o.name]=o.geometry}));
     await Promise.all([t('snow-c',1),t('snow-n'),t('carrot-c',1),t('carrot-n'),t('bits-c',1),t('bits-n'),t('knit-c',1,1),t('knit-n',0,1),g,pl('day'),en('day')]);build();V.ready=true;
     V.rest=Promise.all(['cloud','dusk','night'].map(k=>Promise.all([pl(k),en(k)]).catch(()=>{delete PL[k]})))};
   // ── 재질

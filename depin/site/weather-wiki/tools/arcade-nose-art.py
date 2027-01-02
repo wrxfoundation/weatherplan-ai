@@ -2,7 +2,7 @@
 # python3 tools/arcade-nose-art.py <작업 폴더>   (numpy · scipy · Pillow)
 import sys,pathlib
 from PIL import Image
-import os,shutil
+import os
 S=sys.argv[1].rstrip('/')+'/';D=str(pathlib.Path(__file__).resolve().parent.parent/'src/arcade/nose/art')+'/'
 for a,b,q,z in[('head-c','snow-c',78,1024),('head-n','snow-n',80,1024),('carrot-c','carrot-c',82,512),('carrot-n','carrot-n',84,512),('bits-c','bits-c',82,1024),('bits-n','bits-n',80,1024),('knit-c','knit-c',80,256),('knit-n','knit-n',86,256)]:
     Image.open(S+a+'.webp').convert('RGB').resize((z,z),3).save(D+b+'.webp',quality=q,method=6)
@@ -11,7 +11,9 @@ for k in('day','dusk','cloud','night'):
     if os.path.exists(f):Image.open(f).convert('RGB').save(D+'plate-'+k+'.webp',quality=82,method=6)
     f=S+'env-'+k+'.png'
     if os.path.exists(f):Image.open(f).convert('RGB').resize((512,256)).save(D+'env-'+k+'.webp',quality=84)
-shutil.copy(S+'parts.glb',D+'parts.glb')
+# 조각은 글자로 바꿔 둔다. 미리보기에서 glb 파일은 내려받기로 취급되어 안 읽힐 수 있다
+import base64
+open(D+'parts.js','w').write('// Blender 로 만든 조각(glb)을 글자로 옮긴 것. tools/arcade-nose-art.py\nexport default"'+base64.b64encode(open(S+'parts.glb','rb').read()).decode()+'"')
 # 눈덩이
 import numpy as np
 from PIL import Image
