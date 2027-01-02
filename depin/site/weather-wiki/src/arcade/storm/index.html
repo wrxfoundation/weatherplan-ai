@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>하늘이 무너져도 - 날씨위키 미니게임</title>
+<meta name="description" content="벼락, 황사, 산불, 쓰나미. 열여섯 가지 날씨 재난을 저마다 다른 방법으로 견디는 생존 게임.">
+<meta name="theme-color" content="#5c8a5a">
+<link rel="stylesheet" href="../../fonts.css"><link rel="stylesheet" href="game.css">
+</head>
+<body>
+<canvas id="c" aria-label="게임 화면. 끌어서 움직이고 톡 치면 구른다."></canvas>
+<div id="hud" hidden>
+  <div id="xp"><i></i></div>
+  <div class="tm"><b id="tm">0:00</b><span id="goal"></span><div id="hp"><i></i></div></div>
+  <div id="wv"><b></b><div><i></i></div></div>
+  <button id="pz" class="rb" aria-label="잠시 멈추기"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+  <div id="ban" aria-live="polite"><em></em><b></b><span></span></div>
+  <div id="gr" aria-hidden="true"></div>
+  <div id="st" hidden><i></i></div>
+  <button id="rl" aria-label="구르기"><svg viewBox="0 0 48 48"><circle class="t" cx="24" cy="24" r="21"/><circle class="p" cx="24" cy="24" r="21" pathLength="100"/><path d="M16 27a9 9 0 1 1 5 6.5M16 27l-3.5-4M16 27l4.5-2.5"/></svg></button>
+</div>
+<div id="pops" aria-hidden="true"></div>
+<main id="home">
+  <header><a class="rb" id="back" href="../index.html" aria-label="미니게임 코너로"><svg viewBox="0 0 24 24"><path d="M14.5 5 8 12l6.5 7"/></svg></a>
+    <button class="rb snd" aria-label="소리"><svg viewBox="0 0 24 24"><path d="M4.5 9.5v5h3.5l4.5 4v-13L8 9.5z"/><path class="w" d="M16 9a4.5 4.5 0 0 1 0 6M18.6 6.5a8 8 0 0 1 0 11"/><path class="x" d="m16.5 9.5 5 5m0-5-5 5"/></svg></button></header>
+  <div class="ttl"><h1>하늘이 무너져도</h1><p>열여섯 가지 날씨 재난을 견디기</p></div>
+  <div class="dock">
+    <div class="seg" role="radiogroup" aria-label="어느 하늘에서 견딜까"><button role="radio" data-m="day" aria-checked="true">오늘의 하늘</button><button role="radio" data-m="any" aria-checked="false">아무 하늘</button></div>
+    <button id="sg"></button>
+    <button id="go" class="go">밖으로 나가기</button>
+    <div class="foot"><span id="bestl"></span><button id="bk">견딘 재난 <b id="bc"></b></button></div>
+  </div>
+</main>
+<section id="lv" hidden><div class="lv"><h2>무엇을 챙길까</h2><div id="cards"></div></div></section>
+<section id="end" hidden aria-live="polite"><div class="card">
+  <p class="k" id="ek"></p><h2><b id="ed">0:00</b></h2><p id="en"></p><p id="ew"></p>
+  <ol id="er"></ol><div id="eg"></div>
+  <div class="row"><button class="go" id="again">다시 견디기</button></div>
+  <div class="row two"><button id="share">기록 나누기</button><button id="toh">처음으로</button></div></div></section>
+<section id="pause" hidden><div class="card sm"><h2>잠시 멈춤</h2><div class="row"><button class="go" id="res">이어 하기</button></div><div class="row two"><button id="re2">처음부터</button><button id="qt">그만두기</button></div><button class="snd txt">소리 <b></b></button></div></section>
+<section id="sheet" hidden><div class="card"><button class="rb cl" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div id="sh"></div></div></section>
+<div id="err" hidden><p></p></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

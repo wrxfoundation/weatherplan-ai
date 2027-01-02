@@ -18,7 +18,7 @@ export default {
 
 이 숫자가 늘 1위였던 것은 아니다. 1922년 리비아에서 58도가 적힌 뒤로 데스밸리는 2위로 밀려났고, 2012년 세계기상기구가 [[el-azizia-1922|리비아의 기록]]을 무효로 돌린 뒤에야 맨 위로 올라왔다[^1][^2].
 
-그러나 56.7도도 의심을 받는다. 2025년 미국기상학회지에 실린 논문은 그날의 진짜 기온이 48.9도 안팎이었을 것이라며 기록을 취소하자고 제안했다[^3]. 취소 여부는 세계기상기구가 따로 위원회를 꾸려 정할 일이고, 2026년 12월 현재 공식 기록은 그대로다[^1][^3].
+그러나 56.7도도 의심을 받는다. 2025년 9월 미국기상학회지가 온라인으로 먼저 낸 논문은 그날의 진짜 기온이 48.9도 안팎이었을 것이라며 기록을 취소하자고 제안했다[^3]. 취소하려면 심사를 거쳐야 한다[^3]. 세계기상기구의 극값 담당관은 2025년 11월, 보통 기록이 나온 나라가 먼저 다시 따져 본다며 미국 쪽 위원회와 연락하겠다고 했다[^9]. 2026년 12월에 확인한 공식 기록은 56.7도 그대로다[^1].
 
 == 이야기
 === 골짜기에 혼자 남은 사람
@@ -43,7 +43,7 @@ export default {
 나온 답은 화씨 120도, 섭씨로 48.9도 안팎이었습니다[^3][^4]. 일지보다 8도 가까이 낮죠. 게다가 수상한 날은 하루가 아니었어요. 7월 2일부터 18일까지가 통째로 이웃들과 어긋났습니다[^4].
 
 === 베란다의 온도계
-그럼 56.7도는 어디서 나왔을까요? 연구자들이 지목한 곳은 농장 숙소의 베란다입니다. 거기에도 온도계가 있었고, 공식 장비가 놓이기 한참 전부터 사람들은 그 온도계로 화씨 135도를 봤다고 말해 왔거든요[^3][^4].
+그럼 56.7도는 어디서 나왔을까요? 연구자들이 지목한 곳은 농장 숙소의 베란다입니다. 공식 장비가 놓이기 전부터 농장 온도계가 화씨 135도 이상을 가리켰다는 말이 돌았는데[^3], 스펜서는 그런 값이 베란다의 온도계에서 나왔다고 봅니다[^4].
 
 지붕이 두 겹인 흙벽돌집이라 달궈진 공기가 베란다 쪽으로 빠져나왔을 수 있다고 해요. 그런데 정작 기상국이 놓은 온도계는 물을 댄 풀밭 가장자리에 있었고, 값이 소문만큼 높지 않았습니다. 농장과 기상국이 주고받은 편지에는 양쪽 모두 조금 실망한 기색이 남아 있다고 합니다[^3][^4]. 뒷날 사진을 보면 온도계 상자는 어느새 더 뜨거운 맨땅 위로 옮겨져 있습니다. 허락을 받았다는 서류는 없었고요[^4].
 
@@ -91,6 +91,7 @@ export default {
     ['세계기상기구: WMO is monitoring potential new temperature records(2023-07-17)', 'https://wmo.int/media/news/wmo-monitoring-potential-new-temperature-records'],
     ['Yale Climate Connections: Death Valley breaks the all-time world heat record(2021-07)', 'https://yaleclimateconnections.org/2021/07/death-valley-california-breaks-the-all-time-world-heat-record-for-the-second-year-in-a-row/'],
     ['Outside: Overturning the Record for the World’s Hottest Temperature(2012)', 'https://www.outsideonline.com/outdoor-adventure/environment/overturning-record-worlds-hottest-temperature/'],
+    ['미국기상학회: Global Record in Question(2025-11-14)', 'https://headlines.ametsoc.org/2025/11/14/global-record-in-question-could-death-valley-lose-its-claim-to-worlds-hottest-place/'],
   ],
-  checked: '2026-12-22',
+  checked: '2026-12-27',
 };
