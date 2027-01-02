@@ -72,7 +72,7 @@ export default {
   src: [['한국민족문화대백과사전, 꽃샘추위', 'https://encykorea.aks.ac.kr/Article/E0011265'],
     ['코리아중앙데일리, 1907년 이후 첫 4월 중순 눈 (2025)', 'https://v.daum.net/v/5ytOkWZwWz?f=p'],
     ['기상청, 2025년 3월 기후 특성', 'https://www.kma.go.kr/kma/flexer/html/press/2025/04/02/ATC202504020957282_7987d3eb-c526-4b67-aa9c-2aa5676c6254.hwp.files/Sections1.html'],
-    ['이승호 외, 꽃샘추위의 발생 분포와 변화 경향 (2005)', 'https://koreascience.or.kr/article/JAKO200502637452013.pub?orgId=kgs'],
+    ['권영아 외, 꽃샘추위의 발생 분포와 변화 경향 (2005)', 'https://koreascience.or.kr/article/JAKO200502637452013.pub?orgId=kgs'],
     ['세계일보, 이른 봄꽃과 꽃샘추위 (2023)', 'https://www.segye.com/newsView/20230406519127']],
   checked: '2027-01-02',
 };
