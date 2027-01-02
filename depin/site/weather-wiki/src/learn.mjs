@@ -1,37 +1,36 @@
-// 날씨 배움터: 들머리(learn) · 유아(learn-play) · 초등(learn-exp) · 청소년(learn-data) 네 쪽
-// 파일: learn.mjs(쪽) · learn-data.mjs(글 · 자료) · learn-play.js · learn-exp.js · learn-inq.js · learn-chart.js · learn.css. 이름은 모두 ln- 로 시작한다
+// 날씨 배움터: 들머리(learn) · 유아(learn-play) · 초등(learn-exp) · 청소년(learn-data) · 생각 꺼내기(learn-ask) · 수업 자료실(learn-teach) 여섯 쪽
+// 파일: learn.mjs(쪽) · learn-teach.mjs(생각 꺼내기 · 수업 자료실 · 어른용 안내) · learn-data.mjs(글 · 자료) · learn-play.js · learn-exp.js · learn-inq.js · learn-chart.js · learn.css. 이름은 모두 ln- 로 시작한다
 // 아이들이 쓰는 쪽이라 이름 · 나이를 묻지 않고, 적은 것은 그 브라우저에만 남으며, 바깥으로 보내는 요청이 없다
 import fs from'node:fs';import path from'node:path';import{fileURLToPath}from'node:url';
-import{PLAY,EXP,INQ,STD,STDSRC,SEOUL,TAMPERE,FINLEY,CLIM}from'./learn-data.mjs';
+import{PLAY,EXP,INQ,STDSRC,SEOUL,TAMPERE,FINLEY,CLIM}from'./learn-data.mjs';
+import{teachPage,askPage,guide}from'./learn-teach.mjs';
 const HERE=path.dirname(fileURLToPath(import.meta.url));
 // 소리는 「날씨 소리 듣기」의 파일을 함께 쓴다. 네 파일이 다 있을 때만 소리 놀이가 나온다
 const SND=Object.values(PLAY.snd).every(s=>fs.existsSync(path.join(HERE,s[0])))?PLAY.snd:null;
-export const learnFiles=['learn.css','learn-chart.js','learn-play.js','learn-exp.js','learn-inq.js'];
+export const learnFiles=['learn.css','learn-chart.js','learn-play.js','learn-exp.js','learn-inq.js','learn-teach.css','learn-teach.js'];
 export const learnSounds=SND?Object.values(SND).map(s=>s[0]):[];
 export const learnImgs=['ln-play','ln-play-clear','ln-play-rain','ln-play-snow','learn-exp','learn-data',...['umbrella','boots','mittens','scarf','hat','fan','sun','puff','cloud','pin'].map(x=>'ln-'+x),...EXP.map(e=>'ln-e-'+e.id),...['rain','wind','thunder','snow'].map(x=>'ln-s-'+x)];
-const CSS='<link rel="stylesheet" href="learn.css">',WHEN={rain:'비 오는 날',sun:'맑은 날',in:'집 안에서'},WHO=['혼자서','어른과 함께'];
+const CSS='<link rel="stylesheet" href="learn.css"><link rel="stylesheet" href="learn-teach.css">',WHEN={rain:'비 오는 날',sun:'맑은 날',in:'집 안에서'},WHO=['혼자서','어른과 함께'];
 const AGE=[['learn-play','유아','3~6세','날씨 놀이터','그림을 눌러 비와 눈과 무지개를 불러요.','ln-play','기와집 마당과 큰 나무, 빨랫줄이 있는 맑은 들판'],['learn-exp','초등','7~12세','집에서 하는 날씨 실험','컵과 병과 솔방울로 재고, 적고, 그래프로 봐요.','learn-exp','창가 책상에 놓인 유리병과 얼음컵, 솔방울, 펼친 공책'],['learn-data','청소년','13~18세','날씨 탐구실','진짜 관측 자료를 만지며 숫자에 속지 않는 법을 익힙니다.','learn-data','노을 진 도시 옥상의 백엽상과 풍속계, 기록지를 펼친 책상']];
 const json=o=>JSON.stringify(o).replace(/</g,'\\u003c');
 // 나이대마다 이어 볼 쪽과 글. 있는 것만 나온다
 const MORE=[
  ['유아','어른이 읽어 주며 함께 보세요',[['that-day','오늘, 그날의 날씨'],['emoji','날씨 이모티콘'],['sounds','날씨 소리 듣기']],['fish-rain','snow-crystals','rainbow','snow-monkey-onsen','snow-carrot']],
- ['초등','실험을 마친 뒤에 이어 가세요',[['forecaster','그날의 예보관'],['trial','날씨 속설 재판'],['lab','날씨 실험실'],['bodies','다른 몸으로 겪는 날씨'],['sky-elevator','하늘 엘리베이터'],['words','날씨 단어 사전']],['cheugugi','raindrop-shape','wilson-bentley','petrichor','sailing-stones','ten-clouds']],
- ['청소년','자료와 까닭을 더 깊이 보세요',[['detective','날씨 탐정'],['orbit','우주에서 본 그날'],['forecast-2100','2100년의 일기예보'],['planet','행성 빚기'],['butterfly','날씨 나비효과'],['money','날씨와 돈']],['ai-forecast','d-day-forecast','michael-fish-1987','cloud-chamber-1911','urban-heat-island','forecast-for-2050']]];
+ ['초등','실험을 마친 뒤에 이어 가세요',[['forecaster','그날의 예보관'],['trial','날씨 속설 재판'],['lab','날씨 실험실'],['other-bodies','다른 몸으로 겪는 날씨'],['sky-elevator','하늘 엘리베이터'],['words','날씨 단어 사전']],['cheugugi','raindrop-shape','wilson-bentley','petrichor','sailing-stones','ten-clouds']],
+ ['청소년','자료와 까닭을 더 깊이 보세요',[['detective','날씨 탐정'],['space-day','우주에서 본 그날'],['forecast-2100','2100년의 일기예보'],['make-a-planet','행성 빚기'],['butterfly','날씨 나비효과'],['money','날씨와 돈']],['ai-forecast','d-day-forecast','michael-fish-1987','cloud-chamber-1911','urban-heat-island','forecast-for-2050']]];
 const crumb=(L,t)=>`<p class="crumb"><a href="${L('learn')}">날씨 배움터</a> · ${t}</p>`;
-const ages=(L,me)=>`<nav class="ln-ag" aria-label="나이대 바꾸기">${AGE.map(a=>`<a href="${L(a[0])}"${a[0]===me?' aria-current="page"':''}><b>${a[1]}</b> ${a[3]}</a>`).join('')}</nav>`;
+const ages=(L,me)=>`<nav class="ln-ag" aria-label="나이대 바꾸기">${AGE.map(a=>`<a href="${L(a[0])}"${a[0]===me?' aria-current="page"':''}><b>${a[1]}</b> ${a[3]}</a>`).join('')}${[['learn-ask','생각 꺼내기'],['learn-teach','수업 자료']].map(([u,t])=>`<a href="${L(u)}"${u===me?' aria-current="page"':''}><b>${t}</b></a>`).join('')}</nav>`;
 const srcs=(l,h='확인한 자료')=>`<div class="ln-src"><h3>${h}</h3><ul>${l.map(([n,u])=>`<li><a href="${u}" rel="noopener">${n}</a></li>`).join('')}</ul></div>`;
 const ld=(site,url,name,desc,age,level,more={})=>({'@context':'https://schema.org','@type':'LearningResource',name,description:desc,url:site+'/'+url,inLanguage:'ko',isAccessibleForFree:true,typicalAgeRange:age,educationalLevel:level,...more});
 
 export function learnPage({L,esc,docs,site='',has=()=>false}){
- const D=s=>docs.get(s),desc='유아는 그림을 눌러 날씨를 만들고, 초등학생은 집에서 재고 적고, 청소년은 진짜 관측 자료를 따져 봅니다. 나이에 맞춰 나눈 날씨 배움터입니다.';
- const link=(h,t)=>{const[u,x]=h.split('#');return`<a href="${L(u)}${x?'#'+x:''}">${t}</a>`};
+ const D=s=>docs.get(s),desc='유아는 그림을 눌러 날씨를 만들고, 초등학생은 집에서 재고 적고, 청소년은 진짜 관측 자료를 따져 봅니다. 가르치는 분을 위한 지도안과 활동지도 있습니다.';
  return{here:'do',url:'learn',title:'날씨 배움터 | 날씨위키',og:'learn-exp-og.jpg',desc,
  ld:ld(site,'learn','날씨 배움터',desc,'3-18','유아 · 초등 · 중등',{hasPart:AGE.map(a=>({'@type':'LearningResource',name:a[3],url:site+'/'+a[0]}))}),
  body:`${CSS}<div class="wrap ln"><header class="ln-h"><h1>날씨 배움터</h1><p>나이에 맞는 문으로 들어가세요. 누르며 놀고, 재며 적고, 자료로 따집니다.</p></header>
 <div class="ln-do">${AGE.map(([u,a,y,t,s,i,alt])=>`<a href="${L(u)}"><img src="img/${i}-800.webp" srcset="img/${i}-800.webp 800w, img/${i}-1600.webp 1600w" sizes="(max-width:760px) 94vw, 400px" width="800" height="600" alt="${alt}"><span><small>${a} · ${y}</small><b>${t}</b>${s}</span></a>`).join('')}</div>
 <section class="ln-s"><h2>이어서 볼 것</h2><div class="ln-mo">${MORE.map(([a,s,p,g])=>{const P=p.filter(x=>has(x[0])),G=g.filter(D);return P.length+G.length?`<div><h3>${a}</h3><p>${s}</p>${P.length?`<ul class="ln-mp">${P.map(([u,t])=>`<li><a href="${L(u)}">${t}</a></li>`).join('')}</ul>`:''}${G.length?`<ul>${G.map(x=>`<li><a href="${L(x)}">${esc(D(x).title)}</a></li>`).join('')}</ul>`:''}</div>`:''}).join('')}</div></section>
-<section class="ln-s" id="std"><h2>교육과정과 잇기</h2><p class="ln-l">가정과 교실에서 골라 쓰도록, 2019 개정 누리과정과 2022 개정 과학과 성취기준 가운데 닿는 것을 적었습니다. 성취기준은 짧게 풀어 썼으니 수업 계획에는 원문을 확인하세요.</p>
-<div class="ln-tw"><table class="ln-st"><thead><tr><th scope="col">대상</th><th scope="col">성취기준</th><th scope="col">여기서 할 수 있는 것</th></tr></thead><tbody>${STD.map(([a,c,t,l])=>`<tr><th scope="row">${a}</th><td><small>${c}</small>${t}</td><td>${l.map(x=>link(x[0],x[1])).join(', ')}</td></tr>`).join('')}</tbody></table></div>${srcs(STDSRC)}</section>
+<section class="ln-s" id="std"><h2>가르치는 분께</h2><div class="ln-hw3">${[['learn-teach','수업 지도안과 활동지','차시마다 물음과 시간, 아이들이 흔히 가진 생각, 평가 기준표를 적었습니다. 활동지는 따로 인쇄됩니다.'],['learn-ask','생각 꺼내기 물음','가르치기 전에 아이가 무엇을 어떻게 알고 있는지 묻는 열여덟 가지입니다.'],['learn-teach#std','교육과정 표','2019 개정 누리과정과 2022 개정 과학과 성취기준 가운데 날씨와 닿는 것을 원문으로 모았습니다.']].map(([h,t,s])=>{const[u,x]=h.split('#');return`<div><h3><a href="${L(u)}${x?'#'+x:''}">${t}</a></h3><p>${s}</p></div>`}).join('')}</div></section>
 <section class="ln-s ln-pv"><h2>아이들이 쓰는 쪽입니다</h2><ul><li>이름, 나이, 학교, 사진을 묻지 않습니다. 가입도 없습니다.</li><li>실험 기록과 적은 글은 지금 쓰는 기기의 브라우저에만 남습니다. 다른 곳으로 보내지 않습니다.</li><li>점수와 순위, 시간 제한이 없습니다.</li><li>어른이 함께해야 하는 실험에는 「어른과 함께」라고 적었습니다.</li></ul></section></div>`}}
 
 export function playPage({L,esc,docs,site=''}){
@@ -68,8 +67,9 @@ export function expPage({L,esc,docs,site=''}){
 <div class="ln-ho"><h3>먼저 예상해요</h3><p>${e.h[0]}</p><div role="group" aria-label="예상 고르기">${e.h[1].map(o=>`<button type="button" aria-pressed="false">${o}</button>`).join('')}</div><p class="ln-hs" aria-live="polite"></p></div></div></div>
 ${e.safe?`<p class="ln-wn">${e.safe}</p>`:''}
 <div class="ln-e2"><div><h3>준비물</h3><ul class="ln-nd">${e.need.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h3>이렇게 해요</h3><ol class="ln-hw">${e.how.map(x=>`<li>${x}</li>`).join('')}</ol></div></div>
-<div class="ln-rec" data-r='${json(e.rec).replace(/'/g,'&#39;')}'><h3>적고 그려요</h3><div class="ln-r2"><div>${rec(e,esc)}</div><div class="ln-g"></div></div><p class="ln-rb"><button type="button" class="ln-pr">활동지 인쇄</button><button type="button" class="ln-cl">기록 지우기</button><small>적은 것은 이 기기에만 남아요.</small></p></div>
+<div class="ln-rec" data-r='${json(e.rec).replace(/'/g,'&#39;')}'><h3>적고 그려요</h3><div class="ln-r2"><div>${rec(e,esc)}</div><div class="ln-g"></div></div><div class="ln-cr" hidden><h3>내 말로 써 봐요</h3>${[['알아낸 것','실험으로 알게 된 것을 한 문장으로'],['그것을 보여 주는 숫자나 모습','내가 잰 것, 본 것'],['그게 왜 까닭이 되나요','숫자와 알아낸 것을 이어 주는 말']].map(([t,p],i)=>`<label>${t}<textarea rows="2" data-i="${i}" placeholder="${p}"></textarea></label>`).join('')}</div><p class="ln-rb"><button type="button" class="ln-pr">활동지 인쇄</button><button type="button" class="ln-cl">기록 지우기</button><small>적은 것은 이 기기에만 남아요.</small></p></div>
 <details class="ln-wy"><summary>왜 그럴까요 <small>실험을 마친 뒤에 펴 보세요</small></summary>${e.why.map(x=>`<p>${x}</p>`).join('')}</details>
+${guide(e.id,L)}
 <div class="ln-e3"><div><h3>바꿔서 또 해 봐요</h3><ul>${e.more.map(x=>`<li>${x}</li>`).join('')}</ul></div>${dl.length?`<div><h3>이어서 읽어요</h3><ul>${dl.map(s=>`<li><a href="${L(s)}">${esc(D(s).title)}</a></li>`).join('')}</ul></div>`:''}${srcs(e.src)}</div></article>`};
  return{here:'do',url:'learn-exp',title:'집에서 하는 날씨 실험, 초등 | 날씨위키',og:'learn-exp-og.jpg',desc,js:'<script src="learn-chart.js"></script><script src="learn-exp.js"></script>',
  ld:ld(site,'learn-exp','집에서 하는 날씨 실험',desc,'7-12','초등',{learningResourceType:'실험',hasPart:EXP.map(e=>({'@type':'LearningResource',name:e.t,url:`${site}/learn-exp#${e.id}`}))}),
@@ -83,7 +83,7 @@ export function dataPage({L,esc,docs,site=''}){
  const q=(x,i)=>{const dl=x.docs.filter(D);return`<section class="ln-q" id="${x.id}"><header><h2>${x.t}</h2><p>${x.s}</p></header><p class="ln-l">${x.lead}</p>
 <div class="ln-lab" data-l="${x.id}" hidden><div class="ln-ctl"></div><p class="ln-out" aria-live="polite"></p><div class="ln-plot"></div></div>${x.note?`<p class="ln-nt">${x.note}</p>`:''}
 <div class="ln-q2"><div class="ln-ak"><h3>따져 볼 물음</h3>${x.ask.map(([a,b])=>`<details><summary>${a}</summary><p>${b}</p></details>`).join('')}</div>
-<div class="ln-wr" data-n="${x.id}" hidden><h3>내 글로 정리하기</h3>${[['주장','한 문장으로 적습니다.'],['근거','어떤 숫자를 어디에서 봤는지 적습니다.'],['한계','이 자료로는 말할 수 없는 것을 적습니다.']].map(([t,p])=>`<label>${t}<textarea rows="2" data-t="${t}" placeholder="${p}"></textarea></label>`).join('')}<p class="ln-rb"><button type="button" class="ln-cp">복사하기</button>${x.id==='century'?'':`<button type="button" class="ln-csv" data-n="${x.id}" hidden>자료 내려받기(CSV)</button>`}<small>이 기기에만 남습니다.</small></p></div></div>
+<div class="ln-wr" data-n="${x.id}" hidden><h3>내 글로 정리하기</h3>${[['주장','물음에 바로 답하는 한 문장을 적습니다.',0],['근거','어떤 숫자를 어디에서 봤는지 적습니다.',1],['추론','그 숫자가 왜 주장의 근거가 되는지 이어 줍니다.',3],['한계','이 자료로는 말할 수 없는 것을 적습니다.',2]].map(([t,p,k])=>`<label>${t}<textarea rows="2" data-i="${k}" data-t="${t}" placeholder="${p}"></textarea></label>`).join('')}<p class="ln-rb"><button type="button" class="ln-cp">복사하기</button>${x.id==='century'?'':`<button type="button" class="ln-csv" data-n="${x.id}" hidden>자료 내려받기(CSV)</button>`}<small>이 기기에만 남습니다.</small></p></div></div>
 <div class="ln-e3">${srcs(x.src,'자료')}${dl.length?`<div><h3>이어서 읽기</h3><ul>${dl.map(s=>`<li><a href="${L(s)}">${esc(D(s).title)}</a></li>`).join('')}</ul></div>`:''}</div></section>`};
  return{here:'do',url:'learn-data',title:'날씨 탐구실, 청소년 | 날씨위키',og:'learn-data-og.jpg',desc,js:'<script src="learn-chart.js"></script><script src="learn-inq.js"></script>',
  ld:ld(site,'learn-data','날씨 탐구실',desc,'13-18','중등',{learningResourceType:'탐구',hasPart:INQ.map(e=>({'@type':'LearningResource',name:e.t,url:`${site}/learn-data#${e.id}`}))}),
@@ -93,4 +93,5 @@ export function dataPage({L,esc,docs,site=''}){
 ${INQ.map(q).join('\n')}
 <script type="application/json" id="lnq-d">${json({ids:INQ.map(x=>x.id),seoul:SEOUL,tam:TAMPERE,finley:FINLEY,clim:CLIM})}</script></div>`}}
 
-export const learnPages=o=>[learnPage(o),playPage(o),expPage(o),dataPage(o)];
+const H={crumb,ages,ld};
+export const learnPages=o=>[learnPage(o),playPage(o),expPage(o),dataPage(o),askPage(o,H),teachPage(o,H)];
