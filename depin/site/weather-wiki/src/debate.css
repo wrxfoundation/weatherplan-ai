@@ -1,0 +1,46 @@
+/* 날씨 토론. 색은 style.css 의 변수만 쓰고, 이름은 모두 db- 로 시작한다. 전선의 빨강과 파랑은 일기도에서 쓰는 색이라 여기서 정한다 */
+.db{--wf:#c8452f;--cf:#1f5fa8;padding-block:clamp(22px,3vw,40px) 72px}.db [hidden]{display:none}.db-h h1{font-size:clamp(30px,3.6vw,46px)}.db-h p{margin-top:8px;color:var(--ink-2);max-width:42em;text-wrap:pretty}
+.db-g{margin-top:clamp(22px,3vw,36px);padding-top:clamp(20px,2.4vw,30px);border-top:1px solid var(--line);scroll-margin-top:66px}
+.db-no,.db-kn,.db-who{font-size:15px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.db-say{margin-top:4px;font-size:clamp(26px,3.2vw,42px);line-height:1.28;outline:0}.db-ask{margin-top:10px;max-width:44em;color:var(--ink-2);text-wrap:pretty}
+/* 하늘 */
+.db-sky{position:relative;margin-top:clamp(18px,2.2vw,28px);height:clamp(210px,24vw,310px);border-radius:var(--r1);overflow:hidden;border:.7px solid var(--rim);background:var(--mist)}
+.db-sky svg{position:absolute;inset:0;width:100%;height:100%}.db-sky .ln0{fill:none;stroke:#fff;stroke-width:7;opacity:.85}.db-sky .ln{fill:none;stroke:#2a3d4f;stroke-width:2.4}.db-sky .wm{fill:var(--wf)}.db-sky .cm{fill:var(--cf)}
+.db-n{position:absolute;bottom:14px;max-width:40%;padding:7px 13px;border-radius:var(--r0);background:rgba(252,254,254,.9);color:#10263a;font-weight:600;font-size:clamp(15px,1.5vw,18px);line-height:1.35}.db-n.y{left:14px}.db-n.n{right:14px;text-align:right}
+.db-n.me::before{content:'내 편';display:block;font-size:13px;font-weight:500;color:#3b5166}
+.db-st{position:absolute;top:14px;left:14px;padding:5px 12px;border-radius:var(--r0);background:rgba(16,38,58,.82);color:#fff;font-size:15px;font-weight:500;white-space:nowrap}.db-sky.r .db-st{left:auto;right:14px}
+/* 한 장면 */
+.db-p{margin-top:clamp(22px,2.6vw,34px)}.db-k{animation:dbk .45s var(--ez) both}@keyframes dbk{from{opacity:0;transform:translateY(8px)}}
+.db-k h3{font-size:clamp(22px,2.1vw,28px);outline:0}.db-h2{margin-top:30px}.db-tx{margin-top:6px;color:var(--ink-2);max-width:44em;text-wrap:pretty}
+.db-m{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:14px;border:1px solid var(--ctb);border-radius:var(--r0);background:var(--ctl);background-clip:padding-box;overflow:hidden}
+.db-m button{min-height:54px;padding:8px 6px;border:0;background:none;font-size:16px;font-weight:500;line-height:1.3}.db-m button+button{border-left:1px solid var(--line)}.db-m button:hover{background:var(--mist)}.db-m button:focus-visible{outline-offset:-3px}.db-m [aria-pressed="true"]{background:var(--cta);color:var(--paper)}.db-m [aria-pressed="true"]:hover{background:var(--cta)}
+.db-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.db-pick button{display:grid;gap:2px;align-content:center;min-height:92px;padding:14px 20px;text-align:left;border:1px solid var(--ctb);border-radius:var(--r2);background:var(--ctl);background-clip:padding-box;transition:border-color .2s}.db-pick .n{text-align:right}.db-pick button:hover{border-color:var(--ink-3);background:var(--mist)}.db-pick b{font-size:clamp(18px,1.7vw,22px);font-weight:600;line-height:1.35;letter-spacing:-.02em}.db-pick small{font-size:15px;color:var(--ink-2)}
+/* 논점: 왼쪽은 맞은편의 말, 오른쪽은 내 카드 */
+.db-r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(32px,5vw,72px);align-items:start}.db-k h4{font-size:18px;font-weight:600;margin:0;letter-spacing:-.02em}
+.db blockquote{margin:16px 0 0;padding-top:12px;border-top:3px solid}.db blockquote.y,.db-pair .y{border-color:var(--wf)}.db blockquote.n,.db-pair .n{border-color:var(--cf)}
+.db blockquote>b{display:block;margin-top:4px;font-size:clamp(19px,1.7vw,22px);font-weight:600;line-height:1.4;letter-spacing:-.02em}.db blockquote>p:not([class]){margin-top:6px;text-wrap:pretty}
+.db-hand{margin-top:12px;border-bottom:1px solid var(--line)}.db-hand li{border-top:1px solid var(--line)}
+.db-t{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:54px;padding:10px 0;border:0;background:none;text-align:left;font-size:18px;font-weight:600;line-height:1.4}.db-t::after{content:'';flex:none;width:9px;height:9px;margin:-4px 6px 0 0;border:solid var(--ink-3);border-width:0 1.6px 1.6px 0;rotate:45deg;transition:rotate .2s}.db-t[aria-expanded="true"]::after{rotate:225deg;margin-top:5px}.db-t:hover{color:var(--sky)}
+.db-b{padding:0 0 18px}.db-b p{text-wrap:pretty}.db-go{margin-top:12px;background:var(--cta);color:var(--paper);border-color:transparent}.db .db-go:hover,.db .db-nx:hover{background:color-mix(in srgb,var(--cta) 88%,var(--sky))}
+.db-hand .off .db-t{color:var(--ink-3);font-weight:500}.db-w{margin-top:12px;padding-left:14px;border-left:3px solid var(--now);font-size:16px;line-height:1.65}.db-w b{display:block;color:var(--now);font-weight:600}
+.db-q{margin-top:4px;color:var(--ink-2)}.db-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(24px,4vw,56px)}.db-e .db-pair{margin-top:10px}.db-e .db-pair>div{border-top-width:3px;border-top-style:solid;padding-top:10px}
+.db-s{margin-top:10px;font-size:14.5px;line-height:1.6;color:var(--ink-3)}.db-s a{text-underline-offset:4px;text-decoration-thickness:1px}
+.db-nx{margin-top:26px;min-height:52px;padding-inline:26px;background:var(--cta);color:var(--paper)}
+/* 정리 */
+.db-e{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:8px clamp(20px,3vw,44px);margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}.db-e h4{grid-row:1/span 3;text-wrap:balance}.db-e>:not(h4){grid-column:2;margin-top:0}
+.db-ok li+li{margin-top:8px}.db-e dl{display:grid;gap:14px}.db-e dt{font-weight:600}.db-e dd .db-s{margin-top:2px}
+.db-a{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}.db-a .btn{min-height:52px;margin:0}
+.db-doc{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center;margin-top:20px;text-decoration:none}.db-doc img{width:100%;height:auto;border-radius:var(--r2);border:.7px solid var(--rim)}.db-doc.no{grid-template-columns:minmax(0,1fr)}.db-doc span{display:grid;gap:2px}.db-doc small{font-size:14px;color:var(--ink-3)}.db-doc b{font-weight:600;line-height:1.45}.db-doc:hover b{color:var(--sky);text-decoration:underline;text-underline-offset:4px}
+/* 목록과 안내 */
+.db-l{margin-top:clamp(48px,6vw,80px)}.db-l h2,.db-note h2{font-size:clamp(22px,2.2vw,28px)}.db-ls{margin-top:4px;color:var(--ink-2);font-size:16px}.db-l ul{margin-top:16px;border-bottom:1px solid var(--line)}.db-l li{border-top:1px solid var(--line)}
+.db-l li button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:baseline;width:100%;min-height:52px;padding:12px 0;border:0;background:none;text-align:left;font-size:17px;line-height:1.55}.db-l li button:hover span{color:var(--sky);text-decoration:underline;text-underline-offset:4px}.db-l [aria-current] span{font-weight:600}.db-l em{font-style:normal;font-size:15px;color:var(--ink-3);white-space:nowrap}.db-l em.on{color:var(--teal)}.db-x{margin-top:20px}
+.db-note{margin-top:clamp(40px,5vw,64px);max-width:46em}.db-note p{margin-top:10px;font-size:15.5px;line-height:1.7;color:var(--ink-2)}
+.db-plain section{margin-top:36px;max-width:46em}.db-plain h3{margin-top:18px;font-size:19px}.db-plain p,.db-plain ul{margin-top:8px}
+@media (max-width:899px){.db-r{grid-template-columns:minmax(0,1fr)}.db-e{grid-template-columns:minmax(0,1fr)}.db-e>:not(h4){grid-column:1}.db-e h4{grid-row:auto}}
+@media (max-width:599px){.db-sky{height:210px;border-radius:var(--r2)}.db-n{max-width:46%;padding:6px 10px;bottom:10px}.db-n.y{left:10px}.db-n.n{right:10px}.db-st,.db-sky.r .db-st{top:10px;left:10px}.db-sky.r .db-st{left:auto;right:10px}
+ .db-m button{min-height:62px;padding-inline:2px;font-size:15px}
+ .db-pick button{min-height:84px;padding:12px 14px}.db-r{gap:30px}.db-k>.db-pair,.db-e .db-pair{grid-template-columns:minmax(0,1fr)}.db-k>.db-nx{width:100%;justify-content:center}.db-a .btn{width:100%;justify-content:center}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .db{--wf:#e8705a;--cf:#5c9be0}:root:not([data-theme="light"]) .db-sky .im{filter:brightness(.78)}}
+:root[data-theme="dark"] .db{--wf:#e8705a;--cf:#5c9be0}:root[data-theme="dark"] .db-sky .im{filter:brightness(.78)}
+@media (prefers-reduced-motion:reduce){.db-k{animation:none}.db-t::after{transition:none}}
+:root[data-paper="ink"] .db{--wf:#000;--cf:#000}:root[data-paper="ink"] .db-sky .im{filter:grayscale(1) contrast(1.1)}:root[data-paper="ink"] .db-st{background:#fff;color:#000;border:1px solid #000}:root[data-paper="ink"] .db-n{background:#fff;color:#000;border:1px solid #000}:root[data-paper="ink"] .db blockquote.n,:root[data-paper="ink"] .db-pair .n{border-style:dashed none none}

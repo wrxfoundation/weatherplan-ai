@@ -1,0 +1,5 @@
+// 「코가 없다」 난이도 재기: node tools/arcade-nose-bots.mjs [판 수]  (몇 초)
+import{makeMan,launch,fly,startRun,settle,botPlan,PEOPLE,SKY,ACT,rng,DT}from'../src/arcade/nose/core.js';
+const N=+process.argv[2]||60;
+for(const p of Object.keys(PEOPLE)){const R=[],K={},how={};let n=0,T=0;for(let k=1;k<=N;k++){const run=startRun(k*37),r=rng(k*7+1);let t=r()*5;while(run.left>0&&run.lv<80){const W=makeMan(run.seed,run.lv),b=botPlan(PEOPLE[p],W,t+.6,r),s=launch(W,b.aim,b.p);t+=.6+b.h;while(!s.hit){t+=DT;fly(W,s,t)}n++;const h=s.hit;settle(run,h,W);for(const q of[SKY[W.k].n,W.act]){const z=K[q]||=[0,0];z[0]++;z[1]+=h.ok}const w=h.ok?h.bull?'딱':'코':h.how+(h.how==='stick'?'':'');how[w]=(how[w]||0)+1;T+=b.h+2.4;t+=1.5;if(h.ok)t=r()*5}R.push([run.score,run.lv])}
+  R.sort((a,b)=>a[0]-b[0]);const q=f=>R[Math.round(f*(N-1))].join('점 ')+'개';console.log(p.padEnd(7),q(.1),'/',q(.5),'/',q(.9),' 한 판',(T/N).toFixed(0)+'초',JSON.stringify(how));if(p==='good'||p==='casual')console.log('  ',Object.entries(K).map(([k,v])=>`${k} ${(v[1]/v[0]*100).toFixed(0)}%`).join(', '))}
