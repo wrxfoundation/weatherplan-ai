@@ -8,7 +8,7 @@ export default{id:'hail',g:'sky',name:'우박',go:'우박 쏟기',water:false,af
  len:()=>44,gauge:{max:120,unit:'km/h',marks:[[0],[40,'2.5cm'],[64,'차'],[71,'유리',1],[120]]},
  shots:[[0,[-400,190,390],[-10,30,-60],3],[9,[-60,26,120],[60,8,-60],5],[20,[270,34,-110],[345,4,-190],5],[31,[-330,240,400],[20,10,-40],6]],
  start(E){Object.assign(E.d,{v:spd(E.o.cm),car:0,panes:0,q:0});E.view.sky('cell',4)},
- step(E){const{o,d,fx,U,T,dt,city,view}=E,k=clamp((T-5)/3)*clamp((36-T)/5),v=d.v/3.6;E.d.k=k;view.mood({haze:1+k*.5,dim:.94});U.ws.value=6;U.wind.value.set(5,3);U.wet.value=Math.min(.8,U.wet.value+dt*k*.05);U.snow.value=Math.min(.02+o.min*.017,U.snow.value+dt*k*(.002+o.cm*.0005)*o.min);U.leaf.value.setScalar(lerp(1,.8,clamp(d.q*.2)));
+ step(E){const{o,d,fx,U,T,dt,city,view}=E,k=clamp((T-5)/3)*clamp((36-T)/5),v=d.v/3.6;E.d.k=k;view.mood({haze:1+k*.5,dim:.94});U.ws.value=6;U.hail.value=1;U.wind.value.set(5,3);U.wet.value=Math.min(.8,U.wet.value+dt*k*.05);U.snow.value=Math.min(.02+o.min*.017,U.snow.value+dt*k*(.002+o.cm*.0005)*o.min);U.leaf.value.setScalar(lerp(1,.8,clamp(d.q*.2)));
   fx.fall(2,k*(.35+.2*o.min),4,-Math.max(9,v*1.25),3,clamp(.6+o.cm*.22,.6,2.8));d.q+=dt*k*o.min*.12;
   // 한 장면에 몇 채씩 맞았는지 본다. 오래 쏟아질수록 많은 건물이 맞는다
   if(k>.1){const n=Math.random()<dt*20?7:0;for(let i=0;i<n;i++){const b=city.blds[Math.random()*city.blds.length|0];if(!b||b.st===2||b.net||b.K.crane||b.type==='turbine')continue;const c=o.cm*(.75+Math.random()*.4),y=(b.b?.box[1][1]||5)+b.y;b.ht=(b.ht||0)+.1*o.min*Math.random();

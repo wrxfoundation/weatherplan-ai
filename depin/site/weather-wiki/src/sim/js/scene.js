@@ -81,7 +81,7 @@ export class View{
  constructor(canvas,opt){this.opt=opt;this.off=Object.fromEntries((opt.off||'').split(',').map(k=>[k,1]));const r=this.r=new T.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'});r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;r.shadowMap.autoUpdate=false;r.outputColorSpace=T.LinearSRGBColorSpace;r.toneMapping=T.NoToneMapping;
   this.scene=new T.Scene();this.cam=new T.PerspectiveCamera(36,1,2,14000);
   this.ctl=new T.OrbitControls(this.cam,canvas);Object.assign(this.ctl,{enableDamping:true,dampingFactor:.08,maxPolarAngle:1.52,minPolarAngle:.2,minDistance:26,maxDistance:1700,screenSpacePanning:false,zoomSpeed:.8});
-  const u=v=>({value:v});this.U={time:u(0),ft:u(0),wind:u(new T.Vector2()),ws:u(0),night:u(0),lamp:u(0),noise:u(noiseTex()),signs:u(grey()),shopIn:u(grey()),glow:u(grey(0)),depthView:u(0),wave:u(.25),sea:u(0),wet:u(0),snow:u(0),dry:u(0),ice:u(0),leaf:u(v3([1,1,1])),amb:u(v3([.6,.65,.7])),
+  const u=v=>({value:v});this.U={time:u(0),ft:u(0),wind:u(new T.Vector2()),ws:u(0),night:u(0),lamp:u(0),noise:u(noiseTex()),signs:u(grey()),shopIn:u(grey()),glow:u(grey(0)),depthView:u(0),wave:u(.25),sea:u(0),wet:u(0),snow:u(0),hail:u(0),dry:u(0),ice:u(0),leaf:u(v3([1,1,1])),amb:u(v3([.6,.65,.7])),
    skyA:u(null),skyB:u(null),skyMix:u(0),skyAz:u(0),skyTA:u(v3([1,1,1])),skyTB:u(v3([1,1,1])),hazeC:u(v3([.6,.7,.9])),drift:u(new T.Vector2()),cloudK:u(0),rainK:u(0),ssrK:u(0),glint:u(0),prev:u(grey(0)),prevM:u(new T.Matrix4()),hazeP:u(new T.Vector2(1/6000,.0016)),sunV:u(v3([-520,760,430]).normalize()),sunC:u(v3([4,4,4])),flash:u(0),mist:u(0)};
   this.sun=new T.DirectionalLight(0xffffff,3);this.sun.position.set(-520,760,430);this.sun.castShadow=true;const s=this.sun.shadow;s.mapSize.set(opt.shadow,opt.shadow);Object.assign(s.camera,{left:-640,right:640,top:540,bottom:-540,near:100,far:2600});s.bias=-.0005;s.normalBias=.9;s.radius=1.5;s.autoUpdate=false;this.scene.add(this.sun,this.sun.target);
   const n=this.sun2=new T.DirectionalLight(0,0);n.castShadow=true;n.shadow.mapSize.set(opt.near,opt.near);Object.assign(n.shadow.camera,{near:100,far:2600});n.shadow.bias=-.0004;n.shadow.autoUpdate=false;this.scene.add(n,n.target);this.fit=[0,0,0];
@@ -132,7 +132,8 @@ export class View{
     float sn=smoothstep(.02,.28,snow*(1.-smoothstep(.17,.42,slope+(n2.r-.5)*.16))+(mix(n2.g,n1.r*.5+n1.g*.5,smoothstep(130.,480.,length(cameraPosition-vWp)))-.5+(n2.a-.5)*.7)*.34*step(.01,snow)-mk.r*.02)*(1.-so)*(1.-.5*P[2]*cv);vec2 rt=vec2(0.);float snH=0.;if(snow>.01){if(mk.r>.04&&vd<420.)rt=ruts(w)*smoothstep(.1,.6,mk.r)*(.55+.6*n1.g)*smoothstep(420.,260.,vd);float sl2=rt.x*smoothstep(.95,.5,snow)*.8;sn*=1.-sl2;
      // 쌓인 눈의 높낮이(m): 바람이 쓸고 간 결, 길가로 밀린 둑, 파인 자국
      vec2 wr=vec2(w.x*.8+w.y*.6,w.y*.8-w.x*.6);float nr=smoothstep(130.,40.,vd);snH=(n1.r-.5)*1.1+(n2.g-.5)*.3+(texture2D(noise,wr/vec2(21.,6.5)).r-.5)*.34+(texture2D(noise,wr/vec2(4.6,1.5)).g-.5)*.075*nr+(n2.a-.5)*.012*nr;float ed=mk.r*(1.-mk.r)*4.;snH+=ed*(.2+.45*n2.r)*art-mk.r*.16-rt.x*.17+rt.y*.03*nr;}
-    for(int i=0;i<10;i++)P[i]*=1.-sn;P[8]=sn;gSn=sn;
+    vec4 hb=vec4(0.);float hf=0.;if(hail>.5){float cv=clamp(snow*4.,0.,.8)*smoothstep(.55,.25,slope)*(1.-so)*(.35+1.1*(n1.g*.45+n2.g*.55));hf=smoothstep(60.,170.,vd);hb=stones(w,cv,vd,vWp);sn=mix(hb.w,cv*.7,hf);rt=vec2(0.);snH=0.;}
+    for(int i=0;i<10;i++)P[i]*=1.-sn;P[8]=sn;gSn=sn*(1.-hail);
     int a=0,b=0,c=0;float va=-1.,vb=-1.,vc=-1.;for(int i=0;i<10;i++){float v=P[i];if(v>va){vc=vb;c=b;vb=va;b=a;va=v;a=i;}else if(v>vb){vc=vb;c=b;vb=v;b=i;}else if(v>vc){vc=v;c=i;}}
     vec2 gx=dFdx(w),gy=dFdy(w);vec2 sw=vec2((w.x+w.y)*.7,vWp.y);vec2 sx=dFdx(sw),sy=dFdy(sw);float far=smoothstep(90.,600.,length(cameraPosition-vWp));vec3 col=vec3(0.),nn=vec3(0.);float ro=0.,sum=0.;
     gW=vec3(0.);
@@ -141,6 +142,7 @@ export class View{
     if(sn>.01){
      // 눈의 겉: 낮은 곳과 자국에는 하늘빛 그늘이 고이고, 다져진 자국은 매끈하다
      float det=gx.x*gy.y-gx.y*gy.x,hx=dFdx(snH),hy=dFdy(snH);vec2 gr=abs(det)>1e-9?vec2(hx*gy.y-hy*gx.y,hy*gx.x-hx*gy.x)/det:vec2(0.);float gl=length(gr);gr*=min(1.,.9/max(gl,1e-4))*smoothstep(620.,120.,vd)*min(1.,snow*2.2);gW.xz-=gr*sn*.9;
+     if(hail>.5){col=mix(col,vec3(.74,.79,.83)*mix(.42+.62*max(hb.y,0.),.85,hf),sn);ro=mix(ro,.35,sn);gW.xz+=hb.xz*sn*(1.-hf)*.9;}
      float hol=smoothstep(.45,-.4,snH+rt.x*-.2);col=mix(col,col*mix(vec3(1.05,1.04,1.02),vec3(.7,.8,.94),hol),sn);col=mix(col,vec3(.5,.56,.64)*(.75+.5*n2.g),rt.x*sn*.55*(1.-.5*rt.y));ro=mix(ro,.5,rt.x*sn*.7);
      // 낮게 깔려 길을 가로지르는 눈발
      vec2 wd=normalize(windV+1e-4),dq=vec2(dot(w,wd)/46.-time*.22,dot(w,vec2(-wd.y,wd.x))/7.);float sw=smoothstep(.6,.82,texture2D(noise,dq).r*.75+texture2D(noise,dq*2.3+.4).g*.35)*smoothstep(3.,10.,length(windV))*sn;col=mix(col,vec3(.9,.93,.97),sw*.5);}
