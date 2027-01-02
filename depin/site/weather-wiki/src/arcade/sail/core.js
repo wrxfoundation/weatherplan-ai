@@ -118,7 +118,7 @@ export function step(s,dt=DT){if(s.ph!=='sea')return s;const w=s.w,K=s.K,e=env(w
 // 배는 길쭉하니 뱃머리 · 가운데 · 뱃고물 셋으로 잰다
 const dist=(s,o)=>{let m=99;for(const k of[-3,0,3.2]){const d=hyp(s.x+Math.sin(s.hd)*k-o.x,s.p+Math.cos(s.hd)*k-o.p);if(d<m)m=d}return m};
 const bounce=(s,nx,np,k)=>{s.x+=nx*k;s.p+=np*k;s.v*=.3;s.stun=.5;s.roll=Math.max(s.roll,.5)};
-function dock(s){const v=s.v,g=v<5.6?2:v<9.2?1:0;let bonus=0;if(g===2){bonus=Math.round(s.pay0*.08);s.gain+=bonus;s.extra+=bonus}else if(g===1)hurt(s,4,'dock');else{const q=s.pay0*.1;s.gain-=q;s.lostv+=q;hurt(s,(v-5)*2.4,'dock')}if(s.dead)return;
+function dock(s){const v=s.v,g=v<5.6?2:v<9.2?1:0;let bonus=0;if(g===2){bonus=Math.round(s.pay0*.08);s.gain+=bonus;s.extra+=bonus}else if(g===1)hurt(s,4,'dock');else{const q=s.pay0*.1;s.gain-=q;s.lostv+=q;hurt(s,(v-5)*(s.voy?2.4:1.3),'dock')}if(s.dead)return;
   s.ph='home';s.v=0;s.gain=Math.round(s.gain);s.money=Math.max(0,s.money+s.gain);s.out={g,v,bonus,gain:s.gain,pay:Math.round(s.pay0),fuel:Math.round(s.fuel),late:Math.round(s.late),lost:Math.round(s.lostv),extra:Math.round(s.extra),t:s.t,n:s.n,N:s.N,to:s.o.to,from:s.port,sea:s.o.sea,cargo:s.o.cargo,hull:s.hull};s.log.push(s.out);s.sum.fuel+=s.fuel;s.sum.time+=s.t;s.sum.lost+=s.lostv;s.ports.push(s.o.to);s.ev.push(['dock',g,s.out])}
 // 항구에 든 뒤 다음 뱃길로. 다섯 번을 마치면 끝
 export function next(s){if(s.ph!=='home')return;s.port=s.o.to;s.voy++;if(s.voy>=VOY){s.ph='end';s.done=1;s.ev.push(['end']);return}s.ph='port';offers(s)}

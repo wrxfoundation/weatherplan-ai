@@ -2,7 +2,8 @@
 import{shell,$}from'../kit/shell.js';import{makeView}from'./view.js';import{makeSound}from'./sound.js';import*as F from'./facts.js';import{PORT,SEA,TAG,CARGO}from'./world.js';
 import{start,sail,step,next,leak,buy,fix,price,fixCost,pilot,shopping,PEOPLE,UP,GN,VOY,HALF,DT,clamp,ss,env,wrap,curX,canalX,canalW,rng}from'./core.js';
 let V=null;try{V=makeView($('c'))}catch(e){console.error(e)}
-const num=n=>Math.round(n).toLocaleString('ko-KR'),IDS=Object.keys(PORT),UNIT={box:'상자',oil:'칸',banana:'상자',car:'대',piano:'대',sheep:'마리',fire:'상자'},bat=w=>(w.charCodeAt(w.length-1)-44032)%28,to=w=>w+(bat(w)&&bat(w)!==8?'으로':'로'),ob=w=>w+(bat(w)?'을':'를'),sub=w=>w+(bat(w)?'이':'가');
+// 사이트 안에서만 글로 잇는다(코너만 따로 묶은 미리보기에는 글이 없다)
+const WIKI=/\/arcade\/sail\//.test(location.pathname);const num=n=>Math.round(n).toLocaleString('ko-KR'),IDS=Object.keys(PORT),UNIT={box:'상자',oil:'칸',banana:'상자',car:'대',piano:'대',sheep:'마리',fire:'상자'},bat=w=>(w.charCodeAt(w.length-1)-44032)%28,to=w=>w+(bat(w)&&bat(w)!==8?'으로':'로'),ob=w=>w+(bat(w)?'을':'를'),sub=w=>w+(bat(w)?'이':'가');
 let s,d,dp,bot=null,acc=0,clk=0,over=0,sel=0,ask=null,dive=0,held=null,keys={},tgt=null,tips={},arrT=0,shown=0,money=0,lastT=0,photo=0,warn=0;
 const day=()=>new Date(Date.now()+324e5).toISOString().slice(0,10);
 const saved=()=>{const r=G.db.run;return r&&r.mode===G.db.mode&&(r.mode!=='day'||r.day===day())?r:null};
@@ -37,13 +38,13 @@ $('of').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pic
 $('yd').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.u;if(!k)return;if(k==='fix'){if(fix(s)){G.A.ev('fix');keep()}}else if(ask!==k){ask=k;G.A.ev('ui')}else if(buy(s,k)){ask=null;G.A.ev('buy');G.pop(UP[k].n,'g',[V.cw*(V.cw>760?.35:.5),V.ch*.36]);keep()}else{G.A.ev('no');$('dt').innerHTML=`<b>${UP[k].n}</b> 돈이 ${num(price(s,k)-s.money)}닢 모자람.`;return}panel()});
 $('sl').addEventListener('click',()=>{$('sl').blur();go()});
 function go(){if(dive)return;dive=.75;$('port').hidden=true;G.A.ev('horn')}
-function leave(){dive=0;sail(s,sel);V.setup(s);$('port').hidden=$('arr').hidden=true;$('sea').hidden=false;held=tgt=null;keys={};shown=s.gain;warn=0;gear(1,1);hud(1);G.flash(.8,500,'#fff')}
+function leave(){dive=0;sail(s,sel);V.setup(s);$('port').hidden=$('arr').hidden=$('tip').hidden=true;$('sea').hidden=false;held=tgt=null;keys={};shown=s.gain;warn=0;gear(1,1);hud(1);G.flash(.8,500,'#fff')}
 const gear=(g,q)=>{g=clamp(g,0,3);if(!q&&g!==s.gear)G.A.ev('gear',g);s.gear=g;for(const b of $('gear').children)b.setAttribute('aria-pressed',+b.dataset.g===g)};
 for(const b of $('gear').children)b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();G.A.start();if(s.ph==='sea')gear(+b.dataset.g)}),b.addEventListener('click',()=>{if(s.ph==='sea')gear(+b.dataset.g)});
 function aim(){if(!held||s.ph!=='sea')return;const q=V.pick(...held),dx=q.x-s.x,dz=-q.z-s.p;if(Math.hypot(dx,dz)<2)return;s.want=clamp(Math.atan2(dx,dz),-2.6,2.6);tgt=q}
 // ── 도착
 function arrive(){const o=s.out,c=CARGO[o.cargo],f=F.SEAF[o.sea],L=[['운임',o.pay,''],o.extra&&['덤',o.extra,'pl_'],['기름',-o.fuel,'m'],['걸린 시간',-o.late,'m'],o.lost&&[o.cargo==='oil'?'새어 나간 원유':o.cargo==='sheep'?'멀미한 양':o.cargo==='fire'?'젖거나 잃은 짐':'잃은 짐',-o.lost,'m']].filter(Boolean);
-  $('arr').innerHTML=`<div class="card"><h2>${PORT[o.to].n}에 ${o.g===2?'사뿐히 댔음':o.g===1?'쿵 하고 댔음':'들이받았음'}</h2><p>${c.n} ${o.n}/${o.N}${UNIT[o.cargo]} · 배 ${Math.round(o.hull)}%</p><dl>${L.map(([a,b,k])=>`<dt>${a}</dt><dd class="${k}">${b<0?'−':b>0&&k?'+':''}${num(Math.abs(b))}</dd>`).join('')}<dt class="tt">${o.gain<0?'이번 뱃길은 밑졌음':'이번 벌이'}</dt><dd class="tt">${num(o.gain)}닢</dd></dl>${f?`<p class="ft">${f[0]}${f[1]?` <a href="../../w/${f[1]}.html" target="_blank" rel="noopener">글 읽기</a>`:''}</p>`:''}<button class="go" id="nx">${s.voy+1>=VOY?'항해 마치기':'다음 짐 고르기'}</button></div>`;$('arr').hidden=false;$('nx').addEventListener('click',nextPort)}
+  $('arr').innerHTML=`<div class="card"><h2>${PORT[o.to].n}에 ${o.g===2?'사뿐히 댔음':o.g===1?'쿵 하고 댔음':'들이받았음'}</h2><p>${c.n} ${o.n}/${o.N}${UNIT[o.cargo]} · 배 ${Math.round(o.hull)}%</p><dl>${L.map(([a,b,k])=>`<dt>${a}</dt><dd class="${k}">${b<0?'−':b>0&&k?'+':''}${num(Math.abs(b))}</dd>`).join('')}<dt class="tt">${o.gain<0?'이번 뱃길은 밑졌음':'이번 벌이'}</dt><dd class="tt">${num(o.gain)}닢</dd></dl>${f?`<p class="ft">${f[0]}${WIKI?` <a href="../../${f[1]}.html" target="_blank" rel="noopener">글 읽기</a>`:''}</p>`:''}<button class="go" id="nx">${s.voy+1>=VOY?'항해 마치기':'다음 짐 고르기'}</button></div>`;$('arr').hidden=false;$('nx').addEventListener('click',nextPort)}
 function nextPort(){if($('arr').hidden)return;$('arr').hidden=true;next(s);if(s.ph==='end'){G.db.run=null;s.ev.length=0;G.end(s.money,way(),300)}else port()}
 // ── 시간
 function tick(dt,raw){const play=G.mode==='play';clk+=raw;
@@ -61,7 +62,7 @@ function hud(f){const t=clk;if(!f&&t-lastT<.1)return;lastT=t;const b=$('sc'),g=M
   const H=$('hl').children,u=H[0].lastChild;u.style.setProperty('--w',s.hull+'%');u.style.setProperty('--c',s.hull<30?'#ff8a70':s.hull<60?'#ffd873':'#9ff0c4');H[1].hidden=s.roll<.18;const r=H[1].lastChild;r.style.setProperty('--w',clamp(s.roll/1.1*100,0,100)+'%');r.style.setProperty('--c',s.roll>.5?'#ff8a70':'#ffd873');
   const e=s.e||{},W=e.w||0,k=W<1?0:Math.cos(wrap(s.hd-Math.atan2(e.wx,e.wp)));$('wv').innerHTML=`<b>${s.w.L-s.p<160?`부두까지 ${Math.max(0,Math.round(s.w.L-s.p))}`:`${PORT[s.o.to].n}까지 ${Math.round(s.p/s.w.L*100)}%`}</b><span>${e.eye>.5?'태풍의 눈':W<3?'잔잔함':(W>20?'사나운 ':W>11?'센 ':'')+(k>.6?'뒤바람':k<-.6?'맞바람':'옆바람')}</span>`;
   chart(e);
-  if(bot)return;const left=s.w.L-s.p;if(s.t>1&&s.t<1.3)once('go','바다를 누르면 그쪽으로 뱃머리가 돎',5e3);else if(s.t>8&&s.t<8.3)once('gear','빠를수록 기름이 세제곱으로 듦. 오른쪽에서 빠르기를 고르기',5e3);
+  if(bot)return;const left=s.w.L-s.p;if(s.t>3.3&&s.t<3.6)once('go','바다를 누르면 그쪽으로 뱃머리가 돎',5e3);else if(s.t>10&&s.t<10.3)once('gear','빠를수록 기름이 세제곱으로 듦. 오른쪽에서 빠르기를 고르기',5e3);
   if(t-warn>7){if(s.roll>.42&&s.beam>.5){warn=t;once('beam','옆에서 오는 물결임. 뱃머리를 물결 쪽이나 바람 뒤쪽으로',3600)}else if(left<75&&left>50&&s.gear>0){warn=t;once('dock','곧 부두임. 「천천히」로 늦춰야 사뿐히 댐',4200)}else if(Math.abs(e.cp||0)>1.5){warn=t;once(e.cp>0?'cu':'cd',e.cp>0?'밝은 옥빛 물결은 뒤에서 미는 해류임. 올라타면 기름이 덜 듦':'짙은 남빛 물결은 거슬러 오는 해류임. 비켜 가기',4200)}}}
 // 해도: 앞에 무엇이 있는지
 const MC=$('map'),mx=MC.getContext('2d');function chart(e){const q=2,W=MC.clientWidth*q,H=MC.clientHeight*q;if(MC.width!==W||MC.height!==H){MC.width=W;MC.height=H}if(!W)return;const w=s.w,X=x=>(x/HALF*.46+.5)*W,Y=p=>H-10-(p/w.L)*(H-26),k=(H-26)/w.L,T=clk;mx.clearRect(0,0,W,H);
@@ -93,7 +94,7 @@ function events(){const play=G.mode==='play';for(const e of s.ev){const[n,a,b,c]
   else if(n==='crush'){E('ice');V.splash(b?s.x:s.x,-s.p-4,1.4)}
   else if(n==='bank'){G.pop('둑에 걸림','no',at(5));E('crash',9);V.shake=.5}
   else if(n==='edge')G.tip('여기부터는 뱃길 밖임. 가운데로',2600);
-  else if(n==='dock'){arrT=0;photo=0;s.sh=0;G.note(s.o.to);held=tgt=null;if(a===2){E('dock');G.slow(.5,.4);G.pop('사뿐','big',at(5))}else{E('crash',a?4:14);V.shake=a?.25:.9;G.hit(.1)}E('horn');$('sea').hidden=true;G.save()}
+  else if(n==='dock'){arrT=0;photo=0;s.sh=0;G.note(s.o.to);held=tgt=null;if(a===2){E('dock');G.slow(.5,.4);G.pop('사뿐','big',at(5))}else{E('crash',a?4:14);V.shake=a?.25:.9;G.hit(.1)}E('horn');$('sea').hidden=$('tip').hidden=true;G.save()}
   else if(n==='sunk'){over=0;photo=0;E('sunk');held=tgt=null;G.slow(.35,.8);G.ban('','배가 가라앉음','모두 구명정으로 옮겨 탔음',3200);$('sea').hidden=true}}s.ev.length=0}
 // 처음부터 · 다시 하기는 새 판
 $('re2').addEventListener('click',()=>{G.db.run=null;G.save()},true);document.querySelector('.seg').addEventListener('click',()=>setTimeout(()=>$('go').textContent=saved()?'이어 하기':'배 띄우기'));
