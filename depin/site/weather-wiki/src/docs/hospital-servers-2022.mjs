@@ -30,7 +30,7 @@ export default {
 === 40분 사이에 열일곱 대
 가이스의 첫 경보는 오전 11시 29분에 울렸습니다. 서버실이 26℃였어요. 평소 목표는 20℃입니다. 한낮이 되자 에어컨이 스스로 멈추기 시작합니다. 12시 50분부터 40분 동안 **열일곱 대**가 잇달아 꺼졌습니다[^1].
 
-왜 하필 가장 더울 때 꺼질까요? 에어컨은 방의 열을 바깥으로 버리는 기계입니다. 바깥이 너무 뜨거우면 열을 버리지 못하고, 기계가 망가지지 않도록 스스로 멈춰요. 가장 필요한 순간에 손을 놓는 셈입니다.
+왜 하필 가장 더울 때 꺼질까요? 에어컨은 방의 열을 바깥으로 버리는 기계입니다. 바깥이 너무 뜨거우면 열을 버리지 못하고, 기계가 망가지지 않도록 스스로 멈춰요. [*가장 필요한 순간에 손을 놓는 셈입니다.]
 
 직원들은 바깥 기계에 물을 뿌려 식혀 보려고 했습니다. 세인트토머스에서는 호스를 잇는 부품이 말썽이었고, 가이스에서는 물을 끌어올 곳을 찾느라 시간이 갔어요[^2][^3]. 바깥은 40℃였습니다.
 
@@ -78,8 +78,9 @@ export default {
 == 여담
 * 같은 날 런던에서는 세계적인 클라우드 회사의 데이터센터도 멈췄다. 여러 벌로 마련해 둔 냉방 장치가 **한꺼번에** 고장 났다는 설명이 나왔다[^5]. 예비 장치도 같은 더위 속에 있었다.
 * 종이 병원으로 바뀐 사실을 알리는 정식 경보는 오후 5시 45분에 나갔다. 서버가 멈춘 지 몇 시간 뒤였다[^1].
-* 코닝스비의 새 기록은 2019년에 세운 38.7℃보다 1.6℃ 높았다[^4]. 기온 기록은 0.1℃ 차이로 바뀌는 일이 많다. [*한국의 최고기온 이야기는 [[yangsan-hottest-day|양산의 가장 더운 날]]에 있다.]
+* 코닝스비의 새 기록은 2019년에 세운 38.7℃보다 1.6℃ 높았다[^4]. 기온 기록은 0.1℃ 차이로 바뀌는 일이 많다. 한국의 최고기온 이야기는 [[yangsan-hottest-day|양산의 가장 더운 날]]에 있다.
 * 사람의 몸도 더위에 약하지만 기계도 마찬가지다. [[summer-1994|1994년 여름]]과 [[death-valley-1913|데스밸리의 기록]], [[el-azizia-1922|지워진 58℃]]를 읽을 때, 그 온도에서 무엇이 멈출지 떠올려 보면 숫자가 다르게 보인다.
+* 컴퓨터의 열을 피하는 다른 방법도 있다. [[underwater-servers|바다에 가라앉히거나]], 더운 날에는 [[bitcoin-heatwave-2023|아예 끄고 돈을 받거나]].
 `,
   tail: ['영국이 40℃를 처음 넘었다면 한국에서 가장 더웠던 날은 몇 ℃였을까요?', 'yangsan-hottest-day'],
   src: [['가이스와 세인트토머스 병원 재단 「IT 비상 사고 검토 보고서」(2023)', 'https://guysandstthomas.nhs.uk/media/13017/IT%2Bcritical%2Bincident%2Breview'], ['데이터센터 전문지 DCD 「런던 병원 서버 중단에 140만 파운드」(2023)', 'https://www.datacenterdynamics.com/en/news/outage-at-london-hospitals-cost-nhs-14m-when-heatwave-brought-down-two-data-centers/'], ['오픈데모크라시 「폭염이 부른 병원 전산 마비」(2023)', 'https://www.opendemocracy.net/en/guys-st-thomas-heatwave-2022-critical-incident-review/'], ['영국 기상청 「기록적인 고온 확인」(2022)', 'https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2022/record-high-temperatures-verified'], ['DCD 「폭염 속 런던 데이터센터 중단, 여러 냉방 장치의 동시 고장」(2022)', 'https://www.datacenterdynamics.com/en/news/googles-london-data-center-outage-during-heatwave-caused-by-simultaneous-failure-of-multiple-redundant-cooling-systems']],

@@ -67,6 +67,7 @@ export default {
 * 드론에게 좋은 날씨는 관측하는 사람에게도 좋은 날씨다. 날씨가 궂은 때일수록 자료가 필요한데, 그때 드론은 뜨지 못한다. [*그래서 태풍 속은 지금도 비행기와 떨어뜨리는 관측 장비가 맡는 일이 많다.]
 * 바람이 센 하늘길은 [[jet-stream|제트기류]]처럼 훨씬 높은 곳에 있다. 드론이 겪는 바람은 건물과 산이 흩어 놓은 낮은 바람이다.
 * 한 시간에 1mm는 우산을 쓸까 말까 망설이는 비다. 반대쪽 끝은 [[hourly-rain-record|한 시간에 내린 비의 기록]]에 있다.
+* 하늘을 나는 다른 기계의 사고는 [[balloon-airliner-2025|날씨 기구와 부딪힌 여객기]]에, 비에 속은 땅 위의 기계는 [[robotaxi-flood-2026|물길로 들어간 무인 택시]]에 있다.
 `,
   tail: ['초속 10m의 바람은 나무와 파도를 어떻게 흔들까요?', 'beaufort-scale'],
   src: [['가오 외 「소형 드론이 날 수 있는 날씨의 세계 지도」 사이언티픽 리포츠(2021)', 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8187708/'], ['캘거리대 「날씨가 상업용 드론의 확산을 막을 수 있다」(2021)', 'https://ucalgary.ca/news/weathers-effects-commercial-drones-may-hinder-their-widespread-use'], ['AP 통신 · CBS 「개막식 드론은 뜨지 않았다」(2018)', 'https://www.cbsnews.com/colorado/news/drones-grounded-opening-ceremony'], ['엔가젯 「올림픽 드론 1,218대 공연」과 바로잡음(2018)', 'https://www.engadget.com/2018-02-09-intel-olympic-light-show-1-218-drones.html']],

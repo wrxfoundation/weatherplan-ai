@@ -32,7 +32,7 @@ export default {
 === 센티미터의 농사
 왜 트랙터가 위성을 볼까요? 줄을 맞추기 위해서입니다.
 
-요즘 씨 뿌리는 기계는 아주 넓습니다. 예전에는 옆줄에 금을 그어 주는 쇠막대가 있었는데, 위성 안내를 믿고 그 막대를 떼어 내면서 기계를 더 넓게 만들 수 있었어요[^3]. 위성 신호에 땅 위 기준점의 보정 신호를 더하면 센티미터까지 맞습니다. 심은 자리를 기억해 두었다가 비료도 거두기도 같은 줄로 들어가죠[^1].
+요즘 씨 뿌리는 기계는 아주 넓습니다. 예전에는 옆줄에 금을 그어 주는 쇠막대가 있었는데, 위성 안내를 믿고 그 막대를 떼어 내면서 기계를 더 넓게 만들 수 있었어요[^3]. [*위성 신호에 땅 위 기준점의 보정 신호를 더하면 센티미터까지 맞습니다.] 심은 자리를 기억해 두었다가 비료도 거두기도 같은 줄로 들어가죠[^1].
 
 그러니 심는 날 줄이 삐뚤어지면 그날로 끝이 아닙니다. 가을에 거둘 때까지 어긋난 줄이 따라와요. 농기계 대리점은 정확도가 크게 떨어졌으니 **심지 말고 기다리라**는 뜻의 안내를 돌렸습니다[^1].
 
@@ -64,7 +64,7 @@ export default {
 * 2024년 10월 거두는 철에도 폭풍이 왔다. 한 농부의 트랙터는 왼쪽으로 한 줄, 오른쪽으로 한 줄 춤추듯 옮겨 갔다고 한다[^2]. 미국 캔자스주립대는 농부에게 우주날씨 예보의 막대그래프를 보라고 권한다. 초록이면 나가고 빨강이면 기다리라는 식이다[^6].
 * 농기계 회사의 한 담당자는 중서부 농부의 80% 넘게가 위치 신호를 무언가에 쓰고, 절반은 거의 모든 기계에 한 해 내내 쓴다고 어림했다[^2].
 * 비를 기다리는 농부의 이야기는 [[cheugugi|측우기]]만큼 오래됐다. 해의 날씨까지 살펴야 하게 된 것은 이번이 처음에 가깝다.
-* [[st-elmos-fire|세인트 엘모의 불]]도 하늘의 전기가 눈에 보이는 일이지만 폭풍 구름이 만든다. 오로라는 구름보다 훨씬 높은 곳의 일이다. [*화성에도 지구와 다른 폭풍이 있다. [[martian-storm|화성의 폭풍]]을 보라.]
+* [[st-elmos-fire|세인트 엘모의 불]]도 하늘의 전기가 눈에 보이는 일이지만 폭풍 구름이 만든다. 오로라는 구름보다 훨씬 높은 곳의 일이다. 화성에도 지구와 다른 폭풍이 있다. [[martian-storm|화성의 폭풍]]을 보라.
 `,
   tail: ['그날 밤 트랙터를 세운 빛은 하늘에서 어떻게 만들어질까요?', 'aurora'],
   src: [['404 미디어 「태양 폭풍이 심는 철 트랙터의 위치 안내를 멈추다」(2024)', 'https://www.404media.co/solar-storm-knocks-out-tractor-gps-systems-during-peak-planting-season'], ['스페이스닷컴 「태양 폭풍과 귀신 들린 트랙터」', 'https://www.space.com/the-universe/sun/wonky-row-crops-and-possessed-tractors-the-surprising-impact-of-solar-storms-on-modern-farming'], ['일리노이대 팜독 데일리 「5월 10일 위치 신호 장애와 농가 수익」(2024)', 'https://farmdocdaily.illinois.edu/2024/05/how-will-the-gps-outage-on-may-10-affect-us-farm-profitability.html'], ['미네소타 공영 라디오 「개넌 폭풍이 옥수수 농가에 끼친 손해」(2026)', 'https://www.mprnews.org/story/2026/06/11/gannon-solar-storm-cost-corn-growers-a-billion-dollars'], ['우주날씨 워크숍 발표 요약 「개넌 폭풍이 옥수수에 준 영향」(2025)', 'https://cpaess.ucar.edu/abstract-sww-2025/impact-gannon-storm-corn-economic-assessment-agricultural-production-and-revenue'], ['캔자스주립대 「태양 활동과 농기계 위치 신호」(2025)', 'https://www.ksre.k-state.edu/news-and-publications/news/stories/2025/04/agriculture-solar-weather-gps-outage.html']],
