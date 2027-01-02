@@ -92,7 +92,7 @@ function choose(n){
   li.forEach((x,k)=>{const i=id[k],b=bt[k];b.disabled=true;x.classList.remove('on');
    if(od){const m=g.indexOf(i),y=m===i;$('.gno',x).textContent=i+1;x.classList.add(y?'y':'n');b.setAttribute('aria-label',`${i+1}번째 ${q.l[i]}${y?', 맞힘':`, 내 답은 ${m+1}번째`}`);if(!y)$('button>span',x).insertAdjacentHTML('beforeend',`<small class="gmy">내 답은 ${m+1}번째</small>`)}
    else{x.classList.toggle('my',i===g);x.classList.toggle('n',i===g&&i!==q.ok);b.setAttribute('aria-label',q.l[i]+(i===q.ok?', 정답':'')+(i===g?', 내 답':''))}});
-  $('.gme',el).innerHTML=od?(hit===q.l.length?'<b>네 자리를 모두 맞혔습니다.</b>':`<b>${hit?`네 자리 가운데 ${hit}자리를 맞혔습니다.`:'모두 다른 자리였습니다.'}</b> <span>위에 바른 차례로 다시 놓았습니다.</span>`):`내 예측 <b>${q.l[g]}</b> <span>${hit?'맞혔습니다.':`실제로는 「${q.l[q.ok]}」 쪽이었습니다.`}</span>`;
+  $('.gvxe',el).innerHTML=od?(hit===q.l.length?'<b>네 자리를 모두 맞혔습니다.</b>':`<b>${hit?`네 자리 가운데 ${hit}자리를 맞혔습니다.`:'모두 다른 자리였습니다.'}</b> <span>위에 바른 차례로 다시 놓았습니다.</span>`):`내 예측 <b>${q.l[g]}</b> <span>${hit?'맞혔습니다.':`실제로는 「${q.l[q.ok]}」 쪽이었습니다.`}</span>`;
   mark();bar();if(live)$('.gvd',el).scrollIntoView({block:'nearest',behavior:still()?'auto':'smooth'})};
  bt.forEach((b,k)=>{b.disabled=false;b.addEventListener('click',()=>{const i=id[k],at=sel.indexOf(i);if(od){if(at<0)sel.push(i);else sel.splice(at,1)}else sel=[i];say()})});
  ok.addEventListener('click',()=>{got[q.id]=od?[...sel]:sel[0];save();done(1)});
@@ -122,7 +122,7 @@ function show(n,live){
  const top=Math.max(c.mx,g),low=Math.min(c.mn,g),HI=q.d==='apr'?hi:top>hi||top<q.hi*.6&&q.lo>=0||hi>q.hi*1.05?top*1.1:hi,LO=q.d==='apr'?S.lo:q.lo<0?Math.min(q.lo,low*1.1):S.lo>0?Math.min(q.lo,low):0;
  c.box.hidden=true;S.done=true;S.p=0;
  const da=dir(c.a,b,q.d,DF(q)),dg=dir(c.a,g,q.d,DF(q)),off=q.df?(Math.abs(g-b)<=(q.hi-q.lo)*.04?0:1):q.d==='apr'?(Math.abs(g-b)<=1.5?0:1):Math.abs(g-b)/b,say=da!==dg?(dg===0?`실제로는 ${q.d==='apr'?(da>0?'늦어졌습니다':'빨라졌습니다'):da>0?'올랐습니다':'내렸습니다'}.`:da===0?'실제로는 거의 그대로였습니다.':'방향이 반대였습니다.'):off<=.1?'거의 맞혔습니다.':`방향을 맞혔습니다. 실제로는 ${(da>0)===(b>g)?'더 크게':'더 작게'} 움직였습니다.`;
- const fin=()=>{el.classList.add('done');$('.gme',el).innerHTML=`내 예측 <b>${fm(g,q.d)}${q.unit}</b> <span>${say}</span>`;const s=$('[data-side]',el);if(s&&!s.firstChild)chart(s,q.side,{quiz:0}).draw();mark();bar();c.svg.setAttribute('aria-label',`${q.yl} 그래프. ${nm(q.cut)} ${fm(c.a,q.d)}${q.unit}, ${nm(q.at)} ${fm(b,q.d)}${q.unit}`)};
+ const fin=()=>{el.classList.add('done');$('.gvxe',el).innerHTML=`내 예측 <b>${fm(g,q.d)}${q.unit}</b> <span>${say}</span>`;const s=$('[data-side]',el);if(s&&!s.firstChild)chart(s,q.side,{quiz:0}).draw();mark();bar();c.svg.setAttribute('aria-label',`${q.yl} 그래프. ${nm(q.cut)} ${fm(c.a,q.d)}${q.unit}, ${nm(q.at)} ${fm(b,q.d)}${q.unit}`)};
  if(!live||still()){S.lo=LO;S.hi=HI;S.p=1;c.draw();fin();if(live)$('.gvd',el).scrollIntoView({block:'nearest'});return}
  tween(450,k=>{S.lo=lo+(LO-lo)*ease(k);S.hi=hi+(HI-hi)*ease(k);c.draw()},()=>tween(1300,k=>{S.p=k*(2-k);c.draw()},()=>{S.p=1;c.draw();fin();$('.gvd',el).scrollIntoView({block:'nearest',behavior:'smooth'})}));
 }
