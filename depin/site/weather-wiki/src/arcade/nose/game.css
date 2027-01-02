@@ -44,3 +44,6 @@ section{position:absolute;inset:0;display:grid;align-items:end;justify-items:cen
 @media (max-height:520px){#end .card{display:grid;grid-template-columns:1fr 1fr;width:min(720px,100%)}.ph{aspect-ratio:auto;height:100%}.ttl{margin-top:0}#home .ttl{text-align:left;margin-left:max(16px,env(safe-area-inset-left))}.dock{margin:auto 0 0 auto}#ban{bottom:8%}#ban b{font-size:28px}}
 @media (min-width:900px) and (min-height:521px){#home .ttl{text-align:left;margin:6vh 0 0 5vw}.dock{margin:auto 5vw 4vh auto}.sc>b{font-size:52px}#ban{bottom:12%}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}#spl.go1,#spl.stay{animation-duration:1s!important}}
+
+/* 공유 창의 그림 기호에는 선을 두르지 않는다 */
+.ws-to svg:not(.l){stroke:none}
