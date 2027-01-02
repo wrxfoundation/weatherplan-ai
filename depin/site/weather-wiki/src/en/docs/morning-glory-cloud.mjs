@@ -2,7 +2,7 @@ export default {
   title: 'The Morning Glory cloud',
   hook: 'At sunrise, a cloud rolls in from one end of the sky to the other',
   lead: 'In Burketown, near the coast of northern Australia, there are people who look up at the sky before dawn in spring. If they are lucky, a round cloud stretching from one horizon to the other comes rolling toward the town. All at once a squall starts up, lasts for five or ten minutes and stops. Where has this cloud been rolling in from all night?',
-  tags: ['Clouds', 'Australia', 'Sea breeze', 'Gliders', 'Atmospheric waves'],
+  tags: ['Clouds', 'Australia', 'Sea breezes', 'Gliders', 'Atmospheric waves'],
   place: 'Burketown, Queensland, Australia',
   names: ['Morning Glory cloud', 'Morning Glory', 'Burketown', 'Gulf of Carpentaria'],
   alt: 'A long roll cloud slanting across a pink sky with a white glider flying in front of it, above a plain with a winding river, a rusty water tank and a windmill',
