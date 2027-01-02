@@ -30,7 +30,8 @@ const fail=m=>{console.error('빌드 멈춤: '+m);process.exit(1)};
 const docs=await load();if(process.exitCode)fail('읽지 못한 문서가 있음');
 for(const s of ODDDOCS){const d=docs.get(s);if(d&&!d.tags.includes(ODD))d.tags=[...d.tags,ODD]}
 // 태그로 저절로 모이는 장르. 글이 열 편이 안 되면 장르 칸을 만들지 않는다
-for(const[k,...t]of[['odd',ODD],['crime','범죄','범죄와 재판'],['love','사랑'],['really','정말일까'],['discovery','발명과 발견'],['future','앞으로의 날씨'],['home','집과 옷'],['whatif','만약에 날씨'],['taste','음식'],['joseon','조선의 이상한 하늘']]){const l=[...docs.values()].filter(d=>d.tags.some(x=>t.includes(x)));if(l.length<10&&k!=='odd'){if(k!=='discovery')delete GENRES[k];continue}if(k==='discovery')GENRES[k]=t[0];for(const d of l)if(!d.genre.includes(k)){d.own=d.own||d.genre;d.genre=[...d.genre,k]}} // own: 글에 적힌 장르(check.mjs 는 이것만 센다)
+const NOTASTE=['bleeding-polenta-1819','buffalo-christmas-2022','thunder-milk','pot-in-pot-1995','coolgardie-safe-1890s','hot-tea-heat']; // 음식 태그가 있지만 맛 이야기는 아닌 글
+for(const[k,...t]of[['odd',ODD],['crime','범죄','범죄와 재판'],['love','사랑'],['really','정말일까'],['discovery','발명과 발견'],['future','앞으로의 날씨'],['home','집과 옷'],['whatif','만약에 날씨'],['taste','음식','포도주','술','김장','곶감','커피'],['joseon','조선의 이상한 하늘']]){const l=[...docs.values()].filter(d=>d.tags.some(x=>t.includes(x))&&!(k==='taste'&&NOTASTE.includes(d.slug)));if(l.length<10&&k!=='odd'){if(k!=='discovery')delete GENRES[k];continue}if(k==='discovery')GENRES[k]=t[0];for(const d of l)if(!d.genre.includes(k)){d.own=d.own||d.genre;d.genre=[...d.genre,k]}} // own: 글에 적힌 장르(check.mjs 는 이것만 센다)
 const imgOk=d=>['-1600.webp','-800.webp','-og.jpg'].every(f=>fs.existsSync(path.join(S,'img',d.img+f)));
 for(const d of[...docs.values()]){const{e}=lint(d,docs,!DRAFT);if(!imgOk(d))e.push('그림 없음 '+d.img);if(!e.length)continue;if(DRAFT){docs.delete(d.slug);console.warn('뺌',d.slug,e.join(' / '))}else fail(d.slug+': '+e.join(' / '))}
 const ko=new Intl.Collator('ko'),ALL=[...docs.values()].sort((a,b)=>ko.compare(a.title,b.title)),has=s=>docs.has(s);
