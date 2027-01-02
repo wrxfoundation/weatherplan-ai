@@ -229,8 +229,8 @@ def sailboat(b,L=3.4,c='f7f5ee',bot='c9402f',sail=('fffaf0','e5432f'),H=4.0):
         V=[p for g in G for p in g];F=[];C=[]
         for j in range(m):
             for i in range(n):
-                f=(j*(n+1)+i,j*(n+1)+i+1,(j+1)*(n+1)+i+1,(j+1)*(n+1)+i);k=mixc(col,h('9aa4ad','cloth'),.18 if j%3==0 else 0);F+=[f,tuple(reversed(f))];C+=[k,k]
-        b.add(V,F,C)
+                f=(j*(n+1)+i,j*(n+1)+i+1,(j+1)*(n+1)+i+1,(j+1)*(n+1)+i);k=mixc(col,h('9aa4ad','cloth'),.18 if j%3==0 else 0);F.append(f);C.append(k)
+        b.add(V,F,C);b.add(V,[tuple(reversed(f)) for f in F],C) # 앞뒤를 따로 둔다: 한 꼭짓점을 함께 쓰면 결이 뭉개져 한쪽이 사라진다
     sailp((mx_-.05*u,0,1.05*u),(-1.38*u,0,1.02*u),(mx_-.05*u,0,(H-.12)*u),.26*u,h(sail[0],'cloth'));sailp((1.72*u,0,.72*u),(mx_+.12*u,0,.95*u),(mx_+.02*u,0,(H-.5)*u),.24*u,h(sail[1],'cloth'),bat=False)
     for p in((1.78*u,0,.66*u),(-1.62*u,0,.55*u),(mx_-.05*u,.5*u,.5*u),(mx_-.05*u,-.5*u,.5*u)):b.tube([(mx_-.02*u,0,(H-.1)*u),p],.007*u,h('5a626c'),4)
     b.add([(mx_-.02*u,0,H*u),(mx_-.02*u,0,(H+.22)*u),(mx_-.42*u,.05*u,(H+.13)*u)],[(0,1,2),(2,1,0)],h(sail[1],'cloth'));b.tube([(mx_-.02*u,0,H*u),(mx_-.02*u,0,(H+.24)*u)],.012*u,al,5)

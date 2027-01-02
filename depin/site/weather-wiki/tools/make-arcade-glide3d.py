@@ -11,6 +11,14 @@ ALL=[]
 class B: # 면을 모아 한 덩이로. 면마다 빛깔
     def __init__(s):s.v=[];s.f=[];s.c=[];s.n=[];s.sm=[]
     def add(s,V,F,col,N=None,smooth=True):
+        # 같은 꼭짓점으로 앞뒤 두 면을 적으면 결이 서로 지워진다. 뒷면은 꼭짓점을 따로 둔다
+        if N is None and len(F)>1:
+            sn_,A,Bk=set(),[],[]
+            for i,f in enumerate(F):
+                k=tuple(sorted(f));(Bk if k in sn_ else A).append(i);sn_.add(k)
+            if Bk:
+                for I in(A,Bk):s.add(V,[F[i] for i in I],[col[i] for i in I] if isinstance(col,list) else col,None,smooth)
+                return
         b=len(s.v);s.v+=[tuple(v) for v in V];s.n+=[tuple(n) for n in N] if N else [None]*len(V)
         for i,f in enumerate(F):s.f.append(tuple(b+k for k in f));s.c.append(col[i] if isinstance(col,list) else col);s.sm.append(smooth)
     def box(s,c,d,col,rot=(0,0,0),bev=None):
@@ -36,6 +44,7 @@ class B: # 면을 모아 한 덩이로. 면마다 빛깔
         s.add(V,F,col,N)
     def tube(s,pts,r,col,n=8,r1=None,cap=True):
         V=[];F=[];m=len(pts);pts=[Vector(p) for p in pts];x=None
+        if isinstance(r,(list,tuple)) and len(r)!=m:r=list(np.interp(np.linspace(0,1,m),np.linspace(0,1,len(r)),r)) # 굵기를 덜 적었으면 사이를 채운다
         for j,p in enumerate(pts):
             d=(pts[min(j+1,m-1)]-pts[max(j-1,0)]).normalized()
             x=d.orthogonal().normalized() if x is None else (x-d*x.dot(d)).normalized()
