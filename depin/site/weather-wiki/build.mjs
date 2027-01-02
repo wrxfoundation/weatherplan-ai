@@ -74,7 +74,7 @@ const card=(d,i)=>`<article class="it" data-s="${d.slug}"><span class="pic">${pi
 const NAME='날씨위키 Weather WIKI';
 // 목록과 도구 쪽이 바뀐 날: 가장 늦게 확인한 문서의 날짜
 const NEWEST=ALL.reduce((a,d)=>d.checked>a?d.checked:a,CHECKED);
-const DO=['learn','learn-play','learn-exp','learn-data','sounds','loop-studio','forecaster','make-a-planet','detective','fakes','museum','butterfly','forecast-2100','trial','other-worlds','other-bodies','that-day','sky-elevator','space-day','where','lab','birthday-typhoon']; // 메뉴에서 「체험」에 드는 쪽
+const DO=['learn','learn-play','learn-exp','learn-data','learn-ask','learn-teach','sounds','loop-studio','forecaster','make-a-planet','detective','fakes','museum','butterfly','forecast-2100','trial','other-worlds','other-bodies','that-day','sky-elevator','space-day','where','lab','birthday-typhoon']; // 메뉴에서 「체험」에 드는 쪽
 const SIMU=m=>(HTML?'sim/index.html':'sim')+(m?'?m='+m:'');
 function page({title,desc,url,og,body,here,ld,home,md,cls='',js='',no}){
 title=title.replace(/(^| \| )날씨위키$/,'$1'+NAME);if(title.indexOf(NAME)<0)title+=' | '+NAME;desc=brief(desc);og=ogOf(url,og);ld=graph({ld,url,title,desc,og,home,no,site,checked:NEWEST});
