@@ -32,6 +32,7 @@ const SHR=fs.existsSync(path.join(S,'share.js')); // 공유 창
 const QZ=fs.existsSync(path.join(S,'quiz.mjs'))?await import('./src/quiz.mjs'):null; // 오늘의 날씨 세 문제
 const WND=fs.existsSync(path.join(S,'winds.mjs'))?await import('./src/winds.mjs'):null; // 바람 이름 지도
 const GNL=fs.existsSync(path.join(S,'lineage.mjs'))?await import('./src/lineage.mjs'):null; // 기상과학 계보도
+const QTS=fs.existsSync(path.join(S,'quotes.mjs'))?await import('./src/quotes.mjs'):null; // 옛사람의 날씨 명언
 const CHAP={...(LIVE&&{live:'#now'}),...(EXT&&{extremes:'#best'})};
 export const CONFIG={site:'https://weatherwiki.vercel.app',contact:'',verify:{google:'',naver:''}}; // contact: 정정 요청 받을 주소. verify: 검색 도구가 주는 소유 확인 값. 비우면 나오지 않는다
 const {site,contact}=CONFIG,L=s=>(CHAP[s]?'records':s)+(HTML?'.html':'')+(CHAP[s]||''),HOME=HTML?'index.html':'./';
@@ -157,7 +158,7 @@ function idxTable(l,name,h1,g,more=''){const h2=l.some(x=>x.n);
     return`<tr data-t="${o.t}">${cap(o,h2)}<td><ul>${e.map(([k,v])=>`<li><a href="${o.u?o.u(v[0]):o.h+(k==='그 밖의 곳'?'':'&amp;t='+encodeURIComponent(k))}" data-m="${v.map(d=>d.slug).join(' ')}"><span>${k}</span> <small>${v.length}</small></a></li>`).join('')}</ul>${o.p||''}</td></tr>`}).join('')}${more}</tbody></table>`}
 const NOTE={storm:'이름이 붙은 바람과 바다의 회오리',twist:'땅에 닿은 회오리와 갑자기 내리꽂힌 바람',bolt:'하늘에서 떨어진 불과 얼음',rain:'한 방울의 모양부터 도시를 삼킨 물까지',snow:'결정 하나부터 도시를 멈춘 폭설까지',cold:'얼마나 추우면 무슨 일이 생기나',hot:'가장 뜨거웠던 날과 말라 버린 땅',wind:'배와 다리와 풍선을 움직인 바람',cloud:'앞이 안 보이던 날과 구름의 이름',light:'무지개와 오로라, 하늘이 부린 눈속임',sea:'파도와 해류와 바다에서 길 잃은 사람들',dust:'모래와 재가 해를 가린 날',air:'집과 굴과 공장 안의 공기',space:'다른 별의 비와 태양이 보낸 바람',life:'날씨에 휘말린 동물과 꽃',watch:'재고 맞히고 틀린 사람들'};
 // 갈래 칸 아래에 같은 높이로 놓는 새 쪽 칸. 쪽을 만드는 파일이 있을 때만 나온다: [파일, 주소, 아이콘, 이름, 한 줄]
-const LIFE=[['indoor','indoor','house','기상 · 실외 · 실내','하늘의 일, 바깥에서 겪은 날씨, 방 안의 공기로 나누어 봅니다.'],['almanac2026','almanac-2026','cal','2026 날씨 연감','추웠던 1월부터 겨울 장마의 12월까지, 지난 한 해 하늘이 한 일을 달마다 적었습니다.'],['industry','industry','gauge','날씨로 일하는 산업','바람이 몇 m면 크레인이 멈추고, 몇 도면 일을 쉴까요.'],['laws','laws','scale','날씨 법령','몇 도면 일을 멈추고 교실은 몇 도여야 하는지 찾아봅니다.'],['money','money','bars','날씨와 돈','추위를 사고팔고, 기후 위험을 적어 내고, 탄소에 값을 매깁니다.'],['instruments','instruments','loupe','날씨를 재는 기구','땅속부터 우주까지, 무엇으로 어디에 놓고 재는지 봅니다.'],['live','records','medal','라이브 날씨와 기록','오늘 친 번개를 지금 세어 보고, 가장 크고 별난 날씨 기록과 견줍니다.'],['orbit','space-day','cal','우주에서 본 그날','날짜를 고르면 그날 위성이 찍은 지구와 한반도의 사진이 나옵니다.'],['where','where','pin','여기가 어디게','날씨 단서만 보고 어느 도시인지 맞힙니다. 하루에 한 문제입니다.'],['words','words','dict','날씨 단어 사전','는개와 소소리바람부터 강수 확률까지, 낱말의 뜻을 초성으로 찾습니다.'],['winds','winds','wind','바람 이름 지도','미스트랄, 시로코, 양간지풍. 이름난 바람 72가지가 부는 쪽과 달을 지도에서 봅니다.'],['lineage','lineage','kin','기상과학 계보도','갈릴레이에서 기후 모형까지, 날씨를 밝힌 사람이 누구에게서 누구로 이어졌는지 따라갑니다.'],['proverbs','proverbs','quote','나라별 날씨 속담','47곳에 전하는 말 118개. 지도에서 나라를 골라 정말 맞는지도 봅니다.'],['emoji','emoji','spark','날씨 이모티콘','해와 비와 눈을 젤리처럼 빚은 그림. 하나씩 받아 씁니다.'],['companies','companies','list','세계의 날씨기업','날씨를 재고, 내다보고, 위험을 떠안는 회사와 블록체인 쪽.']].filter(x=>fs.existsSync(path.join(S,x[0]+'.mjs')));
+const LIFE=[['indoor','indoor','house','기상 · 실외 · 실내','하늘의 일, 바깥에서 겪은 날씨, 방 안의 공기로 나누어 봅니다.'],['almanac2026','almanac-2026','cal','2026 날씨 연감','추웠던 1월부터 겨울 장마의 12월까지, 지난 한 해 하늘이 한 일을 달마다 적었습니다.'],['industry','industry','gauge','날씨로 일하는 산업','바람이 몇 m면 크레인이 멈추고, 몇 도면 일을 쉴까요.'],['laws','laws','scale','날씨 법령','몇 도면 일을 멈추고 교실은 몇 도여야 하는지 찾아봅니다.'],['money','money','bars','날씨와 돈','추위를 사고팔고, 기후 위험을 적어 내고, 탄소에 값을 매깁니다.'],['instruments','instruments','loupe','날씨를 재는 기구','땅속부터 우주까지, 무엇으로 어디에 놓고 재는지 봅니다.'],['live','records','medal','라이브 날씨와 기록','오늘 친 번개를 지금 세어 보고, 가장 크고 별난 날씨 기록과 견줍니다.'],['orbit','space-day','cal','우주에서 본 그날','날짜를 고르면 그날 위성이 찍은 지구와 한반도의 사진이 나옵니다.'],['where','where','pin','여기가 어디게','날씨 단서만 보고 어느 도시인지 맞힙니다. 하루에 한 문제입니다.'],['words','words','dict','날씨 단어 사전','는개와 소소리바람부터 강수 확률까지, 낱말의 뜻을 초성으로 찾습니다.'],['winds','winds','wind','바람 이름 지도','미스트랄, 시로코, 양간지풍. 이름난 바람 72가지가 부는 쪽과 달을 지도에서 봅니다.'],['lineage','lineage','kin','기상과학 계보도','갈릴레이에서 기후 모형까지, 날씨를 밝힌 사람이 누구에게서 누구로 이어졌는지 따라갑니다.'],['proverbs','proverbs','quote','나라별 날씨 속담','47곳에 전하는 말 118개. 지도에서 나라를 골라 정말 맞는지도 봅니다.'],['quotes','quotes','said','옛사람의 날씨 명언','공자의 소나무, 부처의 지붕. 쉰다섯 사람이 날씨를 두고 남긴 말 일흔일곱 마디와, 이름이 잘못 붙은 말.'],['emoji','emoji','spark','날씨 이모티콘','해와 비와 눈을 젤리처럼 빚은 그림. 하나씩 받아 씁니다.'],['companies','companies','list','세계의 날씨기업','날씨를 재고, 내다보고, 위험을 떠안는 회사와 블록체인 쪽.']].filter(x=>fs.existsSync(path.join(S,x[0]+'.mjs')));
 const LIFE1=LIFE.filter(x=>!['orbit','where','live'].includes(x[0])); // 첫 화면에서는 바로 아래 「직접 해 보는 날씨」에 있는 둘과 맨 위에 있는 라이브를 빼고 놓는다
 const life=LIFE1.length?`<ul class="tm0 lf">${LIFE1.map(([,u,i,t,n],k)=>`<li class="h-${HUE[(k+1)%4]}"><div><h3><a href="${L(u)}">${ico(i)}<span>${t}</span></a></h3><p>${n}</p></div></li>`).join('')}</ul>`:'';
 // ── 태그 지도(문서 쪽의 「태그」 보기와 달력)
@@ -424,6 +425,7 @@ if(BFL)pages.butterfly=page(BFL.butterfly({L,esc,docs}));
 if(SND){pages.sounds=page(SND.soundsPage({L,esc,docs}));pages['loop-studio']=page(SND.studioPage({L,esc}))}
 if(WND)pages.winds=page(WND.windsPage({L,esc,docs,site,LAND:typeof land==='function'?land:null}));
 if(GNL)pages.lineage=page(GNL.lineagePage({L,esc,docs,site}));
+if(QTS)pages.quotes=page(QTS.quotesPage({L,esc,docs,site}));
 pages.about=page({url:'about',here:'about',title:'만드는 방법 | 날씨위키',og:'world-og.jpg',desc:'날씨위키가 출처를 고르고 확인하는 원칙, 글과 상상도를 만드는 방법, 인용하는 법과 방문 수를 세는 방식을 적었습니다.',
  body:`<div class="wrap"><div class="doc tx"><h1>만드는 방법</h1>
 <p>날씨위키는 세계의 날씨를 이야기로 풀어 쓴 백과사전입니다. 문서마다 목차와 각주를 달고, 확인한 날을 적습니다.</p>
@@ -465,6 +467,7 @@ if(SPACE){for(const f of SPACE.spaceFiles)fs.copyFileSync(path.join(S,f),path.jo
 if(WDS)for(const f of WDS.wordsFiles)fs.copyFileSync(path.join(S,f),path.join(OUT,f));
 if(WND)for(const f of WND.windsFiles)fs.copyFileSync(path.join(S,f),path.join(OUT,f));
 if(GNL)for(const f of GNL.lineageFiles)fs.copyFileSync(path.join(S,f),path.join(OUT,f));
+if(QTS)for(const f of QTS.quotesFiles)fs.copyFileSync(path.join(S,f),path.join(OUT,f));
 if(PVB)for(const f of PVB.proverbsFiles)fs.copyFileSync(path.join(S,f),path.join(OUT,f));
 if(BFL)for(const f of BFL.butterflyFiles)fs.copyFileSync(path.join(S,f),path.join(OUT,f));
 if(SND){fs.mkdirSync(path.join(OUT,'snd'),{recursive:true});for(const f of SND.soundFiles)fs.copyFileSync(path.join(S,f),path.join(OUT,f))}
