@@ -66,11 +66,11 @@ export default {
 == 여담
 * 갓 걷은 소금꽃은 분홍빛이 돌고 제비꽃 비슷한 냄새가 난다고 한다[^2].
 * 염전을 지키는 둑은 길이 27km다. 장인들이 멀리 내다보고 걱정하는 것은 소나기보다 높아지는 바다다[^2].
-* 소금이 결정으로 굳는 모양은 눈과 닮았지만 다르다. 소금은 네모로 자라고[^5], [[snow-crystals|눈 결정]]은 여섯 모로 자란다.
+* 소금이 결정으로 굳는 모양은 눈과 닮았지만 다르다. 바닥에 굳는 굵은 소금은 네모꼴이고 물낯에 뜨는 소금꽃은 피라미드꼴이다[^5]. [[snow-crystals|눈 결정]]은 여섯 모로 자란다.
 * 게랑드의 소금 조합은 흉년에 대비해 굵은 소금을 3년 반 치쯤 쌓아 두었다고 밝힌 적이 있다[^2]. [*조합에는 그때 소금 장인 220명이 들어 있었다.]
 * 소금 대신 비를 재던 사람들은 물이 날아가지 않게 애썼다. 그릇에 받은 빗물 이야기는 [[cheugugi|측우기]]에 있다.
 `,
-  tail: ['소금은 네모로 자랍니다. 그런데 하늘에서 자라는 얼음은 왜 꼭 여섯 모일까요?', 'snow-crystals'],
+  tail: ['염전 바닥의 굵은 소금은 네모꼴로 굳습니다. 그런데 하늘에서 자라는 얼음은 왜 꼭 여섯 모일까요?', 'snow-crystals'],
   src: [
     ['프랑스 국립원산지품질연구소: 게랑드 소금 · 플뢰르 드 셀 드 게랑드', 'https://www.inao.gouv.fr/node/32973/printable/pdf'],
     ['L’Info Durable(AFP): A Guérande, les paludiers veillent au grain pendant la récolte de sel', 'https://www.linfodurable.fr/guerande-les-paludiers-veillent-au-grain-pendant-la-recolte-de-sel-12569'],
