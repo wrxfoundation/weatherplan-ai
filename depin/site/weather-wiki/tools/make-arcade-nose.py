@@ -322,19 +322,101 @@ def plates(which,W,H,spp):
         for p in me.polygons:p.use_smooth=False
         return o
     PV=bpy.data.objects.new('cabin',None);S.collection.objects.link(PV);PV.location=(cx,cy,gz);PV.rotation_euler=(0,0,-.2);CB=[]
-    for i in range(12):CB.append(box((0,0,.12+i*.2),(4.2,3.4,.21),wl,bev=.085))
-    gab=obj('gable',[(-2.05,-1.6,2.4),(2.05,-1.6,2.4),(0,-1.6,4.1),(-2.05,1.6,2.4),(2.05,1.6,2.4),(0,1.6,4.1)],[(0,1,2),(5,4,3)],smooth=False);gab.data.materials.append(wl);CB.append(gab)
-    for sd in(-1,1):
-        an=math.atan2(1.72,2.05);CB.append(box((sd*1.25,0,3.2),(3.3,4.3,.1),wl,ry=sd*an));q=box((sd*1.22,0,3.42),(3.35,4.4,.36),ps.m,ry=sd*an,bev=.17);CB.append(q)
-    CB.append(box((1.1,.6,4.2),(.55,.55,1.5),wood((.1,.08,.075),(.24,.2,.19),'stone')));CB.append(box((1.1,.6,5.02),(.66,.66,.2),ps.m,bev=.09))
-    fr=wood((.5,.42,.33),(.72,.62,.5),'frame');EM=[]
     def emit(name,col,st):
         m=bpy.data.materials.new(name);m.use_nodes=True;b=next(x for x in m.node_tree.nodes if x.type=='BSDF_PRINCIPLED');b.inputs['Base Color'].default_value=(*col,1);b.inputs['Emission Color'].default_value=(*col,1);b.inputs['Emission Strength'].default_value=st;EM.append((b,st));return m
-    gl=emit('win',(1,.56,.2),1);bu=emit('bulb',(1,.55,.18),1)
-    for x in(-1.15,1.15):
-        CB.append(box((x,-1.72,1.35),(.95,.06,1.0),gl));CB.append(box((x,-1.78,1.9),(1.15,.1,.1),fr));CB.append(box((x,-1.78,.82),(1.2,.16,.1),fr));CB.append(box((x,-1.77,1.35),(.06,.07,1.),fr));CB.append(box((x,-1.77,1.35),(.95,.07,.06),fr));CB.append(box((x,-1.84,.91),(1.15,.2,.09),ps.m,bev=.04))
-        for s2 in(-1,1):CB.append(box((x+s2*.52,-1.78,1.35),(.1,.1,1.15),fr))
-    CB.append(box((0,-1.74,.98),(.82,.08,1.75),wood((.28,.03,.02),(.5,.07,.05),'door')))
+    EM=[]
+    def cyl(a,b,r,mat,n=14,r1=None,wob=0):
+        a,b=Vector(a),Vector(b);d=(b-a);u=d.orthogonal().normalized();w=d.normalized().cross(u);V=[];F=[];K=9
+        for k in range(K):
+            t=k/(K-1);c=a+d*t;q=r+((r1 if r1 is not None else r)-r)*t
+            for i in range(n):e=i/n*math.tau;g=q*(1+wob*nz((c.x*2+math.cos(e)*.6,c.z*5+math.sin(e)*.6,c.y*2),1,3));V.append(tuple(c+(u*math.cos(e)+w*math.sin(e))*g))
+        for k in range(K-1):F+=[(k*n+i,k*n+(i+1)%n,(k+1)*n+(i+1)%n,(k+1)*n+i) for i in range(n)]
+        F+=[tuple(range(n))[::-1],tuple((K-1)*n+i for i in range(n))];o=obj('c',V,F);o.data.materials.append(mat);CB.append(o)
+        for q in o.data.polygons[-2:]:q.use_smooth=False
+        return o
+    def blob(c,s,mat,seed=0,am=.2,sub=3):
+        bm=bmesh.new();bmesh.ops.create_icosphere(bm,subdivisions=sub,radius=1)
+        for v in bm.verts:v.co*=1+am*nz(tuple(v.co*1.6+Vector((seed*3.1,0,0))),1,3)
+        me=bpy.data.meshes.new('bl');bm.to_mesh(me);bm.free();o=bpy.data.objects.new('bl',me);S.collection.objects.link(o);o.location=c;o.scale=s;me.materials.append(mat)
+        for q in me.polygons:q.use_smooth=True
+        CB.append(o);return o
+    R_=random.Random(5)
+    end=wood((.42,.24,.12),(.62,.4,.22),'logend');fr=wood((.62,.55,.45),(.86,.78,.66),'frame');st_=wood((.2,.18,.17),(.46,.43,.4),'stone');gr=wood((.03,.13,.12),(.07,.25,.22),'shut');dr_=wood((.3,.025,.02),(.56,.07,.05),'door');lf=leaf() if 0 else wood((.012,.06,.02),(.05,.16,.05),'wreath');rd=wood((.55,.02,.02),(.75,.05,.04),'bow')
+    # 통나무 벽: 모서리에서 서로 걸치고, 문과 창 자리는 비운다
+    for i in range(11):
+        z=.13+i*.215;e=.3+.06*R_.random();cut=[(-1.72,-.62),(.62,1.72)] if .78<z<1.98 else []
+        if z<2.0:cut.append((-.47,.47))
+        xs=[-2.05-e]+[q for c in sorted(cut) for q in c]+[2.05+e]
+        for k in range(0,len(xs),2):
+            if xs[k+1]-xs[k]>.06:cyl((xs[k],-1.6,z),(xs[k+1],-1.6,z),.118,wl,16,None,.1)
+        cyl((-2.05-e,1.6,z),(2.05+e,1.6,z),.118,wl,12)
+        for sd in(-1,1):
+            cyl((sd*2.05,-1.95-.06*R_.random(),z+.107),(sd*2.05,1.95,z+.107),.118,wl,14,None,.1);cyl((sd*2.05,-2.015,z+.107),(sd*2.05,-1.9,z+.107),.1,end);cyl((sd*(2.06+e),-1.6,z),(sd*(2.0+e),-1.6,z),.1,end)
+    for i in range(8):
+        z=2.5+i*.215;w=2.16*(1-(z-2.36)/1.78)
+        if w>.1:
+            if .0<i<4:cyl((-w,-1.6,z),(-.33,-1.6,z),.118,wl,16,None,.1);cyl((.33,-1.6,z),(w,-1.6,z),.118,wl,16,None,.1)
+            else:cyl((-w,-1.6,z),(w,-1.6,z),.118,wl,16,None,.1)
+            cyl((-w,1.6,z),(w,1.6,z),.118,wl,10)
+    # 지붕: 널과 두껍게 쌓여 늘어진 눈, 고드름
+    an=math.atan2(1.78,2.16);rx,rz=2.75,1.78/2.16
+    for sd in(-1,1):
+        L=rx/math.cos(an);CB.append(box((sd*rx/2,0,4.19-rx/2*rz+.02),(L+.06,4.5,.09),wl,ry=sd*an))
+        for y in(-2.24,2.24):CB.append(box((sd*rx/2,y,4.19-rx/2*rz-.03),(L+.1,.1,.24),fr,ry=sd*an,bev=.03))
+    V=[];F=[];nx,ny=90,60
+    for top in(1,0):
+        for j in range(ny+1):
+            for i in range(nx+1):
+                u=i/nx*2-1;v=j/ny*2-1;x=u*(rx+.1);y=v*2.36;ab=math.sqrt(x*x+.035)-.187;z=4.27-ab*rz;ed=min(1,(1-abs(u))*9,(1-abs(v))*11);ed=math.sqrt(max(0,1-(1-ed)**2))
+                if top:z+=.05+ed*(.36+.1*nz((x*.9+4,y*.9,1),1,3)+.05*nz((x*3,y*3,2),1,2));y+=v*.05*ed
+                else:z+=.04-.13*max(0,abs(u)-.9)*10*(.6+.5*nz((y*2.2,sd,3),1,3))
+                x*=1+.02*ed;V.append((x,y,z))
+    N=(nx+1)*(ny+1)
+    for j in range(ny):
+        for i in range(nx):q=j*(nx+1)+i;F.append((q,q+1,q+nx+2,q+nx+1));F.append((N+q,N+q+nx+1,N+q+nx+2,N+q+1))
+    for i in range(nx):F.append((i+1,i,N+i,N+i+1));q=ny*(nx+1)+i;F.append((q,q+1,N+q+1,N+q))
+    for j in range(ny):q=j*(nx+1);F.append((q,q+nx+1,N+q+nx+1,N+q));q+=nx;F.append((q+nx+1,q,N+q,N+q+nx+1))
+    o=obj('roofsnow',V,F);o.data.materials.append(ps.m);CB.append(o)
+    ic=bpy.data.materials.new('icicle');ic.use_nodes=True;q=next(x for x in ic.node_tree.nodes if x.type=='BSDF_PRINCIPLED');q.inputs['Base Color'].default_value=(.75,.9,1,1);q.inputs['Roughness'].default_value=.08;q.inputs['Transmission Weight'].default_value=.6
+    for i in range(34):
+        x=(R_.random()*2-1)*(rx+.02);h_=.12+.3*R_.random()**2;z=4.2-abs(x)*rz-.08;cyl((x,-2.33,z),(x,-2.33,z-h_),.028,ic,8,.002)
+    # 굴뚝: 돌을 쌓고 눈을 얹는다
+    for j in range(9):
+        z=3.1+j*.22
+        for k in range(8):a_=(k+.5*(j%2))/8*math.tau;c_=(max(-.29,min(.29,math.cos(a_)*.42)),max(-.29,min(.29,math.sin(a_)*.42)));blob((1.25+c_[0],.5+c_[1],z),(.17,.17,.125),st_,j*8+k,.22,2)
+    CB.append(box((1.25,.5,4.0),(.5,.5,1.9),st_));CB.append(box((1.25,.5,5.06),(.86,.86,.12),st_,bev=.04));blob((1.25,.5,5.16),(.46,.46,.14),ps.m,2,.12)
+    gl=emit('win',(1,.6,.24),1);bu=emit('bulb',(1,.55,.18),1);dk=wood((.25,.06,.03),(.4,.12,.06),'curt')
+    def win(x,z,w,h_,sh=True):
+        CB.append(box((x,-1.57,z),(w,.04,h_),gl))
+        for s2 in(-1,1):
+            CB.append(box((x+s2*(w/2+.03),-1.72,z),(.1,.14,h_+.16),fr));CB.append(box((x,-1.72,z+s2*(h_/2+.03)),(w+.22,.15,.1),fr));CB.append(box((x+s2*w*.4,-1.61,z),(w*.2,.03,h_),dk,bev=.01))
+            if sh:
+                CB.append(box((x+s2*(w/2+.24),-1.75,z),(.3,.06,h_+.08),gr));[CB.append(box((x+s2*(w/2+.24),-1.79,z-h_/2+.1+k*.14),(.2,.03,.05),gr)) for k in range(int(h_/.14))]
+        CB.append(box((x,-1.68,z),(.05,.07,h_),fr));CB.append(box((x,-1.68,z+h_*.08),(w,.07,.05),fr));blob((x,-1.84,z-h_/2+.07),(w*.6,.13,.075),ps.m,x,.1)
+    win(-1.17,1.4,.72,.92);win(1.17,1.4,.72,.92);win(0,2.85,.5,.46,False)
+    for x in(-1.17,1.17): # 창턱 화분의 전나무 가지와 붉은 열매
+        for k in range(11):blob((x-.4+k*.08,-1.9,.93+.03*(k%2)),(.07,.07,.07),lf,k,.5,2)
+        for k in range(6):blob((x-.34+k*.14,-1.97,.97),(.026,.026,.026),rd,k,.0,2)
+    # 문 · 화환 · 처마 · 계단
+    for k in range(5):CB.append(box((-.32+k*.16,-1.66,1.0),(.155,.07,1.86),dr_,bev=.012))
+    for z in(.45,1.6):CB.append(box((0,-1.71,z),(.78,.05,.12),dr_))
+    for s2 in(-1,1):CB.append(box((s2*.47,-1.72,1.0),(.11,.15,1.98),fr))
+    CB.append(box((0,-1.72,1.99),(1.08,.16,.13),fr));blob((.27,-1.74,.98),(.035,.035,.035),bu,1,0,2)
+    for k in range(20):a_=k/20*math.tau;blob((math.cos(a_)*.2,-1.77,1.42+math.sin(a_)*.2),(.072,.05,.072),lf,k,.5,2)
+    for k in range(7):a_=k/7*math.tau;blob((math.cos(a_)*.2,-1.83,1.42+math.sin(a_)*.2),(.022,.022,.022),rd,k,0,2)
+    for s2 in(-1,1):blob((s2*.07,-1.84,1.2),(.07,.03,.045),rd,1,.1,2)
+    for sd in(-1,1):cyl((sd*.78,-2.6,.0),(sd*.78,-2.6,2.08),.055,wl);cyl((sd*.78,-2.6,1.75),(sd*.45,-2.6,2.1),.035,wl,8)
+    cyl((-.95,-2.6,2.1),(.95,-2.6,2.1),.06,wl)
+    for sd in(-1,1):q=Vector((sd*.5,-2.2,2.34));CB.append(box(q,(1.15,1.1,.06),wl,ry=sd*.42));blob(q+Vector((0,-.02,.1)),(.62,.6,.13),ps.m,sd,.1).rotation_euler=(0,sd*.42,0)
+    CB.append(box((0,-2.2,.14),(1.7,1.1,.12),fr));CB.append(box((0,-2.85,.02),(1.2,.34,.12),fr));blob((-.55,-2.3,.2),(.3,.4,.05),ps.m,3,.2)
+    lan=(.62,-2.45,1.72);blob(lan,(.07,.07,.1),bu,1,0,2);cyl((lan[0],lan[1],1.8),(lan[0],lan[1],2.2),.012,st_,6)
+    # 벽 옆 장작 · 삽 · 썰매
+    for j in range(4):
+        for k in range(6-j):y_=-1.95;cyl((2.55+k*.19+j*.095,-2.1,.12+j*.17),(2.55+k*.19+j*.095,-1.35,.12+j*.17),.09,wl,10);cyl((2.55+k*.19+j*.095,-2.115,.12+j*.17),(2.55+k*.19+j*.095,-2.1,.12+j*.17),.078,end,10)
+    blob((3.0,-1.72,.84),(.52,.42,.12),ps.m,7,.15)
+    cyl((-2.35,-2.1,.05),(-2.2,-1.8,1.35),.022,fr,8);CB.append(box((-2.37,-2.12,.15),(.34,.05,.4),rd,rx=-.2,bev=.02))
+    # 처마 밑 전구
+    for k in range(23):x=(k/22*2-1)*2.5;blob((x,-2.38,4.03-abs(x)*rz-.02-.03*math.sin(k*2.6)),(.04,.04,.05),bu,k,0,2)
     for o in CB:o.parent=PV
     # 전구 줄: 나무에서 오두막, 다른 나무로
     def string(a,b,n,sag):
@@ -367,7 +449,7 @@ def plates(which,W,H,spp):
     S.cycles.use_denoising=True;S.cycles.max_bounces=6;S.cycles.adaptive_threshold=.03;S.render.image_settings.file_format='PNG'
     for k in which.split(','):
         sky(k);S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Medium High Contrast' ;S.view_settings.exposure={'day':-.15,'cloud':-.1,'dusk':.25,'night':.55}[k]
-        co.location=(0,0,1.42);co.rotation_euler=(math.pi/2-.05,0,0);cam.type='PERSP';cam.sensor_fit='HORIZONTAL';cam.angle=math.radians(96);cam.dof.use_dof=True;cam.dof.focus_distance=4.2;cam.dof.aperture_fstop=.22;cam.clip_end=900
+        co.location=(0,0,1.42);co.rotation_euler=(math.pi/2-.05,0,0);cam.type='PERSP';cam.sensor_fit='HORIZONTAL';cam.angle=math.radians(96);cam.dof.use_dof=True;cam.dof.focus_distance=4.2;cam.dof.aperture_fstop=.34;cam.clip_end=900
         S.render.resolution_x=W;S.render.resolution_y=H;S.cycles.samples=spp;S.render.filepath=f'{OUT}/plate-{k}.png';bpy.ops.render.render(write_still=True)
         co.location=(0,3.8,1.3);co.rotation_euler=(math.pi/2,0,0);cam.type='PANO';cam.panorama_type='EQUIRECTANGULAR';cam.dof.use_dof=False;S.view_settings.view_transform='Standard';S.view_settings.look='None';S.view_settings.exposure=-1;sun.energy=0 if k!='cloud' else .5;S.render.resolution_x=512;S.render.resolution_y=256;S.cycles.samples=32;S.render.filepath=f'{OUT}/env-{k}.png';bpy.ops.render.render(write_still=True)
 if MODE=='plates':

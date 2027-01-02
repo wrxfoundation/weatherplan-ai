@@ -91,8 +91,8 @@ def _(b):
         for k in range(5):q=k*TAU/5;b.ball(u+V3((math.cos(q)*.055,math.sin(q)*.055,.0)),(.042,.042,.02),c,6,4)
         b.ball(u+V3((0,0,.018)),(.026,.026,.02),YL,6,4)
 def petal(b,u,c,s=1,n=8,cc=None):
-    for k in range(n):q=k*TAU/n;M=Matrix.Rotation(q,4,'Z')@Matrix.Rotation(-.25,4,'Y');b.ball(V3(u)+M@V3((.062*s,0,0)),(.05*s,.024*s,.01*s),c,6,4,M=M)
-    b.ball(V3(u)+V3((0,0,.012*s)),(.032*s,.032*s,.022*s),cc or h('f7b32a'),8,5)
+    u=V3(u);[dab(b,u+V3((math.cos(q)*.055*s,math.sin(q)*.055*s,.004)),(math.cos(q)*-.3,math.sin(q)*-.3,1),.052*s,c,(math.cos(q),math.sin(q),.3),None,2) for q in (k*TAU/n for k in range(n))]
+    b.ball(u+V3((0,0,.012*s)),(.032*s,.032*s,.022*s),cc or h('f7b32a'),6,4)
 def blade(b,x,y,H,a,c,w=.02,le=.14):
     d=V3((math.cos(a),math.sin(a),0));p=V3((-d.y,d.x,0))*w;o=V3((x,y,0));A=[o-p,o+p,o+d*le*.35+V3((0,0,H*.6))+p*.8,o+d*le*.35+V3((0,0,H*.6))-p*.8,o+d*le+V3((0,0,H))];b.add(A,[(0,1,2,3),(3,2,4)],c);b.add(A,[(3,2,1,0),(4,2,3)],c)
 @item('flow',.1,False)
@@ -103,8 +103,8 @@ def _(b):
 @item('mush',.1)
 def _(b):
     for x,y,s in((0,0,1),(.2,.1,.66),(-.13,.17,.5)):
-        turn(b,[(.05*s,0),(.045*s,.1*s),(.04*s,.2*s)],h('fff3e0','snow'),12,(x,y,0));turn(b,crv([(.04*s,.17*s),(.16*s,.16*s),(.175*s,.2*s),(.13*s,.29*s),(.05*s,.335*s)],3)+[(.001,.34*s)],lambda p,s=s:h('e0473a') if p.z>.18*s else h('fff3e0'),20,(x,y,0))
-        for i in range(6):a=i*1.1+.3;q=(.06+.07*(i%2))*s;b.ball((x+math.cos(a)*q,y+math.sin(a)*q,(.335-.9*q*q/s/s*3.2)*s),(.022*s,.022*s,.012*s),wh,6,4)
+        turn(b,[(.05*s,0),(.045*s,.1*s),(.04*s,.2*s)],h('fff3e0','snow'),8,(x,y,0));turn(b,crv([(.04*s,.17*s),(.16*s,.16*s),(.175*s,.2*s),(.13*s,.29*s),(.05*s,.335*s)],2)+[(.001,.34*s)],lambda p,s=s:h('e0473a') if p.z>.18*s else h('fff3e0'),14,(x,y,0))
+        for i in range(6):a=i*1.1+.3;q=(.06+.07*(i%2))*s;b.ball((x+math.cos(a)*q,y+math.sin(a)*q,(.335-.9*q*q/s/s*3.2)*s),(.022*s,.022*s,.012*s),wh,5,3)
 @item('peb',.2)
 def _(b):
     for i,(x,y,r) in enumerate(((0,0,.13),(.2,.07,.09),(-.1,.18,.075),(.05,-.18,.06),(-.2,-.03,.05))):rock2(b,i+3,(r,r*.9,r*.75),(x,y,r*.2),('8d8f8c','dedace'),None,10,7)

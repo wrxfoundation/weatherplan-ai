@@ -145,7 +145,7 @@ def _(b):
     for x,y,r in L:leaves(b,(x,y,.34),r,int(150*r),(h('3f8a3a','leaf'),h('86c45a','leaf')),.2,.85)
     for i in range(15):
         a=i*2.4;q=.12+.68*math.sqrt(i/15);p=V3((math.cos(a)*q,math.sin(a)*q,.86-.55*q*q+.05*R()));c=[h('6f8fe8','leaf'),h('a98ae8','leaf'),h('f09ac8','leaf'),h('7fc4f0','leaf')][i%4];b.ball(p,(.15,.15,.12),mixc(c,h('4f5fb0'),.35),9,6)
-        for k in range(15):z=1-1.25*(k+.5)/15;t=k*2.4;e=math.sqrt(max(0,1-z*z));u=V3((e*math.cos(t),e*math.sin(t),z));b.ball(p+V3((u.x*.15,u.y*.15,u.z*.125)),(.045,.045,.03),mixc(c,wh,.1+.3*R()),5,3)
+        for k in range(15):z=1-1.25*(k+.5)/15;t=k*2.4;e=math.sqrt(max(0,1-z*z));u=V3((e*math.cos(t),e*math.sin(t),z));dab(b,p+V3((u.x*.155,u.y*.155,u.z*.13)),u,.062,mixc(c,wh,.15+.35*R()),None,None,4)
 @item('eave',.4)
 def _(b):
     # 처마: 기와 한 마디(x 로 1미터). 벽 위에서 바깥(+y)으로 흘러내린다

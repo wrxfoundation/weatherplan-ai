@@ -131,6 +131,12 @@ def sleeve(b,col=None,k=3):
 def mitt(b,c='e0473a',z=-.46):
     k=h(c,'cloth');b.ball((0,0,z),(.085,.1,.115),k,18,12,lambda u:1+.06*ease(0,-1,u.z));b.ball((.075,0,z+.045),(.035,.04,.075),k,10,8,M=Matrix.Rotation(-.55,4,'Y'));b.tube([(0,0,z+.085),(0,0,z+.12)],.097,mixc(k,wh_,.35),16)
 
+def dab(b,p,u,r,c,w=None,c2=None,n=4):
+    # 납작한 꽃잎이나 작은 꽃: 가운데가 솟은 얇은 판. 작은 것이 아주 많을 때 공 대신 쓴다
+    p=V3_(p);u=V3_(u).normalized();t=(u.orthogonal() if w is None else V3_(w)).normalized();s=u.cross(t);V=[p+u*r*.28];N=[u]
+    for i in range(2*n):a=i*math.pi/n;q=r*(1 if i%2==0 else .55);V.append(p+(t*math.cos(a)+s*math.sin(a))*q);N.append((u*1.2+(t*math.cos(a)+s*math.sin(a))*.5).normalized())
+    b.add(V,[(0,1+i,1+(i+1)%(2*n)) for i in range(2*n)],[mixc(c,c2,.5) if c2 and i%2 else c for i in range(2*n)],N)
+
 # ── 짐승
 def spots(sd,n=9,lo=.0,hi=.06,fr=1.25):
     o=V3_((sd*3.1,sd*1.7,sd*.9));return lambda p:ease(lo,hi,nz(V3_(p)*fr+o,1,2))
