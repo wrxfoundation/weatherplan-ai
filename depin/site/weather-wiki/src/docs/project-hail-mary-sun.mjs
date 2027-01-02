@@ -61,7 +61,7 @@ export default {
 * 마지막 빙하기가 한창이던 2만 년 전에도 태양의 밝기는 지금과 거의 같았다. 그런데 지구는 지금보다 10도쯤 추웠을 수 있다고 한다[^6].
 * 화산재가 햇빛을 가린 진짜 여름은 [[year-without-summer|여름이 없던 해]]에, 사람이 일부러 햇빛을 줄이다 얼어붙은 이야기는 [[snowpiercer-cw7|설국열차]]에 있다. 강이 얼어 장이 서던 시절은 [[thames-frost-fair|템스강 얼음 장터]], 몇 년씩 이어지는 겨울은 [[westeros-long-winter|왕좌의 게임의 긴 겨울]]에서 볼 수 있다.
 `,
-  tail: ['햇빛이 정말로 줄었던 여름, 유럽에는 6월에 눈이 왔습니다', 'year-without-summer'],
+  tail: ['햇빛이 정말로 줄었던 여름, 미국 북동부에는 6월에 눈이 왔습니다', 'year-without-summer'],
   src: [['Physics World, 「프로젝트 헤일메리」의 과학', 'https://physicsworld.com/a/amaze-amaze-amaze-in-project-hail-mary-science-and-friendship-save-the-day/'], ['SlashFilm, 「프로젝트 헤일메리」는 얼마나 정확한가', 'https://www.yahoo.com/entertainment/movies/articles/accurate-project-hail-marys-science-221700551.html'], ['미국 제트추진연구소, 태양의 에너지와 지구의 날씨', 'https://www.jpl.nasa.gov/news/link-between-suns-energy-output-and-earths-weather/'], ['미국 항공우주국, 작은 빙하기는 오지 않는다', 'https://science.nasa.gov/earth/climate-change/there-is-no-impending-mini-ice-age'], ['MIT, 햇빛이 줄어 눈덩이 지구가 됐을까', 'https://news.mit.edu/2020/sunlight-triggered-snowball-earths-ice-ages-0729'], ['Science News, 「프로젝트 헤일메리」 과학 이야기', 'https://www.sciencenews.org/article/the-science-of-project-hail-mary']],
   checked: '2026-12-27',
 };

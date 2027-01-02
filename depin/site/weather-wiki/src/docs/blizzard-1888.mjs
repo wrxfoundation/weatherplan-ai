@@ -69,7 +69,7 @@ export default {
 * 네브래스카 주 의사당에는 이 눈보라를 그린 유리 모자이크가 1967년에 걸렸다[^2].
 * 새로 생긴 기상국의 큰 시험은 [[galveston-1900|갤버스턴 허리케인]]에, 가만히 들여다본 눈송이의 이야기는 [[wilson-bentley|윌슨 벤틀리]]에 있다.
 `,
-  tail: ['예보하는 곳이 바뀌고 열두 해 뒤, 새 기상국은 바닷가 도시에서 더 큰 시험을 치릅니다. 이번에는 경보가 제때 닿았을까요?', 'galveston-1900'],
+  tail: ['예보하는 곳이 바뀌고 열 해 뒤, 새 기상국은 바닷가 도시에서 더 큰 시험을 치릅니다. 이번에는 경보가 제때 닿았을까요?', 'galveston-1900'],
   src: [
     ['미국 국립기상청 역사 자료: The Blizzards of 1888', 'https://vlab.noaa.gov/web/nws-heritage/-/the-children-s-blizzard'],
     ['미국 인구조사국(2026-01): The 1888 Schoolchildren’s Blizzard', 'https://www.census.gov/about/history/stories/monthly/2026/january-2026.html'],

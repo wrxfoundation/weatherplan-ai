@@ -58,7 +58,7 @@ export default {
 * 비가 내린 날짜는 자료마다 조금 다르다. 스웨덴 기상청의 분석은 4월 28일의 비를 꼽고[^3], 40주년 기사는 27일에도 일부 지역에 비가 왔다고 적었다[^4].
 * 드라마에는 철교 위에서 불구경을 한 사람들이 모두 숨졌다는 자막이 나온다. 확인된 적이 없는 이야기다[^6]. 헬리콥터가 기중기에 걸려 떨어진 사고는 실제로 있었지만, 드라마처럼 폭발 직후가 아니라 처음 두 주의 수습이 지난 뒤였다[^7].
 * 숨진 사람의 수는 지금도 의견이 갈린다. 공식 기록은 31명이고, 세계보건기구는 길게 보아 4,000명쯤으로 어림했다[^6]. [*어떤 병이 어디서 왔는지는 비처럼 지도로 그려지지 않는다.]
-* 바람이 멈춘 공기 뚜껑 아래 연기가 갇히면 어떻게 되는지는 [[great-smog-1952|런던 스모그]]가 보여 준다. 화산재가 하늘길로 번진 이야기는 [[krakatoa-1883|크라카타우]]에, 먼 곳의 먼지가 섞인 붉은 비는 [[kerala-red-rain|케랄라의 붉은 비]]에 있다.
+* 바람이 멈춘 공기 뚜껑 아래 연기가 갇히면 어떻게 되는지는 [[great-smog-1952|런던 스모그]]가 보여 준다. 화산재가 하늘길로 번진 이야기는 [[krakatoa-1883|크라카타우]]에, 작은 포자가 물들였다는 붉은 비는 [[kerala-red-rain|케랄라의 붉은 비]]에 있다.
 `,
   tail: ['공기의 뚜껑이 닷새 동안 열리지 않은 도시가 있었습니다', 'great-smog-1952'],
   src: [['The Review Geek, 「체르노빌」 2화 줄거리', 'https://www.thereviewgeek.com/chernobyl-e2review/'], ['Show Snob, 「체르노빌」 2화 정리', 'https://showsnob.com/2019/05/29/chernobyl-season-1-episode-2-recap'], ['스웨덴 기상청, 체르노빌 사고의 기상학 분석 (1986)', 'https://www.smhi.se/en/publications-from-smhi/publications/1986-09-03-the-chernobyl-accident---a-meteorological-analysis-of-how-radionucleides-reached-sweden'], ['Kyiv Post, 체르노빌과 스웨덴의 40년', 'https://www.kyivpost.com/analysis/74726'], ['웨일스 정부, 체르노빌 이후 양 이동 제한 해제', 'https://gov.wales/node/8703'], ['Den of Geek, 「체르노빌」의 사실과 허구', 'https://www.denofgeek.com/tv/chernobyl-fact-fiction-historical-accuracy'], ['ScienceAlert, 「체르노빌」이 맞힌 것과 틀린 것', 'https://www.sciencealert.com/here-s-what-hbo-s-chernobyl-gets-right-and-wrong-about-the-accident']],
