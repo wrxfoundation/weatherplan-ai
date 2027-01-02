@@ -334,6 +334,7 @@ def ridge(b,n,m,hf,cf):
     e=.02;N=[]
     for v in V:p=V3((v[0],v[1],0));N.append(V3((hf(p-V3((e,0,0)))-hf(p+V3((e,0,0))),hf(p-V3((0,e,0)))-hf(p+V3((0,e,0))),2*e)).normalized())
     b.add(V,F,[('V',[cf(V3(V[k]),N[k]) for k in f]) for f in F],N)
+FAR=0
 @item('mount',.5,False)
 def _(b):
     def rg(p,k):return sum((1-abs(noise.noise(V3((p.x*q*k,p.y*q*k,q*3.1))))*2.0)*w for q,w in((1.7,.5),(3.6,.27),(7.5,.14),(15,.07)))
@@ -342,10 +343,10 @@ def _(b):
     A,B_,S_=h('6a7f9a','stone'),h('b9b3aa','stone'),h('fbfdff','snow');gr=h('e6f1fb','snow')
     def cf(p,n):
         k=ease(.38,.62,p.z+.55*(n.z-.62)+.12*nz(p*9,1,2));q=mixc(mixc(A,B_,ease(-.3,.5,nz(p*6+V3((3,0,0)),1,3)+.3*n.x)),gr,ease(.2,.08,p.z)*ease(.5,.75,n.z));q=mixc(q,S_,k);q.m=MID['snow'] if k>.5 else MID['stone'];return q
-    ridge(b,84,30,hf,cf)
+    ridge(b,*((48,18) if FAR else (84,30)),hf,cf)
     for i in range(46):
         a=i*2.4;r=.72+.3*R();p=V3((math.cos(a)*r,math.sin(a)*r,0));z=hf(p)
-        if z<.28:g=mixc(h('2f6f4a','leaf'),h('5faa5f'),R());b.tube([(p.x,p.y,z-.01),(p.x,p.y,z+.075)],[.024,.001],g,6);b.tube([(p.x,p.y,z+.04),(p.x,p.y,z+.085)],[.013,.001],sn,5)
+        if z<.28:g=mixc(h('2f6f4a','leaf'),h('5faa5f'),R());b.tube([(p.x,p.y,z-.01),(p.x,p.y,z+.095)],[.03,.001],g,5) if FAR else b.tube([(p.x,p.y,z-.01),(p.x,p.y,z+.075)],[.024,.001],g,6);FAR or b.tube([(p.x,p.y,z+.04),(p.x,p.y,z+.085)],[.013,.001],sn,5)
 @item('volcano',.5,False)
 def _(b):
     def hf(p):
@@ -414,10 +415,11 @@ turn=lambda b,P,col,n=24,*a,**k:_K['turn'](b,P,col,max(6,round(n*.42)),*a,**k)
 crv=lambda P,k=4:_K['crv'](P,1 if k<4 else 2)
 rbox=lambda b,c,d,r,col,k=2,*a,**kw:_K['rbox'](b,c,d,r,col,1,*a,**kw)
 for nm,f in LOWS:
-    if nm in('snowfir','mount','volcano','berg','rock','moon','sled','shovel','cone','fence','bucket'):continue
+    FAR=1
+    if nm in('snowfir','volcano','berg','rock','moon','sled','shovel','cone','fence','bucket'):continue
     random.seed(7);b=B();f(b);KEEP.append(b.done(nm+'_',True,.3))
 for o in list(KEEP):
-    nm=o.name.split('.')[0];n=sum(len(p.vertices)-2 for p in o.data.polygons);c=dict(snowfir=560,mount=620,volcano=1100,berg=900,rock=500,moon=1800,cloud=900).get(nm)
+    nm=o.name.split('.')[0];n=sum(len(p.vertices)-2 for p in o.data.polygons);c=dict(snowfir=560,volcano=1100,berg=900,rock=500,moon=1800,cloud=900).get(nm)
     if not c:continue
     q=o.copy();q.data=o.data.copy();S.collection.objects.link(q);q.name=nm+'_';bpy.context.view_layer.objects.active=q;m=q.modifiers.new('d','DECIMATE');m.ratio=c/n;bpy.ops.object.modifier_apply(modifier='d');KEEP.append(q)
 bpy.ops.object.select_all(action='DESELECT')
