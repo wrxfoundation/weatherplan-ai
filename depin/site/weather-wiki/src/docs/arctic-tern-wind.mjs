@@ -72,7 +72,7 @@ export default {
 * 바람을 고르는 또 다른 새로 [[godwit-b6-2022|큰뒷부리도요]]가 있다. 이쪽은 폭풍의 뒤꽁무니를 노린다.
 * 같은 바다를 도는 [[albatross-wind|앨버트로스]]는 바람의 높낮이 차이로 난다.
 `,
-  tail: ['달까지 세 번 오가는 작은 새가 바람의 바퀴를 탔다면, 태평양을 단숨에 건넌 어린 새는 무엇을 탔을까요?', 'albatross-wind'],
+  tail: ['달까지 세 번 오가는 작은 새가 바람의 바퀴를 탔다면, 태평양을 단숨에 건넌 어린 새는 무엇을 탔을까요?', 'godwit-b6-2022'],
   src: [
     ['Egevang 외(2010), PNAS: Tracking of Arctic terns reveals longest animal migration', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2836663/'],
     ['내셔널 지오그래픽(2010): World’s longest migration found', 'https://www.nationalgeographic.com/animals/article/100111-worlds-longest-migration-arctic-tern-bird'],
