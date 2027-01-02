@@ -6,7 +6,7 @@ R.classList.add('on');
 function top(){var h=document.querySelector('.top');R.style.setProperty('--wt',(h&&getComputedStyle(h).position==='sticky'?Math.round(h.getBoundingClientRect().height):0)+'px')}
 top();addEventListener('resize',top);
 var still=function(){return matchMedia('(prefers-reduced-motion:reduce)').matches};
-function go(e){var y=e.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(R).getPropertyValue('--wt')||0)-18;scrollTo({top:y,behavior:still()?'instant':'smooth'})}
+function go(e){var n=$('.qt-n'),y=e.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(R).getPropertyValue('--wt')||0)-18-(innerWidth<=900&&n.contains(e)===false&&n.parentNode.contains(e)?n.offsetHeight:0);scrollTo({top:y,behavior:still()?'instant':'smooth'})}
 var S=A('.qt-c'),I=A('.qt-p'),nav=A('.qt-n a'),ppl=A('.qt-w a'),F=A('.qt-f button'),K=$('.qt-k'),inp=$('.qt-bar input'),cur=S[0].dataset.s,kind='',who='';
 $('.qt-bar').hidden=false;
 function low(s){return s.toLowerCase().replace(/\s/g,'')}
@@ -32,8 +32,10 @@ function send(e){var t=T('.qt-t',e),w=T('.qt-who b',e);W.open({h:'이 말 보내
 if(W)I.forEach(function(e){var b=document.createElement('button');b.type='button';b.className='qt-s';b.innerHTML=$('.qt-db [data-act="send"] svg').outerHTML+'보내기';b.addEventListener('click',function(){send(e)});$('.qt-r',e).appendChild(b)});
 /* 오늘의 한마디: 서울 날짜로 하나를 고른다 */
 var Y=$('.qt-day'),N=I.length,day=Math.floor((Date.now()+324e5)/864e5),at=day*29%N,dh=$('h2',Y);
+/* 세로쓰기를 못 하는 한자 글꼴이면 글자가 포개진다. 잰 길이가 모자라면 가로로 눕힌다 */
+function flat(d){if(!/^vertical/.test(getComputedStyle(d).writingMode))return;var r=document.createRange(),h=0;r.selectNodeContents(d);[].forEach.call(r.getClientRects(),function(c){h+=c.height});if(h<d.textContent.length*parseFloat(getComputedStyle(d).fontSize)*.7)d.classList.add('flat')}
 function put(){var e=I[at],o=$('.qt-o',e),d=$('.qt-do',Y);Y.dataset.id=e.id.slice(3);$('.qt-dt',Y).textContent=T('.qt-t',e);$('.qt-dw b',Y).textContent=T('.qt-who b',e);$('.qt-dw span',Y).textContent=T('.qt-r span',e).replace(T('.qt-r em',e),'').trim();
- if(d)d.remove();if(o){d=o.cloneNode(true);d.className='qt-do';Y.appendChild(d)}Y.classList.toggle('no',!o);Y.classList.toggle('long',T('.qt-t',e).length>58)}
+ if(d)d.remove();if(o){d=o.cloneNode(true);d.className='qt-do';Y.appendChild(d);flat(d)}Y.classList.toggle('no',!o);Y.classList.toggle('long',T('.qt-t',e).length>58)}
 dh.textContent='오늘의 한마디';put();$('.qt-db').hidden=false;if(!W)$('[data-act="send"]',Y).hidden=true;
 Y.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var a=b.dataset.act;if(a==='next'){at=(at+29)%N;dh.textContent='또 다른 한마디';put()}else if(a==='see')see(Y.dataset.id,1);else send(I[at])});
 /* 진짜 가려내기: 한 마디씩 */
