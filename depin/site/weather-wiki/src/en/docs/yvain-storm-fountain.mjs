@@ -66,5 +66,5 @@ Rain rituals are mostly held **when the drought is at its worst**. It has not ra
     'Brocéliande guide: The Fountain of Barenton (in French)',
     'Encyclopédie de Brocéliande: The Fountain of Barenton (in French)',
   ],
-  stamp: 'cc7ceae5a591a209',
+  stamp: '7c0c83e900343562',
 };

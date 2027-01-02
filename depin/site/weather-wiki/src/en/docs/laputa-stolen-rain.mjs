@@ -63,5 +63,5 @@ Powerful people in the real world have had the same idea. Theirs was not to bloc
     'The Encyclopedia of Science Fiction: Weather control',
     'Linda Hall Library: Scientist of the Day, Jean-François Pilâtre de Rozier',
   ],
-  stamp: 'd87dec113d2e20d8',
+  stamp: 'a83a98c46d72141c',
 };

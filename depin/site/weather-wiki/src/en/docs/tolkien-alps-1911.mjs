@@ -70,5 +70,5 @@ Why didn't the guides stop them? The letter gives three possibilities. They had 
     'SWI swissinfo.ch (September 5, 2016): Cashing in on Tolkien’s Switzerland',
     'The Spectator (August 12, 1911): The third recurrence of the heat wave',
   ],
-  stamp: '75e81f58851989ad',
+  stamp: 'a92898e85324e00c',
 };

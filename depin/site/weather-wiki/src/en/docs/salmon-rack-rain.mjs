@@ -68,5 +68,5 @@ These are the figures given by the biologist. Both have the power to keep out bu
     'Alaska Public Media (July 13, 2018): Drying fish and trouble with flies',
     'High Country News (2014): Alaska’s uncertain food future',
   ],
-  stamp: 'ae118940c895509a',
+  stamp: '4f6ce7aa6f175885',
 };
