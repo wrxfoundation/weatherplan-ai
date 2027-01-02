@@ -19,7 +19,7 @@ Here the weather is not a side dish but one of the workers. If sun and wind do n
 === A home they move to every summer
 About 26 kilometers (16 miles) up the river from Bethel is a camp that one family has used since 1940. In summer a grandmother, her daughters and her grandchildren gather there. The children ride bicycles and the adults pull up the nets[^1].
 
-In the summer of 2014 this family caught 217 salmon and whitefish within a few days. Now the real work begins. They cut open the fish with the rounded ulu knife and **score the flesh at a slant**. When it is hung up, the cuts open and it dries right to the inside[^1].
+In the summer of 2014 this family caught 217 fish, salmon and whitefish among them, within a few days. Now the real work begins. They cut open the fish with the rounded ulu knife and **score the flesh at a slant**. When it is hung up, the cuts open and it dries right to the inside[^1].
 
 They cannot rest after it is hung, either. Come late June flies gather, and they have to check that no eggs have been laid. And they look at the sky. Rain makes the drying **slower**[^1].
 
