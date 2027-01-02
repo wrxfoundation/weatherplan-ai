@@ -79,9 +79,9 @@
 
 ## 배포(서우가 하라고 할 때만)
 - 기존 주소 = Vercel 프로젝트 `weatherwiki`. 지금은 옛 사이트가 떠 있다
-- 저장소에서 바로 올릴 때는 `rootDirectory` 를 `depin/site/weather-wiki/www`, 빌드 명령 없음으로 두고 **처음부터 production 으로** 만든다
+- 저장소에서 바로 올린다. Vercel 프로젝트의 Root Directory 를 `depin/site/weather-wiki`, Production Branch 를 날씨위키가 있는 가지로 두면 이 폴더의 `vercel.json` 이 한국어판과 영문판을 지어 `www/` 를 내보낸다(2027-01-02 에 빈 폴더로 받아 지어 봄, 1분 남짓). 저장소에 들어 있는 `www/` 는 옛 판이고 쓰지 않는다. **처음부터 production 으로** 만든다
 - **함정(12/22 실제로 겪음)**: 미리보기 배포를 다시 배포해 production 으로 올리면 `rootDirectory` 가 풀려 저장소 뿌리의 다른 앱이 뜬다. 미리보기는 승격도 되지 않는다. 올린 뒤에는 빌드 기록과 첫 화면 제목을 확인하고 나서 끝났다고 한다. 잘못되면 되돌리기(rollback)가 바로 듣는다
-- 손으로 올릴 때는 `www/` 안의 파일을 zip 으로
+- 손으로(zip · CLI) 올리기는 이제 어렵다. 지은 결과가 1.3GB 이고 무료 요금제의 올리기 한도는 100MB 다(https://vercel.com/docs/limits). `vercel.json` 의 헤더를 고치면 `src/vercel.json` 도 함께 고친다
 
 ## 검색 · AI 답변(SEO · GEO · AEO)
 `src/seo.mjs` 가 맡고 `build.mjs` 는 부르기만 한다. 바탕은 구글 · 네이버 · OpenAI 의 공식 안내(12/28 확인). 구글은 AI 검색에도 보통의 검색 원칙을 쓴다고 하고, 물음마다 쪽을 따로 찍어 내는 일은 스팸으로 본다. 그래서 물음 쪽은 하나만 둔다
