@@ -61,7 +61,7 @@ export default {
 == 이름도 여러 가지
 || 곳 || 부르는 말 ||
 || 웨일스 || caru yn y gwely[^4] ||
-|| 네덜란드 || queesten[^2] ||
+|| 네덜란드 || kweesten[^2] ||
 || 스웨덴 || nattfrieri[^2] ||
 || 알프스 || kiltgang[^2] ||
 || 미국 뉴잉글랜드 || 번들링(bundling)[^3] ||
