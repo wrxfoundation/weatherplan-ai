@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 import AreaShell, { ShellLinks } from "../components/AreaShell";
 import { useAuth } from "../lib/auth";
 import { HC_IN_STORE, hcMode, linkAppUrl } from "../lib/app-mode";
-import { HEALTH_CONSENT, LINK_STATUS, atText, daySeries, sourceName, vitals24, vitalsHint } from "../lib/health";
+import { HEALTH_CONSENT, LINK_STATUS, QUIET_HOURS, atText, daySeries, isQuiet, sourceName, vitals24, vitalsHint } from "../lib/health";
 import { askLinkCode, unlinkHealth, useHealth } from "../lib/health-client";
 import { ROLE_HOME } from "../lib/roles";
 
@@ -96,6 +96,23 @@ function Consent({ mode, again }) {
   );
 }
 
+// 다시 연결 — 앱을 다시 깔았거나 휴대폰을 바꾸면 기기 토큰이 없어 기록이 멈춘다. 받은 기록은 지우지 않는다 (서버는 새 토큰으로 바꾸기만 한다)
+function Again({ mode, quiet }) {
+  const [open, setOpen] = useState(false);
+  if (!mode) return quiet ? <P>어르신 휴대폰의 K-CARE 앱 › 마이 › 밴드 연결에서 다시 연결해 주세요.</P> : null;
+  if (open)
+    return (
+      <div className="mt-4 border-t border-navy/10 pt-4">
+        <Consent mode={mode} again />
+      </div>
+    );
+  return (
+    <button type="button" onClick={() => setOpen(true)} className={quiet ? `${big} mt-4 bg-navy text-white` : "mt-4 min-h-[48px] w-full text-[16px] font-bold text-navy underline underline-offset-4"}>
+      {quiet ? "다시 연결하기" : "기록이 안 오면 다시 연결하기"}
+    </button>
+  );
+}
+
 function Linked({ me, mode, reload }) {
   const [ask, setAsk] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -103,9 +120,11 @@ function Linked({ me, mode, reload }) {
   const t = daySeries(me.days, 1)[0];
   const v = vitals24(me.hours);
   const hint = vitalsHint(me, "이 휴대폰");
+  const on = me.link.status === "ok";
+  const quiet = on && isQuiet(me.link);
   const from = [...new Set(me.link.sources.map(sourceName))].join(", ");
   const rows = [
-    ["상태", LINK_STATUS[me.link.status]?.label || "확인 필요"],
+    ["상태", quiet ? "새 기록이 오지 않음" : LINK_STATUS[me.link.status]?.label || "확인 필요"],
     ["마지막 측정", atText(me.link.lastDataAt)],
     ["마지막으로 받은 때", me.link.lastSeenAt ? atText(me.link.lastSeenAt) : "첫 기록을 기다리는 중"],
     ["오늘 걸음", t.steps === null ? "아직 없음" : `${t.steps.toLocaleString("ko-KR")}걸음`],
@@ -125,17 +144,19 @@ function Linked({ me, mode, reload }) {
   };
   return (
     <>
-      <h2 className="text-[20px] font-black text-navy">밴드가 연결되어 있습니다</h2>
+      <h2 className="text-[20px] font-black text-navy">{quiet ? "휴대폰에서 새 기록이 오지 않습니다" : "밴드가 연결되어 있습니다"}</h2>
+      {quiet && <P>{QUIET_HOURS}시간 넘게 받은 것이 없습니다. K-CARE 앱을 지우고 다시 깔았거나 휴대폰을 바꾸셨다면 다시 연결해 주세요. 지금까지 받은 기록은 그대로 남습니다.</P>}
       <dl className="mt-3 divide-y divide-navy/10">
         {rows.map(([k, v]) => (
           <div key={k} className="flex items-baseline justify-between gap-3 py-2.5">
-            <dt className="text-[16px] font-bold text-muted">{k}</dt>
-            <dd className="text-right text-[17px] font-bold text-ink">{v}</dd>
+            <dt className="flex-none text-[16px] font-bold text-muted">{k}</dt>
+            <dd className="min-w-0 text-right text-[17px] font-bold text-ink [overflow-wrap:anywhere]">{v}</dd>
           </div>
         ))}
       </dl>
       {hint && <p className="mt-3 rounded-2xl bg-navy/[.05] px-4 py-3 text-[17px] font-bold leading-[1.6] text-navy">{hint}</p>}
-      {me.link.status !== "ok" && (
+      {on && <Again mode={mode} quiet={quiet} />}
+      {!on && (
         <div className="mt-4 border-t border-navy/10 pt-4">
           {mode ? <Consent mode={mode} again /> : <P>휴대폰의 K-CARE 앱에서 다시 연결해 주세요.</P>}
         </div>

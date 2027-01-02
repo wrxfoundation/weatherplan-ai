@@ -29,7 +29,7 @@ export function BandSource({ link, name = "" }) {
       : !link.lastSeenAt
         ? "연결은 됐고 첫 기록을 기다리고 있습니다."
         : isStale(link)
-          ? `${STALE_HOURS}시간 넘게 새 기록이 없습니다. 밴드 충전·착용과 휴대폰 연결을 확인해 주세요.`
+          ? `${STALE_HOURS}시간 넘게 새 기록이 없습니다. 밴드 충전·착용과 휴대폰 연결을 확인해 주세요. K-CARE 앱을 다시 깔았다면 앱의 마이 › 밴드 연결에서 다시 연결해야 합니다.`
           : null;
   return (
     <div className="ds-r flex flex-col gap-1.5" style={{ "--d": "160ms" }}>

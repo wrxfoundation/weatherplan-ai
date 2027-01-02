@@ -138,10 +138,16 @@ export function vitals24(hours, now = Date.now()) {
   };
 }
 
+// 휴대폰이 조용함 — 15분마다 와야 할 앱이 이만큼 아무것도 보내지 않았다 (2027-01-02 현장).
+//   앱을 지우고 다시 깔면 휴대폰의 기기 토큰이 사라지는데 서버는 모른다 — '연결됨'만 믿으면 다시 연결할 길이 없다.
+//   밤새 잠든 휴대폰은 몇 시간 쉬기도 해서 '끊겼다'고 단정하지 않는다
+export const QUIET_HOURS = 3;
+export const isQuiet = (link, now = Date.now()) => now - Date.parse(link?.lastSeenAt || link?.linkedAt || 0) > QUIET_HOURS * HOUR;
+
 // 걸음 · 수면은 오는데 심박 · 산소포화도만 비었을 때 볼 곳 (2027-01-02 현장: Mi Fitness 에는 보이는데 K-CARE 에는 '기록 없음').
-// 연결이 꺼졌거나 오래됐으면 그 안내가 먼저라 말하지 않는다. 안 찬 날일 수도 있어 고장이라 단정하지 않는다
+// 연결이 꺼졌거나 오래됐거나 휴대폰이 조용하면 권한 탓이 아니라 말하지 않는다. 안 찬 날일 수도 있어 고장이라 단정하지 않는다
 export function vitalsHint(e, phone = "어르신 휴대폰") {
-  if (!e?.link || e.link.status !== "ok" || isStale(e.link)) return null;
+  if (!e?.link || e.link.status !== "ok" || isStale(e.link) || isQuiet(e.link)) return null;
   const v = vitals24(e.hours);
   const none = [!v.hr && "심박수", !v.o2 && "산소포화도"].filter(Boolean);
   if (!none.length) return null;
