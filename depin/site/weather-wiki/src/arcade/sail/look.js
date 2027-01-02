@@ -6,7 +6,7 @@ export const LOOK={
   deep:{top:'#2566a6',hor:'#bcd9e6',sun:[-.55,.5,-.45],sc:'#fff0d2',si:2.8,hi:1.05,deep:'#0b4468',shal:'#2b93a6',cl:'#eef3f6'},
   ice:{top:'#6f9fc4',hor:'#f6e7dc',sun:[-.7,.28,-.5],sc:'#ffdcb8',si:2.5,hi:1.45,deep:'#1d5876',shal:'#7ec8cf',cl:'#eef2f7'},
   aurora:{top:'#0d1c3d',hor:'#3c6f84',sun:[.45,.55,-.4],sc:'#bcd8ff',si:1.9,hi:1.15,deep:'#0b2e4a',shal:'#2c8f8c',cl:'#8fa6c0',n:1,au:1},
-  sunset:{top:'#4b6fb5',hor:'#ffc98a',sun:[-.55,.2,-.75],sc:'#ffc07a',si:3.2,hi:1.1,deep:'#1f4f7c',shal:'#e08f6a',cl:'#ffd9b8'},
+  sunset:{top:'#4b6fb5',hor:'#ffc98a',sun:[-.55,.2,-.75],sc:'#ffc07a',si:3.2,hi:1.1,deep:'#1c4470',shal:'#9a6f86',cl:'#ffd9b8'},
   lagoon:{top:'#1c93d2',hor:'#d8f5ee',sun:[.35,.75,-.3],sc:'#fff6dc',si:3.3,hi:1.15,deep:'#0a84a6',shal:'#5ee0cc',cl:'#ffffff'},
   sand:{top:'#7fb1c4',hor:'#f4dcae',sun:[.55,.5,-.3],sc:'#ffe2a8',si:3.2,hi:1.2,deep:'#1c7f93',shal:'#63cdbb',cl:'#f2dcb4'},
   glow:{top:'#0a1434',hor:'#33507c',sun:[-.4,.6,-.35],sc:'#c4d6ff',si:1.7,hi:1.05,deep:'#08213f',shal:'#1c5f88',cl:'#7f93b8',n:1,gl:1},
