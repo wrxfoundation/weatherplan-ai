@@ -75,6 +75,6 @@ export default {
 * 지도에 없는 별이 나타나기도 했다. 1437년에 뜬 손님별은 열나흘 만에 사라졌고, [[nova-1437|580년 뒤에야]] 정체가 밝혀졌다.
 `,
   tail: ['별을 새긴 것은 조선이 처음이 아니었습니다. 고구려 사람들은 무덤 천장에 하늘을 그렸습니다', 'goguryeo-tomb-stars'],
-  src: [['한국민족문화대백과사전, 천상열차분야지도 각석', 'https://encykorea.aks.ac.kr/Article/E0055909'], ['주간경향(2022): 천상열차분야지도 이야기', 'https://weekly.khan.co.kr/article/202212301455191'], ['한국천문학회지, 박창범: 천상열차분야지도 분석', 'https://koreascience.kr/article/JAKO199602637731913.page'], ['한국천문학회보(2014): 이십팔수 기준별 관측 연도의 통계적 추정', 'https://koreascience.kr/article/CFKO201914655593625.page']],
+  src: [['한국민족문화대백과사전, 천상열차분야지도 각석', 'https://encykorea.aks.ac.kr/Article/E0055909'], ['주간경향(2022): 천상열차분야지도 이야기', 'https://weekly.khan.co.kr/article/202212301455191'], ['한국천문학회지, 박창범: 천상열차분야지도 분석', 'https://koreascience.kr/article/JAKO199602637731913.page'], ['한국천문학회보(2019): 이십팔수 기준별 관측 연도의 통계적 추정', 'https://koreascience.kr/article/CFKO201914655593625.page']],
   checked: '2027-01-02',
 };
