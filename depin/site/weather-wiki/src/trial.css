@@ -1,0 +1,44 @@
+/* 날씨 속설 재판. 색은 style.css 의 변수만 쓰고, 이름은 모두 jt- 로 시작한다 */
+.jt{padding-block:clamp(22px,3vw,40px) 72px}.jt [hidden]{display:none}.jt-h h1{font-size:clamp(30px,3.6vw,46px)}.jt-h p{margin-top:8px;color:var(--ink-2);max-width:42em}.jt>noscript p{margin-top:18px}
+.jt-g{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);grid-template-areas:"s c" "s e";grid-template-rows:auto 1fr;gap:clamp(20px,2.4vw,30px) clamp(32px,5vw,72px);align-items:start;margin-top:clamp(22px,3vw,36px);padding-top:clamp(20px,2.4vw,30px);border-top:1px solid var(--line);scroll-margin-top:72px}
+.jt-c{grid-area:c}.jt-s{grid-area:s;position:sticky;top:84px;scroll-margin-top:66px}.jt-e{grid-area:e;min-width:0}
+.jt-no,.jt-kn{font-size:15px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.jt-say{margin:4px 0 0 -.42em;font-size:clamp(25px,2.7vw,36px);line-height:1.3;outline:0}.jt-ask{margin-top:6px;font-size:clamp(16px,1.4vw,18px);color:var(--ink-2)}
+/* 저울: 그림 한 장(trial-kit)에서 부품을 잘라 쓴다. 자리는 1876x1420 틀에서 잰 것이다 */
+.jt-box{position:relative;container-type:inline-size;width:100%;max-width:620px;margin-inline:auto;aspect-ratio:1876/1420}
+.jt-p,.jt-w{position:absolute;display:block;background:url(img/trial-kit.webp) no-repeat}
+.jt-p.beam{left:16.738%;top:10.211%;width:66.525%;height:5.07%;background-size:104.956% 3390%;background-position:0 0;transform-origin:50% 43.1%}
+.jt-p.col{left:36.78%;top:6.408%;width:26.493%;height:92.746%;background-size:263.736% 187.293%;background-position:0 100%}
+.jt-pan{position:absolute;left:2.292%;top:10.493%;width:33.955%;height:74.718%;transform-origin:49.8% 2.5%}.jt-pan.jt-f{left:64.02%}
+.jt-pan .jt-p{inset:0;background-size:205.714% 232.192%;background-position:0 5.699%}.jt-pan .front{background-position:95.676% 5.699%}
+.jt-pan b{position:absolute;left:0;right:0;top:102%;text-align:center;font-size:clamp(15px,3.3cqw,19px);font-weight:600;line-height:1.3}
+.jt-ws{position:absolute;left:6%;right:6%;bottom:8.2%;display:flex;justify-content:center;align-items:flex-end;gap:.35cqw}
+.jt-w{position:relative;flex:none}
+.jt-w.s1{width:6cqw;aspect-ratio:65/100;background-size:1107.692% 1356%;background-position:74.198% 50.318%}
+.jt-w.s2{width:7cqw;aspect-ratio:88/139;background-size:818.182% 975.54%;background-position:62.342% 51.931%}
+.jt-w.s3{width:9.4cqw;aspect-ratio:113/174;background-size:637.168% 779.31%;background-position:45.634% 53.469%}
+.jt-w span{position:absolute;left:0;right:0;top:54%;text-align:center;font:600 clamp(11px,2.6cqw,16px)/1 var(--sans);color:#35240a}
+.jt-w.drop{animation:jtd .42s cubic-bezier(.5,0,.85,.5) both}@keyframes jtd{from{opacity:0;transform:translateY(-12cqw)}35%{opacity:1}}
+/* 증거 한 장 */
+.jt-k h3{margin-top:4px;font-size:clamp(21px,1.9vw,25px);outline:0}.jt-tx{margin-top:10px;font-size:17px;line-height:1.75;text-wrap:pretty}
+.jt-k{animation:jtk .45s var(--ez) both}@keyframes jtk{from{opacity:0;transform:translateY(8px)}}
+.jt-b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}.jt-b .btn{justify-content:center;min-height:52px;padding-inline:6px;text-align:center;line-height:1.35}
+.jt-b [aria-pressed="true"]{border-color:var(--sky);box-shadow:inset 0 0 0 1px var(--sky);color:var(--sky)}
+.jt-done{margin-top:28px}.jt-done h3{font-size:15px;font-weight:500;letter-spacing:0;color:var(--ink-2);margin-bottom:4px}
+.jt-done button{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:4px 10px;align-items:baseline;width:100%;min-height:48px;padding:10px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;font-size:16px}.jt-done button:hover span{color:var(--sky);text-decoration:underline;text-underline-offset:4px}
+.jt small{font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums}.jt em{font-style:normal;font-size:15px;font-weight:500;color:var(--ink-2);white-space:nowrap}
+.jt em.t,.jt-r h3 b.t{color:var(--teal)}.jt em.f,.jt-r h3 b.f{color:var(--now)}.jt em.m,.jt-r h3 b.m{color:var(--sky)}
+/* 판결문 */
+.jt-r h3{font-size:clamp(20px,1.8vw,24px)}.jt-r h3 b{display:block;font-size:clamp(38px,4.4vw,56px);font-weight:600;line-height:1.2;letter-spacing:-.045em}
+.jt-ev{margin-top:22px}.jt-ev li{padding:13px 0;border-top:1px solid var(--line)}.jt-et{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:0 10px;align-items:baseline}.jt-et b{font-weight:600;font-size:17px}.jt-ev p+p{margin:2px 0 0 28px;font-size:16px;line-height:1.65;color:var(--ink-2)}.jt-ev .jt-my{font-size:15px;color:var(--ink-3)}
+.jt-nx{width:100%;justify-content:center;min-height:52px;margin-top:14px;background:var(--cta);color:var(--paper)}.jt-ag{width:100%;justify-content:center;margin-top:8px}
+.jt-doc{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center;margin-top:24px;text-decoration:none}.jt-doc img{width:100%;height:auto;border-radius:var(--r2);border:.7px solid var(--rim)}.jt-doc.no{grid-template-columns:minmax(0,1fr)}.jt-doc span{display:grid;gap:2px}.jt-doc b{font-weight:600;line-height:1.45}.jt-doc:hover b{color:var(--sky);text-decoration:underline;text-underline-offset:4px}
+.jt-src{margin-top:18px;font-size:15.5px;color:var(--ink-2)}.jt-src summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline;text-decoration-color:var(--ink-3);text-underline-offset:5px}.jt-src li{padding:5px 0;line-height:1.55}.jt-src a{text-underline-offset:4px;text-decoration-thickness:1px}
+/* 사건 목록 */
+.jt-l{margin-top:clamp(48px,6vw,80px)}.jt-l h2,.jt-note h2{font-size:clamp(22px,2.2vw,28px)}.jt-st{margin-top:4px;color:var(--ink-2);font-size:16px;font-variant-numeric:tabular-nums}
+.jt-t section{display:grid;grid-template-columns:132px minmax(0,1fr);margin-top:22px;border-top:1px solid var(--ink-3)}.jt-t h3{padding-top:13px;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.jt-t li+li{border-top:1px solid var(--line)}.jt-t button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:baseline;width:100%;min-height:50px;padding:11px 0;border:0;background:none;text-align:left;font-size:17px;line-height:1.55}.jt-t button:hover span{color:var(--sky);text-decoration:underline;text-underline-offset:4px}.jt-t [aria-current] span{font-weight:600}
+.jt-x{margin-top:22px}.jt-note{margin-top:clamp(40px,5vw,64px);max-width:46em}.jt-note p{margin-top:10px;font-size:15.5px;line-height:1.7;color:var(--ink-2)}
+@media (max-width:899px){.jt-g{grid-template-columns:minmax(0,1fr);grid-template-areas:"c" "s" "e";grid-template-rows:none;gap:14px}.jt-s{position:static}.jt-box{max-width:min(400px,70vw)}.jt-t section{grid-template-columns:minmax(0,1fr)}.jt-t h3{padding-bottom:2px;color:var(--ink-2)}}
+@media (max-width:899px) and (max-height:760px){.jt-box{max-width:min(320px,58vw)}}
+@media (prefers-reduced-motion:reduce){.jt-k,.jt-w.drop{animation:none}}:root[data-paper="ink"] .jt-k,:root[data-paper="ink"] .jt-w{animation:none}
