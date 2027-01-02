@@ -2,61 +2,59 @@
 # 날개 셋과 구름 · 등대. 나무와 집은 「사뿐히」의 것을 그대로 쓴다. 바깥 모델이나 사진은 쓰지 않았다
 import sys,pathlib,re
 _o=sys.argv[1];_d=pathlib.Path(__file__).parent;_s=(_d/'make-arcade-roll.py').read_text();_h=_s[:_s.index("@item('cone'")];sys.argv=['x',_o];exec(_h.replace('__file__',repr(str(_d/'x.py'))))
-Y=h('ffd23e');OR=h('f2622a');NV=h('20314f')
-def wing(b,sd,span,f,top,bot,n=18,m=5,y0=0,thick=.11):
-    # f(t) -> (앞선 x, 시위, 높이). 윗면과 아랫면을 따로 이어 얇은 날개를 만든다
-    V=[];F=[];C=[]
-    for side in(0,1):
-        b0=len(V)
-        for i in range(n+1):
-            t=i/n;x0,c,z=f(t)
-            for j in range(m+1):
-                q=j/m;e=math.sin(math.pi*q**.62)*thick*(1-.75*t)*(c/1.75);V.append((x0-c*q,sd*(y0+t*span),z+(e*1.5 if side==0 else -e*.35)))
-        for i in range(n):
-            for j in range(m):
-                a=b0+i*(m+1)+j;q=(a,a+1,a+m+2,a+m+1);up=(side==0)==(sd>0);F.append(q if not up else tuple(reversed(q)));C.append((top if side==0 else bot)((i+.5)/n,(j+.5)/m))
-    b.add(V,F,C)
-def loft(b,P,col,n=18):
-    # P: [(x,z 가운데,너비,높이)]
-    V=[];F=[]
-    for x,z,w,hh in P:
-        for i in range(n):a=i/n*TAU;V.append((x,math.cos(a)*w,z+math.sin(a)*hh))
-    for j in range(len(P)-1):
-        for i in range(n):F.append((j*n+i,(j+1)*n+i,(j+1)*n+(i+1)%n,j*n+(i+1)%n))
-    F+=[tuple(range(n)),tuple(reversed([(len(P)-1)*n+i for i in range(n)]))]
-    b.add(V,F,[col((V[f[0]][0]+V[f[2%len(f)]][0])/2,sum(V[k][2] for k in f)/len(f)) for f in F])
-@item('glider',.5)
+MAT(wood='8a5632 6e4024 c9965a 8a4a2c',metal='5a626c 8d959d d7dde2')
+def air(b,sd,f,N,col,m=9,thick=.11,y0=0,span=8.6):
+    # 날개 단면(앞은 둥글고 뒤는 얇다)을 잇는다. f(t) -> (앞선 x, 시위, 높이). col(t, 앞에서 뒤 0~1, 윗면인가)
+    G=[];V=[];F=[];K=[];n=2*m
+    for i in range(N+1):
+        t=i/N;x0,c,z=f(t);g=[]
+        for j in range(n):
+            a=j/n*TAU;q=.5-.5*math.cos(a);e=thick*c*(1-.45*t)*1.45*(math.sqrt(q+1e-6)*(1-q)*1.55)*(1 if math.sin(a)>=0 else -.45);g.append((x0-c*q,sd*(y0+t*span),z+e+.05*c*math.sin(math.pi*q)))
+        G.append(g);V+=g
+    for i in range(N):
+        for j in range(n):a,b_=i*n+j,i*n+(j+1)%n;F.append((a,b_,b_+n,a+n));q=.5-.5*math.cos((j+.5)/n*TAU);K.append(col((i+.5)/N,q,j<m))
+    F.append(tuple(N*n+j for j in range(n)));K.append(col(1,.5,True));b.add(V,[tuple(reversed(f)) for f in F] if sd>0 else F,K)
+w_=h('ffffff','gloss');g_=h('dbe6f2','gloss');OR=h('ff5a2c','gloss');YL=h('ffc22e','gloss')
+@item('glider',.4)
 def _(b):
-    w=h('fdfdfb');g=h('dfe6ee')
-    loft(b,[(3.4,-.02,.03,.03),(3.25,0,.16,.15),(2.8,.02,.33,.33),(2.1,.05,.45,.46),(1.3,.07,.47,.52),(.5,.06,.42,.47),(-.4,.05,.3,.34),(-1.6,.06,.2,.23),(-3.2,.09,.14,.16),(-5.1,.13,.09,.12)],lambda x,z:OR if x>2.9 or -4.1<x<-3.6 else (w if z>-.12 else g))
-    b.ball((1.55,0,.33),(1.05,.36,.36),h('5f9fd0'),20,10)
-    for s in(-1,1):wing(b,s,8.6,lambda t:(.95-.3*t*t,1.72-1.12*t**1.15,.38+.22*t),lambda t,q:OR if t>.8 or q>.82 and .25<t<.7 else w,lambda t,q:OR if t>.8 else g,22)
-    V=[(-4.1,0,.2),(-4.75,0,1.85),(-5.45,0,1.85),(-5.2,0,.12)];V=[(x,-.07,z) for x,y,z in V]+[(x,.07,z) for x,y,z in V];b.add(V,[(0,1,2,3),(4,7,6,5),(0,4,5,1),(1,5,6,2),(2,6,7,3)],OR,smooth=False)
-    for s in(-1,1):wing(b,s,2.0,lambda t:(-4.72-.2*t,.72-.3*t,1.86+.06*t),lambda t,q:w if t<.72 else OR,lambda t,q:g,8,3,0,.06)
-@item('albatross',.5)
-def _(b):
-    w=h('fffdf8');g=h('dfe3e8');bk=h('2c3440')
-    loft(b,[(2.3,.34,.03,.03),(2.15,.36,.2,.2),(1.8,.38,.34,.33),(1.35,.3,.36,.36),(.8,.12,.5,.52),(0,.0,.64,.64),(-1,.0,.58,.56),(-2,.06,.36,.34),(-2.8,.12,.2,.14)],lambda x,z:w if x>-2.1 else g)
-    b.tube([(2.15,0,.34),(2.75,0,.3),(3.15,0,.22),(3.2,0,.08)],[.15,.11,.08,.02],h('f4b184'),12)
-    for s in(-1,1):b.ball((1.95,s*.27,.48),(.09,.05,.07),h('14171c'),10,8);wing(b,s,10.2,lambda t:(.75+.55*math.sin(math.pi*min(1,t*1.9))*.55-1.5*max(0,t-.4)**1.7,1.45-1.0*t**1.3,.34+.35*math.sin(t*math.pi*.55)),lambda t,q:w if t<.1 or q<.16 and t<.55 else mixc(bk,h('4a5666'),q),lambda t,q:bk if t>.9 or q>.88 or q<.06 else w,26)
-    wing(b,1,.8,lambda t:(-2.3-.2*t,1.25-.5*t,.14),lambda t,q:g if q<.55 else bk,lambda t,q:w,5,3);wing(b,-1,.8,lambda t:(-2.3-.2*t,1.25-.5*t,.14),lambda t,q:g if q<.55 else bk,lambda t,q:w,5,3)
-@item('swift',.5)
-def _(b):
-    c=h('2f4a86');d=h('203462');o=h('ffb35c')
-    loft(b,[(2.4,.1,.03,.03),(2.2,.12,.22,.2),(1.7,.14,.42,.38),(1.0,.08,.52,.48),(0,.04,.48,.46),(-1.2,.06,.3,.3),(-2.4,.1,.12,.12)],lambda x,z:o if x>1.1 and z<.0 else (c if z>-.1 else h('5676b8')))
-    b.tube([(2.3,0,.1),(2.62,0,.04)],[.1,.01],h('1a2030'),8)
+    torso(b,[(3.45,-.02,.03,.03),(3.3,0,.17,.16),(2.85,.03,.34,.34),(2.1,.06,.46,.47),(1.3,.08,.48,.52),(.5,.07,.42,.46),(-.4,.05,.28,.31),(-1.6,.07,.19,.21),(-3.2,.1,.14,.15),(-4.6,.14,.1,.12),(-5.15,.15,.03,.05)],lambda p:OR if p.x>2.95 or -4.05<p.x<-3.55 else (YL if abs(p.z-.0)<.055 and p.x<2.9 else (w_ if p.z>-.16 else g_)),26,3)
+    # 덮개와 조종사
+    torso(b,[(2.55,.28,.05,.03),(2.35,.36,.24,.17),(1.8,.47,.34,.27),(1.1,.5,.34,.28),(.45,.45,.24,.2),(.0,.36,.05,.05)],lambda p:h('7fd0f5','glass'),22,3);b.tube([(1.62,math.cos(a)*.345,.47+math.sin(a)*.275) for a in np.linspace(.1,math.pi-.1,13)],.022,w_,6,cap=False);b.ball((1.3,0,.52),(.15,.15,.17),h('ff5a2c','gloss'),12,9);b.ball((1.4,0,.49),(.09,.11,.1),SKN,10,7)
     for s in(-1,1):
-        b.ball((1.95,s*.3,.26),(.1,.05,.09),h('10131a'),10,8)
-        wing(b,s,7.6,lambda t:(1.0+.75*math.sin(math.pi*min(1,t*1.5))*.6-3.9*max(0,t-.22)**1.55,1.5-1.28*t**1.1,.26+.3*t),lambda t,q:mixc(c,d,q) if t<.93 else o,lambda t,q:h('6b88c4') if q<.5 else c,24)
-        V=[(-1.7,s*.05,.12),(-2.2,s*.34,.12),(-4.4,s*.95,.1),(-2.9,s*.2,.1)];V+=[(x,y,z-.06) for x,y,z in V];F=[(0,1,2,3),(4,7,6,5),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)];b.add(V,F if s<0 else [tuple(reversed(f)) for f in F],d,smooth=False)
-@item('light',1.5)
+        air(b,s,lambda t:(.98-.32*t*t,1.72-1.1*t**1.15,.36+.2*t+.25*max(0,t-.93)*6),22,lambda t,q,up:OR if t>.86 else (YL if .8<t<.86 else (g_ if q>.8 and .3<t<.72 else (w_ if up else g_))),8);b.tube([(.3,s*.3,.33),(.3,s*.75,.38)],[.14,.02],w_,8)
+        air(b,s,lambda t:(-4.72-.22*t,.74-.3*t,1.84+.05*t),6,lambda t,q,up:OR if t>.7 else (w_ if up else g_),6,.1,0,2.05);b.ball((-.3-.0,s*6.0,.44),(.0,.0,.0),w_,3,3) if 0 else None
+    sect(b,[[(xa+(xb-xa)*(.5-.5*math.cos(a)),t*math.sin(a),z) for a in np.linspace(0,TAU,15)[:-1]] for z,xa,xb,t in((.18,-4.0,-5.3,.07),(.9,-4.35,-5.42,.07),(1.6,-4.62,-5.5,.055),(1.95,-4.78,-5.45,.04))],lambda p:YL if 1.0<p.z<1.25 else OR);b.ball((.9,0,-.42),(.2,.07,.16),h('2b2f38','rubber'),12,8);b.tube([(3.4,0,0),(3.7,0,0)],.012,h('8a929a','metal'),5)
+@item('albatross',.4)
 def _(b):
-    z=0
-    for i in range(6):b.tube([(0,0,i*2.2),(0,0,i*2.2+2.2)],[2.1-.17*i,2.1-.17*(i+1)],h('e0362b') if i%2==0 else wh,20,cap=False)
-    b.tube([(0,0,13.2),(0,0,13.5)],1.6,h('3d444f'),20);b.tube([(0,0,13.5),(0,0,15.3)],.85,h('fff0a8'),14);b.tube([(0,0,15.3),(0,0,16.8)],[1.25,.05],h('e0362b'),16);b.ball((0,0,-.4),(6.4,5.2,1.9),h('9a9186'),22,10,lambda u:1+.22*nz(u*2.3,1,3))
-@item('stack',2)
+    w=h('fffdf8','fur');g=h('e6eaf0','fur');bk=h('39424f','fur');dk_=h('15110f','gloss')
+    torso(b,[(2.42,.36,.02,.02),(2.3,.38,.16,.17),(1.95,.42,.34,.33),(1.55,.38,.35,.35),(1.15,.24,.38,.4),(.5,.06,.58,.56),(-.3,0,.64,.6),(-1.3,.03,.5,.46),(-2.2,.1,.28,.22),(-2.8,.14,.1,.07)],lambda p:mixc(w,g,ease(-1.2,-2.4,p.x)*.9+.25*ease(0,-.6,p.z)),26,3)
+    b.tube(crv([(2.2,0,.38),(2.7,0,.36),(3.05,0,.33),(3.2,0,.24),(3.18,0,.12)],3),[.17,.14,.12,.11,.1,.085,.06,.02],h('ffb07a','gloss'),12);b.tube([(2.25,0,.3),(3.05,0,.25)],[.11,.05],h('f2946a','gloss'),8)
+    for s in(-1,1):
+        b.ball((2.08,s*.285,.53),(.085,.05,.09),dk_,12,9);b.ball((2.13,s*.325,.57),(.025,.016,.028),h('ffffff','glow'),6,5);b.ball((2.0,s*.25,.62),(.16,.08,.05),bk,10,6);b.ball((1.95,s*.3,.38),(.08,.05,.06),h('ffb0a0','fur'),8,6)
+        def col(t,q,up):return (w if t<.1 or q<.2 and t<.5 else mixc(mixc(h('8a95a4','fur'),bk,ease(.1,.5,t)),bk,ease(.5,.9,q))) if up else (bk if t>.94 or q<.07 or q>.95 else w)
+        air(b,s,lambda t:(.78+.55*math.sin(math.pi*min(1,t*1.9))*.55-1.5*max(0,t-.4)**1.7,1.5-1.02*t**1.25,.3+.38*math.sin(t*math.pi*.55)),26,col,8,.1,.2,10.1)
+        for i in range(7):t=.5+i*.07;x0=.78-1.5*max(0,t-.4)**1.7;c=1.5-1.02*t**1.25;y=.2+10.1*t;z=.3+.38*math.sin(t*math.pi*.55);b.ball((x0-c*.96,s*y,z+.0),(.2,.3,.018),bk,7,4)
+        b.ball((-2.1,s*.13,-.12),(.35,.07,.05),h('f2946a'),8,5)
+    for i in range(5):a=(i-2)*.2;b.ball((-2.95-.1*math.cos(a*3),math.sin(a)*1.3,.13),(.55,.16,.03),mixc(w,bk,.0 if i in(1,3) else .55),9,5,M=Matrix.Rotation(-a,4,'Z'))
+@item('swift',.4)
 def _(b):
-    for x,y,r,H in((0,0,3.2,11),(4.4,1.2,1.9,6),(-3.9,.6,2.2,4.4)):b.ball((x,y,0),(r,r*.85,H),lambda p:h('7fa04f') if p.z>H*.86 else mixc(h('8d7a68'),h('c9ad8c'),min(1,p.z/10+.2)),22,16,lambda u:1+.2*nz(u*2.1+V3((x,1,2)),1,3)-.12*(1-abs(u.z)))
+    c=h('3f6ac0','fur');d=h('284a94','fur');o=h('ff9a4a','fur');w=h('fff6e6','fur');dk_=h('15110f','gloss')
+    torso(b,[(2.45,.12,.03,.03),(2.3,.15,.2,.19),(1.9,.2,.4,.37),(1.4,.14,.48,.44),(.7,.06,.52,.48),(-.2,.05,.44,.42),(-1.3,.08,.26,.26),(-2.3,.12,.1,.1)],lambda p:mixc(mixc(c,d,ease(.1,.5,p.z)),o if p.x>1.15 else w,ease(.06,-.06,p.z-.1*(p.x>1.6))),26,3);b.tube([(2.38,0,.14),(2.72,0,.07)],[.11,.012],dk_,9)
+    for s in(-1,1):
+        b.ball((2.04,s*.315,.3),(.1,.055,.105),dk_,12,9);b.ball((2.1,s*.36,.35),(.028,.018,.03),h('ffffff','glow'),6,5);b.ball((1.85,s*.36,.12),(.09,.05,.06),h('ff8a7a','fur'),8,6)
+        air(b,s,lambda t:(1.0+.75*math.sin(math.pi*min(1,t*1.5))*.6-3.9*max(0,t-.22)**1.55,1.55-1.32*t**1.1,.24+.3*t),26,lambda t,q,up:mixc(c,d,ease(.25,.9,q)+.3*(int(q*6+t*3)%2)*(q>.5)) if up else (w if q<.45 and t<.7 else mixc(c,w,.35)),8,.1,.12,7.5)
+        sect(b,[[(x+math.cos(a)*.0,y+math.cos(a)*wd,z+math.sin(a)*.03) for a in np.linspace(0,TAU,9)[:-1]] for x,y,z,wd in((-1.6,s*.06,.12,.13),(-2.3,s*.24,.12,.15),(-3.3,s*.55,.11,.1),(-4.6,s*1.0,.1,.015))],d,flip=True)
+_w=h('fff8ee','gloss')
+def nosnow(src):return re.sub(r"turn\(b,crv\(\[\(1\.0,16\.25\).*?\n","\n",src)
+_i=_s.index("@item('light'");_j=_s.index("@item('wheel'");_c=_s[_i:_j];_c=_c.replace("turn(b,crv([(1.0,16.25),(.6,16.75),(.1,17.02)],3),sn,20,cap=(False,True))","None").replace(";rbox(b,M@V3((q+.14,0,z-.55)),(.3,.8,.14),.06,sn,1,M)","");_c=_c[:_c.index("rock2(b,5")]+"rock2(b,5,(6.0,5.2,2.4),(0,0,-1.5),('7f8a94','dcd6c8'),'8fb85a',34,20)\n";exec(_c)
+@item('stack',1.6)
+def _(b):
+    # 바다에 선 바위기둥: 물결이 깎은 밑, 층이 진 옆, 풀 덮인 평평한 꼭대기
+    for k,(x,y,r,H) in enumerate(((0,0,3.1,10.5),(4.9,1.4,1.9,5.6),(-4.3,.8,2.1,4.0))):
+        def col(p,H=H):l=.5+.5*math.sin(p.z*2.3+1.8*nz(p*.3,1,2));q=mixc(mixc(h('b88f6a','stone'),h('f2dcb6'),l*.7+.35*nz(p*.8,1,2)),h('6f6258'),ease(1.6,.1,p.z)*.8);t=p.z/H+.05*nz(p*.8,1,2);q=mixc(q,h('9ad45f','leaf'),ease(.9,.96,t));q.m=MID['leaf'] if t>.93 else MID['stone'];return q
+        P=[(1.25,-.5),(1.1,0),(.86,.07),(.9,.16),(1.0,.3),(.9,.42),(.96,.55),(.84,.7),(.9,.82),(.86,.93),(.72,.99),(.4,1.03),(.001,1.05)]
+        turn(b,[(a*r,z*H) for a,z in crv(P,2)],col,30,(x,y,0),e=(1,.85),f=lambda a,z,x=x:1+.2*nz(V3((math.cos(a)*1.3+x,math.sin(a)*1.3,z*.14)),1,3)+.05*math.sin(a*9+z))
+    for i in range(9):a=i*2.4;rock2(b,i+2,(.9,.8,.6),(math.cos(a)*5.4+.3,math.sin(a)*3.6,-.1),('7f766c','d8c8ae'),None,9,6)
 cloud('cu0',[(0,0,.1,.3),(.32,.04,.04,.22),(-.32,-.02,.05,.23),(.13,-.06,.27,.2),(-.14,.05,.28,.22),(.5,0,-.02,.13),(-.52,.02,-.02,.14),(0,.02,.42,.15),(.22,.14,.14,.2),(-.2,-.15,.12,.2)],.03,.05,7,2200,-.05)
 cloud('cu1',[(-.1,0,.12,.28),(.25,0,.1,.24),(-.36,.03,.02,.18),(.46,.04,0,.16),(-.05,-.05,.36,.2),(.16,.05,.3,.17),(.0,.02,.54,.13),(.02,.16,.1,.24)],.03,.05,7,2200,-.05)
 cloud('cu2',[(0,0,.03,.22),(.3,0,.05,.2),(-.3,.02,.03,.2),(.15,-.04,.16,.15),(-.16,.03,.18,.16),(.52,.03,-.01,.12),(-.52,0,0,.12),(0,.14,.05,.2)],.028,.04,8,1600,-.05)
