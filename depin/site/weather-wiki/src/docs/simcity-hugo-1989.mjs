@@ -60,7 +60,7 @@ export default {
 * 휴고의 피해액은 그때까지 대서양 허리케인 가운데 가장 컸다[^3].
 * 바닷물이 천천히 올라와 도시를 지우는 게임도 있다. [[civ6-sea-level|문명 6의 바다]]에서는 재난이 여러 세대에 걸쳐 온다.
 `,
-  tail: ['1989년 찰스턴의 지도는 대피소의 높이를 두 배로 적었습니다. 2005년 뉴올리언스에서는 둑이 문제였어요. 예보는 정확했는데 도시는 왜 물에 잠겼을까요?', 'katrina-2005'],
+  tail: ['1989년 찰스턴 북쪽 바닷가 마을의 지도는 대피소의 높이를 두 배로 적었습니다. 2005년 뉴올리언스에서는 둑이 문제였어요. 예보는 정확했는데 도시는 왜 물에 잠겼을까요?', 'katrina-2005'],
   src: [
     ['Mental Floss: 옛 시장님들이 알아 둘 열다섯 가지', 'https://www.mentalfloss.com/fun/video-games/15-things-former-simcity-mayors-should-know'],
     ['Inverse(2016): 도시 게임으로 배우는 재난과 복구', 'https://www.inverse.com/article/16832-simcity-2000-teaches-2016-urban-planners-to-reconsider-rebuilding-alien-attacks'],
