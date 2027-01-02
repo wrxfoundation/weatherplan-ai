@@ -17,7 +17,7 @@ export const TOPICS={
  work:{n:'발명과 산업',i:'bulb',t:'날씨가 만든 물건과 돈의 흐름',s:{invent:'날씨가 낳은 발명',find:'과학의 발견',trade:'산업과 돈'}},
  future:{n:'미래와 상상',i:'clock',t:'아직 오지 않은 하늘',s:{next:'앞으로의 날씨',whatif:'만약에 날씨'}}};
 // 글이 아닌 쪽이 놓이는 갈래: 첫 화면 PLAYS 와 LIFE 의 첫 칸 이름을 적는다. 여기에 없는 쪽은 「해 보기」와 「찾아보기」 줄에만 나온다
-export const PAGEAT={lab:'sky',future:'future',elevator:'sky',worlds:'sky',sim:'disaster',tybirth:'disaster',forecaster:'forecast',orbit:'forecast',instruments:'forecast',live:'forecast',thatday:'history',trial:'case',words:'life',proverbs:'life',indoor:'life',laws:'work',industry:'work',money:'work',companies:'work',game:'work',arcade:'works',where:'case'};
+export const PAGEAT={lab:'sky',future:'future',butterfly:'sky',bodies:'nature',detective:'case',museum:'history',elevator:'sky',worlds:'sky',sim:'disaster',tybirth:'disaster',forecaster:'forecast',orbit:'forecast',instruments:'forecast',live:'forecast',thatday:'history',trial:'case',words:'life',proverbs:'life',indoor:'life',laws:'work',industry:'work',money:'work',companies:'work',game:'work',arcade:'works',where:'case'};
 const AT={
 'sky.rain':`atmospheric-river baikal-ice-zen brinicle dooagh-beach-2017 freezing-rain frost-quake hair-ice ice-spikes iceberg-a23a jangma lake-effect-snow raindrop-shape rime
   snow-crystals snow-roller`,
