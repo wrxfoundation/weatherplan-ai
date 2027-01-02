@@ -61,9 +61,9 @@ export default {
 * 사고 당시 승무원 근무시간 규정은 네덜란드에서 새로 바뀐 것이었다. 조사관들은 그것이 기장의 판단에 영향을 주었을 수 있다고 보았다[^1].
 * 판란스호트는 2017년 인터뷰에서 오랫동안 살아남은 죄책감을 겪었다고 말했다[^3].
 * 구름과 땅을 구별하지 못해 일어난 사고로는 남극의 [[erebus-1979|에러버스산]] 이야기가 있다.
-* 안개 속에서 사람이 속도를 잘못 느끼는 까닭은 [[fog-speed-illusion|안개와 속도]]에 있다.
+* 안개 속에서 사람이 느끼는 속도를 잰 실험은 [[fog-speed-illusion|안개와 속도]]에 있다.
 `,
-  tail: ['두 해 뒤, 남극에서는 맑은 하늘 아래 산이 사라졌습니다.', 'erebus-1979'],
+  tail: ['두 해 뒤 남극에서는 구름과 눈밭이 하나로 이어져 산을 지웠습니다.', 'erebus-1979'],
   src: [
     ['미국 연방항공청: 테네리페 사고의 교훈', 'https://www.faa.gov/lessons_learned/transport_airplane/accidents/PH-BUF'],
     ['스페인 민간항공 조사 보고서의 결론(영문)', 'https://www.faa.gov/sites/faa.gov/files/2022-11/Spanish_Findings_0.pdf'],
