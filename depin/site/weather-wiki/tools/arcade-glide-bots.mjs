@@ -1,0 +1,5 @@
+// 「사뿐히」 난이도 재기: node tools/arcade-glide-bots.mjs [하늘 수]  (1분 안쪽)
+import{makeSite,startFlight,step,startRun,settle,pilot,PEOPLE,SKY}from'../src/arcade/glide/core.js';
+const N=+process.argv[2]||16,only=process.argv[3];
+for(const p of only?[only]:Object.keys(PEOPLE)){const R=[],K={},bad={};let T=0,n=0;for(let k=1;k<=N;k++){const run=startRun(k*37);while(run.lives>0&&run.lv<40){const W=makeSite(run.seed,run.lv),s=startFlight(W),b=pilot(PEOPLE[p],k*100+run.lv);while(!s.done)step(s,...b(s));T+=s.t;n++;const d=s.done;settle(run,d,W);const q=K[W.k]||=[0,0,0];q[0]++;q[1]+=d.ok;q[2]+=Math.min(200,d.d);const w=d.bad||(d.ok?d.soft?'사뿐':'앉음':'빗나감');bad[w]=(bad[w]||0)+1}R.push([run.score,run.lv])}
+  R.sort((a,b)=>a[0]-b[0]);const q=f=>R[Math.round(f*(N-1))].join('점 ')+'번';console.log(p.padEnd(7),q(.1),'/',q(.5),'/',q(.9),' 한 번',(T/n).toFixed(0)+'초',JSON.stringify(bad));if(p!=='novice')console.log('   ',Object.entries(K).map(([k,v])=>`${SKY[k].n} ${v[1]}/${v[0]} ${(v[2]/v[0]).toFixed(0)}m`).join(', '))}
