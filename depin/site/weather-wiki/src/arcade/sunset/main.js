@@ -1,6 +1,6 @@
-// 화면과 조작을 잇는 곳. 규칙은 core.js, 그림은 gl.js, 소리는 sound.js
+// 화면과 조작을 잇는 곳. 규칙은 core.js, 그림은 view.js, 소리는 sound.js
 import{makeWorld,start,step,pilot,air,DT,LEG,clamp}from'./core.js';
-import{makeView,palette}from'./gl.js';import{makeSound}from'./sound.js';
+import{makeView}from'./view.js';import{palette}from'./pal.js';import{makeSound}from'./sound.js';
 const $=i=>document.getElementById(i),Q=new URLSearchParams(location.search),KEY='ww-arcade-sunset';
 const fail=m=>{$('home').hidden=true;$('err').hidden=false;$('err').firstElementChild.textContent=m};
 const db=(()=>{let d={};try{d=JSON.parse(localStorage.getItem(KEY))||{}}catch{}return Object.assign({best:0,day:{},runs:0,done:[],wing:'glider',mode:'day',snd:true,coach:0},d)})();
@@ -16,7 +16,7 @@ const TASKS=[['바람결 3번 잇기',s=>s.best>=3],['1,500m 날기',s=>s.x>=150
  ['바다를 건너기',s=>s.x>=LEG*5],['6,000m 날기',s=>s.x>=6000],['진 해를 다시 따라잡기',s=>s.dawn>0],['바람결 15번 잇기',s=>s.best>=15],['10,000m 날기',s=>s.x>=10000]];
 const active=()=>TASKS.map((t,i)=>i).filter(i=>!db.done.includes(i)).slice(0,3);
 
-const V=makeView($('c')),A=makeSound();let W,s,mode='home',hold=false,acc=0,last=0,tm=0,ap=null,ghost=null,rec=null,slow=1,deadT=0,slowN=0,frames=0,fsum=0,ctl=null,kind='field';
+const V=makeView($('c')),A=makeSound();let frz=false;let W,s,mode='home',hold=false,acc=0,last=0,tm=0,ap=null,ghost=null,rec=null,slow=1,deadT=0,slowN=0,frames=0,fsum=0,ctl=null,kind='field';
 const today=kst();if(db.day.d!==today)db.day={d:today,best:0,path:null};
 // 친구가 보낸 기록: #d=날짜.기록(오늘의 하늘) 이나 #x=기록(아무 하늘). 주소에만 있고 어디에도 저장하지 않는다
 const FR=(m=>m&&{d:m[1],n:+m[2]})(location.hash.match(/^#(?:d=(\d{4}-\d\d-\d\d)|x)[.=](\d{1,7})$/)),same=FR&&FR.d===today;if(FR?.d)db.mode='day';
@@ -73,7 +73,7 @@ function baro(){const c=$('bar'),g=c.getContext('2d'),w=c.width,h=c.height,n=rec
   const L=Math.floor(rec[n-1][0]/LEG);for(let i=0;i<=L;i++){const x=i*LEG/rec[n-1][0]*w,x1=Math.min(w,(i+1)*LEG/rec[n-1][0]*w);if(i){g.fillRect(x,0,1,h)}if(x1-x>60)g.fillText(NAME[W.leg(i).k],x+10,30)}g.shadowBlur=0}
 
 // ── 시간이 흐르는 곳
-function loop(t){requestAnimationFrame(loop);if(!V.ready||document.hidden)return;const dt=Math.min(.05,(t-last)/1000||0);last=t;const pause=mode==='pause';
+function loop(t){requestAnimationFrame(loop);if(!V.ready||document.hidden||frz)return;const dt=Math.min(.05,(t-last)/1000||0);last=t;const pause=mode==='pause';
   // 느린 기기에서는 그림의 해상도를 낮춘다
   if(dt>0&&dt<.05){fsum+=dt;if(++frames>=50){const f=fsum/frames;if(f>.0215&&V.q>.5){if(++slowN>1){V.q=Math.max(.5,V.q-.15);V.size();slowN=0}}else slowN=0;frames=fsum=0}}
   if(!pause){tm+=dt;if(mode==='play'&&!s.over)coach(dt);else slow=1;acc+=dt*slow;let n=0;
@@ -108,7 +108,7 @@ const READ=`<h2>바람 읽기</h2><p>규칙은 하나. 내려가는 바람에서
 <h3>정말 이렇게 날까</h3><p>활공기 조종사는 실제로 내려가는 바람에서 기수를 숙여 빨리 지나가고, 올라가는 바람에서 늦추며 오른다. 미국 연방항공청 활공 교본은 이것을 「돌고래 비행」이라 부르고, 오르는 바람이 촘촘히 늘어선 구름 길에서 쓴다고 적었다<sup>1</sup>. 짧은 돌풍에서도 기수를 알맞게 움직이면 힘을 얻을 수 있다는 것을 무인기 모의실험이 보였다<sup>2</sup>.</p>
 <p>산등성이에서는 바람을 맞는 쪽 공기가 오르고 넘어간 쪽은 내려간다<sup>3</sup>. 앨버트로스는 오르내리기를 되풀이하며 바다 위 바람에서 힘을 얻어, 힘들이지 않고 수천 km를 난다<sup>4</sup>.</p>
 <h3>게임이라서 다른 것</h3><p>실제 활공기는 뇌우 가까이 가지 않는다. 센 오르내림과 벼락, 난류 때문에 위험하다<sup>3</sup>. 바람의 세기와 거리, 지는 해의 빠르기는 재미에 맞춰 바꿨다. 물결 바로 위의 바람도 단순하게 줄인 것이다.</p>
-<ol class="src"><li><a href="https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook/gfh_chapter_11.pdf" target="_blank" rel="noopener">미국 연방항공청, 활공 교본 11장</a></li><li><a href="https://www.aero.psu.edu/avia/pubs/LanBra08.pdf" target="_blank" rel="noopener">Langelaan · Bramesfeld, 2008, 돌풍에서 힘 얻기</a></li><li><a href="https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook/gfh_chapter_9.pdf" target="_blank" rel="noopener">미국 연방항공청, 활공 교본 9장</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3434196/" target="_blank" rel="noopener">앨버트로스의 비행을 위성 위치로 잰 연구, PLoS ONE, 2012</a></li></ol><p class="cr">그림은 힉스필드로 만들고 색은 해의 높이에 맞춰 입혔음. 소리는 이 쪽에서 바로 만들어 냄. 기록은 이 브라우저에만 남음.</p>`;
+<ol class="src"><li><a href="https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook/gfh_chapter_11.pdf" target="_blank" rel="noopener">미국 연방항공청, 활공 교본 11장</a></li><li><a href="https://www.aero.psu.edu/avia/pubs/LanBra08.pdf" target="_blank" rel="noopener">Langelaan · Bramesfeld, 2008, 돌풍에서 힘 얻기</a></li><li><a href="https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook/gfh_chapter_9.pdf" target="_blank" rel="noopener">미국 연방항공청, 활공 교본 9장</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3434196/" target="_blank" rel="noopener">앨버트로스의 비행을 위성 위치로 잰 연구, PLoS ONE, 2012</a></li></ol><p class="cr">3D 조각은 직접 만들었고 색은 해의 높이에 맞춰 입힘. 소리는 이 쪽에서 바로 만들어 냄. 기록은 이 브라우저에만 남음.</p>`;
 on('share',async()=>{const t=`해 지기 전에 · ${db.mode==='day'?`오늘의 하늘(${+today.slice(5,7)}/${+today.slice(8)})`:'아무 하늘'}\n${num(s.x)}m · 바람결 ${s.best}번 · ${Math.floor(s.t/60)}분 ${Math.floor(s.t%60)}초`,b=$('share'),u=location.href.split(/[?#]/)[0]+(db.mode==='day'?`#d=${today}.${Math.floor(s.x)}`:`#x=${Math.floor(s.x)}`);const say=x=>{b.textContent=x;setTimeout(()=>b.textContent='기록 나누기',1800)};
   if(window.WWS){WWS.open({h:'기록 보내기',u,say:[['기록',t]],only:1,card:{img:'poster.webp',label:'해 지기 전에',big:`${num(s.x)}m`,title:db.mode==='day'?'오늘의 하늘':'아무 하늘',foot:'날씨 미니게임'}});return}
   try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({text:t,url:u});return}}catch(e){if(e.name==='AbortError')return}
@@ -120,4 +120,4 @@ if(!V)fail('이 브라우저에서는 게임 그림(WebGL 2)을 그릴 수 없�
 else{document.body.classList.add('ld');V.load('art/').then(()=>{document.body.classList.remove('ld');V.size();home();requestAnimationFrame(loop)}).catch(e=>{console.error(e);fail('그림을 받지 못했음. 연결을 확인하고 다시 열어 보기.')});
   $('c').addEventListener('webglcontextlost',e=>{e.preventDefault();save();location.reload()})}
 // 점검용(주소 끝 ?test): 화면 찍기와 자동 조종
-if(Q.has('test'))window.T={V,db,warp:(x,day,y)=>{s.x=x;s.y=y||Math.max(120,W.h(x,s.t)+60);s.sx=x-640*day;s.cleared=Math.floor(x/LEG);s.v=34;s.a=0;s.chain=0;ctl.n=9;db.coach=9;V.reset(s);leg(W.leg(s.cleared).k)},bot:f=>{const g=step;ctl.b=f},get s(){return s},get W(){return W},play,home,finish,pause,setHold:v=>hold=v,auto:f=>{mode='play';ctl.n=9;const o=f(s,W);hold=o},run:(sec,f)=>{for(let i=0;i<sec/DT&&!s.over;i++){step(s,W,f?f(s,W):hold);if(Math.floor(s.t*10)>rec.length-1)rec.push([s.x,s.y,s.a,s.raw]);if(i%40===0)events()}events();V.reset(s)},pilot};
+if(Q.has('test'))window.T={V,db,freeze:(v=true)=>frz=v,go:(sec=0,f)=>{const dt=1/60;for(let i=0;i<sec*60;i++){tm+=dt;acc=0;for(let k=0;k<1;k++){step(s,W,f?f(s,W):false);step(s,W,f?f(s,W):false)}if(i%6===0)rec?.push([s.x,s.y,s.a,s.raw]);events();V.dry=i<sec*60-1;V.draw(W,s,{dt,tm,still,skin:s.name})}V.dry=false;if(!sec)V.draw(W,s,{dt,tm,still,skin:s.name})},warp:(x,day,y)=>{s.x=x;s.y=y||Math.max(120,W.h(x,s.t)+60);s.sx=x-640*day;s.cleared=Math.floor(x/LEG);s.v=34;s.a=0;s.chain=0;ctl.n=9;db.coach=9;V.reset(s);leg(W.leg(s.cleared).k)},bot:f=>{const g=step;ctl.b=f},get s(){return s},get W(){return W},play,home,finish,pause,setHold:v=>hold=v,auto:f=>{mode='play';ctl.n=9;const o=f(s,W);hold=o},run:(sec,f)=>{for(let i=0;i<sec/DT&&!s.over;i++){step(s,W,f?f(s,W):hold);if(Math.floor(s.t*10)>rec.length-1)rec.push([s.x,s.y,s.a,s.raw]);if(i%40===0)events()}events();V.reset(s)},pilot};
