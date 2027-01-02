@@ -8,7 +8,7 @@ export default {
   region: 'world',
   place: '세계 여러 나라의 부엌', geo: null,
   names: ['다윈 미식학'],
-  img: 'spice-hot-climate', alt: '',
+  img: 'spice-hot-climate', alt: '열대의 노천 시장에 붉은 고추와 노란 강황 가루, 후추, 마늘, 계피를 담은 바구니가 가득하고 가운데 냄비에서 김이 오르는 모습',
   key: ['33,750', '가지'], keyLabel: '2021년 연구가 살펴본 조리법',
   facts: [['물음', '더운 나라 음식은 왜 매운가'], ['1998년의 답', '향신료가 상한 음식의 세균을 막아서'], ['그때 본 것', '36개 나라 조리법 4,570여 가지'], ['2021년의 답', '기온이 까닭이라고 볼 근거가 약하다'], ['그때 본 것', '70개 요리권 33,750가지'], ['더 잘 맞는 것', '소득과 기대 수명'], ['아직 모르는 것', '진짜 까닭']],
   days: [],
@@ -33,7 +33,7 @@ export default {
 
 땀을 내 몸을 식히려고 맵게 먹는다는 설명은 어떨까요? 셔먼은 고개를 저었습니다. 모든 향신료가 땀을 내지는 않고, 시원해지고 싶으면 그늘로 가는 편이 낫다는 것입니다. 상한 맛을 감추려 했다는 설명도 물리쳤습니다. 상한 것을 먹으면 탈이 나니까요[^1].
 
-이 연구는 1998년 3월 생물학 학술지에 실렸습니다[^4]. 깔끔한 답이었습니다.
+이 연구는 1998년 3월 생물학 학술지에 실렸습니다[^1]. 깔끔한 답이었습니다.
 
 === 이웃은 닮는다
 20년쯤 뒤, **린델 브로멈**의 연구진이 이 답을 다시 시험대에 올렸습니다. 이번에는 조리법 33,750가지, 요리권 70곳, 향신료 93가지였습니다[^2][^3].
@@ -73,7 +73,6 @@ export default {
     ['코넬 대학(1998-03): 음식 세균과 향신료, 더운 나라가 맵게 먹는 까닭', 'https://news.cornell.edu/stories/1998/03/food-bacteria-spice-survey-shows-why-some-cultures-it-hot'],
     ['오스트레일리아 국립대학: 매운맛은 감염을 막으려는 것이 아니다', 'https://science.anu.edu.au/news-events/news/spicy-perfection-isnt-prevent-infection'],
     ['스프링거 네이처 커뮤니티: 더운 나라 음식은 왜 매운가(연구자의 글)', 'https://communities.springernature.com/posts/why-do-hot-countries-have-spicy-food'],
-    ['PubMed: 향신료의 항균 작용, 1998년 논문 초록', 'https://pubmed.ncbi.nlm.nih.gov/9586227/'],
   ],
   checked: '2027-01-02',
 };
