@@ -44,7 +44,10 @@ vec4 mirror(vec3 P,vec3 R,float lod){vec2 sz=vec2(textureSize(prev,0));float d0=
   t0=t;s*=1.24;t+=s;}return vec4(0.);}
 vec2 ring1(vec2 p,float k){vec2 c=floor(p);float h=fract(sin(dot(c,vec2(127.1,311.7))+k)*43758.5453),q=time*(1.1+.5*h)+h*7.,l=fract(q);vec2 r=fract(sin(vec2(dot(c,vec2(269.5,183.3)),dot(c,vec2(113.5,271.9)))+floor(q)*3.7+k)*43758.5453);if(r.x*.6+r.y*.4>.25+rainK*.9)return vec2(0.);vec2 d=fract(p)-.5-(r-.5)*.4;float n=length(d)+1e-4;return d/n*sin(clamp((n-l*.32)*70.,-3.1416,3.1416))*(1.-l)*(1.-l)*smoothstep(.5,.4,n);}
 vec2 rings(vec2 p,float dist){float f=rainK*(1.-smoothstep(25.,75.,dist));return f<.01?vec2(0.):(ring1(p/.62,0.)+ring1(p/.38+7.3,2.1)*.8)*f;}`;
-export const alive=(s,U)=>{Object.assign(s.uniforms,pick(U,LIVEU));s.fragmentShader=s.fragmentShader.replace('void main() {',LIVE+'\n#define SUNSHADE cloudSh(vWp)\nvoid main() {')};
+export const alive=(s,U)=>{Object.assign(s.uniforms,pick(U,LIVEU));s.fragmentShader=s.fragmentShader.replace('void main() {',LIVE+SNOW+'\n#define SUNSHADE cloudSh(vWp)\nvoid main() {')};
+// 눈의 빛: 눈 속으로 번져 그늘까지 스미는 푸른 빛, 등진 해가 비쳐 나오는 가장자리, 알갱이 하나하나가 반짝이는 순간
+export const SNOW=`vec3 snowGlow(vec3 P,vec3 N,float dist){vec3 V=normalize(cameraPosition-P);float nl=dot(N,sunV),cs=cloudSh(P);vec3 c=sunC*cs*(max(nl*.62+.38,0.)-max(nl,0.))*vec3(.075,.125,.21);c+=sunC*cs*pow(max(dot(-V,sunV),0.),4.)*pow(1.-max(dot(N,V),0.),2.)*vec3(.2,.16,.13);
+ if(dist<150.){float lv=exp2(floor(log2(max(dist*.0022,.012))+.5));vec3 g=floor(P/lv),h=fract(sin(vec3(dot(g,vec3(127.1,311.7,74.7)),dot(g,vec3(269.5,183.3,246.1)),dot(g,vec3(113.5,271.9,124.6))))*43758.5453);vec3 n=normalize(N+(h-.5)*1.5);float s=pow(max(dot(n,normalize(V+sunV)),0.),90.)*step(.8,h.z)*smoothstep(.5,.1,length(fract(P.xz/lv)-.5));c+=(sunC*cs*1.1+hazeC*.5)*s*smoothstep(150.,70.,dist);}return c;}`;
 // three 의 안개 대신 우리 안개를 쓰게 한다
 const fogOut='gl_FragColor.rgb=mix(gl_FragColor.rgb,hazeC,hazeF(length(cameraPosition-vWp),vWp.y));';
 
@@ -89,7 +92,7 @@ export function solid(U,tex,fx){const m=new T.MeshStandardMaterial({color:0xffff
  #ifdef FX
  varying float vBrk;
  #endif
- ${SKY}${MEANS}float gRough;vec3 gBump;vec3 gEmit;
+ ${SKY}${MEANS}float gRough,gSn=0.;vec3 gBump;vec3 gEmit;
  float hh(float n){return fract(sin(n*91.7)*4375.85);}
  float dirt(vec2 p,float s){return texture2D(noise,vec2(p.x/3.+s*9.,p.y/40.)).b;}
  // 유리 너머: 창마다 방 하나를 상자로 두고 눈길이 닿는 벽 · 바닥 · 천장 · 가구를 셈한다. q 창 안의 자리(m), wh 창 크기, rd 눈길(오른쪽 · 위 · 안쪽)
@@ -151,11 +154,14 @@ export function solid(U,tex,fx){const m=new T.MeshStandardMaterial({color:0xffff
  if(gone2()>.5)up*=.6;
  #endif
  float w2=wet*(.4+.6*up);bc*=1.-w2*.34;gRough=mix(gRough,.16+.4*nz.g,w2*(up>.5?.85:.4));
- float sn=smoothstep(.12,.3,snow*2.2*up+(nz.g-.5)*.22*step(.01,snow));bc=mix(bc,vec3(.8,.84,.9),sn);gRough=mix(gRough,.85,sn);gBump*=1.-sn;gEmit*=1.-sn;
+ float sn=smoothstep(.12,.3,snow*2.2*up+(nz.g-.5)*.22*step(.01,snow));
+ // 벽 아래로 날려 쌓인 눈
+ if(snow>.01){vec4 nf=texture2D(noise,vec2(uv.x/2.7+vS.x,uv.y/1.9));float skirt=smoothstep(.1,-.12,vL.y-snow*(.42+1.1*nf.r*nz.r*2.)+.06);sn=max(sn,skirt*(1.-up));bc=mix(bc,mix(vec3(.66,.75,.9),vec3(.84,.87,.91),smoothstep(.2,.75,nz.g*.5+nf.r*.5)),sn);gSn=sn;}
+ gRough=mix(gRough,.85,sn);gBump*=1.-sn;gEmit*=1.-sn;
  bc=mix(bc,bc*vec3(1.08,.98,.8)+vec3(.05,.036,.016),dry*.35*(.4+.6*up));gEmit+=bc*glowAt(vWp.xz+vWn.xz*1.4)*exp(-max(vL.y,0.)*.24);diffuseColor.rgb=bc;}`)
  .replace('#include <roughnessmap_fragment>','float roughnessFactor=gRough;')
  .replace('#include <normal_fragment_maps>',`if(gBump.z>.5){vec3 dx=dFdx(-vViewPosition),dy=dFdy(-vViewPosition);vec3 t1=normalize(abs(vLn.x)>abs(vLn.z)&&abs(vLn.x)>abs(vLn.y)?cross(vec3(0.,1.,0.),vLn):vec3(1.,0.,0.));vec3 tw=(viewMatrix*vec4(t1,0.)).xyz;normal=normalize(normal+tw*gBump.x*.55+(viewMatrix*vec4(0.,1.,0.,0.)).xyz*gBump.y*.55*(1.-abs(vLn.y)));}`)
- .replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=clamp(gEmit,0.,8.);')
+ .replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=clamp(gEmit,0.,8.);if(gSn>.02)totalEmissiveRadiance+=gSn*snowGlow(vWp,normalize(vWn),length(cameraPosition-vWp));')
  .replace('#include <aomap_fragment>','reflectedLight.indirectSpecular*=1.-.75*smoothstep(.3,.7,gRough);')
  .replace('#include <opaque_fragment>','#include <opaque_fragment>\n'+fogOut).replace('#include <fog_fragment>','').replace('#include <tonemapping_fragment>','').replace('#include <colorspace_fragment>','');
  s.fragmentShader=s.fragmentShader.replace('void main() {',`

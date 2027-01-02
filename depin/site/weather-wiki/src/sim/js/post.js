@@ -33,6 +33,16 @@ class Keep extends Pass{
  getDepthTexture(){return this.fullscreenMaterial.uniforms.dp.value}
  setSize(w,h){this.a.setSize(Math.max(2,w>>1),Math.max(2,h>>1));this.U.ssrK.value=0}
  render(r,i){this.fullscreenMaterial.uniforms.c.value=i.texture;r.setRenderTarget(this.a);r.render(this.scene,this.camera);this.U.prev.value=this.a.texture;this.U.prevM.value.multiplyMatrices(this.eye.projectionMatrix,this.eye.matrixWorldInverse);this.U.ssrK.value=1}}
+// 움직임 번짐: 카메라가 움직인 만큼, 점마다 앞 장면의 자리에서 지금 자리까지를 이어 문지른다. 멈춰 있으면 아예 그리지 않는다
+class Smear extends Pass{
+ constructor(cam,n){super('Smear');this.needsDepthTexture=true;this.eye=cam;this.now=new T.Matrix4();this.was=new T.Matrix4();this.re=new T.Matrix4();this.p=new T.Vector4();this.has=0;
+  this.fullscreenMaterial=new T.ShaderMaterial({depthTest:false,depthWrite:false,blending:T.NoBlending,uniforms:{c:U1(null),dp:U1(null),re:U1(this.re),k:U1(0)},vertexShader:'varying vec2 u;void main(){u=position.xy*.5+.5;gl_Position=vec4(position.xy,1.,1.);}',
+   fragmentShader:`precision highp float;varying vec2 u;uniform sampler2D c,dp;uniform mat4 re;uniform float k;void main(){vec4 o=textureLod(c,u,0.),q=re*vec4(u*2.-1.,textureLod(dp,u,0.).r*2.-1.,1.);vec2 v=(u-(q.xy/q.w*.5+.5))*k;float l=length(v);v*=min(1.,.035/max(l,1e-5));if(l<.0007){gl_FragColor=o;return;}float j=fract(52.9829*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))));vec3 s=vec3(0.);for(int i=0;i<${n};i++)s+=min(textureLod(c,clamp(u+v*((float(i)+j)/${n}.-.5),.001,.999),0.).rgb,vec3(24.));gl_FragColor=vec4(s/${n}.,o.a);}`})}
+ setDepthTexture(t){this.fullscreenMaterial.uniforms.dp.value=t}
+ getDepthTexture(){return this.fullscreenMaterial.uniforms.dp.value}
+ // 얼마나 움직였나 먼저 재어, 거의 멈췄거나 장면이 통째로 바뀌었으면 쉰다
+ look(dt){const c=this.eye,N=this.now.multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse.copy(c.matrixWorld).invert());let m=0;if(this.has){this.re.copy(N).invert().premultiply(this.was);for(const[x,y]of[[0,0],[-.8,-.6],[.8,-.6],[.8,.6]]){const p=this.p.set(x,y,.985,1).applyMatrix4(this.re);m=Math.max(m,Math.hypot(p.x/p.w-x,p.y/p.w-y))}}this.was.copy(N);this.has=1;this.fullscreenMaterial.uniforms.k.value=clamp(.55*(1/60)/Math.max(dt,.008),.1,1);return m>.0024&&m<.5}
+ render(r,i,o){this.fullscreenMaterial.uniforms.c.value=i.texture;r.setRenderTarget(this.renderToScreen?null:o);r.render(this.scene,this.camera)}}
 // 렌즈: 뜨거운 공기의 일렁임과 렌즈에 맺힌 물방울은 화면 자리를 비틀고, 그늘은 여기서 곱한다
 class Lens extends Effect{constructor(u){super('Lens',`uniform sampler2D aoMap;uniform sampler2D noiseMap;uniform vec2 aoPx;uniform vec2 hazeQ;uniform float aoAmt;uniform float heatAmt;uniform float clock;uniform float expo;uniform float dropAmt;uniform vec3 mistC;
   ${LZ('depthBuffer')}
@@ -47,24 +57,24 @@ class Lens extends Effect{constructor(u){super('Lens',`uniform sampler2D aoMap;u
 // 빛의 세기를 맞춘 뒤(필름으로 옮기기 전) 가장자리를 조금 어둡게
 class Expose extends Effect{constructor(u){super('Expose','uniform float expo;uniform vec3 tint;void mainImage(const in vec4 inputColor,const in vec2 uv,out vec4 outputColor){vec2 vq=uv-.5;outputColor=vec4(max(inputColor.rgb,0.)*expo*tint*(1.-dot(vq,vq)*.24),1.);}',{blendFunction:BlendFunction.SRC,uniforms:new Map(Object.entries(u))})}}
 // 필름으로 옮긴 뒤: 색의 짙기, 밝기 곡선, 아주 고운 알갱이(띠가 지지 않게)
-class Finish extends Effect{constructor(u){super('Finish',`uniform sampler2D noiseMap;uniform float clock;uniform float satur;void mainImage(const in vec4 inputColor,const in vec2 uv,out vec4 outputColor){vec3 cc=inputColor.rgb;float lum=dot(cc,vec3(.3,.59,.11));cc=max(mix(vec3(lum),cc,satur),0.);cc=min(pow(cc,vec3(1./2.2)),1.);cc=mix(cc,cc*cc*(3.-2.*cc),.24);cc+=(texture2D(noiseMap,gl_FragCoord.xy/256.+fract(clock*7.3)).a-.5)*.018;outputColor=vec4(cc,1.);}`,{blendFunction:BlendFunction.SRC,uniforms:new Map(Object.entries(u))})}}
+class Finish extends Effect{constructor(u){super('Finish',`uniform sampler2D noiseMap;uniform float clock;uniform float satur;uniform vec3 loC;uniform vec3 hiC;void mainImage(const in vec4 inputColor,const in vec2 uv,out vec4 outputColor){vec3 cc=inputColor.rgb;float lum=dot(cc,vec3(.3,.59,.11));cc=max(mix(vec3(lum),cc,satur),0.);cc=min(pow(cc,vec3(1./2.2)),1.);cc=mix(cc,cc*cc*(3.-2.*cc),.24);cc=min(cc*mix(loC,hiC,smoothstep(.12,.78,dot(cc,vec3(.3,.59,.11)))),1.);cc+=(texture2D(noiseMap,gl_FragCoord.xy/256.+fract(clock*7.3)).a-.5)*.018;outputColor=vec4(cc,1.);}`,{blendFunction:BlendFunction.SRC,uniforms:new Map(Object.entries(u))})}}
 export class Post{
  constructor(view){const{r,scene,cam,opt,U}=view;this.view=view;this.opt=opt;const c=this.c=new EffectComposer(r,{multisampling:opt.msaa,frameBufferType:T.HalfFloatType});c.outputBuffer.samples=0;r.toneMappingExposure=.87;
   // 재해 파일이 만지는 값들: ex 노출 heat 일렁임 sat 색의 짙기 grade 물들임 aoK 그늘
-  const S=this.uniforms={ex:U1(1),heat:U1(0),sat:U1(1.12),grade:U1(new T.Vector3(1,1,1)),aoK:U1(opt.ao?1:0),drop:U1(0)};this.shade=new Shade(cam,U);this.shade.enabled=opt.ao;this.apx=new T.Vector2();this.mistC=new T.Vector3();
-  const lens=()=>new Lens({aoMap:U1(this.shade.b.texture),aoPx:U1(this.apx),noiseMap:U.noise,hazeQ:U.hazeP,aoAmt:S.aoK,heatAmt:S.heat,clock:U.time,expo:S.ex,dropAmt:S.drop,mistC:U1(this.mistC)}),end=()=>[new Expose({expo:S.ex,tint:S.grade}),new ToneMappingEffect({mode:ToneMappingMode.ACES_FILMIC}),new Finish({noiseMap:U.noise,clock:U.time,satur:S.sat})];
+  const S=this.uniforms={ex:U1(1),heat:U1(0),sat:U1(1.12),grade:U1(new T.Vector3(1,1,1)),aoK:U1(opt.ao?1:0),lo:U1(new T.Vector3(1,1,1)),hi:U1(new T.Vector3(1,1,1)),drop:U1(0)};this.shade=new Shade(cam,U);this.shade.enabled=opt.ao;this.apx=new T.Vector2();this.mistC=new T.Vector3();
+  const lens=()=>new Lens({aoMap:U1(this.shade.b.texture),aoPx:U1(this.apx),noiseMap:U.noise,hazeQ:U.hazeP,aoAmt:S.aoK,heatAmt:S.heat,clock:U.time,expo:S.ex,dropAmt:S.drop,mistC:U1(this.mistC)}),end=()=>[new Expose({expo:S.ex,tint:S.grade}),new ToneMappingEffect({mode:ToneMappingMode.ACES_FILMIC}),new Finish({noiseMap:U.noise,clock:U.time,satur:S.sat,loC:S.lo,hiC:S.hi})];
   // 번짐: 여러 크기로 줄였다 되돌려 겹친 빛. 반짝이는 점 하나가 온 화면을 덮지 않게 밝기를 자른다
   const b=this.bloom=new BloomEffect({blendFunction:BlendFunction.ADD,luminanceThreshold:1.15,luminanceSmoothing:.6,intensity:.9,radius:.8,levels:opt.low?5:7}),m=b.luminanceMaterial;m.fragmentShader=`uniform highp sampler2D inputBuffer;uniform float threshold;varying vec2 vUv;void main(){vec2 px=1./vec2(textureSize(inputBuffer,0));vec3 s=vec3(0.);float w=0.;for(int i=0;i<5;i++){vec2 o=i==4?vec2(0.):vec2(i<2?-1.:1.,i==0||i==2?-1.:1.);vec3 k=clamp(texture2D(inputBuffer,vUv+o*px).rgb,0.,24.);float l=max(k.r,max(k.g,k.b)),g=1./(1.+l);s+=k*g*max(0.,l-threshold)/max(l,1e-3);w+=g;}gl_FragColor=vec4(s/w,1.);}`;
-  c.addPass(new RenderPass(scene,cam));this.keep=new Keep(cam,U);this.keep.enabled=!opt.low&&!view.off.reflect;c.addPass(this.keep);c.addPass(this.shade);
+  c.addPass(new RenderPass(scene,cam));this.keep=new Keep(cam,U);this.keep.enabled=!opt.low&&!view.off.reflect;c.addPass(this.keep);c.addPass(this.shade);if(!opt.low&&!opt.calm&&!view.off.smear)c.addPass(this.smear=new Smear(cam,opt.small?5:9));
   this.far=new EffectPass(cam,lens(),b,...end());c.addPass(this.far);
   // 가까이서 볼 때만 초점을 준다: 보는 곳은 또렷하게, 먼 곳은 살짝 흐리게
   if(!opt.low&&!opt.small){const d=this.dof=new DepthOfFieldEffect(cam,{focusDistance:60,focusRange:200,bokehScale:1,resolutionScale:.5});this.near=new EffectPass(cam,lens(),d,b,...end());this.near.enabled=false;c.addPass(this.near)}
   this.last=new EffectPass(cam,new SMAAEffect({preset:opt.low?SMAAPreset.LOW:opt.small?SMAAPreset.MEDIUM:SMAAPreset.HIGH}));c.addPass(this.last)}
  size(w,h){this.c.setSize(w,h,false);const s=this.shade.b;this.apx.set(1/s.width,1/s.height)}
  // 그늘과 초점은 느린 기기에서 먼저 끈다
- lighten(){if(this.view.opt.sway){this.view.opt.sway=false}if(this.keep.enabled){this.keep.enabled=false;this.view.U.ssrK.value=0;return true}if(this.shade.enabled){this.shade.enabled=false;this.uniforms.aoK.value=0;this.dof=null;return true}return false}
+ lighten(){if(this.view.opt.sway){this.view.opt.sway=false}if(this.smear&&!this.smear.out){this.smear.out=1;this.smear.enabled=false}if(this.keep.enabled){this.keep.enabled=false;this.view.U.ssrK.value=0;return true}if(this.shade.enabled){this.shade.enabled=false;this.uniforms.aoK.value=0;this.dof=null;return true}return false}
  render(dt=1/60){const v=this.view,S=this.uniforms,f=v.fx?.rain,want=f&&!this.opt.low&&!this.opt.calm&&f.kind.value===0&&f.size.value>=1&&!f.ice?clamp(f.amt.value):0;S.drop.value+=(want-S.drop.value)*Math.min(1,dt*.8);const e=v.cam.projectionMatrix.elements;this.shade.pj.set(1/e[0],1/e[5],e[8],e[9]);this.mistC.copy(v.U.hazeC.value).lerp(v.U.amb.value,.4).multiplyScalar(v.mistL||.92);this.bloom.luminanceMaterial.threshold=1.15/S.ex.value;
   // 어두울수록, 공기가 젖어 있을수록 불빛이 넓게 번진다
   this.bloom.intensity=1.25+v.U.lamp.value*.4+v.U.mist.value*.4;
   if(this.near){const d0=v.cam.position.distanceTo(v.ctl.target);/* 장면이 바뀌면 초점이 천천히 따라온다 */this.fd=this.opt.calm||v.off.focus||!this.fd?d0:this.fd+(d0-this.fd)*Math.min(1,dt*1.5);const d=this.fd,k=this.dof?smooth(150,70,d0):0;this.near.enabled=k>.02;this.far.enabled=!this.near.enabled;if(k>.02){const m=this.dof.cocMaterial;m.focusDistance=d;m.focusRange=Math.max(60,d*3.2);this.dof.bokehScale=1.6*k}}
-  this.c.render(dt)}}
+  if(this.smear&&!this.smear.out)this.smear.enabled=this.smear.look(dt);this.c.render(dt)}}

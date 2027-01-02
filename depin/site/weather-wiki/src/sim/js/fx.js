@@ -2,7 +2,7 @@
 import{T,SKY,SKYU,pick}from'./mat.js';import{rng,lerp,clamp}from'./world.js';
 const Q=new T.Float32BufferAttribute([-.5,-.5,0,.5,-.5,0,.5,.5,0,-.5,.5,0],3);
 const LIT=`uniform sampler2D puff,fire,noise;uniform float time,night;uniform vec3 amb;
-vec4 puffAt(vec2 q,float f){f=floor(f+.5);vec2 o=vec2(mod(f,4.),floor(f/4.));vec4 t=texture2D(puff,vec2((o.x+clamp(q.x,.01,.99))/4.,1.-(o.y+1.-clamp(q.y,.01,.99))/4.));vec2 z=q*.42+f*vec2(.37,.61);t.a*=smoothstep(.5,.1,length(q-.5))*(.45+.95*texture2D(noise,z*.5).g+.3*(texture2D(noise,z*2.).g-.5));return t;}
+vec4 puffAt(vec2 q,float f){f=floor(f+.5);vec2 o=vec2(mod(f,4.),floor(f/4.));vec4 t=texture2D(puff,vec2((o.x+clamp(q.x,.01,.99))/4.,1.-(o.y+1.-clamp(q.y,.01,.99))/4.));vec2 z=q*.42+f*vec2(.37,.61);float e1=texture2D(noise,z*.55+vec2(0.,time*.004)).g,e2=texture2D(noise,z*1.9-vec2(time*.006,0.)).g,rr=length(q-.5)*2.+(e1-.5)*.85+(e2-.5)*.4;t.a*=smoothstep(1.,.18,rr)*smoothstep(.5,.38,length(q-.5))*(.5+.9*e1+.35*(e2-.5));t.rgb*=.78+.44*e2;return t;}
 vec3 lit(vec4 t,vec3 col,float rot){vec3 s=(viewMatrix*vec4(sunV,0.)).xyz;float c=cos(rot),d=sin(rot);vec2 l=vec2(c*s.x+d*s.y,-d*s.x+c*s.y);float up=l.y>0.?t.r:mix(t.b,1.-t.r,.5),rt=l.x>0.?t.g:mix(t.b,1.-t.g,.5);vec2 w=abs(l);float k=(up*w.y+rt*w.x)/(w.x+w.y+.001);return col*(sunC*.34*mix(k,t.b,.25)+amb*(.35+.9*t.b)+flash*vec3(.6,.65,.9));}`;
 export class FX{
  constructor(view,opt,tex){this.view=view;this.cap=opt.puffs;this.P=[];this.ord=[];const g=this.g=new T.InstancedBufferGeometry();g.setAttribute('position',Q);g.setIndex([0,1,2,0,2,3]);const a=k=>{const t=new T.InstancedBufferAttribute(new Float32Array(this.cap*4),4);t.setUsage(T.DynamicDrawUsage);g.setAttribute(k,t);return t};this.A=a('a');this.B=a('b');this.C=a('c');g.instanceCount=0;
