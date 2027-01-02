@@ -19,7 +19,7 @@ import {companies} from './src/companies.mjs';
 import {instruments} from './src/instruments.mjs';
 const HERE=path.dirname(fileURLToPath(import.meta.url)),S=path.join(HERE,'src'),HTML=process.argv.includes('--html'),DRAFT=process.argv.includes('--draft'),OUT=path.join(HERE,HTML?'preview':'www');
 // 라이브 날씨(src/live.mjs)는 파일이 있을 때만 첫 화면과 쪽에 잇는다
-const LIVE=fs.existsSync(path.join(S,'live.mjs'))?await import('./src/live.mjs'):null,EXT=fs.existsSync(path.join(S,'extremes.mjs'))?await import('./src/extremes.mjs'):null,ELV=fs.existsSync(path.join(S,'elevator.mjs'))?await import('./src/elevator.mjs'):null,F21=fs.existsSync(path.join(S,'future2100.mjs'))?await import('./src/future2100.mjs'):null;
+const LIVE=fs.existsSync(path.join(S,'live.mjs'))?await import('./src/live.mjs'):null,EXT=fs.existsSync(path.join(S,'extremes.mjs'))?await import('./src/extremes.mjs'):null,ELV=fs.existsSync(path.join(S,'elevator.mjs'))?await import('./src/elevator.mjs'):null,PLN=fs.existsSync(path.join(S,'planet.mjs'))?await import('./src/planet.mjs'):null,F21=fs.existsSync(path.join(S,'future2100.mjs'))?await import('./src/future2100.mjs'):null;
 // 라이브 날씨 · 특출난 기록 · 세계와 한국의 기록은 「기록」 한 쪽(records)에 함께 산다. L('live') 와 L('extremes') 는 그 안의 자리로 이어진다
 const SPACE=fs.existsSync(path.join(S,'orbit.mjs'))?await import('./src/orbit.mjs'):null,WHERE=fs.existsSync(path.join(S,'where.mjs'))?await import('./src/where.mjs'):null,DTC=fs.existsSync(path.join(S,'detective.mjs'))?await import('./src/detective.mjs'):null,MUS=fs.existsSync(path.join(S,'museum.mjs'))?await import('./src/museum.mjs'):null,TRIAL=fs.existsSync(path.join(S,'trial.mjs'))?await import('./src/trial.mjs'):null,OWD=fs.existsSync(path.join(S,'worlds.mjs'))?await import('./src/worlds.mjs'):null,XBD=fs.existsSync(path.join(S,'bodies.mjs'))?await import('./src/bodies.mjs'):null,THAT=fs.existsSync(path.join(S,'thatday.mjs'))?await import('./src/thatday.mjs'):null,FCST=fs.existsSync(path.join(S,'forecaster.mjs'))?await import('./src/forecaster.mjs'):null; // 우주에서 본 그날
 const WDS=fs.existsSync(path.join(S,'words.mjs'))?await import('./src/words.mjs'):null; // 날씨 단어 사전
@@ -72,7 +72,7 @@ const card=(d,i)=>`<article class="it" data-s="${d.slug}"><span class="pic">${pi
 const NAME='날씨위키 Weather WIKI';
 // 목록과 도구 쪽이 바뀐 날: 가장 늦게 확인한 문서의 날짜
 const NEWEST=ALL.reduce((a,d)=>d.checked>a?d.checked:a,CHECKED);
-const DO=['detective','museum','butterfly','forecaster','forecast-2100','trial','other-worlds','other-bodies','that-day','sky-elevator','space-day','where','lab','birthday-typhoon']; // 메뉴에서 「체험」에 드는 쪽
+const DO=['make-a-planet','detective','museum','butterfly','forecaster','forecast-2100','trial','other-worlds','other-bodies','that-day','sky-elevator','space-day','where','lab','birthday-typhoon']; // 메뉴에서 「체험」에 드는 쪽
 const SIMU=m=>(HTML?'sim/index.html':'sim')+(m?'?m='+m:'');
 function page({title,desc,url,og,body,here,ld,home,md,cls='',js='',no}){
 title=title.replace(/(^| \| )날씨위키$/,'$1'+NAME);if(title.indexOf(NAME)<0)title+=' | '+NAME;desc=brief(desc);og=ogOf(url,og);ld=graph({ld,url,title,desc,og,home,no,site,checked:NEWEST});
@@ -208,10 +208,11 @@ const simBand=`<section class="blk simb" id="do"><div class="wrap"><div class="h
 // ── 글이 아니라 해 보는 쪽: 쪽을 만드는 파일이 있을 때만 나온다. [파일, 주소, 아이콘, 이름, 한 줄, 그림]
 const PLAYS=[
  ['forecaster','forecaster','duty','그날의 예보관','노르망디 앞바다부터 불꽃놀이의 밤까지, 그날 책상에 있던 자료만 보고 예보를 정합니다.','d-day-forecast'],
- ...(F21?[['future','forecast-2100','cal','2100년의 일기예보','내 고장의 하루가 2100년에는 몇 도일지, 온실가스를 줄인 세상과 많이 내보낸 세상을 나란히 봅니다.','f21-cover']]:[]),
+ ...(F21?[['future2100','forecast-2100','clock','2100년의 일기예보','내 고장의 하루가 2100년에는 몇 도일지, 온실가스를 줄인 세상과 많이 내보낸 세상을 나란히 봅니다.','f21-cover']]:[]),
  ['detective','detective','loupe','날씨 탐정','나이테와 얼음, 그림 속 달로 그날의 날씨를 밝힙니다. 과학자가 쓰는 방법을 그대로 씁니다.','detective'],
- ['butterfly','butterfly','link','날씨 나비효과','화산 하나가 어떻게 소설이 됐을까요. 물음을 고르고 사건의 사슬을 따라갑니다.','butterfly'],
- ...(XBD?[['bodies','other-bodies','drop','다른 몸으로 겪는 날씨','소나기 한 번을 꿀벌, 모기, 제비, 청개구리, 나무가 되어 겪습니다. 모기에게 굵은 빗방울 하나는 제 몸의 서른 배입니다.','xb-mosquito']]:[]),['worlds','other-worlds','planet','지구 밖 일기예보','금성과 화성, 타이탄에 내려 우산을 펴고 연을 날려 봅니다.','ow-titan'],
+ ['butterfly','butterfly','bfly','날씨 나비효과','화산 하나가 어떻게 소설이 됐을까요. 물음을 고르고 사건의 사슬을 따라갑니다.','butterfly'],
+ ...(PLN?[['planet','make-a-planet','peak','행성 빚기','하루의 길이와 기울기, 바다를 정하고 산을 세웁니다. 바람과 사막이 따라 바뀝니다.','planet']]:[]),
+ ...(XBD?[['bodies','other-bodies','bee','다른 몸으로 겪는 날씨','소나기 한 번을 꿀벌, 모기, 제비, 청개구리, 나무가 되어 겪습니다. 모기에게 굵은 빗방울 하나는 제 몸의 서른 배입니다.','xb-mosquito']]:[]),['worlds','other-worlds','planet','지구 밖 일기예보','금성과 화성, 타이탄에 내려 우산을 펴고 연을 날려 봅니다.','ow-titan'],
  ['museum','museum','glac','사라진 날씨 박물관','한강에서 캐던 얼음부터 안개 숲의 황금두꺼비까지, 지금은 없는 날씨가 유리장 안에서 사라집니다.','museum'],
  ['where','where','pin','여기가 어디게','날씨 단서만 보고 어느 도시인지 맞힙니다. 하루에 한 문제입니다.','where'],
  ['trial','trial','gavel','날씨 속설 재판','번개는 같은 곳에 두 번 치지 않을까요. 증거를 저울에 올리고 판결합니다.','trial'],
@@ -371,6 +372,7 @@ pages.memory=page({here:'memory',url:'memory',no:1,title:'날씨의 기억 | 날
 <section class="mal"><h2>지도에 있는 기억</h2><div id="mml"></div></section></div></div>`})}
 pages.emoji=page(emojiPage({L,ico,esc,docs}));
 if(F21)pages['forecast-2100']=page(F21.forecast2100({L,ico,esc,docs}));
+if(PLN)pages['make-a-planet']=page(PLN.makePlanet({L,ico,esc,docs}));
 if(ELV)pages['sky-elevator']=page(ELV.skyElevator({L,ico,esc,docs}));
 const GAME=game({L,ico,esc,docs});pages.game=page(GAME);pages.companies=page(companies({L,ico,esc,docs,has:f=>fs.existsSync(path.join(S,f))}));
 const TY=tybirth({L,esc,docs,LAND:land});pages['birthday-typhoon']=page(TY);pages.lab=page(labPage({L,ico,esc,docs,js:PLAY}));
@@ -407,7 +409,7 @@ pages.indoor=page(indoorPage({all:ALL,cats:CATS,catico:CATICO,L,ico,card,docsUrl
 // ── 쓰기
 fs.rmSync(OUT,{recursive:true,force:true});fs.mkdirSync(path.join(OUT,'fonts'),{recursive:true});
 for(const[k,h]of Object.entries(pages))fs.writeFileSync(path.join(OUT,k+'.html'),h);
-const use=new Set([...GAME.imgs,...LAB_IMGS,...(ELV?ELV.IMGS:[]),...(F21?F21.IMGS:[]),...PLAYS.map(p=>p[5]),...(WG?WG.imgs:[]),...(TRL?TRL.imgs:[]),...(DET?DET.imgs:[]),...(MSM?MSM.imgs:[]),...(WF?WF.imgs:[]),...(OWD?OWD.IMGS:[]),...(XBD?XBD.IMGS:[]),...(EXT?["extremes-tall","extremes-man"]:[]),...TY.imgs,'bg','bg-d','sim','world',...PANO.map(p=>p[2]),'map-world','map-world-d','map-kr','map-kr-d','map-krw','map-krw-d','hero','my',...HEROES.map(h=>'home-'+h[0]),...(HOMESKY?SKIES.map(s=>'sky-'+s[0]):[]),...Object.values(CMP).map(c=>c.b),'cmp-catatumbo',...['beaufort',...Object.keys(FV)].map(k=>'fig-'+k),...ALL.map(d=>d.img)]);
+const use=new Set([...GAME.imgs,...LAB_IMGS,...(ELV?ELV.IMGS:[]),...(PLN?PLN.IMGS:[]),...(F21?F21.IMGS:[]),...PLAYS.map(p=>p[5]),...(WG?WG.imgs:[]),...(TRL?TRL.imgs:[]),...(DET?DET.imgs:[]),...(MSM?MSM.imgs:[]),...(WF?WF.imgs:[]),...(OWD?OWD.IMGS:[]),...(XBD?XBD.IMGS:[]),...(EXT?["extremes-tall","extremes-man"]:[]),...TY.imgs,'bg','bg-d','sim','world',...PANO.map(p=>p[2]),'map-world','map-world-d','map-kr','map-kr-d','map-krw','map-krw-d','hero','my',...HEROES.map(h=>'home-'+h[0]),...(HOMESKY?SKIES.map(s=>'sky-'+s[0]):[]),...Object.values(CMP).map(c=>c.b),'cmp-catatumbo',...['beaufort',...Object.keys(FV)].map(k=>'fig-'+k),...ALL.map(d=>d.img)]);
 fs.cpSync(path.join(S,'video'),path.join(OUT,'video'),{recursive:true,filter:f=>!OLDV.has(path.basename(f,'.mp4'))});fs.mkdirSync(path.join(OUT,'img'));fs.cpSync(path.join(S,'birth'),path.join(OUT,'birth'),{recursive:true});
 for(const f of fs.readdirSync(path.join(S,'img')))if(use.has(f.replace(/(-(1600|800|og))?\.(webp|jpg)$/,'')))fs.copyFileSync(path.join(S,'img',f),path.join(OUT,'img',f));fs.copyFileSync(path.join(S,'img/bg-g.png'),path.join(OUT,'img/bg-g.png'));
 // 보기 설정(ease)과 휴대폰 읽기(read-m)는 따로 받지 않게 style.css 와 app.js 뒤에 이어 붙인다
@@ -434,6 +436,7 @@ for(const f of['money.js','money.css','img/money-1600.webp','img/money-800.webp'
 for(const f of['instruments.js','instruments.css','img/instruments-1600.webp','img/instruments-800.webp','img/instruments-og.jpg'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));
 emojiFiles(OUT);
 if(F21)for(const f of F21.FILES)fs.copyFileSync(path.join(S,f),path.join(OUT,f));
+if(PLN)for(const f of['planet.js','planet-sim.js','planet.css'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));
 if(ELV)for(const f of['elevator.js','elevator.css'])fs.copyFileSync(path.join(S,f),path.join(OUT,f));
 // 재난 체험: 폴더째 복사하고, 주소 끝에 / 가 없어도 열리게 base 만 맞춘다
 fs.cpSync(path.join(S,'sim'),path.join(OUT,'sim'),{recursive:true});
@@ -444,7 +447,7 @@ fs.writeFileSync(path.join(OUT,'data.js'),'window.WW='+json({cats:{...CATS,...TN
 fs.appendFileSync(path.join(OUT,'data.js'),`WW.sub=${json(ALL.map(d=>[...new Set([subName(d),['kr','world','polar'].includes(d.region)?'':nationOf(d)])].filter(x=>x&&!d.tags.includes(x))))};WW.items.forEach(function(x,i){x.g=x.g.concat(WW.sub[i])});\n`);
 fs.writeFileSync(path.join(OUT,'text.js'),'window.WWT='+json(Object.fromEntries(ALL.map(d=>[d.slug,[d.lead,...d.facts.flat(),R[d.slug].plain].join('\n')])))+';\n');
 // 글꼴: 공식 배포본의 조각 파일을 고치지 않고, 화면에 나오는 글자가 든 조각만 골라 싣는다
-const text=Object.values(pages).join('')+[BFL&&'butterfly.js',TRL&&'trial.js',DET&&'detective.js',MSM&&'museum.js',OWD&&'worlds.js',XBD&&'bodies.js',THAT&&'thatday.js',WF&&'forecaster.js',WDS&&'words.js'].filter(Boolean).map(f=>fs.readFileSync(path.join(S,f),'utf8')).join('')+(THAT?THAT.thatData(docs):'')+fs.readFileSync(path.join(OUT,'app.js'),'utf8')+fs.readFileSync(path.join(S,'my.js'),'utf8')+fs.readFileSync(path.join(S,'play.js'),'utf8')+fs.readFileSync(path.join(S,'rec.js'),'utf8')+fs.readFileSync(path.join(S,'memory.js'),'utf8')+fs.readFileSync(path.join(S,'game.js'),'utf8')+(LIVE?fs.readFileSync(path.join(S,'live.js'),'utf8'):'')+(SPACE?fs.readFileSync(path.join(S,'orbit.js'),'utf8'):'')+fs.readFileSync(path.join(S,'extremes.js'),'utf8')+fs.readFileSync(path.join(S,'emoji.js'),'utf8')+fs.readFileSync(path.join(S,'labx.js'),'utf8')+fs.readFileSync(path.join(S,'companies.js'),'utf8')+fs.readFileSync(path.join(S,'tybirth.js'),'utf8')+fs.readFileSync(path.join(S,'tybirth-data.js'),'utf8')+fs.readFileSync(path.join(OUT,'data.js'),'utf8')+['index.html',...fs.readdirSync(path.join(S,'sim/js'),{recursive:true}).filter(f=>f.endsWith('.js')).map(f=>'js/'+f)].map(f=>fs.readFileSync(path.join(S,'sim',f),'utf8')).join(''),cps=[...new Set([...text].map(c=>c.codePointAt(0)))];
+const text=Object.values(pages).join('')+[BFL&&'butterfly.js',TRL&&'trial.js',DET&&'detective.js',MSM&&'museum.js',OWD&&'worlds.js',XBD&&'bodies.js',THAT&&'thatday.js',WF&&'forecaster.js',WDS&&'words.js',PLN&&'planet.js'].filter(Boolean).map(f=>fs.readFileSync(path.join(S,f),'utf8')).join('')+(THAT?THAT.thatData(docs):'')+fs.readFileSync(path.join(OUT,'app.js'),'utf8')+fs.readFileSync(path.join(S,'my.js'),'utf8')+fs.readFileSync(path.join(S,'play.js'),'utf8')+fs.readFileSync(path.join(S,'rec.js'),'utf8')+fs.readFileSync(path.join(S,'memory.js'),'utf8')+fs.readFileSync(path.join(S,'game.js'),'utf8')+(LIVE?fs.readFileSync(path.join(S,'live.js'),'utf8'):'')+(SPACE?fs.readFileSync(path.join(S,'orbit.js'),'utf8'):'')+fs.readFileSync(path.join(S,'extremes.js'),'utf8')+fs.readFileSync(path.join(S,'emoji.js'),'utf8')+fs.readFileSync(path.join(S,'labx.js'),'utf8')+fs.readFileSync(path.join(S,'companies.js'),'utf8')+fs.readFileSync(path.join(S,'tybirth.js'),'utf8')+fs.readFileSync(path.join(S,'tybirth-data.js'),'utf8')+fs.readFileSync(path.join(OUT,'data.js'),'utf8')+['index.html',...fs.readdirSync(path.join(S,'sim/js'),{recursive:true}).filter(f=>f.endsWith('.js')).map(f=>'js/'+f)].map(f=>fs.readFileSync(path.join(S,'sim',f),'utf8')).join(''),cps=[...new Set([...text].map(c=>c.codePointAt(0)))];
 // 아티팩트 미리보기는 파일을 512개까지만 받는다. 그래서 미리보기 판에서만 하멜릿 조각 일흔 개를 CSS 하나(fonts-h.css)에 담아 뒤늦게 붙인다
 let css='',cssH='',nf=0;
 for(const f of['pretendard','hahmlet'])for(const b of fs.readFileSync(path.join(S,'fonts',f,'source.css'),'utf8').match(/@font-face\s*{[^}]*}/g)){
