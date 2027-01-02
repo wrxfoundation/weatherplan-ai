@@ -137,20 +137,23 @@ const mark=()=>{const p=cur<Q.length?lists.findIndex(l=>$(`[data-n="${cur}"]`,l)
  const k=Q.filter(q=>q.id in got).length;$('.gal summary small').textContent=`${k}/${Q.length}`;
  chs.forEach((a,i)=>{const l=$$('[data-n]',lists[i]).map(x=>Q[x.dataset.n].id),k=l.filter(x=>x in got).length;$('small',a).textContent=`${k}/${l.length}`;a.href='#'+(l.find(x=>!(x in got))||l[0]);if(i===p)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
  mid($('.gcp [aria-current]'));if(p>=0)mid($('[aria-current]',lists[p]))};
-const bar=()=>{const fin=cur===Q.length;nx.hidden=fin;if(fin)return;$('[data-prev]',nx).hidden=cur===0;const b=$('[data-next]',nx),ok=Q[cur].id in got;b.textContent=cur===Q.length-1?'결과 보기':ok?'다음 문제':'건너뛰기';b.className='btn '+(ok?'go':'line')};
+const ask=Object.assign(document.createElement('button'),{type:'button',className:'btn line',textContent:'친구에게 내기'});ask.dataset.ask='';nx.insertBefore(ask,$('[data-next]',nx));
+const bar=()=>{const fin=cur===Q.length;nx.hidden=fin;if(fin)return;ask.hidden=!(Q[cur].id in got);$('[data-prev]',nx).hidden=cur===0;const b=$('[data-next]',nx),ok=Q[cur].id in got;b.textContent=cur===Q.length-1?'결과 보기':ok?'다음 문제':'건너뛰기';b.className='btn '+(ok?'go':'line')};
 function result(){
  const l=Q.filter(q=>q.id in got),box=$('.grs',end);box.hidden=!l.length;$('.gag',end).hidden=!l.length;if(!l.length)return;
  const v=(q,k)=>q.s.find(r=>r[0]===k)[1],hit=q=>q.m==='order'?got[q.id].every((x,i)=>x===i):q.m?got[q.id]===q.ok:dir(v(q,q.cut),v(q,q.at),q.d,DF(q))===dir(v(q,q.cut),got[q.id],q.d,DF(q)),ok=l.filter(hit);
  const row=q=>{const g=got[q.id];if(q.m==='order')return[`${g.filter((x,i)=>x===i).length}자리 맞힘<small>${g.map(i=>q.l[i]).join(', ')}</small>`,`네 자리<small>${q.l.join(', ')}</small>`];if(q.m)return[q.l[g],q.l[q.ok]];
   const a=v(q,q.cut),b=v(q,q.at);return[`${fm(g,q.d)}${q.unit}<small>${chg(a,g,q.d,DF(q),q.unit)}</small>`,`${fm(b,q.d)}${q.unit}<small>${chg(a,b,q.d,DF(q),q.unit)}</small>`]};
- box.innerHTML=`<h2 tabindex="-1">내 예측과 실제</h2><p class="gsc"><b>${ok.length}</b><span>${l.length}문제 가운데 맞힌 문제. 그래프 문제는 오르내린 방향이 맞으면 맞힌 것으로 셉니다.</span><button class="btn go gsh" type="button" data-share="${ok.length}/${l.length}">결과 나누기</button></p><table><thead><tr><th scope="col">문제</th><th scope="col">내 예측</th><th scope="col">실제</th></tr></thead><tbody>${l.map(q=>{const[x,y]=row(q);return`<tr${ok.includes(q)?' class="y"':''}><th scope="row"><a href="#${q.id}">${q.nm}</a></th><td>${x}</td><td>${y}</td></tr>`}).join('')}</tbody></table>`;
+ box.innerHTML=`<h2 tabindex="-1">내 예측과 실제</h2><p class="gsc"><b>${ok.length}</b><span>${l.length}문제 가운데 맞힌 문제. 그래프 문제는 오르내린 방향이 맞으면 맞힌 것으로 셉니다.</span>${FR?`<span>친구는 ${FR[1]}문제 가운데 ${FR[0]}문제를 맞혔습니다.</span>`:''}<button class="btn go gsh" type="button" data-share="${ok.length}/${l.length}">결과 보내기</button></p><table><thead><tr><th scope="col">문제</th><th scope="col">내 예측</th><th scope="col">실제</th></tr></thead><tbody>${l.map(q=>{const[x,y]=row(q);return`<tr${ok.includes(q)?' class="y"':''}><th scope="row"><a href="#${q.id}">${q.nm}</a></th><td>${x}</td><td>${y}</td></tr>`}).join('')}</tbody></table>`;
 }
 // 결과 나누기: 맞힌 수와 주소만 보낸다. 휴대폰에서는 나누기 창, PC 에서는 복사
 function share(b){
- const[k,n]=b.dataset.share.split('/'),url=location.href.split(/[?#]/)[0],text=`날씨가 바꾼 값 ${n}문제 가운데 ${k}문제를 맞혔습니다.`,say=t=>window.WWU&&WWU.toast(t);
- if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:'날씨가 바꾼 값',text,url}).catch(()=>{});return}
- (navigator.clipboard?navigator.clipboard.writeText(text+' '+url):Promise.reject()).then(()=>say('결과와 주소를 복사했습니다'),()=>say('복사하지 못했습니다. 주소창에서 복사해 주세요'))
+ const[k,n]=b.dataset.share.split('/');
+ WWS.open({h:'결과 보내기',u:WWS.here()+`#f=${k}.${n}`,say:[['도전',`날씨가 바꾼 값 ${n}문제 가운데 ${k}문제를 맞혔습니다. 몇 문제나 맞힐 수 있을까요?`]]})
 }
+// 친구가 보낸 결과: #f=맞힌 수.푼 수
+const FR=(m=>m&&+m[1]<=+m[2]&&+m[2]<=Q.length?[+m[1],+m[2]]:null)(location.hash.match(/^#f=(\d{1,3})\.(\d{1,3})$/));
+if(FR)nav.parentNode.insertBefore(WWS.note(`친구는 ${FR[1]}문제를 풀어 ${FR[0]}문제를 맞혔습니다. 다 풀지 않아도 결과에서 견줘 볼 수 있습니다.`),nav);
 function go(n,focus){
  cur=n;secs.forEach((s,i)=>s.classList.toggle('on',i===n));end.classList.toggle('on',n===Q.length);
  if(n<Q.length)setup(n).draw();else result();mark();bar();
@@ -160,7 +163,7 @@ const at=()=>{const h=location.hash.slice(1),i=Q.findIndex(q=>q.id===h);return h
 const move=n=>{gal.open=false;const h='#'+(n===Q.length?'ways':Q[n].id);if(location.hash!==h)try{history.pushState(null,'',h)}catch(e){}go(n,1)};
 G.classList.add('live');nav.hidden=rnd.hidden=false;
 G.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){const h=a.getAttribute('href').slice(1),i=h==='ways'?Q.length:Q.findIndex(q=>q.id===h);if(i>=0){e.preventDefault();move(i)}return}
- const b=e.target.closest('button');if(!b)return;if('share'in b.dataset)share(b);else if('next'in b.dataset)move(cur+1);else if('prev'in b.dataset)move(cur-1);else if('rnd'in b.dataset){const l=Q.map((q,i)=>i).filter(i=>i!==cur),r=l.filter(i=>!(Q[i].id in got)),m=r.length?r:l;move(m[Math.random()*m.length|0])}else if('again'in b.dataset){got={};save();location.hash=Q[0].id;location.reload()}});
+ const b=e.target.closest('button');if(!b)return;if('ask'in b.dataset){const q=Q[cur];WWS.open({h:'이 문제 보내기',u:WWS.here()+'#'+q.id,say:[['문제','날씨가 바꾼 값\n'+$('h2',secs[cur]).textContent.trim()]]});return}if('share'in b.dataset)share(b);else if('next'in b.dataset)move(cur+1);else if('prev'in b.dataset)move(cur-1);else if('rnd'in b.dataset){const l=Q.map((q,i)=>i).filter(i=>i!==cur),r=l.filter(i=>!(Q[i].id in got)),m=r.length?r:l;move(m[Math.random()*m.length|0])}else if('again'in b.dataset){got={};save();location.hash=Q[0].id;location.reload()}});
 addEventListener('popstate',()=>{const i=at();go(i<0?0:i,1)});
 const i=at(),first=Q.findIndex(q=>!(q.id in got));go(i>=0?i:first<0?Q.length:first);
 })();

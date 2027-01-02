@@ -9,7 +9,7 @@ R.classList.add('on');
 function go(q){var id=decodeURIComponent(location.hash.slice(1)),s=document.getElementById(id);s=s&&all.indexOf(s)>=0?s:null;all.forEach(function(x){x.hidden=x!==s});list.hidden=!!s;$('.ln-eh',R).hidden=!!s;if(s){draw(s);window.scrollTo(0,0);if(q){var h=$('h2',s);h.tabIndex=-1;h.focus({preventScroll:true})}}mark()}
 addEventListener('hashchange',go);
 $$('.ln-fl button',R).forEach(function(b){b.addEventListener('click',function(){var f=b.dataset.f;$$('.ln-fl button',R).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});$$('.ln-li a',list).forEach(function(a){a.hidden=!!f&&a.dataset.w.split(' ').indexOf(f)<0})})});$('.ln-fl',R).hidden=false;
-function has(d){return d&&(d.l&&d.l.length||d.v&&Object.keys(d.v).some(function(k){return d.v[k]!==''&&d.v[k]!=null}))}
+function has(d){return d&&(d.l&&d.l.length||d.t&&d.t.join('')||d.v&&Object.keys(d.v).some(function(k){return d.v[k]!==''&&d.v[k]!=null}))}
 function mark(){$$('.ln-li a',list).forEach(function(a){var d=db[a.dataset.e],m=$('.ln-mk',a);m.textContent=has(d)?'기록 있음':d&&d.h!=null?'예상해 둠':'';m.hidden=!m.textContent})}
 // ── 그래프
 function num(v){if(v===''||v==null)return null;v=parseFloat(v);return isFinite(v)?v:null}
@@ -22,11 +22,12 @@ function draw(s){var r=REC[s.id],g=$('.ln-g',s);if(!g||s.hidden)return;var v=(db
  LNT(g)}
 var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){all.forEach(draw)},120)});
 // ── 예상과 기록
-function fill(s){var d=db[s.id]||{};$$('.ln-in',s).forEach(function(n){n.value=d.v&&d.v[n.name]!=null?d.v[n.name]:''});$$('.ln-ho button',s).forEach(function(b,i){b.setAttribute('aria-pressed',d.h===i?'true':'false')});$('.ln-hs',s).textContent=d.h!=null?'전에 고른 예상이에요. 바꿔도 괜찮아요.':'';draw(s)}
+function fill(s){var d=db[s.id]||{};$$('.ln-in',s).forEach(function(n){n.value=d.v&&d.v[n.name]!=null?d.v[n.name]:''});$$('.ln-cr textarea',s).forEach(function(t){t.value=(d.t||[])[t.dataset.i]||''});$$('.ln-ho button',s).forEach(function(b,i){b.setAttribute('aria-pressed',d.h===i?'true':'false')});$('.ln-hs',s).textContent=d.h!=null?'전에 고른 예상이에요. 바꿔도 괜찮아요.':'';draw(s)}
 all.forEach(function(s){var id=s.id,old=null,cl=$('.ln-cl',s);
  fill(s);
  $$('.ln-ho button',s).forEach(function(b,i){b.addEventListener('click',function(){var x=db[id]=db[id]||{};x.h=i;save();fill(s);$('.ln-hs',s).textContent='예상을 적어 두었어요. 끝나면 결과와 견주어 보세요.'})});
  $$('.ln-in',s).forEach(function(n){n.addEventListener('input',function(){var x=db[id]=db[id]||{};x.v=x.v||{};x.v[n.name]=n.value;save();draw(s)})});
+ $('.ln-cr',s).hidden=false;$$('.ln-cr textarea',s).forEach(function(t){t.addEventListener('input',function(){var x=db[id]=db[id]||{};x.t=x.t||['','',''];x.t[t.dataset.i]=t.value;save()})});
  $('.ln-pr',s).addEventListener('click',function(){window.print()});
  cl.addEventListener('click',function(){if(old){db[id]=old;old=null;cl.textContent='기록 지우기'}else{if(!db[id])return;old=db[id];db[id]={};cl.textContent='되돌리기'}save();fill(s)});
  if(REC[id].k==='thunder')timer(s)});

@@ -682,6 +682,7 @@ footer{border-top:.7px solid var(--line)}
 /* 새 쪽 칸이 여섯을 넘으면 넷씩 두 줄로 놓는다. 기상 · 실외 · 실내 단추도 장르 단추와 같은 테두리 */
 @media (min-width:1101px){.tm0.lf:has(>:nth-child(6)){grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:1101px){.tm0.lf:has(>:nth-child(9):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1101px){.tm0.lf:has(>:nth-child(10):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}.tm0.lf:has(>:nth-child(11):last-child)>:first-child{grid-column:span 2}}
 @media (min-width:821px) and (max-width:1100px){.tm0.lf>:nth-child(9):last-child{grid-column:span 2}}
 .tools .schips{gap:8px}.tools .schips button{box-shadow:0 0 0 .7px var(--rim)}
 /* 기록 챕터(라이브 날씨 · 특출난 기록 · 세계와 한국): 한 쪽 안에서 칸을 바꾼다 */
@@ -704,6 +705,7 @@ footer{border-top:.7px solid var(--line)}
 @media (min-width:761px){.plg:has(li:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}.plg:has(li:nth-child(5):last-child) li{grid-column:span 2}.plg:has(li:nth-child(5):last-child) li:nth-child(-n+2){grid-column:span 3}.plg:has(li:nth-child(5):last-child) li:nth-child(-n+2) img{aspect-ratio:2/1}}
 /* 열 가지가 넘으면 네 칸씩. 남는 자리가 생기지 않게 앞의 한둘을 넓힌다 */
 @media (min-width:1000px){.plg:has(li:nth-child(10)){grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px}.plg:has(li:nth-child(10)) b{font-size:18.5px}.plg:has(li:nth-child(10)) span{font-size:15px}.plg:has(li:nth-child(10)) li:first-child:nth-last-child(4n+1){grid-column:span 2;grid-row:span 2}.plg:has(li:nth-child(10)) li:first-child:nth-last-child(4n+2),.plg:has(li:nth-child(10)) li:first-child:nth-last-child(4n+2)+li,.plg:has(li:nth-child(10)) li:first-child:nth-last-child(4n+3){grid-column:span 2}.plg:has(li:nth-child(10)) li:first-child:nth-last-child(4n+3) img{aspect-ratio:3.3/1}.plg:has(li:nth-child(10)) li:first-child:nth-last-child(4n+2) img,.plg:has(li:nth-child(10)) li:first-child:nth-last-child(4n+2)+li img{aspect-ratio:2.1/1}}
+@media (min-width:1000px){.plg:has(li:nth-child(10)) li:first-child:nth-last-child(4n+1) a{display:flex;flex-direction:column;height:100%}.plg:has(li:nth-child(10)) li:first-child:nth-last-child(4n+1) img{flex:1;min-height:0;height:0;aspect-ratio:auto}}
 @media (min-width:761px) and (max-width:999px){.plg:has(li:nth-child(10)){grid-template-columns:repeat(2,minmax(0,1fr))}.plg:has(li:nth-child(10)) li:first-child:nth-last-child(2n+1){grid-column:span 2}.plg:has(li:nth-child(10)) li:first-child:nth-last-child(2n+1) img{aspect-ratio:2/1}}
 @media (max-width:760px){.plg{grid-template-columns:1fr;gap:16px}.plg a{display:grid;grid-template-columns:132px minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 14px;align-items:start}.plg img{grid-row:1/3;aspect-ratio:4/3;margin:0}.plg b{font-size:18px;align-self:end;margin-top:4px}.plg span{font-size:14.5px;line-height:1.5}}
 @media print{.plays{display:none}}
