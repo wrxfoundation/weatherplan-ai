@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Card, Tog, TONE } from "./ds";
 import { MonthBars, WeekBars } from "./GuardianCharts";
-import { LINK_STATUS, STALE_HOURS, atText, avgOf, clock, daySeries, isStale, sourceName, vitals24 } from "../lib/health";
+import { LINK_STATUS, STALE_HOURS, atText, avgOf, clock, daySeries, isStale, sourceName, vitals24, vitalsHint } from "../lib/health";
 
 const PERIOD = [{ v: 7, label: "7일" }, { v: 30, label: "30일" }];
 const hm = (min) => (min ? (min < 60 ? `${min}분` : `${Math.floor(min / 60)}시간 ${min % 60}분`) : "—");
@@ -86,6 +86,12 @@ const Hero = ({ tone, title, right, children }) => (
   </div>
 );
 
+// 심박 · 산소포화도만 비었을 때 볼 곳
+function VitalsHint({ e }) {
+  const t = vitalsHint(e);
+  return t ? <p className="ds-r m-0 rounded-[14px] bg-white px-3.5 py-3 text-[14px] font-bold leading-[1.6]" style={dim}>{t}</p> : null;
+}
+
 function Vitals({ hours }) {
   const v = vitals24(hours);
   const cell = (label, big, small) => (
@@ -129,6 +135,7 @@ export function LiveActivity({ elders }) {
       </Hero>
       <Period days={days} k="steps" unit="걸음" tone="green" note="걸음" text={(v, short) => (short ? `${(v / 1000).toFixed(1)}k` : Math.round(v).toLocaleString("ko-KR"))} />
       <Vitals hours={e.hours} />
+      <VitalsHint e={e} />
       <BandSource link={e.link} />
     </>
   );
@@ -242,6 +249,7 @@ export function LiveWatch({ elders }) {
           </div>
         ))}
       </Card>
+      <VitalsHint e={e} />
       <BandSource link={e.link} />
       <Card tone="stone" shadow={false} pad={16} className="ds-r text-[14px] leading-[1.7]" style={{ "--d": "180ms", ...dim }}>
         낙상 감지, 위치, 착용 여부, 배터리는 이 경로로 오지 않습니다. 밴드 기록은 15분마다 확인하지만 더 늦게 올 수 있어 응급 상황을 알려 드리지 못합니다. 급할 때는 SOS나 119를 눌러 주세요.

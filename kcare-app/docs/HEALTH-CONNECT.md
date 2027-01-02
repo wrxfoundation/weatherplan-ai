@@ -145,6 +145,16 @@ K-CARE 서버로 올리고, 보호자 · 관제 화면에 보여 준다.
 | 미팅 리포트 › 몸 신호 | 리포트 기간 7일 가운데 기록이 있는 날(`lib/health.js` `bandWeek`). **리포트에 값을 복사하지 않는다** — 볼 때 읽으므로 연결을 끊으면 보낸 리포트에서도 사라진다. 지난 30일까지만 보인다 |
 | 관제 | '실시간 없음'과 '밴드 연결됨'을 나눠 적는다. 밴드 값은 SOS · 이상징후 화면에 쓰지 않는다 — 늦게 오는 값을 지금 상태로 읽으면 위험하다 |
 
+### 걸음 · 수면은 오는데 심박 · 산소포화도만 비었을 때 (2027-01-02 현장)
+
+이성준 님 휴대폰: Mi Fitness 에는 세 값이 보이는데 K-CARE 는 '기록 없음'. **원인은 아직 확인 전이다.** 같은 화면에 걸음과 출처(Mi Fitness)가 있으니 연결 · 전송은 된다.
+헬스 커넥트는 항목마다 권한이 따로라, 쓰는 쪽(Mi Fitness)이나 읽는 쪽(K-CARE) 하나만 꺼져도 그 값만 빠진다.
+
+- **가르는 법** — 헬스 커넥트 › 데이터 및 액세스 › 심박수에 기록이 있으면 K-CARE 읽기 권한 쪽, 없으면 Mi Fitness 쓰기 권한 쪽을 본다.
+- **화면** — 연결이 정상이고 24시간 안에 다른 기록이 왔는데 심박 · 산소포화도가 비면 볼 곳을 알려 준다(`vitalsHint` — 보호자 활동 · 워치, 어르신 밴드 연결, 관제 상세). 밴드를 안 찬 날일 수도 있어 고장이라 단정하지 않는다.
+- **앱의 빈틈** — 1.1.0 앱은 네 권한 가운데 하나만 켜져도 '정상'으로 보낸다. 무엇이 꺼졌는지는 서버가 모른다. 스토어에 내기 전에 연결 화면에서 꺼진 항목을 짚어 주는 것을 권한다.
+- **휴대폰이 센 걸음** — 2026년 6월부터 헬스 커넥트가 직접 센 걸음은 `com.android.healthconnect.phone.…`(폰 · 앱마다 다름)으로 온다. 화면에는 '휴대폰이 센 걸음'으로 적는다. 합계에는 휴대폰 걸음이 함께 들어간다.
+
 ## 6. 동의 · 처리방침 · 플레이
 
 - **민감정보 별도 동의** — 건강정보는 개인정보 보호법상 민감정보다. 연결 화면 앞에 K-CARE 동의 화면을 둔다: 항목(걸음 · 수면 · 심박 · 산소포화도) · 목적(가족과 관제가 생활 변화를 살피고 방문 케어에 참고) · 보유 기간 · 거부할 권리와 거부하면 연동만 안 된다는 것. 동의 기록을 남긴다.
@@ -222,6 +232,7 @@ K-CARE 서버로 올리고, 보호자 · 관제 화면에 보여 준다.
 - 스마트밴드 11 액티브: https://www.mi.com/kr/product/xiaomi-smart-band-11-active/ · 모델 번호 https://namu.wiki/w/Xiaomi%20Smart%20Band%2011%20Active
 - Mi Fitness › 헬스 커넥트 연결: https://www.mi.com/global/support/faq/details/KA-517372/
 
+- 휴대폰이 센 걸음의 이름 (2027-01-02 확인): https://developer.android.com/health-and-fitness/health-connect/features/steps
 - 헬스 커넥트 출시 · 데이터 종류 선언: https://developer.android.com/health-and-fitness/health-connect/publish · https://developer.android.com/health-and-fitness/guides/health-connect/publish/declare-access
 - 헬스 커넥트 정책 FAQ: https://support.google.com/googleplay/android-developer/answer/12991134
 - 백그라운드 읽기 권한: https://developer.android.com/reference/android/health/connect/HealthPermissions · https://android-developers.googleblog.com/2025/03/health-connect-jetpack-sdk-now-in-beta.html

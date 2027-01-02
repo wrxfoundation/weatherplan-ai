@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 import AreaShell, { ShellLinks } from "../components/AreaShell";
 import { useAuth } from "../lib/auth";
 import { HC_IN_STORE, hcMode, linkAppUrl } from "../lib/app-mode";
-import { HEALTH_CONSENT, LINK_STATUS, atText, daySeries, sourceName } from "../lib/health";
+import { HEALTH_CONSENT, LINK_STATUS, atText, daySeries, sourceName, vitals24, vitalsHint } from "../lib/health";
 import { askLinkCode, unlinkHealth, useHealth } from "../lib/health-client";
 import { ROLE_HOME } from "../lib/roles";
 
@@ -101,6 +101,8 @@ function Linked({ me, mode, reload }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(null);
   const t = daySeries(me.days, 1)[0];
+  const v = vitals24(me.hours);
+  const hint = vitalsHint(me, "이 휴대폰");
   const from = [...new Set(me.link.sources.map(sourceName))].join(", ");
   const rows = [
     ["상태", LINK_STATUS[me.link.status]?.label || "확인 필요"],
@@ -108,6 +110,8 @@ function Linked({ me, mode, reload }) {
     ["마지막으로 받은 때", me.link.lastSeenAt ? atText(me.link.lastSeenAt) : "첫 기록을 기다리는 중"],
     ["오늘 걸음", t.steps === null ? "아직 없음" : `${t.steps.toLocaleString("ko-KR")}걸음`],
     ["어젯밤 수면", t.row?.sleep_min ? `${Math.floor(t.row.sleep_min / 60)}시간 ${t.row.sleep_min % 60}분` : "아직 없음"],
+    ["심박수 (24시간)", v.hr ? `평균 ${v.hr.avg}` : "없음"],
+    ["산소포화도 (24시간)", v.o2 ? `평균 ${v.o2.avg}%` : "없음"],
     ...(from ? [["기록한 앱", from]] : []),
     ...(me.link.device ? [["연결한 휴대폰", me.link.device]] : []),
   ];
@@ -130,6 +134,7 @@ function Linked({ me, mode, reload }) {
           </div>
         ))}
       </dl>
+      {hint && <p className="mt-3 rounded-2xl bg-navy/[.05] px-4 py-3 text-[17px] font-bold leading-[1.6] text-navy">{hint}</p>}
       {me.link.status !== "ok" && (
         <div className="mt-4 border-t border-navy/10 pt-4">
           {mode ? <Consent mode={mode} again /> : <P>휴대폰의 K-CARE 앱에서 다시 연결해 주세요.</P>}

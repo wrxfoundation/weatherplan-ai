@@ -3,7 +3,7 @@
 // 심박 · 산소포화도 · 걸음 · 수면은 민감정보다: 어르신이 앱에서 동의한 것만 오고, 동의를 거두면 여기서도 사라진다.
 import { useState } from "react";
 import { Btn, Confirm, KV, Note, Pill, Table } from "./ui";
-import { LINK_STATUS, STALE_HOURS, atText, clock, daySeries, isStale, sourceName, vitals24 } from "../../lib/health";
+import { LINK_STATUS, STALE_HOURS, atText, clock, daySeries, isStale, sourceName, vitals24, vitalsHint } from "../../lib/health";
 import { unlinkHealth, useHealth } from "../../lib/health-client";
 import { useAuth } from "../../lib/auth";
 
@@ -12,6 +12,7 @@ const hm = (m) => (m ? `${Math.floor(m / 60)}시간 ${m % 60}분` : "—");
 // 관제 › 생체정보의 상세도 이것을 쓴다 (onCut 없이 — 끊기는 어르신 상세에서만)
 export function BandRecord({ e, onCut }) {
   const v = vitals24(e.hours);
+  const hint = vitalsHint(e);
   const stale = e.link.lastSeenAt && isStale(e.link);
   const st = LINK_STATUS[e.link.status] || LINK_STATUS.ok;
   return (
@@ -25,6 +26,7 @@ export function BandRecord({ e, onCut }) {
       <KV k="기록한 앱, 휴대폰" v={`${[...new Set(e.link.sources.map(sourceName))].join(", ") || "—"}, ${e.link.device || "—"}`} />
       <KV k="심박 (24시간)" v={v.hr ? `평균 ${v.hr.avg}, 범위 ${v.hr.min}–${v.hr.max} bpm` : "기록 없음"} />
       <KV k="산소포화도 (24시간)" v={v.o2 ? `평균 ${v.o2.avg}%, 가장 낮을 때 ${v.o2.min}%` : "기록 없음"} />
+      {hint && <div className="mt-2"><Note tone="info">{hint}</Note></div>}
       <div className="mt-2">
         <Table
           dense

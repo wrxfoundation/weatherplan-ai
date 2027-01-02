@@ -20,7 +20,9 @@ export const HOURLY_KEEP_DAYS = 90;
 
 // 헬스 커넥트에 기록을 넣은 앱 — 패키지 이름을 사람 말로
 const SOURCE = { "com.mi.health": "Mi Fitness", "com.xiaomi.wearable": "Mi Fitness", "com.sec.android.app.shealth": "삼성헬스", "com.google.android.apps.fitness": "Google Fit" };
-export const sourceName = (pkg) => SOURCE[pkg] || pkg;
+// 휴대폰이 직접 센 걸음 — 2026년 6월부터 폰마다 다른 이름(com.android.healthconnect.phone.…)으로 오고, 그 전 기록은 android 다
+const PHONE = /^(android|com\.android\.healthconnect\.phone(\..*)?)$/;
+export const sourceName = (pkg) => SOURCE[pkg] || (PHONE.test(pkg) ? "휴대폰이 센 걸음" : pkg);
 
 export const LINK_STATUS = {
   ok: { label: "연결됨", tone: "ok" },
@@ -134,6 +136,16 @@ export function vitals24(hours, now = Date.now()) {
     hr: hr.length ? { min: Math.min(...hr.map((h) => h.hr_min)), max: Math.max(...hr.map((h) => h.hr_max)), avg: Math.round(hr.reduce((s, h) => s + h.hr_avg * (h.hr_n || 1), 0) / n), at: hr[hr.length - 1].hour } : null,
     o2: o2.length ? { min: Math.min(...o2.map((h) => h.o2_min)), avg: Math.round(o2.reduce((s, h) => s + h.o2_avg, 0) / o2.length), at: o2[o2.length - 1].hour } : null,
   };
+}
+
+// 걸음 · 수면은 오는데 심박 · 산소포화도만 비었을 때 볼 곳 (2027-01-02 현장: Mi Fitness 에는 보이는데 K-CARE 에는 '기록 없음').
+// 연결이 꺼졌거나 오래됐으면 그 안내가 먼저라 말하지 않는다. 안 찬 날일 수도 있어 고장이라 단정하지 않는다
+export function vitalsHint(e, phone = "어르신 휴대폰") {
+  if (!e?.link || e.link.status !== "ok" || isStale(e.link)) return null;
+  const v = vitals24(e.hours);
+  const none = [!v.hr && "심박수", !v.o2 && "산소포화도"].filter(Boolean);
+  if (!none.length) return null;
+  return `최근 24시간에 들어온 ${none.join("·")} 기록이 없습니다. 밴드를 차고 계셨다면 ${phone}의 설정에서 '헬스 커넥트'를 찾아, 밴드 앱과 K-CARE 앱의 권한에 ${none.join("·")} 항목이 켜져 있는지 확인해 주세요.`;
 }
 
 export const atText = (iso) => (iso ? new Date(iso).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }) : "아직 없음");
