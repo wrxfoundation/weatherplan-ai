@@ -712,3 +712,7 @@ footer{border-top:.7px solid var(--line)}
 .ix li small{flex:none}.subc{padding:2px 0 10px}.subc[hidden]{display:none}.ipg{display:flex;flex-wrap:wrap;gap:6px 20px;margin:12px 0 0}.ipg a{display:inline-flex;align-items:center;gap:7px;min-height:32px;font-size:15.5px;color:var(--ink-2);text-decoration:none}.ipg a:hover{color:var(--sky)}.ipg .ic{width:18px;height:18px;color:var(--sky);flex:none}
 .ct .tn0{display:inline-flex;align-items:center;gap:9px;min-height:28px;font-size:19px;font-weight:600;letter-spacing:-.03em}
 @media (max-width:820px){.ipg{gap:2px 18px;margin-top:8px}.ipg a{min-height:40px}}
+/* 미니게임 포스터 */
+.arg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px}.arg a{display:block;color:var(--ink);text-decoration:none}.arg img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r2);margin-bottom:12px;box-shadow:0 0 0 .7px var(--rim)}.arg b{display:flex;align-items:center;gap:8px;font:600 20.5px/1.4 var(--disp);letter-spacing:-.03em}.arg .ic{width:20px;height:20px;color:var(--sky)}.arg span{display:block;margin-top:4px;font-size:15.5px;line-height:1.6;color:var(--ink-2)}.arg a:hover b{color:var(--sky)}
+@media (max-width:760px){.arg{grid-template-columns:1fr;gap:24px}.arg span{font-size:15px}}
+@media print{.arc{display:none}}
