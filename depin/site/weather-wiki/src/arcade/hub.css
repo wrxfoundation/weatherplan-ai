@@ -17,3 +17,4 @@ main{display:grid;gap:10px}
 .g:focus-visible{outline:4px solid #ffe08a;outline-offset:-4px}.bk:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 footer{padding:26px clamp(18px,4vw,44px) calc(40px + env(safe-area-inset-bottom,0px));color:var(--sub);font-size:15.5px}
 @media (prefers-reduced-motion:reduce){.g img{transition:none}}
+.ws-end{max-width:640px;margin:0 0 30px}.ws-end h2{font-size:20px;letter-spacing:-.02em;color:var(--ink);margin-bottom:12px}

@@ -1,6 +1,6 @@
 // 「사뿐히」의 화면. three.js 로 그리고, 조각과 땅과 구름은 Blender 로 만들었다(tools/make-arcade-glide3d.py)
 // 규칙의 자리는 (x 동쪽, y 북쪽, h 높이), three 의 자리는 (x, h, -y)
-import*as T from'../three/three.js';
+import*as T from'../three/three.js';import{parts as unpack,finish}from'../kit/stage.js';
 import{ground,air,nz,NN,mix,ss,clamp,hyp,TAU,rng,guess,isSea}from'./core.js';
 const V3=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),W3=(x,y,h)=>V3(x,h,-y),C=(r,g,b)=>new T.Color().setRGB(r,g,b,T.SRGBColorSpace);
 const LOOK={ // 하늘 위 · 지평선 · 해 빛 · 땅 빛(해, 그늘) · 안개 거리 · 해 높이 · 구름 수
@@ -51,7 +51,7 @@ export function makeView(cv){let R;try{R=new T.WebGLRenderer({canvas:cv,antialia
   const nt=new T.DataTexture(new Uint8Array(NN*NN*4).map((_,i)=>nz[i>>2]*255),NN,NN);nt.wrapS=nt.wrapT=T.RepeatWrapping;nt.magFilter=nt.minFilter=T.LinearFilter;nt.needsUpdate=true;
   const U={nz:{value:nt},eye:{value:V3()},fogc:{value:V3()},fogd:{value:1500},tm:{value:0},snow:{value:0},top:{value:V3()},hor:{value:V3()},sunc:{value:V3()},lit:{value:V3()},amb:{value:V3()},wd:{value:new T.Vector2(1,0)},w0:{value:3}};
   V.load=async base=>{const tl=new T.TextureLoader(),t=(n,rep)=>tl.loadAsync(base+n+'.webp').then(x=>{x.colorSpace=T.NoColorSpace;x.anisotropy=rep?8:1;if(rep)x.wrapS=x.wrapT=T.RepeatWrapping;X[n]=x});
-    const g=import('./art/3d/parts.js').then(m=>new T.GLTFLoader().parseAsync(Uint8Array.from(atob(m.default),c=>c.charCodeAt(0)).buffer,'')).then(g=>g.scene.traverse(o=>{if(o.isMesh)G[o.name]=o.geometry}));
+    const g=unpack(import('./art/3d/parts.js'),G);
     await Promise.all([g,...['grass','snow','wheat','soil'].map(n=>t(n,1)),...[0,1,2,3].map(n=>t('cloud'+n))]);build();V.ready=true};
   // ── 재질: 꼭짓점 빛깔 + 우리 안개. 잎은 뒷면도 바깥을 보는 빛으로, 눈 오는 날에는 위쪽이 희다
   const fogIn=(m,o={})=>{m.onBeforeCompile=s=>{Object.assign(s.uniforms,{eye:U.eye,fogc:U.fogc,fogd:U.fogd,tmm:U.tm,snw:U.snow,wd:U.wd,w0:U.w0},o.u||{});
@@ -108,7 +108,7 @@ gP=modelMatrix*gP;vG=vec3(gP.x,-gP.z,gP.y);vUp=normalize(mat3(modelMatrix)*gN).y
     for(let j=0,k=0;j<=GN;j++)for(let i=0;i<=GN;i++,k++){const a=Math.max(0,i-1),b=Math.min(GN,i+1),c=Math.max(0,j-1),d=Math.min(GN,j+1),nx=-(H[j*(GN+1)+b]-H[j*(GN+1)+a])/(P(b)-P(a)),ny=-(H[d*(GN+1)+i]-H[c*(GN+1)+i])/(P(d)-P(c)),l=Math.hypot(nx,ny,1);p.setXYZ(k,P(i),W.k==='sea'?Math.max(-1.25,H[k]):H[k],-P(j));nA.setXYZ(k,nx/l,1/l,-ny/l);g.attributes.dp.setX(k,H[k])}g.attributes.dp.needsUpdate=true;p.needsUpdate=nA.needsUpdate=true;
     const r=rng(W.seed+W.lv*7+3),back=Math.atan2(-W.sy,-W.sx),sa=W.k==='dusk'||W.k==='calm'?back+(r()-.5)*1.1:back+(r()<.5?-1:1)*(1+r()*1.2),e=L.alt;W.sun=[Math.cos(sa)*Math.cos(e),Math.sin(sa)*Math.cos(e),Math.sin(e)];const sd=W3(...W.sun);dome.material.uniforms.sun.value.copy(sd);land.u.sun.value.set(...W.sun);X.sd=sd;
     for(const k of['top','sunc','lit','amb'])U[k].value.set(...L[k]);U.hor.value.set(...L.hor);U.fogc.value.set(...L.hor);U.fogd.value=L.fogd;U.snow.value=W.k==='snow'?1:0;U.mfog.value=W.k==='fog'?1:W.k==='snow'?.8:W.k==='rain'?.66:.46;range.visible=W.k!=='fog';range.rotation.y=r()*TAU;U.wd.value.set(Math.cos(W.dir),Math.sin(W.dir));U.w0.value=W.w0;
-    sun.color.copy(C(...L.sunc));sun.intensity=(L.lit[0]+L.lit[1])*2.5;hemi.color.copy(C(...L.amb.map((v,i)=>mix(v,L.top[i],.35)*1.25)));hemi.groundColor.copy(W.k==='snow'?C(.8,.85,.92):C(.5,.5,.32));hemi.intensity=2.1;patch.material.opacity=clamp(L.lit[0]*.75,.14,.55);
+    sun.color.copy(C(...L.sunc));sun.intensity=(L.lit[0]+L.lit[1])*2.5;hemi.color.copy(C(...L.amb.map((v,i)=>mix(v,L.top[i],.35)*1.25)));hemi.groundColor.copy(W.k==='snow'?C(.8,.85,.92):C(.5,.5,.32));hemi.intensity=1.85;patch.material.opacity=clamp(L.lit[0]*.75,.14,.55);{X.pg||=new T.PMREMGenerator(R);const e=new T.Scene();e.add(new T.Mesh(dome.geometry,dome.material));const n=X.pg.fromScene(e,0,1,9000);X.er?.dispose();X.er=n;sc.environment=n.texture;sc.environmentIntensity=.4}
     const u=land.u;u.gst.value=W.gust;u.sea.value=W.k==='sea'?1:0;u.seed.value=(W.seed*13+W.lv*5)%97*.37;u.shade.value=W.k==='fog'||W.k==='snow'?0:1;u.wood.value.forEach((v,i)=>{const q=W.woods[i];v.set(q?q.x:0,q?q.y:0,q?q.r:0,1)});
     // 구름: 먼 것과, 오르는 바람 위에 뜬 것
     for(const c of clouds)sc.remove(c);clouds.length=0;const cloud=(x,y,h,w,o,th)=>{const k=r()*4|0,mt=new T.MeshBasicMaterial({map:X['cloud'+k],transparent:true,depthWrite:false,opacity:o,color:C(...L.sunc.map((v,i)=>mix(1,mix(v,L.hor[i],.4),W.k==='dusk'?.85:.35)*(W.k==='rain'?.84:1)))});const m=new T.Mesh(X.cq||=new T.PlaneGeometry(1,.625),mt);m.position.set(x,h,-y);m.scale.set(w*(r()<.5?-1:1),w,1);mt.side=T.DoubleSide;mt.toneMapped=false;m.th=th;m.w=w;m.o=o;m.renderOrder=th?15:-8;sc.add(m);clouds.push(m)};
@@ -173,7 +173,9 @@ gP=modelMatrix*gP;vG=vec3(gP.x,-gP.z,gP.y);vUp=normalize(mat3(modelMatrix)*gN).y
     for(const q of W.th)if(q.rain)for(let i=0;i<30;i++){const a=(i/29*2-1)*q.r,f=(tm*1.7+i*.37)%1,x=q.x+Ri[0]*a,y=q.y+Ri[1]*a;for(let j=0;j<4;j++){const h=112-((j+f)/4)*112;seg([x,y,h],[x+2,y,h-20],.1,.6,.78,.86,.95,.38)}}
     if(d&&X.rope)seg(X.rope[0],X.rope[1],.03,.03,.25,.2,.15,-1);X.rope=null;if(d&&!bad&&!d.ok&&z>.5){const e=ss(.5,1.3,z),h=.3;seg([s.tx,s.ty,gr(W,s.tx,s.ty)+h],[mix(s.tx,s.x,e),mix(s.ty,s.y,e),mix(gr(W,s.tx,s.ty),gz,e)+h],.09,.09,1,1,1,-.95)}
     for(const q in A)A[q].needsUpdate=true;pts.geometry.setDrawRange(0,n);pts.material.uniforms.k.value=V.h/(2*tny);for(const q of['a','b','c'])B[q].needsUpdate=true;lines.geometry.instanceCount=k;
-    R.render(sc,cam)};
+    // 빛 번짐과 색, 빠를수록 가장자리가 흐른다
+    const po=V.post||=Object.assign(finish(R),{bloom:.55,thr:.8,warm:[1.02,1.,.97],cool:[0,.006,.02],sat:1.07,con:.1,vig:.14});{const lo=ss(45,4,s.agl);po.blur+=((d||still?0:clamp(((s.gs||9)-8)*.006,0,.05)*(.5+lo))-po.blur)*Math.min(1,dt*4);const[x,y,q]=V.toScreen(s.x+Math.cos(s.a)*60,s.y+Math.sin(s.a)*60,s.h-10);po.cx=q>0?clamp(x/V.cw,.2,.8):.5;po.cy=q>0?clamp(1-y/V.ch,.25,.75):.5;po.bloom=W.k==='dusk'?.85:.55}
+    R.render(sc,cam);if(V.q>.62)po.run()};
   const mA=new T.Matrix4(),mB=new T.Matrix4(),mF=new T.Matrix4().makeScale(1,1,-1);
   // ── 내려앉은 뒤. 잘 앉으면 만세, 못 앉으면 저마다 다르게 망가진다
   function crash(s,W,d,bad,z,dt,gz,kp){const ca=Math.cos(s.a),sa=Math.sin(s.a),at=f=>[s.x+ca*f,s.y+sa*f],g=(x,y)=>Math.max(gr(W,x,y),W.k==='sea'?-1.2:-99),e=V.cr||={};
