@@ -2,7 +2,7 @@ export default {
   title: 'The rugby players who picked up shovels instead',
   hook: 'When a typhoon wiped out their match, they went out into the streets',
   lead: 'On the morning of October 13, 2019, Canada’s rugby players woke up disappointed. The last match of their tournament had been lost to a typhoon. They had not won once, and this was the match they had been counting on winning. Yet a few hours later they were shoveling mud out of the house of an old woman they had never met.',
-  tags: ['Love', 'Typhoons', 'Floods', 'Tsunami', 'Rugby', 'Japan'],
+  tags: ['Love', 'Typhoons', 'Floods', 'Tsunamis', 'Rugby', 'Japan'],
   place: 'Kamaishi, Iwate Prefecture, Japan',
   names: ['Kamaishi Recovery Memorial Stadium', 'Typhoon Hagibis'],
   alt: 'A watercolor of people seen from behind shoveling mud on a street that looks down on a rugby stadium by the sea, with a rugby ball in a wheelbarrow in the foreground',
