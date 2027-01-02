@@ -25,7 +25,7 @@ export default {
 
 보건국 사람들은 빈터마다 살충제 디디티를 뿌렸습니다. 아이들이 그 모습을 구경했습니다[^1].
 
-백 명 가운데 대부분은 걸린 줄도 모르고 지나갔습니다. 그러나 이백 명에 한 명꼴로 몸이 마비됐고, 마비된 사람 열 명에 두 명까지 숨졌습니다[^1]. 누가 그 한 명이 될지 아무도 몰랐습니다.
+백 명 가운데 대부분은 걸린 줄도 모르고 지나갔습니다. 그러나 이백 명에 한 명꼴로 몸이 마비됐고[^1], 마비된 사람 백 명 가운데 다섯에서 열 명이 숨을 쉬지 못해 세상을 떠났습니다[^7]. 누가 그 한 명이 될지 아무도 몰랐습니다.
 
 === 여름의 용의자들
 첫째 용의자는 파리와 모기였습니다. 여름에 늘고 겨울에 줄어드는 모양이 병과 꼭 같았거든요. 환자의 집에 파리덫을 놓고 잡힌 파리를 대학으로 보냈습니다[^1]. 전쟁이 끝난 뒤 사람들은 동네와 집과 아이들에게 디디티를 퍼부었습니다. 환자는 해마다 더 늘었습니다[^1].
@@ -75,6 +75,7 @@ export default {
     ['미네소타대학교 의학사 자료실: Soft drinks and polio', 'https://ahcarchives.lib.umn.edu/2010/03/01/soft-drinks-and-polio'],
     ['미국 소화기병 학술지 1952: The survival of the Lansing strain of the poliomyelitis virus in ice cream', 'https://link.springer.com/article/10.1007/BF02876297'],
     ['타임, 1948년 12월 기사: 늦가을의 소아마비', 'https://content.time.com/time/magazine/article/0,9171,886487,00.html'],
+    ['세계보건기구: Poliomyelitis', 'https://www.who.int/news-room/fact-sheets/detail/poliomyelitis'],
   ],
   checked: '2027-01-02',
 };
