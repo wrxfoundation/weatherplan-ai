@@ -77,24 +77,24 @@ const at=(dy=3)=>V.shipAt(dy),WH={berg:'빙산에 부딪힘',reef:'산호초에 
 function events(){const play=G.mode==='play';for(const e of s.ev){const[n,a,b,c]=e;if(!play&&n!=='sunk')continue;const E=G.A.ev;
   if(n==='sail'){G.ban(SEA[a.sea].n,`${PORT[a.to].n}까지`,`${CARGO[a.cargo].n} ${s.N}${UNIT[a.cargo]}`,3200)}
   else if(n==='lose'){V.lose(a,b,s);E(s.o.cargo==='sheep'?'baa':'splash');if(b==='sick')G.pop('멀미','no',at(4));else if(b==='wet')G.pop('젖었음','no',at(4));else G.pop(`−${num(c)}`,'pt no',at(5));if(b==='roll')once('lash','짐이 떨어짐! 물결을 옆으로 받지 않기')}
-  else if(n==='hurt'){G.buzz(a>8?[40,30,70]:25);if(a>5){V.shake=Math.min(1,a*.05);G.hit(.05+Math.min(.09,a*.004))}if(WH[b]&&b!=='bank'){G.pop(WH[b],'no',at(5));E('crash',a);V.splash(s.x+Math.sin(s.hd)*3,-s.p-Math.cos(s.hd)*3,2)}}
+  else if(n==='hurt'){G.buzz(a>8?[40,30,70]:25);if(a>5){V.shake=Math.min(1,a*.05);G.hit(.05+Math.min(.09,a*.004))}if(WH[b]){if(b!=='bank')G.pop(WH[b],'no',at(5));E(b==='berg'?'crack':b==='whale'?'slam':'crash',b==='whale'?1:a);V.crash(s,b,a,c)}else if(b==='floe')V.crash(s,b,6,c)}
   else if(n==='spill')G.pop(`새어 나감 −${num(a)}`,'no',at(3.4));
   else if(n==='slam'){V.spray(s,clamp(a,.5,1.4));E('slam',a);V.shake=Math.min(1,.25+a*.35);once('slam','맞받는 물결은 빠를수록 세게 때림. 늦추면 넘어감')}
   else if(n==='gust'){G.pop(a>0?'모래바람 →':'← 모래바람','p',[V.cw/2,V.ch*.3]);E('gust');once('gust','옆바람이 불 때는 뱃머리를 바람 쪽으로 조금 틀기')}
   else if(n==='rogue'){E('rogue');G.pop('큰 물마루','t',[V.cw/2,V.ch*.27]);once('rogue','큰 물마루가 옴. 뱃머리로 똑바로 받거나, 등지고 타기',4200)}
   else if(n==='over'){V.spray(s,1.5);V.shake=.6;E('slam',1.2);G.slow(.45,.5);G.pop('넘었다','big',at(5))}
   else if(n==='surf'){E('surf');G.slow(.6,.4);G.pop('물마루를 탔다','big',at(5))}
-  else if(n==='broad'){V.spray(s,1.6);V.shake=1;E('slam',1.5);G.pop('옆으로 맞음','no',at(6.5))}
+  else if(n==='broad'){V.broad(s,-(s.tilt||1));V.shake=1;E('slam',1.5);G.pop('옆으로 맞음','no',at(6.5))}
   else if(n==='eye'){E('good');G.ban('태풍의 눈','바람이 멎음',`+${num(a)}`,2600);G.note('eye')}
   else if(n==='ride'){E('good');G.pop('태풍 바람을 탔다','g',at(5));G.note('ride')}
   else if(n==='whale'){E('whale');G.pop(`고래 +${num(a)}`,'g',at(5))}
   else if(n==='whalehit')G.pop(`−${num(a)}`,'pt no',at(3.4));
   else if(n==='box'||n==='duck'||n==='raft'){E('coin');G.hit(.04);G.pop((n==='box'?'건진 상자':n==='duck'?'고무 오리':'사람을 건졌다')+` +${num(a)}`,'g',at(5));if(n==='raft')G.note('raft')}
   else if(n==='miss')G.pop('너무 빨라 못 건짐','no',at(5));
-  else if(n==='crush'){E('ice');V.splash(b?s.x:s.x,-s.p-4,1.4)}
-  else if(n==='bank'){G.pop('둑에 걸림','no',at(5));E('crash',9);V.shake=.5}
+  else if(n==='crush'){E('ice');if(!a)V.crash(s,'floe',6,b)}
+  else if(n==='bank'){G.pop('둑에 걸림','no',at(5));V.shake=.5}
   else if(n==='edge')G.tip('여기부터는 뱃길 밖임. 가운데로',2600);
-  else if(n==='dock'){arrT=0;photo=0;s.sh=0;G.note(s.o.to);held=tgt=null;if(a===2){E('dock');G.slow(.5,.4);G.pop('사뿐','big',at(5))}else{E('crash',a?4:14);V.shake=a?.25:.9;G.hit(.1)}E('horn');$('sea').hidden=$('tip').hidden=true;G.save()}
+  else if(n==='dock'){arrT=0;photo=0;s.sh=0;G.note(s.o.to);held=tgt=null;if(a===2){E('dock');G.slow(.5,.4);G.pop('사뿐','big',at(5))}else{E('crash',a?4:14);V.crash(s,'dock',a?6:16,{x:s.x,p:s.w.L+6.6,r:1});V.shake=a?.25:.9;G.hit(.1)}E('horn');$('sea').hidden=$('tip').hidden=true;G.save()}
   else if(n==='sunk'){over=0;photo=0;E('sunk');held=tgt=null;G.slow(.35,.8);G.ban('','배가 가라앉음','모두 구명정으로 옮겨 탔음',3200);$('sea').hidden=true}}s.ev.length=0}
 // 처음부터 · 다시 하기는 새 판
 $('re2').addEventListener('click',()=>{G.db.run=null;G.save()},true);document.querySelector('.seg').addEventListener('click',()=>setTimeout(()=>$('go').textContent=saved()?'이어 하기':'배 띄우기'));
