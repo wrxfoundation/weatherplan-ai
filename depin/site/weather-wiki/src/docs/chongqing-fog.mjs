@@ -1,7 +1,7 @@
 export default {
   title: '폭격기를 막아 준 충칭의 안개',
   hook: '봄이 오면 안개가 걷히고 사이렌이 울렸다',
-  lead: '1939년 봄, 충칭 사람들은 맑은 날을 두려워했습니다. 겨우내 도시를 덮어 준 안개가 걷히면 일본 폭격기가 온다고 믿었거든요. 그래서 이 도시의 한 해는 안개철과 폭격철로 나뉘었습니다. 하늘이 가려 주는 여섯 달 동안, 사람들은 무엇을 했을까요?',
+  lead: '1939년 봄, 충칭 사람들은 맑은 날을 두려워했습니다. 겨우내 도시를 덮어 준 안개가 걷히면 일본 폭격기가 온다고 믿었거든요. 그래서 이 도시의 한 해는 안개철과 폭격철로 나뉘었습니다. 하늘이 가려 주는 동안, 사람들은 무엇을 했을까요?',
   cat: 'history', genre: ['war', 'people'], topic: 'history.ww',
   tags: ['안개', '중일전쟁', '충칭', '연극'],
   region: 'asia', place: '중국 충칭', geo: [29.56, 106.57],
@@ -43,7 +43,7 @@ export default {
 
 전쟁이 나자 연극 학교와 극단들이 이 도시로 옮겨 와 있었습니다. 안개 도시가 어느새 연극의 한복판이 된 것이에요[^5]. 이듬해 4월에는 궈모뤄가 1월에 막 써낸 《굴원》이 무대에 올랐습니다. 네 번의 안개철 동안 스물여덟 극단이 큰 작품만 110편 넘게 공연했습니다. 절반 가까이가 옛 역사를 빌린 이야기였어요[^5].
 
-하늘이 가려 준 여섯 달을, 사람들은 숨는 데만 쓰지 않았습니다.
+하늘이 가려 준 안개철을, 사람들은 숨는 데만 쓰지 않았습니다.
 
 == 안개 도시의 안개가 줄었다
 #bars 충칭에 안개가 낀 날, 한 해[^6] | 일
@@ -70,6 +70,6 @@ export default {
 * 안개와 먼지가 섞이면 얼마나 무서워지는지는 [[great-smog-1952|런던 스모그]]가 보여 주었다.
 `,
   tail: ['안개가 나라 하나를 살렸다는 이야기는 다른 강가에도 있습니다. 하룻밤 사이에 군대가 사라졌다는데, 어떻게 된 일일까요?', 'long-island-fog-1776'],
-  src: [['Modern Asian Studies: 충칭 방공터널 참사의 역사와 기억', 'https://www.cambridge.org/core/product/706A875D63192F82219A10673EF8DFE0/core-reader'], ['TIME 기록 보관: War in China, Reduced Target(1939)', 'https://time.com/archive/6760134/war-in-china-war-in-china'], ['TIME: A Week in the Catacombs(1941)', 'https://content.time.com/time/magazine/article/0,9171,765973,00.html'], ['미국 국무부 외교 문서 1941년 제5권', 'https://history.state.gov/historicaldocuments/frus1941v05/d973'], ['충칭일보: 안개철 연극(2025)', 'https://epaper.cqrb.cn/cqrb/2025-08/19/006/cqrb20250819006.pdf'], ['eChinacities: 안개 도시 충칭의 안개는 어디로 갔나', 'https://www.echinacities.com/news/cmt/8572'], ['난징기상학원학보: 충칭 안개의 물방울 관측(2003)', 'https://www.sciengine.com/doi/pdf/00521AFC311147C9A35EAF6084084D8A'], ['Pacific Eagles: Operation 101, Chungking', 'https://pacificeagles.net/operation-101-chungking-the-underground-city/'], ['Lascher at Large: 충칭 특파원 멜빌 저코비의 기록', 'https://lascheratlarge.com/blog/tag/Chungking']],
+  src: [['International Journal of Asian Studies: 충칭 방공터널 참사 뒤의 도시(2017)', 'https://www.cambridge.org/core/product/706A875D63192F82219A10673EF8DFE0/core-reader'], ['TIME 기록 보관: War in China, Reduced Target(1939)', 'https://time.com/archive/6760134/war-in-china-war-in-china'], ['TIME: A Week in the Catacombs(1941)', 'https://content.time.com/time/magazine/article/0,9171,765973,00.html'], ['미국 국무부 외교 문서 1941년 제5권', 'https://history.state.gov/historicaldocuments/frus1941v05/d973'], ['충칭일보: 안개철 연극(2025)', 'https://epaper.cqrb.cn/cqrb/2025-08/19/006/cqrb20250819006.pdf'], ['eChinacities: 안개 도시 충칭의 안개는 어디로 갔나', 'https://www.echinacities.com/news/cmt/8572'], ['난징기상학원학보: 충칭 안개의 물방울 관측(2003)', 'https://www.sciengine.com/doi/pdf/00521AFC311147C9A35EAF6084084D8A'], ['Pacific Eagles: Operation 101, Chungking', 'https://pacificeagles.net/operation-101-chungking-the-underground-city/'], ['Lascher at Large: 충칭 특파원 멜빌 저코비의 기록', 'https://lascheratlarge.com/blog/tag/Chungking']],
   checked: '2027-01-02',
 };
