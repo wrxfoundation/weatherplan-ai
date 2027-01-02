@@ -39,6 +39,46 @@ SRC={
 'fire':(NPS+'imr/avElement/yell-YELLMapleFire20160814T04ms3.mp3',9,26,60,-22,3),
 'whistler':('https://www.nasa.gov/wp-content/uploads/2017/07/whistler.mp3',0,24,300,-24,1.5),
 'chorus':('https://www.nasa.gov/wp-content/uploads/2017/07/chorus.mp3',.2,10.4,200,-24,.8),
+'window':(IA+'30986_35627/1602140001.mp3',40,20,110,-22,1.5),
+'carrain':(IA+'39578_45235/raincar.mp3',12,16,60,-22,1.5),
+'leafrain':(IA+'66409_76780/rainonleaves01291340.mp3',190,20,220,-22,2),
+'swamp':(IA+'58993_67697/rainunderbotanic.mp3',120,20,60,-22,1.5),
+'gutter':(IA+'46798_53144/703.mp3',62,20,70,-22,2),
+'waterfall':(IA+'24643_28585/waterfall.mp3',40,16,50,-22,2),
+'citystorm':(IA+'42268_48196/ThunderandraininSaoPaulowithlightraininbackgroundBR180328T02.mp3',62,26,35,-20,2.5),
+'offshore':(IA+'38617_44131/12112017StormCoogee.mp3',130,24,40,-20,2.5),
+'urns':(IA+'42949_48962/Hangarisinagale.mp3',150,24,70,-22,2.5),
+'masts':(IA+'19895_23154/maszty.mp3',48,22,90,-22,2),
+'flag':(IA+'35740_41014/FlagIslandFlaginthewind.mp3',215,22,40,-22,2),
+'windmill':(IA+'54278_62058/WindmilldesertprocheMSgeofonAZ210816T005.mp3',128,24,60,-22,2),
+'harp':(IA+'27952_32214/hafrawiatrowamikrofonykontaktowenadrucianympocienaplay.mp3',96,22,60,-22,2),
+'silo':(IA+'58276_66843/OVMAPOWLPPG.mp3',124,26,60,-22,3),
+'chimes':(IA+'65280_75384/LongwinfchimesMASTER.mp3',205,24,300,-22,2),
+'bamboo':(IA+'60116_69050/45Bamboo7loud.mp3',56,24,90,-22,2),
+'mojave':(IA+'13595_15862/WonderValleywindstorm.mp3',78,22,70,-22,2),
+'icefloe':(IA+'72025_84110/lecontebay.mp3',96,24,70,-22,2),
+'iceberg':(IA+'65276_75377/14Ijsbergineenstorting726.mp3',68,30,35,-21,4),
+'glacier':(IA+'64979_75061/2407100488frammAporee.mp3',48,30,70,-22,2),
+'frostdrip':(IA+'66066_76380/0031333frostmeltdripsondryleavesbypowerplantcrowsedit.mp3',100,20,300,-22,1.5),
+'laketalk':(IA+'39246_44843/midwinterlakeice.mp3',120,24,60,-22,2),
+'skate':(IA+'70984_82779/STE080.mp3',10,24,90,-22,2),
+'seal':(IA+'64969_75046/ts240504BeardedsealinHolmiabukta.mp3',51.4,44,250,-23,1),
+'yasur':(IA+'58757_67414/VolcanoMountYasurTannaIsland10min.mp3',170,28,30,-20,3),
+'mudpot':(IA+'27893_32148/140810caldera2.mp3',60,16,60,-22,1.5),
+'cave':(IA+'72102_84204/WindcaveFujikawaguchikodrips.mp3',43,16,100,-22,1.5),
+'cranes':(IA+'25271_29307/craneswatcherstraffced0506.mp3',148,24,350,-22,2),
+'leaves':(IA+'58485_67109/0031140StEliz2cmtrywalkingthruautumnleavesedit.mp3',62,20,150,-22,1.5),
+'treecricket':(IA+'54881_62746/TomasSenkyrikZidlochoviceSummerSoundscape.mp3',14,20,1200,-24,1.5),
+'bees':(IA+'36663_42017/Beehivesaporee.mp3',60,18,110,-23,2),
+'owl':(IA+'44714_50817/OwlAhnmasan.mp3',84,24,350,-23,1.5),
+'dawn':(IA+'40452_46193/DawnChorusonSangJungIsland.mp3',100,24,500,-22,2),
+'warbler':(IA+'36446_41785/Houhokyoaporee.mp3',66,24,500,-23,2),
+'jeju':(IA+'41819_47675/shoreline.mp3',292,24,60,-22,2.5),
+'ulleung':(IA+'27685_31913/Ulleungodoforeshore.mp3',62,26,50,-22,3),
+'sferics':(IA+'49568_56521/biliakiemisvlfwhistler.mp3',142,20,250,-24,1.5),
+'beforerain':(IA+'69016_80084/vlfAsalnai07261720.mp3',112,20,250,-24,1.5),
+'damsiren':(IA+'23465_27282/ToltDamFloodWarningSystem.mp3',14.75,27.5,250,-23,.6),
+'stormsiren':(IA+'56682_64845/urbanThunderstormWithSiren04032022.mp3',372,26,70,-22,2),
 'stove':(NPS+'imr/avElement/yell-YELLPealeCabinWoodstove20160914T15ms.mp3',0,0,0,0,0),
 'snowstep':('https://opengameart.org/sites/default/files/ssd.mp3',0,0,0,0,0)}
 ONLY={'stove','snowstep'} # 악기 조각에만 쓴다
@@ -156,7 +196,46 @@ def inst(d):
     for c in range(2):
         x=load(raw(d,'pagoda'),281.5,2.6,2)[:,c];F=np.fft.rfft(x);M=np.abs(F);k=np.ones(260)/260;M=np.convolve(M,k,'same')+1e-9;f=np.fft.rfftfreq(len(x),1/SR);y=np.fft.irfft(F/M*hp(210,2)(f)*lp(5200,1)(f),len(x));t=np.arange(len(x))/SR;y*=np.exp(-t/.42)*(1-np.exp(-t/.006));L.append(y)
     z=np.stack(L,1);z=fade(z/np.sqrt((z**2).sum(0)).mean(),.0005,.4);put('room',z*.5/np.abs(z).max(),'96k')
+    # ── 둘째 묶음 ──
+    def best(x,h,a=.004): # 가장 센 한 방의 첫머리
+        q=eq(x,hp(h));e=np.sqrt(np.convolve(q*q,np.ones(int(a*SR))/int(a*SR),'same'));return q,int(e.argmax())
+    def grab(n,s,t,h,ln,dc,at=.004,pre=.002,l=None):
+        q,i=best(R(n,s,t),h,at);q=eq(q,lp(l)) if l else q;q=q[max(0,i-int((pre+at/2)*SR)):][:int(ln*SR)];return nrm(q)*dec(len(q),dc)
+    # 화산 북: 야수르가 터지는 순간의 낮은 울림에 빠르기를 늦추며 떨어뜨린다
+    v=R('yasur',180,7);vb=nrm(level(reson(v,44,[1,.3,.12],6),.2));n=int(.8*SR);t=np.arange(n)/SR;q=rate(vb[SR//3:],1+2.6*np.exp(-t/.03)+.6*np.exp(-t/.12))[:n]*np.exp(-np.maximum(0,t-.04)/.19);c=np.argmax(np.abs(q[:int(.025*SR)]));q[:60]*=np.linspace(0,1,60)
+    bl=eq(R('yasur',183.55,.9),lambda f:hp(70)(f)*lp(900)(f));bl=nrm(bl)[:n]*dec(min(n,len(bl)),.11);q=nrm(np.tanh(nrm(q)*1.8));q[:len(bl)]+=bl*.42;put('volc',fade(nrm(np.tanh(q*1.1)),.0008,.15))
+    lf=grab('leaves',101.9,.3,900,.24,.07,.006,.006);put('leaf',fade(nrm(np.tanh(nrm(lf)*2.2)),.0008,.05))
+    ck=grab('icefloe',117.5,.3,500,.3,.075,.003,.001);put('clank',fade(nrm(np.tanh(nrm(ck)*1.5)),.0004,.06))
+    put('static',fade(nrm(grab('sferics',144.05,.25,2600,.07,.018,.002,.001)),.0003,.02),'64k')
+    put('frost',fade(nrm(grab('frostdrip',118.9,.2,2400,.1,.02,.002,.0008)),.0003,.03),'64k')
+    w=R('warbler',66+13.35,1.75);w=eq(w,lambda f:hp(1100)(f)*lp(6500)(f));e=np.convolve(np.abs(w),np.ones(900)/900,'same');i=int(np.argmax(e>.12*e.max()));put('warble',fade(nrm(w[max(0,i-800):]),.01,.12),'64k')
+    o=R('owl',84,4.2);o=eq(o,lambda f:hp(450)(f)*lp(2600)(f));e=np.convolve(np.abs(o),np.ones(1500)/1500,'same');i=int(np.argmax(e[int(.6*SR):]))+int(.6*SR);j=i
+    while j>0 and e[j]>.18*e[i]:j-=50
+    k2=i
+    while k2<len(e)-50 and e[k2]>.18*e[i]:k2+=50
+    put('hoot',fade(nrm(o[max(0,j-300):min(k2+400,j+int(.42*SR))]),.008,.06),'64k')
+    bm=grab('bamboo',66.9,1.,350,.34,.12,.006,.004,7000);put('bamboo',fade(nrm(np.tanh(nrm(bm)*1.4)),.001,.08),'64k')
+    md=grab('mudpot',73.5,.25,220,.2,.05,.004,.002,3000);put('mud',fade(nrm(md),.0008,.05),'64k')
+    # 풍차: 녹슨 축이 스스로 낸 58Hz 와 그 배음을 그대로 돈다
+    x=R('windmill',146,1.9);f0=pitch(x,50,66);x=np.concatenate([x,R('windmill',147.9,1.6)]);cut=lambda f:sum(a*np.exp(-.5*((f-f0*i)/(3+1.6*i))**4) for i,a in enumerate([1,.9,.8,.7,.6,.5,.45,.4,.35,.3,.26,.22,.2,.17,.15,.13],1));x=eq(x,cut);ph=track(x,f0,9);x=np.interp(np.arange(0,ph[-1],f0/SR),ph,np.arange(len(ph)));x=np.interp(x,np.arange(len(ph)),eq(np.concatenate([R('windmill',146,1.9),R('windmill',147.9,1.6)]),cut))
+    N=int(round(round(2.2*f0)*SR/f0));X=int(.5*SR);o=int(.3*SR);y=loopcut(x[o:,None][:N+X],N,X)[:,0];y=level(y,.25);put('mill',wrap(nrm(np.tanh(nrm(y)*1.6),.85)),'64k',root=mid(f0),loop=N/SR)
+    tone('urn','urns',156,6,36.47,[1,.75,.5,.3,.2,.13,.09,.06,.04],1.1,(-4,4))
+    # 유리종: 배 앞머리에 부딪힌 얼음 한 조각으로 쇠막대의 울림(1, 2.76, 5.4, 8.93)을 때린다
+    a=grab('icefloe',130.4,.3,900,.03,.004,.002,.0005);a=a/np.sqrt((a**2).sum())
+    for m in(72,86):
+        f=midi(m);n=int(2.2*SR);t=np.arange(n)/SR;dk=.62*(72/m)**2;h=np.zeros(n)
+        for q,g,z in((1,1,dk),(1.0035,.5,dk),(2.756,.42,dk*.4),(5.404,.2,dk*.16),(8.933,.08,dk*.08)):h+=g*np.sin(2*np.pi*f*q*t)*np.exp(-t/z)*(f*q<16000)
+        y=np.fft.irfft(np.fft.rfft(a,2*n)*np.fft.rfft(h,2*n),2*n)[:n];y=nrm(y);y[:len(a)]+=a/np.abs(a).max()*.1;put(f'glass{m}',fade(nrm(y),.0003,.4),'64k',root=m)
+    # 물범의 노래: 바다 얼음 밑에서 미끄러져 내리는 울음을 곧게 펴고 두 옥타브 내린다
+    x=R('seal',60.5,6.6);x=eq(x,lambda f:hp(330)(f)*lp(1150)(f));ph=track(x,None,26);f0=float(np.median(np.diff(ph))*SR);g=np.interp(np.arange(0,ph[-1],f0/SR),ph,np.arange(len(ph)));y=np.interp(g,np.arange(len(x)),x);y=eq(y,lambda f:np.exp(-.5*((f-f0)/45)**4));y=rate(nrm(y),.5);f0/=2;y=level(y,.2);N=int(round(round(5.5*f0)*SR/f0));X=int(1.2*SR);y=loopcut(y[int(.5*SR):,None][:N+X],N,X)[:,0]
+    y=nrm(y);y=np.tanh(1.5*y+.25)-np.tanh(.25);y=eq(y,lambda f:hp(90)(f)*lp(2600,2)(f));put('seal',wrap(nrm(y,.8)),'64k',root=mid(f0),loop=N/SR)
+    for m in(48,60):tone(f'silo{m}','silo',130,6,m,[1,.5,.7,.25,.4,.14,.2,.08,.1,.05],.7,(-6,6),'96k',2)
+    for m in(48,60):tone(f'hive{m}','bees',62,6,m,saw(16,1.05),2.2,(-3,3),'96k',2,.03)
     return r
+def track(x,f0,w): # 한 음의 흔들리는 높이를 따라가 돈 바퀴 수를 센다(w 는 첫 배음을 도려낼 너비 Hz)
+    n=len(x);F=np.fft.fft(x);f=np.fft.fftfreq(n,1/SR);H=np.where(f>0,2,0)*1.
+    if f0:H=H*np.exp(-.5*((f-f0)/w)**4)
+    z=np.fft.ifft(F*H);p=np.unwrap(np.angle(z))/(2*np.pi);d=np.diff(p);k=int(.04*SR);d=np.convolve(np.pad(d,k,'edge'),np.hanning(2*k+1)/np.hanning(2*k+1).sum(),'valid');return np.concatenate([[0],np.cumsum(d)])[:n]
 def mid(f): return round(69+12*np.log2(f/440),3)
 def pitch(x,a,b):
     n=2**int(np.ceil(np.log2(len(x)*8)));F=np.abs(np.fft.rfft(x*np.hanning(len(x)),n));f=np.fft.rfftfreq(n,1/SR);F=F*((f>a)&(f<b));return float(f[F.argmax()])
