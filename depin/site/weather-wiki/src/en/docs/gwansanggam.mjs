@@ -76,7 +76,7 @@ This history, along with the methods of observation, is set down in the Seoungwa
     'Encyclopedia of Korean Culture: Cheukhugwan, the extra observers (in Korean)',
     'Kyunghyang Shinmun (2022): The star King Sejong observed in 1437 (in Korean)',
     "Yonhap News: Joseon records of Halley's Comet from 260 years ago try again for world heritage listing (in Korean)",
-    'Journal of the Korean Astronomical Society (2010): Changes in Gwansanggam and its observation platforms in the Joseon period (in Korean)',
+    'Publications of the Korean Astronomical Society (2010): Changes in Gwansanggam and its observation platforms in the Joseon period (in Korean)',
     "Electronic Times (1999): Gwansanggam's observation records and Wada Yuji (in Korean)",
     'Study of weather records from the Cheonggyecheon and Han River water gauges in late Joseon registers of rain rites (in Korean)',
   ],
