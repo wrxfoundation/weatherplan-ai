@@ -5,7 +5,7 @@ export default {
   cat: 'record',
   genre: ['discovery', 'wonder'],
   tags: ['관측 기구', '습도', '발명', '스위스'],
-  region: 'eu',
+  space: 'met', region: 'eu',
   place: '스위스 제네바', geo: [46.2, 6.15],
   names: ['머리카락 습도계', '모발습도계', '모발자기습도계'],
   img: 'hair-hygrometer', alt: '호수와 눈 덮인 산이 보이는 창가 탁자에 놓인 놋쇠 습도계. 긴 틀 가운데에 머리카락 한 올이 세로로 걸려 있고, 종이 위에 머리카락 뭉치가 놓여 있다',

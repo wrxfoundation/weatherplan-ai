@@ -5,7 +5,7 @@ export default {
   cat: 'record',
   genre: ['wonder', 'discovery'],
   tags: ['관측 기구', '일조', '햇빛', '영국'],
-  region: 'eu',
+  space: 'met', region: 'eu',
   place: '영국 아일라섬', geo: [55.74, -6.18],
   names: ['일조계', '캠벨 일조계', '캄벨일조계'],
   img: 'sunshine-recorder', alt: '돌기둥 위 놋쇠 받침에 놓인 큰 유리구슬이 햇빛을 한 점으로 모아 뒤쪽 종이띠를 그을리고, 구슬 안에 거꾸로 선 마을 풍경이 비친다',

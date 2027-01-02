@@ -5,7 +5,7 @@ export default {
   cat: 'history',
   genre: ['mystery', 'discovery'],
   tags: ['관측 기구', '바람', '조선', '문화유산'],
-  region: 'kr',
+  space: 'met', region: 'kr',
   place: '서울 경복궁 · 창경궁', geo: [37.58, 126.98],
   names: ['풍기대', '풍기죽', '상풍간'],
   img: 'punggidae', alt: '궁궐 마당의 팔각 돌기둥에 꽂힌 대나무 장대 끝에서 흰 깃발이 왼쪽으로 날리고, 뒤로 기와지붕과 바위산이 보인다',
