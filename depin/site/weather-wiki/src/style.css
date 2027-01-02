@@ -717,5 +717,5 @@ footer{border-top:.7px solid var(--line)}
 /* 게임이 셋으로 나누어떨어지지 않으면 앞의 둘(하나 남을 때는 넷)을 한 줄에 둘씩 크게 놓는다 */
 @media (min-width:761px){.arg:has(>:nth-child(4)){grid-template-columns:repeat(6,minmax(0,1fr))}.arg:has(>:nth-child(4))>*{grid-column:span 2}.arg>:first-child:nth-last-child(3n+4),.arg>:first-child:nth-last-child(3n+4)~:nth-child(-n+4),.arg>:first-child:nth-last-child(3n+5),.arg>:first-child:nth-last-child(3n+5)~:nth-child(2){grid-column:span 3}}
 .argm{margin-top:22px}
-@media (max-width:760px){.arg{grid-template-columns:1fr 1fr;gap:20px 12px}.arg span{display:none}.arg img{margin-bottom:9px}.arg b{font-size:17px;gap:6px;line-height:1.35}.arg .ic{width:18px;height:18px}}
+@media (max-width:760px){.arg{grid-template-columns:1fr;gap:24px}.arg span{font-size:15px}#arcade .arg{grid-template-columns:1fr 1fr;gap:20px 12px}#arcade .arg span{display:none}#arcade .arg img{margin-bottom:9px}#arcade .arg b{font-size:17px;gap:6px;line-height:1.35}#arcade .arg .ic{width:18px;height:18px}}
 @media print{.arc{display:none}}
