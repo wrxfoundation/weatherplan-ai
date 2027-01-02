@@ -97,18 +97,22 @@ function turn(c){S.g.push(c?c.id:'');inp.value='';shut();
  var n=S.g.length;cloud(HI[n]);roll();status();rows();marks();show(n);msg.textContent=(c?c.ko+U.jo(c.ko,'은','는').slice(c.ko.length)+' 아닙니다. ':'')+ORD[n]+' 번째 단서가 열렸습니다.'}
 function status(){$('.wg-no').textContent=(day+1)+'번째 문제, '+dateOf(day)+(S.w!=null?'':' · 남은 기회 '+(5-S.g.length)+'번');skip.textContent=S.g.length===4?'모르겠습니다, 답 보기':'모르겠습니다, 다음 단서 보기'}
 function link(t,u,c){var a=el('a',c,t);a.href=u;if(/^https:/.test(u))a.rel='noopener';return a}
+function word(n){return n===1?'첫 단서만 보고 맞혔습니다':ORD[n-1]+' 번째 단서에서 맞혔습니다'}
 function end(){vid.pause();F.hidden=true;res.hidden=false;$('h2',res).textContent=T.ko;var n=S.g.length;
- $('.wg-rs').textContent=T.land+(S.w?' · '+(n===1?'첫 단서만 보고 맞혔습니다':ORD[n-1]+' 번째 단서에서 맞혔습니다'):' · 이번에는 구름이 이겼습니다');
+ $('.wg-rs').textContent=T.land+(S.w?' · '+word(n):' · 이번에는 구름이 이겼습니다');
  var b=$('.wg-rb'),dl=el('dl'),ma=Math.max.apply(0,T.hi.slice(0,12)),mi=Math.min.apply(0,T.hi.slice(0,12));b.textContent='';
  b.append(el('p','wg-say',T.say),el('p','',T.why));
  [['한 해 비',num(T.p[12])+'mm'],['가장 더운 달 낮',deg(ma)],['가장 추운 달 낮',deg(mi)],['땅 높이',num(T.e)+'m']].forEach(function(x){var d=el('div');d.append(el('dt','',x[0]),el('dd','',x[1]));dl.append(d)});b.append(dl);
  var f=el('p','wg-fn',(T.note?T.note+' ':'')+(T.src.length?'이야기의 출처: ':''));T.src.forEach(function(s,i){if(i)f.append(' · ');f.append(link(s[0],s[1]))});if(f.textContent.trim())b.append(f);
  if(T.docs.length){var nav=el('nav','wg-go');nav.setAttribute('aria-label','이어서 읽기');T.docs.forEach(function(d){nav.append(link(d[0],d[1]))});b.append(nav)}
- var s=el('button','btn go','결과 나누기');s.type='button';s.addEventListener('click',share);b.append(s);
+ if(FR&&FR.d===day)b.prepend(el('p','wg-fr','친구는 '+(FR.n?word(FR.n):'맞히지 못했습니다')+'.'));
+ var s=el('button','btn go','친구에게 이 문제 보내기');s.type='button';s.addEventListener('click',share);b.append(s);
  cap.textContent='상상도. '+T.alt+'.';pic.alt=T.ko+' 상상도. '+T.alt;ttl.textContent=T.ko;ttl.hidden=false;status();rows();marks();show(tab,1);past()}
-function share(){var u=location.href.split(/[?#]/)[0],t='여기가 어디게 '+(day+1)+'번째 문제\n'+S.g.map(function(x){return x===T.id?'●':'○'}).join('')+(S.w?' '+(S.g.length===1?'첫':ORD[S.g.length-1]+' 번째')+' 단서에서 맞힘':' 못 맞힘');
- if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({text:t,url:u}).catch(function(){});return}
- (navigator.clipboard?navigator.clipboard.writeText(t+'\n'+u):Promise.reject()).then(function(){toast('결과를 복사했습니다')},function(){toast('복사하지 못했습니다')})}
+/* 보내는 주소에는 며칠째 문제인지와 몇 번째 단서에서 맞혔는지만 넣는다. 도시 이름은 적지 않는다 */
+function share(){var n=S.w?S.g.length:0,m=S.g.map(function(x){return x===T.id?'●':'○'}).join('');
+ WWS.open({h:'이 문제 보내기',u:WWS.here()+'#d='+day+'.'+n,say:[['도전','여기가 어디게 '+(day+1)+'번째 문제 '+m+'\n구름에 덮인 이 도시, 날씨 단서만 보고 맞혀 보세요.'],['결과','여기가 어디게 '+(day+1)+'번째 문제\n'+m+(n?' '+(n===1?'첫':ORD[n-1]+' 번째')+' 단서에서 맞힘':' 못 맞힘')]]})}
+var FR=null;function friend(){var m=location.hash.match(/^#d=(\d{1,5})\.([0-5])$/);if(!m||+m[1]>today)return false;FR={d:+m[1],n:+m[2]};var p=$('.ws-f',box);if(p)p.remove();
+ var w=log[FR.d];p=WWS.note(w&&w.w!=null?'친구가 보낸 문제입니다. 이미 푼 문제라 결과를 바로 견줘 볼 수 있습니다.':'친구가 '+(FR.d+1)+'번째 문제를 보냈습니다. 풀고 나면 친구가 몇 번째 단서에서 맞혔는지 나옵니다.');g.parentNode.insertBefore(p,g);load(FR.d);return true}
 
 /* 지난 문제와 이 브라우저의 기록 */
 function past(){days.textContent='';for(var n=today;n>=0&&n>today-8;n--)(function(n){var b=el('button','',n===today?'오늘':dateOf(n)),l=log[n];b.type='button';b.append(el('small','',l&&l.w!=null?(l.w?'맞힘':'못 맞힘'):l&&l.g.length?'푸는 중':'안 풂'));b.setAttribute('aria-pressed',n===day);b.addEventListener('click',function(){load(n);box.scrollIntoView({behavior:still()?'auto':'smooth',block:'start'})});days.append(b)})(n);
@@ -116,6 +120,6 @@ function past(){days.textContent='';for(var n=today;n>=0&&n>today-8;n--)(functio
 function load(n){day=n;T=ans(n);var l=log[n];S=l&&Array.isArray(l.g)?l:{g:[]};msg.textContent='';inp.value='';tab=0;res.hidden=true;ttl.hidden=true;F.hidden=false;pic.alt='구름바다에 덮인 어느 도시. 위쪽 하늘만 보입니다';cap.textContent='상상도. 구름 아래에 도시가 있습니다.';
  pic.srcset='img/'+T.img+'-800.webp 800w, img/'+T.img+'-1600.webp 1600w';pic.sizes='(max-width:900px) 100vw, 660px';pic.src='img/'+T.img+'-1600.webp';
  cloud(S.w!=null?1.45:HI[S.g.length],1);if(S.w!=null)end();else{status();rows();marks();show(S.g.length,1);past()}roll()}
-g.hidden=false;load(today);
+g.hidden=false;if(!friend())load(today);addEventListener('hashchange',friend);
 document.addEventListener('visibilitychange',function(){if(document.hidden)vid.pause();else{roll();var t=Math.floor((Date.now()+KST)/DAY)-E0;if(t>today){var at=day===today;today=t;if(at&&S.w!=null)load(t);else past()}}});
 })();

@@ -18,6 +18,10 @@ const active=()=>TASKS.map((t,i)=>i).filter(i=>!db.done.includes(i)).slice(0,3);
 
 const V=makeView($('c')),A=makeSound();let W,s,mode='home',hold=false,acc=0,last=0,tm=0,ap=null,ghost=null,rec=null,slow=1,deadT=0,slowN=0,frames=0,fsum=0,ctl=null,kind='field';
 const today=kst();if(db.day.d!==today)db.day={d:today,best:0,path:null};
+// 친구가 보낸 기록: #d=날짜.기록(오늘의 하늘) 이나 #x=기록(아무 하늘). 주소에만 있고 어디에도 저장하지 않는다
+const FR=(m=>m&&{d:m[1],n:+m[2]})(location.hash.match(/^#(?:d=(\d{4}-\d\d-\d\d)|x)[.=](\d{1,7})$/)),same=FR&&FR.d===today;if(FR?.d)db.mode='day';
+if(FR){const p=document.querySelector('.ttl p');p.style.textWrap='balance';p.textContent=`친구는 ${!FR.d?'':same?'오늘 하늘에서 ':`${+FR.d.slice(5,7)}월 ${+FR.d.slice(8)}일 하늘에서 `}${num(FR.n)}m 날았음. ${same?'같은':FR.d?'오늘':'다른'} 하늘에서 겨루기`}
+const versus=v=>{if(FR&&!!FR.d===(db.mode==='day'))$('en').textContent+=($('en').textContent?' · ':'')+(v>FR.n?`친구보다 ${num(v-FR.n)}m 앞섬`:v<FR.n?`친구까지 ${num(FR.n-v)}m`:'친구와 똑같음')};
 const world=()=>makeWorld(db.mode==='day'?seedOf(today):(Math.random()*4294967296)>>>0);
 
 // ── 처음 화면
@@ -57,7 +61,7 @@ function coach(dt){const e=$('coach'),c=ctl;if(c.n>=6||s.x>1400){e.hidden=true;s
 function finish(){mode='end';document.body.dataset.m='end';$('hud').hidden=true;$('coach').hidden=true;const d=s.x,daily=db.mode==='day',prev=daily?db.day.best:db.best,nb=d>prev;
   const act=active(),got=act.filter(i=>TASKS[i][1](s)),n0=db.done.length;db.done.push(...got);const un=Object.keys(NEED).filter(k=>n0<NEED[k]&&db.done.length>=NEED[k]);
   if(d>db.best)db.best=d;if(daily&&nb){db.day.best=d;db.day.path=rec.filter((_,i)=>i%2===0).map(p=>[Math.round(p[0]*10)/10,Math.round(p[1]*10)/10,Math.round(p[2]*100)/100])}save();
-  $('ek').textContent=daily?`오늘의 하늘 · ${+today.slice(5,7)}월 ${+today.slice(8)}일`:'아무 하늘';$('en').textContent=nb?(prev?`${num(d-prev)}m 더 멀리 갔음`:'첫 기록'):`${num(prev-d)}m 모자람`;$('en').className=nb?'nb':'';
+  $('ek').textContent=daily?`오늘의 하늘 · ${+today.slice(5,7)}월 ${+today.slice(8)}일`:'아무 하늘';$('en').textContent=nb?(prev?`${num(d-prev)}m 더 멀리 갔음`:'첫 기록'):`${num(prev-d)}m 모자람`;versus(Math.floor(s.x));$('en').className=nb?'nb':'';
   $('es').innerHTML=[['난 시간',`${Math.floor(s.t/60)}분 ${Math.floor(s.t%60)}초`],['바람결',`${s.best}번`],['딱 맞음',`${s.perfect}/${s.lift}`],['가장 빠르게',`${Math.round(s.maxV*3.6)}km/h`]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
   $('em').innerHTML=act.map(i=>`<li class="${got.includes(i)?'ok':''}"><i></i>${TASKS[i][0]}</li>`).join('')+un.map(k=>`<li class="un"><i></i>새 날개 「${WN[k][0]}」를 얻었음</li>`).join('');
   $('end').hidden=false;baro();let t0=performance.now();const cnt=t=>{const k=Math.min(1,(t-t0)/900);$('ed').textContent=num(d*(1-(1-k)**3));if(k<1&&mode==='end')requestAnimationFrame(cnt)};still?$('ed').textContent=num(d):requestAnimationFrame(cnt);if(nb||got.length)A.ev('best')}
@@ -105,9 +109,10 @@ const READ=`<h2>바람 읽기</h2><p>규칙은 하나. 내려가는 바람에서
 <p>산등성이에서는 바람을 맞는 쪽 공기가 오르고 넘어간 쪽은 내려간다<sup>3</sup>. 앨버트로스는 오르내리기를 되풀이하며 바다 위 바람에서 힘을 얻어, 힘들이지 않고 수천 km를 난다<sup>4</sup>.</p>
 <h3>게임이라서 다른 것</h3><p>실제 활공기는 뇌우 가까이 가지 않는다. 센 오르내림과 벼락, 난류 때문에 위험하다<sup>3</sup>. 바람의 세기와 거리, 지는 해의 빠르기는 재미에 맞춰 바꿨다. 물결 바로 위의 바람도 단순하게 줄인 것이다.</p>
 <ol class="src"><li><a href="https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook/gfh_chapter_11.pdf" target="_blank" rel="noopener">미국 연방항공청, 활공 교본 11장</a></li><li><a href="https://www.aero.psu.edu/avia/pubs/LanBra08.pdf" target="_blank" rel="noopener">Langelaan · Bramesfeld, 2008, 돌풍에서 힘 얻기</a></li><li><a href="https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook/gfh_chapter_9.pdf" target="_blank" rel="noopener">미국 연방항공청, 활공 교본 9장</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3434196/" target="_blank" rel="noopener">앨버트로스의 비행을 위성 위치로 잰 연구, PLoS ONE, 2012</a></li></ol><p class="cr">그림은 힉스필드로 만들고 색은 해의 높이에 맞춰 입혔음. 소리는 이 쪽에서 바로 만들어 냄. 기록은 이 브라우저에만 남음.</p>`;
-on('share',async()=>{const t=`해 지기 전에 · ${db.mode==='day'?`오늘의 하늘(${+today.slice(5,7)}/${+today.slice(8)})`:'아무 하늘'}\n${num(s.x)}m · 바람결 ${s.best}번 · ${Math.floor(s.t/60)}분 ${Math.floor(s.t%60)}초`,b=$('share');const say=x=>{b.textContent=x;setTimeout(()=>b.textContent='기록 나누기',1800)};
-  try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({text:t});return}}catch(e){if(e.name==='AbortError')return}
-  try{await navigator.clipboard.writeText(t);say('복사했음')}catch{sheet(`<h2>기록</h2><pre>${t}</pre>`)}});
+on('share',async()=>{const t=`해 지기 전에 · ${db.mode==='day'?`오늘의 하늘(${+today.slice(5,7)}/${+today.slice(8)})`:'아무 하늘'}\n${num(s.x)}m · 바람결 ${s.best}번 · ${Math.floor(s.t/60)}분 ${Math.floor(s.t%60)}초`,b=$('share'),u=location.href.split(/[?#]/)[0]+(db.mode==='day'?`#d=${today}.${Math.floor(s.x)}`:`#x=${Math.floor(s.x)}`);const say=x=>{b.textContent=x;setTimeout(()=>b.textContent='기록 나누기',1800)};
+  try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({text:t,url:u});return}}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(t+'\n'+u);say('복사했음')}catch{sheet(`<h2>기록</h2><pre>${t}
+${u}</pre>`)}});
 addEventListener('resize',()=>V&&V.size());new ResizeObserver(()=>V&&V.size()).observe($('c'));
 
 if(!V)fail('이 브라우저에서는 게임 그림(WebGL 2)을 그릴 수 없음. 다른 브라우저에서 열어 보기.');
