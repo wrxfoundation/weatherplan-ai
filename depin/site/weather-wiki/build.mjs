@@ -216,7 +216,8 @@ const heroes=`<noscript>${heroOf(...HEROES[0])}</noscript><script>(function(H,s,
 const COPYS=COPY.filter(c=>c[3].every(has)),copy=`<h1><span>${COPYS[0][0]}</span> <span>${COPYS[0][1]}</span></h1><p><span>${COPYS[0][2]}</span> 이야기로 읽고 출처로 확인하는 세계 날씨 백과사전입니다.</p><script>(function(C,s,l,i,e){try{s=JSON.parse(localStorage.getItem('ww-copy')||'[]')}catch(x){}if(!Array.isArray(s))s=[];l=C.map(function(_,n){return n}).filter(function(n){return s.indexOf(n)<0});if(!l.length){i=s[s.length-1];s=[];l=C.map(function(_,n){return n}).filter(function(n){return n!==i})}i=l[Math.floor(Math.random()*l.length)];s.push(i);try{localStorage.setItem('ww-copy',JSON.stringify(s))}catch(x){}e=document.currentScript.parentNode.querySelectorAll('h1 span,p span');for(l=0;l<3;l++)e[l].textContent=C[i][l]})(${json(COPYS.map(c=>c.slice(0,3)))})</script>`;
 // ── 첫 화면
 // 미니게임 코너(src/arcade)는 저마다 제 쪽을 가진 게임이라 통째로 옮기고, 첫 화면에는 포스터로 잇는다. [폴더, 아이콘, 이름, 한 줄, 포스터 alt]
-const ARCADE=[['nose','sman','코가 없다','코 없는 눈사람에게 당근을 던져 코를 꽂아 줍니다. 꽁꽁 언 날은 세게, 포근한 날은 살살.','이마와 볼, 가슴에 당근이 잘못 꽂힌 눈사람이 눈썹을 치켜세우고 노려본다. 앞에는 빨간 장갑이 다음 당근을 쥐고 있다.'],
+const ARCADE=[['roll','ball','눈덩이가 커진다','저보다 작은 것은 모두 붙이며 굴러갑니다. 솔방울에서 시작해 오두막, 구름, 달까지.','펭귄과 눈삽, 썰매가 박힌 커다란 눈덩이가 눈 덮인 산비탈을 굴러 내려간다. 앞쪽에 양과 이글루, 빨간 버스가 보인다.'],
+ ['nose','sman','코가 없다','코 없는 눈사람에게 당근을 던져 코를 꽂아 줍니다. 꽁꽁 언 날은 세게, 포근한 날은 살살.','이마와 볼, 가슴에 당근이 잘못 꽂힌 눈사람이 눈썹을 치켜세우고 노려본다. 앞에는 빨간 장갑이 다음 당근을 쥐고 있다.'],
  ['storm','bolt','하늘이 무너져도','열여섯 가지 날씨 재난이 차례로 닥칩니다. 재난마다 살아남는 법이 다릅니다.','빗속 풀밭을 달리는 빨간 비옷. 바로 옆에서 회오리가 바위를 휘감고 그 곁으로 벼락이 떨어진다.'],
  ['sunset','dusk','해 지기 전에','바람을 타고 지는 해를 쫓습니다. 누르면 숙이고, 떼면 떠오릅니다.','노을 진 바다 위를 나는 흰 활공기. 금빛 꼬리를 끌며 수평선 위의 해를 따라간다.'],
  ['glide','swind','사뿐히','행글라이더로 산에서 떠서 정한 자리에 내려앉습니다. 깃발과 연기가 바람을 알려 줍니다.','줄무늬 행글라이더에 매달린 빨간 비옷의 사람이 몸을 기울여 바닷가 들판 위를 돈다. 멀리 풀밭에 붉고 흰 과녁이 있고 그 옆에서 깃발이 펄럭인다.']].filter(g=>fs.existsSync(path.join(S,'arcade',g[0],'index.html'))),ARC=g=>'arcade/'+(g?g+'/':'')+(HTML?'index.html':'');
