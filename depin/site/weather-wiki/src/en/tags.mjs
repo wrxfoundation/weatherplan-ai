@@ -1,5 +1,12 @@
 // 두 편이 넘게 쓰는 꼬리표의 영어. 꼬리표로 글을 모으니 모든 글이 같은 말을 쓴다. 여기 없는 꼬리표는 글에서 자유롭게 옮긴다
 export const TAG={
+ "날씨와 패션":"Weather and fashion",
+ "모자":"Hats",
+ "치마":"Skirts",
+ "교복":"School uniforms",
+ "버몬트":"Vermont",
+ "단열":"Insulation",
+ "체온":"Body temperature",
  "게임":"Video games",
  "조선의 이상한 하늘":"Strange skies of Joseon",
  "실록":"Joseon Annals",
