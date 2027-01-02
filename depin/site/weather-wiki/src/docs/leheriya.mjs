@@ -68,7 +68,7 @@ export default {
 `,
   tail: ['사막의 사람들은 비를 옷에 그려 반겼습니다. 2001년 인도 남쪽 마을에는 반기기 어려운 비가 내렸어요. 길 가던 사람들의 옷을 붉게 물들인 그 비의 정체는 무엇이었을까요?', 'kerala-red-rain'],
   src: [
-    ['셀비지 매거진: Romancing the Rains(자이푸르 장인 모하마드 사킵 대담)', 'https://www.selvedge.org/blogs/journal/romancing-the-rains'],
+    ['셀비지 매거진: Monsoon Rainbows(자이푸르 장인 모하마드 사킵 대담)', 'https://www.selvedge.org/blogs/journal/romancing-the-rains'],
     ['엘르 인디아: 레헤리야, 라자스탄 물결무늬의 이야기', 'https://elle.in/fashion/the-story-behind-rajasthans-iconic-wave-pattern-12689000'],
     ['아웃룩 트래블러: 레헤리야의 유산과 만드는 법(자이푸르 공방 대담)', 'https://outlooktraveller.com/destinations/india/delving-into-the-rich-heritage-and-production-of-rajasthans-leheriya-fabric'],
     ['다스트카리 하트 사미티 온라인 전시: Leheriya Textiles from Rajasthan', 'https://artsandculture.google.com/story/leheriya-textiles-from-rajasthan/VQUx10aU1dn0LQ'],
