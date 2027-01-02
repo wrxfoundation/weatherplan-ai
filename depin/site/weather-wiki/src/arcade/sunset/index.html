@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>해 지기 전에 - 날씨위키 미니게임</title>
+<meta name="description" content="오르는 바람에서 들고 내리는 바람에서 숙이며, 지는 해를 쫓아 서쪽으로 나는 한 손가락 활공 게임.">
+<meta name="theme-color" content="#4d9ad0">
+<link rel="stylesheet" href="../../fonts.css"><link rel="stylesheet" href="game.css">
+</head>
+<body>
+<canvas id="c" aria-label="게임 화면. 누르고 있으면 기수를 숙이고 떼면 든다."></canvas>
+<div id="hud" hidden>
+  <div class="dist"><b id="dist">0</b><i>m</i><span id="goal"></span></div>
+  <button id="pz" class="rb" aria-label="잠시 멈추기"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+  <div id="leg" aria-live="polite"><b></b><span></span></div>
+  <div id="coach" hidden><i></i><b></b><span></span></div>
+</div>
+<div id="pops" aria-hidden="true"></div>
+<main id="home">
+  <header><a class="rb" id="back" href="../index.html" aria-label="미니게임 코너로"><svg viewBox="0 0 24 24"><path d="M14.5 5 8 12l6.5 7"/></svg></a>
+    <button class="rb snd" aria-label="소리"><svg viewBox="0 0 24 24"><path d="M4.5 9.5v5h3.5l4.5 4v-13L8 9.5z"/><path class="w" d="M16 9a4.5 4.5 0 0 1 0 6M18.6 6.5a8 8 0 0 1 0 11"/><path class="x" d="m16.5 9.5 5 5m0-5-5 5"/></svg></button></header>
+  <div class="ttl"><h1>해 지기 전에</h1><p>바람을 타고, 지는 해를 쫓아 서쪽으로</p></div>
+  <div class="dock">
+    <div class="seg" role="radiogroup" aria-label="어느 하늘에서 날까"><button role="radio" data-m="day" aria-checked="true">오늘의 하늘</button><button role="radio" data-m="any" aria-checked="false">아무 하늘</button></div>
+    <div id="wings" role="radiogroup" aria-label="날개"></div>
+    <button id="go" class="go">날아오르기</button>
+    <div class="foot"><span id="bestl"></span><button id="mbtn">임무 <b id="mc"></b></button><button id="wbtn">바람 읽기</button></div>
+  </div>
+</main>
+<section id="end" hidden aria-live="polite"><div class="card">
+  <p class="k" id="ek"></p><h2><b id="ed">0</b><i>m</i></h2><p id="en"></p>
+  <canvas id="bar" width="640" height="190" role="img" aria-label="이번에 난 높이"></canvas>
+  <dl id="es"></dl><ul id="em"></ul>
+  <div class="row"><button class="go" id="again">다시 날기</button></div>
+  <div class="row two"><button id="share">기록 나누기</button><button id="toh">처음으로</button></div></div></section>
+<section id="pause" hidden><div class="card sm"><h2>잠시 멈춤</h2><div class="row"><button class="go" id="res">이어 날기</button></div><div class="row two"><button id="re2">처음부터</button><button id="qt">그만두기</button></div><button class="snd txt">소리 <b></b></button></div></section>
+<section id="sheet" hidden><div class="card"><button class="rb cl" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div id="sh"></div></div></section>
+<div id="err" hidden><p></p></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
