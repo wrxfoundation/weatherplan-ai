@@ -83,13 +83,15 @@ const NEWEST=ALL.reduce((a,d)=>d.checked>a?d.checked:a,CHECKED);
 const DEBATE=fs.existsSync(path.join(S,'debate.mjs'))?await import('./src/debate.mjs'):null; // 날씨 토론
 const DO=['quiz','learn','learn-play','learn-exp','learn-data','learn-ask','learn-teach','sounds','loop-studio','forecaster','weather-cube','make-a-planet','detective','fakes','museum','butterfly','forecast-2100','trial','debate','other-worlds','other-bodies','that-day','sky-elevator','space-day','where','lab','birthday-typhoon']; // 메뉴에서 「체험」에 드는 쪽
 const SIMU=m=>(HTML?'sim/index.html':'sim')+(m?'?m='+m:'');
+// 카카오톡 전용 창의 열쇠(JavaScript 키). 환경 변수에 있을 때만 머리에 넣고, 저장소에는 적지 않는다
+const KAKAO=/^[0-9a-zA-Z]{20,}$/.test(process.env.KAKAO_JS_KEY||'')?`<meta name="kakao-key" content="${process.env.KAKAO_JS_KEY}">\n`:'';
 function page({title,desc,url,og,body,here,ld,home,md,cls='',js='',no}){
 title=title.replace(/(^| \| )날씨위키$/,'$1'+NAME);if(title.indexOf(NAME)<0)title+=' | '+NAME;desc=brief(desc);og=ogOf(url,og);ld=graph({ld,url,title,desc,og,home,no,site,checked:NEWEST});
 return `<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+${KAKAO}<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${site}/${url}">
@@ -496,6 +498,7 @@ fs.writeFileSync(path.join(OUT,'data.js'),'window.WW='+json({cats:{...CATS,...TN
 fs.appendFileSync(path.join(OUT,'data.js'),`WW.sub=${json(ALL.map(d=>[...new Set([subName(d),['kr','world','polar'].includes(d.region)?'':nationOf(d)])].filter(x=>x&&!d.tags.includes(x))))};WW.items.forEach(function(x,i){x.g=x.g.concat(WW.sub[i])});\n`);
 fs.writeFileSync(path.join(OUT,'text.js'),'window.WWT='+json(Object.fromEntries(ALL.map(d=>[d.slug,[d.lead,...d.facts.flat(),R[d.slug].plain].join('\n')])))+';\n');
 // 글꼴: 공식 배포본의 조각 파일을 고치지 않고, 화면에 나오는 글자가 든 조각만 골라 싣는다
+if(KAKAO)for(const f of['sim/index.html','arcade/index.html',...ARCADE.map(g=>`arcade/${g[0]}/index.html`)].map(f=>path.join(OUT,f)).filter(f=>fs.existsSync(f)))fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace(/<meta charset="?utf-8"?>/i,m=>m+'\n'+KAKAO.trim()));
 const text=Object.values(pages).join('')+(SHR?fs.readFileSync(path.join(S,'share.js'),'utf8'):'')+(QZ?fs.readFileSync(path.join(S,'quiz.js'),'utf8'):'')+(LRN?LRN.learnFiles.map(f=>fs.readFileSync(path.join(S,f),'utf8')).join(''):'')+(ARCADE.length?fs.readdirSync(path.join(S,'arcade'),{recursive:true}).filter(f=>/\.(js|html)$/.test(f)).map(f=>fs.readFileSync(path.join(S,'arcade',f),'utf8')).join(''):'')+[BFL&&'butterfly.js',TRL&&'trial.js',DBT&&'debate.js',DET&&'detective.js',FKS&&'fakes.js',MSM&&'museum.js',OWD&&'worlds.js',XBD&&'bodies.js',THAT&&'thatday.js',WF&&'forecaster.js',WDS&&'words.js',SND&&'loop.js',SND&&'sound.js',PLN&&'planet.js',CUB&&'cube.js'].filter(Boolean).map(f=>fs.readFileSync(path.join(S,f),'utf8')).join('')+(THAT?THAT.thatData(docs):'')+fs.readFileSync(path.join(OUT,'app.js'),'utf8')+fs.readFileSync(path.join(S,'my.js'),'utf8')+fs.readFileSync(path.join(S,'play.js'),'utf8')+fs.readFileSync(path.join(S,'rec.js'),'utf8')+fs.readFileSync(path.join(S,'memory.js'),'utf8')+fs.readFileSync(path.join(S,'game.js'),'utf8')+(LIVE?fs.readFileSync(path.join(S,'live.js'),'utf8'):'')+(SPACE?fs.readFileSync(path.join(S,'orbit.js'),'utf8'):'')+fs.readFileSync(path.join(S,'extremes.js'),'utf8')+fs.readFileSync(path.join(S,'emoji.js'),'utf8')+fs.readFileSync(path.join(S,'labx.js'),'utf8')+fs.readFileSync(path.join(S,'companies.js'),'utf8')+fs.readFileSync(path.join(S,'tybirth.js'),'utf8')+fs.readFileSync(path.join(S,'tybirth-data.js'),'utf8')+fs.readFileSync(path.join(OUT,'data.js'),'utf8')+['index.html',...fs.readdirSync(path.join(S,'sim/js'),{recursive:true}).filter(f=>f.endsWith('.js')).map(f=>'js/'+f)].map(f=>fs.readFileSync(path.join(S,'sim',f),'utf8')).join(''),cps=[...new Set([...text].map(c=>c.codePointAt(0)))];
 // 아티팩트 미리보기는 파일을 512개까지만 받는다. 그래서 미리보기 판에서만 하멜릿 조각 일흔 개를 CSS 하나(fonts-h.css)에 담아 뒤늦게 붙인다
 let css='',cssH='',nf=0;
