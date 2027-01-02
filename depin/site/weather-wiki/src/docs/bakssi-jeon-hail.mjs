@@ -72,7 +72,7 @@ export default {
     ['서울신문: 한명기의 병자호란, 눈보라에 막힌 길(2008)', 'https://m.seoul.co.kr/news/2008/06/11/20080611028002'],
     ['서울신문: 한명기의 병자호란, 남한산성의 추위(2008)', 'https://m.seoul.co.kr/news/2008/07/09/20080709026003'],
     ['서울신문: 한명기의 병자호란, 빈 가마니(2008)', 'https://m.seoul.co.kr/news/2008/07/30/20080730026001'],
-    ['한국지역지리학회지: 1623~1800년 서울의 기후(2016)', 'https://koreascience.kr/article/JAKO201608366220668.pdf'],
+    ['한국지역지리학회지: 1623~1800년 서울의 기후(2016)', 'https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE07079156'],
   ],
   checked: '2027-01-02',
 };
