@@ -52,3 +52,6 @@ body[data-m=pick] #hud>:not(#xp){visibility:hidden}
 @media (hover:hover) and (pointer:fine){#rl{transform:scale(.8);transform-origin:100% 100%}}
 @media (max-height:520px) and (orientation:landscape){.ttl{margin-top:-34px}.ttl h1{font-size:42px}.ttl p{margin-top:2px}#home{display:grid;grid-template-rows:auto auto 1fr}.dock{width:min(640px,100%);grid-template-columns:1fr 1fr;gap:8px;align-self:end}.foot{grid-column:1/3;min-height:36px}.go{min-height:50px}.seg{grid-column:1/3}#ban{top:20%}#ban b{font-size:27px}.lv{width:min(760px,100%)}.lv h2{font-size:22px;margin-bottom:8px}#cards{grid-template-columns:repeat(3,1fr)}#cards button{flex-direction:column;text-align:center;padding:8px;gap:2px}#cards .gi{width:58px;height:58px}#cards u{justify-content:center}#end .card{width:min(700px,100%);padding:14px 18px;display:grid;grid-template-columns:1fr 1fr;column-gap:20px}#end .card>*{grid-column:1}#end #ew,#end #er,#end #eg{grid-column:2}#ew{grid-row:1/4;margin:0}#er{grid-row:4}#eg{grid-row:5/7;align-content:start}#end .row{margin-top:8px;grid-row:5}#end .row.two{grid-row:6}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;transition-duration:.01s!important}#pops b{animation-duration:1.1s!important}}
+
+/* 공유 창의 그림 기호에는 선을 두르지 않는다 */
+.ws-to svg:not(.l){stroke:none}
