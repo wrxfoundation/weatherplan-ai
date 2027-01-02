@@ -788,4 +788,17 @@ export const TAG={
  "연극":"Theater",
  "터너":"J. M. W. Turner",
  "베네치아":"Venice",
- "밀물":"Tides"};
+ "밀물":"Tides",
+ "고기":"Meat",
+ "해리 포터":"Harry Potter",
+ "반지의 제왕":"The Lord of the Rings",
+ "비그늘":"Rain shadow",
+ "우림":"Rainforests",
+ "기후모형":"Climate models",
+ "곶감":"Dried persimmons",
+ "목성":"Jupiter",
+ "카자흐스탄":"Kazakhstan",
+ "관측 기록":"Observation records",
+ "유성우":"Meteor showers",
+ "생선":"Fish",
+ "병자호란":"Manchu invasion of 1636"};
