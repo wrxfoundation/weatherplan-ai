@@ -1,7 +1,7 @@
 /* 오늘, 그날의 날씨: 일력 넘기기, 같은 날 다른 해, 한 해 칸, 그림 저장 */
 (function(){
 'use strict';
-var U=window.WWU,T=window.WWT,D=document,R=D.getElementById('td');if(!U||!T||!R)return;
+var U=window.WWU,T=window.WWTD,D=document,R=D.getElementById('td');if(!U||!T||!R)return;
 var $=function(s){return U.$(s,R)},el=U.el,ML=[31,29,31,30,31,30,31,31,30,31,30,31],WD='일월화수목금토',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var now=new Date(),Y=now.getFullYear(),cur=null,pick=null,G=$('.td-g'),W=$('.td-w'),leaf=$('.td-l'),sm=$('#tdm'),sd=$('#tdd'),cap=$('.td-v'),moved=0;
 function p2(x){return(x<10?'0':'')+x}
