@@ -2,7 +2,7 @@
 const P={
  planet:'<circle cx="12" cy="12" r="4.800"/><path d="M7.600 14.200c-3 1.700-4.800 3.200-4.400 3.900.7 1.200 5.900-.5 11.300-3.700s9.100-6.800 8.400-8c-.4-.7-2.600-.3-5.600 1"/>',
  leaf:'<path d="M5 4.500h14v11.500l-4 4H5z"/><path d="M5 8h14M15 20v-4h4M10 11.500l2-1v6"/>',
- duty:'<rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M9 4.5V3h6v1.5M8 12c2-2.6 6-2.6 8 0M9.6 15.6c1.3-1.4 3.5-1.4 4.8 0"/>',gavel:'<path d="m12.500 4 6.500 6.500M10 6.500l6.500 6.500M11.200 5.200 6 10.500l6.500 6.500 5.300-5.300M9.200 13.700 3.500 19.500M12.500 20.500h8"/>',
+ fork:'<path d="M12 21v-7M12 14c0-4-5.500-4-5.500-9M12 14c0-4 5.500-4 5.500-9M3.800 7.500 6.500 4.700l2.700 2.800M14.800 7.500l2.700-2.800 2.700 2.800"/>', cheese:'<path d="M3.500 12.500 14.500 5c3.300.5 5.700 3.400 6 7.500zM3.500 12.500h17v6.500h-17z"/><circle cx="8.500" cy="15.800" r="1.100"/><circle cx="15.200" cy="15.500" r="1.400"/>', giwa:'<path d="M3 11.500c3.800-.4 6.800-2.800 9-6 2.200 3.200 5.200 5.600 9 6M5.800 11.200h12.400M7.500 11.500V20M16.500 11.500V20M5.500 20h13M12 11.500V20"/>', duty:'<rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M9 4.5V3h6v1.5M8 12c2-2.6 6-2.6 8 0M9.6 15.6c1.3-1.4 3.5-1.4 4.8 0"/>',gavel:'<path d="m12.500 4 6.500 6.500M10 6.500l6.500 6.500M11.200 5.200 6 10.500l6.500 6.500 5.300-5.300M9.200 13.700 3.500 19.500M12.500 20.500h8"/>',
  lift:'<rect x="5" y="3.500" width="14" height="17" rx="1.500"/><path d="M12 20.500v-17M6.800 11.500 8.500 9l1.700 2.500M13.800 12.500l1.700 2.500 1.700-2.500"/>',
  pin:'<path d="M12 21s-6.500-6-6.500-11a6.500 6.500 0 0 1 13 0c0 5-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/>',
  medal:'<circle cx="12" cy="9" r="5.500"/><path d="M8.800 13.600 7.500 20.500l4.500-2.500 4.500 2.500-1.300-6.900"/>',
@@ -100,7 +100,7 @@ const P={
 export const ico=(k,c='')=>`<svg class="i ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[k]}</svg>`;
 export const CATICO={record:'medal',disaster:'warn',phenomenon:'storm',forecast:'gauge',history:'glass',people:'man',culture:'bowl',story:'film'};
 export const WORKICO={drama:'tv',film:'film',novel:'book',poem:'quote',song:'note'};
-export const GENREICO={odd:'wow',really:'ask',future:'glass',home:'house',mystery:'loupe',wonder:'spark',horror:'eye',suspense:'clock',tragedy:'drop',war:'sword',adventure:'boat',people:'man',discovery:'bulb',folk:'bowl',crime:'scale',love:'heart'};
+export const GENREICO={odd:'wow',really:'ask',future:'glass',home:'house',whatif:'fork',taste:'cheese',joseon:'giwa',mystery:'loupe',wonder:'spark',horror:'eye',suspense:'clock',tragedy:'drop',war:'sword',adventure:'boat',people:'man',discovery:'bulb',folk:'bowl',crime:'scale',love:'heart'};
 // 문서 소제목: 제목의 낱말로 고르고, 없으면 그 절에 든 것(연표 · 막대나 표)으로 고른다
 export const secIco=(t,body='')=>({개요:'info',이야기:'book',여담:'talk',논란:'scale','숫자로 보기':'bars',연표:'clock'})[t]
  ||(/왜|원리|까닭|이유|어떻게|방법|겹쳤다/.test(t)?'bulb':/^그 뒤|다시 온다면/.test(t)?'next':/인가|까$|까,|정말|다른 숫자|견주면|풀이/.test(t)?'scale':/까지$|역사|바뀐|되다|된 바람|시간/.test(t)?'clock':/^@ /m.test(body)?'clock':/^(\|\||#bars )/m.test(body)?'bars':'doc');
