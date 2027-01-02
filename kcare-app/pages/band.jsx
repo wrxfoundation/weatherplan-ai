@@ -25,6 +25,9 @@ const errText = (c) => ERR[c] || "처리하지 못했습니다. 잠시 뒤 다�
 const big = "flex min-h-[58px] w-full items-center justify-center rounded-2xl px-4 text-center text-[19px] font-black";
 const P = ({ children }) => <p className="mt-2 text-[17px] leading-[1.7] text-ink">{children}</p>;
 
+// 밴드를 읽는 앱의 이름 — 1.1.0 이 스토어에 나오기 전에는 시험용 앱뿐이다 (아이콘 이름이 다르다)
+const HC_APP = HC_IN_STORE ? "최신 버전 K-CARE 앱" : "'K-CARE 시험' 앱";
+
 function Update() {
   if (!HC_IN_STORE)
     return (
@@ -99,7 +102,8 @@ function Consent({ mode, again }) {
 // 다시 연결 — 앱을 다시 깔았거나 휴대폰을 바꾸면 기기 토큰이 없어 기록이 멈춘다. 받은 기록은 지우지 않는다 (서버는 새 토큰으로 바꾸기만 한다)
 function Again({ mode, quiet }) {
   const [open, setOpen] = useState(false);
-  if (!mode) return quiet ? <P>어르신 휴대폰의 K-CARE 앱 › 마이 › 밴드 연결에서 다시 연결해 주세요.</P> : null;
+  // 지금 연 앱 · 브라우저는 밴드를 읽지 못한다 — 어느 앱에서 해야 하는지 말한다 (한 번 연결하면 스토어 1.0.0 앱에도 이 화면으로 오는 메뉴가 보인다 · 2027-01-02)
+  if (!mode) return <P>지금 여신 화면에서는 밴드를 연결할 수 없습니다. {quiet ? "다시 연결하려면" : "기록이 안 오면"} 밴드를 연결한 휴대폰에서 {HC_APP}의 마이 › 밴드 연결을 열어 주세요.</P>;
   if (open)
     return (
       <div className="mt-4 border-t border-navy/10 pt-4">
@@ -158,13 +162,13 @@ function Linked({ me, mode, reload }) {
       {on && <Again mode={mode} quiet={quiet} />}
       {!on && (
         <div className="mt-4 border-t border-navy/10 pt-4">
-          {mode ? <Consent mode={mode} again /> : <P>휴대폰의 K-CARE 앱에서 다시 연결해 주세요.</P>}
+          {mode ? <Consent mode={mode} again /> : <Again quiet />}
         </div>
       )}
       {err && <p role="alert" className="mt-3 text-[16px] font-bold text-amber">{err}</p>}
       {ask ? (
         <div className="mt-4 rounded-2xl bg-navy/[.05] p-4">
-          <p className="text-[17px] font-bold leading-[1.6] text-navy">연결을 끊으면 지금까지 받은 걸음·수면·심박·산소포화도 기록이 모두 지워집니다. 되돌릴 수 없습니다.</p>
+          <p className="text-[17px] font-bold leading-[1.6] text-navy">연결을 끊으면 지금까지 받은 걸음·수면·심박·산소포화도 기록이 모두 지워집니다. 되돌릴 수 없습니다.{!mode && " 이 화면에서는 다시 연결할 수도 없습니다."}</p>
           <button type="button" disabled={busy} onClick={cut} className={`${big} mt-3 bg-navy text-white disabled:opacity-40`}>{busy ? "지우는 중…" : "끊고 기록 지우기"}</button>
           <button type="button" onClick={() => setAsk(false)} className="mt-2 min-h-[48px] w-full text-[17px] font-bold text-navy">그대로 두기</button>
         </div>
