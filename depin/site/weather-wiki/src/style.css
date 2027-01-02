@@ -420,6 +420,8 @@ section.blk{padding-block:clamp(36px,4.6vw,68px)}section.blk.more{padding-bottom
 @media (max-width:1000px){.gs{gap:14px}.gn{display:none}}
 /* 작품 줄: 장르와 따로, 드라마 · 영화 · 소설에서 바로 찾는다. 글이 있는 종류만 나온다 */
 .wks{margin-top:52px}.wks h3{margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:24px;letter-spacing:-.03em}.wks h3 .ic{width:.92em;height:.92em;color:var(--sky)}.gs.wk{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.wk .gc .pic{aspect-ratio:4/3}.wk .gc b{white-space:nowrap}
+@media (min-width:761px){.gs.wk:has(.gc:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1001px){.gs.wk:has(.gc:nth-child(6):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media (max-width:359px){.wk .gc .gk{padding-inline:10px}.wk .gc b{gap:5px;font-size:16px}}
 @media (max-width:760px){.wks{margin-top:36px}.wks h3{font-size:21px}.gs.wk{grid-template-columns:repeat(2,minmax(0,1fr))}.gs.wk .gc:last-child:nth-child(2n+1){grid-column:span 2}.gs.wk .gc:last-child:nth-child(2n+1) .pic{aspect-ratio:3/1}.gs{grid-template-columns:repeat(2,minmax(0,1fr))}.gc .pic{aspect-ratio:4/3}.gk{padding:6px 12px 7px}.gc b{font-size:17.5px}}
 
