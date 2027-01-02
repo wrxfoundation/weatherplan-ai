@@ -29,11 +29,12 @@ function idle(){var l=past(),c=count();
 /* 글보다 먼저 보여 줄 자리: 이름이 맞는 갈래와 하위 소재, 장르, 지역, 그리고 글이 아닌 쪽 */
 function places(ws){var c=count(),o=[],cho=/^[ㄱ-ㅎ]+$/;
   function hit(t){var l=t.toLowerCase(),n=l.replace(/\s/g,'');return ws.every(function(w){return l.indexOf(w)>=0||n.indexOf(w)>=0||(cho.test(w)&&w.length>1&&U.cho(t).indexOf(w)>=0)})}
+  function lead(t){var w=ws[0];return t.toLowerCase().indexOf(w)===0||cho.test(w)&&U.cho(t).indexOf(w)===0?1:0}
   TOP.forEach(function(k){if(hit(W.cats[k]))o.push([N.d+'c='+k,N.c[k][0],W.cats[k],c['c='+k],'갈래']);(SUB[k]||[]).forEach(function(s){if(c['c='+s]&&hit(W.cats[s]))o.push([N.d+'c='+s,N.c[k][0],W.cats[s],c['c='+s],W.cats[k]])})});
   Object.keys(N.g).forEach(function(k){if(c['g='+k]&&hit(W.genres[k]))o.push([N.d+'g='+k,N.g[k],W.genres[k],c['g='+k],'장르'])});
   Object.keys(W.regs).forEach(function(k){if(c['r='+k]&&hit(W.regs[k]))o.push([N.d+'r='+k,'globe',W.regs[k],c['r='+k],'지역'])});
   var p=(N.a||[]).concat(N.b||[]),one=ws.join('').length<2,pg=p.filter(function(x){return hit(x[2])}).concat(one?[]:p.filter(function(x){return!hit(x[2])&&hit(x[2]+' '+(x[3]||''))}));
-  return{o:o.sort(function(a,b){return b[3]-a[3]}).slice(0,4),p:pg.slice(0,3)}}
+  return{o:o.sort(function(a,b){return lead(b[2])-lead(a[2])||b[3]-a[3]}).slice(0,4),p:pg.slice(0,3)}}
 function draw(){var v=di.value.trim(),ws=U.words(v);dr.textContent='';if(!ws.length){idle();return}
   var l=U.search(ws),any=false,P=places(ws),wait=U.deep(v,l.length),max=30*ws.length;
   // 모두 든 글이 없으면 하나라도 든 글을 보인다
