@@ -37,7 +37,7 @@ function real(play){timers.forEach(clearTimeout);timers=[];clear();var a=0,sum=0
  if(play&&!still())go(0);else go(sum);
  say('저울. 실제 무게로 달면 '+(Math.abs(sum)<=1?'거의 평평하다':sum>0?'맞다 쪽으로 기운다':'아니다 쪽으로 기운다'))}
 
-function head(){$('.jt-no').textContent='사건 '+(c.n+1)+' / '+C.length+' · '+c.g;$('.jt-say').textContent='「'+c.say+'」';$('.jt-ask').textContent=c.ask}
+function head(){$('.jt-no').textContent='사건 '+(c.n+1)+' / '+C.length+' · '+c.g;$('.jt-say').textContent='「'+c.say+'」';$('.jt-ask').textContent=c.ask;var p=$('.ws-f',box);if(p)p.remove();if(FR[c.id]&&!valid(log[c.id]))g.parentNode.insertBefore(WWS.note('친구가 이 사건을 넘겼습니다. 판결하고 나면 친구의 판결이 함께 보입니다.'),g)}
 function trio(kind,names,cur,f){var d=el('div','jt-b');d.setAttribute('role','group');d.setAttribute('aria-label',kind);
  ['t',names.m?'m':'n','f'].forEach(function(k){var b=btn(names[k],'btn line',function(){f(k)});if(cur)b.setAttribute('aria-pressed',cur===k);d.appendChild(b)});return d}
 function rows(){dl.textContent='';put.forEach(function(s,i){if(!s||i===at)return;var li=el('li'),b=btn('','',function(){at=i;card();rows();focus()});b.appendChild(el('small','',i+1));b.appendChild(el('span','',c.ev[i][1]));b.appendChild(el('em',s,SIDE[s]));b.setAttribute('aria-label','증거 '+(i+1)+' '+c.ev[i][1]+', '+SIDE[s]+'. 다시 보기');li.appendChild(b);dl.appendChild(li)});done.hidden=!dl.children.length}
@@ -54,10 +54,12 @@ function result(play){now.textContent='';done.hidden=true;real(play);
  var a=el('article','jt-k jt-r'),ok=fin===c.a,also=c.also&&fin==='m';
  a.appendChild(el('p','jt-kn',ok?'실제와 같은 판결입니다':also?'그렇게 볼 만합니다. 조건이 붙는 말입니다':'내 판결은 「'+VER[fin]+'」였습니다'));
  var h=el('h3','');h.tabIndex=-1;h.appendChild(el('b',c.a,VER[c.a]));h.appendChild(document.createTextNode(c.v));a.appendChild(h);a.appendChild(el('p','jt-tx',c.why));
+ if(FR[c.id])a.appendChild(el('p','jt-my','친구의 판결은 「'+VER[FR[c.id]]+'」였습니다'+(FR[c.id]===fin?'. 둘이 같습니다.':'. 둘이 갈렸습니다.')));
  var o=el('ol','jt-ev');c.ev.forEach(function(e,i){var li=el('li'),t=el('p','jt-et');t.appendChild(el('small','',i+1));t.appendChild(el('b','',e[1]));t.appendChild(el('em',e[3],e[3]==='n'?SIDE.n:SIDE[e[3]]+', '+HEFT[e[4]]));li.appendChild(t);li.appendChild(el('p','',e[5]));
   if(put[i]!==e[3])li.appendChild(el('p','jt-my','나는 '+(put[i]==='n'?'증거가 못 된다고 보았습니다':SIDE[put[i]]+'에 놓았습니다')));o.appendChild(li)});a.appendChild(o);
  var nx=null;for(var k=1;k<C.length;k++){var x=C[(c.n+k)%C.length];if(!valid(log[x.id])){nx=x;break}}
  if(nx)a.appendChild(btn('다음 사건','btn jt-nx',function(){open(nx,true)}));else a.appendChild(el('p','jt-tx','열여덟 사건을 모두 판결했습니다.'));
+ a.appendChild(btn('이 사건 친구에게 넘기기','btn line jt-ag',function(){WWS.open({h:'이 사건 넘기기',u:WWS.here()+'#'+c.id+'.'+fin,say:[['사건','날씨 속설 재판\n「'+c.say+'」 맞을까요, 아닐까요? 증거 넷을 보고 판결해 보세요.']]})}));
  a.appendChild(btn('이 사건 다시 판결하기','btn line jt-ag',function(){delete log[c.id];save();table();open(c,true)}));
  if(c.doc){var l=el('a','jt-doc');l.href=c.doc.h;var m=el('img');m.src='img/'+c.doc.i+'-800.webp';m.alt=c.doc.alt;m.width=800;m.height=600;m.loading='lazy';m.decoding='async';m.onerror=function(){m.remove();l.classList.add('no')};l.appendChild(m);var s=el('span');s.appendChild(el('small','','자세한 이야기'));s.appendChild(el('b','',c.doc.t));l.appendChild(s);a.appendChild(l)}
  var d=el('details','jt-src');d.appendChild(el('summary','','출처 '+c.src.length+'곳'));var u=el('ul');c.src.forEach(function(s){var li=el('li'),z=el('a','',s[0]);z.href=s[1];z.rel='noopener';li.appendChild(z);u.appendChild(li)});d.appendChild(u);a.appendChild(d);
@@ -72,7 +74,8 @@ function table(){tab.textContent='';var n=0,ok=0,gs=[];C.forEach(function(x){if(
    b.appendChild(el('span','',x.say));if(v){n++;if(r.v===x.a||(x.also&&r.v==='m'))ok++}b.appendChild(el('em',v?x.a:'',v?VER[x.a]:'아직'));li.appendChild(b);u.appendChild(li)});s.appendChild(u);tab.appendChild(s)});
  $('.jt-st',list).textContent=n?'판결한 사건 '+n+' · 실제와 같은 판결 '+ok:'골라서 판결할 수 있습니다. 답은 판결한 뒤에 여기에도 적힙니다.';$('.jt-x',list).hidden=!n;if(c)mark()}
 $('.jt-x',list).addEventListener('click',function(){log={};save();table();open(C[0],true)});
-function fromHash(){return by[decodeURIComponent(location.hash.slice(1))]}
+/* 주소 뒤의 .t .m .f 는 이 사건을 보낸 친구의 판결이다 */
+var FR={};function fromHash(){var m=decodeURIComponent(location.hash.slice(1)).split('.'),x=by[m[0]];if(x&&VER[m[1]])FR[x.id]=m[1];return x}
 addEventListener('hashchange',function(){var x=fromHash();if(x&&x!==c)open(x)});
 g.hidden=list.hidden=false;table();var f=fromHash();if(!f)for(var i=0;i<C.length;i++)if(!valid(log[C[i].id])){f=C[i];break}open(f||C[0]);
 })();

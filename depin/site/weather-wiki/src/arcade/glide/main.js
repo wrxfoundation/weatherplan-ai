@@ -9,6 +9,10 @@ const kst=()=>new Date(Date.now()+324e5).toISOString().slice(0,10),seedOf=d=>[..
 const num=n=>Math.round(n).toLocaleString('ko-KR'),far=d=>d<10?d.toFixed(1):Math.round(d).toLocaleString('ko-KR'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(pointer:coarse)').matches;
 const V=makeView($('c')),A=makeSound();let run,W,s,mode='home',acc=0,tm=0,last=0,bot=null,after=0,landed=false,frames=0,fsum=0,slowN=0,hint=0,joy=null;const keys=new Set;
 const today=kst();if(db.day.d!==today)db.day={d:today,best:0};
+// 친구가 보낸 기록: #d=날짜.기록(오늘의 하늘) 이나 #x=기록(아무 하늘). 주소에만 있고 어디에도 저장하지 않는다
+const FR=(m=>m&&{d:m[1],n:+m[2]})(location.hash.match(/^#(?:d=(\d{4}-\d\d-\d\d)|x)[.=](\d{1,7})$/)),same=FR&&FR.d===today;if(FR?.d)db.mode='day';
+if(FR){const p=document.querySelector('.ttl p');p.style.textWrap='balance';p.textContent=`친구는 ${!FR.d?'':same?'오늘 하늘에서 ':`${+FR.d.slice(5,7)}월 ${+FR.d.slice(8)}일 하늘에서 `}${num(FR.n)}점을 얻었음. ${same?'같은':FR.d?'오늘':'다른'} 하늘에서 겨루기`}
+const versus=v=>{if(FR&&!!FR.d===(db.mode==='day'))$('en').textContent+=($('en').textContent?' · ':'')+(v>FR.n?`친구보다 ${num(v-FR.n)}점 앞섬`:v<FR.n?`친구까지 ${num(FR.n-v)}점`:'친구와 똑같음')};
 
 // ── 처음 화면: 뒤에서 자동 조종이 난다
 function home(){mode='home';document.body.dataset.m='home';$('home').hidden=false;for(const i of['hud','end','pause','land'])$(i).hidden=true;demo();ui()}
@@ -34,7 +38,7 @@ function result(){landed=true;const d=s.done,r0=run.chain,p=settle(run,d,W);db.f
   $('next').textContent=run.lives?'다음 자리로':'기록 보기';$('land').hidden=false}
 const next=()=>{if(mode!=='land')return;run.lives?fly():finish()};
 function finish(){mode='end';document.body.dataset.m='end';$('hud').hidden=$('land').hidden=true;const p=run.score,daily=db.mode==='day',prev=daily?db.day.best:db.best,best=p>prev;if(p>db.best)db.best=p;if(daily&&best)db.day.best=p;save();
-  $('ek').textContent=daily?`오늘의 하늘 · ${+today.slice(5,7)}월 ${+today.slice(8)}일`:'아무 하늘';$('ed').textContent=num(p);$('en').textContent=best?prev?`${num(p-prev)}점 더 올렸음`:'첫 기록':prev?`기록까지 ${num(prev-p)}점`:'';$('en').className=best?'nb':'';
+  $('ek').textContent=daily?`오늘의 하늘 · ${+today.slice(5,7)}월 ${+today.slice(8)}일`:'아무 하늘';$('ed').textContent=num(p);$('en').textContent=best?prev?`${num(p-prev)}점 더 올렸음`:'첫 기록':prev?`기록까지 ${num(prev-p)}점`:'';versus(Math.round(run.score));$('en').className=best?'nb':'';
   $('er').innerHTML=run.log.map((l,i)=>`<li class="${l.ok?'ok':''}"><span>${i+1}. ${SKY[l.k].n}</span><b>${l.ok?`${far(l.d)}m · ${num(l.pts)}점`:l.bad||`${far(l.d)}m`}</b></li>`).join('');$('end').hidden=false;if(best&&p)A.ev('bull')}
 
 // ── 시간
@@ -67,8 +71,9 @@ for(const e of document.querySelectorAll('.snd'))e.addEventListener('click',()=>
 document.querySelector('.seg').addEventListener('click',e=>{const m=e.target.dataset.m;if(m){db.mode=m;save();ui();A.ev('ui')}});
 const sheet=h=>{$('sh').innerHTML=h;$('sheet').hidden=false;$('sheet').firstElementChild.scrollTop=0};document.querySelector('.cl').addEventListener('click',()=>$('sheet').hidden=true);$('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))$('sheet').hidden=true});
 on('bk',()=>sheet(`<h2>겪은 바람 ${KS.filter(k=>db.seen[k]).length}/${KS.length}</h2><p>그 바람 속에서 원 안에 내려앉으면 여기에 남음.${db.near?` 지금까지 가장 가까이 앉은 것은 가운데에서 ${far(db.near)}m.`:''}</p><ul class="bk">${KS.map(k=>`<li class="${db.seen[k]?'ok':''}"><h3>${SKY[k].n}<span>${db.seen[k]?`${db.seen[k]}번 안착`:'아직'}</span></h3><p>${SKY[k].h}.</p>${FACT[k]?`<p class="f">${FACT[k]}</p>`:''}</li>`).join('')}</ul><h3>바람을 읽는 것들</h3><p>깃발과 모닥불 연기는 바람이 가는 쪽으로 눕고, 연기는 높이마다 어디로 꺾이는지도 보여 줌. 둘레를 떠다니는 노란 줄은 오르는 바람, 푸른 줄은 가라앉는 바람.</p><h3>정말로 있는 겨루기</h3><p>${SPORT}</p><ol class="src">${SRC.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join('')}</ol><p class="cr">그림은 힉스필드로 만들었음. 소리는 이 쪽에서 바로 만들어 냄. 기록은 이 브라우저에만 남음.</p>`));
-on('share',async()=>{const ok=run.log.filter(l=>l.ok),b=$('share'),t=`사뿐히 · ${db.mode==='day'?`오늘의 하늘(${+today.slice(5,7)}/${+today.slice(8)})`:'아무 하늘'}\n${num(run.score)}점 · ${ok.length}번 안착${ok.length?` · 가장 가까이 ${far(Math.min(...ok.map(l=>l.d)))}m`:''}`,say=x=>{b.textContent=x;setTimeout(()=>b.textContent='기록 나누기',1800)};
-  try{if(navigator.share&&touch){await navigator.share({text:t});return}}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(t);say('복사했음')}catch{sheet(`<h2>기록</h2><pre>${t}</pre>`)}});
+on('share',async()=>{const ok=run.log.filter(l=>l.ok),b=$('share'),u=location.href.split(/[?#]/)[0]+(db.mode==='day'?`#d=${today}.${Math.round(run.score)}`:`#x=${Math.round(run.score)}`),t=`사뿐히 · ${db.mode==='day'?`오늘의 하늘(${+today.slice(5,7)}/${+today.slice(8)})`:'아무 하늘'}\n${num(run.score)}점 · ${ok.length}번 안착${ok.length?` · 가장 가까이 ${far(Math.min(...ok.map(l=>l.d)))}m`:''}`,say=x=>{b.textContent=x;setTimeout(()=>b.textContent='기록 나누기',1800)};
+  try{if(navigator.share&&touch){await navigator.share({text:t,url:u});return}}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(t+'\n'+u);say('복사했음')}catch{sheet(`<h2>기록</h2><pre>${t}
+${u}</pre>`)}});
 addEventListener('resize',()=>V&&V.size());new ResizeObserver(()=>V&&V.size()).observe($('c'));
 
 if(!V)fail('이 브라우저에서는 게임 그림(WebGL 2)을 그릴 수 없음. 다른 브라우저에서 열어 보기.');
