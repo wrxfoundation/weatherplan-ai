@@ -42,3 +42,4 @@ section{position:absolute;inset:0;display:grid;align-items:end;justify-items:cen
 @media (max-height:520px){#end .card{display:grid;grid-template-columns:1fr 1fr;width:min(720px,100%)}.ph{aspect-ratio:auto;height:100%}.ttl{margin-top:0}#home .ttl{text-align:left;margin-left:max(16px,env(safe-area-inset-left))}.dock{margin:auto 0 0 auto}#ban{top:14%}#ban b{font-size:28px}}
 @media (min-width:900px) and (min-height:521px){#home .ttl{text-align:left;margin:6vh 0 0 5vw}.dock{margin:auto 5vw 4vh auto}.sc>b{font-size:52px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+#lf{position:absolute;left:max(18px,env(safe-area-inset-left));top:calc(92px + var(--t));display:flex;gap:7px}#lf i{width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(16,42,62,.55)}#lf i.x{background:rgba(16,42,62,.35)}

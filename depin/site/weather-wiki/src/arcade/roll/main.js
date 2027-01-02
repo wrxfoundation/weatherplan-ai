@@ -17,7 +17,7 @@ const G=shell({id:'roll',name:'눈덩이가 커진다',sub:'저보다 작은 것
     if(play)hud();G.A.frame({mode:G.mode,v:s.v,on:s.on,gust:Math.abs(s.gust),sky:s.sky,dead:s.dead,lv:Math.log2(s.R/R0)})},
   test:g=>({get s(){return s},far,
     // 그 크기의 눈덩이로 sec 초 굴린 뒤의 모습
-    scene(R=1,sec=6,sky='clear',seed=5,o={}){if(g.mode!=='play')g.play();V.reset();s=start(seed);s.R=s.top=R;s.t=o.t||0;s.rank=99;s.sky=sky;s.skyT=-sec;bot=pilot(PEOPLE[o.p||'good'],3);for(let i=0;i<sec*60&&!s.dead;i++){step(s,bot(s));if(o.h)s.h=o.h;if(i%2)V.draw(s,DT*2);for(const e of s.ev)if(e[0]==='got')V.stick(s,e[1]);s.ev.length=0}for(let i=0;i<20;i++)V.draw(s,i<19?0:.3,{});hud(1);return[far(s.R*2),s.v,s.h,s.n]},die(){s.h=0}})});
+    scene(R=1,sec=6,sky='clear',seed=5,o={}){if(g.mode!=='play')g.play();V.reset();s=start(seed);s.R=s.top=R;s.t=o.t||0;s.rank=99;s.sky=sky;s.skyT=-sec;bot=pilot(PEOPLE[o.p||'good'],3);for(let i=0;i<sec*60&&!s.dead;i++){step(s,bot(s));if(o.h)s.h=o.h;V.dry=true;if(i%2)V.draw(s,DT*2);for(const e of s.ev)if(e[0]==='got')V.stick(s,e[1]);s.ev.length=0}for(let i=0;i<8;i++){V.dry=i<7;V.draw(s,.02,{})}hud(1);return[far(s.R*2),s.v,s.h,s.n]},die(){s.h=0}})});
 const c_demo=()=>{G.home()};
 const tops=()=>{const L=Object.entries(s.cnt).sort((a,b)=>THING[b[0]][1]-THING[a[0]][1]).slice(0,3).map(([k,n])=>`${THING[k][0]} ${n}`);return L.length?`${L.join(', ')}까지 붙었음.`:'아무것도 못 붙였음.'};
 let lastTxt='';function hud(f){const t=far(s.R*2);if(t!==lastTxt||f){$('sc').textContent=lastTxt=t}$('ch').textContent=s.combo>2?`${s.combo}개 잇달아`:'';const S=SKY[s.sky],g=s.gust;$('wv').innerHTML=`<b>${S.n}</b><span>${Math.abs(g)>.3?(g>0?'바람 →':'← 바람'):s.h<.35?'금이 많이 갔음':''}</span>`}
