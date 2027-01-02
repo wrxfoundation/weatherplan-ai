@@ -29,9 +29,9 @@ function dmo(){const L=[['satl',1],['dold',.3],['kuro',1],['coral',1]],[sea]=L[M
 // ── 항구
 function port(){s.ph='port';ask=null;sel=0;money=s.money;$('sea').hidden=$('arr').hidden=true;$('port').hidden=false;keep();V.port(s,sel);panel();G.A.ev('port')}
 function panel(){const o=s.offers[sel],S=SEA[o.sea],c=CARGO[o.cargo],h=1+(s.up.hold||0)*.26;$('port').querySelector('.top').innerHTML=`<small>뱃길 ${s.voy+1}/${VOY}</small><b>${PORT[s.port].n}</b><span>${num(s.money)}닢</span>`;
-  $('of').innerHTML=s.offers.map((o,i)=>`<button role="radio" aria-checked="${i===sel}" data-i="${i}"><span>${CARGO[o.cargo].n}</span><b>${PORT[o.to].n}</b><em>${num(o.pay*h)}</em></button>`).join('');
+  $('of').innerHTML=s.offers.map((o,i)=>`<button role="radio" aria-checked="${i===sel}" data-i="${i}" style="--i:${Object.keys(CARGO).indexOf(o.cargo)}"><i></i><span>${CARGO[o.cargo].n}</span><b>${PORT[o.to].n}</b><em>${num(o.pay*h)}</em></button>`).join('');
   $('dt').innerHTML=ask?`<b>${UP[ask].n}</b> ${UP[ask].h}. 한 번 더 누르면 닮.`.replace('닮','달아 줌'):`<b>${S.n}</b> ${S.tags.map(t=>t==='cur'?((S.cur||2)*(o.rev?-1:1)>0?'뒤에서 미는 해류':'거슬러 오는 해류'):t==='west'||t==='trade'||t==='forty'?TAG[t]+(S.wind&&S.wind[1]*(o.rev?-1:1)<0?' 맞받음':' 뒤에서 붐'):TAG[t]).join(', ')}.<br><b>${c.n}</b> ${c.h}.`;
-  const fc=fixCost(s);$('yd').innerHTML=`<button data-u="fix" ${fc<1||s.money<1?'disabled':''}>${fc<1?'배 멀쩡함':`배 고치기 ${Math.round(s.hull)}%`}<b>${fc<1?'':num(Math.min(s.money,fc))}</b></button>`+s.shop.map(k=>`<button data-u="${k}" class="${ask===k?'ask':''}" ${s.money<price(s,k)?'aria-disabled="true"':''}>${UP[k].n}<b style="${s.money<price(s,k)?'color:#c6d3de':''}">${num(price(s,k))}</b></button>`).join('')+'<button disabled class="got">달았음</button>'.repeat(3-s.shop.length);
+  const fc=fixCost(s);$('yd').innerHTML=`<button data-u="fix" ${fc<1||s.money<1?'disabled':''}>${fc<1?'배 멀쩡함':`배 고치기 ${Math.round(s.hull)}%`}<b>${fc<1?'':num(Math.min(s.money,fc))}</b></button>`+s.shop.map(k=>`<button data-u="${k}" class="${ask===k?'ask':''}" ${s.money<price(s,k)?'aria-disabled="true"':''}>${UP[k].n}<b style="${s.money<price(s,k)?'color:#9fb0bf':''}">${num(price(s,k))}</b></button>`).join('')+'<button disabled class="got">달았음</button>'.repeat(3-s.shop.length);
   $('pins').innerHTML=''}
 function pick(i){if(i===sel&&!ask)return;sel=i;ask=null;V.port(s,sel);panel();G.A.ev('ui')}
 $('of').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)});
@@ -55,7 +55,7 @@ function tick(dt,raw){const play=G.mode==='play';clk+=raw;
   if(s.ph==='home'&&play){arrT+=raw;if(arrT<4&&Math.random()<raw*(s.out.g===2?2.2:s.o.cargo==='fire'?4:.5)){V.fire(s.x+(Math.random()-.5)*26,10+Math.random()*7,-s.p-6-Math.random()*12);G.A.ev('pop')}if(arrT>.9&&!photo){photo=1;G.pic=V.photo()}if(arrT>1.5&&$('arr').hidden&&s.ph==='home'&&!s.sh)s.sh=1,arrive()}
   if(s.ph==='sunk'&&play){over+=raw;if(over>.9&&!photo){photo=1;G.pic=V.photo()}if(over>2.6){G.db.run=null;G.end(s.money,way(),300)}}
   if(play&&s.ph==='sea')hud();G.A.frame({mode:G.mode,v:s.v||0,A:e.A||0,wind:e.w||0,rain:e.rain||0,gear:s.gear,eye:e.eye||0,dead:s.dead})}
-function pins(){const P=V.pins(),B=$('pins');for(const p of P){const id='p'+p.k;let b=B.querySelector('.'+id);if(!b){b=document.createElement('b');b.className=id;b.textContent=PORT[p.k].n;B.append(b)}b.style.left=clamp(p.x,40,V.cw-40)+'px';b.style.top=p.y+'px';b.style.opacity=p.on?1:0;b.classList.toggle('on',p.t===sel);b.classList.toggle('here',p.t==='here')}}
+function pins(){const P=V.pins(),B=$('pins'),z=$('port').querySelector('.top').getBoundingClientRect(),q=$('pn').getBoundingClientRect();for(const p of P){const id='p'+p.k;let b=B.querySelector('.'+id);if(!b){b=document.createElement('b');b.className=id;b.textContent=PORT[p.k].n;B.append(b)}const w=b.offsetWidth/2+4,on=P.some(a=>a.k===p.k&&a.t===sel),hit=p.y<z.bottom+32&&clamp(p.x,w,V.cw-w)-w<z.right+4,x=clamp(hit&&on?z.right+8+w:p.x,w,V.cw-w);b.style.left=x+'px';b.style.top=p.y+'px';b.style.opacity=p.on&&(on||!hit)&&!(p.y>q.top&&x+w>q.left)&&!(p.y<100&&x+w>V.cw-64)?1:0;b.classList.toggle('on',on);b.classList.toggle('here',p.t==='here')}}
 // 처음 몇 번만 일러 주는 말
 const once=(k,t,ms=3600)=>{const B=G.db.tip||(G.db.tip={});if((B[k]||0)>1)return false;B[k]=(B[k]||0)+1;G.tip(t,ms);return true};
 function hud(f){const t=clk;if(!f&&t-lastT<.1)return;lastT=t;const b=$('sc'),g=Math.round(s.gain);b.textContent=num(g);const[a,c]=leak(s),q=$('lk').children;q[0].lastChild.textContent='−'+a.toFixed(1);q[1].lastChild.textContent='−'+c.toFixed(1);q[1].className=c>6?'hot':'';
@@ -96,6 +96,8 @@ function events(){const play=G.mode==='play';for(const e of s.ev){const[n,a,b,c]
   else if(n==='edge')G.tip('여기부터는 뱃길 밖임. 가운데로',2600);
   else if(n==='dock'){arrT=0;photo=0;s.sh=0;G.note(s.o.to);held=tgt=null;if(a===2){E('dock');G.slow(.5,.4);G.pop('사뿐','big',at(5))}else{E('crash',a?4:14);V.crash(s,'dock',a?6:16,{x:s.x,p:s.w.L+6.6,r:1});V.shake=a?.25:.9;G.hit(.1)}E('horn');$('sea').hidden=$('tip').hidden=true;G.save()}
   else if(n==='sunk'){over=0;photo=0;E('sunk');held=tgt=null;G.slow(.35,.8);G.ban('','배가 가라앉음','모두 구명정으로 옮겨 탔음',3200);$('sea').hidden=true}}s.ev.length=0}
+// 지구 화면의 그림은 위성이 찍은 것이라고 읽을거리 끝에 밝힌다
+$('bk').addEventListener('click',()=>{const p=document.querySelector('#sheet .cr');if(p&&!p.dataset.e){p.dataset.e=1;p.textContent='배와 항구는 3D 도구로 직접 만들었고, 지구의 땅과 구름과 태풍과 밤 불빛은 NASA 위성이 찍은 그림임(NASA GIBS, ESDIS). 화면은 three.js(MIT)로 그림. 소리는 이 쪽에서 바로 만들어 냄. 기록은 이 브라우저에만 남음.'}});
 // 처음부터 · 다시 하기는 새 판
 $('re2').addEventListener('click',()=>{G.db.run=null;G.save()},true);document.querySelector('.seg').addEventListener('click',()=>setTimeout(()=>$('go').textContent=saved()?'이어 하기':'배 띄우기'));
 V&&(V.onbolt=()=>G.A.ev('thunder'));
