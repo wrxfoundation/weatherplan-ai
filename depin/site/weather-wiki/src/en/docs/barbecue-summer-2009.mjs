@@ -59,6 +59,7 @@ The starting values are changed because the atmosphere responds to small differe
 * If the probability had been not 65% but 90%, and this much rain had still come, it would have been far more surprising. The magazine wrote that if the probability had been announced along with the outlook, people would have taken the failed summer more calmly[^1].
 * Summer rain has been a British worry for a long time. In the [[year-without-summer|year without a summer]], caused by volcanic ash, the harvest failed too.
 * The other failed forecast that the British remember along with this one is [[michael-fish-1987|the broadcast before the storm of 1987]]. On the weather boards of those days, the [[weather-magnets-1975|magnetic clouds]] sometimes fell to the floor.
+* Every country has its tales of missed forecasts. Korea has [[kma-sports-day|the weather agency’s rainy sports day]], and India has [[met-office-sued-2017|farmers who reported the weather service to the police]].
 `,
   tail: 'Change the starting value ever so slightly, and the weather two months later is completely different. The person who first noticed this had just stepped out for a cup of coffee. What happened at the computer?',
   src: [
@@ -67,5 +68,5 @@ The starting values are changed because the atmosphere responds to small differe
     'The Irish Times (2009): Summer turning out to be a big washout',
     'The Conversation (2014): Can predictions of barbecue summer ever be reliable?',
   ],
-  stamp: 'd4546b954c8a29bf',
+  stamp: '8b846211f418acea',
 };

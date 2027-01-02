@@ -58,6 +58,7 @@ In Britain, [[fitzroy|FitzRoy]] used the word "forecast" from 1861, but the Unit
 * Cincinnati once had a weather observatory named after him[^1].
 * He asked his observers to write temperatures in decimals, never in fractions[^1].
 * In a 1911 speech he said that "the perfect fruition of our labors must be left to future generations and future centuries"[^2].
+* In those same years, a captain in the Signal Corps, [[howgate-1881|Henry Howgate]], was embezzling government money.
 `,
   tail: 'Eight years before Abbe, someone else put tomorrow’s weather in a newspaper. In Parliament, they laughed.',
   src: [
@@ -66,5 +67,5 @@ In Britain, [[fitzroy|FitzRoy]] used the word "forecast" from 1861, but the Unit
     'US National Weather Service Heritage: Crossroads in Weather History, the Pioneers',
     'US National Weather Service: Timeline',
   ],
-  stamp: '25dce9a0f3300962',
+  stamp: '2ffff999f955285e',
 };

@@ -62,6 +62,7 @@ Without sun the ground keeps on cooling. The lowest temperature ever measured on
 * A drama set in a town where the sun does not rise is covered in [[night-country-polar|True Detective and the town where the sun does not rise]].
 * In Korea the same tilt makes [[four-seasons|the four seasons]]. Our longest night is [[dongji-patjuk|Dongji]], the winter solstice.
 * If Earth lay right over on its side, polar night would come to the whole world. We imagined that in [[earth-sideways|What if Earth lay on its side?]]
+* The time when the sky stays bright after sunset is called [[twilight|twilight]].
 `,
   tail: 'What is the green light that brightens a sky without sun?',
   src: [
@@ -72,5 +73,5 @@ Without sun the ground keeps on cooling. The lowest temperature ever measured on
     'NOAA: Solar Calculator Glossary',
     'timeanddate.com: Midnight Sun',
   ],
-  stamp: '57f0261343dbcdb7',
+  stamp: '04144c272ef6ab91',
 };

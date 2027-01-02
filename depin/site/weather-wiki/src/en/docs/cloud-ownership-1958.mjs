@@ -63,6 +63,7 @@ A court's judgment is not a finding of science. What the appeals judges decided 
 * The company's expert, too, admitted that a small cloud without the strength to make rain may break up when it is seeded[^1]. The dispute was over whether those clouds had been going to bring rain.
 * Eight years earlier, in the case of [[nyc-rainmaker-1950|the rain New York City hired]], the exact opposite was said: that there is no property right in clouds. The two courts disagreed, so later rulings set the two side by side and choose.
 * What happens when land that depends on a single cloud dries out is shown by [[black-sunday-1935|Black Sunday]]. Twenty-three years before this trial, people in the north of Texas had lived through a day when soil covered the sky.
+* Another case asked who owns rain once it has reached the ground: that of [[rainwater-jail-2012|the man jailed for collecting rainwater]].
 `,
   tail: 'The quarrel in Texas ended in court. But in Pennsylvania, in the middle of the night, somebody picked up a saw.',
   src: [
@@ -71,5 +72,5 @@ A court's judgment is not a finding of science. What the appeals judges decided 
     'Texas Real Estate Research Center, Texas A&M University (2002): article on who owns the wind',
     'Texas Department of Licensing and Regulation: History of weather modification',
   ],
-  stamp: '1cf7e09ef345cbdc',
+  stamp: '5ff597748a0020c7',
 };

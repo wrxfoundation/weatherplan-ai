@@ -65,6 +65,7 @@ Other studies mostly say the link is small as well. One that went through 38 mil
 * Anyone who cheers up in the rain may feel a kinship with [[singin-in-the-rain|an actor dancing in a downpour]].
 * For summer haters in Korea, the most painful year may have been [[summer-1994|1994]]. For those who hate the cold, there is [[yangpyeong-coldest-day|the −32.6°C morning in Yangpyeong]].
 * People who hate wind do not appear in this study, because nobody measured it. If the researchers had added the [[beaufort-scale|Beaufort scale]], which divides wind into thirteen steps, a fifth type might have turned up.
+* In the question [[california-happiness|"Would you be happy if you lived in California?"]] the weather also turned out to be a smaller answer than people think.
 `,
   tail: 'If some people hate summer, others must hate winter. What happened in Yangpyeong, east of Seoul, on the morning it fell to −32.6°C?',
   src: [
@@ -73,5 +74,5 @@ Other studies mostly say the link is small as well. One that went through 38 mil
     'University of Texas at Austin (2024): Does weather affect mood?',
     'British Psychological Society (2019): Under the weather',
   ],
-  stamp: 'efa95abad6caa2ac',
+  stamp: 'fa81ec5adf5de805',
 };

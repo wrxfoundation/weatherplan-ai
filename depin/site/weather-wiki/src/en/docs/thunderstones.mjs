@@ -54,6 +54,7 @@ That is how the weapons of a god that had fallen from the sky came down to earth
 * Small, round flints were also found in Viking graves in Iceland, where there is no flint. They are thought to have been brought from Norway on a dangerous sea voyage[^5].
 * There is a record from 1498 of a sound like thunder on Bugaksan, a mountain in Seoul, after which a stone was found toward the summit. This one may have been a **meteorite** that really came from the sky[^3].
 * Stories of all sorts of things falling from the sky are in [[fish-rain|raining fish]], and the quarrel of people who tried to stop lightning is in [[vissery-lightning-rod|the lightning rod trial]]. Another riddle that lightning leaves behind is [[ball-lightning|ball lightning]].
+* For the Yoruba, lightning is the work of [[shango-thunder|Shango]], the god of thunder.
 `,
   tail: 'The belief in stopping lightning with a stone axe fades, and iron rods go up on roofs. But this time the neighbors took the iron rod to court.',
   src: [
@@ -65,5 +66,5 @@ That is how the weapons of a god that had fallen from the sky came down to earth
     'French Committee for the History of Geology: From Kentmann to Jussieu, interpretations of ceraunia (in French)',
     'Antoine de Jussieu: On the origin and uses of thunderstones (1723 text, Spanish edition with notes)',
   ],
-  stamp: 'f5927c09dea8a6b8',
+  stamp: '02204a3bc68db0cd',
 };

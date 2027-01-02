@@ -58,6 +58,7 @@ Three years later Dayami's father said that neither family had been expecting it
 * A film was also going to be made of this story, it was said[^3]. We could not confirm whether it came out.
 * The story of a balloon that flew to a child with the same name is in [[laura-buxton-balloon-2001|Laura Buxton's balloon]].
 * Another story about the sky dropping something unexpected is [[fish-rain|raining fish]]. That was more of an uproar than a present.
+* The best remembered case of balloons landing where no one wanted them is [[balloonfest-1986|Cleveland’s Balloonfest]] in 1986.
 `,
   tail: 'On a roof in Croatia, a bird that could not fly waited every year for its mate.',
   src: [
@@ -66,5 +67,5 @@ Three years later Dayami's father said that neither family had been expecting it
     'KGUN 9 (2021): Arizona man finds balloon with letter to Santa',
   ],
   quotes: 'original',
-  stamp: '55ddfcc2775481f5',
+  stamp: '0bce495d7e581443',
 };

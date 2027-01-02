@@ -59,6 +59,7 @@ The blossoms of 2026 are in the ledger too. Between the person who wrote the fir
 * Korea has records by people who wrote down the seasons too. There are old notes on [[first-snow|the first snow]], and the rain records of the [[cheugugi|cheugugi]] ran on like a calendar.
 * There is also a lake where people waited for ice in winter instead of blossoms. The record of [[suwa-omiwatari|the ice ridge on Lake Suwa]] was kept up by people at a shrine.
 * The story of a year that lost a whole season is in [[year-without-summer|the year without a summer]].
+* Spring has its cherry blossom and autumn its ginkgo leaves. [[bangyeri-ginkgo|The ginkgo of Bangye-ri]] is known for the morning it drops them.
 `,
   tail: 'You do not need a grand title to keep a record going. One farmer read a thermometer twice a day for eighty-five years.',
   src: [
@@ -68,5 +69,5 @@ The blossoms of 2026 are in the ledger too. Between the person who wrote the fir
     'CBC (2021): Kyoto cherry blossoms',
   ],
   quotes: 'original',
-  stamp: '30afc161e4390a29',
+  stamp: '5f2cf8d01190d6a1',
 };

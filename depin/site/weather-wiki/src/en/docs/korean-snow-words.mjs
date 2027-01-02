@@ -74,6 +74,7 @@ There is also "nunseolle," snow driven by a cold wind, and "sallun," a thin laye
 * Who decides when Seoul has its first snow is in [[first-snow|First snow in Korean dramas]]. The poet who drew a map on a snowy village is in [[yun-dongju-snow-map|Yun Dong-ju's snowing map]].
 * In one country, a survey found more than 400 words for snow. See [[scots-snow-421|421 words for snow]].
 * What snow does for farming is in the proverb [[snow-barley-blanket|"Snow is the barley's blanket"]], and the root of the English word for a snowstorm is in [[blizzard-word|Blizzard]].
+* Some people divide the seasons finely in words as well. The Sami year has [[sami-eight-seasons|eight seasons]].
 `,
   tail: 'How does each snowflake get its shape? There was a farmer who attached a camera to a microscope and took more than 5,000 pictures of them.',
   src: [
@@ -82,5 +83,5 @@ There is also "nunseolle," snow driven by a cold wind, and "sallun," a thin laye
     'Kyongbuk Maeil (November 2021): On a snowy day, we (in Korean)',
     'KorMedi: Gangchuwi and thief snow (in Korean)',
   ],
-  stamp: '318561d103c37f61',
+  stamp: 'ba1b6e867842d96c',
 };

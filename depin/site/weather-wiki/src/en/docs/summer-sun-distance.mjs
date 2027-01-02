@@ -51,6 +51,7 @@ Something similar explains why the coldest time in Korea is not the winter solst
 * In 1987 an American science education film asked people who had just graduated from Harvard what causes the seasons. Of twenty-three, two gave the right answer[^4]. There is no shame in getting it wrong.
 * The custom of the longest night is in [[dongji-patjuk|red bean porridge at the winter solstice]], and the giant dust storms made by the seasons of Mars are in [[martian-storm|the storm in "The Martian"]].
 * Places that have been counted as the hottest on earth are [[death-valley-1913|Death Valley]] and [[el-azizia-1922|El Azizia]].
+* Why there is more than one date on which a season begins is told in [[four-seasons|the four seasons]].
 `,
   tail: 'In Korea the cold has two names, the small cold and the great cold. But they say the great cold went to visit the small cold and froze to death.',
   src: [
@@ -59,5 +60,5 @@ Something similar explains why the coldest time in Korea is not the winter solst
     'Scientific American (2023): Earth’s Aphelion Isn’t the Reason for the Seasons',
     'Weather Underground (2019): It’s January: Time for Earth’s Closest Approach to the Sun',
   ],
-  stamp: '72c6c755e6a22db0',
+  stamp: '9bfb701a5819edb4',
 };

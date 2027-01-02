@@ -61,6 +61,7 @@ Powdered kanten, made by machine in factories, does not depend on the weather an
 * The seaweed it is made from depends on the weather too. A woman who dives for it in Shizuoka says it has declined noticeably since a warm current moved in[^1].
 * Korea, too, has foods made by winter cold. For a Japanese novel set among snow and cold, see [[snow-country|Snow Country]].
 * The food eaten in Korea on the longest winter night is described in [[dongji-patjuk|red bean porridge at the winter solstice]].
+* Another Japanese food that is frozen and then dried is [[koya-tofu-frozen|koya tofu]].
 `,
   tail: 'On the longest night of the year, Koreans cooked a red porridge. They ate it, but they also splashed it on the door. What were they trying to keep out?',
   src: [
@@ -68,5 +69,5 @@ Powdered kanten, made by machine in factories, does not depend on the weather an
     'Official tourism site of Nagano Prefecture: The appeal of natural kanten, a tradition of 200 years (in Japanese)',
     'Ministry of Agriculture, Forestry and Fisheries, Japan: Seaweed products, illustrated guide to traditional foods (in Japanese)',
   ],
-  stamp: 'f96ff5d7205eee21',
+  stamp: '2fb9f1593335bb1e',
 };

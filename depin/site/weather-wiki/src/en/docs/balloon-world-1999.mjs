@@ -52,6 +52,7 @@ The direction and speed of the wind change with height. In the sky at around 10 
 * The two flew with a book that had belonged to the novelist Jules Verne. They had wrapped it in plastic in case it fell into the sea[^3].
 * Another balloon that was in the air at the same time was caught in a low off Japan and came down in the sea[^2].
 * The river in the sky is in [[jet-stream|the jet stream]], and the name of the cirrus cloud in [[ten-clouds|the ten types of cloud]]. More than two hundred years ago there were also [[blanchard-1785|two men who threw away their trousers]] as they crossed a sea on the wind.
+* For hot-air balloons rising together at dawn, the famous place is [[cappadocia-balloon|Cappadocia]].
 `,
   tail: 'The balloon changed from wind to wind and came back, but an airship tied to the ground was carried off by a single gust on a summer afternoon. And that is where the story began.',
   src: [
@@ -60,5 +61,5 @@ The direction and speed of the wind change with height. In the sky at around 10 
     'Country Life: Around the world in 20 days in a hot air balloon',
     'Smithsonian Magazine: First Around the World',
   ],
-  stamp: '78d64d54a20581b7',
+  stamp: '3ebc1b82fdee13d2',
 };

@@ -59,6 +59,7 @@ The wind was filled in with pictures. The people who finished the images made th
 * The National Institute of Standards and Technology (NIST) met 157 people who had been there, matched radio traffic, emergency calls and video, and retraced the first 24 hours[^3]. It is a record meant to protect the next town.
 * There is one teacher in the film, but two teachers were on the bus[^1].
 * A day when drought and wind met and covered the sky is in [[black-sunday-1935|Black Sunday]]. How hot parched land can get is in [[death-valley-1913|56.7°C in Death Valley]], and a film in which wind brings the sand is in [[mad-max-sandstorm|the sandstorm in "Mad Max"]].
+* A California wildfire also burned the set during the last episode of [[mash-finale-fire|"M*A*S*H."]]
 `,
   tail: 'Why does wind that has crossed a mountain turn hot and dry?',
   src: [
@@ -69,5 +70,5 @@ The wind was filled in with pictures. The people who finished the images made th
     'RedShark: "The Lost Bus", filmed with real fire',
     'Interview with the visual effects supervisor of "The Lost Bus"',
   ],
-  stamp: '4a20e4d97ed0bb27',
+  stamp: '20afdda09899fa49',
 };

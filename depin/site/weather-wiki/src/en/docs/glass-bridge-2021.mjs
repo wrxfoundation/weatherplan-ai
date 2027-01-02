@@ -63,6 +63,7 @@ Hebei's standards read as if they had seen this accident in advance. Along with 
 * A bridge like this looks best over a wide open valley. But an open place is also a road for the wind. That is why the wind is so strong in mountain valleys and on passes.
 * The table that divides the strength of the wind by what the eye can see is [[beaufort-scale|the Beaufort wind scale]]. The wind that crosses a mountain and plunges down is in [[foehn|the foehn]], and the man who worked back to the strength of the wind from the marks it left on the ground is in [[fujita|Fujita]].
 * The place of the accident is in the old land of Gando, across the Tumen River. The story of a poet who was born there is in [[yun-dongju-snow-map|The Snowing Map]].
+* There is a famous psychology experiment about the pounding heart on a scary bridge: [[suspension-bridge-1974|the suspension bridge study]].
 `,
   tail: 'If someone says 150 kilometers per hour, it is hard to feel how strong that is. More than 200 years ago a naval officer turned the wind into words that the eye can see.',
   src: [
@@ -70,5 +71,5 @@ Hebei's standards read as if they had seen this accident in advance. Along with 
     'The Star: Tourist stranded on glass bridge (May 8, 2021)',
     'Global News: Wind shatters glass bridge in China (May 10, 2021)',
   ],
-  stamp: 'af1d654b48c018e3',
+  stamp: '9aa763e910b92b54',
 };

@@ -57,6 +57,7 @@ And still people avoided the revolving door. In that building only about one per
 * People who measured the strength of wind used what it does to doors, umbrellas and trees as their scale. On the [[beaufort-scale|Beaufort scale]], when it becomes hard to walk against the wind, it is a 7.
 * The way warm air is light and rises is also what makes puffy clouds in the sky. The kinds of cloud are in [[ten-clouds|the ten kinds of cloud]].
 * The force that holds a door shut when the pressure differs inside and out is the same one a [[barometer|barometer]] measures. Air has weight too.
+* Inventions against the weather kept coming. Cars got [[windshield-wiper-1903|the windshield wiper]], and whole rows of shops moved [[indoor-mall-1956|under one roof]].
 `,
   tail: 'The revolving door was born to keep out the wind. But there was also a naval officer who studied the shape of sails to give the wind a number. How was force 7 decided?',
   src: [
@@ -66,5 +67,5 @@ And still people avoided the revolving door. In that building only about one per
     'Snopes: Was the Revolving Door Invented by a Man Who Disliked Holding Open Doors for Women?',
     'Slate (2013): Why Don’t People Use Revolving Doors?',
   ],
-  stamp: 'c6d32b7e3412bacd',
+  stamp: 'ace568ae4616437f',
 };

@@ -66,6 +66,7 @@ Older trials were nearly all on the first line. [[lincoln-almanac-1858|Lincoln's
 * In a 2021 referendum Swiss voters had rejected a law to cut greenhouse gases further[^1].
 * Less than five months later the Constitutional Court of Korea made a similar decision, in [[korea-climate-case-2024|the children's climate case]].
 * Switzerland, with all its high mountains, measures warming by its melting glaciers. For a case of glacier ice being stolen and sold, see [[glacier-theft-2012|the glacier thieves]].
+* Among those who have taken natural disasters to court is [[sue-god-2007|a state senator who sued God]].
 `,
   tail: 'On the other side of the world, some people were stealing the very thing these grandmothers wanted to protect, to put it in cocktails.',
   src: [
@@ -73,5 +74,5 @@ Older trials were nearly all on the first line. [[lincoln-almanac-1858|Lincoln's
     'International IDEA: Climate Rulings Implementation Tracker, KlimaSeniorinnen v Switzerland',
     'Cambridge University Press: case note on KlimaSeniorinnen',
   ],
-  stamp: 'bf1beacf16a5905e',
+  stamp: '88839a2e61e417ee',
 };

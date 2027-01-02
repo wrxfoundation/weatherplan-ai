@@ -77,9 +77,10 @@ The US National Oceanic and Atmospheric Administration puts a storm like that of
 * A red sky is not always an aurora. In 1883 matter thrown out by [[krakatoa-1883|a volcano]] turned sunsets red all over the world.
 * [[megaflash|Lightning]] is also a light in the sky, but it happens in clouds, within ten-odd kilometers of the ground. The aurora forms ten times higher.
 * How carefully the kingdoms of Goryeo and Joseon kept records of the sky can also be seen in the article on the [[cheugugi|cheugugi, the Korean rain gauge]].
+* Some scholars have tried to read [[ezekiel-storm-cloud|the storm cloud Ezekiel saw]] in the Bible as an aurora.
 `,
   tail: 'In the Antarctic winter the sun does not rise for months, which makes it a good place to watch the aurora. But how cold does that long night get?',
   src: ['NASA: Auroras', 'NOAA NESDIS: What Was the Carrington Event?', 'Edaily (May 13, 2024): Aurora observed in Korea too (in Korean)', 'Korea Astronomy and Space Science Institute: Ancient astronomical records, 1101 (in Korean)', 'Rutherford Appleton Laboratory (Yau et al., 1995): Catalogue of East Asian aurora records, 193 BC to AD 1770', 'Publications of the Korean Astronomical Society (Yang, Park and Park, 1998): Solar activity cycle in the sunspot and aurora records of the Goryeo dynasty (in Korean)', 'HISTORY: A Perfect Solar Superstorm, The 1859 Carrington Event', 'YTN (May 13, 2024): Aurora in Korea? (in Korean)'],
   quotes: 'translated',
-  stamp: '69688d75f37eb54f',
+  stamp: 'a907c6eb585b277b',
 };

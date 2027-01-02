@@ -59,6 +59,7 @@ These are yearly averages at three places in Israel from 1945 to 1952[^2]. The e
 * There is a story of measuring water with a vessel and a scale in Joseon Korea too. It is the [[cheugugi|cheugugi]], which measured rain.
 * There is a desert where people catch fog from the sea in nets and drink it. It is the [[atacama|Atacama]] in Chile.
 * When ice crystals instead of water grow on things that cooled overnight, that is frost. The person who spent a lifetime looking at the shapes of crystals is [[wilson-bentley|Wilson Bentley]].
+* In the Bible, [[manna-dew|manna]] also came with the dew.
 `,
   tail: 'Gideon wrung out a fleece and caught the water in a bowl. A crown prince of Joseon Korea answered the same question with an iron vessel. How much water has come from the sky?',
   src: [
@@ -67,5 +68,5 @@ These are yearly averages at three places in Israel from 1945 to 1952[^2]. The e
     'Atmosphere: The Effect of Neighboring Objects on Non-Rainfall Water',
     'Water (2020): Modified Hiltner Dew Balance to Re-Estimate Dewfall in the Negev Desert',
   ],
-  stamp: '0197574a9ed364b1',
+  stamp: 'c056ca4f27d635b9',
 };

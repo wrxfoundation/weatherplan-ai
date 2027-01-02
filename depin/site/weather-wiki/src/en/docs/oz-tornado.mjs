@@ -73,6 +73,7 @@ F5, the top of [[fujita|the Fujita scale]], is the level at which sturdy wooden 
 * The steel structure that held the tornado was used again later to fly the winged monkeys[^3].
 * The movie was first shown on August 12, 1939, in Oconomowoc, a small city in Wisconsin. It was one of three places chosen to test the audience's reaction, and the Hollywood premiere was on the 15th[^12].
 * The instrument in the 1996 movie Twister is called Dorothy. It was modeled on TOTO, and both are now at the National Weather Center in Norman, Oklahoma[^8].
+* The real Kansas has [[codell-tornado|Codell]], where tornadoes came on the same day three years running. The person who was [[matt-suter-2006|carried off by a tornado and lived]] was in neighboring Missouri.
 `,
   tail: 'A tornado can’t carry a heavy house far, but it takes light things a very long way. So were the fish said to have poured from the sky brought by the wind, too?',
   src: [
@@ -89,5 +90,5 @@ F5, the top of [[fujita|the Fujita scale]], is the level at which sturdy wooden 
     'Salina Post, from the National Weather Service: Tornadoes strike Delphos, Irving in 1879',
     'Wisconsin Public Radio: ‘The Wizard of Oz’ Debuted This Week in 1939, Not in Hollywood, but Oconomowoc',
   ],
-  stamp: 'eb14e8c5a845e4c6',
+  stamp: '878c8ce289693076',
 };

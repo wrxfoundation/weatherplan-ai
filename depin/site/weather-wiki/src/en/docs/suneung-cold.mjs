@@ -74,6 +74,7 @@ That doesn't mean you should go in thin clothes. Exam rooms can be hot or cold, 
 * A remembered date and the real date often differ for the first snow too. What counts as [[first-snow|the first snow]] is also a matter of how you define it.
 * The record for a real cold wave is [[yangpyeong-coldest-day|−32.6°C (−26.7°F) in Yangpyeong]] in 1981. That is more than 27°C (49°F) colder than the coldest exam day.
 * The shortest day of the year comes about a month after the exam. It is [[dongji-patjuk|Dongji, the winter solstice]].
+* Heat may move exam scores more than cold does. One study counted [[hot-classroom-exam|exams taken in hot classrooms]].
 `,
   tail: 'The coldest exam day was −5.3°C. But there was a dawn when the thermometer in South Korea went down to −32.6°C.',
   src: [
@@ -81,5 +82,5 @@ That doesn't mean you should go in thin clothes. Exam rooms can be hot or cold, 
     'Korea Meteorological Administration press release: Clear exam day with no cold snap and a large daily temperature range (2025, in Korean)',
     'Kyunghyang Shinmun: Cold snap with below-freezing temperatures on the morning of the exam (2026, in Korean)',
   ],
-  stamp: 'dc998a52c1166402',
+  stamp: '726f9d64a4ec1c63',
 };

@@ -60,6 +60,7 @@ The story of [[el-azizia-1922|the 58°C that was once the world's highest temper
 * The researcher who wrote the Glasgow paper thinks the box resembles a tidy English suburban garden[^4]. Even an instrument for measuring nature picks up the taste of its time.
 * South Korea's automatic stations now use a stack of plates called a radiation shield instead of a box. Air is drawn through it, which reduces the weakness on sunny days with no wind[^5]. To measure the opposite, the heat that a person standing in the sun receives, you need [[wbgt-globe|a black globe thermometer]] with no shelter at all.
 * Thomas's father, Robert, was a lighthouse engineer too. The Bell Rock lighthouse, built on a rock off the Scottish coast, is his work[^2]. For how the wind at sea was turned into numbers, see [[beaufort-scale|the Beaufort scale]]. For an attempt to warn of storms in advance, see [[fitzroy|Robert FitzRoy]].
+* While the box took the temperature, [[sunshine-recorder|the sunshine recorder]] measured how long the Sun shone.
 `,
   tail: 'The thermometer in the box could now be trusted. So which was the hottest day ever in South Korea?',
   src: [
@@ -69,5 +70,5 @@ The story of [[el-azizia-1922|the 58°C that was once the world's highest temper
     'University of Glasgow: Nineteenth-century thermometer screens and the geographies of uniformity (2019)',
     'Korea Meteorological Administration: Surface Weather Observation Guidelines (March 2026, PDF, in Korean)',
   ],
-  stamp: 'e0a6dd8af96552e5',
+  stamp: '996347cedad5c4a4',
 };

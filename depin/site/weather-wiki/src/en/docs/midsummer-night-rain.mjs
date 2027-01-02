@@ -51,6 +51,7 @@ Titania speaks of fog as if it were the seed of disease. In those days people be
 * Titania's long speech is often cut when a performance has to be made shorter, because the story can do without it. Yet to that year's audience it may have been the speech closest to home.
 * In the winters of the same Little Ice Age the Thames froze and [[thames-frost-fair|frost fairs]] were held.
 * As opposed to the story in which the weather broke down when the dance stopped, there is a film in which someone danced because it rained. It is [[singin-in-the-rain|"Singin' in the Rain"]].
+* Another strange event that followed years of bad weather and poor harvests was [[dancing-plague-1518|the dancing plague]] of 1518.
 `,
   tail: 'Shakespeare also opened a play with a storm. That storm may have been one that really blew in the Atlantic.',
   src: [
@@ -59,5 +60,5 @@ Titania speaks of fog as if it were the seed of disease. In those days people be
     'Internet Shakespeare Editions (University of Victoria): Unseasonable weather and famine',
     'University of Cambridge, Faculty of English: Titania, it’s rained and rained and flooded',
   ],
-  stamp: '8a4181229949fc7a',
+  stamp: 'e29b60a7ea469e59',
 };

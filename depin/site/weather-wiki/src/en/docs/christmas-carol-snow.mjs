@@ -67,6 +67,7 @@ Reading is about 65 km (40 miles) west of central London. The university's obser
 * Irving Berlin, who wrote the song "White Christmas", was born in Tyumen in what is now Russia. Its average daily temperature in December is −12.9°C (8.8°F)[^4].
 * A bridge also had a part in the Thames no longer freezing. Old London Bridge, whose closely set piers had slowed the current, was replaced by a new bridge in 1831[^2].
 * The thick fog at the opening of the story would later become a disaster in [[great-smog-1952|the London of 1952]]. The cloud names Howard gave can be seen in [[ten-clouds|the ten types of clouds]]. The snow that Koreans wait for is less that of Christmas than [[first-snow|the first snow]].
+* In the Southern Hemisphere, Christmas falls in midsummer. [[australia-christmas-prawns|The Australian table]] has moved from pudding to prawns.
 `,
   tail: 'What was going on on the ice of the Thames a few days before Dickens turned two?',
   src: [
@@ -75,5 +76,5 @@ Reading is about 65 km (40 miles) west of central London. The university's obser
     'Project Gutenberg: Charles Dickens, "A Christmas Carol", original text',
     'McGill University: The Little Ice Age made Christmas white forever',
   ],
-  stamp: '164646e70b44faa9',
+  stamp: 'a922095034523f25',
 };

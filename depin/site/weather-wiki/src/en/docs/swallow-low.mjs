@@ -58,6 +58,7 @@ What matters is to write down every day it was wrong as well. People easily reme
 * Another saying that reads rain from the behavior of an animal is that [[cow-lying-rain|cows lie down when it is going to rain]]. Its marks are much worse.
 * Summer rain that pours down suddenly and clears is in [[sonagi|"Sonagi"]], and the instrument that made pressure visible is in [[barometer|the barometer]].
 * There is even a day for asking an animal about spring. It is [[groundhog-day|Groundhog Day]] in the United States.
+* In 1974, swallows stranded by early cold crossed the Alps [[swallow-airlift-1974|by airplane]].
 `,
   tail: 'The swallow turned out to be about half trustworthy. What about the cows in the field? We check the cow’s forecast, which six British people in ten are said to believe.',
   src: [
@@ -66,5 +67,5 @@ What matters is to write down every day it was wrong as well. People easily reme
     'Farmers’ Almanac: When swallows fly low, rain is on the way',
     'US National Park Service: Weather lore, teaching materials',
   ],
-  stamp: 'bf54f5f068d4d8ae',
+  stamp: 'a3b45f031f9fe95a',
 };

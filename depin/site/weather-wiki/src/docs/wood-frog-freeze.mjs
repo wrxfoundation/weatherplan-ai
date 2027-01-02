@@ -66,6 +66,7 @@ export default {
 * 당뇨병을 앓는 사람은 피 속의 당이 평소의 두 배에서 열 배만 되어도 몸이 상한다. 개구리가 어떻게 그보다 훨씬 진한 당을 견디는지도 연구거리다[^1].
 * 이 개구리는 북극권 북쪽에서도 산다. 추위를 피해 떠나지도, [[emperor-penguin-huddle|펭귄처럼]] 모이지도 않고 그냥 얼어 버리는 쪽을 골랐다.
 * 우리나라에서 가장 추웠던 날의 이야기는 [[yangpyeong-coldest-day|양평의 영하 32.6도]]에 있다.
+* 지리산의 개구리와 도롱뇽은 [[early-salamander-eggs|너무 이른 알]]을 낳기도 한다. 캐나다의 숲은 나무좀을 죽일 [[pine-beetle-cold|혹독한 추위]]를 기다린다.
 `,
   tail: ['우리나라는 가장 추웠던 날 몇 도까지 내려갔을까?', 'yangpyeong-coldest-day'],
   src: [['미국 국립공원청, 송장개구리의 겨울', 'https://www.nps.gov/gaar/learn/nature/wood-frog-page-2.htm'], ['알래스카대 페어뱅크스, 포도당을 쌓아 추위를 나는 개구리 (2014)', 'https://uaf.edu/news/archives/news-archives-2010-2021/alaska-frogs.php'], ['오듀본 협회, 얼어서 알래스카의 겨울을 나는 개구리', 'https://audubon.org/news/frogs-freeze-survive-alaskan-winter']],

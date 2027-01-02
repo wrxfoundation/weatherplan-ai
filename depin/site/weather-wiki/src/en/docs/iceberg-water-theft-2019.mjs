@@ -65,6 +65,7 @@ The last line divides the police estimate of 9,000 to 12,000 dollars by 30,000 l
 * Seven years earlier, in Chile, [[glacier-theft-2012|a truck with 5 tons of glacier on board]] was caught. They got the goods back there. Here, neither the goods nor the people were found.
 * For the fog and false sights of seas where icebergs drift, see [[fata-morgana|Fata Morgana]], a mirage that makes ice on the horizon rise up like a castle.
 * Once late spring is over, the icebergs in these waters meet warmer water and melt. They vanish even if nobody steals them. For a river locked in cold, see [[thames-frost-fair|the frost fairs on the Thames]].
+* Some icebergs are given names and drift for years, like [[iceberg-a23a|A23a]] in the Antarctic.
 `,
   tail: 'The iceberg turned to water and disappeared. But there is also a place where not ice but stones have left tracks, as if they had crossed the desert by themselves.',
   src: [
@@ -72,5 +73,5 @@ The last line divides the police estimate of 9,000 to 12,000 dollars by 30,000 l
     'CBC (February 14, 2019): Iceberg Vodka CEO baffled by bizarre heist of ancient water',
     'The Canadian Press / paNOW (February 14, 2019): Vodka company CEO scratching his head over Newfoundland iceberg water heist',
   ],
-  stamp: '51eee188b03d9a2b',
+  stamp: '087d878e233f2cde',
 };

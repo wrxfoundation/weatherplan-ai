@@ -60,6 +60,7 @@ Waves rose to 13 m (43 feet), and around Seattle trees fell and the power went o
 * The failure of 1979 wasn't for nothing. From May of that year a research workshop on extratropical cyclones was held every year, and forecast models improved greatly. When heavy snow came again in 2003 on the holiday of the same name, people could prepare in advance[^3].
 * Sanders died in 2006. It was after that that the word the scientist had chosen came to be in the news all over the world[^2].
 * It was the [[barometer|barometer]] that first taught people to recognize a storm by how fast the pressure falls. [[fitzroy|FitzRoy]] wanted to hang that lesson up in every harbor.
+* Another storm that grows suddenly over winter seas is the smaller [[polar-low|polar low]].
 `,
   tail: 'When the needle of the barometer drops sharply, a storm is coming. There was a captain who gave a lifetime to letting sailors know this simple fact.',
   src: [
@@ -69,5 +70,5 @@ Waves rose to 13 m (43 feet), and around Seattle trees fell and the power went o
     'NASA Earth Observatory: Extratropical cyclones drench the West Coast',
     'US National Oceanic and Atmospheric Administration: October 2021 climate report',
   ],
-  stamp: 'b96c2506016e07c1',
+  stamp: '84f69733e34c0936',
 };

@@ -65,6 +65,7 @@ export default {
 * 해가 가려지는 일을 미리 안다는 것은 힘이었다. 신라 왕실의 이야기는 [[seondeok-eclipse|선덕여왕과 일식]]에, 계산이 1각 어긋나 벌을 받은 사람은 [[eclipse-1422|세종 때의 일식]]에 있다.
 * 병자호란의 겨울에는 해가 둘로 늘었다는 기록이 남았다. [[two-suns-1637|남한산성의 두 해]]다.
 * 『삼국유사』에는 바람과 비를 다스리는 피리도 나온다. [[manpasikjeok|만파식적]]이다.
+* 『삼국사기』에 적힌 우박과 눈과 가뭄은 [[samguk-sagi-weather|삼국사기의 하늘]]에 모여 있다.
 `,
   tail: ['바다 건너 일본에도 해가 숨은 이야기가 있습니다. 해의 신이 바위굴에 들어가 문을 닫아 버렸지요. 그쪽에서는 무엇으로 해를 불러냈을까요?', 'amaterasu-cave'],
   src: [['한국민족문화대백과사전: 연오랑 세오녀 설화', 'https://encykorea.aks.ac.kr/Article/E0036876'], ['일본 국립천문대보 14권: 247년 3월 24일의 일식에 대하여(소마 외, 2012)', 'https://www.nao.ac.jp/contents/about/reports/report-naoj/14-34-1.pdf'], ['경북매일: 삼국유사 첫 설화 연오랑 세오녀', 'https://www.kbmaeil.com/article/201210290049373'], ['백산학보 132호(2025): 연오랑세오녀 설화의 개기일식 경험신화론', 'https://scholar.kyobobook.co.kr/article/detail/4010071554696'], ['Journal of Astronomy and Space Sciences 41권(2024): 고구려 천문 기록', 'https://koreascience.kr/article/JAKO202423257609669.pdf']],

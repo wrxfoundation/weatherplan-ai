@@ -74,9 +74,10 @@ Kepler found a clue in the fact that stacking cannonballs produces hexagons, but
 * Looking at the same snow, the Korean poet [[yun-dongju-snow-map|Yun Dong-ju]] read not a temperature but the footprints of someone who was gone.
 * The [[ten-clouds|cirrus and cirrostratus]] of the upper layer are made of ice crystals. The halo around the sun appears when these crystals bend the light.
 * It does not snow most on the coldest days. The colder the air, the less water vapor it can hold, so places such as [[vostok-1983|Vostok in Antarctica]] are as dry as a desert.
+* [[snowflake-1887|The snowflake of 1887]], said to be as big as a cowboy hat, was long listed as a record and has since been looked at again.
 `,
   tail: 'Fifty years before Nakaya there was a farmer who held his breath in a shed and took photographs of snowflakes. What did the people of his village make of him?',
   src: ['SnowCrystals.com: The science of snowflakes', 'SnowCrystals.com: How temperature and shape are related', 'SnowCrystals.com: The history of snow research', 'Hokkaido University: Low temperature science, the past, present and future'],
   quotes: 'original',
-  stamp: '55ff2aa58118ed7a',
+  stamp: '80782b0be13bbb10',
 };

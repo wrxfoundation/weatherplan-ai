@@ -66,6 +66,7 @@ Since 1983, 26 cases of thunderstorm asthma have become known worldwide, and of 
 * Over the two days 9,909 people came to emergency departments. That was 3,270 more than usual[^3]. [*It differs from the 3,365 given by the state health department because the hours and the range of illnesses counted are different.]
 * In the whole world, only one person had been confirmed to have died of thunderstorm asthma before then, in Britain in 2002[^3].
 * It isn't rare for a passing storm to change the air. Bad air that pooled over a city and fell on its people is in [[great-smog-1952|the London smog]], and a day when dirt came down is in [[black-sunday-1935|Black Sunday]]. The oddest of all the things that thunderstorms drop is probably [[fish-rain|fish]].
+* How people used their own bodies to show that pollen causes illness is told in [[bostock-hay-fever|hay fever and the kite]].
 `,
   tail: 'The wind in Melbourne came carrying pollen that nobody could see. In London in 1952 the air didn’t move at all. What happened in those five days?',
   src: [
@@ -74,5 +75,5 @@ Since 1983, 26 cases of thunderstorm asthma have become known worldwide, and of 
     'Inspector-General for Emergency Management, Victoria (2017): Review of response to the thunderstorm asthma event, Final Report',
     'Australian Institute for Disaster Resilience: Thunderstorm Asthma, Victoria 2016',
   ],
-  stamp: 'd9fb5d3226d6ac06',
+  stamp: '0cc8a2e9ee2a7d90',
 };

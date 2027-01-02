@@ -61,6 +61,7 @@ Scholars who explain the plagues as a natural chain also admit a weak spot. Betw
 * The story goes on to say that the wheat that was left was eaten by the next plague, the locusts[^9].
 * Ice is not the only thing that falls from the sky. There is a town where [[fish-rain|fish]] fell.
 * The whole world watched a volcano change the skies of distant countries after [[krakatoa-1883|Krakatoa]].
+* Hail also appears in [[joshua-long-day|Joshua’s long day]], where it is said to have killed more people than the sword.
 `,
   tail: 'When volcanic ash veils the sunlight, even the sunsets of faraway countries change color. In 1883 there were cities where fire engines turned out because people thought something was burning. What sort of sky was it?',
   src: [
@@ -74,5 +75,5 @@ Scholars who explain the plagues as a natural chain also admit a weak spot. Betw
     'University of Chicago: World’s oldest weather report could revise Bronze Age chronology',
     'Mechon-Mamre: Exodus 10 (JPS 1917)',
   ],
-  stamp: '8b51e9ae95f46ee7',
+  stamp: 'a989aa9cc538adda',
 };

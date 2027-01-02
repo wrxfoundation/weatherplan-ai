@@ -63,6 +63,7 @@ Ice does not fill the whole body. About 60 percent of the water in it freezes, a
 * In people with diabetes, the body is harmed when blood sugar is only two to ten times the usual level. How the frog withstands sugar far thicker than that is also a subject of research[^1].
 * This frog even lives north of the Arctic Circle. It does not leave to escape the cold, and it does not huddle [[emperor-penguin-huddle|like the penguins]]. It simply chose to freeze.
 * The story of the coldest day in South Korea is in [[yangpyeong-coldest-day|Yangpyeong's −32.6°C (−26.7°F)]].
+* On Jirisan in Korea, frogs and salamanders sometimes lay [[early-salamander-eggs|their eggs too early]]. Forests in Canada wait for [[pine-beetle-cold|a cold hard enough]] to kill the bark beetles.
 `,
   tail: 'On the coldest day South Korea has recorded, how low did the temperature go?',
   src: [
@@ -71,5 +72,5 @@ Ice does not fill the whole body. About 60 percent of the water in it freezes, a
     'National Audubon Society: Frogs Freeze to Survive the Alaskan Winter',
   ],
   quotes: 'original',
-  stamp: 'a1215e6b59b5bcd8',
+  stamp: 'eba452bada170ed2',
 };

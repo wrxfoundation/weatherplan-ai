@@ -62,6 +62,7 @@ Water vapor is the most plentiful greenhouse gas on Earth. It is responsible for
 * The dew point cannot be higher than the air temperature. The moment when the two become equal is exactly 100% humidity.
 * Trees and grass add moisture to the air too. They send out water through small holes on the underside of their leaves, and this is called transpiration[^3]. [*It is one of the reasons why the air feels moist when you go into a forest.]
 * Air that has laid down its moisture as rain while crossing a mountain becomes a hot, dry wind on the other side. It is called [[foehn|the foehn]].
+* When moisture in the air settles on grass overnight as drops, it is dew. When it settles as ice, it is frost. [[dew-and-frost|Dew and frost]] do not fall. They form where they are found.
 `,
   tail: 'At the moment when the air lays down its moisture, what forms in the sky?',
   src: [
@@ -71,5 +72,5 @@ Water vapor is the most plentiful greenhouse gas on Earth. It is responsible for
     'U.S. Environmental Protection Agency: A Brief Guide to Mold, Moisture and Your Home',
     'NASA: Steamy Relationships: How Atmospheric Water Vapor Amplifies Earth’s Greenhouse Effect',
   ],
-  stamp: 'f695cfcfcc9abc91',
+  stamp: '2488daa9eb3a947b',
 };

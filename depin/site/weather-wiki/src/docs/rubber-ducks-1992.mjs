@@ -74,6 +74,7 @@ export default {
 * 바다에 빠진 신기한 것들의 소식은 [[bermuda-triangle|버뮤다 삼각지대]]에도 많다. 그쪽은 대부분 부풀려진 이야기다.
 * 물길을 따라 몇 해씩 바다를 떠도는 것은 새끼 바다거북도 마찬가지다. 그 시작은 [[sea-turtle-sand|모래의 온도]]에서 정해진다.
 * 태평양 물의 온도가 바뀌면 물길도, 온 세계의 날씨도 흔들린다. [[el-nino|엘니뇨]] 이야기다.
+* 커다란 오리 한 마리는 [[rubber-duck-taiwan-2013|대만]]에서 날씨에 시달렸다. 폭풍이 해변에 밀어 놓은 짐으로는 [[napoli-2007|나폴리호의 오토바이]]도 있다.
 `,
   tail: ['1997년, 같은 태평양에서 정체 모를 큰 소리가 잡혔다', 'bloop-1997'],
   src: [['사이언티픽 아메리칸, 플라스틱 오리는 어떻게 거기까지 갔나', 'https://blogs.scientificamerican.com/guest-blog/how-does-a-floating-plastic-duckie-end-up-where-it-does/'], ['영국 바다낚시 자료, 떠도는 장난감 사건', 'https://britishseafishing.co.uk/the-friendly-floatees/'], ['크리스천 사이언스 모니터, 떠도는 고무 오리 (2003)', 'https://www.csmonitor.com/2003/0731/p01s04-woeu.html'], ['더 레지스터, 콘월로 다가오는 유령 오리 함대 (2007)', 'https://www.theregister.com/2007/06/28/doomed_ducks_sail_oceans_for_all_eternity/'], ['퓌튀라, 폭풍이 태평양에 쏟은 장난감 28,800개', 'https://www.futura-sciences.com/en/in-january-1992-a-storm-dumped-28-800-bath-toys-into-the-pacific-by-the-end-of-the-year-they-were-washing-up-in-alaska-and-that-was-only-the-beginning-c1_902365/']],

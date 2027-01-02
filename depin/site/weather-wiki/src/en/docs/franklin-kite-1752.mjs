@@ -69,6 +69,7 @@ Lightning rods did not spread quickly. Years after he announced the idea, while 
 * A popular demonstration used a tiny model house with gunpowder inside. Electricity was sent through it to show that without a lightning rod it blew up[^2].
 * To those who said that keeping off lightning went against God's will, Franklin answered that we also put roofs on our houses to keep off the rain[^4].
 * Under storm clouds, pointed tips sometimes glow by themselves. That is [[st-elmos-fire|St. Elmo's fire]]. For a lake where the lightning hardly ever stops see [[catatumbo|Catatumbo]], and for floating balls of light see [[ball-lightning|ball lightning]]. [*Do not try the kite experiment. Richmann was a physicist who had come prepared.]
+* As lightning rods spread, so did the tricks of [[lightning-rod-men|the lightning rod men]].
 `,
   tail: 'Franklin drew out a single spark. In the sky, that same electricity can run for hundreds of kilometers at one go. How long can one bolt of lightning get?',
   src: [
@@ -77,5 +78,5 @@ Lightning rods did not spread quickly. Years after he announced the idea, while 
     'National Constitution Center: Benjamin Franklin and the kite experiment',
     'WHYY, Faye Flam: Ben Franklin’s kite story charged with confusion',
   ],
-  stamp: 'ce26f0e34214a41b',
+  stamp: 'f811dc806ab6ff20',
 };

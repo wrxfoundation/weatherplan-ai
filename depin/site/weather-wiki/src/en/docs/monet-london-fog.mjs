@@ -58,6 +58,7 @@ The researchers also worked backward from the paintings to **how far you could s
 * A similar trend showed in paintings by Whistler, Caillebotte, Pissarro and Morisot[^1].
 * About 50 years after Monet's stay, the London smoke he loved took a great many lives in the [[great-smog-1952|Great Smog of 1952]].
 * How volcanic ash changed the color of the sky is told in [[year-without-summer|the year without a summer]] and [[krakatoa-1883|Krakatoa]].
+* Before Monet, [[turner-mast-1842|Turner]] painted Britain’s rough skies. He is famous for the story that he had himself tied to a mast.
 `,
   tail: 'Monet waited for fog. Around the same time, a painter in the south of France was fighting the wind, with the easel nailed to the ground.',
   src: [
@@ -65,5 +66,5 @@ The researchers also worked backward from the paintings to **how far you could s
     'PNAS (2023): Albright and Huybers, the paintings of Turner and Monet and 19th-century air pollution',
     'Eos, American Geophysical Union (2023): Were Impressionist Masters Painting a Polluted Reality?',
   ],
-  stamp: '8f2bddf68244547f',
+  stamp: '19e91a1050cb6509',
 };

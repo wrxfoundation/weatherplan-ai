@@ -62,6 +62,7 @@ export default {
 * 물을 재는 데 그릇과 눈금을 쓴 이야기는 조선에도 있다. 빗물을 재던 [[cheugugi|측우기]]다.
 * 바다에서 온 안개를 그물로 받아 마시는 사막도 있다. 칠레의 [[atacama|아타카마]]다.
 * 밤새 식은 물건에 물 대신 얼음 결정이 자라면 서리가 된다. 결정의 모양을 평생 들여다본 사람은 [[wilson-bentley|윌슨 벤틀리]]다.
+* 성경에서 이슬과 함께 온 것으로는 [[manna-dew|만나]]가 있다.
 `,
   tail: ['기드온은 양털을 짜서 그릇에 물을 받았습니다. 조선의 세자는 같은 물음을 쇠 그릇으로 풀었어요. 하늘에서 온 물은 얼마나 될까요?', 'cheugugi'],
   src: [['Mechon-Mamre: Judges 6 (JPS 1917)', 'https://mechon-mamre.org/p/pt/pt0706.htm'], ['Encyclopaedia Judaica: Dew', 'https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/dew'], ['Atmosphere: The Effect of Neighboring Objects on Non-Rainfall Water', 'https://www.mdpi.com/2073-4433/17/4/347'], ['Water (2020): Modified Hiltner Dew Balance to Re-Estimate Dewfall in the Negev Desert', 'https://www.mdpi.com/2073-4441/12/10/2952']],

@@ -61,6 +61,7 @@ In the history of weather this ruling can be read as an event that changed the p
 * This case is a ruling that American law students almost never fail to meet in their classes on tort law[^3][^4].
 * Efforts to warn ships of storms are much older. [[fitzroy|FitzRoy]] had cone-shaped signals hoisted in harbors, and sailors read the needle of [[barometer|the barometer]].
 * Without [[beaufort-scale|the Beaufort wind scale]], which let people call winds by name, everyone would have understood the word "stronger" differently even with a radio.
+* A government has also been sued over a forecast, in [[georges-bank-1980|the Georges Bank trial]].
 `,
   tail: 'These boats met a storm because they did not hear the forecast. But in the days when there were no forecasts, one ship driven off by a storm left behind a play by Shakespeare.',
   src: [
@@ -69,5 +70,5 @@ In the history of weather this ruling can be read as an event that changed the p
     'Casebriefs: The T.J. Hooper',
     'Quimbee: The T.J. Hooper',
   ],
-  stamp: 'eb657bcf01c287c0',
+  stamp: 'a2c273b2530bf491',
 };

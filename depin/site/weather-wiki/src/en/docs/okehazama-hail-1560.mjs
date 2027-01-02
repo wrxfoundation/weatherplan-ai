@@ -57,6 +57,7 @@ Of course there are no thermometer readings from 1560. These figures are not the
 * The novelist Nitta Jiro wrote a novel that set this battle in the rainy season. Hattori added that it was not rainy-season rain but hail[^1][^2].
 * A record also says that a big tree on top of the pass was blown down **toward the east** by the wind and rain. This is thought to have been after the storm cloud had passed away to the east[^1].
 * Clouds that grow tall are in [[ten-clouds|The ten types of cloud]], the literature of sudden rain is in [[sonagi|"The Shower"]], and how long lightning can be is in [[megaflash|The 829 km lightning bolt]]. The battle in Korea where the wind pushed from behind is [[gwiju-wind-1019|The south wind at Gwiju]].
+* Hail also turned a war on [[black-monday-1360|Black Monday, 1360]], in France.
 `,
   tail: 'It was not only in Japan that ice fell from the sky on an army. There is a moor in Scotland where men had to charge with sleet in their faces.',
   src: [
@@ -65,5 +66,5 @@ Of course there are no thermometer readings from 1560. These figures are not the
     'Serai: Okehazama and the five who followed Nobunaga (in Japanese)',
     'President Online: Okehazama and the sudden downpour (in Japanese)',
   ],
-  stamp: 'b25648e00cd74e06',
+  stamp: '8c04cf20a3a905e7',
 };

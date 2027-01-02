@@ -54,6 +54,7 @@ More than 100 people took part in the parade in Khon Kaen Province in August 202
 * A warmed-up Pacific had a hand in the heat of 2024[^1]. The story of that ocean is in [[el-nino|El Niño]].
 * In Japan there is a white doll that people hang from the eaves to pray for clear weather[^4]. In one place they call the rain and in another they chase it away. Dolls are kept busy everywhere.
 * The vessel with which Joseon Korea decided to measure the rain instead of praying for it is the [[cheugugi|cheugugi]], and a heat that Koreans still talk about is [[summer-1994|the summer of 1994]]. A village where fish are said to have fallen from the sky is in [[fish-rain|raining fish]].
+* Calling rain by pouring water from a spring also appears in the story of [[yvain-storm-fountain|Yvain]], a knight of King Arthur.
 `,
   tail: 'Some villages carry a cat and pray for rain. Another believes that fish fall from the sky every year.',
   src: [
@@ -63,5 +64,5 @@ More than 100 people took part in the parade in Khon Kaen Province in August 202
     'The Thaiger: The cat parade in Nakhon Sawan (May 23, 2024)',
     'Khaosod English: The toy cat parade in Khon Kaen (August 4, 2026)',
   ],
-  stamp: '3fe3ec16f8e5f943',
+  stamp: 'e8baab02561863f1',
 };

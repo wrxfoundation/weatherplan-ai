@@ -63,6 +63,7 @@ Since May 15, 2023, heat advisories and warnings too have been issued not by air
 * An evaporative cooler, which blows air over a wet pad to cool it, can't do its job once the wet-bulb temperature goes above 21°C (70°F). It is for the same reason as the thermometer wrapped in cloth[^2].
 * By air temperature alone, [[death-valley-1913|Death Valley]] is much hotter. But in a dry place sweat dries.
 * South Korea's hottest summers were [[summer-1994|1994]] and 2018, and the record for a single city is in [[yangsan-hottest-day|a day in Yangsan]].
+* The limit of heat is also a matter of life and death on [[hajj-heat|the Hajj]].
 `,
   tail: 'If the humidity is low, people can bear much higher temperatures. Then how hot was the hottest air ever measured by people?',
   src: [
@@ -72,5 +73,5 @@ Since May 15, 2023, heat advisories and warnings too have been issued not by air
     'SBS Premium: Humidity and feels-like temperature (in Korean)',
     'Korea Policy Briefing: Heat advisories based on feels-like temperature (in Korean)',
   ],
-  stamp: '22250fdf4b1b79b2',
+  stamp: '054f8ac4f89853c6',
 };

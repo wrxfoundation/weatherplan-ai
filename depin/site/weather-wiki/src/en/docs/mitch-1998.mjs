@@ -59,6 +59,7 @@ The amount of rain differs greatly from source to source. Of the observations li
 * A story spread widely about the new bridge, that the river had abandoned it. The Geological Survey's report wrote that the river shifted its course for a while during the flood and cut the road north of the old bridge[^3].
 * The Hurricane Center named only one Atlantic storm that took more lives than Mitch. It was [[great-hurricane-1780|the Great Hurricane of 1780]][^1].
 * A storm that seemed to have left and then came back is also found in [[freddy-2023|Cyclone Freddy]]. A city where the water was more frightening than the wind is in [[katrina-2005|Hurricane Katrina]].
+* A slow storm that did its harm with rain came again to [[jeanne-gonaives-2004|Gonaïves]], in Haiti.
 `,
   tail: 'Only one storm in the Atlantic has taken more lives than Mitch. It came in the same month of October, 218 years before, in a time without names and without warnings.',
   src: [
@@ -66,5 +67,5 @@ The amount of rain differs greatly from source to source. Of the observations li
     'US Geological Survey (2002): Peak discharge of the floods Mitch left in Honduras',
     'US Geological Survey Circular 1181 (1999): Mitch’s damage photographed from the air',
   ],
-  stamp: 'bac9c52928ef6b6e',
+  stamp: 'c7166cbc60cc1142',
 };

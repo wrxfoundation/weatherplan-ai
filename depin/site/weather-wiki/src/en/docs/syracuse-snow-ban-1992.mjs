@@ -60,6 +60,7 @@ Snow that piles up on cities near a lake is called **lake-effect snow**. When co
 * Salt cannot be used on the runways at the Syracuse airport. So the plows have small wheels under their blades that keep them from hitting the lights in the pavement[^1].
 * Syracuse is often introduced as the snowiest US city with more than 100,000 people. In some years, though, Buffalo or Rochester comes out ahead[^1].
 * Longing for snow and being sick of it live side by side in one city. Two good companions to this story are [[first-snow|first snow]], about welcoming it, and [[wilson-bentley|Wilson Bentley]], who spent his life looking at snowflakes.
+* One city [[toronto-army-snow-1999|called in the army]] over snow: Toronto, in Canada.
 `,
   tail: 'One city tried to hold off winter with words. Another town asks an animal when winter will end. How often is that forecast right?',
   src: [
@@ -70,5 +71,5 @@ Snow that piles up on cities near a lake is called **lake-effect snow**. When co
     'CNY Central (2023): 30 years since Blizzard ’93 buried CNY in 43 inches of snow',
   ],
   quotes: 'original',
-  stamp: '0498a827a97fc318',
+  stamp: '9fc85c1099e1bba5',
 };

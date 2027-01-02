@@ -54,6 +54,7 @@ In the desert it was not only the thermometer that measured thirst. On the same 
 * What other names are there for hot, drying winds? There is a story worth comparing in [[foehn|the foehn]].
 * A desert mountain as red as flame is [[flaming-mountain-turpan|the Flaming Mountains]].
 * How a movie filmed a mirage is in [[lawrence-mirage|Lawrence of Arabia]].
+* In 1994, [[prosperi-1994|a marathon runner]] lost his way in the Sahara in a sandstorm.
 `,
   tail: 'There is another desert where it hardly ever rains. People there are said to put up nets in the sky and fish for water. Is that true?',
   src: [
@@ -62,5 +63,5 @@ In the desert it was not only the thermometer that measured thirst. On the same 
     'Bureau of Aircraft Accidents Archives: Crash of Caudron C.630 Simoun near Wadi El Natrun',
     'Antoine de Saint-Exupéry: Wind, Sand and Stars, full text of the Hungarian edition, Hungarian Electronic Library (in Hungarian)',
   ],
-  stamp: '1eaf6e3df25581b8',
+  stamp: '9bce26da25da254b',
 };

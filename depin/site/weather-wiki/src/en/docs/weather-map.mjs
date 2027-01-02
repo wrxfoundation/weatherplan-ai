@@ -68,6 +68,7 @@ Pressure is written without its leading digits. For 1010.3 hectopascals the 10 i
 * Pressure, the first ingredient of a weather map, began with a glass tube and mercury. That story is in [[barometer|The barometer]].
 * It was over weather maps, too, that forecasters argued about the date of the Normandy landings. See [[d-day-forecast|the D-Day forecast]].
 * Today's forecasts lay not one map but dozens on top of one another. That leads to [[ensemble-forecast|Ensemble forecasts]].
+* Old records can also be gathered to work out the weather of a day long past. That is how people looked into [[alice-golden-afternoon-1862|the afternoon when Alice was born]].
 `,
   tail: 'What became of the man who gathered the weather by telegraph and started forecasting?',
   src: [
@@ -79,5 +80,5 @@ Pressure is written without its leading digits. For 1010.3 hectopascals the 10 i
     'UK Met Office: How to read synoptic weather charts',
     'US Weather Prediction Center: Station Model Information for Weather Observations',
   ],
-  stamp: '8403a8c438af33cb',
+  stamp: '011510af1593f73d',
 };

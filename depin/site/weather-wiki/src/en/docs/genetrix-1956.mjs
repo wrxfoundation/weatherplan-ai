@@ -58,6 +58,7 @@ The wind data that the balloons gathered was used to plan the routes of the spy 
 * The number launched differs by source. Some give 448 if only successful launches are counted and 516 if all of them are[^1][^4].
 * Sending weapons on the wind had been done before. In 1944 Japan sent [[fugo-sand-1944|bombs on paper balloons]] across the Pacific.
 * In the same year the project ended, [[u2-weather-cover-1960|a spy plane with a person in it]] went into the Soviet sky under the same excuse of weather research.
+* In 2023 it went the other way, and [[chinese-balloon-2023|a Chinese balloon]] crossed the American sky.
 `,
   tail: 'Balloons and planes were both found out. What was left was space. But nearly half of the first pictures taken from space were of nothing but clouds.',
   src: [
@@ -66,5 +67,5 @@ The wind data that the balloons gathered was used to plan the routes of the spy 
     'StratoCat: Records of the balloon launch base at Giebelstadt',
     'Fstoppers: Genetrix balloons and the film for the far side of the moon',
   ],
-  stamp: '0438f65bfd368a87',
+  stamp: '1139ada0aef1386d',
 };

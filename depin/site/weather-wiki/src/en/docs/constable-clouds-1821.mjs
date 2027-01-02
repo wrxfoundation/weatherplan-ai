@@ -61,6 +61,7 @@ The next year Constable was made a full member of the Royal Academy, which he ha
 * Clouds had been given names only about twenty years earlier. The ones we use today are in [[ten-clouds|the ten kinds of cloud]].
 * The cold of 1816, the year they married, is the story of [[year-without-summer|the year without a summer]].
 * Around the same time, writing the strength of the wind in words was becoming a rule at sea as well. That is [[beaufort-scale|the Beaufort scale]].
+* Another painter with an eye for clouds and blowing snow was [[goya-snowstorm|Goya]], in Spain.
 `,
   tail: 'The writing on the back told us where and when the pictures belong. But if a photograph is carried to you by a tornado, how do you find its owner?',
   src: [
@@ -70,5 +71,5 @@ The next year Constable was made a full member of the Royal Academy, which he ha
     'Beguided by Art: Constable in Love',
     'Tate Etc. (2025): Under the Same Sky, John Constable',
   ],
-  stamp: '75ac8614be865c0d',
+  stamp: 'f284d0075bae1ffe',
 };

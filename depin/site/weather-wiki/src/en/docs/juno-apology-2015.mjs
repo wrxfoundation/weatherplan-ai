@@ -64,6 +64,7 @@ The shape of a [[snow-crystals|snow crystal]] is set by the temperature and mois
 * For the same blizzard, the forecasts for eastern Long Island, Connecticut and eastern Massachusetts were judged to have been accurate[^3].
 * Two more snowfalls were forecast that very week. The newspaper wrote that the forecasters would soon get a chance to make up for it[^2].
 * In many countries snow is both a disaster and a thrill. In Korean TV dramas someone confesses their love whenever [[first-snow|the first snow]] falls.
+* When snow is forecast, [[bread-milk-snow|bread and milk]] are the first things to vanish from the shops.
 `,
   tail: 'Even the flakes that fell on a city waiting for two feet of snow must each have had a shape of their own. Did the farmer who took more than 5,000 photographs of snowflakes really never see two alike?',
   src: [
@@ -71,5 +72,5 @@ The shape of a [[snow-crystals|snow crystal]] is set by the temperature and mois
     'The Philadelphia Inquirer (January 28, 2015): ‘Flakegate’ and the incredible shrinking snow totals',
     'Minnesota Public Radio (2015): Your local meteorologist: Hero or weather terrorist?',
   ],
-  stamp: '1073834a54c7f41c',
+  stamp: '992e4110b8faa02c',
 };

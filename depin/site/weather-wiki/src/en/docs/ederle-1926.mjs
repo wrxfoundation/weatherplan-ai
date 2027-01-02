@@ -56,6 +56,7 @@ The storm made Ederle's route longer still. In a strong wind waves slap you in t
 * The next year, when a pilot flew across the Atlantic alone, people's eyes moved to the sky[^2].
 * Ederle later lost nearly all her hearing, and she taught deaf children to swim[^3].
 * People who crossed the same channel by air wrestled with the weather too. They were [[blanchard-1785|Blanchard]] in a balloon and [[bleriot-1909|Blériot]] in an airplane. The day the weather over this sea turned history is in the [[d-day-forecast|D-Day forecast]].
+* One of the oldest heroes to swim across a stretch of sea is [[hero-leander|Leander]].
 `,
   tail: 'Seventeen years earlier someone had flown over the same sea without even a compass. Then mist covered the land.',
   src: [
@@ -65,5 +66,5 @@ The storm made Ederle's route longer still. In a strong wind waves slap you in t
     'Smithsonian American Women’s History Museum: Discover the story of Gertrude Ederle',
   ],
   quotes: 'original',
-  stamp: '216f4bb9e38ee446',
+  stamp: '22a8381e154e5653',
 };

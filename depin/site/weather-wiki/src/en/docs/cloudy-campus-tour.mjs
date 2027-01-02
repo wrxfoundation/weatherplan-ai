@@ -57,6 +57,7 @@ There is something to be careful about as well. If it is a school you really wan
 * People have been giving names to the clouds in the sky since early on. Their name tags are [[ten-clouds|the ten types of clouds]].
 * If cold is what weighs on the mind of a student before an exam, in a novel [[mujin-fog|the fog of Mujin]] weighs on the mind of an adult.
 * The story of people who run into lies at a gate on a rainy day is in the film [[rashomon-rain|the rain of Rashomon]].
+* Another study looked at the scores of [[rainy-interview-2009|medical school interviews]] held on rainy days.
 `,
   tail: 'There are rules, too, for looking at the sky and telling a cloudy day from a clear one. There are only ten names for clouds.',
   src: [
@@ -66,5 +67,5 @@ There is something to be careful about as well. If it is a school you really wan
     'Inside Higher Ed (2026): Bad weather casts cloud over college application',
     "Times Higher Education (2026): Come rain or shine, how weather impacts students' choices",
   ],
-  stamp: 'cd72549e236c4edc',
+  stamp: 'd4541c60b728f608',
 };

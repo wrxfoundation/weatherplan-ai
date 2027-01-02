@@ -65,8 +65,9 @@ The figures come from an account that followed one noodle workshop for two days[
 * Miwa somen was registered as a geographical indication of Japan in March 2016[^1].
 * It is eaten in winter too. Somen in hot broth is called nyumen[^2][^3].
 * If you are after the wheat dish that Koreans think of on rainy days, see [[rain-and-jeon|Rainy-day pancakes]]. Somen is a food of dry winters, and jeon is a food of wet days.
+* Another Japanese summer noodle is [[hiyashi-chuka-1937|hiyashi chuka]], said to come from a Chinese restaurant that lost its customers to the heat.
 `,
   tail: 'The noodle maker guesses at tomorrow’s cold and weighs out the salt. The first person who set out to tell a whole country about tomorrow’s weather paid a heavy price.',
   src: ['Ministry of Agriculture, Forestry and Fisheries of Japan, traditional foods: Miwa somen (in Japanese)', 'aff, the magazine of the Ministry of Agriculture, Forestry and Fisheries of Japan (February 2023): Hand-stretched Miwa somen (in Japanese)', 'SKYWARD+: Miwa somen and nyumen (in Japanese)'],
-  stamp: 'c090e44ee34ef32a',
+  stamp: '9384f05ec9bd53d1',
 };

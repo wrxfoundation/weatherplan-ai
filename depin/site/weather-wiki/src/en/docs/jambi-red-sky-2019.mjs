@@ -57,6 +57,7 @@ The explanations do not all agree. The weather agency said Mie scattering, but a
 * Smoke and dust have changed the middle of the day many times. On [[black-sunday-1935|Black Sunday]] in 1935, dust turned day into night on the American plains, and in [[great-smog-1952|the London smog]] of 1952 people could not see ahead of them for five days.
 * Volcanic ash changes sunsets too. After [[krakatoa-1883|Krakatoa]] erupted in 1883, evenings turned red even on the other side of the Earth. Krakatoa lies just off Sumatra as well.
 * In late September, six Indonesian provinces including Jambi were under a state of emergency because of the haze[^1].
+* Four years earlier, in 2015, [[borneo-haze-2015|fires burning underground in Borneo]] also covered Southeast Asia in smoke.
 `,
   tail: 'Smoke colored the sky of Jambi. But there is a place where the rain itself was red when it fell, and for two months.',
   src: [
@@ -67,5 +68,5 @@ The explanations do not all agree. The weather agency said Mie scattering, but a
     'The Star (September 23, 2019): Red skies in Jambi caused by haze filtering out sunlight',
   ],
   quotes: 'original',
-  stamp: 'a869e8c7ec745b6a',
+  stamp: 'deb9b0f8c8e02dd8',
 };

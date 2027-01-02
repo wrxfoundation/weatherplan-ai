@@ -67,6 +67,7 @@ Wind speeds it up, because it keeps carrying heat away from the skin. At an air 
 * Another New England boy welcomed the cold. [[wilson-bentley|Wilson Bentley]], a Vermont farmer, photographed snowflakes in an unheated shed.
 * The morning when people in South Korea most needed earmuffs was probably [[yangpyeong-coldest-day|the one when Yangpyeong fell to −32.6°C]].
 * At [[vostok-1983|Vostok Station]], where the lowest temperature on Earth was recorded, covering your ears would not be nearly enough.
+* Cold-weather dress has left its stories at American presidential inaugurations as well: [[bernie-mittens-2021|a senator’s mittens]] and [[jfk-hat-1961|a president’s hat]].
 `,
   tail: 'A fifteen-year-old who hated the cold made earmuffs. In the same era a young farmer in Vermont held his breath in the cold and peered at snowflakes. How many did he photograph in his lifetime?',
   src: [
@@ -77,5 +78,5 @@ Wind speeds it up, because it keeps carrying heat away from the skin. At an air 
     'US National Weather Service: Cold Weather Safety, Frequently Asked Questions',
   ],
   quotes: 'original',
-  stamp: '0c202aa8f7040017',
+  stamp: '50566e9a12bdcdd6',
 };

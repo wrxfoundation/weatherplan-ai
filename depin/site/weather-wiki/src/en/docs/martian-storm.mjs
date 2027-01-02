@@ -67,6 +67,7 @@ The sun feeds a dust storm, and the storm ends by hiding the sun. Ground warmed 
 * The novel went on sale on Amazon because readers asked for it. Weir set the lowest price he could, 99 cents, and 35,000 copies were sold in six months[^14].
 * Mariner 9, the first orbiter to arrive at Mars, was also met by a dust storm covering the planet, in 1971. For about a month the ground could hardly be seen[^13].
 * The astrophysicist Neil deGrasse Tyson told Weir that this should not be called a sandstorm. The air on Mars is too thin to carry sand[^5]. On Earth, dust alone can turn day into night, as on [[black-sunday-1935|Black Sunday]] in 1935.
+* In [[project-hail-mary-sun|"Project Hail Mary,"]] by the same author, it is the Sun that dims.
 `,
   tail: 'The wind on Mars is weak, but it hid the sky and brought a rover to a stop. What happened on the day when dust turned noon into night on Earth?',
   src: [
@@ -85,5 +86,5 @@ The sun feeds a dust storm, and the storm ends by hiding the sun. Ground warmed 
     'NASA: 10 Things: Massive Dust Storm on Mars',
     'The Hollywood Reporter (2015): How a 99-Cent Novel Spawned The Martian',
   ],
-  stamp: '48c2376c1e05b7d8',
+  stamp: '0dbd16aab79effdc',
 };

@@ -61,6 +61,7 @@ If you push a cup upside down into water, the air inside cannot get out. When a 
 * What makes the winds of the Southern Ocean is the difference in temperature between a cold continent and a warm sea. The far end of that cold is in [[vostok-1983|Vostok]].
 * A kind of weather at sea in which blue fire rises from the top of the mast is [[st-elmos-fire|St. Elmo's fire]].
 * [[beaufort-scale|The Beaufort wind scale]], which puts names to the wind, was originally made for sailing ships.
+* The next year, in Bass Strait, [[sydney-hobart-1998|yachts racing from Sydney to Hobart]] ran into a storm.
 `,
   tail: 'In this story a life hung on the sound of a hammer. In the Pacific in 1969 the return of three astronauts hung on a single photograph. But that photograph was so secret that no one could even say it existed.',
   src: [
@@ -68,5 +69,5 @@ If you push a cup upside down into water, the air inside cannot get out. When a 
     'SBS News (2018): British sailor Tony Bullimore dies',
     'The Irish Times (1997): British yachtsman rescued',
   ],
-  stamp: '712f5063a49f5876',
+  stamp: 'b9a4f226ad75b503',
 };

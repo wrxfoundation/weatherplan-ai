@@ -64,6 +64,7 @@ The first line of the table was worked back from temperature records, and the re
 * The temperature of the sea sways the fog. There was more in years when the water off the coast was cold from Alaska to Mexico[^1]. 1997 was a year when a strong [[el-nino|El Niño]] was growing.
 * Other places live on fog too. In the nearly rainless [[atacama|Atacama Desert]], sea fog is a lifeline.
 * A redwood's rings keep the label of the water it drank each year. The researchers hope to use this to trace the fog of a thousand years ago[^1].
+* Another tree that depends on moisture, high on a mountain, is [[hallasan-korean-fir|the Korean fir]] of Hallasan.
 `,
   tail: 'If there are forests that live by drinking fog, there are also lands where no rain falls for years at a time. Where did the people there find water?',
   src: [
@@ -73,5 +74,5 @@ The first line of the table was worked back from temperature records, and the re
     'Johnstone and Dawson (2010), PNAS: Climatic context and ecological implications of summer fog decline in the coast redwood region',
   ],
   quotes: 'original',
-  stamp: '6185a67b27243055',
+  stamp: '70f2f63060dfd894',
 };

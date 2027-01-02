@@ -63,6 +63,7 @@ Even so, from 622 to 1470 there is a value for every year without a break[^6]. D
 * The canal that crossed Cairo was later covered over and became the route of the city's first streetcar[^2].
 * When a dam went up at Aswan in the early 20th century, the nilometers lost their job. The well on Roda Island is no longer connected to the river either[^2].
 * The story of a state that set out to measure rain is in [[cheugugi|The cheugugi]], and the story of the attempt to weigh the sky is in [[barometer|The barometer]].
+* Cambodia has [[tonle-sap-reversal|a river that flows backward]] with the seasons, and Valencia in Spain has [[valencia-water-court|a water court]] that settles quarrels over sharing the river.
 `,
   tail: 'Egypt measured its swollen river with a column. Korea measured fallen rain with an iron vessel. It is the story of a crown prince’s idea that a king turned into a national system.',
   src: [
@@ -73,5 +74,5 @@ Even so, from 622 to 1470 there is a value for every year without a break[^6]. D
     'Eltahir Research Group, MIT (1999, reproducing an AP story): Ancient Egypt Helps Modern Science',
     'International Astronomical Union symposium paper (2006): Does the Nile reflect solar variability?',
   ],
-  stamp: '4ec2e226189732f1',
+  stamp: '57431f9fb31b09f5',
 };

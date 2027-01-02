@@ -64,6 +64,7 @@ export default {
 * 우르다네타의 항해는 정복의 일부이기도 했다. 필리핀에 막 세운 식민지로 지원군과 물자를 불러오는 것이 그 배의 임무였다[^4].
 * 하루에 두 번 방향을 바꾸는 작은 바람도 있다. [[sea-breeze|해륙풍과 산곡풍]]이다.
 * 바람의 세기를 눈으로 재는 법은 [[beaufort-scale|보퍼트 계급]]에 있다.
+* 양쪽의 무역풍이 만나는 곳에는 비구름의 띠인 [[itcz|열대수렴대]]가 생긴다.
 `,
   tail: ['무역풍이 게을러지면 무슨 일이 생길까?', 'el-nino'],
   src: [['미국 해양대기청, 지구의 대기 순환', 'https://www.noaa.gov/jetstream/global/global-atmospheric-circulations'],

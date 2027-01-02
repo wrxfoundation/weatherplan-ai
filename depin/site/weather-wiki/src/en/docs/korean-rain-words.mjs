@@ -75,6 +75,7 @@ Every Korean knows "nunbora," a snowstorm, but "bibora" sounds unfamiliar. It me
 * The food that comes to mind on a rainy day is in [[rain-and-jeon|Rainy-day pancakes]]. Rain that falls hard and is soon over is in [[sonagi|"The Shower" by Hwang Sun-won]]. Writing down the amount of rain as a number began with the [[cheugugi|cheugugi]].
 * Korean is not the only language with many names for rain. Islands where each valley has its own are in [[hawaiian-rain-names|Hawaiian rain names]], and the origin of the word for the most common summer rain is in [[sonagi-word|The word sonagi]].
 * In English, when it rains very hard, animals are said to fall. The reason is looked into in [[cats-and-dogs-rain|Raining cats and dogs]].
+* The idea that the sound of rain helps you sleep [[rain-sound-sleep|has been put to the test]].
 `,
   tail: 'Why do Koreans think of savory pancakes on a rainy day? They say it is because the sizzling oil sounds like rain. Is that true?',
   src: [
@@ -85,5 +86,5 @@ Every Korean knows "nunbora," a snowstorm, but "bibora" sounds unfamiliar. It me
     'Kyongbuk Maeil (March 2021): Will it rain or will it snow (in Korean)',
     'Jeonbuk Ilbo (November 2010): Proverbs about autumn weather (in Korean)',
   ],
-  stamp: '3ff8b8a0b8a64322',
+  stamp: 'ab25a9f4a9c2d018',
 };

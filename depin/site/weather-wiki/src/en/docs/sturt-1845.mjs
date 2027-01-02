@@ -61,6 +61,7 @@ Nor was the dry summer peculiar to that one year. Sturt wrote that apart from th
 * On the night of July 6 Sturt recorded −4°C (25°F). They went through summer and winter in the same tents[^1].
 * What got Sturt over his scurvy was a small sour berry. A companion who had noticed Aboriginal people eating it picked some for him[^1][^2].
 * Why a mirage conjures up land and water is explained in [[fata-morgana|Fata Morgana]].
+* A poem that loves this dry land, drought and rain alike, is [[my-country-mackellar|"My Country."]]
 `,
   tail: 'Sturt wrote of heat that made a thermometer burst. So what does the world’s most rainless desert look like?',
   src: [
@@ -68,5 +69,5 @@ Nor was the dry summer peculiar to that one year. Sturt wrote that apart from th
     'Corner Country: Charles Sturt’s Central Australian Expedition, A Summary (PDF)',
     'SA History Hub: Charles Sturt',
   ],
-  stamp: '346d2737ec968a33',
+  stamp: '1d33c5a8cf0ce6f3',
 };

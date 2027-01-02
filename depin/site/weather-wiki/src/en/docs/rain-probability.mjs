@@ -65,6 +65,7 @@ Nor does a figure close to 0% mean that it will never rain. The KMA writes that 
 * The US National Weather Service explains that the threshold of 0.01 inch is usually enough to make puddles[^4].
 * In Canada, it is said, they do not issue forecasts with a 50% chance of rain. Perhaps because it says neither one thing nor the other[^3].
 * We need the word "chance" because the sky cannot be calculated to the end. That story is in [[butterfly-effect|the butterfly effect]] and [[eniac-1950|ENIAC's first weather calculation]]. The person who first put forecasts in a newspaper and was abused for it is [[fitzroy|FitzRoy]].
+* Running the forecast for the same day many times is called [[ensemble-forecast|ensemble forecasting]]. The [[cone-of-uncertainty|cone of uncertainty]] on hurricane maps is misread about as often as a chance of rain.
 `,
   tail: 'Rain that pours down suddenly on a small area is the hardest to put as a probability. What do Koreans call this rain, which is said to split a cow’s back, wet on one side and dry on the other?',
   src: [
@@ -74,5 +75,5 @@ Nor does a figure close to 0% mean that it will never rain. The KMA writes that 
     'National Weather Service: Precipitation Probability',
     'Korea Meteorological Administration: Reading the chance of rain in the medium-range forecast (in Korean)',
   ],
-  stamp: '1682518e6b9e2ae9',
+  stamp: '898a218475799889',
 };

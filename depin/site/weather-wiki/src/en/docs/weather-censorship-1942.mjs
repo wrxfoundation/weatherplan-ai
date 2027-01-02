@@ -69,6 +69,7 @@ In name the rules were voluntary. But the Office of Censorship was diligent in f
 * Hospitals ran into difficulty too. Doctors who got air pressure readings from the Weather Bureau for use in tests were told to buy barometers of their own[^1]. What air pressure can tell us is in the article on the [[barometer|barometer]].
 * Across the sea people were trying, on the contrary, to steal weather. Germany set up [[weather-station-kurt-1943|a weather station in secret on North American soil]].
 * How much damage a tornado can do can be seen in the article on [[tri-state-tornado-1925|the tornado that crossed three states in 1925]].
+* News of a disaster was also censored outside wartime, in [[lisbon-flood-1967|the Lisbon flood of 1967]].
 `,
   tail: 'Just before the United States hid its weather, American intelligence was listening day and night to the forecasts on Japanese radio. It was waiting for a single phrase about the wind.',
   src: [
@@ -76,5 +77,5 @@ In name the rules were voluntary. But the Office of Censorship was diligent in f
     'National Weather Service Heritage: Censoring the Weather During World War II',
     'South Carolina ETV: Weather censorship after the attack on Pearl Harbor',
   ],
-  stamp: '458ac11e785252ce',
+  stamp: '0da398e1a0481e3b',
 };

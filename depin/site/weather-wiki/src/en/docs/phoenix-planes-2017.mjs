@@ -59,6 +59,7 @@ In Phoenix such days were rare enough, it was said, that they simply went on usi
 * [[el-azizia-1922|El Azizia]] in Libya once held a higher record, until it was struck off much later.
 * Air is not always a friend to airplanes. The [[jet-stream|jet stream]], a fast lane of wind high in the sky, helps if you ride it and is a burden if you fly against it.
 * The shimmer over a hot runway has the same cause as a [[fata-morgana|mirage]]. Light bends because the air differs in density.
+* Drones depend on the weather even more. One study worked out [[drone-flyability|the hours a drone can fly]] around the world.
 `,
   tail: 'How high can a thermometer go in the desert? One number has not been broken in more than a hundred years.',
   src: [
@@ -66,5 +67,5 @@ In Phoenix such days were rare enough, it was said, that they simply went on usi
     'Inquirer and AP (June 21, 2017): Why some airplanes don’t fly in high heat',
     'Yahoo News Canada: Can it be too hot for a plane to fly? How Phoenix is handling record heat',
   ],
-  stamp: '865f652f3f7ae961',
+  stamp: '677d1cd60669b8c8',
 };

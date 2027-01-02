@@ -94,6 +94,7 @@ Nor can we know how many millimeters of rain fell that year. The system of [[che
 * After the famine there was argument about the tax system too. In 1673 Yi Mu petitioned that if the uniform land tax law were abolished, there would be no way to save the people[^21].
 * On the fourth day of the ninth lunar month of 1670 there was an earthquake in Daegu and other parts of Gyeongsang Province, 27 districts in all, according to the annals[^24].
 * The cold of the 17th century left its mark in faraway countries as well. In London a [[thames-frost-fair|frost fair]] stood on the frozen river.
+* Europe had its own years of hunger, when the rain would not stop from [[great-famine-1315|1315]].
 `,
   tail: 'Some 146 years later, on the other side of the world, snow fell in June. That time there was a culprit.',
   src: [
@@ -123,5 +124,5 @@ Nor can we know how many millimeters of rain fell that year. The system of [[che
     'Veritable Records of the Joseon Dynasty: Annals of King Hyeonjong, fourth day of the ninth lunar month of 1670, earthquake in Gyeongsang Province (in Korean)',
   ],
   quotes: 'translated',
-  stamp: '668bfe655815c216',
+  stamp: '2abce5205b1b9fa7',
 };

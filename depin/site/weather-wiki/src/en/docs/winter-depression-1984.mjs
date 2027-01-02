@@ -69,6 +69,7 @@ This result does not mean that nobody has a hard time every winter. It means tha
 * In ordinary depression, sleep and appetite often decrease, but in the kind that comes in winter people commonly sleep a lot and eat a lot[^2].
 * People live even in places where the sun does not rise at all. The northern villages people visit to see the [[aurora|aurora]] are like that. [[vostok-1983|Vostok Station]], known for its cold, does not see the sun for months in winter either. It is worth comparing how a novel about [[snow-country|snow country]] describes a long winter.
 * This article is not for diagnosing an illness. If you have been struggling for a long time, do not put it down to the season. It is better to talk to a doctor.
+* Winter is not hard on everyone. The poet Milton is said to have [[milton-winter-vein|written freely only in winter]]. Jeong Yak-yong, a Joseon scholar, turned his mind to [[dasan-eight-ways|ways of bearing the heat]].
 `,
   tail: 'Nothing can be done about the short days of winter. But there was a year when even the summer sun went missing. In 1816 people kept their stoves lit all summer.',
   src: [
@@ -78,5 +79,5 @@ This result does not mean that nobody has a hard time every winter. It means tha
     'Association for Psychological Science: No evidence of seasonal differences in depressive symptoms (2016)',
     'Research paper: Seasonal affective disorder in descendants of Icelanders in Canada (1993)',
   ],
-  stamp: '3e4732c5607671e5',
+  stamp: '4beba4293c2e1571',
 };

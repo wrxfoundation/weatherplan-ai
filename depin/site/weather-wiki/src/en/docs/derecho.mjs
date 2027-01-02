@@ -62,6 +62,7 @@ The top wind speed differs by source. The strongest value that the National Weat
 * On radar the line of thunderstorms looks bent forward like a bow. The wind tends to be strongest in the middle of the bend[^9].
 * In northern Illinois eleven tornadoes formed within the derecho on the same day[^3].
 * On the [[beaufort-scale|Beaufort scale]], which gauges the strength of the wind by eye, 121 km/h (75 mph) belongs to 12, the last step on the table, "hurricane force."
+* Singapore has [[sumatra-squall|the Sumatra squall]], a line of storms that comes in over the sea. One job that has to keep an eye out for winds like a derecho is [[tower-bulb-climber|changing the light bulb on a very tall tower]].
 `,
   tail: 'There was someone else who worked out what a wind had been just from the direction of fallen trees. The same person also found out why airplanes suddenly drop just short of the runway.',
   src: [
@@ -75,5 +76,5 @@ The top wind speed differs by source. The strongest value that the National Weat
     'Georgia Public Broadcasting: The most costly thunderstorm event',
     'US National Severe Storms Laboratory: Types of thunderstorms',
   ],
-  stamp: '3d8b10aca86e3dd0',
+  stamp: '7e956320f7230057',
 };

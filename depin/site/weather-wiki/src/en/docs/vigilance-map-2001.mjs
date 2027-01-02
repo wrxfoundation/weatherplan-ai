@@ -57,6 +57,7 @@ Red is used sparingly. From 2001 to 2014 red was lit in France twenty-one times,
 * The same wind can have different colors. Warnings in the United Kingdom too are given a color by weighing not only how strong the weather is but also how great the damage may be and how likely it is[^3].
 * What each country calls its warnings, and by what standards, can be compared in [[weather-services-compare|How weather services differ by country]].
 * Efforts to give names to the strength of wind and rain are old. At sea there is [[beaufort-scale|the Beaufort scale]], and for tornadoes there is the scale of [[fujita|Fujita]].
+* Showing danger on a single map is not easy. The American [[cone-of-uncertainty|hurricane cone]] is known as a picture that is often misread.
 `,
   tail: 'In the days when there were no colors, the people of one harbor counted cannon shots. One shot meant a gale, and two meant the very middle of a typhoon.',
   src: [
@@ -66,5 +67,5 @@ Red is used sparingly. From 2001 to 2014 red was lit in France twenty-one times,
     'Hong Kong Observatory: rainstorm warning signals',
     'Deutscher Wetterdienst: warning criteria (in German)',
   ],
-  stamp: '7d2c11a03ce2ddaf',
+  stamp: '2266debe6024b6e4',
 };

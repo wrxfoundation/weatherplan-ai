@@ -43,7 +43,6 @@ A newspaper wrote that it was the fourth-highest gust ever measured in Japan. In
 # Town on Yonaguni | 81.1
 # Yonaguni Airport | 63.8
 # Hateruma Island | 57.5
-#end
 
 Even on the same island it was 81.1 m/s in the town and 63.8 m/s at the airport[^5]. Depending on hills, valleys and the distance from the sea, wind gathers or scatters. One island does not have just one wind.
 
@@ -67,5 +66,5 @@ Wind is not the only hardship for the island. When boats and planes stop, it tak
     'Ryukyu Shimpo: 81.1 meters on Yonaguni, fourth highest in Japan (in Japanese)',
     'Ryukyu Shimpo: Yonaguni considers temporary housing after Typhoon No. 21 (in Japanese)',
   ],
-  stamp: '00ff54b47b77cf65',
+  stamp: '4afa2bebd478e2e3',
 };

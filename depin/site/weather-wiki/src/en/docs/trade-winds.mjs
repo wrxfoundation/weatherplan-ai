@@ -60,6 +60,7 @@ The name trade wind sounds like a wind for doing business, and the Korean word, 
 * Urdaneta's voyage was also part of a conquest. His ship's task was to bring reinforcements and supplies to the colony just founded in the Philippines[^4].
 * There are also small winds that change direction twice a day. They are the [[sea-breeze|sea, land, valley and mountain breezes]].
 * How to judge the strength of the wind by eye is in [[beaufort-scale|The Beaufort scale]].
+* Where the trade winds of the two hemispheres meet, a belt of rain clouds forms, [[itcz|the Intertropical Convergence Zone]].
 `,
   tail: 'What happens when the trade winds get lazy?',
   src: [
@@ -72,5 +73,5 @@ The name trade wind sounds like a wind for doing business, and the Korean word, 
     'Language Hat: Trade Wind (on the origin of the word)',
     'University of Texas Marine Science Institute: Trade Winds',
   ],
-  stamp: 'd7ba37aa98666df6',
+  stamp: '74d724f217661fab',
 };

@@ -72,6 +72,7 @@ export default {
 * 일기도의 첫 재료인 기압은 유리관과 수은에서 시작됐다. [[barometer|기압계]]에 그 이야기가 있다.
 * 노르망디 상륙의 날짜를 두고 예보관들이 다툰 것도 일기도 앞에서였다. [[d-day-forecast|디데이의 일기예보]]에 적었다.
 * 지도 한 장이 아니라 수십 장을 겹쳐 보는 것이 요즘의 예보다. [[ensemble-forecast|앙상블 예보]]로 이어진다.
+* 옛 기록을 모아 지난날의 일기도를 그려 보기도 한다. [[alice-golden-afternoon-1862|앨리스가 태어난 오후]]의 날씨도 그렇게 따져 보았다.
 `,
   tail: ['전신으로 날씨를 모아 예보를 시작한 사람은 어떻게 됐을까?', 'fitzroy'],
   src: [['기상청 견학 안내, 지상일기도', 'https://www.weather.go.kr/kma/citizen/preview_01.jsp'],

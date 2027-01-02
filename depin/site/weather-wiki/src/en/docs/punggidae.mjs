@@ -57,6 +57,7 @@ The wind of each day was written down in the Pungungi, the observation log of th
 * At the harbors of Jeju, Jangheung, Haenam, Gangjin and Yeongam there seem to have been places called hupungso. There people waited and watched for the wind before they put a boat to sea[^1].
 * A wind vane today is set up 10 m (33 feet) above the ground, in a spot farther from any obstacle than 10 times the height of that obstacle[^4].
 * Being able to state the strength of the wind with a single number came later than the punggidae. [[beaufort-scale|The Beaufort scale]], which graded the wind by the sails of a ship, is where it began.
+* Just as there was a stand for watching the wind, there was one for watching the sky: [[gwancheondae|Gwancheondae]].
 `,
   tail: 'A flag tells you the direction of the wind. Then how did the strength of the wind become a number? The answer is in the diary of a British naval officer.',
   src: [
@@ -65,5 +66,5 @@ The wind of each day was written down in the Pungungi, the observation log of th
     'Encyclopedia of Korean Culture: Punggidae of Gyeongbokgung (in Korean)',
     'Encyclopedia of Korean Culture: Wind vane (in Korean)',
   ],
-  stamp: '477d80fd354b01ae',
+  stamp: 'f61bc7fd7ea2513e',
 };

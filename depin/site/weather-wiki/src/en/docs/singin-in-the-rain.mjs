@@ -69,6 +69,7 @@ Raindrops in picture books are teardrops with a pointed top, but real ones are n
 * The title song is more than twenty years older than the movie. It first appeared in a film of 1929 and was popular that summer[^6].
 * There is also a movie in which something really was mixed into the rain. The director Akira Kurosawa wrote that when the streaks of rain were lost against a cloudy sky, he mixed ink into [[rashomon-rain|the rain of Rashomon]][^5].
 * People welcome rain outside the movies, too. In Korea there is a custom of [[rain-and-jeon|frying savory pancakes]] when it rains, and in the time of King Sejong [[cheugugi|the cheugugi]] was made to measure the depth of rainwater.
+* For how a storm was drawn in animation, see [[old-mill-storm-1937|"The Old Mill."]]
 `,
   tail: 'There was no milk in this movie’s rain. Then why was rain with ink in it needed, and what did it turn into on the screen?',
   src: [
@@ -85,5 +86,5 @@ Raindrops in picture books are teardrops with a pointed top, but real ones are n
     'NASA Global Precipitation Measurement: How fast do raindrops fall?',
     'RedShark News: Shooting with physical effects: Part two, water',
   ],
-  stamp: 'e88a7a9bae98917b',
+  stamp: '86e8a724e134a3e5',
 };

@@ -67,6 +67,7 @@ The reason the hurricane research came to an end is interesting too. Inside the 
 * The damage in Savannah is also reported differently. A NOAA article says one death and 2 million dollars[^2], and another says several deaths and 23 million dollars[^1].
 * Schaefer's discovery made money on the ground before it did in the clouds. From the early 1950s American ski areas were running snowmaking machines[^4][^6].
 * Airplanes make holes in clouds even without seeding on purpose. [[fallstreak-hole|The fallstreak hole]] shows it. The story of a single snowflake you can catch in your hand is in [[snow-crystals|Snow crystals]].
+* Cloud seeding came under suspicion after [[dubai-rain-2024|the great Dubai rain]] of 2024.
 `,
   tail: 'The glitter Schaefer saw in front of his freezer had been studied under a microscope sixty years earlier, by a farmer.',
   src: [
@@ -77,5 +78,5 @@ The reason the hurricane research came to an end is interesting too. Inside the 
     'Town of Rotterdam history, James Schaefer: The Home of Cloud Seeding',
     'GBH News (2014): Hacking the Weather to Make Man-Made Snow, in 1946',
   ],
-  stamp: '98e5683e198ac6c3',
+  stamp: 'baf96c5f7a8c0529',
 };

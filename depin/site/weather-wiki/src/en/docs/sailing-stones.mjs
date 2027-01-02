@@ -92,6 +92,7 @@ The largest stone weighs about 320 kg (700 pounds). The researchers said that th
 * Once this floor is damaged, the damage lasts. In 2018, 19 volunteers and park staff brought 2,800 liters (740 gallons) of water and garden tools and worked to erase 156 m (512 feet) of tire tracks that somebody had left[^5].
 * In a low valley of the same national park [[death-valley-1913|the highest temperature in the world]] was recorded. In a place famous for heat, it was ice that moved the stones.
 * Unlike phenomena such as [[ball-lightning|ball lightning]], for which there are mostly only eyewitness accounts, this puzzle was solved thanks to setting out the instruments first and waiting.
+* Wind rolls snow and ice as well, making [[snow-roller|snow rollers]] in the fields and [[nyda-snowballs-2016|snowballs]] on the shore.
 `,
   quotes: 'original',
   tail: 'The puzzle of the stones was solved by watching them. But there is also a sea that, when the records were looked up, turned out never to have been a mystery in the first place. Where is it?',
@@ -102,5 +103,5 @@ The largest stone weighs about 320 kg (700 pounds). The researchers said that th
     'Earth Surface Dynamics Discussions (Lorenz et al., 2014): Trail formation by ice-shoved sailing stones',
     'US National Park Service: Restoration Work at Death Valley Racetrack',
   ],
-  stamp: '974fa3035ade5882',
+  stamp: '79ea4da9f10b0aab',
 };

@@ -56,6 +56,7 @@ What caught the attention of people who read the study was the matter of eyewitn
 * For a story about people who remember the same event differently, there is [[rashomon-rain|Rashomon]]. Rain pours down in that film too.
 * For a story about a short meeting on a rainy day that is never forgotten, there is [[sonagi|the Korean short story "Sonagi" (The Shower)]].
 * [[rain-and-jeon|Rainy-day pancakes]] can't be left out either, with the smell of rain and the smell of frying oil that call up the past.
+* There is also research finding that [[rainy-day-work|work went faster]] on rainy days.
 `,
   tail: 'Four people saw the same event, and every one of them told it differently. Under a ruined gate, people sheltering from the rain bring up the story.',
   src: [
@@ -63,5 +64,5 @@ What caught the attention of people who read the study was the matter of eyewitn
     'University of New South Wales: Bad mood equals better memory (2009)',
     'AFP: Study of rainy days and memory (2009, in Japanese)',
   ],
-  stamp: 'c7764c1250cdcad9',
+  stamp: '53d76856ac521d4f',
 };

@@ -58,6 +58,7 @@ On why he survived, a medical scientist at Duke University put water first. Alon
 * At first he also drank his own urine. An expert said that this is not recommended, since you take back the salt that your body has got rid of[^3].
 * The date used for the model run is about a month later than the day Alvarenga set out[^2]. [*The wind does not look at a calendar, but it is worth knowing when you compare the two.]
 * The raft that crossed the same ocean on purpose was the [[kon-tiki-1947|Kon-Tiki]], and the man who crossed the Atlantic in an inflatable raft was [[callahan-1982|Steven Callahan]]. It goes well with [[el-nino|El Niño]], which turns the winds of this ocean around.
+* There are also the 41 days of [[tami-oldham-1983|Tami Oldham]], who sailed a hurricane-wrecked yacht to Hawaii alone.
 `,
   tail: 'Alvarenga waited for rain. A man in an inflatable raft on the Atlantic turned sea water into fresh water with sunlight.',
   src: [
@@ -65,5 +66,5 @@ On why he survived, a medical scientist at Duke University put water first. Alon
     'University of Hawaii: Castaway fisherman’s drift matches currents and winds',
     'National Geographic: on whether someone can survive more than a year adrift at sea',
   ],
-  stamp: 'd2682928c59d1550',
+  stamp: '93ce78de8f171a15',
 };

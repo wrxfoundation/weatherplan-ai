@@ -65,6 +65,7 @@ The government decided to use the second standard from the figures for 2019 on. 
 * In Seoul 616 people had heat illness, 7.3 times the average of the five years before. In Gyeonggi it was 5.5 times, and in Incheon 5.9 times[^3]. The big increases came in the large cities of central Korea, which were less used to heat.
 * Counting unofficial observations as well, an automatic weather station in Seoul's Gangbuk District read 41.8°C (107.2°F) that day[^2]. These stations vary in where they stand and in their conditions, so their readings are not treated as official records.
 * The national record of 41.0°C was broken eight years later, in the summer of 2026, in [[yangsan-hottest-day|Yangsan]]. But Seoul's 39.6°C was still the city's all-time high in August of that year[^7].
+* [[crosswalk-shade-2015|The crosswalk parasol]], which shades people waiting for the light, had first gone up in Seoul three years earlier.
 `,
   tail: 'The summer when Seoul first went above 38°C (100°F) came twenty-four years before this one.',
   src: [
@@ -76,5 +77,5 @@ The government decided to use the second standard from the figures for 2019 on. 
     'Newsis (August 15, 2018): Heat waves and tropical nights so far (in Korean)',
     'Newsis (August 6, 2026): Seoul’s highest this summer, fifth of all time (in Korean)',
   ],
-  stamp: '81b44babb4f8f830',
+  stamp: '0e2e71df38c93bc1',
 };

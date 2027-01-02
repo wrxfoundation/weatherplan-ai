@@ -61,6 +61,8 @@ Sound has its weak points too. Wind and temperature bend it, so that sometimes y
 * The best-known case of fog covering a city is [[great-smog-1952|the London smog]]. That fog was mixed with coal smoke.
 * In Korean fiction, fog is the main character of [[mujin-fog|A Journey to Mujin]].
 * At the same time, another man was trying to protect ships by giving advance notice of wind. That was [[fitzroy|FitzRoy]] in Britain. The shipwreck that made him think of storm warnings happened in the very year the foghorn was installed.
+* Fog fools the eye as well. Studies have given different answers on [[fog-speed-illusion|how fast we feel we are going]] in it.
+* Before sound, it was light that guided ships. [[fresnel-lens|The Fresnel lens]] did much to send a lighthouse’s beam farther.
 `,
   tail: 'In the fall of 1859, the year the foghorn first sounded, a big ship was broken up in a storm off Britain. Because of it, a naval captain set out to tell people about the weather ahead of time. Why did he start forecasting?',
   src: [
@@ -70,5 +72,5 @@ Sound has its weak points too. Wind and temperature bend it, so that sometimes y
     'CBC: Saint John, N.B., home to foghorn inventor',
     'Canadian innovation resource of the Governor General’s awards: Foghorn',
   ],
-  stamp: 'f30a24e422330311',
+  stamp: '4a941b44551dd609',
 };

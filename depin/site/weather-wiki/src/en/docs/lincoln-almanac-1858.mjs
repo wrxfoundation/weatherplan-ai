@@ -61,6 +61,7 @@ But the fact that the moon was low does not in itself prove that Duff did not do
 * In the Civil War Duff joined the army and fell ill. His mother wrote to Lincoln, who was now president, and Lincoln sent him home[^1][^4].
 * Paper on which someone wrote down the sky often turns out to be useful later in an unexpected way. The rain records of the [[cheugugi|cheugugi, Korea's old rain gauge]], became data for working out the climate 200 years on.
 * Even the sky we see with our own eyes, like moonlight, changes in people's memories. As with the [[fata-morgana|mirage]] that shows an island that is not there, or [[brocken-spectre|the giant shadow]] on a mountain, what was seen and what was there have to be checked separately.
+* There are other trials in which the weather of the day mattered. In the case of [[boston-massacre-1770|the Boston Massacre]] it was the snowballs, and in [[borden-1892|the Lizzie Borden case]] it was the heat.
 `,
   tail: 'Lincoln saved a man with a record of the sky. But the man who made looking ahead at the sky a job of the state had to hold out alone, blamed for being wrong.',
   src: [
@@ -69,5 +70,5 @@ But the fact that the moon was low does not in itself prove that Duff did not do
     'Great American Trials (Encyclopedia.com): Duff Armstrong Trial, 1858',
     'Mental Floss: How Abraham Lincoln’s Lunar Adventure Followed Him',
   ],
-  stamp: 'f36cce3fca08ba45',
+  stamp: '9d3c8930f74d30c1',
 };

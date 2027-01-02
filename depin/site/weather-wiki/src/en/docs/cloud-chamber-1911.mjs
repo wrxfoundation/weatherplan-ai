@@ -69,6 +69,7 @@ After the prize, Wilson went back to the sky. All his life he studied the electr
 * The Ben Nevis observatory closed after twenty-one years, in 1904[^2].
 * Around the time Wilson left the observatory and began making clouds, [[wilson-bentley|Wilson Bentley]], a farmer in Vermont, was putting snowflakes under a microscope and photographing them. Their names are alike, but the sources read for this article have no record that the two ever met.
 * One of the things measured at the observatory was air pressure. On a mountaintop the reading of a [[barometer|barometer]] is far lower than at the seashore. What a cloud chamber does, in the end, is also to lower the pressure of air all at once.
+* Weather has had a hand in other discoveries: [[becquerel-cloudy-1896|radioactivity on a cloudy day]], and [[penicillin-cold-1928|penicillin in the summer of 1928]].
 `,
   tail: 'The shadow Wilson saw from the mountaintop was called a specter on a mountain in Germany. Why does the giant standing in the mist move whenever you move?',
   src: [
@@ -77,5 +78,5 @@ After the prize, Wilson went back to the sky. All his life he studied the electr
     'Physics Today, American Institute of Physics: C. T. R. Wilson',
   ],
   quotes: 'original',
-  stamp: '87bd9f2dcdfde745',
+  stamp: 'a527f97902783618',
 };

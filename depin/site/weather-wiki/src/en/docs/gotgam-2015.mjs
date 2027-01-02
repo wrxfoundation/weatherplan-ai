@@ -63,6 +63,7 @@ The damage figures differ a little depending on when they were surveyed. Even fo
 * This winter was warm. A strong [[el-nino|El Niño]] was under way in the Pacific.
 * There have also been years when what came in autumn was not rain but a typhoon. They were [[typhoon-sarah-1959|Sarah]] and [[typhoon-maemi-2003|Maemi]], around the time of Chuseok, the harvest festival.
 * The story of drying books in winter sun and wind is in [[pozoe|pozoe]]. For persimmons and for books alike, the enemy was **damp**.
+* [[gotgam-sugar-frost|The white powder]] on a well-dried persimmon is sugar from the fruit itself.
 `,
   tail: 'Farmers were not the only ones who fought the damp. The historians of the Joseon dynasty picked a clear day and went up into the mountains.',
   src: [
@@ -70,5 +71,5 @@ The damage figures differ a little depending on when they were surveyed. Even fo
     'Gyeongnam Shinmun (November 2015): Warmth and humidity damage Hamyang’s dried persimmons (in Korean)',
     'Gyeongbuk Maeil (December 10, 2015): Survey of dried persimmon losses in Sangju (in Korean)',
   ],
-  stamp: '18ee429612d736b9',
+  stamp: 'b52473787d5e3155',
 };

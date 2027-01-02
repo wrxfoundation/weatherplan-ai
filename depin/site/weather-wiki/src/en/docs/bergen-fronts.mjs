@@ -58,6 +58,7 @@ When a front goes by, temperature and wind change all at once. The word is famil
 * Vilhelm also left his name in radio research. As a young man he worked in Germany as an assistant to Heinrich Hertz[^1].
 * The calculation dreamed of in 1904 was first carried out by [[eniac-1950|a computer in 1950]]. Vilhelm died the following year[^3].
 * For how the reading of a single low decided the day of a battle see [[d-day-forecast|The D-Day weather forecast]], and for the man who first put forecasts in a newspaper see [[fitzroy|FitzRoy]]. [*The movement of fronts described here is a shortened version of the textbook account. Real fronts are far more unruly.]
+* One front stays in the same place for half the year: [[kunming-front|the Kunming quasi-stationary front]].
 `,
   tail: 'The calculation Vilhelm dreamed of in 1904 waited half a century. Shall we go to the spring of 1950, when five people gathered in front of a 30-ton machine?',
   src: [
@@ -65,5 +66,5 @@ When a front goes by, temperature and wind change all at once. The word is famil
     'Atlas Obscura: How a Father and Son Helped Create Weather Forecasting as We Know It',
     'Encyclopedia.com, Science and Its Times: The Bergen School of Dynamic Meteorology and Its Dissemination',
   ],
-  stamp: '0811a6209ac266a9',
+  stamp: '1d05b1b3fe6f46d4',
 };

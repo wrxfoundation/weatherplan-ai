@@ -68,6 +68,7 @@ It is usually about 1 cm (0.4 inches) across. Still, it comes just as apples, pe
 * The Vivian hailstone had knobs like horns. Water that had not yet frozen appears to have run along the surface and frozen like icicles[^4].
 * Some of the laboratory's own material gives the date of the Vivian hail as June[^3]. The date in the field survey report is July 23[^2].
 * The clouds that bring hail also bring [[sonagi|sudden showers]], [[megaflash|long lightning]] and sometimes [[tri-state-tornado-1925|tornadoes]].
+* In 2007 the streets of [[bogota-hail-2007|Bogotá]], Colombia, were covered white with ice.
 `,
   tail: 'A sky that drops lumps of ice is surprising enough. What about a sky that drops fish? One town in Honduras waits for that day every year.',
   src: [
@@ -80,5 +81,5 @@ It is usually about 1 cm (0.4 inches) across. Still, it comes just as apples, pe
     'Daegu Ilbo: Weather stories: hail (in Korean)',
     'Royal Meteorological Society, MetLink teaching resources: thunderstorms and hail',
   ],
-  stamp: 'eab2e098d2606f59',
+  stamp: 'e202b6d3c46e2259',
 };

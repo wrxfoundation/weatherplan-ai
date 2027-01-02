@@ -58,6 +58,7 @@ Concrete beat the wind, but it had to fight a new fight with the heat. So Okinaw
 * The Nakamura House is said to have been built with timber bought when a warrior's house in Shuri was taken down around 1720. It is a farmer's house, but its posts are of a wood that was forbidden to farmers at the time[^2].
 * The tiles are red because the clay of this island is rich in iron[^3].
 * The wind on Miyako Island in 1966 goes far beyond the 60 m/s (134 mph) measured at Gosan on Jeju, Korea, in [[typhoon-maemi-2003|Maemi in 2003]]. How the strength of the wind is divided is in the [[beaufort-scale|Beaufort scale]], and the names of typhoons are in [[typhoon-names|typhoon names]].
+* Yonaguni, at Japan’s western edge, is where the drama [[koto-yonaguni-wind|"Dr. Koto’s Clinic"]] was filmed, and an island known for its violent winds.
 `,
   tail: 'In September 2003 the typhoon that left a wind of 74.1 m/s on Miyako Island kept going north. Its next landfall was South Korea.',
   src: [
@@ -67,5 +68,5 @@ Concrete beat the wind, but it had to fight a new fight with the heat. So Okinaw
     'Japan Meteorological Agency: Rankings for the Miyakojima station (in Japanese)',
     'Okinawa Prefecture, Housing Division: Guide to building houses rooted in the local climate, summary edition (in Japanese)',
   ],
-  stamp: 'd44822bb563d781d',
+  stamp: 'f621f0fac645b7f7',
 };

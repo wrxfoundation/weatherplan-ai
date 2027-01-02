@@ -65,6 +65,7 @@ In Uruguay the lightning struck a metal fence, and the cattle grazing along the 
 * In Europe, large livestock that die usually have to be cleared away. That is why, the researchers say, there are few chances to see how a large animal returns to the soil naturally[^7].
 * The story of someone who was struck many times and lived is in [[roy-sullivan|the person struck by lightning seven times]].
 * The place where lightning strikes most often is [[catatumbo|Catatumbo]]. It gets more than two hundred times as much as the plateau in Norway[^2]. The longest lightning flash is [[megaflash|the megaflash]].
+* The Sami, who live with reindeer, divide the year into [[sami-eight-seasons|eight seasons]].
 `,
   tail: 'That was the story of a plateau where there is hardly ever lightning. Shall we go next to a lake where there is lightning night after night?',
   src: [
@@ -77,5 +78,5 @@ In Uruguay the lightning struck a metal fence, and the cattle grazing along the 
     'The Guardian (Yahoo News, 2020): Landscape of fear',
     'US National Weather Service: How Lightning Strikes the Body',
   ],
-  stamp: 'f0f01b3430243bbb',
+  stamp: '53475b46c83794ac',
 };

@@ -84,9 +84,10 @@ In 1944 forces 13 to 17 were added. They are defined only by wind speed, not by 
 * The habit of noting the weather with a single letter, such as b, c or r, also comes from Beaufort's log. The r stands for rain.[^1]
 * In a force 6 wind, overhead wires whistle.[^4]
 * Besides numbers, typhoons are also given names, much as people are. The story is in [[typhoon-names|how typhoons get their names]]. A wind in Korea that went far beyond force 12 can be found in [[typhoon-maemi-2003|Typhoon Maemi]].
+* One workplace that stops according to the strength of the wind is up in [[crane-operator-wind|a crane]].
 `,
   tail: 'Beaufort’s table ends at 12. But what number should we give a wind that lifts a whole house? A Japanese scientist made a new scale for what comes after 12.',
   src: ['UK Met Office Fact Sheet 6: The Beaufort Scale (2023)', 'UK Met Office archive: The Beaufort Scale', 'National Maritime Museum of Ireland: Francis Beaufort', 'Royal Meteorological Society: The Beaufort wind scale', 'Seoul Shinmun (July 19, 1996): Twelve native Korean names for the wind (in Korean)', 'NOAA: The Beaufort wind scale', 'Munhwa Ilbo (April 2, 2004): The 12 grades of wind (in Korean)', 'Korea Meteorological Administration: What is a typhoon? (in Korean)', 'Hong Kong Observatory: Beaufort wind scale'],
   quotes: 'original',
-  stamp: '82ce52b483949a8f',
+  stamp: '30b614f26765ed63',
 };

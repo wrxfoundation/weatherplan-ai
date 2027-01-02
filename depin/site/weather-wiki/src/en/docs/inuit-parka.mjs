@@ -55,6 +55,8 @@ The bigger the number, the colder the outside and the better the clothing holds 
 * Fur clothing does badly in the rain. So at sea, where people got wet, they wore a [[gut-parka|raincoat made of gut]] over it.
 * There was fur on the cuffs and mittens as well. The two meet and block the wind from getting in at the wrist[^2].
 * The house that the same people built of snow is the [[igloo|igloo]]. How much wind sharpens the cold is shown by [[napoleon-1812|the winter of 1812]], and the far end of cold by [[vostok-1983|Vostok]]. When people first wore clothes is traced in [[first-clothes-lice|how lice revealed the beginning of clothing]].
+* [[piblokto|"Arctic hysteria,"]] a term Western explorers brought back from Greenland, is now questioned, beginning with the name itself.
+* How an army parka became street clothing is told in [[fishtail-parka-1951|the fishtail parka]].
 `,
   tail: 'When night fell, where did the people who wore the clothing that won at −22°C sleep? How much warmer than outdoors was it in a house built of snow?',
   src: [
@@ -62,5 +64,5 @@ The bigger the number, the colder the outside and the better the clothing holds 
     'Arctic (2020): A thermal imaging study of caribou skin clothing',
     'US National Park Service: Caribou Skin Clothing',
   ],
-  stamp: 'd02a1cc6df28e007',
+  stamp: '906b165a1afffe0c',
 };

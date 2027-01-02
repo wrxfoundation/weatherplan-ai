@@ -65,6 +65,7 @@ export default {
 * 눈 내린 날의 그리움을 시로 쓴 사람은 [[yun-dongju-snow-map|윤동주]]다.
 * 우리나라에서 겨울 추위가 가장 매서웠던 날은 [[yangpyeong-coldest-day|양평의 영하 32.6도]]에 있다.
 * 긴 겨울밤의 풍습은 [[dongji-patjuk|동지 팥죽]]에서 볼 수 있다.
+* 조선의 겨울 그림으로는 최북의 [[choi-buk-snow-night|눈보라 치는 밤]]도 있다.
 `,
   tail: ['겨울이 와야 알아보는 것이 또 있습니다. 옛사람들은 첫눈을 곱게 싸서 서로에게 보내며 장난을 걸었습니다.', 'first-snow'],
   src: [

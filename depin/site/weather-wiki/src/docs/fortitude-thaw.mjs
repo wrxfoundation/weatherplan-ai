@@ -60,6 +60,7 @@ export default {
 * 연구자들은 옛날에 병이 돌았던 북극 땅에서는 기온과 비를 함께 지켜보아야 한다고 권했다[^6].
 * 얼음 속에 갇힌 사람들의 이야기는 [[the-terror-sea-ice|테러호의 얼음 바다]]에, 추위가 괴물을 깨우는 한국 드라마는 [[kingdom-cold-switch|킹덤]]에 있다.
 * 드라마 속 눈을 만드는 여러 방법은 [[winter-sonata-snow|쌀가루로 내린 눈]]과 [[eternauta-snow|눈이 안 오는 도시의 눈]]에서 볼 수 있다.
+* 언 땅이 녹으며 옛 병이 되살아났다고 이야기되는 일은 실제로도 있었다. [[yamal-anthrax-2016|2016년 야말반도]]다.
 `,
   tail: ['날이 추워지면 움직이는 것들이 있습니다', 'kingdom-cold-switch'],
   src: [['미국 텔레비전 아카데미, 아주 추운 사건', 'https://www.televisionacademy.com/features/news/mix/very-cold-case'], ['핫위스퍼, 「포티튜드」의 가짜 눈', 'https://blog.hotwhopper.com/2015/03/faking-snow-in-fortitude-how-global.html'], ['야후 엔터테인먼트, 제작진이 말한 추위와 눈', 'https://www.yahoo.com/entertainment/fortitude-producers-talk-battling-frigid-temps-unpredictable-snow-235924482.html'], ['AV클럽, 「포티튜드」 마지막 회 평', 'https://www.avclub.com/fortitude-episode-12-1798184154'], ['덴 오브 긱, 「포티튜드」 첫 시즌 결말 평', 'https://www.denofgeek.com/tv/fortitude-series-1-finale-review/'], ['에조바 등, 야말반도 탄저병과 언 땅(에코헬스, 2021년)', 'https://helda.helsinki.fi/server/api/core/bitstreams/a75d899c-d70e-47bf-b550-e94634fd0898/content']],

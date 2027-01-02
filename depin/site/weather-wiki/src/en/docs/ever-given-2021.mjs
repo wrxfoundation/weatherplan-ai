@@ -63,6 +63,7 @@ Four days after the accident the canal authority said that wind was not the main
 * One ship ties together many countries. This one had an owner in Japan, an operator in Taiwan, registration in Panama and a crew from India.[^2][^4]
 * The salvage company worked under a contract that paid nothing if it failed.[^2]
 * How a sandstorm comes at you like a wall is in [[mad-max-sandstorm|the sandstorm in Mad Max: Fury Road]], and how wind was divided into a scale is in the [[beaufort-scale|Beaufort scale]]. Ships are not the only things that grow weak in front of the wind. At [[tacoma-narrows-1940|the Tacoma Narrows Bridge]], too, the side became a sail.
+* At the Panama Canal it was not wind but [[panama-canal-2023|drought]] that held up the ships.
 `,
   tail: 'At Suez a single ship closed a sea route. Eleven years earlier, a single volcano in Iceland had closed the skies over Europe.',
   src: [
@@ -73,5 +74,5 @@ Four days after the accident the canal authority said that wind was not the main
     'Marsh: Ever Given, a catastrophic incident or near miss?',
     'UN Trade and Development (UNCTAD): The Suez Canal blockage and the response at Port Said',
   ],
-  stamp: '9c6c562184a07e14',
+  stamp: '55a5b84b9fc427c8',
 };

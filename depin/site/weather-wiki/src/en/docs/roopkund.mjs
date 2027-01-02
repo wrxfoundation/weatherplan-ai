@@ -61,6 +61,7 @@ What is certain is that hail can kill a number of people. At [[moradabad-hail-18
 * Hikers have carried bones off or piled them up like cairns, so that hardly any complete skeletons are left[^2].
 * Sax said that the pilgrims do not think much of this lake. They have a long way to go, and just bow their heads and pass by[^4].
 * Legends left by the weather are sometimes solved by science, and sometimes only half solved. [[brocken-spectre|The Brocken spectre]] is on the solved side, and [[fish-rain|raining fish]] is still being argued over. For [[sailing-stones|the stones of Death Valley]], which were said to be moved by the wind, the answer was ice.
+* In the same state, Uttarakhand, [[kedarnath-2013|Kedarnath]] was swept in 2013 by heavy rain and the waters of a mountain lake.
 `,
   tail: 'The iron balls in the song are not fully explained yet. The riddle of the moving stones has been solved. Who pushed the stones in the desert?',
   src: [
@@ -69,5 +70,5 @@ What is certain is that hail can kill a number of people. At [[moradabad-hail-18
     'Atlas Obscura: Roop Kund',
     'National Geographic (August 20, 2019): DNA study deepens mystery of lake full of skeletons',
   ],
-  stamp: '9b63331a0135c845',
+  stamp: 'b74e04908116ca12',
 };

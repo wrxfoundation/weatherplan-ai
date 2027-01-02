@@ -62,6 +62,7 @@ Some suggest that the big fires on the mountains may have warmed the air and mad
 * In surveys in the 1970s, rain rituals had already nearly vanished[^1]. But when the drought deepened in the spring of 2012, a village in Gangwon Province held one again for the first time in fifty years[^5].
 * The story of people who decided to measure the rain that fell instead of praying to heaven for it is in [[cheugugi|cheugugi]]. The Giuje Deungnok also has notes on measuring the amount of rain and the height of the water in the streams[^2].
 * The opposite of drought, a year with far too much rain, is in the [[great-flood-1925|great flood of 1925]], and a food that chases away the ghosts of winter is in [[dongji-patjuk|red bean porridge]].
+* In Goryeo, people [[goryeo-rain-shamans|gathered shamans]] to pray for rain.
 `,
   tail: 'The country that prayed for rain was also a country that measured it. Next comes the story of how one iron vessel gathered the rain of a whole country.',
   src: [
@@ -71,5 +72,5 @@ Some suggest that the big fires on the mountains may have warmed the air and mad
     'Encyclopedia of Korean Culture: Taejong’s rain (in Korean)',
     'Seoul Shinmun (June 28, 2012): The first rain ritual in 50 years (in Korean)',
   ],
-  stamp: '795ac5d853eeaaf1',
+  stamp: '74521f40ad8ee436',
 };

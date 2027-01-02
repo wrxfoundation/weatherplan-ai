@@ -59,6 +59,7 @@ Snow that is good for throwing is a little wet. Snow that falls when the tempera
 * His father said that they were proud of him for taking the initiative to make a change, no matter how small[^1].
 * There was also a time when snowballs really did cause trouble. In 1968 a crowd in Philadelphia threw them at [[philadelphia-santa-1968|Santa Claus]].
 * Why snowflakes stick together or fall apart is in [[snow-crystals|snow crystals]], and the customs around the first snow of the year are in [[first-snow|the first snow]]. The story of a village where the snow never stops is in [[snow-country|Snow Country]].
+* During the American Civil War, [[snowball-battle-1864|five thousand soldiers]] had a snowball fight.
 `,
   tail: 'In Korea, too, there was something you were allowed to do when it snowed. On the day of the first snow, they say, you could even lie to the king. Is it true?',
   src: [
@@ -66,5 +67,5 @@ Snow that is good for throwing is a little wet. Snow that falls when the tempera
     'NPR, via WGBH Boston (2018): Snowball Ban Overturned In Colorado Town',
     'Royal Meteorological Society: White Christmas',
   ],
-  stamp: '00f1356f4aae5cfc',
+  stamp: '96a4c4ed55c1a1f8',
 };

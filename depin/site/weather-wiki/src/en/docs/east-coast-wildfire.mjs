@@ -69,6 +69,7 @@ The most urgent job is holding on to the soil. Even if trees are planted again, 
 * Seven employees of the power company who were put on trial over the 2019 fire had their acquittals finalized in 2023. The judgment was that there was not enough evidence to hold individual employees responsible for the broken line[^9]. [*A separate lawsuit between the government and the company, over who should pay back the support money given to residents, went on.]
 * How to judge the strength of the wind by eye is in [[beaufort-scale|the Beaufort wind scale]]. It was only a momentary gust, but the 32 m/s measured in Yangyang in 2005 is a strength close to the top of that table[^1].
 * The record for area was rewritten in 2025 by [[yeongnam-wildfire-2025|the Yeongnam wildfires]]. Why wind that has crossed a mountain is dry is in [[foehn|foehn]], and the conditions that make a wildfire grow are in [[wildfire|wildfires]].
+* The strong wind that blows on this coast each spring is called [[yangganjipung|yangganjipung]].
 `,
   tail: 'Why is the wind that has crossed a mountain hot and dry? The people of the Alps gave this wind a name.',
   src: [
@@ -82,5 +83,5 @@ The most urgent job is holding on to the soil. Even if trees are planted again, 
     'Seoul Shinmun (December 4, 2015): Study of ecosystem recovery in burned areas (in Korean)',
     'The Law Times (Korea): Ruling on the 2019 Goseong wildfire finalized (in Korean)',
   ],
-  stamp: 'c41a16a0ce95d9ae',
+  stamp: '997f9edd1eedb35c',
 };

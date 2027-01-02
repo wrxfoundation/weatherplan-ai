@@ -57,6 +57,7 @@ Even so, it is hard to say that young people vote more on sunny days. There were
 * Once voting early becomes established, the power of one day's weather shrinks further. You can simply avoid the rainy day.
 * Stories of one day's weather changing history are more common in war. So it is with [[d-day-forecast|the Normandy forecast]] and [[napoleon-1812|Napoleon's winter]].
 * There is also a story of people who believed that wind had protected their country. It is the root of the [[kamikaze|kamikaze]].
+* In one election, snow is said to have changed the mayor: [[bilandic-1979|Chicago in 1979]].
 `,
   tail: 'Rain on election day only cut the vote a little. But one forecast in June 1944 changed the date on which hundreds of thousands of people crossed the sea.',
   src: [
@@ -66,5 +67,5 @@ Even so, it is hard to say that young people vote more on sunny days. There were
     'Kyunghyang Shinmun: Weather and turnout on past presidential election days (2017) (in Korean)',
     'Seoul Shinmun: Weather and turnout among young voters (2016) (in Korean)',
   ],
-  stamp: '583e88a9983d8cfb',
+  stamp: '34e8ca4f5d866bf6',
 };

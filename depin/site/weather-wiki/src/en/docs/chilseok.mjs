@@ -59,6 +59,8 @@ Neighboring Japan celebrates the same festival on July 7. That is in the rainy s
 * Villages cleaned out their wells and held a rite[^5].
 * King Gongmin of Goryeo (reigned 1351 to 1374) and his queen made offerings to Gyeonu and Jiknyeo in the palace courtyard[^2].
 * Rain as the sign of a meeting appears in fiction too. The rain in [[sonagi|"The Shower"]] and the rain in [[unsu-joeun-nal|"A Lucky Day"]] are a little sadder. Stories of people who waited for rain and prayed to heaven for it are in [[giuje|rain rituals]].
+* A Joseon poem that holds both rain and parting is [[hongrang-hamgwallyeong|Hongrang’s sijo]].
+* The Japanese poet Basho also wrote of [[basho-milky-way|the Milky Way]], by the sea, around the time of this festival.
 `,
   tail: 'In years when the two stars did not cry, people prayed instead.',
   src: [
@@ -71,5 +73,5 @@ Neighboring Japan celebrates the same festival on July 7. That is in the rainy s
     'Kyunghyang Shinmun (August 4, 2022): Showers in the sweltering heat (in Korean)',
     'Weathernews (Japan, 2026): Look for the weaver and the herder on traditional Tanabata (in Japanese)',
   ],
-  stamp: '6dfc7fdcd342e33d',
+  stamp: 'fa6a322fe3227f7c',
 };

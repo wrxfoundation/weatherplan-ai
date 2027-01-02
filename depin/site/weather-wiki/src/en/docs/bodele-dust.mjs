@@ -57,6 +57,7 @@ These are estimates measured by satellite from 2007 to 2013[^4]. They differ gre
 * Diatoms are single-celled organisms that are common in water even today[^2]. Shells that can be seen only with a microscope piled up to become land, and that land rises again like a cloud.
 * Dust rises on other planets too. Dust that covers a whole planet is in [[martian-storm|the sandstorms of Mars]], and the day when whole fields flew away is in [[black-sunday-1935|Black Sunday]].
 * Wind mixed with dust sometimes colors the rain. The story of those who pursued the truth about a red rain is in [[kerala-red-rain|the red rain of Kerala]].
+* The harmattan, which carries this dust south, also reaches [[cocoa-harmattan|the cocoa farms]] of Ghana.
 `,
   tail: 'The dust of Bodélé came from a lake that dried up. Dust also rises from land that people have plowed. In the spring of 1935, on the plains of the United States, midday turned into night.',
   src: [
@@ -66,5 +67,5 @@ These are estimates measured by satellite from 2007 to 2013[^4]. They differ gre
     'NASA (February 22, 2015): NASA Satellite Reveals How Much Saharan Dust Feeds Amazon’s Plants',
     'NASA Earth Observatory (February 20, 2023): Another Dusty Day in the Bodélé Depression',
   ],
-  stamp: '6f2de34ff414e223',
+  stamp: 'bc718f7f7026fa71',
 };

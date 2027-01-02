@@ -60,6 +60,7 @@ What happens when the number is high? American researchers had twenty-two people
 * He also built a metal chamber that could measure all the air that a person breathed in and out while staying inside. The king paid for it[^3].
 * As he went around arguing for sewers, people in Munich made fun of him as "Dr. Bedbug"[^7].
 * Another story about air that no one knew about until it was measured is [[radon-house-1984|the radon house]]. The day bad air covered a city is in [[great-smog-1952|the Great Smog of London]], and the story of how the weight of air was first measured is in [[barometer|the barometer]].
+* How cholera was linked to the sea is told in [[cholera-sari|cholera and the sari in the Bay of Bengal]]. The story of measuring carbon dioxide in the air every day is in [[keeling-curve|the Keeling curve]].
 `,
   tail: 'The breath people give off does more than make a room stuffy. In a cave in France the breath of visitors covered paintings seventeen thousand years old with white.',
   src: [
@@ -73,5 +74,5 @@ What happens when the number is high? American researchers had twenty-two people
     'Satish and others (2012): carbon dioxide and decision-making',
     'Max von Pettenkofer Institute: History of the institute',
   ],
-  stamp: 'd942b779752b2b0e',
+  stamp: '03c0cd464aeb8a6a',
 };

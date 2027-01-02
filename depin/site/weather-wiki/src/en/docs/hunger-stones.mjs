@@ -73,6 +73,7 @@ For 70 years, from 1636 to 1707, no year was carved at all. Records of drought o
 * Many of the stones were blown up with explosives because they got in the way of boats[^1][^2]. A record of drought was lost to make the channel wider.
 * Since dams were built upstream, the stone at Děčín is seen more often than it used to be. It is said to be exposed for about a third of the year[^2]. These days you need not weep just because you can see it.
 * For an old record of waiting on the sky for rain, see [[cheugugi|the cheugugi]]. The day drought sent the soil up into the sky is [[black-sunday-1935|Black Sunday]], and the year when summer vanished and people starved is [[year-without-summer|the year without a summer]].
+* Drought can also uncover a city. That is how [[zakhiku-2022|Zakhiku]] appeared in Iraq.
 `,
   tail: 'People on the Elbe carved droughts into rock. People in Joseon Korea caught the rain in an iron vessel and measured it with a ruler. Who thought of that vessel first?',
   src: [
@@ -80,5 +81,5 @@ For 70 years, from 1636 to 1707, no year was carved at all. Records of drought o
     'Al Jazeera: If you see me, weep',
     'New Hampshire Public Radio: Drought in Central Europe Reveals Cautionary ‘Hunger Stones’ in Czech River',
   ],
-  stamp: '872f66976df7cb6e',
+  stamp: 'f65d19a74ad52bad',
 };

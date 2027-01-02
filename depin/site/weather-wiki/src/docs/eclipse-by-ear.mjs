@@ -66,6 +66,7 @@ export default {
 * 일식이 지나가는 동안에는 기온이 내려가고 바람이 달라지기도 한다. 그래서 일식은 하늘의 일이면서 **날씨의 일**이기도 하다.
 * 해가 가려지면 전기도 흔들린다. 유럽의 태양광이 한꺼번에 줄었던 날은 [[eclipse-grid-2015|해가 가려진 아침]]에 있다.
 * 조선에서는 일식을 정확히 맞히는 것이 나라의 일이었다. 예보가 어긋난 이야기는 [[eclipse-1422|1각 어긋난 일식]]을 보라.
+* 구름 낀 하늘 아래에서 일식을 기다린 사람으로는 [[eddington-principe-1919|에딩턴]]이 있다.
 `,
   tail: ['일식이 오는 시각을 틀리면 벌을 받던 때가 있었다고요?', 'eclipse-1422'],
   src: [['스미스소니언 매거진 「귀로 일식을 겪게 하는 작은 기계」(2024)', 'https://www.smithsonianmag.com/smart-news/this-handheld-device-allows-blind-people-to-experience-the-solar-eclipse-with-their-ears-180984062/'], ['하버드대학교 천문학 실험실, 소리 상자 소개', 'https://astrolab.fas.harvard.edu/LightSound.html'], ['CBC 라디오 「일식은 어떤 소리일까」(2024)', 'https://www.cbc.ca/radio/asithappens/lightsound-solar-eclipse-1.7163727'], ['행성협회 「눈 없이 겪는 개기일식」(2024)', 'https://www.planetary.org/articles/experiencing-the-total-solar-eclipse-without-sight'], ['유럽지구과학연합 「만지는 우주날씨」(2023)', 'https://blogs.egu.eu/geolog/2023/01/04/a-touch-of-space-weather-an-egu-funded-outreach-project-for-blind-and-visually-impaired-students/']],

@@ -62,6 +62,7 @@ An engineer for the state of Wisconsin said LEDs have an advantage even in winte
 * When we change to something more convenient, what disappears is often a usefulness that never had a name. With traffic lights it was the job of melting snow.
 * How to judge the strength of the wind by eye is in [[beaufort-scale|the Beaufort scale]]. At 16 km/h (10 mph) leaves and small twigs are in constant motion.
 * Cities where snow is rare do not have this worry. How the first snow is decided in Korea is in [[first-snow|first snow]], and the story of a region where snow piles up without end is in [[snow-country|Snow Country]].
+* Another device that helps drivers in the dark and fog is [[cats-eye-1934|the cat’s eye]] set into the road.
 `,
   tail: 'Why does each snowflake that sticks to a traffic light have a different shape?',
   src: [
@@ -70,5 +71,5 @@ An engineer for the state of Wisconsin said LEDs have an advantage even in winte
     'Government Technology (2009): LEDs Save Energy, but Have Winter-Weather Drawback',
     'ABC News (2010): Stoplights’ Unusual, Potentially Deadly Winter Problem',
   ],
-  stamp: 'cf40ffbd9bd59835',
+  stamp: 'ab13e165b2680106',
 };

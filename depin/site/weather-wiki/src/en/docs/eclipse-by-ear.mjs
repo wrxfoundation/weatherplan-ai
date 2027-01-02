@@ -62,6 +62,7 @@ Depending on the source, the number made by the team is given as 900 or as nearl
 * While an eclipse passes, the temperature can drop and the wind can change. So an eclipse is an event in the sky and also **an event in the weather**.
 * When the sun is covered, the power supply wobbles as well. For the day Europe's solar power dropped all at once see [[eclipse-grid-2015|the morning the sun was covered]].
 * In Joseon, the dynasty that ruled Korea from 1392 to 1910, predicting eclipses exactly was a matter of state. For a prediction that went wrong see [[eclipse-1422|the eclipse that came one gak late]].
+* [[eddington-principe-1919|Arthur Eddington]] waited for an eclipse under a cloudy sky.
 `,
   tail: 'There was a time when people were punished for getting the hour of an eclipse wrong?',
   src: [
@@ -72,5 +73,5 @@ Depending on the source, the number made by the team is given as 900 or as nearl
     'European Geosciences Union (2023): A touch of space weather! An EGU funded outreach project for blind and visually impaired students',
   ],
   quotes: 'original',
-  stamp: '8615ef8e0fdab509',
+  stamp: 'd22032d8bcc1630b',
 };

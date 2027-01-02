@@ -64,6 +64,7 @@ Jainism, a neighboring religion, has a story that is just like it. When the teac
 * When monsoon clouds catch on mountains, the rain swells beyond all control. [[mawsynram|Mawsynram]] is such a place.
 * In a Japanese film, too, a story was born in a place where people waited out the rain. See [[rashomon-rain|the rain of Rashomon]].
 * In the north of Australia the rainbow in the sky is seen as a serpent. It is [[rainbow-serpent|the Rainbow Serpent]].
+* Bhutan, a Buddhist country, has [[bhutan-blessed-rain|a Blessed Rainy Day]], when water is believed to turn holy.
 `,
   tail: 'Three people gather under a broken gate to get out of the rain. While they wait for it to stop they talk over a certain event, and every account is different. How was that pounding rain made?',
   src: [
@@ -74,5 +75,5 @@ Jainism, a neighboring religion, has a story that is just like it. When the teac
     'Press Information Bureau, Government of India: New normal monsoon dates (2020)',
     'Wisdom Library: The Great Chronicle of Buddhas (Mingun Sayadaw)',
   ],
-  stamp: '459bf2c85f4be573',
+  stamp: '5fa6a3a591e9d19e',
 };

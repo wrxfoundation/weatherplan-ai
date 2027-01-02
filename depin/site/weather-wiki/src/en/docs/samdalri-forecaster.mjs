@@ -56,6 +56,7 @@ The island's fire and safety headquarters recorded 102 accidents involving haeny
 * By experience and skill, haenyeo are ranked as hagun, junggun and sanggun. The sanggun, the most skilled, lead the others. The culture of Jeju haenyeo was added to UNESCO's list of Intangible Cultural Heritage in 2016[^6].
 * In the summer of 2024 the water around Jeju rose above 30°C (86°F), and haenyeo said that the sea was like a desert[^8].
 * The story of an island of wind and stone walls is in [[jeju-wind-wall|Jeju's stone walls]]. A typhoon that passed over Jeju is in [[typhoon-maemi-2003|Typhoon Maemi]].
+* In Japanese drama, the weather forecaster is Mone, in [[okaeri-mone-forecast|"Welcome Home, Monet."]]
 `,
   tail: 'There is a reason why stone walls full of holes stay standing even in a typhoon.',
   src: [
@@ -68,5 +69,5 @@ The island's fire and safety headquarters recorded 102 accidents involving haeny
     'Kyunghyang Shinmun: Accident statistics for Jeju haenyeo (in Korean)',
     'Weekly Kyunghyang: The sea that became a desert, and the haenyeo (in Korean)',
   ],
-  stamp: '590596b11fae55d0',
+  stamp: 'af07d8db6d283e4e',
 };

@@ -81,9 +81,10 @@ When the inversion is very strong, light is trapped between the layers of air an
 * That there is no Crocker Land was confirmed again in 1938, when an airplane flew over the area[^7].
 * A mirage has even made the sun rise early. On January 24, 1597, the Barents expedition, wintering on Novaya Zemlya, saw a sun that should still have been below the horizon[^11]. A sunrise like that is now called the Novaya Zemlya effect[^1].
 * The giant that appears on mountain mist, the [[brocken-spectre|Brocken spectre]], is not a mirage but a shadow. The light at the tip of a mast, [[st-elmos-fire|St. Elmo's fire]], is electricity. The ghosts that sailors saw were not all of one kind.
+* In the polar regions, a mirage once raised [[novaya-zemlya-1597|the Sun two weeks early]]. One hypothesis puts a mirage on [[titanic-1912|the night of the Titanic]].
 `,
   tail: 'We have found out why ships float in the sky. Then is there really something in the sea where ships and planes are said to vanish?',
   src: ['WMO International Cloud Atlas: Mirage', 'San Diego State University (Andrew T. Young): Fata Morgana', 'Encyclopædia Britannica, 1860 edition: Fata Morgana', 'Polar Record (2022): In search of the origin of an Antarctic ghost ship', 'Country Life: What really happened to the Flying Dutchman?', 'Robert Peary, Nearest the Pole (1907, Project Gutenberg)', 'National Geographic: The Mysterious Discovery of a Continent That Wasn’t There', 'Mental Floss: The Legendary Arctic Island That Didn’t Actually Exist', 'Nunatsiaq News (Kenn Harper): Crocker Land, an Arctic mirage', 'Yahoo News UK: Walker stunned to see ship hovering high above sea off Cornwall', 'Arctic (1998): astronomical observations on the third Barents voyage'],
   quotes: 'original',
-  stamp: '7a80957e4fb0f089',
+  stamp: '9b167fb7480d2cb9',
 };

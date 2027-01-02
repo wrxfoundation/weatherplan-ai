@@ -59,6 +59,7 @@ export default {
 * 해녀는 경력과 솜씨에 따라 하군, 중군, 상군으로 나뉜다. 상군이 나머지를 이끈다. 제주해녀문화는 2016년 유네스코 인류무형문화유산에 올랐다[^6].
 * 2024년 여름 제주 바다의 수온이 30도를 넘었고, 해녀들은 바다가 사막 같다고 말했다[^8].
 * 바람과 돌담의 섬 이야기는 [[jeju-wind-wall|제주 돌담]]에, 제주를 지나간 태풍 이야기는 [[typhoon-maemi-2003|태풍 매미]]에 있다.
+* 일본 드라마의 기상예보사로는 [[okaeri-mone-forecast|「어서 와 모네」]]의 모네가 있다.
 `,
   tail: ['구멍 숭숭한 돌담이 태풍에도 안 무너지는 까닭이 있습니다', 'jeju-wind-wall'],
   src: [['더팩트, 「웰컴투 삼달리」 예보관 용필', 'https://news.tf.co.kr/read/ogmeta/2053527.htm'], ['Dramabeans, 「웰컴투 삼달리」 7~8회', 'https://dramabeans.com/2023/12/welcome-to-samdal-ri-episodes-7-8'], ['The Review Geek, 「웰컴투 삼달리」 9회', 'https://www.thereviewgeek.com/welcometosamdalri-s1e9review/'], ['제주지방기상청, 예보 업무', 'https://www.kma.go.kr/jeju/html/info/business02.jsp'], ['연합뉴스, 한라산 방패설은 사실일까', 'https://v.daum.net/v/20250726090311661'], ['유네스코, 제주해녀문화', 'https://ich.unesco.org/en/RL/culture-of-jeju-haenyeo-women-divers-01068'], ['경향신문, 제주 해녀 안전사고 통계', 'https://www.khan.co.kr/article/202505021311001'], ['주간경향, 사막이 된 바다와 해녀', 'https://weekly.khan.co.kr/article/202410070600001']],

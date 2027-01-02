@@ -64,6 +64,7 @@ The weather hid the side that was running away. That does not mean that the weat
 * A medal was awarded to the leader of the biplanes that did not come back. It is said that a German captain on the other side, watching them fly, also said that he felt sorry for them[^3].
 * Three months later clouds hid a fleet in the Pacific as well. That is the article on [[coral-sea-front-1942|the front in the Coral Sea]].
 * An operation that waited for clear weather can be seen in [[d-day-forecast|the Normandy landings]].
+* Two years earlier, the same Channel had given calm seas to the boats at [[dunkirk-1940|Dunkirk]].
 `,
   tail: 'Three months later, in a southern sea. A band of clouds changes sides overnight.',
   src: [
@@ -71,5 +72,5 @@ The weather hid the side that was running away. That does not mean that the weat
     'Royal Air Force: Squadron Leader Bill Igoe and the 1942 Channel Dash',
     "Defense Media Network: The Kriegsmarine's Channel Dash",
   ],
-  stamp: '2de44d180d27b9f7',
+  stamp: '22169e9b0b423057',
 };

@@ -59,6 +59,7 @@ If the weather redrew the tracks, then they would all come to look alike even th
 * In 2009 similar prints appeared in a garden in North Devon. A biologist who looked into it said it was probably a rabbit or hare[^2].
 * Some doubt whether anyone could make out a clear hoof shape in 5 cm marks on snow. People easily see what they have been told[^3].
 * An English winter so cold that it froze the river is in [[thames-frost-fair|The frost fairs on the Thames]], and the tracks of stones that moved by themselves are in [[sailing-stones|The sailing stones]].
+* Someone with good reason to fear footprints in the snow was [[north-pond-hermit|the North Pond Hermit]], a burglar who lived hidden in the woods.
 `,
   tail: 'The marks in the snow could at least be touched. At sea a whole ship appears and then vanishes. Before dawn one day in 1881, thirteen people together saw such a ship.',
   src: [
@@ -66,5 +67,5 @@ If the weather redrew the tracks, then they would all come to look alike even th
     'Mental Floss: The Ongoing Mystery of the Devil’s Footprints',
     'Skeptoid, episode 31: The Devil Walked in Devon',
   ],
-  stamp: '82edc3b5b333da1b',
+  stamp: 'fc4fc6d4bd23a642',
 };

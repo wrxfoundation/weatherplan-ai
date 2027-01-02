@@ -61,6 +61,7 @@ Asked whether climate change is the cause, scientists too are careful. If the se
 * Rain in the desert does not always bring bad things. In [[atacama|the Atacama]], one of the driest places in the world, fields of flowers spread out after rain.
 * In the Pacific, the seesaw of sea temperature is called [[el-nino|El Niño]]. The Indian Ocean Dipole is something like its cousin next door.
 * There was also a day when what covered the sky was not insects but soil. It was [[black-sunday-1935|Black Sunday]] in the United States.
+* Wind carrying swarms of locusts also appears in [[egypt-locust-wind|the Bible’s story of Egypt]].
 `,
   tail: 'The sea only gets a little warmer, and the weather on the other side of the Earth changes. There is a story from the Pacific too.',
   src: [
@@ -68,5 +69,5 @@ Asked whether climate change is the cause, scientists too are careful. If the se
     'Food and Agriculture Organization of the United Nations (2019): FAO sounds alarm on Desert Locust outbreak',
     'Carbon Brief (2020): Are the 2019-20 locust swarms linked to climate change?',
   ],
-  stamp: '0e0dbfcacafdca81',
+  stamp: 'd2433c49d3a4dc87',
 };

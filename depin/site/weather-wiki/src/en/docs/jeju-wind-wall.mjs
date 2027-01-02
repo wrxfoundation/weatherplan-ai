@@ -56,6 +56,7 @@ They concluded that Hallasan is not a shield that breaks a typhoon, but that it 
 * The drama's Korean title, "Pokssak Sogatsuda", is Jeju dialect for "you have worked so hard, thank you"[^8]. [*To speakers of standard Korean it sounds like "you have been completely fooled". It is not an insult.]
 * The old passenger ship that Gwan-sik boards is a research vessel of Pukyong National University. The ship on which the couple run away to Busan is a training ship of Korea Maritime and Ocean University[^1].
 * Another typhoon that clawed at Jeju and is still talked about is [[typhoon-sarah-1959|Sarah]], at Chuseok in 1959. A story of a fishing boat that met a storm at sea is in [[perfect-storm-1991|"The Perfect Storm"]].
+* When snow joins the wind, the island shuts its door. That happened at [[jeju-airport-snow-2016|Jeju’s airport]] in January 2016.
 `,
   tail: 'What kind of typhoon was it that shook the anemometer at Gosan that day?',
   src: [
@@ -68,5 +69,5 @@ They concluded that Hallasan is not a shield that breaks a typhoon, but that it 
     'Analysis of wind intensity in typhoons passing Jeju (conference paper, in Korean)',
     'The Economist Korea: Filming locations of "When Life Gives You Tangerines" (in Korean)',
   ],
-  stamp: 'e6dde205330de25a',
+  stamp: 'ffb29a365c30ffb8',
 };

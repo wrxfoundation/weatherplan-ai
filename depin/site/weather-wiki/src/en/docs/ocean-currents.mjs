@@ -65,6 +65,7 @@ In the past people estimated them by writing down how far ships had been carried
 * In seas where cold water wells up, a lot of fish are caught. That is because the nutrients of the depths come up with it[^3].
 * A current map of the East Sea and the waters around Dokdo made by Korea has been in middle and high school textbooks since 2018. It took six years to draw[^7].
 * [[rip-current|A rip current]], which flows out from the shore to the open sea, has a similar name, but it is a short flow that appears and disappears only at beaches.
+* [[upwelling|Upwelling]], when cold water rises from the deep, is made by the wind.
 `,
   tail: 'When too much cold water wells up in the sea at the equator, the weather of the whole world tilts.',
   src: [
@@ -76,5 +77,5 @@ In the past people estimated them by writing down how far ships had been carried
     'Encyclopedia of Korean Culture: ocean currents (in Korean)',
     'Etoday: a map of currents that names the East Sea and Dokdo (July 13, 2020, in Korean)',
   ],
-  stamp: 'de213ad99dbdfba0',
+  stamp: '9f3e2d958ebb714c',
 };

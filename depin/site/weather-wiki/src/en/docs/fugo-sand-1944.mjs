@@ -72,6 +72,7 @@ But winter, when the wind is strongest, is also the season when forests are wet 
 * One balloon caught on power lines at Hanford, Washington, and briefly stopped the plant that was making material for the atomic bomb[^4].
 * Japan was not the only country to send balloons to an enemy on the wind. Britain sent weather balloons toward Germany in the same war. [*Balloons launched from Britain ride the west wind to Germany, but the other way around was difficult. The wind, you might say, took only one side.]
 * Another war story about people who trusted in the wind is [[kamikaze|the kamikaze]].
+* Britain sent balloons on the wind, too, in [[operation-outward-1940|Operation Outward]].
 `,
   tail: 'The United States decided not to talk about the balloons. In fact balloons were not the only thing that could not be mentioned then. All through the war, you could not even say freely that it was raining.',
   src: [
@@ -81,5 +82,5 @@ But winter, when the wind is strongest, is also the season when forests are wet 
     'University of Houston, College of Engineering: Balloon Bombs',
     'US Geological Survey: Beach sediment samples from Ichinomiya and Julia Gardner',
   ],
-  stamp: 'ad7d640d20ad0912',
+  stamp: '39836b3a084d6761',
 };

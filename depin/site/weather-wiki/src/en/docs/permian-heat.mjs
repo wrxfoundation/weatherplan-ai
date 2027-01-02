@@ -67,6 +67,7 @@ The shape of the continents is different, so this does not mean that the same th
 * What would the weather be like if the continents came together again? A calculation of that distant future is in [[pangea-ultima|the weather 250 million years from now]].
 * How El Niño in our own age can shake the land is shown by [[peru-1925|Peru in 1925]].
 * One of the groups that took over the empty places after this extinction was the dinosaurs[^3].
+* Before this, in the Carboniferous, the air was rich in oxygen and [[giant-dragonfly-air|giant insects like dragonflies]] flew in it.
 `,
   tail: 'After the scorching heat came rain. Have you heard the story of the rain that went on for more than a million years?',
   src: [
@@ -76,5 +77,5 @@ The shape of the continents is different, so this does not mean that the same th
     'University of Leeds, EurekAlert: Tropical collapse caused by lethal heat (2012)',
   ],
   quotes: 'original',
-  stamp: '6c8fb6177adc08fe',
+  stamp: '4b8608355c78dc9b',
 };

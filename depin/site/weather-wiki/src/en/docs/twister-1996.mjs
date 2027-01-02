@@ -64,6 +64,7 @@ There was one TOTO, and these days people lay out many. Small towers 1 m high an
 * A film that retells a real storm at sea is "[[perfect-storm-1991|The Perfect Storm]]".
 * What first drew Samaras to the weather was [[oz-tornado|the cyclone in "The Wizard of Oz"]], the one that carried off Dorothy and Toto[^4].
 * The man who made the grade called F4 was [[fujita|Fujita Tetsuya]]. His method was to look at the damage and work back to the wind. [[tri-state-tornado-1925|The tornado of 1925]], which crossed three states, came long before the scale existed.
+* In [[twisters-2024|"Twisters,"]] the 2024 follow-up, they try to erase a tornado.
 `,
   tail: 'What kind of cyclone did the dog who lent the drum its name ride in the first place? Had the author ever been through one?',
   src: [
@@ -74,5 +75,5 @@ There was one TOTO, and these days people lay out many. Small towers 1 m high an
     'National Weather Service, Sioux Falls: Pressure drop in the Manchester tornado of June 24, 2003',
     'NOAA: "Twisters" and the facts about tornadoes (2024)',
   ],
-  stamp: '974e537bf76ad55a',
+  stamp: 'd1accfdc9cfbd5f1',
 };

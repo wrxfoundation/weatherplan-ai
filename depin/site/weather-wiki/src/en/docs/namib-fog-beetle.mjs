@@ -68,6 +68,7 @@ The beetles differ in size, so the order changes when you divide by area. The sm
 * In this desert the fog comes about once a month, but irregularly. There is concern that it may decrease as the climate changes[^1].
 * Some plants have chosen to wait for rain and bloom all at once. Those are the [[desert-bloom|flower fields of the desert]].
 * In Korea, talk of fog brings to mind [[mujin-fog|Mujin]], the foggy town of a well-known story. The fog in the story traps people. The fog of the Namib keeps insects alive.
+* [[desert-moss|A desert moss]] also draws water from fog. On Namibia’s Skeleton Coast, the people of [[dunedin-star-1942|the Dunedin Star]] waited for rescue in 1942.
 `,
   tail: 'They say there are flowers that wait quietly for years until rain comes.',
   src: [
@@ -76,5 +77,5 @@ The beetles differ in size, so the order changes when you divide by area. The sm
     'Nørgaard & Dacke, Fog-basking behaviour and water collection efficiency in Namib Desert Darkling beetles (Frontiers in Zoology, 2010)',
     'Lund University: publication record (2010)',
   ],
-  stamp: '024cfdf1f9f76c15',
+  stamp: '1ea8c16f715d2863',
 };

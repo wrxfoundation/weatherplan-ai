@@ -69,6 +69,7 @@ There is an idea in the title of the book as well. In the Hawaiian world it is n
 * Where is the village that gets the most rain in a year? The answer is in [[mawsynram|Mawsynram and Cherrapunji]].
 * A place on Earth that hardly knows rain is in [[atacama|The Atacama Desert]].
 * The mother and daughter never actually counted, but they are sure that Hilo has the most rain names and that on Oahu it is Nuuanu. Some rains told people when the fish would bite, and some rains at sea told them of danger[^2].
+* Places with plenty of rain have plenty of words for it. [[galicia-rain|Galicia]], in Spain, is one.
 `,
   tail: 'Hawaiians gave rain 200 names. How do people cope in the village where the most rain falls?',
   src: [
@@ -77,5 +78,5 @@ There is an idea in the title of the book as well. In the Hawaiian world it is n
     'Living Archives: Call Me by Your Rain',
     'Kamehameha Publishing: About Hānau Ka Ua',
   ],
-  stamp: 'e39578f22e1c0ad6',
+  stamp: '53e89e0fe8c37308',
 };

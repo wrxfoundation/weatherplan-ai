@@ -66,6 +66,7 @@ export default {
 * 해가 뜨지 않는 마을을 무대로 한 이야기는 [[night-country-polar|트루 디텍티브, 해가 뜨지 않는 마을]]에서 다룬다.
 * 같은 기울기가 우리나라에서는 [[four-seasons|사계절]]을 만든다. 우리의 가장 긴 밤은 [[dongji-patjuk|동지]]다.
 * 지구가 아예 옆으로 누웠다면 극야가 온 세상에 왔을 것이다. [[earth-sideways|지구가 옆으로 누우면]]에서 상상해 보았다.
+* 해가 진 뒤에도 하늘이 밝은 때는 [[twilight|박명]]이라고 한다.
 `,
   tail: ['해가 없는 하늘을 밝히는 초록빛은 무엇일까?', 'aurora'],
   src: [['내셔널 지오그래픽, 극야란 무엇인가', 'https://www.nationalgeographic.com/environment/article/polar-night-arctic-antarctic'],

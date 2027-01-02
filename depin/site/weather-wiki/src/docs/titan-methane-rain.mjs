@@ -70,6 +70,7 @@ export default {
 * 미국 항공우주국은 타이탄에 날개가 도는 탐사선 **드래건플라이**를 보낼 준비를 하고 있다. 타이탄의 하루는 지구의 16일이고, 하루나 이틀에 한 번씩 날아 자리를 옮길 계획이다[^6]. 이 일을 이끄는 사람도 터틀이다.
 * 비가 땅에 한 번도 닿지 못하는 [[venus-acid-rain|금성]]과 견주면 타이탄은 훨씬 지구를 닮았다.
 * 지구에서 비가 많이 오기로 손꼽히는 마을은 인도의 [[mawsynram|마우신람]]이다. 비가 가장 드문 곳을 꼽을 때는 [[atacama|아타카마 사막]]이 빠지지 않는다. 타이탄의 적도는 아타카마 쪽에 가깝다.
+* 더 먼 명왕성에서는 [[pluto-heart|하트 모양의 질소 얼음]]이 바람을 일으킨다.
 `,
   tail: ['타이탄이 도는 토성의 북극에는 육각형 구름이 있다', 'saturn-hexagon'],
   src: [['애스트로노미, 타이탄의 메탄 빗방울은 얼마나 클까', 'https://www.astronomy.com/science/how-big-would-methane-raindrops-be-on-titan/'], ['유럽우주국(ESA), 보고 만지고 냄새 맡은 타이탄 (2005)', 'https://www.esa.int/Science_Exploration/Space_Science/Cassini-Huygens/Seeing_touching_and_smelling_the_extraordinarily_Earth-like_world_of_Titan'], ['피직스 투데이, 변해 가는 타이탄의 얼굴 (2008)', 'https://physicstoday.aip.org/features/the-changing-face-of-titan-1760093601423'], ['미국 항공우주국 제트추진연구소, 계절 비가 바꾼 타이탄 (2011)', 'https://www.jpl.nasa.gov/news/cassini-sees-seasonal-rains-transform-titans-surface/'], ['내셔널 지오그래픽, 타이탄의 4월 소나기 (2011)', 'https://www.nationalgeographic.com/science/article/110317-saturn-moon-titan-april-rain-spring-clouds-space-science'], ['미국 항공우주국(NASA), 드래건플라이 임무', 'https://science.nasa.gov/mission/dragonfly/']],

@@ -53,6 +53,7 @@ There is also a reason why the storms of this region turn fierce in the fall. Th
 * In the same fall of 1819, in England, Keats wrote [[keats-to-autumn|"To Autumn"]]. One wrote down a storm, and the other quiet sunshine.
 * Another kind of weather the Shelleys lived through is in [[year-without-summer|the year without a summer]]. In a villa where the rain of that year had shut them in, Mary Shelley's "Frankenstein" was born.
 * Writing the wind down in numbers is the job of [[beaufort-scale|the Beaufort scale]].
+* In British stories, the east wind brings unexpected guests. That is how [[mary-poppins-east-wind|Mary Poppins]] came.
 `,
   tail: 'The clouds Shelley told apart without names are now all called by ten. Which of them is the cloud like hair?',
   src: [
@@ -61,5 +62,5 @@ There is also a reason why the storms of this region turn fierce in the fall. Th
     'The Irish Times: Percy Shelley, a keen observer of clouds',
     'George Mason University: "Ode to the West Wind", text and notes',
   ],
-  stamp: '9de047d9519ab733',
+  stamp: 'c04feb4ab658bf8e',
 };

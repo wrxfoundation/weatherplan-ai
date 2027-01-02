@@ -57,6 +57,7 @@ In 1890 a clock tower went up on the seafront at South Shields. There was anothe
 * The idea of giving notice of storms in advance, so that ships would not go out at all, came 70 years later. It is the storm warning of [[fitzroy|Admiral FitzRoy]].
 * The person who measured wind by how a ship looks in front of it is [[beaufort-scale|Beaufort]]. The wind that breaks ships is at the top of his scale.
 * There was also a wreck that became literature. News of the ship that ran aground on Bermuda in 1609 is believed to have led to Shakespeare's [[tempest-1609|The Tempest]].
+* For a story of too many people in one lifeboat, see [[william-brown-1841|the William Brown]].
 `,
   tail: 'A lifeboat goes into the storm. But one admiral had a different idea. What if people were told before the storm came? The words he made up for it are weather forecast.',
   src: [
@@ -65,5 +66,5 @@ In 1890 a clock tower went up on the seafront at South Shields. There was anothe
     'National Maritime Museum, Maritime Memorials: M5784',
   ],
   quotes: 'original',
-  stamp: '017f5ce98a17ca8b',
+  stamp: '069d9e4a40673804',
 };

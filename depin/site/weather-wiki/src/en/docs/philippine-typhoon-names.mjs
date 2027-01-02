@@ -55,6 +55,7 @@ This difference leads to something curious. Even a weak tropical depression that
 * The names are set several years in advance. Harurot, which swept across northern Luzon in 2003, was a name given long before the typhoon formed. The world called this typhoon Imbudo, and that name too is a word from the Philippines[^2].
 * The history of warning of typhoons in the Philippines goes back much further. In 1879 a priest in Manila forecast a typhoon. That story is in [[manila-observatory|Father Faura's typhoon forecast]].
 * In Germany, by contrast, the names of lows are sold for money. See [[berlin-name-a-low|the university that sells names for the weather]].
+* On rainy mornings, Filipinos turn to a chocolate porridge called [[champorado-rain|champorado]].
 `,
   tail: 'Typhoon forecasting in the Philippines began on the roof of a school. There was a day when one priest brought every ship in the harbor to a halt.',
   src: [
@@ -63,5 +64,5 @@ This difference leads to something curious. Even a weak tropical depression that
     'PAGASA (2025): Eight typhoon names retired for 2024',
     'GMA News (2011): Why and how storms get their names',
   ],
-  stamp: 'c8fa6844422e58a5',
+  stamp: '37b004c5673567c4',
 };

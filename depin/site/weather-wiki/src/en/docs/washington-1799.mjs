@@ -65,6 +65,7 @@ Diaries like this have now become **climate data**. They are among the few lines
 * Writing down the weather every day was also done in the royal palace of Joseon, in Korea. That is how the depth of rain measured with [[cheugugi|the cheugugi]], the Korean rain gauge, has come down to us.
 * In Europe the [[barometer|barometer]] hung on living-room walls before the thermometer did.
 * An example of weather notes that found a use 200 years later is [[thames-frost-fair|the frost fairs on the Thames]].
+* The story that the weather killed a president also follows [[harrison-1841|William Henry Harrison]].
 `,
   tail: 'Washington read a thermometer. About 350 years before him there was a king who had a whole country measure the depth of its rain by one ruler.',
   src: [
@@ -74,5 +75,5 @@ Diaries like this have now become **climate data**. They are among the few lines
     'Mount Vernon, Digital Encyclopedia: The Death of George Washington',
     'The Philadelphia Inquirer (2015): The general’s final hours',
   ],
-  stamp: '83e18234df136d8c',
+  stamp: 'a3d9f4c46edfbe64',
 };

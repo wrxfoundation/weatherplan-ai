@@ -61,6 +61,7 @@ The dates differ slightly, but the stories are alike. To Koreans, who have jangm
 * The best-known custom of foretelling a season from one day's weather is [[groundhog-day|Groundhog Day]] in the United States.
 * There really was a year when a whole summer vanished. It was 1816, [[year-without-summer|the year without a summer]].
 * Joseon Korea, which sent a vessel for measuring rain all over the country, might have seen through this saying quickly. That vessel is [[cheugugi|the cheugugi]].
+* In Korea, people count [[childrens-day|rain on Children’s Day]].
 `,
   tail: 'The real hero that the saying missed was a wind 10 km up in the sky. How was that wind discovered?',
   src: [
@@ -68,5 +69,5 @@ The dates differ slightly, but the stories are alike. To Koreans, who have jangm
     'University of Reading: How to predict the summer weather, magic, miracle and meteorology',
     'Country Life: Is there a germ of truth in St Swithin’s Day weather predictions?',
   ],
-  stamp: '11104cb409b4eb49',
+  stamp: 'da6e29cd58e338ce',
 };

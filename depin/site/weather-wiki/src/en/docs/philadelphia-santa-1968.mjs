@@ -60,6 +60,7 @@ To make a snowball, snow has to be **wet** enough. The Royal Meteorological Soci
 * In 2008 the club **itself** held an event to mark the 40th anniversary[^1].
 * Olivo became a minor hero, and when he died in 2015 the local press ran a long obituary[^3].
 * Why snow makes people's hearts beat faster is in [[first-snow|the first snow]], and the shape of a single snowflake is in [[snow-crystals|snow crystals]]. The novel in which snow is the whole setting is [[snow-country|Snow Country]].
+* A year earlier, the championship game in Green Bay was played in cold that [[ice-bowl-1967|froze the whistle to the referee’s lips]].
 `,
   tail: 'What is the difference between snow that is good for throwing and snow that just blows around? The answer lies in the shape of the flakes and the temperature that day.',
   src: [
@@ -68,5 +69,5 @@ To make a snowball, snow has to be **wet** enough. The Royal Meteorological Soci
     'NPR, via NPR Illinois (2018): Philly Frustration, 1968',
     'Royal Meteorological Society: White Christmas',
   ],
-  stamp: '2eea592120a9d0af',
+  stamp: '03a3b4a91a313ba5',
 };

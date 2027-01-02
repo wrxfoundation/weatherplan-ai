@@ -57,6 +57,7 @@ The coldest time of year in Korea is January, not the solstice. The heat held by
 * The Korean word for the eleventh lunar month, dongjitdal, means "solstice month", because the winter solstice always falls in it. The food and customs of the day are in [[dongji-patjuk|red bean porridge at the winter solstice]].
 * The later poet Im Je wrote a sijo at Hwang Jini's grave, grieving that there was no one left to offer him a cup of wine[^3].
 * The place that recorded Korea's deepest cold is [[yangpyeong-coldest-day|Yangpyeong]]. A modern poem that writes longing on a winter window is [[jeong-jiyong-window|Jeong Ji-yong's "Windowpane"]].
+* [[hongrang-hamgwallyeong|Hongrang]], another gisaeng poet of Joseon, sent off a sijo from a mountain pass in the rain.
 `,
   tail: 'On that long night, the one Hwang Jini wanted to cut and keep, people cooked a red porridge and sprinkled it on their doors. Why red beans, of all things?',
   src: [
@@ -66,5 +67,5 @@ The coldest time of year in Korea is January, not the solstice. The heat held by
     'Sunrise-Sunset: Sunrise and sunset times in Seoul, December 2026 (in Korean)',
     'Kyongbuk Maeil: How many seconds a day does daylight gain after the winter solstice? (in Korean)',
   ],
-  stamp: '6b92acc69178cda3',
+  stamp: 'cacc244d0d8f9ecd',
 };

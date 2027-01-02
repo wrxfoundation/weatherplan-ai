@@ -62,6 +62,7 @@ The human body stands up worse to wet cold than to dry cold. Water takes away he
 * A pilot who came down in the sea had about 20 minutes. The water was that cold[^3].
 * These islands have gusts that suddenly pour down off the mountains. The word used there is **williwaw**[^2][^3].
 * For a story of fog that hid a city, see [[great-smog-1952|The Great Smog of London]], and for a city famous for its fog, see [[mujin-fog|The fog of Mujin]]. If it is the cold itself you are curious about, see [[vostok-1983|the temperature at Vostok]].
+* On nearby [[kiska-fog-1943|Kiska]], the landing came after the Japanese had already slipped away in the fog.
 `,
   tail: 'The following spring, in Italy, there was a general who waited twenty days for just three clear ones.',
   src: [
@@ -69,5 +70,5 @@ The human body stands up worse to wet cold than to dry cold. Water takes away he
     'Warfare History Network: Bitter Cold, Bitter War: The Aleutian Islands in WWII',
     'US National Park Service newsletter: Williwaw, July-August-September 2020',
   ],
-  stamp: '1bee368199ef8e4c',
+  stamp: '9e4032239f39032f',
 };

@@ -67,6 +67,7 @@ The temperature a plant can stand also differs by fruit and by stage of growth. 
 * Cold air flows downhill and collects like water. Even within one orchard, the low hollow freezes first[^3]. The [[yangpyeong-coldest-day|famous cold of Yangpyeong]], in Korea, was also made by cold air that had pooled this way.
 * Wind that has crossed a mountain does the opposite and warms the spring all of a sudden. That is the [[foehn|foehn]]. Blossoms that wake up early are weaker when the next frost comes.
 * One man gave his whole life to the shapes of ice crystals, the [[wilson-bentley|farmer who photographed snowflakes]].
+* How frost forms is told in [[dew-and-frost|dew and frost]]. The flower farms of Colombia face [[valentine-rose-frost|frost in the weeks before Valentine’s Day]] every year.
 `,
   tail: 'There was a farmer who spent his life looking closely at how ice grows.',
   src: [
@@ -74,5 +75,5 @@ The temperature a plant can stand also differs by fruit and by stage of growth. 
     'University of Georgia: Commercial Freeze Protection for Fruits and Vegetables',
     'University of Florida: Stone Fruit, Frost Protection',
   ],
-  stamp: '39abb1561edf9070',
+  stamp: '80ae75b60f7bc70c',
 };

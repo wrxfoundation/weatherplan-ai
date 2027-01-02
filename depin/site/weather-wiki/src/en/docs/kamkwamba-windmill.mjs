@@ -66,6 +66,8 @@ When the wind pushes the blades the wheel turns, and a small generator containin
 * Later he also worked on wells and solar power for the village and on preventing malaria[^1][^3].
 * The day a drought blew the ground itself away is in [[black-sunday-1935|Black Sunday]], and what goes on in the ocean to govern the rain is in [[el-nino|El Niño]].
 * The scale for measuring how strong the wind is can be found in [[beaufort-scale|the Beaufort scale]].
+* On the lake in the same country, a strong wind capsized the passenger ship [[vipya-1946|Vipya]] in 1946.
+* More than a century earlier, in Scotland, [[blyth-windmill-1887|James Blyth]] set up a windmill in his garden and lit his house.
 `,
   tail: 'Sometimes it is not drought but wind that brings hunger. In the autumn of 1794, roof tiles flew like leaves on the Korean island of Jeju. Then one woman opened her storehouse.',
   src: [
@@ -76,5 +78,5 @@ When the wind pushes the blades the wheel turns, and a small generator containin
     'Scientific American: A windmill shows the power of access to knowledge',
   ],
   quotes: 'original',
-  stamp: '26cb9ad7b2a9f311',
+  stamp: 'ff3ca4ef5e2a8318',
 };

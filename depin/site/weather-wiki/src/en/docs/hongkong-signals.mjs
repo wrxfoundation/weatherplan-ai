@@ -62,6 +62,7 @@ When No. 8 goes up, government offices and schools stop according to set rules, 
 * For rain, colors are used instead of numbers, in the order amber, red, black[^5].
 * It is not only the numbers that differ from place to place. So does the length of time over which wind is measured, and that makes the same typhoon come out at different strengths. That story is in [[typhoon-wind-minutes|One minute or ten]].
 * The first director of this harbor's observatory had a big quarrel with a priest in nearby Manila. That story is in [[manila-observatory|Father Faura's typhoon forecast]].
+* The grumble that typhoons always miss on workdays gave rise to the joke about [[li-force-field|Li’s force field]].
 `,
   tail: 'In Hong Kong the number decides. In Taiwan the mayor does. The whole island waits until ten at night to find out whether tomorrow is a day off.',
   src: [
@@ -71,5 +72,5 @@ When No. 8 goes up, government offices and schools stop according to set rules, 
     'United Daily News, Taiwan (2026): Typhoon days and politics (in Chinese)',
     'Hong Kong Observatory: Rainstorm Warning System',
   ],
-  stamp: 'a787a2f18a0931d3',
+  stamp: '067135d64328afec',
 };

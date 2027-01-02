@@ -63,6 +63,7 @@ The promise has holes in it too. There is no good way to find out whether someon
 * The research that found out what silver iodide can do began in 1946. Under a cloud sprinkled with dry ice, it is said, snow hung down like a curtain. It was called a dream technology that would end droughts, but the worry that rain might be stolen was born along with it[^1][^2].
 * The number of extra people that they wrote down as needed for the operation was just thirty-three[^3]. For a plan to change the sky it is a small number.
 * There are many stories of weather shaking a war. There is [[d-day-forecast|the day in Normandy]], decided not by a secret weapon but by the real sky, [[napoleon-1812|Napoleon's campaign]], swallowed by winter, and [[kamikaze|kamikaze]], where the wind stood in the way.
+* The idea of using rain as a weapon also appears in Gulliver’s Travels, with [[laputa-stolen-rain|the flying island of Laputa]].
 `,
   tail: 'People tried to win a war with rain and failed. But when the sky itself made up its mind to step in, even an army of hundreds of thousands was helpless.',
   src: [
@@ -71,5 +72,5 @@ The promise has holes in it too. There is no good way to find out whether someon
     'U.S. Department of State, Office of the Historian: FRUS 1964-1968, Volume XXVIII, Laos, Document 274',
     'Radio Free Europe: Iran Accuses Its Enemies Of Stealing Clouds (July 2018)',
   ],
-  stamp: '942a41ccc6ba4002',
+  stamp: '96be8f3595d9aae0',
 };

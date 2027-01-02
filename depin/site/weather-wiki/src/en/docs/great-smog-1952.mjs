@@ -77,8 +77,9 @@ The Clean Air Act of 1956 restricted the burning of coal in cities and let local
 * Sources differ on how many cattle died at Smithfield. One says that one died and the rest were slaughtered[^3], and another that eleven choked to death.[^4]
 * London's winters were not always murky. Further back in time the Thames froze solid, and [[thames-frost-fair|fairs were held on the ice]].
 * Human chimneys are not the only thing that has clouded the sky. There was also a year when the ash and gas of a volcano [[year-without-summer|wiped out the whole summer]]. Britain's attempts to reduce harm by telling people the weather in advance began nearly a hundred years before this, with [[fitzroy|FitzRoy]].
+* In [[krakow-smog-ring|Kraków]], Poland, coal burned in homes went on covering the sky until much later.
 `,
   tail: 'On the banks of this river, once sunk in coal smoke, there were also winters when the water froze from side to side and shops and taverns stood on it. Why doesn’t the Thames freeze any more?',
   src: ['UK Met Office: The Great Smog of 1952', 'Greater London Authority: 70th anniversary of the Great London Smog (2022)', 'Historic England: The Great Smog of London, 1952', 'HISTORY: The Killer Fog That Blanketed London', 'Bell and Davis (2001): Reassessment of the Lethal London Fog of 1952', 'Bell, Davis and Fletcher (2004): The role of influenza and pollution', 'Hansard, House of Commons, May 8, 1953: Air Pollution', 'Hansard, House of Commons, July 21, 1953: Air Pollution (Committee of Inquiry)', 'Hansard, House of Commons, December 2, 1953: Air Pollution (Government Proposals)', 'National Geographic: The Great Smog of London', 'Guinness World Records: Our Story'],
-  stamp: '9ea627a98437f0c0',
+  stamp: '5e7a4f8fc0a9579a',
 };

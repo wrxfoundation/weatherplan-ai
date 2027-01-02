@@ -59,6 +59,7 @@ Jews who went to Brazil in the 17th century were in a fix. The rainy season ther
 * The country that waited for rain and made a vessel to measure it nationwide was Joseon Korea. It is the [[cheugugi|cheugugi]].
 * India's rain comes all at once in one season. The village that takes it head-on is [[mawsynram|Mawsynram]].
 * Frying pancakes as the rain comes down, as in [[rain-and-jeon|Rainy-day pancakes]], is Korea's own rain custom.
+* In a land of sharply divided dry and wet seasons, [[harvest-thunder|thunder at the wheat harvest]] was a fearful thing and [[elijah-little-cloud|a cloud the size of a hand]] a welcome sign.
 `,
   tail: 'One land waits for two rains. In certain villages the rain does not know how to stop all summer. People there wove umbrellas of bamboo shaped like turtle shells. What is a year like in that place?',
   src: [
@@ -70,5 +71,5 @@ Jews who went to Brazil in the 17th century were in a fix. The rainy season ther
     'Jewish Encyclopedia: Rain',
     'Mechon-Mamre: Joel 2 (JPS 1917)',
   ],
-  stamp: 'dc7a3a5e6c28db28',
+  stamp: 'd3aa8dde173e7379',
 };

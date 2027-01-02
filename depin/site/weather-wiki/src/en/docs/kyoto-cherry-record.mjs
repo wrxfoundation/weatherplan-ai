@@ -68,6 +68,7 @@ The Met Office calculated that human influence has made a spring as early as 202
 * The 1820s, when the blossoms were unusually late, came not long after [[year-without-summer|the year without a summer]]. The sources used here do not say whether the two are connected.
 * Even within one city, different records rely on slightly different trees. The old ones are mountain cherries, and the weather station has its own chosen trees[*That is why the earliest full bloom date comes out as March 26, 2021 in one source and March 24, 2023 in another.].
 * Korea also had people who wrote the sky down in diaries every day, in the Joseon period. They measured the rain with a [[cheugugi|cheugugi]].
+* In Europe, a similar ledger is kept by [[beaune-harvest|the grape harvest dates of Beaune]], in France.
 `,
   tail: 'While people in Kyoto were writing down blossoms, people in Joseon Korea were measuring the depth of the rain.',
   src: [
@@ -76,5 +77,5 @@ The Met Office calculated that human influence has made a spring as early as 202
     'Our World in Data (2026): A successful quest to continue a 1,200-year climate record',
     'Met Office, UK (2022): Kyoto cherry blossom dates shifted by human influence',
   ],
-  stamp: '291b1cfc505747a7',
+  stamp: 'f640bd6a1177e09d',
 };

@@ -56,6 +56,7 @@ It differs even within the same city. When a weather observation vehicle took me
 * A roof in the sun can get about 37°C (67°F) hotter than the air around it[^4]. That is why some cities paint roofs white.
 * On July 24, 1818, Howard wrote down 34°C (93°F), and noted that there had been no such heat since 1808[^1]. This was two years after [[year-without-summer|the year without a summer]].
 * Korea's heat records don't come only from the middle of big cities. Mountains and wind also play a part in the stories of [[yangsan-hottest-day|Yangsan]] and [[summer-1994|the summer of 1994]].
+* [[chicago-heat-1995|Chicago in 1995]] showed how dangerous heat in a city can be.
 `,
   tail: 'Heaps, flocks of sheep, feathers. Everything floating in the sky can be divided into ten kinds. How many of the names given by the chemist Howard are left today?',
   src: [
@@ -67,5 +68,5 @@ It differs even within the same city. When a weather observation vehicle took me
     'Seoul Studies: Changes in Seoul’s heat island (2021, in Korean)',
     'YTN Science: A heat map of Seoul drawn by observation vehicle (2026, in Korean)',
   ],
-  stamp: 'a6c72821c5c1d2d0',
+  stamp: 'c64e23fbe3594954',
 };

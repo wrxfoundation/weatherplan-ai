@@ -61,6 +61,7 @@ On the south coast it was later still, past the middle of December[^1]. Within o
 * Around the time kimjang ends comes news of the first snow. The story of promises made for that day is in [[first-snow|the first snow]].
 * Among winter foods, [[dongji-patjuk|red bean porridge at the winter solstice]] cannot be left out. It comes about a month after kimjang.
 * On the coldest days even the jars freeze. In January 1981 in [[yangpyeong-coldest-day|Yangpyeong]], things froze and burst.
+* [[oden-september|Oden]], fish cake soup, is another food whose sales follow the weather. More of it sells in autumn than in midwinter.
 `,
   tail: 'Once the kimchi jars were buried, people waited for the first snow. There are rules for deciding that too.',
   src: [
@@ -68,5 +69,5 @@ On the south coast it was later still, past the middle of December[^1]. Within o
     'Private forecaster’s announcement: Expected dates for kimjang (in Korean)',
     'Kyunghyang Shinmun (November 3, 2026): Families of four expect to make an average of 23.4 heads (in Korean)',
   ],
-  stamp: '3ae4928afebd0717',
+  stamp: 'ebbccdec8df85948',
 };

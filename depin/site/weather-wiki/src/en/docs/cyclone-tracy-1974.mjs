@@ -65,6 +65,7 @@ Two months later the government set up a commission to build Darwin again. More 
 * The name of the city comes from the naturalist Charles Darwin, the very person who [[darwin-dust-1832|gathered dust on the Beagle]]. In 1839 John Lort Stokes, who had come on the Beagle, gave the harbor the name of his old shipmate. Darwin himself never came here[^4].
 * The opposite of a small, fierce storm like Tracy is [[typhoon-tip-1979|Typhoon Tip]]. It was the largest tropical cyclone that had been observed up to that time, but at its strongest it was out at sea.
 * Korea too has had a storm that struck on a holiday. [[typhoon-sarah-1959|Typhoon Sarah]] came in 1959 on the day of Chuseok, the harvest festival. [[typhoon-maemi-2003|Typhoon Maemi]], which pushed even seawater into a city, is also worth comparing.
+* In Vanuatu, in the Pacific, there are [[pam-2015|houses with thatched roofs]] that came through a violent cyclone.
 `,
   tail: 'A storm that came at Christmas emptied a city, and there was also a storm that came on Chuseok, the Korean harvest festival. How do people in Korea remember that wind?',
   src: [
@@ -73,5 +74,5 @@ Two months later the government set up a commission to build Darwin again. More 
     'Australian National Maritime Museum (2024): 50 years on, Remembering Cyclone Tracy',
     'City of Darwin: History of Darwin',
   ],
-  stamp: '832cc7462281258b',
+  stamp: 'dec1028a8af55ccf',
 };

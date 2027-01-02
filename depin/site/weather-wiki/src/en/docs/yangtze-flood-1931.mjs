@@ -58,6 +58,7 @@ The team called it a compound disaster with several causes. Spring rain had soak
 * The Lindberghs' plane was damaged at Wuhan. As it was being lowered back onto the river from a British ship, a wing dipped into the current, and the two had to jump into the water[^6].
 * One source gives the number of people affected as 25 million[^1], and another goes as high as 50 million[^5].
 * For seawater that took a great many lives see [[bhola-1970|the Bhola cyclone]], for the high wind that rain clouds lean against [[jet-stream|the jet stream]], for the summer Korea's river overflowed [[great-flood-1925|the flood of 1925]], and for the night a typhoon broke dams in China [[banqiao-1975|the Banqiao Dam]].
+* In 2022, monsoon rain put the south of [[pakistan-flood-2022|Pakistan]] under water.
 `,
   tail: 'Korea had its own summer when a river swallowed a city whole. Six years earlier, how high did the Han River rise?',
   src: [
@@ -68,5 +69,5 @@ The team called it a compound disaster with several causes. Spring rain had soak
     'James Carter (2020): The great China floods of 1931',
     'Island Institute: North Haven to China, a flight that ‘staggered the world’',
   ],
-  stamp: 'fb7d6eb3b4a80e92',
+  stamp: 'd62d40a9f218b657',
 };

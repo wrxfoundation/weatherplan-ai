@@ -63,6 +63,7 @@ The researcher who proposed the second explanation said that it was almost certa
 * In 2007 an Italian team said that a small lake might be the crater made by a fragment. The next year a rebuttal came out saying that it was not[^2].
 * An object of this size is estimated to reach Earth about once in 300 years on average[^3]. June 30 is **Asteroid Day**[^1].
 * Dust high in the sky changing sunsets all over the world is in [[krakatoa-1883|Krakatau]]. For another reason why the night sky glows by itself see [[aurora|The aurora]], and for a light that long went unexplained see [[ball-lightning|Ball lightning]].
+* One paper tried to explain [[sodom-fire-rain|the rain of fire on Sodom]] by a meteor exploding in the sky. It was later retracted.
 `,
   tail: 'There was also a city where fire engines rushed out at the sight of a blood-red sky.',
   src: [
@@ -72,5 +73,5 @@ The researcher who proposed the second explanation said that it was almost certa
     'NBC News (2009): Shuttle helps explain mysterious 1908 blast',
     'Ol’khovatov (2025): The 1908 Tunguska Event and Bright Nights',
   ],
-  stamp: 'd0a1b8e07e979892',
+  stamp: 'd80ab139ad3a6e00',
 };

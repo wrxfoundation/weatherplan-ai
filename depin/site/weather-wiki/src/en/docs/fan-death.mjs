@@ -60,6 +60,7 @@ If you have an air conditioner, you can set it to around 27°C (81°F) and run a
 * Electric fans sold for homes in Thailand are said to have no timer button. That is because nobody there says that leaving one on while you sleep is dangerous[^1].
 * The 2006 material cited twenty cases over three years, but articles differ on which three years. Some say from 2003 and some say from 2004[^1][^2].
 * Other ways to get through hot nights are in [[first-air-conditioner-1902|the first air conditioner]], Korea's hottest day is in [[yangsan-hottest-day|the record of Yangsan]], and the summer when nobody could sleep is in [[summer-1994|the summer of 1994]].
+* Heat is more dangerous than a fan. The heat waves in [[heatwave-2018|Korea in 2018]] and [[europe-heatwave-2003|Europe in 2003]] showed that.
 `,
   tail: 'The worry that the air in a room goes bad was not all for nothing. A hundred and fifty years ago in Germany there was someone who tried to measure it in numbers.',
   src: [
@@ -67,5 +68,5 @@ If you have an air conditioner, you can set it to around 27°C (81°F) and run a
     'KorMedi: Does sleeping with a fan on kill you? (in Korean)',
     'Etoday: The fan scare, called back by the heat wave (2026, in Korean)',
   ],
-  stamp: '72d910a6e4096061',
+  stamp: '436f2ef762fe29a9',
 };

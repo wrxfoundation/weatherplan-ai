@@ -69,6 +69,7 @@ export default {
 * 날씨가 열릴 틈을 기다려 싸움의 날을 정한 일도 있다. [[d-day-forecast|노르망디의 일기예보]]다.
 * 같은 시대 사람들은 바람도 편을 든다고 여겼다. 몽골의 배를 흩은 [[kamikaze|가미카제]]처럼 바람을 하늘의 도움으로 읽은 곳은 많다.
 * 가물 때 비를 빌던 예배는 지금도 이어진다. [[istisqa-prayer|비를 비는 예배]]에 적었다.
+* 물이 승부를 가른 싸움으로는 1187년의 [[hattin-1187|하틴]]도 이름났다.
 `,
   tail: ['비와 진창이 군대를 삼킨 이야기라면 이쪽도 있습니다. 모스크바로 떠난 50만이 넘는 군대는 추위에 진 걸까요, 더위에 진 걸까요?', 'napoleon-1812'],
   src: [['The History of al-Tabari, Vol. 7 (Internet Archive)', 'https://archive.org/stream/tabarivolume07/Tabari_Volume_07_djvu.txt'], ['Quran.com: Al-Anfal 8:11', 'https://quran.com/8/11'], ['Quran.com: 이븐 카시르 주석(요약) 8:11', 'https://quran.com/8/11/tafsirs/en-tafisr-ibn-kathir'], ['University of Amsterdam: Ancient Egyptians transported pyramid stones over wet sand', 'https://iop.uva.nl/content/news/2014/00/prl-egyptian-pyramids.html'], ['Physics World: Top tips for super sandcastles', 'https://physicsworld.com/a/top-tips-for-super-sandcastles-explore-the-weird-world-of-sand/']],

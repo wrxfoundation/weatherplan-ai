@@ -57,6 +57,7 @@ In the sixth lunar month of 1504 a birthday banquet was held at the palace for t
 * Ice was still being cut from the Han River in 1957[^2].
 * It is often said that the seokbinggo at Andong was built to send sweetfish from the Nakdong River to the king. Others object that it would have been hard to keep fish from spoiling with ice alone on a journey of more than a month, and that as a rule the fish sent to the palace was dried[^3].
 * There was also a city where fairs were held on the frozen river. That was [[thames-frost-fair|the frost fair on the Thames]]. Joseon's vessel for measuring rain is in [[cheugugi|The cheugugi]], and the roofs with which another civilization blew the heat away are in [[yazd-windcatcher|The windcatchers of Yazd]].
+* Storing ice and handing it out in summer also appears in the records of [[goryeo-ice|Goryeo]].
 `,
   tail: 'The ice of the Han River went into storehouses. In London, they say, shops stood on the frozen river, a printing press ran there and an elephant walked across. Was it true?',
   src: [
@@ -65,5 +66,5 @@ In the sixth lunar month of 1504 a birthday banquet was held at the palace for t
     'Kyongbuk Maeil (2019): The story of ice in Joseon (in Korean)',
     'Encyclopedia of Korean Culture: Gyeongju Seokbinggo (in Korean)',
   ],
-  stamp: '81777f8674924034',
+  stamp: '999e6d74ca30c1f6',
 };

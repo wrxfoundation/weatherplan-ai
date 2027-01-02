@@ -68,6 +68,7 @@ In the section of the paper on competing interests, Drews, the lead author, open
 * The shallower a lake, the more easily the wind pushes it. Today's Lake Manzala has an average depth of only 1.3 m (4 feet)[^2].
 * There are other winds said to have changed history. The [[kamikaze|kamikaze]], which struck the ships of the Mongols and of Goryeo, the Korean kingdom of the time, is one.
 * A hot, sandy wind blows in the Egyptian desert every spring. In the United States, too, dust once turned day into night. It was [[black-sunday-1935|Black Sunday]].
+* The same journey also has a wind that brings [[quail-wind|quail]]. For the New Testament story of walking on water, scientists have put forward [[galilee-ice|an ice hypothesis]].
 `,
   tail: 'The story that a single wind changed the fate of an army is also told of a sea in the East. That wind was even given the name of the gods. Was it really all the work of the wind?',
   src: [
@@ -76,5 +77,5 @@ In the section of the paper on competing interests, Drews, the lead author, open
     'University of Colorado Boulder: Parting the waters',
     'Physics World: Can physics explain miracles?',
   ],
-  stamp: '7a8ee0317c9c6ed8',
+  stamp: '7d83786ace452524',
 };

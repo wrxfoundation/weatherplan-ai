@@ -59,6 +59,7 @@ The front of a violin takes the vibration of the strings and sets the air moving
 * In some cases instruments made as much as 20 years apart came from the **same tree**. It seems good wood was put aside and used sparingly[^4].
 * Stradivari made about 1,100 instruments, and a little over half survive[^3].
 * In the same cold, Londoners held fairs on their frozen river, the [[thames-frost-fair|Thames frost fairs]]. For other cold spells, brought on by volcanoes, see [[year-without-summer|the year without a summer]] and [[year-536|the dark skies of 536]].
+* Forests of the spruce used for instruments were flattened by [[vaia-2018|Storm Vaia]] in 2018.
 `,
   tail: 'Trees wrote the cold down in their rings. Follow the rings back another thousand years and you come to a year when summer disappeared.',
   src: [
@@ -67,5 +68,5 @@ The front of a violin takes the vibration of the strings and sets the air moving
     'Discover Magazine (2008): Did a Little Ice Age Create Special Wood for Great Violins?',
     'National Geographic: What makes a Stradivarius violin so special? Scientists traced it to one forest in Italy.',
   ],
-  stamp: '6ac17de89c98787d',
+  stamp: 'e71cc71d7a8371b0',
 };

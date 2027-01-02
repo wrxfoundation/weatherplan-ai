@@ -63,6 +63,7 @@ People walked after the water. Many gathered along the **Nile**, which did not r
 * After it had gone back to sand, a legend arose that an entire army had vanished in it. That is [[cambyses-army|the lost army of Cambyses]].
 * If a big ice age gets in the way, the Sahara does not turn green even when its turn comes[^3].
 * Rain changing the face of a desert is something you can still see today. In Chile [[atacama|the Atacama Desert]] becomes a field of flowers in the rare years when it has rained.
+* As the ice age was ending, the Northern Hemisphere also went through [[younger-dryas|a cold spell that came back for more than a thousand years]].
 `,
   tail: 'The people of the Sahara left, following the rain. There were also people who had nowhere to go. In 1587 a hundred or so English people built houses on a small island in America. When a ship came back three years later, all that was left was one word carved in wood.',
   src: [
@@ -70,5 +71,5 @@ People walked after the water. Many gathered along the **Nile**, which did not r
     'The Conversation: The Sahara Desert used to be a green savannah',
     'Eos (American Geophysical Union): When the Sahara was green',
   ],
-  stamp: 'e19c35cc0a53148a',
+  stamp: '832778a181939d68',
 };

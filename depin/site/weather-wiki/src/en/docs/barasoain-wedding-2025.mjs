@@ -60,6 +60,7 @@ That autumn, many people took to the streets after reports that money meant for 
 * Some weather is said to call for a wedding. When it rains while the sun is shining, Koreans say a tiger is getting married.
 * One of the rainiest places where people live is [[mawsynram|Mawsynram]].
 * Also worth reading is [[kerala-fishermen-2018|the summer in Kerala]] when fishermen brought their boats to flooded villages.
+* For weddings that crowd into a rainy season, see [[june-bride-rain|the June bride]].
 `,
   tail: 'Longing has made someone paint the weather, too. In the winter after he lost his wife, a painter set up his easel beside a frozen river.',
   src: [
@@ -68,5 +69,5 @@ That autumn, many people took to the streets after reports that money meant for 
     'World Press Photo (2026), Aaron Favila: Wedding in the Flood',
   ],
   quotes: 'original',
-  stamp: '82ebb6f091a60069',
+  stamp: '28b9b0e258dd029d',
 };

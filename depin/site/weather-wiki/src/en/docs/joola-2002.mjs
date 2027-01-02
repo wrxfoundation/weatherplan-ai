@@ -72,8 +72,9 @@ A squall is a short spell of wind and rain that suddenly grows strong. In the We
 * Groups of bereaved families put the number of dead at more than 2,000[^2].
 * Another passenger ship met the wind off Africa and disappeared. In 1909 [[waratah-1909|the Waratah]] vanished without a trace.
 * When these squall lines move out over the Atlantic, a few of them become the seeds of hurricanes. Unlike the winter, when [[harmattan-meningitis|the harmattan]] blows, the Sahel in summer is a land of [[monsoon|monsoon]].
+* Overloaded ships have sunk in Korea as well: [[namyoung-1970|the Namyoung in 1970]] and [[seohae-ferry-1993|the Seohae ferry in 1993]].
 `,
   tail: 'In 1909 a bigger ship disappeared off the coast of Africa. Where did the Waratah go, with 211 people on board?',
   src: ['Senegal’s technical commission of inquiry: report on the causes of the sinking of the Joola (November 2002, hosted by the French marine accident bureau, in French)', 'Africanews (AFP): Senegal ferry disaster town remembers, 20 years after (2022)', 'The New Zealand Herald: Deadlier than the Titanic: a ferry set out with about 1,900 aboard, only 64 survived'],
-  stamp: '801c5094630fc6b1',
+  stamp: 'fdf1f5fd98d38a5e',
 };

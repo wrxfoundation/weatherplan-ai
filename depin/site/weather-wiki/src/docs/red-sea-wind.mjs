@@ -71,6 +71,7 @@ export default {
 * 얕은 호수일수록 바람에 잘 밀린다. 지금의 만잘라호는 평균 깊이가 1.3m에 지나지 않는다[^2].
 * 역사를 바꾸었다고 전하는 바람은 또 있다. 고려와 몽골의 배를 덮친 [[kamikaze|가미카제]]가 그렇다.
 * 이집트 사막에는 봄마다 뜨거운 모래바람이 분다. 먼지가 하루를 밤으로 만든 일은 미국에도 있었다. [[black-sunday-1935|검은 일요일]]이다.
+* 바람이 [[quail-wind|메추라기]]를 몰고 온 이야기도 같은 여정에 나온다. 신약의 물 위를 걸은 이야기에는 과학자들이 [[galilee-ice|얼음 가설]]을 내놓았다.
 `,
   tail: ['바람 하나가 군대의 운명을 바꾸었다는 이야기는 동쪽 바다에도 있습니다. 그 바람에는 신의 이름까지 붙었지요. 정말 바람이 다 한 일이었을까요?', 'kamikaze'],
   src: [['Mechon-Mamre: Exodus 14 (JPS 1917)', 'https://mechon-mamre.org/p/pt/pt0214.htm'], ['PLOS ONE: Dynamics of Wind Setdown at Suez and the Eastern Nile Delta (Drews & Han, 2010)', 'https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0012481'], ['University of Colorado Boulder: Parting the waters', 'https://www.colorado.edu/today/2010/09/21/parting-waters-computer-modeling-applies-physics-red-sea-escape-route'], ['Physics World: Can physics explain miracles?', 'https://physicsworld.com/a/can-physics-explain-miracles/']],

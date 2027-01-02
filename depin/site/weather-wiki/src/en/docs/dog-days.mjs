@@ -63,6 +63,7 @@ One full wobble takes about 26,000 years. One astronomer worked out that roughly
 * There is a saying that when it rains on a bok day, the young women of Boeun weep. Boeun, in central Korea, lived by its jujube trees, which were believed to flower on each bok day. Rain then meant fewer jujubes, and less money to pay for a wedding[^5].
 * A Korean summer when heat really did bring people down is in [[summer-1994|The summer of 1994 in Korea]], and the temperature record is in [[yangsan-hottest-day|Yangsan, 42.5°C]].
 * How Korean built its words for heat that will not let go is in [[mudeowi-word|Mudeowi, water heat]].
+* The ancient Iranians worshiped a star, thought to be Sirius, as [[tishtrya-sirius|a god who brings rain]]. Midsummer also has its dishes: [[unagi-doyo|eel in Japan]] and [[samgyetang-boknal|ginseng chicken soup in Korea]].
 `,
   tail: 'The star does not bring the heat. So when and where was the hottest day that people have actually measured?',
   src: [
@@ -73,5 +74,5 @@ One full wobble takes about 26,000 years. One astronomer worked out that roughly
     'Encyclopedia of Korean Culture: Boknal (in Korean)',
     'Korea Education Newspaper: The origin of sambok (in Korean)',
   ],
-  stamp: '8625749106ba091d',
+  stamp: '919928d66a5932a6',
 };

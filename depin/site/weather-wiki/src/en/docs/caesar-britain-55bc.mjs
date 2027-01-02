@@ -59,6 +59,7 @@ Their explanation is that the numeral in Caesar's phrase about the fourth day ma
 * The weather of the English Channel pinned armies down 2,000 years later as well. [[d-day-forecast|The forecast for Normandy]] had to take the tides and the moon into account too.
 * Another story of a storm wrecking the ships of an army that had landed is [[kamikaze|the kamikaze]], the divine wind.
 * The sea can also be raised by wind and low air pressure instead of by the moon. In [[bhola-1970|the Bay of Bengal in 1970]] the two came together.
+* In the year Caesar died, the poet Virgil wrote, [[georgics-dim-sun|the Sun grew dim]].
 `,
   tail: 'Caesar lost his ships because he did not know about the full moon. Two thousand years later there was a fleet that left only after the moon, the tides and the clouds had all been measured.',
   src: [
@@ -67,5 +68,5 @@ Their explanation is that the numeral in Caesar's phrase about the fourth day ma
     'Live Science (2008): Caesar’s British Landing Site Pinned Down',
     'Sky & Telescope: New Date for Caesar’s British Invasion',
   ],
-  stamp: '52b4cb3b0a334a6e',
+  stamp: '76f81c6166a7c8ff',
 };

@@ -57,6 +57,7 @@ In the 1940s Munk separated these three and made a method for calculating the wa
 * Reading the strength of the wind from the height of the waves comes from the sailors' [[beaufort-scale|Beaufort wind scale]].
 * The sea carrying a storm far away can also be seen when a typhoon comes. With a big typhoon such as [[typhoon-tip-1979|Typhoon Tip]], the swell sometimes arrives before the rain.
 * In 1991 Munk went back to Heard Island. This time it was for an experiment to measure the temperature of the sea by sounding signals underwater[^3].
+* Swell from far away rises into giant waves at [[nazare-canyon-wave|Nazaré]], in Portugal. In Malta, [[azure-window-2017|the Azure Window]], carved by waves, was brought down by waves.
 `,
   tail: 'There was a dawn when a forecast by people who calculated waves divided history.',
   src: [
@@ -64,5 +65,5 @@ In the 1940s Munk separated these three and made a method for calculating the wa
     'UC San Diego: Where the Swell Begins (presentation by Walter Munk and Cher Pendarvis)',
     'Scripps Institution of Oceanography (2019): Obituary, Walter Munk',
   ],
-  stamp: '28ea51bc3ee0c7f9',
+  stamp: '4c6da1ab71200816',
 };

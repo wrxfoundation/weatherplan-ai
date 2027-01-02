@@ -66,6 +66,7 @@ A scholar who took no part in the study said that it was remarkable that animals
 * Another hurricane of the 2000s, [[katrina-2005|Katrina]], showed how shade is shared out among people.
 * How heat decides who lives and who dies can also be seen in [[summer-1994|the summer of 1994]] in South Korea.
 * Hurricanes and typhoons are the same thing. How they get their names is told in [[typhoon-names|How typhoons get their names]].
+* The hurricanes of the same year also left their mark on [[lizard-leaf-blower|lizards]].
 `,
   tail: 'The monkeys shared the shade after the hurricane. Twelve years earlier, what happened after a hurricane came to a city that lies below the sea?',
   src: [
@@ -73,5 +74,5 @@ A scholar who took no part in the study said that it was remarkable that animals
     'University of Exeter, via ScienceDaily (2024): Hurricane changed "rules of the game" in monkey society',
     'NPR, via KPBS (2024): These monkeys were "notoriously competitive" until Hurricane Maria wrecked their home',
   ],
-  stamp: 'bf99677f23e1b486',
+  stamp: '019de5d68715c2ad',
 };

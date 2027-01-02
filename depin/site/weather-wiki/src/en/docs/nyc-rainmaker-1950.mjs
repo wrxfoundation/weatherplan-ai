@@ -62,6 +62,7 @@ That the experiment and the storm were in the same year is not enough to connect
 * Howell's name appears again 14 years later, as a defendant in [[pennsylvania-cloud-war|the cloud trial in Pennsylvania]].
 * Calling down rain is an old business of the state. Joseon, the kingdom that ruled Korea from 1392 to 1910, used [[cheugugi|a rain gauge, the cheugugi]], to measure rain that had already fallen. Measuring rain causes fewer quarrels than promising it.
 * Whether rain in one place takes rain away from another is hard to say flatly even now. The atmosphere is the world of [[butterfly-effect|the butterfly effect]], where even a small difference leads to very different ends.
+* A few years later, in Maine, a psychiatrist set out to bring rain with [[reich-cloudbuster-1953|a cloudbuster]].
 `,
   tail: 'The judge in New York said that clouds have no owner. But eight years later a court in Texas hands down a ruling that can be read the opposite way.',
   src: [
@@ -72,5 +73,5 @@ That the experiment and the storm were in the same year is not enough to connect
     'New York state court: Slutsky v. City of New York (1950)',
     'The Harvard Crimson (May 22, 1950): Rainmaker Seeds Catskill Showers',
   ],
-  stamp: '297c0a9919ec69bc',
+  stamp: '4cef8f73d7ab2a39',
 };

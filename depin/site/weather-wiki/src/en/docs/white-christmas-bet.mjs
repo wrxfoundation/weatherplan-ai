@@ -67,6 +67,7 @@ The snowiest time in the UK is not Christmas but **January to March**[^1]. The s
 * In Korea, people make promises about the first snow. Who decides what counts, and how, is in [[first-snow|first snow]].
 * If you wonder why snowflakes have six sides, see [[snow-crystals|snow crystals]]. If you wonder about the man who photographed them one at a time, see [[wilson-bentley|Wilson Bentley]].
 * When British winters were colder than now, [[thames-frost-fair|a fair]] was held on the frozen Thames.
+* The weather of the first Christmas itself is unknown. [[bethlehem-december|A December night in Bethlehem]] looks into it.
 `,
   tail: 'In Britain one snowflake settles Christmas. In Korea, who decides on the first snow, where, and by looking at what? Surprisingly, it takes a human eye.',
   src: [
@@ -74,5 +75,5 @@ The snowiest time in the UK is not Christmas but **January to March**[^1]. The s
     'Department of Meteorology, University of Reading (2012): A White Christmas in Reading?',
     'The Guardian (2017): Weatherwatch: calculating the odds on a white Christmas',
   ],
-  stamp: '0abe7c5350662121',
+  stamp: '73e4b58c4639943d',
 };

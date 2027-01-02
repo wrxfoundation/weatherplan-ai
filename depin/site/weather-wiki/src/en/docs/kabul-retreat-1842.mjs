@@ -56,6 +56,7 @@ Wet clothes take heat from the body much faster than dry ones. A body that is no
 * The painter Elizabeth Butler painted Brydon's arrival[^2]. Brydon wrote that three bullets had gone through his thick sheepskin coat but that only one had touched him[^1].
 * All that night the garrison of Jalalabad sounded its bugles, in case anyone was looking for the way in the dark. No one came[^2].
 * Other stories of winter destroying an army are [[napoleon-1812|Russia in 1812]] and [[armfeldt-march-1719|the Norwegian mountains in 1719]].
+* The traveler [[ibn-battuta-hindu-kush|Ibn Battuta]] waited for the snow to ease before crossing the mountains of this land.
 `,
   tail: 'There was also an autumn when it was rain, not cold, that saved a city. The cannon could not get through the mud.',
   src: [
@@ -63,5 +64,5 @@ Wet clothes take heat from the body much faster than dry ones. A body that is no
     'The Diplomat: Great Britain’s Worst Military Blunder in South Asia',
     'Lady Sale: A Journal of the Disasters in Affghanistan (January 1842)',
   ],
-  stamp: '77fbf8226a090a13',
+  stamp: 'ead61272a8bd8b7a',
 };

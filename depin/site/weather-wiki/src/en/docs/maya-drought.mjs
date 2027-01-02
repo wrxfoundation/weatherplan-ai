@@ -61,6 +61,7 @@ Nor did the Maya people disappear. The power of the cities shrank, but the peopl
 * The age of a stalagmite is measured by how fast uranium turns into thorium. The error is only a few years[^3].
 * James hopes that these caves will also show how frequent tropical storms were in the past[^1].
 * Old weather recorded not in stone but on the marks of a river gauge is in [[nilometer|The nilometer]], a land where it does not rain is in [[atacama|The Atacama]], and the day when drought turned fields to dust is in [[black-sunday-1935|Black Sunday]].
+* For [[cahokia-flood|Cahokia]], an old city in North America that was also left empty, people speak of the river’s great floods as well as drought.
 `,
   tail: 'The weather of the Maya was written down by a cave. In Egypt people wrote it down themselves. Every year without fail, they noted which mark on a pillar the river had reached.',
   src: [
@@ -68,5 +69,5 @@ Nor did the Maya people disappear. The power of the cities shrank, but the peopl
     'University of Cambridge (2018): Scientists measure severity of drought during the Maya collapse',
     'Eos (American Geophysical Union, September 24, 2025): Major Droughts Coincided with Classic Maya Collapse',
   ],
-  stamp: '786cd7f901b3ed4e',
+  stamp: '84fa6215b79fde9c',
 };

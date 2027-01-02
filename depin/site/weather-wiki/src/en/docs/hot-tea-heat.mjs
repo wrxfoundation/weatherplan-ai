@@ -54,6 +54,7 @@ Jay himself does not advise people to drink something hot on a hot day. The expe
 * The matching misconception on the cold side is the saying that [[st-bernard-brandy|drinking alcohol warms you up]]. It is just the same in that feeling and body temperature part ways.
 * The hottest day in Korea is in [[yangsan-hottest-day|the Yangsan record]], and the summer when the whole country suffered from heat is in [[summer-1994|the summer of 1994]].
 * When it comes to dry heat, few places can match [[death-valley-1913|Death Valley]].
+* Eating something hot or spicy in the heat is a habit in many places, from [[samgyetang-boknal|ginseng chicken soup on Korea’s hottest days]] to [[chongqing-hotpot-summer|summer hotpot in Chongqing]]. [[spice-hot-climate|Why food is spicier in hot countries]] has long been argued over by researchers.
 `,
   tail: 'That is all about cooling the body. Next comes protecting the house. There was a time when people were taught to open the windows when a tornado was coming.',
   src: [
@@ -61,5 +62,5 @@ Jay himself does not advise people to drink something hot on a hot day. The expe
     'Popular Science: on whether drinking hot liquids cools you off',
     'Cleveland Clinic: Heat Exhaustion: Symptoms & Treatment',
   ],
-  stamp: 'df95d505a3c753fb',
+  stamp: 'd1f9ac129ecd8f2b',
 };

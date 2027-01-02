@@ -69,6 +69,7 @@ Where Sarah ranks in lives lost depends on where you start counting. Since 1951 
 * Of the 345 typhoons that affected Korea from 1904 to 2015, 80 came in September[^2].
 * The 951.5 hPa measured in Busan during Sarah is lower even than the 954 hPa of [[typhoon-maemi-2003|Maemi]][^3]. When [[typhoon-hinnamnor-2022|Hinnamnor]] was approaching in 2022, these were the two typhoons the newspapers compared it with.
 * In those days the US military gave typhoons women's [[typhoon-names|names]][^5]. "Sarah" came from that list.
+* [[typhoon-3693-1936|The Byeongja Year typhoon of 1936]], twenty-three years before Sarah, took more lives.
 `,
   tail: 'But isn’t it odd? A typhoon called Sarah. Who on earth chose that name?',
   src: [
@@ -79,5 +80,5 @@ Where Sarah ranks in lives lost depends on where you start counting. Since 1951 
     'Korea Meteorological Administration: Typhoon White Paper (2025) (in Korean)',
     'Maeil Shinmun: September typhoons do the worst damage (September 17, 2006) (in Korean)',
   ],
-  stamp: '00f2dbbefc435c97',
+  stamp: 'bb47cbbf6ad1704e',
 };

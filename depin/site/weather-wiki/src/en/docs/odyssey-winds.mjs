@@ -58,6 +58,7 @@ To sailors it was a welcome wind. It cooled the heat and pushed their ships sout
 * The scene Nolan is fond of is not a battle. It is the one in which dolphins play beside the ship on a rough sea. Many people think it was made by computer, but it is said to be real[^1]. [*The dolphins were not paid.]
 * Among the actors a joke went around that the next location was bound to be comfortable. In Iceland the rain came sideways[^6].
 * Another story of a storm that became literature is in [[tempest-1609|the shipwreck behind The Tempest]], and the story of a wind that changed the fate of a country is in [[kamikaze|kamikaze]]. The blue flame that sailors saw on their masts in a storm is [[st-elmos-fire|St. Elmo's fire]].
+* Mediterranean winds toss ships in the Bible as well, in [[jonah-storm-east-wind|Jonah’s storm]] and in [[paul-euroclydon|Euroclydon, which drove Paul’s ship]].
 `,
   tail: 'The person who put numbers to the wind that poets had put into words was a naval officer.',
   src: [
@@ -70,5 +71,5 @@ To sailors it was a welcome wind. It cooled the heat and pushed their ships sout
     'Variety: how Hoyte van Hoytema filmed the final thunderstorm of The Odyssey',
     'The Irish Times: The Aegean waits for cool Etesian breeze',
   ],
-  stamp: 'a8cbf31efda78120',
+  stamp: '9e5e85df456849f7',
 };

@@ -58,6 +58,7 @@ The moving pictures on the news, where clouds flow like water, are taken by geos
 * Infrared equipment was carried from the second satellite on. That opened a way to see clouds at night[^3].
 * There are clouds whose size was understood only from above. [[typhoon-tip-1979|Typhoon Tip]], among the largest and strongest on record, came in the satellite age. Before satellites, finding out about a storm at sea meant [[hurricane-hunters-1943|flying an airplane into it]].
 * The names people gave to clouds by looking up from the ground are in [[ten-clouds|The ten kinds of cloud]].
+* Even after satellites began to watch the oceans, no hurricane was seen in the South Atlantic, until [[hurricane-catarina-2004|Catarina]] in 2004.
 `,
   tail: 'In 1943, before satellites, there was one way to find out what it was like inside a storm: fly in and see. It is said to have begun with a bet over a drink.',
   src: [
@@ -65,5 +66,5 @@ The moving pictures on the news, where clouds flow like water, are taken by geos
     'NASA Earth Observatory (2010): 50th Anniversary of the TIROS Satellite',
     'NASA: About the TIROS program',
   ],
-  stamp: '83ad2f73a6556374',
+  stamp: 'be27947e2e23421e',
 };

@@ -71,6 +71,7 @@ export default {
 * 이 사막에서 안개는 한 달에 한 번쯤 오는데 언제 올지는 들쭉날쭉하다. 기후가 바뀌면 안개가 줄지 않을까 하는 걱정이 있다[^1].
 * 비를 기다렸다가 한꺼번에 피는 쪽을 고른 식물도 있다. [[desert-bloom|사막의 꽃밭]]이다.
 * 우리나라에서 안개 이야기를 하면 [[mujin-fog|무진]]이 먼저 나온다. 소설 속 안개는 사람을 가두고, 나미브의 안개는 벌레를 살린다.
+* 안개에서 물을 얻는 생물로는 [[desert-moss|사막 이끼]]도 있다. 같은 나미비아의 해골 해안에서는 1942년 [[dunedin-star-1942|더니든스타호]]의 사람들이 구조를 기다렸다.
 `,
   tail: ['비가 올 때까지 몇 해를 잠자코 기다리는 꽃도 있다는데?', 'desert-bloom'],
   src: [['스미스소니언, 안개에서 물을 불러내는 딱정벌레 (2024)', 'https://www.smithsonianmag.com/blogs/smithsonian-books/2024/04/04/move-over-dune-dandworms/'], ['사이언티픽 아메리칸, 안개를 모으는 외투를 입은 딱정벌레 (2001)', 'https://www.scientificamerican.com/article/desert-dwelling-beetle-sp/'], ['Nørgaard & Dacke, 나미브 거저리의 안개 쐬기와 물 모으기 (Frontiers in Zoology, 2010)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2918599'], ['룬드대학교 논문 기록 (2010)', 'https://lup.lub.lu.se/record/1695271']],

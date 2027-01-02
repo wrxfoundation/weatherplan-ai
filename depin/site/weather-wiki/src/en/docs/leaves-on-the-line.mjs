@@ -56,6 +56,8 @@ What will happen as the climate changes? With more warmth leaves may fall later,
 * It works the same way as a thinly iced road being more frightening than a snowy one. It is more slippery around freezing than on a day of hard frost such as [[yangpyeong-coldest-day|South Korea's coldest day]].
 * The strength of the wind that brings leaves down is described by the movement of branches on [[beaufort-scale|the Beaufort scale]].
 * Britain is also where the wind that drove ships was first put into a forecast. It began with the storm warnings of [[fitzroy|FitzRoy]].
+* In summer it is heat that troubles the railways. [[rail-heat-driver|A hot rail]] can buckle sideways.
+* British railways were also mocked for blaming snow: [[wrong-snow-1991|"the wrong kind of snow."]]
 `,
   tail: 'This is a country that even issues leaf fall forecasts. The person who came up with the word forecast was a ship’s captain.',
   src: [
@@ -65,5 +67,5 @@ What will happen as the climate changes? With more warmth leaves may fall later,
     'University of Sheffield: Understanding Leaf Chemistry and Effects on Friction',
     'Network Rail: Our leaf-busting operation',
   ],
-  stamp: '6b38b0cc21d5e518',
+  stamp: 'ac39585f6ae34be2',
 };

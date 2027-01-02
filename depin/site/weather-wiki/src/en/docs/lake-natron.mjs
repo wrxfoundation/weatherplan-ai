@@ -63,6 +63,7 @@ The size of the lake changes with the weather. It is about 0.5 m (20 inches) dee
 * For stones that move by themselves across a dried-up lake bed, see [[sailing-stones|sailing stones]].
 * What turns a snowfield red is also a tiny living thing. That leads to [[watermelon-snow|watermelon snow]].
 * The land where people hardly see rain in a lifetime is the [[atacama|Atacama]].
+* For a land of salt that mirrors the sky, there is [[uyuni-mirror|Uyuni]], in Bolivia.
 `,
   tail: 'The birds of the lake said nothing. The next desert is the opposite. At night, with nobody there, the dunes begin to sing in a low voice. Marco Polo was told it was the voice of spirits.',
   src: [
@@ -70,5 +71,5 @@ The size of the lake changes with the weather. It is about 0.5 m (20 inches) dee
     'National Geographic (2013): “Lake That Turns Animals to Stone” Not so Deadly as Photos Suggest',
     'Live Science: Lake Natron: The caustic, blood-red lake in Tanzania',
   ],
-  stamp: 'd1421953e3eaa64c',
+  stamp: 'c601285ef886bdfd',
 };

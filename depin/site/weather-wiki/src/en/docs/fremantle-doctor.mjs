@@ -64,6 +64,7 @@ The wind at Cape Town works differently. Air circling the edge of a large high-p
 * How a wind that crosses a mountain turns hot is explained in [[foehn|Foehn]]. The tablecloth melts for the same reason.
 * For a wind that brings sand instead of a cure, see [[khamsin|Khamsin]].
 * The old calendar of the land where this wind blows is in [[noongar-six-seasons|The six seasons of the Noongar]].
+* This wind, too, is one of the [[sea-breeze|sea and land breezes]]. That page explains why the air comes off the sea by day and off the land by night.
 `,
   tail: 'Why does the cloud that crosses the mountain spread like a tablecloth and then vanish? In the Alps, people blamed that kind of wind for their headaches.',
   src: [
@@ -75,5 +76,5 @@ The wind at Cape Town works differently. Air circling the edge of a large high-p
     'South Africa Online: Cape Town’s wind',
     'Time Out Cape Town (November 22, 2025): The Cape Doctor will see you now',
   ],
-  stamp: 'cbf3e312b13b3683',
+  stamp: '33577ba16ac6270f',
 };

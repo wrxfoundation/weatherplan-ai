@@ -53,6 +53,7 @@ This is easy to mix up. The 2016 study looked at where in the sky the Moon is, a
 * Another team at the same university reported that the Moon's pull also gives underground faults a slight push[^1]. That doesn't mean that [[earthquake-weather|earthquakes can be read in the sky]].
 * For whether a small force can have large results, see the [[butterfly-effect|butterfly effect]].
 * How people first measured the unseen weight called air pressure is in the [[barometer|barometer]], and how the sea at the equator moves rain around is in [[el-nino|El Niño]].
+* A Korean poem that joins the Moon and the rain is Kim Sowol’s [[wangsimni-rain|"Wangsimni."]]
 `,
   tail: 'The Moon gave the rain a light touch. And the Sun? Ask why summer is hot, and many people give the same wrong answer.',
   src: [
@@ -60,5 +61,5 @@ This is easy to mix up. The 2016 study looked at where in the sky the Moon is, a
     'WLRN and NPR (2016): Scientists Say The Moon Really Does Impact Rainfall On Earth',
     'Bradley et al., Science (1962): Lunar synodical period and widespread precipitation (abstract)',
   ],
-  stamp: '228c00fe94b94fcc',
+  stamp: '1a46b2d56a281c3c',
 };

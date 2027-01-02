@@ -57,6 +57,7 @@ Even so, the story of people who went to film an Arctic drama and found bare gro
 * The researchers advised that in Arctic areas where there were outbreaks in the past, temperature and rain should be watched together[^6].
 * A story of people trapped in ice is in [[the-terror-sea-ice|the frozen sea of The Terror]], and a Korean drama in which cold wakes monsters is [[kingdom-cold-switch|Kingdom]].
 * You can see various ways of making snow for dramas in [[winter-sonata-snow|the snow made of rice powder]] and [[eternauta-snow|snow in a city without snow]].
+* There is a real case in which thawing ground is said to have brought back an old disease: [[yamal-anthrax-2016|the Yamal Peninsula in 2016]].
 `,
   tail: 'There are things that start to move when the weather turns cold.',
   src: [
@@ -67,5 +68,5 @@ Even so, the story of people who went to film an Arctic drama and found bare gro
     'Den of Geek: Fortitude series 1 finale review',
     'Ezhova et al. (EcoHealth, 2021): study of anthrax and permafrost on the Yamal Peninsula',
   ],
-  stamp: '7f46f7f800c7da26',
+  stamp: 'd853254547bece51',
 };

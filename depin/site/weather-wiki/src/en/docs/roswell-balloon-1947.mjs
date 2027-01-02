@@ -62,6 +62,7 @@ The hard part was **keeping the balloons at a constant height**. By day they swe
 * In 1994, at a request from Congress, the General Accounting Office went through the old records too[^1]. Even so, the number of people who believed in the aliens did not go down, and Roswell became a tourist spot.
 * Between the first newspaper story about a "flying disc" and the one about a "weather balloon" was just one day. The correction could not beat the rumor.
 * Five years later there was a commotion in the sky over the capital too, and the newspapers remembered Roswell[^3]. See [[washington-ufo-1952|UFOs over the White House]]. How a single light gives birth to all kinds of stories is also in [[hessdalen-lights|The lights of Hessdalen]].
+* Five years earlier, in Los Angeles, the army had fired at [[battle-of-los-angeles-1942|enemy planes that were not there]].
 `,
   tail: 'The lie of Roswell was untangled after 47 years. For the lights over a Michigan swamp in 1966, a scientist came up with an answer in only two days. And he became the laughingstock of the whole country.',
   src: [
@@ -69,5 +70,5 @@ The hard part was **keeping the balloons at a constant height**. By day they swe
     'US Air Force report (posted by a Berkeley laboratory): Report on Project Mogul',
     'The Seattle Times (2002): 50 years ago, UFOs streaked over D.C.',
   ],
-  stamp: 'cd832a1ff52f5962',
+  stamp: 'e9c36eb107cc5467',
 };

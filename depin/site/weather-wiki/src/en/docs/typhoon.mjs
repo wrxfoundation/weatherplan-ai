@@ -72,6 +72,7 @@ If the planet warms by 2°C (3.6°F), rain near the center of these storms is ex
 * The Korean word for typhoon, taepung, entered the country's weather records only in the 20th century[^2]. [*The first character of the word, tae, is used only in the name of this wind.]
 * From the summer of 2026, the Korea Meteorological Administration shows a typhoon's strength with numbers from 1 to 5 and colors. The aim is to make it easier to grasp at a glance than the earlier symbols[^6].
 * The rules for naming are in [[typhoon-names|how typhoons get their names]], and the largest of them all is [[typhoon-tip-1979|Tip]]. The storm that took the most lives is [[bhola-1970|the Bhola cyclone]].
+* When two typhoons come close, they may circle each other. This is called [[fujiwhara|the Fujiwhara effect]].
 `,
   tail: 'So is there anything much smaller than a typhoon with even stronger winds? There is, and it forms over land.',
   src: [
@@ -82,5 +83,5 @@ If the planet warms by 2°C (3.6°F), rain near the center of these storms is ex
     'NOAA Geophysical Fluid Dynamics Laboratory: Global warming and hurricanes',
     'Newsis (May 12, 2026): Changes to how typhoon intensity is shown (in Korean)',
   ],
-  stamp: '5f5b93a54a821306',
+  stamp: 'c4181781a31ee512',
 };

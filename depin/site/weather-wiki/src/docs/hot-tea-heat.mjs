@@ -57,6 +57,7 @@ export default {
 * 추위 쪽의 짝이 되는 오해는 [[st-bernard-brandy|추울 때 술을 마시면 몸이 따뜻해진다]]는 말이다. 느낌과 체온이 어긋난다는 점이 똑같다.
 * 한국에서 가장 더웠던 날은 [[yangsan-hottest-day|양산의 기록]]에, 온 나라가 더위에 시달린 여름은 [[summer-1994|1994년 여름]]에 있다.
 * 마른 더위라면 [[death-valley-1913|데스밸리]]를 따라올 곳이 드물다.
+* 더운 날 뜨겁고 매운 것을 먹는 습관은 곳곳에 있다. [[samgyetang-boknal|복날 삼계탕]]과 [[chongqing-hotpot-summer|충칭의 한여름 훠궈]]가 그렇고, [[spice-hot-climate|더운 나라 음식이 매운 까닭]]은 연구자들도 오래 다투었다.
 `,
   tail: ['몸을 식히는 이야기는 여기까지입니다. 이번에는 집을 지키는 이야기예요. 회오리가 다가올 때 창문을 열라고 가르치던 시절이 있었습니다.', 'tornado-open-windows'],
   src: [

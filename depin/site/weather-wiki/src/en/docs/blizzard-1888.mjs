@@ -65,6 +65,7 @@ The houses were weak, too. The population of Nebraska had grown more than eightf
 * January 1888 is still the fifth coldest January in Rapid City[^4].
 * In the Nebraska State Capitol, a glass mosaic of this blizzard was put up in 1967[^2].
 * The great test of the new Weather Bureau is in [[galveston-1900|the Galveston hurricane]], and the story of snowflakes looked at closely is in [[wilson-bentley|Wilson Bentley]].
+* In [[iran-blizzard-1972|Iran]] in 1972, a blizzard buried whole mountain villages.
 `,
   tail: 'Ten years after the forecasters changed, the new Weather Bureau faces a bigger test in a seaside city. This time, did the warning arrive in time?',
   src: [
@@ -73,5 +74,5 @@ The houses were weak, too. The population of Nebraska had grown more than eightf
     'MinnPost (2013): 125 years ago, deadly Children’s Blizzard blasted Minnesota',
     'US National Weather Service, Rapid City: The Children’s Blizzard in the Black Hills Country',
   ],
-  stamp: '19eac8569a06dd98',
+  stamp: '256e794c478c5ff6',
 };

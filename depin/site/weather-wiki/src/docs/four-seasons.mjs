@@ -71,6 +71,7 @@ export default {
 * 계절마다 우리나라를 드나드는 공기의 정체는 [[air-mass|기단]]에 있다.
 * 화산 하나가 여름을 통째로 지운 해도 있었다. [[year-without-summer|여름이 없던 해]] 이야기다.
 * 우리나라에서 가장 더웠던 날은 [[yangsan-hottest-day|양산]], 가장 추웠던 날은 [[yangpyeong-coldest-day|양평]] 글에서 볼 수 있다.
+* 일본에는 철이 바뀌는 날 옷을 한꺼번에 갈아입는 [[koromogae|고로모가에]]가 있다.
 `,
   tail: ['여름이 통째로 오지 않은 해도 있었을까?', 'year-without-summer'],
   src: [['미국 국립환경정보센터, 기상학적 계절과 천문학적 계절', 'https://www.ncei.noaa.gov/news/meteorological-versus-astronomical-seasons'],

@@ -78,6 +78,7 @@ In an average year 1,054 cm (34.6 feet) of snow falls on Yuzawa[^4]. It is press
 * The biography on the Nobel Prize website says that "Snow Country" of 1937 secured his position as one of the leading authors in Japan[^12].
 * How snow crystals grow is in [[snow-crystals|snow crystals]]. What it is to wait for the first snow is in [[first-snow|first snow in Korean dramas]].
 * Snow comes to the Tokyo side at other times, when a low passes over the sea south of Japan[^9].
+* Another story that begins in deep snow country is the drama [[oshin-frozen-river|"Oshin."]]
 `,
   tail: 'There was someone across the ocean, too, who spent a lifetime looking into deep snow. He was a farmer, and he photographed the flakes one by one.',
   src: [
@@ -94,5 +95,5 @@ In an average year 1,054 cm (34.6 feet) of snow falls on Yuzawa[^4]. It is press
     'Japan Meteorological Agency: All-time rankings, maximum snow depth (in Japanese)',
     'The Nobel Prize: Yasunari Kawabata, Biographical',
   ],
-  stamp: '895a33a861738fe5',
+  stamp: '74ac4c623d121c73',
 };

@@ -74,6 +74,7 @@ South Korea has also seen the site of a thermometer make or break a record. [[ya
 * Randy Cerveny, who led the investigation, put it this way: "In the heart of every meteorologist and climatologist beats the soul of a detective,"[^2]
 * Death Valley's 56.7°C, which inherited first place, has its doubters as well. Burt said he was suspicious of that record the very year he finished his work on the committee[^4].
 * The Dutch weather service presented the case as an example of how growing knowledge lets us look at old records more carefully[^7].
+* A record was also re-examined and corrected at [[mitribah-2016|Mitribah]], Kuwait.
 `,
   tail: 'The thermometer at El Azizia grew hotter when a new person began to read it. In South Korea there is a town that grew warmer when its thermometer moved. It used to be the coldest place in the country.',
   src: [
@@ -85,5 +86,5 @@ South Korea has also seen the site of a thermometer make or break a record. [[ya
     'Outside (2012): Overturning the Record for the World’s Hottest Temperature',
     'Royal Netherlands Meteorological Institute, KNMI (2012): Wereldwarmterecord na 90 jaar gesneuveld (in Dutch)',
   ],
-  stamp: '088a9676ae8d24c3',
+  stamp: '1f272c1f3dfd6beb',
 };

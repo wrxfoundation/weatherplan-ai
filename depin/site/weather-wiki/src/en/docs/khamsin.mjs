@@ -67,6 +67,7 @@ One novelist has guessed that the darkness that covered Egypt in the Bible was a
 * If there is a wind that brings the heat, there is also one that takes it away. It is Perth's [[fremantle-doctor|Fremantle Doctor]].
 * A wind that heats up as it crosses a mountain is in [[foehn|Foehn]]. The day when dust turned noon into night in America is in [[black-sunday-1935|Black Sunday]].
 * The number on a thermometer is not always to be trusted. A famous record from the Libyan desert was struck off 90 years later. See [[el-azizia-1922|El Azizia, 58°C]].
+* Around the Mediterranean, every wind from the south has a name. In Istanbul it is [[istanbul-lodos|the lodos]].
 `,
   tail: 'A town in Libya where the desert wind blows was long called the hottest place on Earth. Why did its record disappear?',
   src: [
@@ -77,5 +78,5 @@ One novelist has guessed that the darkness that covered Egypt in the Bible was a
     'European Conference on Severe Storms (2007): Sandstorms in North Africa',
     'EGUsphere preprint (December 2026): Atmospheric dust over Egypt, 2000 to 2024',
   ],
-  stamp: '4286cdd28b1633cb',
+  stamp: 'b91b766bf22c0719',
 };

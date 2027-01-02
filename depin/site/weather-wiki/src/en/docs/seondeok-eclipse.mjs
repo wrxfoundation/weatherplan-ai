@@ -40,7 +40,6 @@ What was Silla like outside the drama? The Samguk Yusa, a 13th-century history, 
 #bars Average number of sky records Silla left per 100 years[^7] | records
 # Before Cheomseongdae | 7
 # After Cheomseongdae | 33
-#end
 
 It was not only the number that grew. Many of the records of the earlier period were of things that anyone can see by looking up, such as eclipses and comets. In the later period there were more of things that you can know only by watching every night, such as meteors and planets. For the meteors of 647, 673, 710 and 768 even the places where they fell are written down. If you connect those places, Cheomseongdae lies in the middle[^7].
 
@@ -56,6 +55,7 @@ There are errors mixed into the old records, too. The Samguk Sagi, a 12th-centur
 * The body of Cheomseongdae is made of 27 layers of stone. A square window opens across the 13th to the 15th layers, and on the top lie stones put together in the shape of the character for a well (井)[^6].
 * Stories of gaining power by reading the sky exist across the sea as well. The magician of [[tempest-1609|The Tempest]] commands a storm, and [[fitzroy|FitzRoy]] was abused for trying to give warning of storms.
 * It was much later that measuring rain became a task of the state. It leads on to the story of [[cheugugi|cheugugi]], the rain gauge of Joseon.
+* [[cheomseongdae|Cheomseongdae]], said to have been built in Queen Seondeok’s reign, and [[goguryeo-tomb-stars|the stars painted in Goguryeo tombs]] show how people of that age looked at the sky.
 `,
   tail: 'There was a king who handed out to every county a vessel for measuring the sky',
   src: [
@@ -69,5 +69,5 @@ There are errors mixed into the old records, too. The Samguk Sagi, a 12th-centur
     'Encyclopedia of Korean Culture: The Linde calendar (in Korean)',
     'Publications of the Korean Astronomical Society: A review of calendar days and solar eclipse records of the Three Kingdoms (in Korean)',
   ],
-  stamp: '24e55a48b11fbea3',
+  stamp: '8990822498c64eb4',
 };

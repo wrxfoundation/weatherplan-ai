@@ -79,6 +79,8 @@ With so little data he was often wrong.[^4] The far west was especially hard. We
 * A racehorse and a ship were named after him too.[^4]
 * His voyage on the Beagle was also the first on which [[beaufort-scale|the Beaufort wind scale]] was officially used.[^8]
 * The story of a forecast that set the date of a battle is in [[d-day-forecast|the D-Day weather forecast]], and the reason forecasts cannot reach endlessly far ahead is in [[butterfly-effect|the butterfly effect]]. The instrument he taught fishermen to read is [[barometer|the barometer]].
+* [[victoria-wedding-1840|Queen Victoria’s stormy wedding day]] came before Britain had any weather forecasts. The wind FitzRoy met off South America is called [[pampero|the pampero]].
+* In the waters of Tierra del Fuego, where the Beagle sailed, lived [[yaghan-fire|the Yaghan, who kept fires burning]] in their canoes.
 `,
   tail: 'On the Beagle, FitzRoy wrote down the wind as a number. In the days when a “strong wind” meant something different to everyone, who was it that numbered the winds?',
   src: [
@@ -92,5 +94,5 @@ With so little data he was often wrong.[^4] The far west was especially hard. We
     'UK Met Office factsheet 6 (2023): The Beaufort Scale',
   ],
   quotes: 'original',
-  stamp: '5222c274439c6ecf',
+  stamp: '4f3da688fc0f9361',
 };

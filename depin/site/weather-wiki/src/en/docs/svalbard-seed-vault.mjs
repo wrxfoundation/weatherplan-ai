@@ -64,6 +64,7 @@ The new design is meant to stay below freezing for 100 years without machines, e
 * The houses in the town near the vault stand on wooden piles driven into frozen ground. As the ground thaws, the piles rot[^3].
 * From the start there were two pumping stations at the bottom of the tunnel to take out water[^2]. So nobody had believed that no water at all would get in.
 * For paintings hidden in a mountain at a steady temperature during a war, see [[manod-quarry-1941|Manod Quarry]]. For the coldest record on the surface, see [[vostok-1983|Vostok]], and for the light of the night sky, see [[aurora|the aurora]].
+* Korea has [[bonghwa-seed-vault|an underground vault for the seeds of wild plants]], too, in Bonghwa.
 `,
   tail: 'Seeds were protected by freezing, and paintings by hiding them in a mountain. When war broke out, the paintings of London went to a rocky mountain in Wales.',
   src: [
@@ -73,5 +74,5 @@ The new design is meant to stay below freezing for 100 years without machines, e
     'International Society for Soil Mechanics and Geotechnical Engineering, Instanes (2021): Svalbard Global Seed Vault, summary of repairs',
     'Svalbard Global Seed Vault (2017): Towards a watertight access tunnel',
   ],
-  stamp: '5182bba1e064139d',
+  stamp: 'ea6d4e3cf41cb641',
 };

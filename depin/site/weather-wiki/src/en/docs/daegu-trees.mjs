@@ -56,6 +56,7 @@ Still, it is hard to separate out the part that belongs to the trees alone. A ra
 * The Himalayan cedars of Dongdaegu Avenue, green even in winter, were called monotonous, and at one point they nearly got pulled out. When citizens were asked, 66% said to leave them alone[^2].
 * One analysis compared how hot it felt to the body over the last ten years. Gwangju came out hottest, and Daegu was eleventh[^4].
 * Another city now stands at the top of the official record. [[yangsan-hottest-day|That summer day]], [[summer-1994|the summer of 1994]] and the [[foehn|foehn]], the wind that heats up after crossing mountains, are worth reading alongside this.
+* In Daegu, a city known for its heat, word once spread that [[daegu-banana|bananas]] had grown in someone’s yard.
 `,
   tail: 'You have heard how one city sweated. Shall we go and see the hottest thermometer on Earth? That number is under suspicion too.',
   src: [
@@ -65,5 +66,5 @@ Still, it is hard to separate out the part that belongs to the trees alone. A ra
     'Daum News: Daegu’s street trees and wind path forests (August 2024, in Korean)',
     'Segye Ilbo: 40.9°C in Buk District, Daegu (August 2026, in Korean)',
   ],
-  stamp: 'bad33bcdbaba0494',
+  stamp: '7f94a1eff239731e',
 };

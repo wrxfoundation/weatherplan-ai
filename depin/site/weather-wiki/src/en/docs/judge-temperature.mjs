@@ -58,6 +58,8 @@ The name of the place where this paper appeared is fun. It is called the Series 
 * A weather record being struck out for an unlikely reason happened with the world's highest temperature too. [[el-azizia-1922|Libya's 58 degrees]] turned out to be a thermometer read wrongly.
 * There is a number that is under suspicion even now. It is [[death-valley-1913|Death Valley's 56.7°C (134°F)]], recognized as the world's highest temperature. Researchers who recalculated it in 2025 think that it was really about 8 degrees C (14 degrees F) lower.
 * It is not only cities that are easily mixed up because of a name. [[typhoon-names|Typhoon names]] come in order from a list that several countries have handed in beforehand.
+* The link between heat and thinking has also been tested with [[hot-classroom-exam|exams taken in hot classrooms]].
+* In one case, the heat drove the court outdoors: [[scopes-1925|the Scopes trial]].
 `,
   tail: 'One number written down wrongly overturned a study. Then how did anyone find out that the record for the hottest day in the world had been wrong for 90 years?',
   src: [
@@ -67,5 +69,5 @@ The name of the place where this paper appeared is fun. It is called the Series 
     'American Economic Association: Temperature and Decisions, 207,000 court cases (2019)',
     'American Economic Association: Correction and reply to Spamann (2022)',
   ],
-  stamp: 'a144a697d504f2ff',
+  stamp: 'fc447c44119c9d9e',
 };

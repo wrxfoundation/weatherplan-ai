@@ -64,6 +64,7 @@ The Venus in the sky did not change in that time. The people writing changed. Wh
 * Venus at night was not ominous. The crown prince's diary even used two names, Taebaekseong when it was seen by day and Geumseong when it was seen at night[^1].
 * Venus was also a yardstick for Joseon's astronomers. When [[kepler-1604-joseon|the supernova of 1604]] was at its brightest, the annals wrote that it was as big as Venus.
 * There was something strange on the sun of those times as well. It is the [[joseon-sunspots|black spots on the sun]].
+* [[le-gentil-1769|Guillaume Le Gentil]] went all the way to India to see Venus cross the Sun, and lost to a cloud.
 `,
   tail: 'One star too many in the daytime was enough to unsettle the country. But in a winter in the thick of war, over a besieged mountain fortress, there was one sun too many.',
   src: [
@@ -73,5 +74,5 @@ The Venus in the sky did not change in that time. The people writing changed. Wh
     'Korea Astronomy and Space Science Institute, ancient astronomical records: May 9, 1646 (in Korean)',
     'Space.com (2012): Planet Venus Visible in Daytime Sky Today: How to See It',
   ],
-  stamp: '220f3b937756828a',
+  stamp: '2132a80e69a4566e',
 };

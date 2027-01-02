@@ -63,6 +63,7 @@ Sources also differ on the size of the armies. One says that the English had few
 * Sixty-nine years earlier, at Crécy in the same part of France, rain also fell just before the fighting began.
 * How much rain the ground is holding is still one of the first things checked today when people try to judge [[rusa-gangneung-870mm|the damage a great rain may do]].
 * The effort to read the sky over a battle in advance bore fruit with [[d-day-forecast|the forecasters of 1944]].
+* [[crecy-1346|Crécy]], an earlier battle of the same war, has its own story of a shower just before the fighting.
 `,
   tail: 'At Agincourt, one night of rain turned a field into a swamp. In Russia in 1812 the roads were soft with rain until one morning they froze as hard as stone.',
   src: [
@@ -72,5 +73,5 @@ Sources also differ on the size of the armies. One says that the English had few
     'Country Life (2015): The story of the battle of Agincourt',
     'Kelly DeVries (2015, British Journal for Military History): Technological Determinisms of Victory at the Battle of Agincourt',
   ],
-  stamp: '1c16008373d0f835',
+  stamp: '176ea011ca557886',
 };

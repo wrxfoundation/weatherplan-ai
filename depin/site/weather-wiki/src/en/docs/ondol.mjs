@@ -69,6 +69,8 @@ The kang of northern China heats only a platform on one side of the room, and th
 * Isabella Bird Bishop, a British traveler who came to Korea at the end of the 19th century, wrote that ondol rooms were suffocatingly hot[^4].
 * Another way of getting through the winter is in [[dongji-patjuk|red bean porridge]], and snow that falls inside a room is in [[yun-dongju-snow-map|a poem by Yun Dong-ju]]. In the rainy [[great-flood-1925|Seoul of 1925]], the Cheonggyecheon and the Han River overflowed together.
 * The coldest morning in all of South Korea was [[yangpyeong-coldest-day|−32.6°C in Yangpyeong]].
+* What winter was like in a house that could not burn enough fuel survives in [[lee-deokmu-winter|the writings of Yi Deok-mu]]. In the West, when rooms were hard to heat, there was [[bundling-winter|a courtship spent fully dressed in one bed]].
+* For the age in which ondol spread, see [[gyeongsin-famine|the Gyeongsin famine]] and [[cheonggyecheon-1760|the dredging of Cheonggyecheon]]. For the ups and downs of Korea’s winter cold, see [[samhan-saon|three cold days and four warm]].
 `,
   tail: 'People knew long ago how to heat a floor. Then who made a machine to cool a room, and why? It began not with the heat but with wrinkled paper.',
   src: [
@@ -80,5 +82,5 @@ The kang of northern China heats only a platform on one side of the room, and th
     'Harvard-Yenching Institute (2023): Korean heat radiated from Frank Lloyd Wright’s Usonian houses',
     'Kyunghyang Shinmun (2018): In praise of ondol (in Korean)',
   ],
-  stamp: '4b9a2d958c7fa6e2',
+  stamp: 'fa1c362c7d3f902b',
 };

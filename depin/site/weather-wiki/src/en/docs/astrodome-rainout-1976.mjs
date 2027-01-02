@@ -60,6 +60,7 @@ Houston's land is flat and low, and water does not drain away easily[^1]. That i
 * A ballpark could not hold a game for lack of umpires and fans, but measuring the force of the sky by how much rain falls in an hour is a separate story. It is in the article on [[hourly-rain-record|the one-hour rainfall record]].
 * The day with the most rain in a single day in Korea is in the article on [[rusa-gangneung-870mm|Gangneung]], and a flood greater than this is in the article on [[great-flood-1925|the great flood of 1925]].
 * A baseball game in the cold that did not end until nearly dawn is [[pawtucket-1981|the long game in Pawtucket]].
+* Without a roof, the wind can rock [[stu-miller-1961|a pitcher]]. With a roof left open, [[warsaw-roof-2012|the field can flood]].
 `,
   tail: '190 mm (7.48 inches) in seven hours. That is heavy rain, but there was a day when more than four times as much fell in a single day on Gangneung, in Korea. What happened that day?',
   src: [
@@ -68,5 +69,5 @@ Houston's land is flat and low, and water does not drain away easily[^1]. That i
     'Office of the Texas State Climatologist: 1970s Texas Severe Weather',
     'Texas Medical Center Library: Centennial Photo Display 1970’s',
   ],
-  stamp: 'a0986b041662d724',
+  stamp: '4d49d534f898346f',
 };

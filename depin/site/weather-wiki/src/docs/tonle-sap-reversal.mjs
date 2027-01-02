@@ -73,6 +73,7 @@ export default {
 * 메콩에는 다른 수수께끼도 있다. 상류의 강에서 붉은 불덩이가 솟는다는 [[naga-fireballs|나가의 불]]이다.
 * 강물의 높이로 한 해 살림을 점치던 곳이 또 있다. 이집트의 [[nilometer|나일강 눈금]]이다.
 * 2019년의 가뭄에는 [[el-nino|엘니뇨]]가 거들었다고 본다[^4].
+* 물이 철을 거스르는 강으로는 아프리카의 [[okavango-dry-flood|오카방고]]도 있다. 톤레사프 곁에서 자란 [[angkor-drought|앙코르]]는 가뭄을 이기지 못했다.
 `,
   tail: ['강의 높이를 돌기둥에 새겨 세금까지 정하던 나라가 있었습니다. 물이 너무 적어도, 너무 많아도 큰일이었어요.', 'nilometer'],
   src: [['Stimson Center: When will this year’s Tonle Sap reversal occur?(2019)', 'https://www.stimson.org/2019/when-will-this-years-tonle-sap-reversal-occur/'], ['KPBS(NPR): The lake that feeds the Mekong Basin is facing a shortage of fish(2019)', 'https://www.kpbs.org/news/2019/11/09/the-lake-that-feeds-the-mekong-basin-is-facing-a'], ['The Jakarta Post(Reuters): Fishermen without fish as Cambodia’s river reversal runs late(2020)', 'https://www.thejakartapost.com/seasia/2020/07/22/fishermen-without-fish-as-cambodias-river-reversal-runs-late.html'], ['Stimson Center: Tonle Sap Lake finally begins to expand(2019)', 'https://www.stimson.org/2019/tonle-sap-lake-finally-begins-to-expand-after-weakened-mekong-monsoon-pulse/'], ['Chua et al.: Drastic decline of flood pulse in the Cambodian floodplains(HESS, 2022)', 'https://hess.copernicus.org/articles/26/609/2022/hess-26-609-2022.pdf'], ['Al Jazeera: Cambodia’s Water Festival(2010)', 'https://www.aljazeera.com/economy/2010/11/22/cambodias-water-festival']],

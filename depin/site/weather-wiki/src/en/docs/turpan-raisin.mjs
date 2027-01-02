@@ -57,8 +57,9 @@ The winters are harsh instead. Temperatures go down to −30 or −40°C (−22 
 * Some dealers buy cheap grapes elsewhere and bring them all the way to Turpan to dry. They come for the wind, you might say, and not for the grapes[^3].
 * Grape trellises are built over the lanes as well. They give food and also shade to the village[^1].
 * Not every land with almost no rain is hot. The [[atacama|Atacama Desert]] is drier by far, but fog brings it water. The quarrels over the hottest place are in [[el-azizia-1922|El Azizia]] and [[death-valley-1913|Death Valley]].
+* In California, [[raisin-september-rain|grapes are laid out on the ground]] to dry, which is why growers fear rain in September.
 `,
   tail: 'Turpan does get 16 mm a year. In the north of Chile there is a desert that does not get even that. Where do the people there find their water?',
   src: ['Australian Wine Research Institute (Peter Dry): Vineyards of the World, The Turpan Depression', 'People’s Daily Online (December 8, 2026): The secret inside Turpan’s grape drying rooms', 'Atlas Obscura: Chunches', 'Vice: How One of the World’s Hottest Cities Became a Hub for Grape Growing', 'CGTN (August 28, 2026): Turpan’s 38-day raisin magic'],
-  stamp: '6f8b1544f2794960',
+  stamp: '14a223d5293aa241',
 };

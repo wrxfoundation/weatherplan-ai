@@ -60,6 +60,7 @@ It has also become hard to explain summer rain by jangma alone. From early Augus
 * In an average year the season lasts 31.5 days in central Korea, and rain falls on 17.7 of them. About half the time, it isn't raining[^2].
 * One study worked out the value of the first rain of the season. Adding up the water it stores and the air it cleans, it came to somewhere between 50 billion and 150 billion won[^2].
 * The short, hard rain that comes after jangma is [[sonagi|sonagi]], a sudden shower. The most rain ever to fall in one hour is in [[hourly-rain-record|Korea's one-hour rainfall record]], and the vessel that measured rain in the Joseon period is the [[cheugugi|cheugugi]]. For why rain makes Koreans think of savory pancakes, see [[rain-and-jeon|rainy-day pancakes]].
+* The large bodies of air that face each other across the rain are described in [[air-mass|air masses]].
 `,
   tail: 'There was once a prince who wanted to know how much rain had fallen, so he had a vessel made.',
   src: [
@@ -71,5 +72,5 @@ It has also become hard to explain summer rain by jangma alone. From early Augus
     'Newsis (August 11, 2020): Central Korea’s latest end to jangma on record (in Korean)',
     'Seoul Shinmun (2022): June jangma is growing more fickle (in Korean)',
   ],
-  stamp: 'c0af65d698231091',
+  stamp: '76c68b15ecaa2f7d',
 };

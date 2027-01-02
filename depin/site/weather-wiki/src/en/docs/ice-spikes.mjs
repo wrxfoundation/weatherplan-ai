@@ -59,6 +59,7 @@ This combines the experiments at Caltech and Kongju[^1][^2][^3]. The best temper
 * They rarely form on lakes or ponds, because so much water can't freeze fast enough. Birdbaths and dog bowls are where they are often seen[^3].
 * Tiny spikes also sprout from frozen raindrops falling from the sky[^3][^4]. If you are curious about ice inside clouds, go on to [[snow-crystals|snow crystals]].
 * In winter woods [[hair-ice|hair ice]] sprouts from dead branches, and frozen ground makes [[frost-quake|booms in the night]].
+* In Korea, [[maisan-ice|the upside-down icicles of Maisan]] in Jinan are well known.
 `,
   tail: 'Ice can raise a horn, and it can also lock up time whole. In 1901 an animal with grass between its teeth came out of a riverside cliff in Siberia. It had never finished its last meal.',
   src: [
@@ -67,5 +68,5 @@ This combines the experiments at Caltech and Kongju[^1][^2][^3]. The best temper
     'Scientific American: Stephen Morris on the spikes that rise from ice trays',
     'Caltech Department of Physics, arXiv (2003): An Investigation of Laboratory-Grown Ice Spikes',
   ],
-  stamp: '154444f6dea54a77',
+  stamp: 'd627d94b332fa018',
 };

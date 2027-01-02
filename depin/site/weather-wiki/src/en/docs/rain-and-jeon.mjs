@@ -71,6 +71,7 @@ Even the name bindaetteok has several origin stories. One derives it from an old
 * The noise in the pan is the water in the batter meeting hot oil and turning to steam in an instant.
 * Some people measured the rain instead of listening to it. The Joseon crown prince who thought up the [[cheugugi|cheugugi]] was one. The wettest hour in Korea's records is told in [[hourly-rain-record|Gunsan, 152.2 mm]].
 * For rain that arrives suddenly and stops just as suddenly, there is [[sonagi|Hwang Sun-won's story "The Shower"]].
+* Many countries have a dish for rainy days. Argentina and Uruguay fry [[tortas-fritas-rain|tortas fritas]], and Bengal cooks [[khichuri-monsoon|khichuri]].
 `,
   tail: 'Rainy days have pancakes. The longest night of the year has a dish of its own, one that even ghosts were said to fear.',
   src: [
@@ -83,5 +84,5 @@ Even the name bindaetteok has several origin stories. One derives it from an old
     'Encyclopedia of Korean Culture: Bindaetteok (in Korean)',
     'Seoul Shinmun (July 7, 2016): Why rain makes us want makgeolli and pancakes (in Korean)',
   ],
-  stamp: '4513b2070ecc8ade',
+  stamp: 'fc537d48feaaa90c',
 };

@@ -65,6 +65,7 @@ There are other cases of ice and cold changing the course of a war. Seventeen ye
 * The money to publish Jomini's first book came from Ney, who was famous as a cavalry general. Some have guessed that this is why the cavalry was made to look good, but it has not been confirmed[^3].
 * The British navy had its eye on this fleet as well. Rather than let it pass to the French they meant to destroy it, but because of the cold they could not attack[^3].
 * De Winter, who had led the French troops here, was originally an officer in the Dutch navy. He later came to command the Dutch fleet[^2]. A story of wind deciding the fate of a fleet is in [[kamikaze|kamikaze]].
+* Ice turning sea into land is also told of [[black-sea-freeze-ovid|the Black Sea]] in Roman times.
 `,
   tail: 'When the sea freezes, warships become a place you can walk to. What did people set up on the Thames in London when it froze?',
   src: [
@@ -73,5 +74,5 @@ There are other cases of ice and cold changing the course of a war. Seventeen ye
     "HistoryNet: Dutch Navy's Surrender to French Cavalry",
   ],
   quotes: 'translated',
-  stamp: '57d86f80f9b7e9a5',
+  stamp: '40712c4d2ddd3049',
 };

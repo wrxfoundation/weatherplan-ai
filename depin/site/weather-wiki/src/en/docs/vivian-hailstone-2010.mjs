@@ -61,6 +61,7 @@ Only in circumference is the Aurora hailstone (about 47.6 cm, or 18.75 inches) s
 * The diameter is measured from tip to tip of the horns. It is not the size of the round body alone[^2].
 * There are more cases of records that melted or proved wrong. Among them are [[el-azizia-1922|58°C at El Azizia]], erased after 90 years, and [[death-valley-1913|Death Valley's temperature]], which some doubt. The hailstone, at least, did make it onto a scale.
 * How the longest lightning flash was found from the sky is in [[megaflash|Megaflash]]. Clouds with rotating updrafts can also give birth to [[fujita|tornadoes]].
+* There are also [[megacryometeor-2000|great lumps of ice]] that fell with no thunderstorm. They are treated separately from hail.
 `,
   tail: 'If one record melted in a freezer, another stood for 90 years because of a misread scale. How was 58°C born?',
   src: [
@@ -70,5 +71,5 @@ Only in circumference is the Aurora hailstone (about 47.6 cm, or 18.75 inches) s
     'University Corporation for Atmospheric Research (2010): All hail',
   ],
   quotes: 'original',
-  stamp: '00325a4acda65e15',
+  stamp: '55f46335fd52f30b',
 };

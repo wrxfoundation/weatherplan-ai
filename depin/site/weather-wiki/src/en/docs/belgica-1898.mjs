@@ -60,6 +60,7 @@ Inside the Antarctic Circle, for a while in winter, the Sun does not come above 
 * Cook spent the winter building a sled with a sail made of bedsheets. Later he committed fraud in another matter and went to prison[^2]. [*On the ship he is said to have been the most popular man of all.]
 * The cat was named after Nansen of [[fram-1893|the Fram]]. The ship had set out the year after Nansen came back from the Arctic[^5].
 * After this there was a whole line of expeditions that got through the winter on penguins. Among them were [[nordenskjold-1903|the Swedish expedition that split into three]] and [[inexpressible-island-1912|the six men in a snow cave]].
+* [[antarctic-stare|The blank stare]] of people who spend the winter in Antarctica is still being studied today.
 `,
   tail: 'In the Arctic there was a ship whose crew got through four winters. When they met a rescue ship at last, its crew are said to have told them this: you died two years ago.',
   src: [
@@ -70,5 +71,5 @@ Inside the Antarctic Circle, for a while in winter, the Sun does not come above 
     'KBR, Royal Library of Belgium: The First Antarctic Expedition',
   ],
   quotes: 'original',
-  stamp: '36d7a855eb5dd3d5',
+  stamp: '9b45ce316ccd49e8',
 };

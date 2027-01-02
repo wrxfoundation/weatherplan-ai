@@ -75,6 +75,7 @@ For each cloud, all three stages go by within 30 to 60 minutes[^7]. This is also
 * "Shower" has been a separate entry in the KMA's neighborhood forecasts only since June 4, 2019. Before that it was simply shown as rain[^10].
 * Yangpyeong's winters are another story. The lowest temperature in South Korea was recorded in [[yangpyeong-coldest-day|Yangpyeong]].
 * What is the most rain that can fall in an hour? The answer is in [[hourly-rain-record|Korea's one-hour rainfall record]]. The story of measuring rain in a vessel for the first time is in [[cheugugi|cheugugi, the Korean rain gauge]].
+* If the shower here is a brief meeting, in Yun Heung-gil’s [[yun-heunggil-jangma|"The Rainy Spell"]] a family quarrel lasts as long as the rain.
 `,
   tail: 'There is another story in which rain drives people under one roof. This time it is three people under a ruined gate, sheltering from a rain that will not stop.',
   src: [
@@ -91,5 +92,5 @@ For each cloud, all three stages go by within 30 to 60 minutes[^7]. This is also
     'Seoul Shinmun: Hwang Sun-won Literary Village in Yangpyeong (August 10, 2020, in Korean)',
     'Encyclopedia of Korean Culture: Hwang Sun-won (in Korean)',
   ],
-  stamp: '2c5b1595c6c65ff3',
+  stamp: '97ca0f4f7feaf1b4',
 };

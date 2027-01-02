@@ -65,6 +65,7 @@ Even a fan doesn't always help. If the air is too hot, it just blows hot air ove
 * The highest temperature ever measured is from [[death-valley-1913|Death Valley]], and the highest in Korea from [[yangsan-hottest-day|Yangsan]].
 * The opposite, when the body gets too cold, is [[hypothermia|hypothermia]]. It happens in summer too.
 * This article summarizes guidance from public agencies. It does not replace a doctor's care.
+* The burden of heat falls on people who work outdoors, as in [[heat-food-delivery|food delivery on hot days]] and [[cane-kidney|kidney disease in the sugarcane fields]].
 `,
   tail: 'In which year did the Korean summer boil the longest?',
   src: [
@@ -77,5 +78,5 @@ Even a fan doesn't always help. If the air is too hot, it just blows hot air ove
     'Korea Disease Control and Prevention Agency: Analysis of temperature and heat illness (in Korean)',
   ],
   quotes: 'translated',
-  stamp: '333b88a5c8846936',
+  stamp: '8da5f58c033b579c',
 };

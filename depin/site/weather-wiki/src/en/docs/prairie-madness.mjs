@@ -60,6 +60,7 @@ It should also be kept in mind that this was a time when what women did was easi
 * Talk of wind that torments people is found elsewhere too. In the Alps they say that the [[foehn|foehn]] brings headaches, and the wind of the Yorkshire moors in England gave rise to [[wuthering-heights|Wuthering Heights]].
 * Nothing on the Great Plains stops the wind. In 1935 that wind lifted the soil itself and made [[black-sunday-1935|Black Sunday]].
 * Lee said that many scientists wonder whether the changed sounds of the time when an epidemic brought cities to a halt affected people's minds as well[^1].
+* The restlessness of being snowed in for too long has a name: [[cabin-fever|cabin fever]].
 `,
   tail: 'On the prairie the wind seemed to be mocking people. In the summer of 1874 the wind brought a cloud to those same plains. Up close, it was not a cloud.',
   src: [
@@ -68,5 +69,5 @@ It should also be kept in mind that this was a time when what women did was easi
     'Psychology Today (2020): (Too) Little House on the (Verge of) Prairie (“Madness”)',
   ],
   quotes: 'original',
-  stamp: 'cd41453ccf5af6c8',
+  stamp: '99b4fe323a581b5f',
 };

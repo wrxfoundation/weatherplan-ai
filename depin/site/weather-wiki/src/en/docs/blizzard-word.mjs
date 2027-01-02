@@ -63,6 +63,7 @@ The US National Weather Service calls it a blizzard when winds above 56 km/h (35
 * For another expression that wandered off from its owner, see [[steal-my-thunder|Stealing my thunder]]. For a winter in a place where the snow becomes a wall, see [[snow-country|the snow in "Snow Country"]].
 * The day a storm of soil instead of snow buried the Great Plains is described in [[black-sunday-1935|Black Sunday]].
 * The root of the word for the great storms of the sea is hazy too. See [[typhoon-word|the word typhoon]].
+* Romanians call the blizzard of 1954 simply [[romania-blizzard-1954|"the Great Blizzard."]]
 `,
   tail: 'Snowstorms were not the only thing that swept over the Great Plains. One Sunday afternoon a black cloud as tall as a mountain came rolling along the ground.',
   src: [
@@ -72,5 +73,5 @@ The US National Weather Service calls it a blizzard when winds above 56 km/h (35
     'Prairie Public: Blizzard Word Origin (April 13, 2020)',
     'Prairie Public: The Grizzly of the Plains (January 15, 2022)',
   ],
-  stamp: '9ca75492b0d1a0e0',
+  stamp: '6cbb24155d7033cb',
 };

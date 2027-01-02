@@ -65,6 +65,7 @@ There is an amusing side to the fact that the center of a rainbow is the shadow 
 * In a famous photograph of a rainbow over the house where Newton was born, those faint bands happen to show clearly[^4].
 * Moonlight makes rainbows too. Our eyes are poor at telling colors at night, so they usually look white[^1].
 * When the same sunlight passes through ice crystals instead of water drops, it makes [[ice-halo|halos]], and when it passes through air alone it makes [[blue-sky|a blue sky]]. When the drops are very fine, you get the rings around the [[brocken-spectre|Brocken spectre]].
+* In the stories of Aboriginal Australians, the rainbow is also [[rainbow-serpent|the Rainbow Serpent]], who lives in waterholes.
 `,
   tail: 'You have to turn your back on the sun to see a rainbow. But one morning a ring stood in the sky around the sun itself, and there seemed to be three suns. What did the army that saw them do?',
   src: [
@@ -76,5 +77,5 @@ There is an amusing side to the fact that the center of a rainbow is the shadow 
     'Guinness World Records (April 2018): Record confirmed for stunning Taipei rainbow that lasted for almost 9 hours',
     'Georgia State University, HyperPhysics: Rainbows',
   ],
-  stamp: '558f720761178f51',
+  stamp: '00658ac1a77b51c9',
 };

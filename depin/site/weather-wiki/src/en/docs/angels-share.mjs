@@ -59,6 +59,7 @@ The numbers are approximate. They also vary with the height of the warehouse, th
 * The cold of midwinter also has its own food in Korea. Around [[dongji-patjuk|the winter solstice]] the daylight is the shortest of the year.
 * What happens when midsummer heat goes on for days is in [[summer-1994|the summer of 1994]].
 * For fog and damp that cover a whole town, there is [[mujin-fog|the fog of Mujin]]. It is the kind of story where someone is likely to have a drink.
+* Whisky has also ended up in the sea by the shipload, when [[politician-1941|the Politician]] ran aground in 1941.
 `,
   tail: 'In one Korean story there is a town where the damp air soaks into people’s hearts as well.',
   src: [
@@ -66,5 +67,5 @@ The numbers are approximate. They also vary with the height of the warehouse, th
     'Whisky Advocate (2020): How a Warm Climate Transforms Single Malt Flavor',
     'Alcohol Professor (2025): Why Bourbon Gets Stronger and Scotch Weaker with Age',
   ],
-  stamp: '2819a3aea22654e8',
+  stamp: '9209451968769ec0',
 };

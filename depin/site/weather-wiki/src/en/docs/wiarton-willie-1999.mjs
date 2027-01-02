@@ -62,6 +62,7 @@ Either way, this does not mean that a groundhog's forecast has anything to do wi
 * The town looked for a new white groundhog but could not get one. The forecast for 2022 went to the brown groundhog[^1][^3].
 * The wish to ask an animal about the weather is much the same everywhere. Korean customs around winter days can be seen in [[dongji-patjuk|red bean porridge]] and [[first-snow|first snow]].
 * There is also [[mount-washington-cat|a cat]] that lives with people at an observatory on a mountaintop.
+* Switzerland has a festival that reads the coming summer from [[boogg-zurich|a snowman whose head explodes]]. Phil, the Pennsylvania groundhog, was once [[phil-indictment-2013|indicted]] over a forecast that missed.
 `,
   tail: 'Willie has a relative in the United States too. How often is that groundhog, called out of its burrow every year, right?',
   src: [
@@ -69,5 +70,5 @@ Either way, this does not mean that a groundhog's forecast has anything to do wi
     'CBS News (1999): Groundhog Day Mourning',
     'Vice (2021): Canadians Rocked by Celebrity Groundhog Death Coverup',
   ],
-  stamp: '9f0e815776f167e8',
+  stamp: 'ec6aa6cb2efd7430',
 };

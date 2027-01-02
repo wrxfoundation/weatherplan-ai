@@ -54,6 +54,7 @@ Keeping rain out while letting sweat escape was the homework that Macintosh left
 * Two children caught in a summer shower with neither raincoat nor umbrella are in [[sonagi|the Korean short story "The Shower"]].
 * Some people dance in the rain. That scene in [[singin-in-the-rain|Singin' in the Rain]] is also a scene in which a raincoat loses its job.
 * How heavy the rain that clothes have to withstand can get is shown in the [[hourly-rain-record|record for rain in one hour]].
+* Dressing for rain runs from head to toe: [[namaksin|namaksin]], the wooden clogs of Joseon, Britain’s [[wellington-boots|Wellington boots]], and [[trench-coat|the trench coat]], which came of age in the trenches.
 `,
   tail: 'Few people enjoy the rain, even in a raincoat. Yet a scene of someone dancing soaked to the skin has gone down in film history. Was that rain real?',
   src: [
@@ -61,5 +62,5 @@ Keeping rain out while letting sweat escape was the homework that Macintosh left
     'EBSCO Research Starters: Charles Macintosh',
     'The Irish Times: Seeking the original mackintosh man',
   ],
-  stamp: '0e8aa26951d1077d',
+  stamp: '7c489e836310cf7e',
 };

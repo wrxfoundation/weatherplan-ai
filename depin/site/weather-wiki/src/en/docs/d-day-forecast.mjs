@@ -97,6 +97,7 @@ The [[jet-stream|jet stream]], the river of wind high above, was only just becom
 * Maureen learned what her numbers had meant only about ten years later.[^5] In 1946 she married Ted, who had read the barometer with her, and in 2021 the US House of Representatives honored her.[^6] She died in December 2023, at the age of 100.[^5]
 * Asked later why the landings had succeeded, Eisenhower answered, "because we had better meteorologists than the Germans".[^1]
 * People disagree on how rare the storm of June 19 was. Stagg called it the worst in 20 years. Hogben called it the biggest storm of the 20th century.[^2][^7]
+* Before the landings, [[verlaine-1944|Verlaine’s autumn poem]] went out over the radio as a code.
 `,
   tail: 'Six forecasters were confident about the weather two days ahead, and then a storm came. With more observations and faster calculations, would they have been right? Less than twenty years later, a meteorologist at a computer got an answer he did not expect.',
   src: [
@@ -109,5 +110,5 @@ The [[jet-stream|jet stream]], the river of wind high above, was only just becom
     'The Weather Channel: How a D-Day weather forecast changed history',
     'European Centre for Medium-Range Weather Forecasts (ECMWF): Reanalysis of the June 1944 storm',
   ],
-  stamp: '798dd988bfc2334f',
+  stamp: '194441b9d69c8895',
 };

@@ -63,6 +63,7 @@ The lower two are converted from the Fahrenheit values in the University of Alas
 * A lower-lying village about 5 km (3 miles) from the airfield may have been even colder. But there was no official thermometer there[^3]. A record belongs not to the coldest place but to the coldest place that had a thermometer.
 * The weather station closed in 1966. Today there are shells of buildings and a runway overgrown with trees[^2][^3].
 * The place with the lowest air temperature recorded on the ground anywhere on Earth is [[vostok-1983|Vostok]] in Antarctica. In Korea, [[yangpyeong-coldest-day|Yangpyeong]] had a morning like that. The story of a thermometer that went wrong the other way and pointed to too high a number is in [[el-azizia-1922|El Azizia]].
+* The tall tale that [[frozen-words|words freeze]] in extreme cold is a very old one.
 `,
   tail: 'Snag’s −63°C survived as a file scratch. There were also people who read a number 26 degrees lower still, in the middle of Antarctica.',
   src: [
@@ -72,5 +73,5 @@ The lower two are converted from the Fahrenheit values in the University of Alas
     'Canada’s History (2025): The Biggest Chill',
   ],
   quotes: 'original',
-  stamp: '88d0f5b751edf6d0',
+  stamp: '6e07b2d75333a4cc',
 };

@@ -63,6 +63,7 @@ The Groningen team expects that even if greenhouse gas emissions are low, the ra
 * People have also made things to help them see over ice and snow. Those are the Arctic's [[snow-goggles|snow goggles]].
 * In another city a fair was held when the river froze. The ice of the [[thames-frost-fair|Thames frost fairs]] has not come back since the 19th century either.
 * Cold has changed the story in many winters. [[napoleon-1812|Napoleon's march into Russia]] is one of them.
+* In the same cold of 1963, Britain made up [[airdrie-stranraer-1963|soccer results]] for matches that could not be played. That winter also appears in the series [[call-midwife-1963|"Call the Midwife."]]
 `,
   tail: 'There was a city where a market was held on the frozen river, and even a printing press ran on the ice. Why does that river no longer freeze?',
   src: [
@@ -72,5 +73,5 @@ The Groningen team expects that even if greenhouse gas emissions are low, the ra
     'Euronews (April 17, 2025): On thin ice',
     'University of Groningen (November 26, 2026): The chances of an Elfstedentocht are increasingly slim',
   ],
-  stamp: '040d1b5b4f7bc650',
+  stamp: '3a9ad0819def1fdd',
 };

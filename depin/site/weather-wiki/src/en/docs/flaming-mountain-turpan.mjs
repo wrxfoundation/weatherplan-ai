@@ -52,6 +52,7 @@ The reason the basin is hot is in its shape. Turpan is **land more than 150 m (5
 * The record for the hottest air in the world is at [[death-valley-1913|Death Valley]].
 * The record that once held that place and was struck out is [[el-azizia-1922|El Azizia]].
 * Why wind that has crossed a mountain turns hot is in the [[foehn|foehn]].
+* Journey to the West also has [[dragon-king-rain-bet|a bet about rain between a dragon king and a fortune teller]].
 `,
   tail: 'By air temperature the hottest place is somewhere else. But there are people who doubt that record. Why?',
   src: [
@@ -62,5 +63,5 @@ The reason the basin is hot is in its shape. Turpan is **land more than 150 m (5
     'NASA Earth Observatory: Where Is the Hottest Place on Earth?',
     'CGTN (2020): The Flaming Mountain and the Grape Valley',
   ],
-  stamp: '4818bf419049e2ca',
+  stamp: '8548fb8eadf14f09',
 };

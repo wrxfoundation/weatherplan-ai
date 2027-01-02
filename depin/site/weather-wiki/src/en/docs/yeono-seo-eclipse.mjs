@@ -62,6 +62,7 @@ The last row needs explaining. In the Samguk sagi the eclipse of the 5th lunar m
 * To know in advance that the sun would be covered was power. A story of Silla's royal house is in [[seondeok-eclipse|Queen Seondeok and the eclipse]], and the person who was punished because a calculation was off by one gak, about a quarter of an hour, is in [[eclipse-1422|the eclipse of King Sejong's time]].
 * From the winter of the Manchu invasion there is a record that the sun became two. It is [[two-suns-1637|the two suns over Namhansanseong]].
 * The Samguk yusa also has a flute that governs wind and rain. It is [[manpasikjeok|Manpasikjeok]].
+* The hail, snow and droughts recorded in the Samguk sagi are gathered in [[samguk-sagi-weather|its weather page]].
 `,
   tail: 'Across the sea in Japan, too, there is a story in which the sun hides. The sun goddess went into a rock cave and shut the door. What did they use over there to call the sun out?',
   src: [
@@ -71,5 +72,5 @@ The last row needs explaining. In the Samguk sagi the eclipse of the 5th lunar m
     'Baeksan Hakbo, no. 132 (2025): The tale of Yeono-rang and Seo-nyeo as a myth of the experience of a total solar eclipse (in Korean)',
     'Journal of Astronomy and Space Sciences, vol. 41 (2024): Astronomical records of Goguryeo',
   ],
-  stamp: 'a65c41979bba3877',
+  stamp: 'b17f85d124a284ee',
 };

@@ -61,6 +61,7 @@ Many accounts say that Hanway was the first man to use an umbrella in London, bu
 * Someone who held an umbrella and enjoyed the rain is the hero of [[singin-in-the-rain|Singin' in the Rain]].
 * If you wonder how persistent the rain in London can be, there is [[st-swithin|the saying about July 15]], that it will rain for 40 days. In the place where it rains most in the world, people use a grass umbrella that covers their backs. That is [[mawsynram|Mawsynram]].
 * In the days when the Thames used to freeze, too, Londoners enjoyed the weather. That was [[thames-frost-fair|the frost fair]].
+* In East Asia, the umbrella is also a prop in love stories. Japan has [[aiaigasa|two names written under an umbrella]], and China has [[white-snake-umbrella|the white snake and the borrowed umbrella]].
 `,
   tail: 'Hanway stubbornly put his umbrella up. Some two hundred years later a man folded his and danced in the rain.',
   src: [
@@ -69,5 +70,5 @@ Many accounts say that Hanway was the first man to use an umbrella in London, bu
     'The Spectator (October 11, 1986): Long to rain over us',
     'Londonist: A timeline of umbrellas in London',
   ],
-  stamp: '42a6033c9d93bbc1',
+  stamp: 'c6cb6162632674b4',
 };

@@ -59,6 +59,7 @@ Rain is tricky. With none at all, the sawdust dries out and cannot sweat. With t
 * During its summer inside the hill, snow changes from crystals into round grains. What freshly fallen snow looks like can be seen in [[snow-crystals|snow crystals]] and in the photographs of [[wilson-bentley|Wilson Bentley]].
 * Winter in a place where snow piles up higher than a person is in the novel [[snow-country|Snow Country]].
 * There was also a year when it snowed in midsummer. It was 1816, the [[year-without-summer|year without a summer]]. Perhaps no one needed sawdust that year.
+* Boston had [[boston-snow-pile-2015|a snow pile that lasted into summer]], though no one had meant to keep it.
 `,
   tail: 'Someone else wanted to keep snow until summer. Instead of sawdust, he used a camera.',
   src: [
@@ -67,5 +68,5 @@ Rain is tricky. With none at all, the sawdust dries out and cannot sweat. With t
     'Swissinfo (2018): Swiss ski resorts turn to snow farming',
     'The Cryosphere (2018): Snow farming: conserving snow over the summer season',
   ],
-  stamp: '66a7d46552488400',
+  stamp: 'fab64c3090c71bfc',
 };

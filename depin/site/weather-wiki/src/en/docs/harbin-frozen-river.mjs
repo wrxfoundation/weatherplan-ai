@@ -59,6 +59,7 @@ The same principle is at work in the snowy regions of Japan, across the sea. You
 * How many years it had been since such a snow depends on who is speaking. The director said 40 or 50 years, and one actor said 80[^1][^3]. In the observation record it is the third deepest[^7]. Either way, there is no doubt that it was a snow you seldom meet.
 * They cut down on purpose on close shots of the actors' faces. They wanted people to look small on the wide land[^3][^8].
 * The record of the coldest day in South Korea is in [[yangpyeong-coldest-day|-32.6°C in Yangpyeong]], and the coldest place on Earth is in [[vostok-1983|Vostok Station]]. London, where the river froze and became a road, can be found in [[thames-frost-fair|the frost fairs on the Thames]].
+* The ice of the same Songhua River is now used to build [[harbin-ice-city|a city of ice]].
 `,
   tail: 'How does a cold wind that has crossed the sea become heavy snow?',
   src: [
@@ -77,5 +78,5 @@ The same principle is at work in the snowy regions of Japan, across the sea. You
     'Seoul National University: Study of snow clouds that grow over the Yellow Sea (in Korean)',
     'Mongolian Journal of Geography and Geoecology: Changes in the volume of Khövsgöl ice',
   ],
-  stamp: '4869e551a9243288',
+  stamp: 'dba04640d2fc359f',
 };

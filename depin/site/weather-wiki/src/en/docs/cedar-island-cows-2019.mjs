@@ -62,6 +62,7 @@ What took the cows of Cedar Island was this **second water**. When the wind seem
 * The history of storms in which water is more frightening than wind is in [[bhola-1970|Bhola]] and [[katrina-2005|Katrina]].
 * In South Korea, the night a surge hit a city was the night of [[typhoon-maemi-2003|Typhoon Maemi]].
 * There is also the story of the [[cow-vr-goggles-2019|goggles]] meant to show a summer field to cows on a cold farm.
+* Korea has cattle that came through floods, too: [[cows-on-roof-2020|the cows on the roof]] in Gurye and [[yudo-cow-1997|the bull of Yudo]] near Gimpo.
 `,
   tail: 'A storm surge carried three cows from island to island. In 1970, in the Bay of Bengal, water like this covered whole islands where people lived.',
   src: [
@@ -70,5 +71,5 @@ What took the cows of Cedar Island was this **second water**. When the wind seem
     'The Associated Press, via WFAE (2019): Wild Cows Roaming Outer Banks Returned Home After Hurricane',
     'CBS News (2019): Cows swept out to sea during Hurricane Dorian found alive',
   ],
-  stamp: '3bcefa4360a922a6',
+  stamp: 'c09e8082560a4f2a',
 };

@@ -44,7 +44,6 @@ The wind that gets over the mountains has lost all its moisture. So at the same 
 # Sumon (1981) | 463
 # Hijiori (2018) | 445
 # Tsunan (2006) | 416
-#end
 
 One mountaintop record is left out of the bars. At the very top stands **1,182 cm** (38.8 feet), at Mount Ibuki in Shiga Prefecture on February 14, 1927[^5]. Among places where people live, Hijiori in Yamagata is near the front. That is more than 4 meters of snow.
 
@@ -68,5 +67,5 @@ So in this drama spring is more than the name of a season. When Oshin waited for
     'Nippon.com: The snow towns of northern Japan and their records (in Japanese)',
     'Nspirement: The story of "Oshin"',
   ],
-  stamp: '714988436dc84b47',
+  stamp: '6441f4198191c2fc',
 };
