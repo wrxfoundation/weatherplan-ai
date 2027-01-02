@@ -286,13 +286,13 @@ def _(b):
         x,y=(i%3-1)*.25,(i//3-1)*.25;z=.3+.1*((i*7)%3);q=cl[(i*3)%5];b.tube([(x,y,z),(x,y,z+.34)],.085,q,10);b.tube([(x,y,z+.12),(x,y,z+.2)],.09,w_,10);b.tube([(x,y,z+.34),(x,y,z+.56)],[.11,.005],mixc(q,w_,.25),10)
 # ── 바다에서 만나는 것
 def rk(u,s=0): # 바위 겉: 큰 덩이 · 결 · 금
-    p=u*1.7+V3((s*3.1,s*1.7,s));return 1+.34*nz(p,1,4)+.16*abs(noise.noise(p*2.3))-.13*(1-min(1,abs(noise.noise(p*1.4))*9))
+    p=u*1.7+V3((s*3.1,s*1.7,s));return 1+.38*nz(p,1,2)+.2*abs(noise.noise(p*1.9))-.1*(1-min(1,abs(noise.noise(p*1.1))*5))
 @item('reef',.5,k=.85)
 def _(b):
     sand=h('d9c39a');dark=h('4a3f38');mid=h('8d7560');lt=h('cdb491')
     def col(p):
-        k=min(1,max(0,p.z*1.15+.45*nz(p*3.4,1,3)+.1));c=mixc(dark,mid,min(1,k*2)) if k<.5 else mixc(mid,lt,(k-.5)*2);g=nz(p*2.1+V3((4,2,1)),1,2);return mixc(c,h('6f8f3c'),.75) if p.z>.42 and g>.22 else c
-    for i,(x,y,r,z) in enumerate(((0,0,.62,.62),(.5,.26,.42,.4),(-.48,.2,.4,.34),(.1,-.5,.38,.3),(-.3,-.42,.26,.2),(.66,-.28,.22,.16))):b.ball((x,y,-.14),(r,r,z+.24),col,34,22,lambda u:rk(u,i))
+        k=min(1,max(0,p.z*1.15+.45*nz(p*3.4,1,3)+.1));c=mixc(dark,mid,min(1,k*2)) if k<.5 else mixc(mid,lt,(k-.5)*2);g=nz(p*2.1+V3((4,2,1)),1,2);return c
+    for i,(x,y,r,z) in enumerate(((0,0,.62,.62),(.5,.26,.42,.4),(-.48,.2,.4,.34),(.1,-.5,.38,.3),(-.3,-.42,.26,.2),(.66,-.28,.22,.16))):b.ball((x,y,-.14),(r,r,z+.24),col,44,26,lambda u:rk(u,i))
     cs=[h('ff7f93'),h('ffb84d'),h('b873dd'),h('43c4b2'),h('ff9f6b')]
     for i in range(26):
         a=U(0,TAU);r=U(.78,1.12);c=cs[i%5];p=V3((math.cos(a)*r,math.sin(a)*r,-.2));m=5 if i%3 else 1

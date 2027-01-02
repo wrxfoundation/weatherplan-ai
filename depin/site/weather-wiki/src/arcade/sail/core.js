@@ -101,7 +101,7 @@ export function step(s,dt=DT){if(s.ph!=='sea')return s;const w=s.w,K=s.K,e=env(w
   for(const q of w.rg){q.t+=dt;const sx=Math.sin(q.a),sp=Math.cos(q.a);q.x+=sx*q.v*dt;q.p+=sp*q.v*dt;const dx=s.x-q.x,dp=s.p-q.p,al2=dx*sx+dp*sp,si=dx*sp-dp*sx;if(!q.hit&&Math.abs(al2)<2.4&&Math.abs(si)<q.l){q.hit=1;const rl=Math.abs(wrap(s.hd-q.a));if(rl>2.25){s.ev.push(['over',q]);if(s.gear>1)hurt(s,7,'slam');s.v*=.7}else if(rl<.75){s.surf=2.4;s.ev.push(['surf',q])}else{s.roll=1.35;s.tilt=Math.sign(Math.sin(s.hd-q.a))||1;s.ev.push(['broad',q]);lose(s,s.N*.2*K.lose+1,'broad');hurt(s,11,'broad');s.x+=sx*3;s.p+=sp*3}}}
   w.rg=w.rg.filter(q=>q.t<20);
   // 부딪힘과 건짐
-  for(const o of w.ob){if(o.gone)continue;o.x+=o.vx*dt;o.p+=o.vp*dt;if(Math.abs(o.x)>HALF&&o.vx*o.x>0){o.vx*=-1;o.a=-o.a}if(Math.abs(o.p-s.p)>16||Math.abs(o.x-s.x)>16)continue;const dx=s.x-o.x,dp=s.p-o.p,d=dist(s,o),R=o.r+1.35;
+  for(const o of w.ob){if(o.gone)continue;o.x+=o.vx*dt;o.p+=o.vp*dt;if(Math.abs(o.x)>HALF&&o.vx*o.x>0){o.vx*=-1;o.a=-o.a}if(Math.abs(o.p-s.p)>20||Math.abs(o.x-s.x)>20)continue;const dx=s.x-o.x,dp=s.p-o.p,d=dist(s,o),R=o.r+.95;
     if(o.k==='whale'&&d<11&&!o.met&&d>R+1.2){o.met=1;const g=Math.round(s.pay0*.03);s.gain+=g;s.extra+=g;s.ev.push(['whale',g,o])}
     if(d>R+(o.k==='box'||o.k==='raft'||o.k==='duck'?1.2:0))continue;
     if(o.k==='box'||o.k==='duck'){o.gone=1;const g=Math.round(s.pay0*.06);s.gain+=g;s.extra+=g;s.ev.push([o.k,g,o])}
@@ -115,8 +115,8 @@ export function step(s,dt=DT){if(s.ph!=='sea')return s;const w=s.w,K=s.K,e=env(w
   if(s.p>bw+2.4&&!w.canal)s.x=clamp(s.x,w.gate-gw-6,w.gate+gw+6);
   if(s.p<1){s.p=1}
   if(s.p>=w.L&&s.ph==='sea')dock(s);return s}
-// 배는 길쭉하니 뱃머리 · 가운데 · 뱃고물 셋으로 잰다
-const dist=(s,o)=>{let m=99;for(const k of[-3,0,3.2]){const d=hyp(s.x+Math.sin(s.hd)*k-o.x,s.p+Math.cos(s.hd)*k-o.p);if(d<m)m=d}return m};
+// 배는 길쭉하니 뱃머리에서 뱃고물까지 일곱 곳에서 잰다. 짐칸을 늘리면 뒤로 길어진다(view.js 의 배 길이와 같다)
+const dist=(s,o)=>{let m=99;const b=-5.2-(s.up.hold||0)*1.3;for(let i=0;i<7;i++){const k=b+(4.8-b)*i/6, d=hyp(s.x+Math.sin(s.hd)*k-o.x,s.p+Math.cos(s.hd)*k-o.p);if(d<m)m=d}return m};
 const bounce=(s,nx,np,k)=>{s.x+=nx*k;s.p+=np*k;s.v*=.3;s.stun=.5;s.roll=Math.max(s.roll,.5)};
 function dock(s){const v=s.v,g=v<5.6?2:v<9.2?1:0;let bonus=0;if(g===2){bonus=Math.round(s.pay0*.08);s.gain+=bonus;s.extra+=bonus}else if(g===1)hurt(s,4,'dock');else{const q=s.pay0*.1;s.gain-=q;s.lostv+=q;hurt(s,(v-5)*(s.voy?2.4:1.3),'dock')}if(s.dead)return;
   s.ph='home';s.v=0;s.gain=Math.round(s.gain);s.money=Math.max(0,s.money+s.gain);s.out={g,v,bonus,gain:s.gain,pay:Math.round(s.pay0),fuel:Math.round(s.fuel),late:Math.round(s.late),lost:Math.round(s.lostv),extra:Math.round(s.extra),t:s.t,n:s.n,N:s.N,to:s.o.to,from:s.port,sea:s.o.sea,cargo:s.o.cargo,hull:s.hull};s.log.push(s.out);s.sum.fuel+=s.fuel;s.sum.time+=s.t;s.sum.lost+=s.lostv;s.ports.push(s.o.to);s.ev.push(['dock',g,s.out])}
