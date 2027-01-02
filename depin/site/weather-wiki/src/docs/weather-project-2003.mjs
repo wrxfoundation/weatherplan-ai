@@ -2,7 +2,7 @@ export default {
   title: '미술관에 뜬 해',
   hook: '등 200개와 거울 하나로 런던의 겨울에 만든 저녁놀',
   lead: '2003년 10월, 런던의 미술관에 해가 떴습니다. 발전소였던 커다란 홀 끝에 노란 해가 걸리고 안개가 흘렀어요. 사람들은 그림을 보듯 지나가지 않았습니다. 바닥에 누웠습니다. 팔다리를 휘저으며 눈 위의 천사처럼 모양을 만들었지요. 천장을 올려다보던 사람들은 거기서 누구를 찾고 있었을까요?',
-  cat: 'culture', topic: 'works.art',
+  cat: 'culture', topic: 'works.art', space: 'in',
   genre: ['wonder', 'people'],
   tags: ['설치미술', '해', '안개', '런던', '미술관'],
   region: 'eu',

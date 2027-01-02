@@ -20,7 +20,7 @@ export default {
 
 == 이야기
 === 회사를 쉰 날
-1893년 2월, 미국 곳곳에 궂은 날씨가 이어졌습니다. 뉴욕에는 몇 해 만의 큰눈이 내렸다고 기록됐어요[^2]. 5년 전 도시를 멈춰 세운 [[blizzard-1888|대폭설]]을 사람들이 아직 기억하던 때입니다.
+1893년 2월, 미국 곳곳에 궂은 날씨가 이어졌습니다. 뉴욕에는 몇 해 만의 큰눈이 내렸다고 기록됐어요[^2]. 5년 전 3월 뉴욕을 묻은 [[blizzard-1888|동부의 큰 눈보라]]를 사람들이 아직 기억하던 때입니다.
 
 인쇄 회사에서 일하던 스티글리츠는 하루를 쉬고 거리로 나갑니다[^2]. 5번가와 35번길이 엇갈리는 모퉁이. 아마추어 사진가 모임의 사무실이 있는 근처였지요[^1].
 
@@ -67,7 +67,7 @@ export default {
 * 바람이 유난히 거센 뉴욕의 모퉁이로는 [[flatiron-wind-1902|플랫아이언 건물]] 앞이 이름났다.
 * 눈송이를 한 알씩 찍은 사람은 [[wilson-bentley|윌슨 벤틀리]], 번개를 찍으려고 지붕에 오른 사람은 [[lightning-photo-1882|윌리엄 제닝스]]다.
 `,
-  tail: ['5년 전 뉴욕을 멈춰 세운 눈보라는 어땠을까?', 'blizzard-1888'],
+  tail: ['뉴욕에서 바람을 구경하러 사람이 모인 모퉁이는?', 'flatiron-wind-1902'],
   src: [['5번가의 겨울(포토그라비어닷컴)', 'https://photogravure.com/collection/winter-fifth-avenue-3/'], ['5번가의 눈보라, 오가는 마차(프린스턴대 그래픽아츠 컬렉션, 2018)', 'https://graphicarts.princeton.edu/2018/01/17/blizzard-on-fifth-avenue-traffic-coming-and-going'], ['앨프리드 스티글리츠(아트스토리)', 'https://www.theartstory.org/artist/stieglitz-alfred/'], ['5번가의 겨울(미국 국립미술관)', 'https://www.nga.gov/artworks/35242-winter-fifth-avenue']],
   checked: '2027-01-02'
 };

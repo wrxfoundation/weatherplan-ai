@@ -2,7 +2,7 @@ export default {
   title: '호두까기 인형의 눈보라',
   hook: '무대에 쏟아지는 눈 272kg, 삼키지 않는 법부터 배운다',
   lead: '종이 눈이 한두 송이 떨어집니다. 흰 옷의 무용수들이 빙글빙글 돌아요. 심벌즈가 울리자 눈은 앞이 안 보일 만큼 쏟아집니다. 객석에서는 꿈같은 장면이지요. 그런데 그 안에 있는 사람들은 입을 다물고, 눈을 가늘게 뜨고, 미끄러지지 않으려 애쓰는 중입니다. 이 눈보라는 누가, 어떻게 내리게 할까요?',
-  cat: 'culture', topic: 'works.art',
+  cat: 'culture', topic: 'works.art', space: 'in',
   genre: ['wonder', 'discovery'],
   tags: ['춤', '발레', '눈', '무대', '크리스마스'],
   region: 'world',

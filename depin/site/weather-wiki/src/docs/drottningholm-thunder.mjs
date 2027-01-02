@@ -2,7 +2,7 @@ export default {
   title: '드로트닝홀름의 천둥 상자',
   hook: '130년 동안 잠긴 극장에서 그대로 나온 폭풍 기계',
   lead: '1921년, 한 미술사 연구자가 촛불을 들고 오래된 건물로 들어갑니다. 찾던 것은 그림 한 점이었어요. 그런데 먼지 아래에서 다른 것이 나타납니다. 돌이 가득 든 긴 나무 상자, 천을 두른 나무통, 나사처럼 깎은 파란 기둥들. 130년 전 왕의 극장에서 천둥과 바람과 바다를 만들던 기계였습니다. 아직 움직일까요?',
-  cat: 'culture', topic: 'works.art',
+  cat: 'culture', topic: 'works.art', space: 'in',
   genre: ['discovery', 'wonder'],
   tags: ['극장', '천둥', '바람', '스웨덴', '무대'],
   region: 'eu',
